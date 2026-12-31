@@ -26,10 +26,18 @@ def main():
         browser = p.chromium.launch()
         for theme in themes:
             ctx = browser.new_context(viewport={"width": WIDTH, "height": 900})
+            import live_route; live_route.attach(ctx, BASE if "BASE" in globals() else crawl.BASE)
             ctx.add_init_script(f"try{{localStorage.setItem('dac-theme','{theme}')}}catch(e){{}}")
             page = ctx.new_page()
             for url in mine:
                 page.goto(url, wait_until="networkidle")
+                for _ in range(3):  # live host can answer an empty document under load; retry
+                    if page.evaluate("!!document.body"):
+                        break
+                    print("retry (empty document):", url, file=sys.stderr)
+                    page.wait_for_timeout(3000)
+                    log.clear() if "log" in dir() else None
+                    page.goto(url, wait_until="networkidle")
                 page.add_script_tag(path=AXE)
                 res = page.evaluate("""async () => {
                     const r = await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] } });

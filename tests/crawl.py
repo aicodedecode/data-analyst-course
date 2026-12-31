@@ -102,6 +102,7 @@ def browser_checks(pages):
         browser = p.chromium.launch()
         for width, height in ((1440, 900), (390, 844)):
             ctx = browser.new_context(viewport={"width": width, "height": height})
+            import live_route; live_route.attach(ctx, BASE if "BASE" in globals() else crawl.BASE)
             page = ctx.new_page()
             log = []
             page.on("console", lambda m: log.append(f"console.{m.type}: {m.text}") if m.type in ("error", "warning") else None)
@@ -111,6 +112,13 @@ def browser_checks(pages):
             for url in pages:
                 log.clear()
                 resp = page.goto(url, wait_until="networkidle")
+                for _ in range(3):  # live host can answer an empty document under load; retry
+                    if page.evaluate("!!document.body"):
+                        break
+                    print("retry (empty document):", url, file=sys.stderr)
+                    page.wait_for_timeout(3000)
+                    log.clear() if "log" in dir() else None
+                    resp = page.goto(url, wait_until="networkidle")
                 page.wait_for_timeout(120)
                 info = page.evaluate("""() => ({
                     title: document.title,
