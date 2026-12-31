@@ -199,6 +199,8 @@ def plain(htm):
 
 def inline_md(s, root="./", smart=True):
     s = s.replace("](@/", f"]({root}")
+    if s.startswith("#"):
+        s = "\\" + s  # "#N/A" is an Excel error, not a heading
     out = markdown.markdown(s, extensions=["smarty"] if smart else [])
     out = re.sub(r"^<p>|</p>$", "", out.strip())
     return out
@@ -375,9 +377,9 @@ def brief_html(rec, root):
 
 ONBOARD_QS = [
     ("excel", "How comfortable are you with Excel?", ["I rarely use it", "Formulas and sorting", "Pivot tables and lookups"]),
-    ("pbi", "Have you used Power BI?", ["Never opened it", "Built a report or two", "I use it at work"]),
-    ("dax", "DAX and Power Query?", ["New to both", "Simple measures and cleaning", "CALCULATE and time intelligence"]),
-    ("goal", "What is your main goal?", ["My first analyst job", "Pass the PL-300 exam", "Use it in my current job"]),
+    ("pbi", "Lookups like VLOOKUP or XLOOKUP?", ["Never used them", "VLOOKUP now and then", "XLOOKUP and INDEX/MATCH"]),
+    ("dax", "Dynamic arrays and Power Query?", ["New to both", "Tried one of them", "Use both regularly"]),
+    ("goal", "What is your main goal?", ["My first analyst job", "Pass an employer Excel test", "Use it in my current job"]),
     ("hours", "Time you can give each week?", ["3 to 5 hours", "6 to 10 hours", "More than 10 hours"]),
 ]
 
@@ -396,7 +398,7 @@ def onboard_html(prefix, heading_level=2):
 <div class="btn-row"><button type="submit" class="btn btn-primary">Show my starting point</button></div>
 </form>
 <div class="ob-result" hidden tabindex="-1"></div>
-<noscript><p>The starting-point check needs JavaScript. Without it, begin with <a href="@/course/00-orientation/">module 0</a>.</p></noscript>
+<noscript><p>The starting-point check needs JavaScript. Without it, begin with <a href="@/course/00-start-here/">module 0</a>.</p></noscript>
 </section>"""
 
 def review_html():

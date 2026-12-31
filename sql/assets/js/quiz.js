@@ -19,7 +19,7 @@
     qs.forEach(function (item, i) {
       var q = item.q, order = shuffle(q.o.map(function (_, k) { return k; }));
       html += '<div class="chk" data-i="' + i + '" data-a="' + order.indexOf(q.a) + '"><div class="chk-q" id="qq' + i + '"><span class="chk-n">Question ' + (i + 1) + ' of ' + qs.length +
-        (item.from ? ' <span class="tag">Review: module ' + String(item.from.n).padStart(2, '0') + '</span>' : '') + '</span>' + q.q + '</div><div class="opts" role="radiogroup" aria-labelledby="qq' + i + '">' +
+        (item.from ? ' <span class="tag">Review: module ' + String(item.from.n).padStart(2, '0') + '</span>' : '') + '</span>' + q.q.replace(/<pre>/g, '<pre tabindex="0">') + '</div><div class="opts" role="radiogroup" aria-labelledby="qq' + i + '">' +
         order.map(function (k, j) { return '<label class="opt"><input type="radio" name="q' + i + '" value="' + j + '"><span>' + q.o[k] + '</span></label>'; }).join('') +
         '</div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div>' +
         '<div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">' + q.why + '</p></div></div>';

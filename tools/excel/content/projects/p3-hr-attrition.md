@@ -28,10 +28,7 @@ One row per person who has ever worked there: EmpID, Name, Department, Gender, C
 
 1. Load the data as a table `HR`; make sure HireDate and ExitDate are real dates and blanks are truly empty.
 2. Put the period dates in input cells: `Start` = 31-Mar-2025, `End` = 31-Mar-2026.
-3. Headcount on a date in G1:
-   ```excel
-   =COUNTIFS(HR[HireDate], "<="&G1, HR[ExitDate], "") + COUNTIFS(HR[HireDate], "<="&G1, HR[ExitDate], ">"&G1)
-   ```
+3. Headcount on a date in G1: `=COUNTIFS(HR[HireDate], "<="&G1, HR[ExitDate], "") + COUNTIFS(HR[HireDate], "<="&G1, HR[ExitDate], ">"&G1)`
 4. Leavers: `=COUNTIFS(HR[ExitDate], ">="&DATE(2025,4,1), HR[ExitDate], "<="&DATE(2026,3,31))`. Attrition rate with LET: `=LET(s, start_hc, e, end_hc, l, leavers, l/AVERAGE(s, e))`.
 5. Department table with dynamic arrays: `=SORT(UNIQUE(HR[Department]))`, then headcount at end, leavers and average salary of active staff with COUNTIFS and AVERAGEIFS using the spill reference.
 6. Tenure: add `TenureYears` `=DATEDIF([@HireDate], IF([@ExitDate]="", DATE(2026,3,31), [@ExitDate]), "Y")` and summarise with a PivotTable.

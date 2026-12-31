@@ -94,7 +94,7 @@ def run():
         check("completion saved to localStorage", "05-lookups/xlookup" in s.get("done", {}))
         check("sidebar tick updates", page.locator('.sidebar a[data-lesson-id="05-lookups/xlookup"].is-done').count() == 1)
         pct = page.inner_text('.sidebar [data-module-pct="05-lookups"]')
-        check("module percentage updates", pct.strip() == "17%", pct)
+        check("module percentage updates", pct.strip() == "33%", pct)
         check("last visited lesson recorded", s.get("last", {}).get("path") == "course/05-lookups/xlookup.html")
         page.goto(BASE, wait_until="networkidle")
         check("home KPI shows 1 lesson done", page.inner_text('[data-kpi="lessons"]').startswith("1 /"))
@@ -111,7 +111,7 @@ def run():
         page.wait_for_selector(".copy-btn.is-copied", timeout=3000)
         check("copy button confirms", page.locator(".copy-btn.is-copied").count() == 1)
         clip = page.evaluate("navigator.clipboard.readText()")
-        check("clipboard receives code", "CALCULATE" in clip, clip[:40])
+        check("clipboard receives code", "XLOOKUP" in clip, clip[:40])
 
         # ---------------- module quiz
         quiz = BASE + "course/00-start-here/quiz.html"
@@ -127,7 +127,7 @@ def run():
         res = page.inner_text("#quiz-result")
         check("perfect quiz scores 100%", "100%" in res, res[:60])
         check("quiz shows explanations", page.locator(".q-explain:not([hidden])").count() == len(data["questions"]))
-        check("quiz best score saved", store(page).get("quiz", {}).get("00-orientation") == 100)
+        check("quiz best score saved", store(page).get("quiz", {}).get("00-start-here") == 100)
         axe(page, "quiz results")
         page.click("#quiz-retry")
         for qi, q in enumerate(page.evaluate("window.PBIQuiz.questions")):
@@ -135,16 +135,16 @@ def run():
             page.check(f"#m-q{qi}-o{wrong}")
         page.click("#quiz-submit")
         check("wrong answers fail the quiz", page.locator("#quiz-result.fail").count() == 1 and "0%" in page.inner_text("#quiz-result .score"))
-        check("best score kept after a worse attempt", store(page).get("quiz", {}).get("00-orientation") == 100)
+        check("best score kept after a worse attempt", store(page).get("quiz", {}).get("00-start-here") == 100)
 
         # ---------------- mock exam
         page.goto(BASE + "exam/", wait_until="networkidle")
         exam = json.loads(page.inner_text("#exam-data"))
         Q = exam["questions"]
-        check("mock exam has 50+ questions", len(Q) >= 50, str(len(Q)))
+        check("mock exam has 30 questions", len(Q) >= 30, str(len(Q)))
         page.click("#exam-start")
         t = page.inner_text("#exam-timer")
-        check("exam timer starts near 100:00", t.startswith("99:") or t.startswith("100:"), t)
+        check("exam timer starts near 45:00", t.startswith("44:") or t.startswith("45:"), t)
         page.click("#x-flag")
         check("flagging marks the question in the grid", page.locator("#exam-palette button.flagged").count() == 1)
         axe(page, "exam in progress")
@@ -165,7 +165,7 @@ def run():
         score = page.inner_text("#exam-result .score")
         check("perfect exam scores 100%", score.strip() == "100%", score)
         check("exam review lists every question", page.locator("#exam-review .q-card").count() == len(Q))
-        check("score by skill area table shown", page.locator(".domain-table tbody tr").count() == 4)
+        check("score by skill area table shown", page.locator(".domain-table tbody tr").count() == 6)
         check("exam best saved", store(page).get("exam", {}).get("best") == 100)
         axe(page, "exam review")
 
@@ -237,7 +237,7 @@ def run():
         check("Escape closes mobile menu", not mp.is_visible("#mobile-nav"))
         mp.click(".course-menu-btn")
         check("course drawer opens as dialog", mp.is_visible(".course-drawer[role=dialog]"))
-        check("drawer lists lessons", mp.locator(".course-drawer .side-lessons a").count() > 60)
+        check("drawer lists lessons", mp.locator(".course-drawer .side-lessons a").count() >= 46)
         axe(mp, "course drawer open")
         mp.keyboard.press("Escape")
         check("Escape closes drawer and returns focus", mp.locator(".course-drawer").count() == 0 and mp.evaluate("document.activeElement.className") == "course-menu-btn")

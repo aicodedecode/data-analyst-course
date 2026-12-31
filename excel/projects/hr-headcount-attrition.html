@@ -76,13 +76,8 @@
 <ol>
 <li>Load the data as a table <code>HR</code>; make sure HireDate and ExitDate are real dates and blanks are truly empty.</li>
 <li>Put the period dates in input cells: <code>Start</code> = 31-Mar-2025, <code>End</code> = 31-Mar-2026.</li>
-<li>
-<p>Headcount on a date in G1:
-   <div class="code-block"><span class="code-lang" aria-hidden="true">Excel formula</span><pre tabindex="0"><code class="language-excel" translate="no">=<span class="tok-fn">COUNTIFS</span>(HR<span class="tok-col">[HireDate]</span>, <span class="tok-str">&quot;&lt;=&quot;</span>&amp;<span class="tok-col">G1</span>, HR<span class="tok-col">[ExitDate]</span>, <span class="tok-str">&quot;&quot;</span>) + <span class="tok-fn">COUNTIFS</span>(HR<span class="tok-col">[HireDate]</span>, <span class="tok-str">&quot;&lt;=&quot;</span>&amp;<span class="tok-col">G1</span>, HR<span class="tok-col">[ExitDate]</span>, <span class="tok-str">&quot;&gt;&quot;</span>&amp;<span class="tok-col">G1</span>)</code></pre></div></p>
-</li>
-<li>
-<p>Leavers: <code>=COUNTIFS(HR[ExitDate], "&gt;="&amp;DATE(2025,4,1), HR[ExitDate], "&lt;="&amp;DATE(2026,3,31))</code>. Attrition rate with LET: <code>=LET(s, start_hc, e, end_hc, l, leavers, l/AVERAGE(s, e))</code>.</p>
-</li>
+<li>Headcount on a date in G1: <code>=COUNTIFS(HR[HireDate], "&lt;="&amp;G1, HR[ExitDate], "") + COUNTIFS(HR[HireDate], "&lt;="&amp;G1, HR[ExitDate], "&gt;"&amp;G1)</code></li>
+<li>Leavers: <code>=COUNTIFS(HR[ExitDate], "&gt;="&amp;DATE(2025,4,1), HR[ExitDate], "&lt;="&amp;DATE(2026,3,31))</code>. Attrition rate with LET: <code>=LET(s, start_hc, e, end_hc, l, leavers, l/AVERAGE(s, e))</code>.</li>
 <li>Department table with dynamic arrays: <code>=SORT(UNIQUE(HR[Department]))</code>, then headcount at end, leavers and average salary of active staff with COUNTIFS and AVERAGEIFS using the spill reference.</li>
 <li>Tenure: add <code>TenureYears</code> <code>=DATEDIF([@HireDate], IF([@ExitDate]="", DATE(2026,3,31), [@ExitDate]), "Y")</code> and summarise with a PivotTable.</li>
 <li>What-if: with Goal Seek, how many fewer leavers would bring attrition down to 12%?</li>

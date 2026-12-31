@@ -348,9 +348,9 @@
   var KEYS = ["excel", "pbi", "dax", "goal", "hours"];
   function computePlan(a) {
     var start = 0, note = "";
-    if (a.dax === 2) { start = 6; note = "Take the module 4 and module 5 quizzes first. If you score under 70% on either, start with that module instead."; }
-    else if (a.dax === 1) { start = 4; note = "Take the module 3 quiz first. If you score under 70%, start with module 3 instead."; }
-    else if (a.pbi >= 1) { start = 3; note = "Take the module 2 quiz first. If you score under 70%, start with module 2 instead."; }
+    if (a.dax === 2) { start = 8; note = "Take the module 6 and module 7 quizzes first. If you score under 70% on either, start with that module instead."; }
+    else if (a.dax === 1) { start = 6; note = "Take the module 5 quiz first. If you score under 70%, start with module 5 instead."; }
+    else if (a.pbi >= 1) { start = 4; note = "Take the module 3 quiz first. If you score under 70%, start with module 3 instead."; }
     else if (a.excel === 2) { note = "Set up in module 0, then take the module 1 quiz. If you pass, go straight to module 2."; }
     else if (a.excel === 0) { note = "Module 1 covers the Excel and data basics everything else builds on, so take your time with it."; }
     else { note = "Work through the modules in order; each one builds on the last."; }
@@ -358,15 +358,14 @@
     var end = a.goal === 1 ? Math.min(10, mods.length - 1) : a.goal === 2 ? Math.min(9, mods.length - 1) : mods.length - 1;
     var minutes = 0, lessons = 0;
     for (var i = start; i <= end && i < mods.length; i++) {
-      if (a.goal === 1 && i === 9) continue;
-      mods[i].lessons.forEach(function (l) { minutes += l.min || 15; lessons++; });
+            mods[i].lessons.forEach(function (l) { minutes += l.min || 15; lessons++; });
     }
     var hpw = [4, 8, 12][a.hours] || 8, days = [3, 4, 5][a.hours] || 4;
     var weeks = Math.max(1, Math.ceil((minutes * 2 / 60) / hpw));
     var finish = a.goal === 0
       ? "Start the first portfolio project when you reach module 4 (projects take 8 to 25 hours each, on top of this estimate), and keep module 11, the job search, for your last two weeks."
       : a.goal === 1
-        ? "Finish with module 10 and two timed attempts at the mock exam before you book PL-300."
+        ? "Finish with module 10 and two timed attempts at the final exam before an employer's Excel test."
         : "Spend extra time on the lessons that match your daily work; the portfolio projects are optional practice.";
     return { answers: a, start: start, end: end, hpw: hpw, days: days, weeks: weeks, lessons: lessons, perWeek: Math.ceil(lessons / weeks), note: note, finish: finish, at: today() };
   }
@@ -383,7 +382,7 @@
       "<div><dt>Lessons finished in</dt><dd>About " + plural(p.weeks, "week") + "</dd></div></dl>" +
       "<p>" + esc(p.finish) + "</p>" +
       '<div class="btn-row"><a class="btn btn-primary" href="' + ROOT + (m ? m.url : "course/") + '">Open module ' + (m ? m.num : "0") + '</a><button type="button" class="btn btn-secondary" data-ob-edit>Change my answers</button></div>' +
-      '<p class="ob-small">The estimate counts each lesson twice: once to read and once to practise in Power BI. If a week gets busy, keep the days and shorten the sessions; steady beats fast.</p>';
+      '<p class="ob-small">The estimate counts each lesson twice: once to read and once to practise in Excel. If a week gets busy, keep the days and shorten the sessions; steady beats fast.</p>';
   }
   function paintPlanSummary() {
     var el = $("[data-plan-summary]");

@@ -107,8 +107,8 @@ def run():
             "05-lookups/xlookup#0": {"stage": 0, "due": D(0), "seen": D(-1)},
             "05-lookups/xlookup#1": {"stage": 1, "due": D(-2), "seen": D(-5)},
             "03-formulas/references#0": {"stage": 2, "due": D(0), "seen": D(-11)},
-            "04-data-modeling/relationships#1": {"stage": 0, "due": D(3), "seen": D(-1)},
-            "02-powerbi-basics/get-data#0": {"stage": 4, "done": True, "due": None, "seen": D(-30)}}})
+            "06-text-dates/date-functions#1": {"stage": 0, "due": D(3), "seen": D(-1)},
+            "07-dynamic-arrays/let-lambda#0": {"stage": 4, "done": True, "due": None, "seen": D(-30)}}})
         page.goto(BASE, wait_until="networkidle")
         page.wait_for_selector("[data-review].has-due")
         check("returning learner sees Review today on home", page.is_visible(".home-review [data-review]"))
@@ -182,13 +182,13 @@ def run():
         e_ctx.close()
 
         # ---------------- study days strip
-        np_.evaluate("""() => { const s = JSON.parse(localStorage.getItem('xl-learn-v1')); s.days = [new Date().toISOString().slice(0,10)]; localStorage.setItem('xl-learn-v1', JSON.stringify(s)); }""")
+        n_ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+        np_ = n_ctx.new_page()
+        watch(np_)
         np_.goto(BASE, wait_until="networkidle")
-        np_.evaluate("window.PBILearn.markDay()")
-        check("study-days strip marks today", np_.locator(".wk-day.is-on.is-today").count() == 1)
-        note = np_.inner_text("[data-week-note]")
-        check("weekly note compares with the plan, no streak or guilt wording", "planned study days" in note and "streak" not in note.lower() and "lose" not in note.lower(), note)
-        check("strip has a text alternative", "Studied this week on" in np_.get_attribute(".week", "aria-label"))
+        np_.evaluate("localStorage.setItem('xl-learn-v1', JSON.stringify({checks: {}, days: [], plan: null, review: {}}))")
+        # the Excel home has no study-days strip (no self-assessment); check the home in both themes
+        np_.goto(BASE, wait_until="networkidle")
         axe(np_, "home returning learner (light)")
         np_.evaluate("localStorage.setItem('dac-theme','dark')")
         np_.reload(wait_until="networkidle")

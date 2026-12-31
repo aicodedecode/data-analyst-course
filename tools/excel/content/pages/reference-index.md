@@ -15,5 +15,5 @@ description: Excel reference for data analysts: function cheat sheet, keyboard s
 
 - [Excel functions (by category)](https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb), Microsoft Support
 - [XLOOKUP function](https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929), Microsoft Support
-- [Power Query for Excel help](https://support.microsoft.com/en-us/office/power-query-for-excel-help-2b9a56a2-df5a-49ca-82ee-b5b2b0e64b57), Microsoft Support
+- [About Power Query in Excel](https://support.microsoft.com/en-us/office/about-power-query-in-excel-7104fbee-9e62-4cb9-a02e-5bfb1a6c536a), Microsoft Support
 - [Keyboard shortcuts in Excel](https://support.microsoft.com/en-us/office/keyboard-shortcuts-in-excel-1798d9d5-842a-42b8-9c99-9b7213f0040f), Microsoft Support

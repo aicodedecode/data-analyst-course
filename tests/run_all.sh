@@ -21,5 +21,7 @@ python tests/sql/exercises.py "${BASE}sql/"     # every SQL example run + every 
 python tests/sql/interactions.py "${BASE}sql/"
 python tests/powerbi/interactions.py "${BASE}powerbi/"
 python tests/powerbi/learning.py "${BASE}powerbi/"
+python tests/excel/interactions.py "${BASE}excel/"
+python tests/excel/learning.py "${BASE}excel/"
 python tests/hub.py "$BASE"                     # hub: learning path, progress, search, glossary, certificate
 echo "All checks passed."

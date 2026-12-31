@@ -64,7 +64,8 @@ def formulas(items):
     """items: list of (cell, formula, result)."""
     rows = "".join(f'<tr><td><code>{esc(c)}</code></td><td><code class="xl-f" translate="no">{esc(f)}</code></td><td class="num"><strong>{esc(fmt(r))}</strong></td></tr>'
                    for c, f, r in items)
-    return ('<div class="table-wrap" role="region" tabindex="0" aria-label="Formulas and results"><table class="xl-results"><thead><tr>'
+    label = "Formulas and results" + (f", {items[0][0]} to {items[-1][0]}" if len(items) > 1 else f", {items[0][0]}")
+    return (f'<div class="table-wrap" role="region" tabindex="0" aria-label="{esc(label)}"><table class="xl-results"><thead><tr>'
             '<th scope="col">Cell</th><th scope="col">Formula</th><th scope="col" class="num">Result</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>')
 

@@ -14,6 +14,7 @@ AXE = os.path.join(HERE, "vendor", "axe.min.js")
 args = sys.argv[1:]
 THEME = next((args[i + 1] for i, a in enumerate(args) if a == "--theme"), "both")
 themes = ["light", "dark"] if THEME == "both" else [THEME]
+WIDTH = int(next((args[i + 1] for i, a in enumerate(args) if a == "--width"), "1280"))
 
 
 def main():
@@ -24,7 +25,7 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for theme in themes:
-            ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+            ctx = browser.new_context(viewport={"width": WIDTH, "height": 900})
             ctx.add_init_script(f"try{{localStorage.setItem('dac-theme','{theme}')}}catch(e){{}}")
             page = ctx.new_page()
             for url in mine:
