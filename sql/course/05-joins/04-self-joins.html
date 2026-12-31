@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self joins and hierarchies | SQL for Data Analysts</title>
+<meta name="description" content="Self joins and hierarchies: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Org charts, &quot;who referred whom&quot; programs and row-to-row comparisons (pairs of products, an employee versus their manager) all need a table joined to itself.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/05-joins/04-self-joins.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Self joins and hierarchies | SQL for Data Analysts">
+<meta property="og:description" content="Self joins and hierarchies: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Org charts, &quot;who referred whom&quot; programs and row-to-row comparisons (pairs of products, an employee versus their manager) all need a table joined to itself.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/05-joins/04-self-joins.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/05-joins/index.html">05 Joining tables</a></li><li aria-current="page">Self joins and hierarchies</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 05</span><span class="ln-title">Joining tables</span></summary><ol><li><a href="../../course/05-joins/01-inner-join.html" data-lesson="05-joins/01-inner-join"><span class="ls-n">1</span><span class="ls-t">INNER JOIN</span></a></li><li><a href="../../course/05-joins/02-outer-joins.html" data-lesson="05-joins/02-outer-joins"><span class="ls-n">2</span><span class="ls-t">LEFT, RIGHT and FULL OUTER JOIN</span></a></li><li><a href="../../course/05-joins/03-multi-table-joins.html" data-lesson="05-joins/03-multi-table-joins"><span class="ls-n">3</span><span class="ls-t">Joining three or more tables</span></a></li><li><a href="../../course/05-joins/04-self-joins.html" aria-current="page" data-lesson="05-joins/04-self-joins"><span class="ls-n">4</span><span class="ls-t">Self joins and hierarchies</span></a></li><li><a href="../../course/05-joins/05-semi-and-anti-joins.html" data-lesson="05-joins/05-semi-and-anti-joins"><span class="ls-n">5</span><span class="ls-t">Semi joins and anti joins</span></a></li><li><a href="../../course/05-joins/06-cross-joins.html" data-lesson="05-joins/06-cross-joins"><span class="ls-n">6</span><span class="ls-t">CROSS JOIN and generating combinations</span></a></li><li><a href="../../course/05-joins/07-join-pitfalls.html" data-lesson="05-joins/07-join-pitfalls"><span class="ls-n">7</span><span class="ls-t">Join pitfalls, fan-out and double counting</span></a></li><li><a href="../../course/05-joins/quiz.html" class="ls-quiz" data-quiz="05-joins"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="05-joins/04-self-joins"><header class="lesson-head"><p class="kicker">Module 05 · Lesson 4 of 7 · 30 min</p><h1>Self joins and hierarchies</h1><p class="job"><span class="job-label">On the job</span> Org charts, "who referred whom" programs and row-to-row comparisons (pairs of products, an employee versus their manager) all need a table joined to itself.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Join a table to itself using two different aliases</li><li>Look up a manager or referrer through a self-referencing foreign key</li><li>Compare rows of the same table and avoid duplicate pairs</li><li>Walk a fixed number of levels up a hierarchy with repeated self joins</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>HR asks for a list of every employee next to the name of their manager. The <code>employees</code> table has a
+<code>manager_id</code> column, but it holds a number, not a name. The manager's name is in <code>employees</code> too, in another
+row. To put two rows of the same table side by side, you join the table to itself.</p>
+<h2 id="one-table-two-roles">One table, two roles</h2>
+<p>A <strong>self join</strong> is an ordinary join where both sides are the same table. What makes it work is aliases: each copy
+gets its own name, and the name should describe its role.</p>
+<p><code>employees.manager_id</code> references <code>employees.employee_id</code>. So read the join as: take an employee row <code>e</code>, and find
+the row <code>m</code> whose <code>employee_id</code> equals <code>e.manager_id</code>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Each employee with their manager</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Each employee with their manager</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> e.employee_id,
+       e.first_name || <span class="s">&#x27; &#x27;</span> || e.last_name <span class="k">AS</span> employee,
+       e.job_title,
+       m.first_name || <span class="s">&#x27; &#x27;</span> || m.last_name <span class="k">AS</span> manager,
+       m.job_title <span class="k">AS</span> manager_title
+<span class="k">FROM</span> employees e
+<span class="k">JOIN</span> employees m
+  <span class="k">ON</span> e.manager_id = m.employee_id
+<span class="k">ORDER</span> <span class="k">BY</span> e.employee_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT e.employee_id,
+       e.first_name || &#x27; &#x27; || e.last_name AS employee,
+       e.job_title,
+       m.first_name || &#x27; &#x27; || m.last_name AS manager,
+       m.job_title AS manager_title
+FROM employees e
+JOIN employees m
+  ON e.manager_id = m.employee_id
+ORDER BY e.employee_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>One row per employee who has a manager. Notice employee 1, the CEO, is missing. Her <code>manager_id</code> is NULL, so
+the inner join finds no partner. Use a <code>LEFT JOIN</code> to keep the top of the hierarchy:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Keep the CEO with a LEFT JOIN</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Keep the CEO with a LEFT JOIN</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> e.employee_id,
+       e.first_name || <span class="s">&#x27; &#x27;</span> || e.last_name <span class="k">AS</span> employee,
+       <span class="f">COALESCE</span>(m.first_name || <span class="s">&#x27; &#x27;</span> || m.last_name, <span class="s">&#x27;(no manager)&#x27;</span>) <span class="k">AS</span> manager
+<span class="k">FROM</span> employees e
+<span class="k">LEFT</span> <span class="k">JOIN</span> employees m
+  <span class="k">ON</span> e.manager_id = m.employee_id
+<span class="k">ORDER</span> <span class="k">BY</span> e.employee_id
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT e.employee_id,
+       e.first_name || &#x27; &#x27; || e.last_name AS employee,
+       COALESCE(m.first_name || &#x27; &#x27; || m.last_name, &#x27;(no manager)&#x27;) AS manager
+FROM employees e
+LEFT JOIN employees m
+  ON e.manager_id = m.employee_id
+ORDER BY e.employee_id
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>All 220 employees now appear, the CEO with <code>(no manager)</code>.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Reversing the join direction</span></p><p><code>ON e.employee_id = m.manager_id</code> is also valid SQL, but it flips the roles: now <code>m</code> is the <em>report</em> and <code>e</code> the
+manager, so you get one row per direct report under each person's name. Say the sentence out loud: "the
+employee's <code>manager_id</code> equals the manager's <code>employee_id</code>", and write exactly that.</p></aside>
+<h2 id="counting-direct-reports">Counting direct reports</h2>
+<p>Flip the question: how many active people report to each manager? Group by the manager side.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Managers with the most active direct reports</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Managers with the most active direct reports</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> m.employee_id,
+       m.first_name || <span class="s">&#x27; &#x27;</span> || m.last_name <span class="k">AS</span> manager,
+       m.job_title,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> direct_reports
+<span class="k">FROM</span> employees e
+<span class="k">JOIN</span> employees m
+  <span class="k">ON</span> e.manager_id = m.employee_id
+<span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> m.employee_id, m.first_name, m.last_name, m.job_title
+<span class="k">ORDER</span> <span class="k">BY</span> direct_reports <span class="k">DESC</span>, m.employee_id
+<span class="k">LIMIT</span> <span class="m">8</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">SELECT m.employee_id,
+       m.first_name || &#x27; &#x27; || m.last_name AS manager,
+       m.job_title,
+       COUNT(*) AS direct_reports
+FROM employees e
+JOIN employees m
+  ON e.manager_id = m.employee_id
+WHERE e.termination_date IS NULL
+GROUP BY m.employee_id, m.first_name, m.last_name, m.job_title
+ORDER BY direct_reports DESC, m.employee_id
+LIMIT 8;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>One row per manager. The Head of Sales has 35 active direct reports. The <code>WHERE</code> filters the <strong>reports</strong> (<code>e</code>),
+because the question is about active staff; a filter on <code>m.termination_date</code> would answer a different question.</p>
+<h2 id="customer-referrals">Customer referrals</h2>
+<p><code>customers.referred_by</code> is the same pattern: it holds the <code>customer_id</code> of the customer who referred them. Who
+are Brightcart's best referrers?</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Top referrers</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Top referrers</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> r.customer_id,
+       r.first_name || <span class="s">&#x27; &#x27;</span> || r.last_name <span class="k">AS</span> referrer,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> customers_referred
+<span class="k">FROM</span> customers c
+<span class="k">JOIN</span> customers r
+  <span class="k">ON</span> c.referred_by = r.customer_id
+<span class="k">GROUP</span> <span class="k">BY</span> r.customer_id, r.first_name, r.last_name
+<span class="k">ORDER</span> <span class="k">BY</span> customers_referred <span class="k">DESC</span>, r.customer_id
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT r.customer_id,
+       r.first_name || &#x27; &#x27; || r.last_name AS referrer,
+       COUNT(*) AS customers_referred
+FROM customers c
+JOIN customers r
+  ON c.referred_by = r.customer_id
+GROUP BY r.customer_id, r.first_name, r.last_name
+ORDER BY customers_referred DESC, r.customer_id
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Here <code>c</code> is the referred customer and <code>r</code> the referrer. Three customers have referred three people each.</p>
+<h2 id="comparing-rows-of-the-same-table">Comparing rows of the same table</h2>
+<p>A self join also compares rows that have nothing to do with a hierarchy. A data quality check: a referred customer
+should sign up <strong>after</strong> the person who referred them.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Referred customers who signed up before their referrer</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Referred customers who signed up before their referrer</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> c.customer_id,
+       c.signup_date        <span class="k">AS</span> customer_signup,
+       r.customer_id        <span class="k">AS</span> referrer_id,
+       r.signup_date        <span class="k">AS</span> referrer_signup
+<span class="k">FROM</span> customers c
+<span class="k">JOIN</span> customers r
+  <span class="k">ON</span> c.referred_by = r.customer_id
+<span class="k">WHERE</span> c.signup_date &lt; r.signup_date
+<span class="k">ORDER</span> <span class="k">BY</span> c.customer_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT c.customer_id,
+       c.signup_date        AS customer_signup,
+       r.customer_id        AS referrer_id,
+       r.signup_date        AS referrer_signup
+FROM customers c
+JOIN customers r
+  ON c.referred_by = r.customer_id
+WHERE c.signup_date &lt; r.signup_date
+ORDER BY c.customer_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>49 of the 117 referrals fail this check. In real work you would report it to the data owner: perhaps
+<code>signup_date</code> is overwritten when an account is reactivated. A self join that should return zero rows is a cheap,
+powerful test.</p>
+<h3 id="pairs-without-duplicates">Pairs without duplicates</h3>
+<p>To compare every product with every other product in the same subcategory, join on the subcategory. Joining on
+<code>a.subcategory = b.subcategory</code> alone pairs each product with itself and lists every pair twice (A with B, then
+B with A). Add a condition that keeps each pair once:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Price gaps between products in the same subcategory</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Price gaps between products in the same subcategory</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> a.subcategory,
+       a.product_name <span class="k">AS</span> product_a,
+       b.product_name <span class="k">AS</span> product_b,
+       <span class="f">ABS</span>(b.unit_price - a.unit_price) <span class="k">AS</span> price_gap
+<span class="k">FROM</span> products a
+<span class="k">JOIN</span> products b
+  <span class="k">ON</span> a.subcategory = b.subcategory
+ <span class="k">AND</span> a.product_id &lt; b.product_id
+<span class="k">ORDER</span> <span class="k">BY</span> a.subcategory, a.product_id, b.product_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT a.subcategory,
+       a.product_name AS product_a,
+       b.product_name AS product_b,
+       ABS(b.unit_price - a.unit_price) AS price_gap
+FROM products a
+JOIN products b
+  ON a.subcategory = b.subcategory
+ AND a.product_id &lt; b.product_id
+ORDER BY a.subcategory, a.product_id, b.product_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>a.product_id &lt; b.product_id</code> removes self-pairs (<code>=</code>) and mirrored pairs (<code>&gt;</code>). With <code>&lt;&gt;</code> you would still get
+both orderings. The result has 50 pairs; with only the subcategory condition it would have 146 rows. <code>ABS()</code> keeps
+the gap positive whichever product of the pair is cheaper.</p>
+<h2 id="climbing-more-than-one-level">Climbing more than one level</h2>
+<p>Each self join climbs one level. To show an employee, their manager, and their manager's manager (the
+"skip-level"), join three copies:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Employee, manager and skip-level manager</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Employee, manager and skip-level manager</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> e.first_name || <span class="s">&#x27; &#x27;</span> || e.last_name <span class="k">AS</span> employee,
+       m.first_name || <span class="s">&#x27; &#x27;</span> || m.last_name <span class="k">AS</span> manager,
+       g.first_name || <span class="s">&#x27; &#x27;</span> || g.last_name <span class="k">AS</span> skip_level
+<span class="k">FROM</span> employees e
+<span class="k">LEFT</span> <span class="k">JOIN</span> employees m <span class="k">ON</span> e.manager_id = m.employee_id
+<span class="k">LEFT</span> <span class="k">JOIN</span> employees g <span class="k">ON</span> m.manager_id = g.employee_id
+<span class="k">WHERE</span> e.department_id = <span class="m">9</span>
+<span class="k">ORDER</span> <span class="k">BY</span> e.employee_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT e.first_name || &#x27; &#x27; || e.last_name AS employee,
+       m.first_name || &#x27; &#x27; || m.last_name AS manager,
+       g.first_name || &#x27; &#x27; || g.last_name AS skip_level
+FROM employees e
+LEFT JOIN employees m ON e.manager_id = m.employee_id
+LEFT JOIN employees g ON m.manager_id = g.employee_id
+WHERE e.department_id = 9
+ORDER BY e.employee_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>This works when you know how many levels you need. For a hierarchy of unknown depth, such as a full org chart
+or a referral chain of any length, you need a recursive query, covered in
+<a href="../06-subqueries-ctes/05-recursive-ctes.html">Recursive CTEs</a>.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Self joins are standard SQL</span></p><p>The syntax is identical in PostgreSQL, SQL Server, MySQL and SQLite. Only the string concatenation differs:
+use <code>CONCAT(e.first_name, ' ', e.last_name)</code> in SQL Server and MySQL.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">CONCAT</span>(e.first_name, <span class="s">&#x27; &#x27;</span>, e.last_name) <span class="k">AS</span> employee,
+       <span class="f">CONCAT</span>(m.first_name, <span class="s">&#x27; &#x27;</span>, m.last_name) <span class="k">AS</span> manager
+<span class="k">FROM</span> employees <span class="k">AS</span> e
+<span class="k">LEFT</span> <span class="k">JOIN</span> employees <span class="k">AS</span> m <span class="k">ON</span> e.manager_id = m.employee_id;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="05-joins/04-self-joins#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Finance team and their managers</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For every employee in department <strong>5</strong> (Finance), return <code>employee_id</code>, <code>first_name</code>, <code>last_name</code> and
+<code>manager_name</code>, the manager's first and last name separated by one space. One row per Finance employee.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Finance team and their managers</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> e.employee_id, e.first_name, e.last_name
+<span class="k">FROM</span> employees e
+<span class="k">WHERE</span> e.department_id = <span class="m">5</span>
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT e.employee_id, e.first_name, e.last_name
+FROM employees e
+WHERE e.department_id = 5</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join <code>employees e</code> to <code>employees m</code> on <code>e.manager_id = m.employee_id</code>, filter <code>e.department_id = 5</code>, and build the
+name with <code>m.first_name || ' ' || m.last_name</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> e.employee_id,
+       e.first_name,
+       e.last_name,
+       m.first_name || <span class="s">&#x27; &#x27;</span> || m.last_name <span class="k">AS</span> manager_name
+<span class="k">FROM</span> employees e
+<span class="k">JOIN</span> employees m <span class="k">ON</span> e.manager_id = m.employee_id
+<span class="k">WHERE</span> e.department_id = <span class="m">5</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Every Finance employee has a manager, so an inner join keeps all of them. If the CEO were in the filter, you
+would need a <code>LEFT JOIN</code> to keep her.</p></details><template class="sol-src">SELECT e.employee_id,
+       e.first_name,
+       e.last_name,
+       m.first_name || &#x27; &#x27; || m.last_name AS manager_name
+FROM employees e
+JOIN employees m ON e.manager_id = m.employee_id
+WHERE e.department_id = 5;</template></section>
+<section class="ex" id="ex-2" data-ex="05-joins/04-self-joins#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Customers who referred two or more people</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return <code>customer_id</code>, <code>first_name</code>, <code>last_name</code> and <code>referrals</code> (how many customers they referred) for every
+customer who referred <strong>at least 2</strong> customers. Sort by <code>referrals</code> highest first, then <code>customer_id</code> ascending.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Customers who referred two or more people</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join <code>customers c</code> (the referred) to <code>customers r</code> (the referrer) on <code>c.referred_by = r.customer_id</code>, group by
+the referrer, and filter groups with <code>HAVING</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> r.customer_id,
+       r.first_name,
+       r.last_name,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> referrals
+<span class="k">FROM</span> customers c
+<span class="k">JOIN</span> customers r <span class="k">ON</span> c.referred_by = r.customer_id
+<span class="k">GROUP</span> <span class="k">BY</span> r.customer_id, r.first_name, r.last_name
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt;= <span class="m">2</span>
+<span class="k">ORDER</span> <span class="k">BY</span> referrals <span class="k">DESC</span>, r.customer_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Each join row is one referral, labeled with the referrer's details. Grouping by the referrer and counting rows
+gives referrals per person.</p></details><template class="sol-src">SELECT r.customer_id,
+       r.first_name,
+       r.last_name,
+       COUNT(*) AS referrals
+FROM customers c
+JOIN customers r ON c.referred_by = r.customer_id
+GROUP BY r.customer_id, r.first_name, r.last_name
+HAVING COUNT(*) &gt;= 2
+ORDER BY referrals DESC, r.customer_id;</template></section>
+<section class="ex" id="ex-3" data-ex="05-joins/04-self-joins#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Electronics price pairs</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For products in the <strong>Electronics</strong> category, list every pair of products in the <strong>same subcategory</strong> where the
+second is more expensive than the first. Return <code>subcategory</code>, <code>cheaper_product</code>, <code>pricier_product</code> and
+<code>price_gap</code> (pricier <code>unit_price</code> minus cheaper <code>unit_price</code>). Sort by <code>subcategory</code> A to Z, then <code>price_gap</code>
+highest first, then <code>cheaper_product</code> A to Z.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Electronics price pairs</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Self join <code>products a</code> to <code>products b</code> on the same subcategory and <code>a.unit_price &lt; b.unit_price</code>, then filter
+<code>a.category = 'Electronics'</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> a.subcategory,
+       a.product_name <span class="k">AS</span> cheaper_product,
+       b.product_name <span class="k">AS</span> pricier_product,
+       b.unit_price - a.unit_price <span class="k">AS</span> price_gap
+<span class="k">FROM</span> products a
+<span class="k">JOIN</span> products b
+  <span class="k">ON</span> a.subcategory = b.subcategory
+ <span class="k">AND</span> a.unit_price &lt; b.unit_price
+<span class="k">WHERE</span> a.category = <span class="s">&#x27;Electronics&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> a.subcategory, price_gap <span class="k">DESC</span>, cheaper_product;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Using <code>&lt;</code> on price both orients each pair (cheaper first) and keeps it once. Products with exactly equal prices
+would form no pair; the Electronics products all have different prices, so none are lost here.</p></details><template class="sol-src">SELECT a.subcategory,
+       a.product_name AS cheaper_product,
+       b.product_name AS pricier_product,
+       b.unit_price - a.unit_price AS price_gap
+FROM products a
+JOIN products b
+  ON a.subcategory = b.subcategory
+ AND a.unit_price &lt; b.unit_price
+WHERE a.category = &#x27;Electronics&#x27;
+ORDER BY a.subcategory, price_gap DESC, cheaper_product;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="05-joins/04-self-joins#c1" data-a="0"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>In <code>FROM employees e JOIN employees m ON e.manager_id = m.employee_id</code>, what does each result row represent?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>One employee paired with their manager</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>One manager paired with each of their managers</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>Every possible pair of employees</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>One employee paired with themselves</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>m</code> is the row whose id equals the employee's <code>manager_id</code>, so <code>m</code> plays the manager role for <code>e</code>.</p></div></div>
+<div class="chk" data-chk="05-joins/04-self-joins#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><code>products a JOIN products b ON a.subcategory = b.subcategory AND a.product_id &lt;&gt; b.product_id</code> returns each pair how many times?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>Once</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>Twice, once in each order</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>Three times</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>It depends on the prices</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>&lt;&gt;</code> removes self-pairs but keeps both (A, B) and (B, A). Use <code>&lt;</code> to keep one ordering.</p></div></div>
+<div class="chk" data-chk="05-joins/04-self-joins#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Why does a plain inner self join on <code>manager_id</code> leave out the CEO?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>SQLite cannot join a table to itself more than once</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>The CEO's <code>employee_id</code> is NULL</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Her <code>manager_id</code> is NULL, so no row satisfies the join condition</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>Inner joins never return the first row of a table</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">NULL never equals anything, so the CEO has no partner row. A LEFT JOIN keeps her with NULL manager columns.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>A self join is a normal join with the same table on both sides; aliases name the roles.</li>
+<li>Write the condition as "this row's foreign key equals that row's key" (<code>e.manager_id = m.employee_id</code>).</li>
+<li>Use <code>LEFT JOIN</code> to keep rows at the top of a hierarchy.</li>
+<li>For pairs, <code>a.id &lt; b.id</code> removes self-pairs and mirrored duplicates.</li>
+<li>Each self join climbs one level; unknown depth needs a recursive CTE.</li>
+</ul><div class="lesson-done" data-lesson="05-joins/04-self-joins" data-review="A self join treats one table as two by giving it two aliases; the alias names the role (employee e, manager m), and a LEFT JOIN keeps rows at the top of the hierarchy."><p class="ld-review"><strong>Key idea:</strong> A self join treats one table as two by giving it two aliases; the alias names the role (employee e, manager m), and a LEFT JOIN keeps rows at the top of the hierarchy.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/05-joins/03-multi-table-joins.html"><span>Previous</span>Joining three or more tables</a><a class="pg-next" href="../../course/05-joins/05-semi-and-anti-joins.html"><span>Next</span>Semi joins and anti joins</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

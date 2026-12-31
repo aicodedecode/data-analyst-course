@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take-home tests and live SQL interviews | SQL for Data Analysts</title>
+<meta name="description" content="Take-home tests and live SQL interviews: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Almost every data analyst hiring process includes a SQL screen, either live in a shared editor or as a take-home dataset; interviewers grade how you reason as much as wh">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/15-sql-in-the-stack/04-take-home-and-interviews.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Take-home tests and live SQL interviews | SQL for Data Analysts">
+<meta property="og:description" content="Take-home tests and live SQL interviews: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Almost every data analyst hiring process includes a SQL screen, either live in a shared editor or as a take-home dataset; interviewers grade how you reason as much as wh">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/15-sql-in-the-stack/04-take-home-and-interviews.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/15-sql-in-the-stack/index.html">15 SQL in the analytics stack</a></li><li aria-current="page">Take-home tests and live SQL interviews</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 15</span><span class="ln-title">SQL in the analytics stack</span></summary><ol><li><a href="../../course/15-sql-in-the-stack/01-sql-for-power-bi.html" data-lesson="15-sql-in-the-stack/01-sql-for-power-bi"><span class="ls-n">1</span><span class="ls-t">SQL for Power BI and BI tools</span></a></li><li><a href="../../course/15-sql-in-the-stack/02-sql-and-python.html" data-lesson="15-sql-in-the-stack/02-sql-and-python"><span class="ls-n">2</span><span class="ls-t">SQL and Python (pandas)</span></a></li><li><a href="../../course/15-sql-in-the-stack/03-documenting-and-version-control.html" data-lesson="15-sql-in-the-stack/03-documenting-and-version-control"><span class="ls-n">3</span><span class="ls-t">Documenting, testing and versioning SQL</span></a></li><li><a href="../../course/15-sql-in-the-stack/04-take-home-and-interviews.html" aria-current="page" data-lesson="15-sql-in-the-stack/04-take-home-and-interviews"><span class="ls-n">4</span><span class="ls-t">Take-home tests and live SQL interviews</span></a></li><li><a href="../../course/15-sql-in-the-stack/quiz.html" class="ls-quiz" data-quiz="15-sql-in-the-stack"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="15-sql-in-the-stack/04-take-home-and-interviews"><header class="lesson-head"><p class="kicker">Module 15 · Lesson 4 of 4 · 45 min</p><h1>Take-home tests and live SQL interviews</h1><p class="job"><span class="job-label">On the job</span> Almost every data analyst hiring process includes a SQL screen, either live in a shared editor or as a take-home dataset; interviewers grade how you reason as much as whether the query runs.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Use a repeatable method in SQL interviews (clarify, state assumptions, check the grain, build in steps, validate)</li><li>Find and handle the edge cases interviewers probe (NULLs, ties, duplicates, empty periods and division by zero)</li><li>Manage time in a live round and scope a take-home deliverable</li><li>Solve interview-style problems under realistic conditions</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The interviewer shares an editor with three tables and says: "Find our best customers last year." Ten minutes
+later you have a query that runs, and the interviewer asks: "Best by what? Which year? What about cancelled
+orders? What if two customers tie?" SQL interviews test whether you would get the right answer at work, where
+questions are vague and data is messy. This lesson gives you a method for that, then three problems to practice
+it on.</p>
+<h2 id="the-formats-you-will-meet">The formats you will meet</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Typical setup</th>
+<th>What is graded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Live coding</td>
+<td>30 to 60 minutes, shared editor, 2 to 4 questions of rising difficulty</td>
+<td>reasoning out loud, correctness, handling hints</td>
+</tr>
+<tr>
+<td>Take-home</td>
+<td>a dataset or database, a business brief, 24 hours to a week</td>
+<td>correct numbers, clear assumptions, communication, code quality</td>
+</tr>
+<tr>
+<td>Conceptual</td>
+<td>questions without a computer: joins, NULLs, window functions, indexes</td>
+<td>precise explanations with small examples</td>
+</tr>
+</tbody>
+</table></div>
+<p>Typical topics, in the order they appear: filtering and aggregation, joins (including LEFT JOIN traps), <code>GROUP BY</code>
+with <code>HAVING</code>, window functions (ranking, <code>LAG</code>, running totals), date handling, and one problem combining them,
+such as retention or top N per group.</p>
+<h2 id="step-1-clarify-the-question">Step 1: Clarify the question</h2>
+<p>Before writing SQL, turn the vague request into a precise one. Ask about the things that change the answer:</p>
+<ul>
+<li><strong>The metric</strong>: "best" by revenue, order count or margin? Gross or net of discounts and refunds?</li>
+<li><strong>The population</strong>: all customers or only some segments? Include cancelled or returned orders?</li>
+<li><strong>The time window</strong>: calendar year, last 12 months, order date or ship date?</li>
+<li><strong>The output</strong>: how many rows, which columns, what to do with ties?</li>
+</ul>
+<p>Then say your interpretation back: "I will rank customers by 2025 net revenue, excluding cancelled orders, return
+the top 10, and include ties at 10th place. Does that work?" Interviewers often leave gaps deliberately; asking
+is part of the test. In a take-home, where you cannot ask, write the assumption down.</p>
+<h2 id="step-2-check-the-grain-and-the-data">Step 2: Check the grain and the data</h2>
+<p>Before joining, find out what one row of each table means and whether the keys are really unique. A two-minute
+check prevents the most common interview error: a join that silently duplicates rows.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Is order_id unique in orders? Is it unique in order_items?</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Is order_id unique in orders? Is it unique in order_items?</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="s">&#x27;orders&#x27;</span>      <span class="k">AS</span> tbl, <span class="f">COUNT</span>(*) <span class="k">AS</span> row_count, <span class="f">COUNT</span>(<span class="k">DISTINCT</span> order_id) <span class="k">AS</span> distinct_orders <span class="k">FROM</span> orders
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="s">&#x27;order_items&#x27;</span>,        <span class="f">COUNT</span>(*),              <span class="f">COUNT</span>(<span class="k">DISTINCT</span> order_id)                    <span class="k">FROM</span> order_items;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT &#x27;orders&#x27;      AS tbl, COUNT(*) AS row_count, COUNT(DISTINCT order_id) AS distinct_orders FROM orders
+UNION ALL
+SELECT &#x27;order_items&#x27;,        COUNT(*),              COUNT(DISTINCT order_id)                    FROM order_items;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>orders</code> has one row per order; <code>order_items</code> has several rows per order. Any revenue you compute after joining
+them must be summed from <code>order_items</code>, and any per-order count must use <code>COUNT(DISTINCT order_id)</code>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Look at the values you will filter on</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Look at the values you will filter on</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> status, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders, <span class="f">SUM</span>(ship_date <span class="k">IS</span> <span class="k">NULL</span>) <span class="k">AS</span> without_ship_date
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> status
+<span class="k">ORDER</span> <span class="k">BY</span> orders <span class="k">DESC</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT status, COUNT(*) AS orders, SUM(ship_date IS NULL) AS without_ship_date
+FROM orders
+GROUP BY status
+ORDER BY orders DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Now you know the exact status labels (case and spelling), and that cancelled and processing orders have no ship
+date. Saying "let me check the distinct values first" in a live round shows exactly the habit interviewers want.</p>
+<h2 id="step-3-build-in-small-checked-steps">Step 3: Build in small, checked steps</h2>
+<p>Write the answer as a chain of CTEs and run each one as you go. In a live round, outline the steps first in
+comments; it shows your plan and earns credit even if time runs out.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Top customers by 2025 net revenue, built step by step</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Top customers by 2025 net revenue, built step by step</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- 1. order lines in scope   2. revenue per customer   3. rank   4. top 10 with ties</span>
+<span class="k">WITH</span> lines_2025 <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.customer_id,
+         oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">AS</span> line_revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+),
+customer_revenue <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, <span class="f">SUM</span>(line_revenue) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> lines_2025
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, revenue,
+         <span class="f">RANK</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>) <span class="k">AS</span> revenue_rank
+  <span class="k">FROM</span> customer_revenue
+)
+<span class="k">SELECT</span> r.revenue_rank, r.customer_id, c.first_name, c.last_name, <span class="f">ROUND</span>(r.revenue, <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> ranked r
+<span class="k">JOIN</span> customers c <span class="k">ON</span> c.customer_id = r.customer_id
+<span class="k">WHERE</span> r.revenue_rank &lt;= <span class="m">10</span>
+<span class="k">ORDER</span> <span class="k">BY</span> r.revenue_rank, r.customer_id;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">-- 1. order lines in scope   2. revenue per customer   3. rank   4. top 10 with ties
+WITH lines_2025 AS (
+  SELECT o.customer_id,
+         oi.quantity * oi.unit_price * (1 - oi.discount) AS line_revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27; AND o.order_date &lt; &#x27;2026-01-01&#x27;
+),
+customer_revenue AS (
+  SELECT customer_id, SUM(line_revenue) AS revenue
+  FROM lines_2025
+  GROUP BY customer_id
+),
+ranked AS (
+  SELECT customer_id, revenue,
+         RANK() OVER (ORDER BY revenue DESC) AS revenue_rank
+  FROM customer_revenue
+)
+SELECT r.revenue_rank, r.customer_id, c.first_name, c.last_name, ROUND(r.revenue, 2) AS revenue
+FROM ranked r
+JOIN customers c ON c.customer_id = r.customer_id
+WHERE r.revenue_rank &lt;= 10
+ORDER BY r.revenue_rank, r.customer_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="step-4-talk-through-the-edge-cases">Step 4: Talk through the edge cases</h2>
+<p>Interviewers probe the same handful of edge cases. Name them before they ask:</p>
+<ul>
+<li><strong>Ties</strong>: <code>ROW_NUMBER</code> picks one arbitrarily, <code>RANK</code> keeps ties and skips numbers, <code>DENSE_RANK</code> keeps ties
+  without gaps. "Top 3" with ties can return more than 3 rows; say which you chose.</li>
+<li><strong>NULLs</strong>: <code>COUNT(col)</code> and <code>AVG(col)</code> ignore NULLs; <code>NOT IN</code> with a NULL returns nothing; a <code>WHERE</code> on the
+  right table of a <code>LEFT JOIN</code> turns it into an inner join.</li>
+<li><strong>Duplicates</strong>: join fan-out, duplicate records in the source, <code>COUNT(*)</code> versus <code>COUNT(DISTINCT ...)</code>.</li>
+<li><strong>Empty periods</strong>: months with no orders disappear from a <code>GROUP BY</code> unless you build a date spine.</li>
+<li><strong>Division</strong>: integer division (<code>7/2 = 3</code> in SQLite, PostgreSQL and SQL Server) and division by zero
+  (<code>NULLIF(denominator, 0)</code>).</li>
+<li><strong>Dates</strong>: time parts at range boundaries, time zones, order date versus ship date.</li>
+</ul>
+<p>The NULL case is worth a quick demonstration, because it changes averages:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">AVG ignores NULLs: two different &quot;average ratings&quot;</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: AVG ignores NULLs: two different &quot;average ratings&quot;</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">ROUND</span>(<span class="f">AVG</span>(performance_rating), <span class="m">2</span>)                   <span class="k">AS</span> avg_of_rated,
+       <span class="f">ROUND</span>(<span class="m">1.0</span> * <span class="f">SUM</span>(performance_rating) / <span class="f">COUNT</span>(*), <span class="m">2</span>)  <span class="k">AS</span> avg_counting_unrated_as_zero,
+       <span class="f">COUNT</span>(*) - <span class="f">COUNT</span>(performance_rating)                <span class="k">AS</span> unrated_employees
+<span class="k">FROM</span> employees;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT ROUND(AVG(performance_rating), 2)                   AS avg_of_rated,
+       ROUND(1.0 * SUM(performance_rating) / COUNT(*), 2)  AS avg_counting_unrated_as_zero,
+       COUNT(*) - COUNT(performance_rating)                AS unrated_employees
+FROM employees;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Neither number is wrong; they answer different questions. Saying which one the business wants, and why, is the
+kind of answer that distinguishes a strong candidate.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Writing the full query in one go, then debugging it under pressure</span></p><p>A 40-line query that returns a wrong number gives you nowhere to start. Build CTE by CTE, run each, and check
+its row count against what you expect ("about 600 customers", "12 months"). When something breaks, you know
+which step broke it.</p></aside>
+<h2 id="step-5-validate-before-you-say-done">Step 5: Validate before you say "done"</h2>
+<p>Spend the last minutes checking, out loud:</p>
+<ul>
+<li><strong>Row count</strong>: is it plausible? One row per customer means no customer appears twice.</li>
+<li><strong>Totals</strong>: does the sum of your breakdown match a simple total computed separately?</li>
+<li><strong>Spot check</strong>: take one customer or one month and verify the number by hand with a small query.</li>
+<li><strong>Extremes</strong>: look at the largest and smallest values; a revenue of ₹0 or ₹10 crore usually means a bug.</li>
+</ul>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Reconcile: the regional breakdown must add up to the total</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Reconcile: the regional breakdown must add up to the total</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> by_region <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.region, <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.region
+)
+<span class="k">SELECT</span> <span class="f">ROUND</span>((<span class="k">SELECT</span> <span class="f">SUM</span>(revenue) <span class="k">FROM</span> by_region), <span class="m">2</span>) <span class="k">AS</span> sum_of_regions,
+       <span class="f">ROUND</span>((<span class="k">SELECT</span> <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount))
+              <span class="k">FROM</span> orders o <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+              <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>), <span class="m">2</span>)      <span class="k">AS</span> overall_total;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">WITH by_region AS (
+  SELECT o.region, SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.region
+)
+SELECT ROUND((SELECT SUM(revenue) FROM by_region), 2) AS sum_of_regions,
+       ROUND((SELECT SUM(oi.quantity * oi.unit_price * (1 - oi.discount))
+              FROM orders o JOIN order_items oi ON oi.order_id = o.order_id
+              WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;), 2)      AS overall_total;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="time-management-in-a-live-round">Time management in a live round</h2>
+<ul>
+<li>Spend the first 2 to 5 minutes clarifying and looking at the data. It feels slow; it is the best use of time.</li>
+<li>Get a <strong>correct simple version</strong> first (for example without tie handling), then improve it. A working answer
+  plus "next I would handle ties with DENSE_RANK" beats an unfinished perfect one.</li>
+<li>If you are stuck for more than a couple of minutes, say what you are trying and ask for a hint. Using a hint
+  well is a positive signal.</li>
+<li>If you forget syntax, say so and describe the intent ("I would take the month from the date here; in
+  PostgreSQL that is <code>date_trunc</code>"). Dialect details matter far less than logic.</li>
+<li>Keep 5 minutes for validation and for stating the edge cases you did not get to.</li>
+</ul>
+<h2 id="scoping-a-take-home">Scoping a take-home</h2>
+<p>A take-home is graded on correctness first, then clarity. A strong submission has:</p>
+<ol>
+<li>A short <strong>summary of findings</strong> at the top, with the numbers, written for a business reader.</li>
+<li>An <strong>assumptions</strong> list: definitions, exclusions, how you treated NULLs and duplicates, data issues found.</li>
+<li>The <strong>queries</strong>, formatted, commented, structured as CTEs, each answering one question.</li>
+<li><strong>Validation</strong> notes: reconciliations and checks you ran.</li>
+<li>Optional next steps: what you would investigate with more time or data.</li>
+</ol>
+<p>Respect the suggested time. If the brief says "about 3 hours", a 20-hour submission signals poor prioritization
+more than dedication. Never fabricate a result to fill a gap: write what you could not determine and why.</p>
+<aside class="callout co-job"><p class="co-head"><span class="co-icon" aria-hidden="true">◆</span><span class="co-kind">On the job</span><span class="co-title">What interviewers are listening for</span></p><p>"Before I join these, let me check whether <code>order_id</code> is unique in both tables." "I am assuming cancelled orders
+do not count as revenue." "Two customers tie for third; I kept both with RANK." "Quick sanity check: the
+monthly totals add up to the yearly total." Each sentence shows a habit that prevents wrong numbers at work.</p></aside>
+<h2 id="practice-interview-style-problems">Practice: interview-style problems</h2>
+<p>Time yourself: about 10 minutes for the first, 15 for the second, 20 for the third. Clarify for yourself what
+each prompt defines before you write SQL.</p>
+<section class="ex" id="ex-1" data-ex="15-sql-in-the-stack/04-take-home-and-interviews#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Second-highest salary in each department</h3><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">window functions</span><span class="tag">Retail</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each department, return the <strong>active</strong> employees (<code>termination_date</code> IS NULL) who earn the <strong>second-highest
+distinct salary</strong> among that department's active employees. If several people share that salary, return all of
+them. Return <code>department_name</code>, <code>first_name</code>, <code>last_name</code> and <code>salary</code>, ordered by <code>department_name</code>, then
+<code>employee_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: Second-highest salary in each department</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC)</code> gives the highest distinct salary rank 1 and
+the next distinct salary rank 2, even when the top salary is shared. Filter on active employees before ranking.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> e.employee_id, e.department_id, e.first_name, e.last_name, e.salary,
+         <span class="f">DENSE_RANK</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> e.department_id <span class="k">ORDER</span> <span class="k">BY</span> e.salary <span class="k">DESC</span>) <span class="k">AS</span> salary_rank
+  <span class="k">FROM</span> employees e
+  <span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+)
+<span class="k">SELECT</span> d.department_name, r.first_name, r.last_name, r.salary
+<span class="k">FROM</span> ranked r
+<span class="k">JOIN</span> departments d <span class="k">ON</span> d.department_id = r.department_id
+<span class="k">WHERE</span> r.salary_rank = <span class="m">2</span>
+<span class="k">ORDER</span> <span class="k">BY</span> d.department_name, r.employee_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>DENSE_RANK answers "second-highest distinct salary" correctly when the top salary is shared: ROW_NUMBER would
+return the second person, who might earn the same as the first, and RANK would skip rank 2 after a tie. Filtering
+active employees inside the CTE matters: filtering after ranking would rank leavers too. The Executive department
+has one active employee, so it has no second salary and no row; whether it should appear with NULLs is another
+question to ask. Say these choices out loud in an interview.</p></details><template class="sol-src">WITH ranked AS (
+  SELECT e.employee_id, e.department_id, e.first_name, e.last_name, e.salary,
+         DENSE_RANK() OVER (PARTITION BY e.department_id ORDER BY e.salary DESC) AS salary_rank
+  FROM employees e
+  WHERE e.termination_date IS NULL
+)
+SELECT d.department_name, r.first_name, r.last_name, r.salary
+FROM ranked r
+JOIN departments d ON d.department_id = r.department_id
+WHERE r.salary_rank = 2
+ORDER BY d.department_name, r.employee_id;</template></section>
+<section class="ex" id="ex-2" data-ex="15-sql-in-the-stack/04-take-home-and-interviews#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Month-over-month revenue change</h3><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">window functions, dates</span><span class="tag">E-commerce</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each month of <strong>2025</strong>, return <code>month</code> (<code>'YYYY-MM'</code>), <code>revenue</code> (net line revenue of non-cancelled orders,
+rounded to 2 decimals), <code>prev_revenue</code> (the previous month's revenue, rounded to 2 decimals, NULL for January) and
+<code>pct_change</code> (percentage change from the previous month, rounded to 1 decimal, NULL for January), ordered by
+<code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Month-over-month revenue change</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Aggregate revenue by month in a CTE, then use <code>LAG(revenue) OVER (ORDER BY month)</code>. Compute the percentage from
+unrounded values: <code>100.0 * (revenue - prev) / prev</code>. LAG over 2025 only gives NULL for January, as required.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date) <span class="k">AS</span> month,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date)
+),
+with_prev <span class="k">AS</span> (
+  <span class="k">SELECT</span> month, revenue,
+         <span class="f">LAG</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> month) <span class="k">AS</span> prev_revenue
+  <span class="k">FROM</span> monthly
+)
+<span class="k">SELECT</span> month,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>)                                              <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(prev_revenue, <span class="m">2</span>)                                         <span class="k">AS</span> prev_revenue,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (revenue - prev_revenue) / <span class="f">NULLIF</span>(prev_revenue, <span class="m">0</span>), <span class="m">1</span>) <span class="k">AS</span> pct_change
+<span class="k">FROM</span> with_prev
+<span class="k">ORDER</span> <span class="k">BY</span> month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Edge cases to mention: January has no previous month inside the filter (if the business wants December 2024 as
+the base, compute LAG before filtering to 2025); <code>NULLIF</code> guards against a month with zero revenue; a month with
+no orders at all would be missing entirely and need a date spine. Rounding happens only at the end, so the
+percentage is computed from exact values.</p></details><template class="sol-src">WITH monthly AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, o.order_date) AS month,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27; AND o.order_date &lt; &#x27;2026-01-01&#x27;
+  GROUP BY strftime(&#x27;%Y-%m&#x27;, o.order_date)
+),
+with_prev AS (
+  SELECT month, revenue,
+         LAG(revenue) OVER (ORDER BY month) AS prev_revenue
+  FROM monthly
+)
+SELECT month,
+       ROUND(revenue, 2)                                              AS revenue,
+       ROUND(prev_revenue, 2)                                         AS prev_revenue,
+       ROUND(100.0 * (revenue - prev_revenue) / NULLIF(prev_revenue, 0), 1) AS pct_change
+FROM with_prev
+ORDER BY month;</template></section>
+<section class="ex" id="ex-3" data-ex="15-sql-in-the-stack/04-take-home-and-interviews#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>90-day repeat purchase rate</h3><div class="ex-meta"><span class="tag tag-hard">Hard</span><span class="tag">cohorts, subqueries</span><span class="tag">E-commerce</span></div></div><div class="ex-prompt"><p>Consider customers whose <strong>first non-cancelled order</strong> was placed in <strong>2024</strong>. A customer counts as a repeat
+customer if they placed <strong>another non-cancelled order</strong> after their first order and no more than <strong>90 days</strong> after
+it (measured with <code>julianday</code> on the full timestamps). Return one row with <code>cohort_customers</code>, <code>repeat_customers</code>
+and <code>repeat_rate_pct</code> (repeat customers as a percentage of the cohort, rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: 90-day repeat purchase rate</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>CTE 1: each customer's first non-cancelled <code>order_date</code> (MIN). CTE 2: keep customers whose first order falls in
+2024. Then, for each, use <code>EXISTS</code> to look for a non-cancelled order with <code>order_date &gt; first_order_at</code> and
+<code>julianday(order_date) - julianday(first_order_at) &lt;= 90</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> first_orders <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, <span class="f">MIN</span>(order_date) <span class="k">AS</span> first_order_at
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+),
+cohort <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, first_order_at
+  <span class="k">FROM</span> first_orders
+  <span class="k">WHERE</span> first_order_at &gt;= <span class="s">&#x27;2024-01-01&#x27;</span> <span class="k">AND</span> first_order_at &lt; <span class="s">&#x27;2025-01-01&#x27;</span>
+),
+flags <span class="k">AS</span> (
+  <span class="k">SELECT</span> c.customer_id,
+         <span class="k">EXISTS</span> (
+           <span class="k">SELECT</span> <span class="m">1</span>
+           <span class="k">FROM</span> orders o
+           <span class="k">WHERE</span> o.customer_id = c.customer_id
+             <span class="k">AND</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+             <span class="k">AND</span> o.order_date &gt; c.first_order_at
+             <span class="k">AND</span> <span class="f">julianday</span>(o.order_date) - <span class="f">julianday</span>(c.first_order_at) &lt;= <span class="m">90</span>
+         ) <span class="k">AS</span> is_repeat
+  <span class="k">FROM</span> cohort c
+)
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*)                                   <span class="k">AS</span> cohort_customers,
+       <span class="f">SUM</span>(is_repeat)                             <span class="k">AS</span> repeat_customers,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(is_repeat) / <span class="f">COUNT</span>(*), <span class="m">1</span>) <span class="k">AS</span> repeat_rate_pct
+<span class="k">FROM</span> flags;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The cohort is defined by the first order across all time, not the first order in 2024: a customer who first bought
+in 2023 is excluded. Clarifying questions worth asking: should cancelled orders define the first order (here they
+do not), does a second order on the same day count (here yes, if it is later), and should the window be 90 days
+or 3 calendar months? <code>100.0 *</code> avoids integer division.</p></details><template class="sol-src">WITH first_orders AS (
+  SELECT customer_id, MIN(order_date) AS first_order_at
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY customer_id
+),
+cohort AS (
+  SELECT customer_id, first_order_at
+  FROM first_orders
+  WHERE first_order_at &gt;= &#x27;2024-01-01&#x27; AND first_order_at &lt; &#x27;2025-01-01&#x27;
+),
+flags AS (
+  SELECT c.customer_id,
+         EXISTS (
+           SELECT 1
+           FROM orders o
+           WHERE o.customer_id = c.customer_id
+             AND o.status &lt;&gt; &#x27;Cancelled&#x27;
+             AND o.order_date &gt; c.first_order_at
+             AND julianday(o.order_date) - julianday(c.first_order_at) &lt;= 90
+         ) AS is_repeat
+  FROM cohort c
+)
+SELECT COUNT(*)                                   AS cohort_customers,
+       SUM(is_repeat)                             AS repeat_customers,
+       ROUND(100.0 * SUM(is_repeat) / COUNT(*), 1) AS repeat_rate_pct
+FROM flags;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="15-sql-in-the-stack/04-take-home-and-interviews#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>An interviewer asks, "Which product category grew the most?" What should you do first?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>Write a query comparing 2024 and 2025 revenue by category</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>Clarify the metric (revenue, units, margin), the periods compared, and absolute versus percentage growth</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>Ask for the answer</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>Start with SELECT * on every table</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">"Grew the most" has several reasonable readings that give different answers. A short clarification, stated back as your interpretation, is what the interviewer is waiting for.</p></div></div>
+<div class="chk" data-chk="15-sql-in-the-stack/04-take-home-and-interviews#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Your top-customers query returns 1,180 rows, but there are only 600 customers. What is the most likely cause?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>The database has duplicate customers</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>A join to a one-to-many table (such as order_items) multiplied rows and the GROUP BY or DISTINCT is missing or wrong</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>ROUND changed the row count</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>ORDER BY added rows</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">More rows than the grain allows is the signature of join fan-out. Checking grain and row counts at each CTE finds it quickly.</p></div></div>
+<div class="chk" data-chk="15-sql-in-the-stack/04-take-home-and-interviews#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>"Return the top 3 products by revenue." Two products tie for third place. Which answer is best in an interview?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>Use LIMIT 3 and say nothing</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Return an error</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Point out the tie, then choose explicitly: RANK or DENSE_RANK to include both, or ROW_NUMBER with a stated tie-breaker</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>Remove both tied products</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Ties are a classic probe. Any choice can be right if you name it; silently letting LIMIT pick one is the weak answer because the result changes unpredictably.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Clarify the metric, population, time window and output before writing SQL; state your interpretation.</li>
+<li>Check each table's grain and the values you filter on before joining.</li>
+<li>Build CTE by CTE, checking row counts; name ties, NULLs, duplicates, empty periods and division edge cases.</li>
+<li>Validate with totals, spot checks and extremes; leave time for it.</li>
+<li>In take-homes, lead with findings and list assumptions; respect the time box.</li>
+</ul><div class="lesson-done" data-lesson="15-sql-in-the-stack/04-take-home-and-interviews" data-review="Clarify the question and the grain before writing SQL, build the answer in small checked CTEs, say your assumptions and edge cases out loud, and validate the result before you call it done."><p class="ld-review"><strong>Key idea:</strong> Clarify the question and the grain before writing SQL, build the answer in small checked CTEs, say your assumptions and edge cases out loud, and validate the result before you call it done.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/15-sql-in-the-stack/03-documenting-and-version-control.html"><span>Previous</span>Documenting, testing and versioning SQL</a><a class="pg-next" href="../../course/15-sql-in-the-stack/quiz.html"><span>Next</span>Module quiz: SQL in the analytics stack</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

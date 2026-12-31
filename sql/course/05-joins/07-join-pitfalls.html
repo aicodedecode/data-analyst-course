@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join pitfalls, fan-out and double counting | SQL for Data Analysts</title>
+<meta name="description" content="Join pitfalls, fan-out and double counting: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. The most expensive SQL mistakes analysts make are numbers that look plausible but are inflated by a join, so checking grain and row counts is part of every query you ">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/05-joins/07-join-pitfalls.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Join pitfalls, fan-out and double counting | SQL for Data Analysts">
+<meta property="og:description" content="Join pitfalls, fan-out and double counting: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. The most expensive SQL mistakes analysts make are numbers that look plausible but are inflated by a join, so checking grain and row counts is part of every query you ">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/05-joins/07-join-pitfalls.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/05-joins/index.html">05 Joining tables</a></li><li aria-current="page">Join pitfalls, fan-out and double counting</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 05</span><span class="ln-title">Joining tables</span></summary><ol><li><a href="../../course/05-joins/01-inner-join.html" data-lesson="05-joins/01-inner-join"><span class="ls-n">1</span><span class="ls-t">INNER JOIN</span></a></li><li><a href="../../course/05-joins/02-outer-joins.html" data-lesson="05-joins/02-outer-joins"><span class="ls-n">2</span><span class="ls-t">LEFT, RIGHT and FULL OUTER JOIN</span></a></li><li><a href="../../course/05-joins/03-multi-table-joins.html" data-lesson="05-joins/03-multi-table-joins"><span class="ls-n">3</span><span class="ls-t">Joining three or more tables</span></a></li><li><a href="../../course/05-joins/04-self-joins.html" data-lesson="05-joins/04-self-joins"><span class="ls-n">4</span><span class="ls-t">Self joins and hierarchies</span></a></li><li><a href="../../course/05-joins/05-semi-and-anti-joins.html" data-lesson="05-joins/05-semi-and-anti-joins"><span class="ls-n">5</span><span class="ls-t">Semi joins and anti joins</span></a></li><li><a href="../../course/05-joins/06-cross-joins.html" data-lesson="05-joins/06-cross-joins"><span class="ls-n">6</span><span class="ls-t">CROSS JOIN and generating combinations</span></a></li><li><a href="../../course/05-joins/07-join-pitfalls.html" aria-current="page" data-lesson="05-joins/07-join-pitfalls"><span class="ls-n">7</span><span class="ls-t">Join pitfalls, fan-out and double counting</span></a></li><li><a href="../../course/05-joins/quiz.html" class="ls-quiz" data-quiz="05-joins"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="05-joins/07-join-pitfalls"><header class="lesson-head"><p class="kicker">Module 05 · Lesson 7 of 7 · 40 min</p><h1>Join pitfalls, fan-out and double counting</h1><p class="job"><span class="job-label">On the job</span> The most expensive SQL mistakes analysts make are numbers that look plausible but are inflated by a join, so checking grain and row counts is part of every query you hand to a stakeholder.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Explain fan-out and spot it when two one-to-many tables are joined to the same parent</li><li>Fix double counting by aggregating each table to the shared grain before joining</li><li>Check whether a join key is unique and whether two tables share a grain</li><li>Verify a join with row counts and control totals before reporting the result</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Finance sends a message: "Your report says Product Revenue was budgeted at 514 million for 2025. The plan was
+149 million. Where did the extra 365 million come from?" The query ran without errors. Every join condition was
+logically correct. The number was still wrong by a factor of more than three, because of <strong>fan-out</strong>. This lesson
+is about the joins that return wrong answers silently, and the habits that catch them.</p>
+<h2 id="grain-the-one-question-to-ask-before-every-join">Grain: the one question to ask before every join</h2>
+<p>The <strong>grain</strong> of a table is what one row represents. <code>orders</code>: one row per order. <code>order_items</code>: one row per order
+line. <code>budgets</code>: one row per month, account and cost center. <code>gl_transactions</code>: one row per posting.</p>
+<p>Joining to a table whose key is unique for your join columns (many-to-one, such as order line to product) keeps
+your grain. Joining to a table with several rows per key (one-to-many, such as order to order lines) changes the
+grain to the finer table. That is fine if you meant it. It is a bug if you then sum a column from the coarser table.</p>
+<h2 id="fan-out-one-parent-two-children">Fan-out: one parent, two children</h2>
+<p>A customer has many orders and many subscriptions. Join both to <code>customers</code> and every order is paired with every
+subscription of the same customer:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">One customer, 35 orders, 2 subscriptions</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: One customer, 35 orders, 2 subscriptions</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*)                          <span class="k">AS</span> joined_rows,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id)        <span class="k">AS</span> orders,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> s.subscription_id) <span class="k">AS</span> subscriptions
+<span class="k">FROM</span> customers c
+<span class="k">JOIN</span> orders        o <span class="k">ON</span> o.customer_id = c.customer_id
+<span class="k">JOIN</span> subscriptions s <span class="k">ON</span> s.customer_id = c.customer_id
+<span class="k">WHERE</span> c.customer_id = <span class="m">53</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT COUNT(*)                          AS joined_rows,
+       COUNT(DISTINCT o.order_id)        AS orders,
+       COUNT(DISTINCT s.subscription_id) AS subscriptions
+FROM customers c
+JOIN orders        o ON o.customer_id = c.customer_id
+JOIN subscriptions s ON s.customer_id = c.customer_id
+WHERE c.customer_id = 53;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>35 orders x 2 subscriptions = 70 rows. Any <code>COUNT(*)</code> or <code>SUM</code> over this result counts each order twice and each
+subscription 35 times. Across all customers by segment, the damage looks like this:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Fan-out inflates both sides</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Fan-out inflates both sides</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> c.segment,
+       <span class="f">COUNT</span>(o.order_id)                 <span class="k">AS</span> orders_naive,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id)        <span class="k">AS</span> orders_true,
+       <span class="f">COUNT</span>(s.subscription_id)          <span class="k">AS</span> subs_naive,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> s.subscription_id) <span class="k">AS</span> subs_true
+<span class="k">FROM</span> customers c
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders        o <span class="k">ON</span> o.customer_id = c.customer_id
+<span class="k">LEFT</span> <span class="k">JOIN</span> subscriptions s <span class="k">ON</span> s.customer_id = c.customer_id
+<span class="k">GROUP</span> <span class="k">BY</span> c.segment
+<span class="k">ORDER</span> <span class="k">BY</span> c.segment;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT c.segment,
+       COUNT(o.order_id)                 AS orders_naive,
+       COUNT(DISTINCT o.order_id)        AS orders_true,
+       COUNT(s.subscription_id)          AS subs_naive,
+       COUNT(DISTINCT s.subscription_id) AS subs_true
+FROM customers c
+LEFT JOIN orders        o ON o.customer_id = c.customer_id
+LEFT JOIN subscriptions s ON s.customer_id = c.customer_id
+GROUP BY c.segment
+ORDER BY c.segment;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Consumer subscriptions come out as 829 instead of 185. The two child tables have nothing to do with each other;
+joining them through the parent creates a meaningless "every order with every subscription" product.</p>
+<p><code>COUNT(DISTINCT ...)</code> rescues counts, but not sums: <code>SUM(DISTINCT monthly_fee)</code> would add each <strong>distinct fee
+value</strong> once, so two different subscriptions at ₹399 would count as one. Sums need a real fix.</p>
+<h3 id="the-fix-aggregate-each-child-to-the-parent-grain-then-join">The fix: aggregate each child to the parent grain, then join</h3>
+<p>Summarize each child table to one row per customer (or per segment) separately, and only then join the summaries.
+The summaries are derived tables, which you will study properly in
+<a href="../06-subqueries-ctes/02-subqueries-in-from-and-in.html">Subqueries in FROM and IN</a>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Pre-aggregate, then join: one row per segment</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Pre-aggregate, then join: one row per segment</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> c.segment,
+       <span class="f">SUM</span>(<span class="f">COALESCE</span>(oa.orders, <span class="m">0</span>))  <span class="k">AS</span> orders,
+       <span class="f">SUM</span>(<span class="f">COALESCE</span>(sa.subs, <span class="m">0</span>))    <span class="k">AS</span> subscriptions,
+       <span class="f">SUM</span>(<span class="f">COALESCE</span>(sa.active_fees, <span class="m">0</span>)) <span class="k">AS</span> active_monthly_fees
+<span class="k">FROM</span> customers c
+<span class="k">LEFT</span> <span class="k">JOIN</span> (<span class="k">SELECT</span> customer_id, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+           <span class="k">FROM</span> orders
+           <span class="k">GROUP</span> <span class="k">BY</span> customer_id) oa
+  <span class="k">ON</span> oa.customer_id = c.customer_id
+<span class="k">LEFT</span> <span class="k">JOIN</span> (<span class="k">SELECT</span> customer_id,
+                  <span class="f">COUNT</span>(*) <span class="k">AS</span> subs,
+                  <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">THEN</span> monthly_fee <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> active_fees
+           <span class="k">FROM</span> subscriptions
+           <span class="k">GROUP</span> <span class="k">BY</span> customer_id) sa
+  <span class="k">ON</span> sa.customer_id = c.customer_id
+<span class="k">GROUP</span> <span class="k">BY</span> c.segment
+<span class="k">ORDER</span> <span class="k">BY</span> c.segment;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">SELECT c.segment,
+       SUM(COALESCE(oa.orders, 0))  AS orders,
+       SUM(COALESCE(sa.subs, 0))    AS subscriptions,
+       SUM(COALESCE(sa.active_fees, 0)) AS active_monthly_fees
+FROM customers c
+LEFT JOIN (SELECT customer_id, COUNT(*) AS orders
+           FROM orders
+           GROUP BY customer_id) oa
+  ON oa.customer_id = c.customer_id
+LEFT JOIN (SELECT customer_id,
+                  COUNT(*) AS subs,
+                  SUM(CASE WHEN end_date IS NULL THEN monthly_fee ELSE 0 END) AS active_fees
+           FROM subscriptions
+           GROUP BY customer_id) sa
+  ON sa.customer_id = c.customer_id
+GROUP BY c.segment
+ORDER BY c.segment;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Each derived table has exactly one row per customer, so both joins are one-to-one and nothing multiplies. The
+order and subscription counts match the <code>COUNT(DISTINCT ...)</code> columns above, and the fee total is correct too.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Adding DISTINCT until the number looks right</span></p><p><code>SELECT DISTINCT</code> or <code>SUM(DISTINCT x)</code> hides the symptom, not the cause, and <code>SUM(DISTINCT x)</code> silently drops
+genuine repeated values. When a total is inflated, find the join that changed the grain and pre-aggregate
+before it.</p></aside>
+<h2 id="joining-at-the-wrong-grain">Joining at the wrong grain</h2>
+<p>The opening story. <code>budgets</code> has one row per month, account and cost center; <code>gl_transactions</code> has many postings
+for each of those combinations. Joining them directly repeats each budget row once per posting:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Budget inflated by the join</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Budget inflated by the join</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">ROUND</span>(<span class="f">SUM</span>(b.budget_amount), <span class="m">2</span>) <span class="k">AS</span> budget_after_join,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(t.amount), <span class="m">2</span>)        <span class="k">AS</span> actual
+<span class="k">FROM</span> budgets b
+<span class="k">JOIN</span> gl_transactions t
+  <span class="k">ON</span> t.account_id  = b.account_id
+ <span class="k">AND</span> t.cost_center = b.cost_center
+ <span class="k">AND</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, t.txn_date) = b.budget_month
+<span class="k">WHERE</span> b.account_id = <span class="m">4000</span>
+  <span class="k">AND</span> b.budget_month <span class="k">LIKE</span> <span class="s">&#x27;2025-%&#x27;</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT ROUND(SUM(b.budget_amount), 2) AS budget_after_join,
+       ROUND(SUM(t.amount), 2)        AS actual
+FROM budgets b
+JOIN gl_transactions t
+  ON t.account_id  = b.account_id
+ AND t.cost_center = b.cost_center
+ AND strftime(&#x27;%Y-%m&#x27;, t.txn_date) = b.budget_month
+WHERE b.account_id = 4000
+  AND b.budget_month LIKE &#x27;2025-%&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The actual (about 150.5 million) is right, because transactions are the finer grain. The budget (514 million) is
+wrong; the true figure is 149.49 million. The fix is to bring the actuals up to the budget's grain first:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Aggregate actuals to the budget grain, then join</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Aggregate actuals to the budget grain, then join</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> b.cost_center,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(b.budget_amount), <span class="m">2</span>) <span class="k">AS</span> budget,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(a.actual), <span class="m">2</span>)        <span class="k">AS</span> actual
+<span class="k">FROM</span> budgets b
+<span class="k">LEFT</span> <span class="k">JOIN</span> (<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, txn_date) <span class="k">AS</span> month,
+                  account_id,
+                  cost_center,
+                  <span class="f">SUM</span>(amount) <span class="k">AS</span> actual
+           <span class="k">FROM</span> gl_transactions
+           <span class="k">GROUP</span> <span class="k">BY</span> month, account_id, cost_center) a
+  <span class="k">ON</span> a.month       = b.budget_month
+ <span class="k">AND</span> a.account_id  = b.account_id
+ <span class="k">AND</span> a.cost_center = b.cost_center
+<span class="k">WHERE</span> b.account_id = <span class="m">4000</span>
+  <span class="k">AND</span> b.budget_month <span class="k">LIKE</span> <span class="s">&#x27;2025-%&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> b.cost_center
+<span class="k">ORDER</span> <span class="k">BY</span> b.cost_center;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">SELECT b.cost_center,
+       ROUND(SUM(b.budget_amount), 2) AS budget,
+       ROUND(SUM(a.actual), 2)        AS actual
+FROM budgets b
+LEFT JOIN (SELECT strftime(&#x27;%Y-%m&#x27;, txn_date) AS month,
+                  account_id,
+                  cost_center,
+                  SUM(amount) AS actual
+           FROM gl_transactions
+           GROUP BY month, account_id, cost_center) a
+  ON a.month       = b.budget_month
+ AND a.account_id  = b.account_id
+ AND a.cost_center = b.cost_center
+WHERE b.account_id = 4000
+  AND b.budget_month LIKE &#x27;2025-%&#x27;
+GROUP BY b.cost_center
+ORDER BY b.cost_center;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Both sides are now one row per month, account and cost center, so the join is one-to-one. The <code>LEFT JOIN</code> keeps a
+budget line even in a month with no postings.</p>
+<h2 id="duplicate-keys-you-did-not-expect">Duplicate keys you did not expect</h2>
+<p>A join key you <strong>believe</strong> is unique sometimes is not. <code>salary_history</code> has one row per salary change, so this
+"add the salary to each employee" join returns 787 rows for 220 employees:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Joining on a non-unique key multiplies employees</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Joining on a non-unique key multiplies employees</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*)                      <span class="k">AS</span> joined_rows,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> e.employee_id) <span class="k">AS</span> employees
+<span class="k">FROM</span> employees e
+<span class="k">JOIN</span> salary_history h <span class="k">ON</span> h.employee_id = e.employee_id;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT COUNT(*)                      AS joined_rows,
+       COUNT(DISTINCT e.employee_id) AS employees
+FROM employees e
+JOIN salary_history h ON h.employee_id = e.employee_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Before trusting a lookup join, prove the key is unique on the lookup side. For a true key, this query returns no
+rows:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Uniqueness check: keys that appear more than once</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Uniqueness check: keys that appear more than once</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, <span class="f">COUNT</span>(*) <span class="k">AS</span> rows_per_key
+<span class="k">FROM</span> salary_history
+<span class="k">GROUP</span> <span class="k">BY</span> employee_id
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt; <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> rows_per_key <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT employee_id, COUNT(*) AS rows_per_key
+FROM salary_history
+GROUP BY employee_id
+HAVING COUNT(*) &gt; 1
+ORDER BY rows_per_key DESC
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>It returns rows, so <code>employee_id</code> alone is not a key of <code>salary_history</code>. Its key is
+<code>(employee_id, effective_date)</code>; to get one salary per employee you must also say <strong>which</strong> date, such as the hire
+row (<code>h.effective_date = e.hire_date</code>) or the latest one (a pattern covered in
+<a href="../14-analytics-patterns/04-latest-record-dedup.html">Latest record per key</a>).</p>
+<p>The same trap appears with text keys: joining <code>stores</code> to <code>customers</code> on <code>city</code> matches each store to 25 to 87
+customers. City is an attribute, not a key.</p>
+<h2 id="a-verification-routine">A verification routine</h2>
+<p>Run these checks on any join that feeds a number someone will act on:</p>
+<ol>
+<li><strong>Row count at each step.</strong> Note <code>COUNT(*)</code> before and after every join. Many-to-one joins should not change it.</li>
+<li><strong>Distinct keys.</strong> <code>COUNT(DISTINCT grain_key)</code> should equal <code>COUNT(*)</code> when you expect one row per key.</li>
+<li><strong>Uniqueness of the lookup key.</strong> <code>GROUP BY key HAVING COUNT(*) &gt; 1</code> on the "one" side should return nothing.</li>
+<li><strong>Control total.</strong> Compute a total from the base table alone and compare it after the join.</li>
+</ol>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Control total: revenue before and after adding lookups</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: Control total: revenue before and after adding lookups</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span>
+  (<span class="k">SELECT</span> <span class="f">ROUND</span>(<span class="f">SUM</span>(quantity * unit_price * (<span class="m">1</span> - discount)), <span class="m">2</span>)
+   <span class="k">FROM</span> order_items) <span class="k">AS</span> base_total,
+  (<span class="k">SELECT</span> <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>)
+   <span class="k">FROM</span> order_items oi
+   <span class="k">JOIN</span> orders    o <span class="k">ON</span> oi.order_id   = o.order_id
+   <span class="k">JOIN</span> products  p <span class="k">ON</span> oi.product_id = p.product_id
+   <span class="k">JOIN</span> customers c <span class="k">ON</span> o.customer_id = c.customer_id) <span class="k">AS</span> after_joins;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT
+  (SELECT ROUND(SUM(quantity * unit_price * (1 - discount)), 2)
+   FROM order_items) AS base_total,
+  (SELECT ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2)
+   FROM order_items oi
+   JOIN orders    o ON oi.order_id   = o.order_id
+   JOIN products  p ON oi.product_id = p.product_id
+   JOIN customers c ON o.customer_id = c.customer_id) AS after_joins;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The two totals match, which proves the three lookups neither dropped nor duplicated order lines. If they differed,
+you would add the joins back one at a time to find the culprit.</p>
+<aside class="callout co-job"><p class="co-head"><span class="co-icon" aria-hidden="true">◆</span><span class="co-kind">On the job</span><span class="co-title">Say how you checked</span></p><p>When you send a number, add one line such as "Reconciled to the order_items total; 0 lines dropped by joins."
+Reviewers trust analysts who show their checks, and the habit catches your own mistakes first.</p>
+<p>[!dialect] Same pitfalls everywhere
+Fan-out is a property of the data, not of the database: PostgreSQL, SQL Server, MySQL and SQLite all return the
+inflated numbers without a warning. BI tools have the same problem; Power BI relationships and Looker "symmetric
+aggregates" exist largely to protect you from it.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="05-joins/07-join-pitfalls#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>True counts by segment</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each customer <code>segment</code>, return <code>orders</code> (number of distinct orders, any status) and <code>subscriptions</code>
+(number of distinct subscriptions), joining <code>customers</code> to both <code>orders</code> and <code>subscriptions</code>. One row per segment,
+sorted by <code>segment</code> A to Z.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: True counts by segment</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> c.segment,
+       <span class="f">COUNT</span>(o.order_id) <span class="k">AS</span> orders,
+       <span class="f">COUNT</span>(s.subscription_id) <span class="k">AS</span> subscriptions
+<span class="k">FROM</span> customers c
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders o <span class="k">ON</span> o.customer_id = c.customer_id
+<span class="k">LEFT</span> <span class="k">JOIN</span> subscriptions s <span class="k">ON</span> s.customer_id = c.customer_id
+<span class="k">GROUP</span> <span class="k">BY</span> c.segment
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT c.segment,
+       COUNT(o.order_id) AS orders,
+       COUNT(s.subscription_id) AS subscriptions
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.customer_id
+LEFT JOIN subscriptions s ON s.customer_id = c.customer_id
+GROUP BY c.segment</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>The double join fans out, so count distinct keys: <code>COUNT(DISTINCT o.order_id)</code> and <code>COUNT(DISTINCT s.subscription_id)</code>.
+Use LEFT JOINs so customers missing one side still count on the other.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> c.segment,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id) <span class="k">AS</span> orders,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> s.subscription_id) <span class="k">AS</span> subscriptions
+<span class="k">FROM</span> customers c
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders o <span class="k">ON</span> o.customer_id = c.customer_id
+<span class="k">LEFT</span> <span class="k">JOIN</span> subscriptions s <span class="k">ON</span> s.customer_id = c.customer_id
+<span class="k">GROUP</span> <span class="k">BY</span> c.segment
+<span class="k">ORDER</span> <span class="k">BY</span> c.segment;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Each order is repeated once per subscription of its customer and vice versa. Counting distinct keys removes the
+repeats. For sums you would pre-aggregate instead.</p></details><template class="sol-src">SELECT c.segment,
+       COUNT(DISTINCT o.order_id) AS orders,
+       COUNT(DISTINCT s.subscription_id) AS subscriptions
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.customer_id
+LEFT JOIN subscriptions s ON s.customer_id = c.customer_id
+GROUP BY c.segment
+ORDER BY c.segment;</template></section>
+<section class="ex" id="ex-2" data-ex="05-joins/07-join-pitfalls#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>2025 Product Revenue, budget versus actual</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For account <strong>4000</strong> (Product Revenue) in <strong>2025</strong>, return <code>cost_center</code>, <code>budget</code> (sum of <code>budget_amount</code>) and
+<code>actual</code> (sum of <code>gl_transactions.amount</code>), both rounded to 2 decimals. One row per cost center, sorted by
+<code>cost_center</code> A to Z. The budget must equal the sum in <code>budgets</code> alone.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: 2025 Product Revenue, budget versus actual</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> b.cost_center,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(b.budget_amount), <span class="m">2</span>) <span class="k">AS</span> budget,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(t.amount), <span class="m">2</span>) <span class="k">AS</span> actual
+<span class="k">FROM</span> budgets b
+<span class="k">JOIN</span> gl_transactions t
+  <span class="k">ON</span> t.account_id = b.account_id
+ <span class="k">AND</span> t.cost_center = b.cost_center
+ <span class="k">AND</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, t.txn_date) = b.budget_month
+<span class="k">WHERE</span> b.account_id = <span class="m">4000</span>
+  <span class="k">AND</span> b.budget_month <span class="k">LIKE</span> <span class="s">&#x27;2025-%&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> b.cost_center
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">SELECT b.cost_center,
+       ROUND(SUM(b.budget_amount), 2) AS budget,
+       ROUND(SUM(t.amount), 2) AS actual
+FROM budgets b
+JOIN gl_transactions t
+  ON t.account_id = b.account_id
+ AND t.cost_center = b.cost_center
+ AND strftime(&#x27;%Y-%m&#x27;, t.txn_date) = b.budget_month
+WHERE b.account_id = 4000
+  AND b.budget_month LIKE &#x27;2025-%&#x27;
+GROUP BY b.cost_center</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Aggregate each table to one row per cost center in its own derived table, then join the two summaries on
+<code>cost_center</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> b.cost_center,
+       <span class="f">ROUND</span>(b.budget, <span class="m">2</span>) <span class="k">AS</span> budget,
+       <span class="f">ROUND</span>(a.actual, <span class="m">2</span>) <span class="k">AS</span> actual
+<span class="k">FROM</span> (<span class="k">SELECT</span> cost_center, <span class="f">SUM</span>(budget_amount) <span class="k">AS</span> budget
+      <span class="k">FROM</span> budgets
+      <span class="k">WHERE</span> account_id = <span class="m">4000</span>
+        <span class="k">AND</span> budget_month <span class="k">LIKE</span> <span class="s">&#x27;2025-%&#x27;</span>
+      <span class="k">GROUP</span> <span class="k">BY</span> cost_center) b
+<span class="k">LEFT</span> <span class="k">JOIN</span> (<span class="k">SELECT</span> cost_center, <span class="f">SUM</span>(amount) <span class="k">AS</span> actual
+           <span class="k">FROM</span> gl_transactions
+           <span class="k">WHERE</span> account_id = <span class="m">4000</span>
+             <span class="k">AND</span> txn_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+             <span class="k">AND</span> txn_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+           <span class="k">GROUP</span> <span class="k">BY</span> cost_center) a
+  <span class="k">ON</span> a.cost_center = b.cost_center
+<span class="k">ORDER</span> <span class="k">BY</span> b.cost_center;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The starter repeats every monthly budget row once per posting, inflating the budget. Summarizing both sides to
+one row per cost center first makes the join one-to-one.</p></details><template class="sol-src">SELECT b.cost_center,
+       ROUND(b.budget, 2) AS budget,
+       ROUND(a.actual, 2) AS actual
+FROM (SELECT cost_center, SUM(budget_amount) AS budget
+      FROM budgets
+      WHERE account_id = 4000
+        AND budget_month LIKE &#x27;2025-%&#x27;
+      GROUP BY cost_center) b
+LEFT JOIN (SELECT cost_center, SUM(amount) AS actual
+           FROM gl_transactions
+           WHERE account_id = 4000
+             AND txn_date &gt;= &#x27;2025-01-01&#x27;
+             AND txn_date &lt;  &#x27;2026-01-01&#x27;
+           GROUP BY cost_center) a
+  ON a.cost_center = b.cost_center
+ORDER BY b.cost_center;</template></section>
+<section class="ex" id="ex-3" data-ex="05-joins/07-join-pitfalls#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Salary at hire versus today</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For employees in department <strong>9</strong> (Data &amp; Analytics), return <code>employee_id</code>, <code>first_name</code>, <code>hire_salary</code> (the
+<code>salary_history.salary</code> on the row whose <code>effective_date</code> equals the employee's <code>hire_date</code>) and
+<code>current_salary</code> (<code>employees.salary</code>). One row per employee.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Salary at hire versus today</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> e.employee_id, e.first_name, h.salary <span class="k">AS</span> hire_salary, e.salary <span class="k">AS</span> current_salary
+<span class="k">FROM</span> employees e
+<span class="k">JOIN</span> salary_history h <span class="k">ON</span> h.employee_id = e.employee_id
+<span class="k">WHERE</span> e.department_id = <span class="m">9</span>
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT e.employee_id, e.first_name, h.salary AS hire_salary, e.salary AS current_salary
+FROM employees e
+JOIN salary_history h ON h.employee_id = e.employee_id
+WHERE e.department_id = 9</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>salary_history</code> has several rows per employee. Add <code>h.effective_date = e.hire_date</code> to the join condition so
+exactly one row matches.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> e.employee_id,
+       e.first_name,
+       h.salary <span class="k">AS</span> hire_salary,
+       e.salary <span class="k">AS</span> current_salary
+<span class="k">FROM</span> employees e
+<span class="k">JOIN</span> salary_history h
+  <span class="k">ON</span> h.employee_id    = e.employee_id
+ <span class="k">AND</span> h.effective_date = e.hire_date
+<span class="k">WHERE</span> e.department_id = <span class="m">9</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>(employee_id, effective_date)</code> is the key of <code>salary_history</code>, so joining on both columns returns one row per
+employee. The starter returns one row per salary change.</p></details><template class="sol-src">SELECT e.employee_id,
+       e.first_name,
+       h.salary AS hire_salary,
+       e.salary AS current_salary
+FROM employees e
+JOIN salary_history h
+  ON h.employee_id    = e.employee_id
+ AND h.effective_date = e.hire_date
+WHERE e.department_id = 9;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="05-joins/07-join-pitfalls#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>You join <code>customers</code> to <code>orders</code> and to <code>subscriptions</code> and compute <code>SUM(s.monthly_fee)</code> per customer. A customer has 4 orders and 1 subscription at ₹399. What does the query report for them?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>399</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>1,596</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>0</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>2,000</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The subscription row is repeated once per order: 4 x 399 = 1,596. Pre-aggregate subscriptions per customer before joining, or do not join orders at all for this metric.</p></div></div>
+<div class="chk" data-chk="05-joins/07-join-pitfalls#c2" data-a="2"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Which check best proves that joining three lookup tables onto <code>order_items</code> did not drop or duplicate lines?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>The query runs without an error</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>The result has no NULLs</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>The revenue total after the joins equals the total from <code>order_items</code> alone</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>Adding <code>SELECT DISTINCT</code> does not change the row count</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">A control total compares the same measure before and after. Errors and NULLs say nothing about multiplied rows.</p></div></div>
+<div class="chk" data-chk="05-joins/07-join-pitfalls#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span><code>budgets</code> is one row per month, account and cost center. <code>gl_transactions</code> is one row per posting. What is the safest way to compare them?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>Join on account only, then sum both columns</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Join on month, account and cost center, then sum both columns</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Aggregate transactions to month, account and cost center first, then join</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>Use <code>SUM(DISTINCT budget_amount)</code> after joining</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Joining at different grains repeats each budget row per posting. Bring the finer table up to the coarser grain first; <code>SUM(DISTINCT)</code> would also merge different budget lines that happen to share an amount.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Know the grain of every table, and ask what one row represents after each join.</li>
+<li>Two one-to-many children joined to the same parent multiply each other; pre-aggregate each child first.</li>
+<li><code>COUNT(DISTINCT)</code> can fix counts; nothing fixes sums except joining at the right grain.</li>
+<li>Prove lookup keys are unique and reconcile a control total before reporting.</li>
+</ul><div class="lesson-done" data-lesson="05-joins/07-join-pitfalls" data-review="Joining a parent to two one-to-many children multiplies rows (fan-out); aggregate each child to the parent&#x27;s grain first, and verify every join with row counts and a control total."><p class="ld-review"><strong>Key idea:</strong> Joining a parent to two one-to-many children multiplies rows (fan-out); aggregate each child to the parent's grain first, and verify every join with row counts and a control total.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/05-joins/06-cross-joins.html"><span>Previous</span>CROSS JOIN and generating combinations</a><a class="pg-next" href="../../course/05-joins/quiz.html"><span>Next</span>Module quiz: Joining tables</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

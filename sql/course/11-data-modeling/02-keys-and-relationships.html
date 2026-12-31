@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keys, relationships and ER diagrams | SQL for Data Analysts</title>
+<meta name="description" content="Keys, relationships and ER diagrams: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Before you join two tables at work, you need to know which columns uniquely identify a row and whether the relationship is one-to-one, one-to-many or many-to-many, or your t">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/11-data-modeling/02-keys-and-relationships.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Keys, relationships and ER diagrams | SQL for Data Analysts">
+<meta property="og:description" content="Keys, relationships and ER diagrams: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Before you join two tables at work, you need to know which columns uniquely identify a row and whether the relationship is one-to-one, one-to-many or many-to-many, or your t">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/11-data-modeling/02-keys-and-relationships.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/11-data-modeling/index.html">11 Data modeling</a></li><li aria-current="page">Keys, relationships and ER diagrams</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 11</span><span class="ln-title">Data modeling</span></summary><ol><li><a href="../../course/11-data-modeling/01-normalization.html" data-lesson="11-data-modeling/01-normalization"><span class="ls-n">1</span><span class="ls-t">Normalization (1NF to 3NF)</span></a></li><li><a href="../../course/11-data-modeling/02-keys-and-relationships.html" aria-current="page" data-lesson="11-data-modeling/02-keys-and-relationships"><span class="ls-n">2</span><span class="ls-t">Keys, relationships and ER diagrams</span></a></li><li><a href="../../course/11-data-modeling/03-star-schema.html" data-lesson="11-data-modeling/03-star-schema"><span class="ls-n">3</span><span class="ls-t">Star schema, facts and dimensions</span></a></li><li><a href="../../course/11-data-modeling/04-grain.html" data-lesson="11-data-modeling/04-grain"><span class="ls-n">4</span><span class="ls-t">Grain, and why it matters</span></a></li><li><a href="../../course/11-data-modeling/05-slowly-changing-dimensions.html" data-lesson="11-data-modeling/05-slowly-changing-dimensions"><span class="ls-n">5</span><span class="ls-t">Slowly changing dimensions</span></a></li><li><a href="../../course/11-data-modeling/quiz.html" class="ls-quiz" data-quiz="11-data-modeling"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="11-data-modeling/02-keys-and-relationships"><header class="lesson-head"><p class="kicker">Module 11 · Lesson 2 of 5 · 35 min</p><h1>Keys, relationships and ER diagrams</h1><p class="job"><span class="job-label">On the job</span> Before you join two tables at work, you need to know which columns uniquely identify a row and whether the relationship is one-to-one, one-to-many or many-to-many, or your totals will be wrong.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Distinguish primary, natural, surrogate, composite and foreign keys</li><li>Verify that a candidate key is unique and that foreign keys have no orphans</li><li>Identify one-to-one, one-to-many and many-to-many relationships and their optionality</li><li>Read and sketch a text ER diagram for a set of tables</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>You join <code>orders</code> to <code>subscriptions</code> on <code>customer_id</code> to see whether members order more, and the order count jumps
+from 1,078 to 1,276. Nothing is wrong with the data; the join is wrong, because a customer can have more than one
+subscription. Knowing the <strong>keys</strong> of each table and the <strong>cardinality</strong> of each relationship tells you, before
+you run anything, whether a join keeps, multiplies or loses rows.</p>
+<h2 id="primary-keys">Primary keys</h2>
+<p>A <strong>primary key</strong> is a column, or set of columns, whose value is unique for every row and never NULL. It is the
+table's answer to "which row?". In the Brightcart schema, <code>orders.order_id</code>, <code>customers.customer_id</code> and
+<code>products.product_id</code> are primary keys.</p>
+<p>Never assume a column is unique because of its name. Check it:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Is order_id unique in orders? Is customer_id?</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Is order_id unique in orders? Is customer_id?</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*)                    <span class="k">AS</span> order_rows,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> order_id)    <span class="k">AS</span> distinct_order_ids,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id) <span class="k">AS</span> distinct_customer_ids
+<span class="k">FROM</span> orders;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT COUNT(*)                    AS order_rows,
+       COUNT(DISTINCT order_id)    AS distinct_order_ids,
+       COUNT(DISTINCT customer_id) AS distinct_customer_ids
+FROM orders;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>order_id</code> has one value per row, so it can be the key. <code>customer_id</code> repeats, because a customer places many
+orders. To see the offending values themselves, group and keep counts above 1:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Values that repeat</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Values that repeat</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt; <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> orders <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT customer_id, COUNT(*) AS orders
+FROM orders
+GROUP BY customer_id
+HAVING COUNT(*) &gt; 1
+ORDER BY orders DESC
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="natural-keys-vs-surrogate-keys">Natural keys vs surrogate keys</h2>
+<p>A <strong>natural key</strong> is a real-world attribute that identifies something: an email address, a PAN number, a product
+SKU. A <strong>surrogate key</strong> is an artificial identifier with no business meaning, usually an auto-incrementing
+integer such as <code>customer_id</code>.</p>
+<p>Email looks like a natural key for customers. Check whether it qualifies:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Could email be the customer key?</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Could email be the customer key?</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*)              <span class="k">AS</span> customers,
+       <span class="f">COUNT</span>(email)          <span class="k">AS</span> with_email,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> email) <span class="k">AS</span> distinct_emails
+<span class="k">FROM</span> customers;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT COUNT(*)              AS customers,
+       COUNT(email)          AS with_email,
+       COUNT(DISTINCT email) AS distinct_emails
+FROM customers;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>26 customers have no email, and a primary key cannot be NULL. Emails also change, and every table that refers to
+the old value would need updating. That is why most systems use surrogate keys for joins and keep natural keys as
+ordinary columns, often with a <code>UNIQUE</code> constraint.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Natural key</th>
+<th>Surrogate key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Example</td>
+<td>email, SKU, PAN</td>
+<td><code>customer_id</code> 1, 2, 3</td>
+</tr>
+<tr>
+<td>Meaning</td>
+<td>Business meaning</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Can change</td>
+<td>Yes (people change emails)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Can be missing</td>
+<td>Sometimes</td>
+<td>Never</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>Matching records across systems</td>
+<td>Joins inside a database</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="composite-keys">Composite keys</h2>
+<p>Sometimes no single column is unique, but a combination is. That is a <strong>composite key</strong>. <code>salary_history</code> has one
+row per employee per salary change, so neither <code>employee_id</code> nor <code>effective_date</code> alone identifies a row, but the
+pair does.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Checking a composite key</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Checking a composite key</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> <span class="k">rows</span>,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> employee_id) <span class="k">AS</span> distinct_employees,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> effective_date) <span class="k">AS</span> distinct_dates,
+       (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> (<span class="k">SELECT</span> <span class="k">DISTINCT</span> employee_id, effective_date <span class="k">FROM</span> salary_history)) <span class="k">AS</span> distinct_pairs
+<span class="k">FROM</span> salary_history;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT COUNT(*) AS rows,
+       COUNT(DISTINCT employee_id) AS distinct_employees,
+       COUNT(DISTINCT effective_date) AS distinct_dates,
+       (SELECT COUNT(*) FROM (SELECT DISTINCT employee_id, effective_date FROM salary_history)) AS distinct_pairs
+FROM salary_history;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>787 rows and 787 distinct pairs: the pair is unique. <code>app_logins</code> (<code>customer_id</code>, <code>login_date</code>) and <code>budgets</code>
+(<code>budget_month</code>, <code>account_id</code>, <code>cost_center</code>) are also keyed by combinations. When you join to a table with a
+composite key, join on <strong>all</strong> its columns, or one row on your side matches several on theirs.</p>
+<p>Keys are declared when a table is created, and the database then rejects duplicates:</p>
+<figure class="sql-run expect-error" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A duplicate primary key is rejected</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: A duplicate primary key is rejected</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> plan_prices (
+  <span class="k">plan</span>       <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  valid_from <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  monthly_fee <span class="k">REAL</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  <span class="k">PRIMARY</span> <span class="k">KEY</span> (<span class="k">plan</span>, valid_from)
+);
+<span class="k">INSERT</span> <span class="k">INTO</span> plan_prices <span class="k">VALUES</span> (<span class="s">&#x27;Basic&#x27;</span>, <span class="s">&#x27;2024-01-01&#x27;</span>, <span class="m">199</span>);
+<span class="k">INSERT</span> <span class="k">INTO</span> plan_prices <span class="k">VALUES</span> (<span class="s">&#x27;Basic&#x27;</span>, <span class="s">&#x27;2024-01-01&#x27;</span>, <span class="m">249</span>);
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">CREATE TABLE plan_prices (
+  plan       TEXT NOT NULL,
+  valid_from TEXT NOT NULL,
+  monthly_fee REAL NOT NULL,
+  PRIMARY KEY (plan, valid_from)
+);
+INSERT INTO plan_prices VALUES (&#x27;Basic&#x27;, &#x27;2024-01-01&#x27;, 199);
+INSERT INTO plan_prices VALUES (&#x27;Basic&#x27;, &#x27;2024-01-01&#x27;, 249);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The second insert fails with a <code>UNIQUE constraint failed</code> error, because the pair already exists.</p>
+<h2 id="foreign-keys-and-orphans">Foreign keys and orphans</h2>
+<p>A <strong>foreign key</strong> is a column that refers to another table's primary key: <code>orders.customer_id</code> refers to
+<code>customers.customer_id</code>. Every non-NULL value should exist in the referenced table. A value that does not is an
+<strong>orphan</strong>, and an inner join silently drops it. Check with an anti join:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Order lines whose product does not exist</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Order lines whose product does not exist</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> orphan_lines
+<span class="k">FROM</span> order_items <span class="k">AS</span> oi
+<span class="k">LEFT</span> <span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.product_id = oi.product_id
+<span class="k">WHERE</span> p.product_id <span class="k">IS</span> <span class="k">NULL</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT COUNT(*) AS orphan_lines
+FROM order_items AS oi
+LEFT JOIN products AS p ON p.product_id = oi.product_id
+WHERE p.product_id IS NULL;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Zero is the answer you want. Many analytics warehouses do not enforce foreign keys (and SQLite only enforces them
+after <code>PRAGMA foreign_keys = ON</code>), so orphan checks are part of routine data-quality work.</p>
+<h2 id="cardinality-how-many-on-each-side">Cardinality: how many on each side</h2>
+<p><strong>Cardinality</strong> describes how many rows on one side of a relationship can match a row on the other side.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Relationship</th>
+<th>Meaning</th>
+<th>Brightcart example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One-to-one (1:1)</td>
+<td>each row matches at most one row on the other side</td>
+<td>a store and its manager (<code>stores.manager_employee_id</code>)</td>
+</tr>
+<tr>
+<td>One-to-many (1:N)</td>
+<td>one row matches many rows on the other side</td>
+<td>a customer and their orders</td>
+</tr>
+<tr>
+<td>Many-to-many (M:N)</td>
+<td>many match many, through a bridge table</td>
+<td>orders and products, through <code>order_items</code></td>
+</tr>
+<tr>
+<td>Self-referencing</td>
+<td>a table refers to itself</td>
+<td><code>employees.manager_id</code>, <code>customers.referred_by</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Relationships also have <strong>optionality</strong>: whether a match is required. Every order must have a customer, but a
+customer may have no orders, and an order has a <code>store_id</code> only when <code>channel = 'Store'</code>. Optionality decides
+whether you need an inner or a left join.</p>
+<p>Measure cardinality instead of guessing:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">How many on each side?</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: How many on each side?</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> (<span class="k">SELECT</span> <span class="f">MAX</span>(n) <span class="k">FROM</span> (<span class="k">SELECT</span> customer_id, <span class="f">COUNT</span>(*) <span class="k">AS</span> n <span class="k">FROM</span> orders <span class="k">GROUP</span> <span class="k">BY</span> customer_id)) <span class="k">AS</span> max_orders_per_customer,
+       (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> customers c
+         <span class="k">WHERE</span> <span class="k">NOT</span> <span class="k">EXISTS</span> (<span class="k">SELECT</span> <span class="m">1</span> <span class="k">FROM</span> orders o <span class="k">WHERE</span> o.customer_id = c.customer_id)) <span class="k">AS</span> customers_without_orders,
+       (<span class="k">SELECT</span> <span class="f">MAX</span>(n) <span class="k">FROM</span> (<span class="k">SELECT</span> order_id, <span class="f">COUNT</span>(*) <span class="k">AS</span> n <span class="k">FROM</span> order_items <span class="k">GROUP</span> <span class="k">BY</span> order_id)) <span class="k">AS</span> max_lines_per_order,
+       (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) - <span class="f">COUNT</span>(<span class="k">DISTINCT</span> manager_employee_id) <span class="k">FROM</span> stores) <span class="k">AS</span> managers_with_two_stores;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT (SELECT MAX(n) FROM (SELECT customer_id, COUNT(*) AS n FROM orders GROUP BY customer_id)) AS max_orders_per_customer,
+       (SELECT COUNT(*) FROM customers c
+         WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id)) AS customers_without_orders,
+       (SELECT MAX(n) FROM (SELECT order_id, COUNT(*) AS n FROM order_items GROUP BY order_id)) AS max_lines_per_order,
+       (SELECT COUNT(*) - COUNT(DISTINCT manager_employee_id) FROM stores) AS managers_with_two_stores;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>One customer has many orders (1:N), 66 customers have none (optional on the order side), an order has up to four
+lines, and no employee manages two stores (1:1 in the current data).</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Joining to the many side and summing the one side</span></p><p><code>orders</code> joined to <code>subscriptions</code> on <code>customer_id</code> repeats each order once per subscription the customer has
+held. Summing order revenue or counting orders over that join double counts. Before joining, ask "can this key
+match more than one row over there?" If yes, aggregate the many side to one row per key first, or use <code>EXISTS</code>.</p></aside>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Fan-out from a one-to-many join</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: Fan-out from a one-to-many join</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*)                   <span class="k">AS</span> joined_rows,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id) <span class="k">AS</span> distinct_orders
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> subscriptions <span class="k">AS</span> s <span class="k">ON</span> s.customer_id = o.customer_id;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT COUNT(*)                   AS joined_rows,
+       COUNT(DISTINCT o.order_id) AS distinct_orders
+FROM orders AS o
+JOIN subscriptions AS s ON s.customer_id = o.customer_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="er-diagrams">ER diagrams</h2>
+<p>An <strong>entity-relationship (ER) diagram</strong> draws tables as boxes and relationships as lines, with symbols for
+cardinality. Diagramming tools draw "crow's foot" notation; in documentation and README files, a text version such
+as the Mermaid <code>erDiagram</code> syntax is common because it lives in version control.</p>
+<figure class="code"><figcaption><span class="lang">Text</span><button type="button" class="btn-copy" aria-label="Copy Text code">Copy</button></figcaption><pre tabindex="0"><code>erDiagram
+    CUSTOMERS  ||--o{ ORDERS        : places
+    ORDERS     ||--|{ ORDER_ITEMS   : contains
+    PRODUCTS   ||--o{ ORDER_ITEMS   : &quot;appears in&quot;
+    STORES     |o--o{ ORDERS        : &quot;takes (store orders only)&quot;
+    EMPLOYEES  |o--o| STORES        : manages
+    CUSTOMERS  ||--o{ SUBSCRIPTIONS : holds
+    EMPLOYEES  |o--o{ EMPLOYEES     : &quot;manages (manager_id)&quot;</code></pre></figure>
+<p>The symbol at each end of a line says how many rows can sit on that end: <code>||</code> exactly one, <code>|o</code> zero or one,
+<code>|{</code> one or more, <code>o{</code> zero or more.</p>
+<p>Read each line from left to right: "one customer places zero or more orders; one order contains one or more order
+lines". <code>ORDER_ITEMS</code> sits between <code>ORDERS</code> and <code>PRODUCTS</code> and turns their many-to-many relationship into two
+one-to-many relationships; that is what a bridge (junction) table does.</p>
+<aside class="callout co-job"><p class="co-head"><span class="co-icon" aria-hidden="true">◆</span><span class="co-kind">On the job</span><span class="co-title">The first hour with a new database</span></p><p>On a new job or project, sketch this diagram first: list each table's key, then each foreign key and its
+cardinality, verified with the queries in this lesson. It prevents most join mistakes before they happen, and it
+is the documentation your next teammate will thank you for.</p>
+<p>[!dialect] Declaring surrogate keys
+Each database has its own way to generate surrogate keys automatically.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> customers (
+  customer_id <span class="k">INTEGER</span> GENERATED ALWAYS <span class="k">AS</span> <span class="k">IDENTITY</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  email       <span class="k">TEXT</span> <span class="k">UNIQUE</span>
+);</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> customers (
+  customer_id <span class="k">INT</span> <span class="k">IDENTITY</span>(<span class="m">1</span>,<span class="m">1</span>) <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  email       <span class="f">NVARCHAR</span>(<span class="m">255</span>) <span class="k">UNIQUE</span>
+);</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> customers (
+  customer_id <span class="k">INT</span> AUTO_INCREMENT <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  email       <span class="k">VARCHAR</span>(<span class="m">255</span>) <span class="k">UNIQUE</span>
+);</code></pre></figure>
+<p>In SQLite, a column declared <code>INTEGER PRIMARY KEY</code> becomes an alias for the internal row id and is filled in
+automatically.</p>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="11-data-modeling/02-keys-and-relationships#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Verify the budgets key</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Check that <code>(budget_month, account_id, cost_center)</code> uniquely identifies rows in <code>budgets</code>. Return one row with
+<code>total_rows</code> (rows in the table) and <code>distinct_keys</code> (number of distinct combinations of the three columns).</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Verify the budgets key</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> total_rows,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> budget_month) <span class="k">AS</span> distinct_keys
+<span class="k">FROM</span> budgets;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT COUNT(*) AS total_rows,
+       COUNT(DISTINCT budget_month) AS distinct_keys
+FROM budgets;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Count the distinct combinations with a subquery: <code>SELECT COUNT(*) FROM (SELECT DISTINCT budget_month, account_id,
+cost_center FROM budgets)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> total_rows,
+       (<span class="k">SELECT</span> <span class="f">COUNT</span>(*)
+        <span class="k">FROM</span> (<span class="k">SELECT</span> <span class="k">DISTINCT</span> budget_month, account_id, cost_center <span class="k">FROM</span> budgets)) <span class="k">AS</span> distinct_keys
+<span class="k">FROM</span> budgets;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Both numbers are 960, so the three columns together form a valid composite key. The starter counts distinct months
+only, which proves nothing about the combination.</p></details><template class="sol-src">SELECT COUNT(*) AS total_rows,
+       (SELECT COUNT(*)
+        FROM (SELECT DISTINCT budget_month, account_id, cost_center FROM budgets)) AS distinct_keys
+FROM budgets;</template></section>
+<section class="ex" id="ex-2" data-ex="11-data-modeling/02-keys-and-relationships#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Optional side of customers and orders</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each customer <code>segment</code>, return <code>customers</code> (customers in the segment), <code>with_orders</code> (customers with at least
+one order of any status) and <code>without_orders</code>. One row per segment, sorted by <code>segment</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Optional side of customers and orders</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>LEFT JOIN <code>customers</code> to <code>orders</code>, then use <code>COUNT(DISTINCT c.customer_id)</code> and <code>COUNT(DISTINCT o.customer_id)</code>.
+The second ignores the NULLs produced for customers without orders.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> c.segment,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> c.customer_id) <span class="k">AS</span> customers,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.customer_id) <span class="k">AS</span> with_orders,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> c.customer_id) - <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.customer_id) <span class="k">AS</span> without_orders
+<span class="k">FROM</span> customers <span class="k">AS</span> c
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.customer_id = c.customer_id
+<span class="k">GROUP</span> <span class="k">BY</span> c.segment
+<span class="k">ORDER</span> <span class="k">BY</span> c.segment;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The LEFT JOIN keeps customers on the optional side of the relationship. <code>COUNT(*)</code> would count joined rows (one per
+order), which is the fan-out the lesson warns about.</p></details><template class="sol-src">SELECT c.segment,
+       COUNT(DISTINCT c.customer_id) AS customers,
+       COUNT(DISTINCT o.customer_id) AS with_orders,
+       COUNT(DISTINCT c.customer_id) - COUNT(DISTINCT o.customer_id) AS without_orders
+FROM customers AS c
+LEFT JOIN orders AS o ON o.customer_id = c.customer_id
+GROUP BY c.segment
+ORDER BY c.segment;</template></section>
+<section class="ex" id="ex-3" data-ex="11-data-modeling/02-keys-and-relationships#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Orders by membership without fan-out</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Split orders into those placed by customers who have <strong>ever held a subscription</strong> and those who have not. Return
+<code>is_member_customer</code> (1 or 0) and <code>orders</code> (number of orders, each counted once). One row per group, sorted by
+<code>is_member_customer</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Orders by membership without fan-out</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="m">1</span> <span class="k">AS</span> is_member_customer, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> subscriptions <span class="k">AS</span> s <span class="k">ON</span> s.customer_id = o.customer_id;
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT 1 AS is_member_customer, COUNT(*) AS orders
+FROM orders AS o
+JOIN subscriptions AS s ON s.customer_id = o.customer_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use <code>CASE WHEN EXISTS (SELECT 1 FROM subscriptions s WHERE s.customer_id = o.customer_id) THEN 1 ELSE 0 END</code>, so
+each order is evaluated once instead of being joined to every subscription.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="k">CASE</span> <span class="k">WHEN</span> <span class="k">EXISTS</span> (<span class="k">SELECT</span> <span class="m">1</span> <span class="k">FROM</span> subscriptions <span class="k">AS</span> s <span class="k">WHERE</span> s.customer_id = o.customer_id)
+            <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> is_member_customer,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">GROUP</span> <span class="k">BY</span> is_member_customer
+<span class="k">ORDER</span> <span class="k">BY</span> is_member_customer;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The starter counts 1,276 joined rows for members. EXISTS asks a yes/no question per order, so members have 1,078
+orders and the two groups add up to the 2,957 orders in the table.</p></details><template class="sol-src">SELECT CASE WHEN EXISTS (SELECT 1 FROM subscriptions AS s WHERE s.customer_id = o.customer_id)
+            THEN 1 ELSE 0 END AS is_member_customer,
+       COUNT(*) AS orders
+FROM orders AS o
+GROUP BY is_member_customer
+ORDER BY is_member_customer;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="11-data-modeling/02-keys-and-relationships#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Why is <code>customer_id</code> a better primary key for <code>customers</code> than <code>email</code>?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>Integers are always faster to type</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>Emails can be missing or change, while a surrogate key is always present and stable</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>Emails cannot be compared with <code>=</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>A primary key must be a number</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">A primary key must be unique, never NULL, and ideally never change. 26 customers have no email, and people do change addresses. Keys can be text in principle; stability is the issue.</p></div></div>
+<div class="chk" data-chk="11-data-modeling/02-keys-and-relationships#c2" data-a="2"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><code>app_logins</code> has the composite key <code>(customer_id, login_date)</code>. You join it to another table on <code>customer_id</code> only. What happens?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>The database raises an error</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>Each row matches exactly one login</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>Each row matches every login day of that customer, multiplying rows</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>Only the first login of each customer is used</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Joining on part of a composite key matches many rows. That is fine if you intend it, but any sum on the other table's side is now repeated once per login day.</p></div></div>
+<div class="chk" data-chk="11-data-modeling/02-keys-and-relationships#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Orders and products have a many-to-many relationship. How is it stored?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>A comma-separated list of product ids in <code>orders</code></span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>A comma-separated list of order ids in <code>products</code></span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>A bridge table, <code>order_items</code>, with one row per order and product, turning M:N into two 1:N relationships</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>It cannot be stored in a relational database</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Bridge (junction) tables are the standard way to store many-to-many relationships. Lists in a cell break first normal form.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>A primary key is unique and never NULL; verify it with <code>COUNT(*)</code> vs <code>COUNT(DISTINCT ...)</code>.</li>
+<li>Surrogate keys are stable join keys; natural keys identify things in the real world and stay as columns.</li>
+<li>Join on all columns of a composite key, and check foreign keys for orphans with an anti join.</li>
+<li>Know each relationship's cardinality and optionality before joining; aggregate or use EXISTS to avoid fan-out.</li>
+</ul><div class="lesson-done" data-lesson="11-data-modeling/02-keys-and-relationships" data-review="A key uniquely identifies a row; check it with GROUP BY ... HAVING COUNT(*) &amp;gt; 1, and know each relationship&#x27;s cardinality before joining, because joining to the &quot;many&quot; side multiplies rows."><p class="ld-review"><strong>Key idea:</strong> A key uniquely identifies a row; check it with GROUP BY ... HAVING COUNT(*) &gt; 1, and know each relationship's cardinality before joining, because joining to the "many" side multiplies rows.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/11-data-modeling/01-normalization.html"><span>Previous</span>Normalization (1NF to 3NF)</a><a class="pg-next" href="../../course/11-data-modeling/03-star-schema.html"><span>Next</span>Star schema, facts and dimensions</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

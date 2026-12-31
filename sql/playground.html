@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-root="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL playground | SQL for Data Analysts</title>
+<meta name="description" content="Run any SQL query in your browser on the Brightcart practice database: sales, HR, web events, subscriptions and finance.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/playground.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SQL playground | SQL for Data Analysts">
+<meta property="og:description" content="Run any SQL query in your browser on the Brightcart practice database: sales, HR, web events, subscriptions and finance.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/playground.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../index.html">Learning path</a></li><li><a href="../sql/index.html" aria-current="page">SQL</a></li><li><a href="../powerbi/index.html">Power BI</a></li><li><a href="../glossary.html">Glossary</a></li><li><a href="../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="index.html">SQL track</a><ul><li><a href="course/index.html">Course</a></li><li><a href="projects/index.html">Case studies</a></li><li><a href="interview/index.html">Interview prep</a></li><li><a href="reference/index.html">Reference</a></li><li><a href="playground.html" aria-current="page">Playground</a></li><li><a href="exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+
+<div class="wrap"><header class="page-head"><h1>SQL playground</h1><p class="lede">A free editor on the full Brightcart database. Unlike lesson editors, changes you make here (new tables, updates) persist until you press Reset database or reload the page.</p></header><div class="pg-grid"><aside class="pg-tables" aria-label="Tables"><h2>Tables</h2><p>Select a table to preview it.</p><ul class="chip-list"><li><button type="button" class="chip" data-insert="SELECT * FROM products LIMIT 20;">products</button></li><li><button type="button" class="chip" data-insert="SELECT * FROM customers LIMIT 20;">customers</button></li><li><button type="button" class="chip" data-insert="SELECT * FROM departments LIMIT 20;">departments</button></li><li><button type="button" class="chip" data-insert="SELECT * FROM employees LIMIT 20;">employees</button></li><li><button type="button" class="chip" data-insert="SELECT * FROM salary_history LIMIT 20;">salary_history</button></li><li><button type="button" class="chip" data-insert="SELECT * FROM stores LIMIT 20;">stores</button></li><li><button type="button" class="chip" data-insert="SELECT * FROM orders LIMIT 20;">orders</button></li><li><button type="button" class="chip" data-insert="SELECT * FROM order_items LIMIT 20;">order_items</button></li><li><button type="button" class="chip" data-insert="SELECT * FROM returns LIMIT 20;">returns</button></li><li><button type="button" class="chip" data-insert="SELECT * FROM web_events LIMIT 20;">web_events</button></li><li><button type="button" class="chip" data-insert="SELECT * FROM subscriptions LIMIT 20;">subscriptions</button></li><li><button type="button" class="chip" data-insert="SELECT * FROM app_logins LIMIT 20;">app_logins</button></li><li><button type="button" class="chip" data-insert="SELECT * FROM gl_accounts LIMIT 20;">gl_accounts</button></li><li><button type="button" class="chip" data-insert="SELECT * FROM gl_transactions LIMIT 20;">gl_transactions</button></li><li><button type="button" class="chip" data-insert="SELECT * FROM budgets LIMIT 20;">budgets</button></li><li><button type="button" class="chip" data-insert="SELECT * FROM raw_leads LIMIT 20;">raw_leads</button></li></ul><p><a href="reference/datasets.html">Full schema</a></p></aside><figure class="sql-run pg-editor" data-kind="playground"><figcaption><span class="lang">SQL</span><span class="cap">Playground</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL playground editor</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write any SQLite query. Ctrl+Enter (Cmd+Enter on Mac) runs it.</span>
+<span class="k">SELECT</span> category, <span class="f">COUNT</span>(*) <span class="k">AS</span> products, <span class="f">ROUND</span>(<span class="f">AVG</span>(unit_price)) <span class="k">AS</span> avg_price
+<span class="k">FROM</span> products
+<span class="k">GROUP</span> <span class="k">BY</span> category
+<span class="k">ORDER</span> <span class="k">BY</span> products <span class="k">DESC</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">-- Write any SQLite query. Ctrl+Enter (Cmd+Enter on Mac) runs it.
+SELECT category, COUNT(*) AS products, ROUND(AVG(unit_price)) AS avg_price
+FROM products
+GROUP BY category
+ORDER BY products DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset-db">Reset database</button><button type="button" class="btn btn-quiet" data-act="csv">Download result as CSV</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure></div></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="assets/js/app.js?v=1" defer></script><script src="assets/js/sqlcheck.js?v=1" defer></script><script src="assets/js/sqlrunner.js?v=1" defer></script>
+</body>
+</html>

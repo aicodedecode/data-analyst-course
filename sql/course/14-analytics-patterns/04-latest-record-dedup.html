@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latest record per key | SQL for Data Analysts</title>
+<meta name="description" content="Latest record per key: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. History tables (salary changes, subscription periods, price changes, CRM updates) are everywhere, and &quot;the current value per employee, customer or product&quot; is one of the first things you ">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/14-analytics-patterns/04-latest-record-dedup.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Latest record per key | SQL for Data Analysts">
+<meta property="og:description" content="Latest record per key: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. History tables (salary changes, subscription periods, price changes, CRM updates) are everywhere, and &quot;the current value per employee, customer or product&quot; is one of the first things you ">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/14-analytics-patterns/04-latest-record-dedup.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/14-analytics-patterns/index.html">14 Analytics patterns</a></li><li aria-current="page">Latest record per key</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 14</span><span class="ln-title">Analytics patterns</span></summary><ol><li><a href="../../course/14-analytics-patterns/01-top-n-per-group.html" data-lesson="14-analytics-patterns/01-top-n-per-group"><span class="ls-n">1</span><span class="ls-t">Top N per group</span></a></li><li><a href="../../course/14-analytics-patterns/02-gaps-and-islands.html" data-lesson="14-analytics-patterns/02-gaps-and-islands"><span class="ls-n">2</span><span class="ls-t">Gaps and islands</span></a></li><li><a href="../../course/14-analytics-patterns/03-pivot-unpivot.html" data-lesson="14-analytics-patterns/03-pivot-unpivot"><span class="ls-n">3</span><span class="ls-t">Pivoting and unpivoting</span></a></li><li><a href="../../course/14-analytics-patterns/04-latest-record-dedup.html" aria-current="page" data-lesson="14-analytics-patterns/04-latest-record-dedup"><span class="ls-n">4</span><span class="ls-t">Latest record per key</span></a></li><li><a href="../../course/14-analytics-patterns/05-share-and-growth.html" data-lesson="14-analytics-patterns/05-share-and-growth"><span class="ls-n">5</span><span class="ls-t">Market share, YoY and contribution</span></a></li><li><a href="../../course/14-analytics-patterns/06-pareto-and-rfm.html" data-lesson="14-analytics-patterns/06-pareto-and-rfm"><span class="ls-n">6</span><span class="ls-t">Pareto (ABC) and RFM segmentation</span></a></li><li><a href="../../course/14-analytics-patterns/07-medians-and-percentiles.html" data-lesson="14-analytics-patterns/07-medians-and-percentiles"><span class="ls-n">7</span><span class="ls-t">Medians and percentiles without built-ins</span></a></li><li><a href="../../course/14-analytics-patterns/quiz.html" class="ls-quiz" data-quiz="14-analytics-patterns"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="14-analytics-patterns/04-latest-record-dedup"><header class="lesson-head"><p class="kicker">Module 14 · Lesson 4 of 7 · 35 min</p><h1>Latest record per key</h1><p class="job"><span class="job-label">On the job</span> History tables (salary changes, subscription periods, price changes, CRM updates) are everywhere, and "the current value per employee, customer or product" is one of the first things you will be asked to pull from them.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Return the latest row per key with ROW_NUMBER ordered descending</li><li>Write the MAX-and-join and correlated-subquery alternatives, and know when they return duplicates</li><li>Answer point-in-time ("as of") questions by filtering before ranking</li><li>Remove duplicate records while keeping the newest copy</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>HR asks: "What is everyone's current salary according to the salary history?" <code>salary_history</code> has one row per change,
+787 rows for 220 employees. You need exactly one row per employee, the most recent. The same question comes in many
+forms: each customer's latest subscription, each product's current price, the newest version of each lead in a CRM
+export. One pattern answers all of them, and two older patterns are worth recognizing.</p>
+<h2 id="row_number-newest-first">ROW_NUMBER, newest first</h2>
+<p>Number each employee's rows from newest to oldest and keep number 1:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Current salary per employee from salary_history</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Current salary per employee from salary_history</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> employee_id, effective_date, salary,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> employee_id
+                            <span class="k">ORDER</span> <span class="k">BY</span> effective_date <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> salary_history
+)
+<span class="k">SELECT</span> employee_id, effective_date, salary
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn = <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> employee_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">WITH ranked AS (
+  SELECT employee_id, effective_date, salary,
+         ROW_NUMBER() OVER (PARTITION BY employee_id
+                            ORDER BY effective_date DESC) AS rn
+  FROM salary_history
+)
+SELECT employee_id, effective_date, salary
+FROM ranked
+WHERE rn = 1
+ORDER BY employee_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>One row per employee, 220 in total. Here <code>(employee_id, effective_date)</code> is the primary key, so two rows can never tie
+and no tie-breaker is needed. When the date is not unique, add a unique column at the end of the window's <code>ORDER BY</code>
+(such as <code>subscription_id DESC</code>), or the "latest" row can change from one run to the next.</p>
+<p>A good habit is to check a derived value against an independent source. <code>employees.salary</code> claims to hold the current
+salary, so the two should agree:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Does the history agree with the employees table?</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Does the history agree with the employees table?</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> employee_id, salary,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> employee_id
+                            <span class="k">ORDER</span> <span class="k">BY</span> effective_date <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> salary_history
+)
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> employees_checked,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> r.salary &lt;&gt; e.salary <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> mismatches
+<span class="k">FROM</span> ranked r
+<span class="k">JOIN</span> employees e <span class="k">ON</span> e.employee_id = r.employee_id
+<span class="k">WHERE</span> r.rn = <span class="m">1</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">WITH ranked AS (
+  SELECT employee_id, salary,
+         ROW_NUMBER() OVER (PARTITION BY employee_id
+                            ORDER BY effective_date DESC) AS rn
+  FROM salary_history
+)
+SELECT COUNT(*) AS employees_checked,
+       SUM(CASE WHEN r.salary &lt;&gt; e.salary THEN 1 ELSE 0 END) AS mismatches
+FROM ranked r
+JOIN employees e ON e.employee_id = r.employee_id
+WHERE r.rn = 1;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>220 checked, 0 mismatches. In real data this query is how you find the employees whose record was updated in one
+system and not the other.</p>
+<h2 id="the-older-patterns-max-and-join-correlated-subquery">The older patterns: MAX and join, correlated subquery</h2>
+<p>Before window functions, the latest row was found in two steps: get the latest date per key, then join back to fetch
+the rest of that row.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Latest date per employee, joined back to the full row</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Latest date per employee, joined back to the full row</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> sh.employee_id, sh.effective_date, sh.salary
+<span class="k">FROM</span> salary_history sh
+<span class="k">JOIN</span> (
+  <span class="k">SELECT</span> employee_id, <span class="f">MAX</span>(effective_date) <span class="k">AS</span> max_date
+  <span class="k">FROM</span> salary_history
+  <span class="k">GROUP</span> <span class="k">BY</span> employee_id
+) latest
+  <span class="k">ON</span>  latest.employee_id = sh.employee_id
+  <span class="k">AND</span> latest.max_date    = sh.effective_date
+<span class="k">ORDER</span> <span class="k">BY</span> sh.employee_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">SELECT sh.employee_id, sh.effective_date, sh.salary
+FROM salary_history sh
+JOIN (
+  SELECT employee_id, MAX(effective_date) AS max_date
+  FROM salary_history
+  GROUP BY employee_id
+) latest
+  ON  latest.employee_id = sh.employee_id
+  AND latest.max_date    = sh.effective_date
+ORDER BY sh.employee_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The correlated version says the same thing inside <code>WHERE</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Correlated subquery: keep rows whose date is the employee&#x27;s latest</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Correlated subquery: keep rows whose date is the employee&#x27;s latest</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> sh.employee_id, sh.effective_date, sh.salary
+<span class="k">FROM</span> salary_history sh
+<span class="k">WHERE</span> sh.effective_date = (<span class="k">SELECT</span> <span class="f">MAX</span>(s2.effective_date)
+                           <span class="k">FROM</span> salary_history s2
+                           <span class="k">WHERE</span> s2.employee_id = sh.employee_id)
+<span class="k">ORDER</span> <span class="k">BY</span> sh.employee_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT sh.employee_id, sh.effective_date, sh.salary
+FROM salary_history sh
+WHERE sh.effective_date = (SELECT MAX(s2.effective_date)
+                           FROM salary_history s2
+                           WHERE s2.employee_id = sh.employee_id)
+ORDER BY sh.employee_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Both return the same rows as <code>ROW_NUMBER</code> here, and both work in any database, including MySQL 5.7, which has no
+window functions. Their weakness is ties: if two rows share the latest date, both match the maximum and the key
+appears <strong>twice</strong>. <code>ROW_NUMBER</code> with a tie-breaker always returns exactly one row. The MAX-and-join form is still
+useful when you only need the date itself or when an index on <code>(employee_id, effective_date)</code> makes it very fast.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Selecting other columns next to MAX</span></p><p><code>SELECT employee_id, MAX(effective_date), salary FROM salary_history GROUP BY employee_id</code> is rejected by
+PostgreSQL and SQL Server, because <code>salary</code> is neither grouped nor aggregated. MySQL with <code>ONLY_FULL_GROUP_BY</code>
+turned off returns a salary from an arbitrary row of the group. SQLite happens to return the salary from the row
+with the maximum date, a documented SQLite-only behavior. Never rely on it: the query breaks or lies as soon as it
+moves to another database, or when you add a second aggregate.</p></aside>
+<h2 id="latest-subscription-per-customer">Latest subscription per customer</h2>
+<p>A customer can cancel Brightcart Plus and subscribe again, so <code>subscriptions</code> has several rows for some customers.
+Their current state is their latest subscription:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Current membership status, based on each customer&#x27;s latest subscription</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Current membership status, based on each customer&#x27;s latest subscription</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, <span class="k">plan</span>, start_date, end_date, status,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id
+                            <span class="k">ORDER</span> <span class="k">BY</span> start_date <span class="k">DESC</span>, subscription_id <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> subscriptions
+)
+<span class="k">SELECT</span> status, <span class="f">COUNT</span>(*) <span class="k">AS</span> customers
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn = <span class="m">1</span>
+<span class="k">GROUP</span> <span class="k">BY</span> status;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">WITH ranked AS (
+  SELECT customer_id, plan, start_date, end_date, status,
+         ROW_NUMBER() OVER (PARTITION BY customer_id
+                            ORDER BY start_date DESC, subscription_id DESC) AS rn
+  FROM subscriptions
+)
+SELECT status, COUNT(*) AS customers
+FROM ranked
+WHERE rn = 1
+GROUP BY status;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>264 customers have ever subscribed: 99 are active and 165 are lapsed. Counting <code>status = 'Cancelled'</code> on the raw table
+would overstate churn, because customers who cancelled and came back would be counted as lost.</p>
+<h2 id="as-of-a-date-filter-first-then-rank">As of a date: filter first, then rank</h2>
+<p>"What was each employee's salary on 31 December 2024?" is a point-in-time question. Throw away the rows that did not
+exist yet, <strong>then</strong> take the latest of what is left:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Salary in effect on 31 December 2024</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Salary in effect on 31 December 2024</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> employee_id, effective_date, salary,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> employee_id
+                            <span class="k">ORDER</span> <span class="k">BY</span> effective_date <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> salary_history
+  <span class="k">WHERE</span> effective_date &lt;= <span class="s">&#x27;2024-12-31&#x27;</span>
+)
+<span class="k">SELECT</span> employee_id, effective_date, salary <span class="k">AS</span> salary_2024_12_31
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn = <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> employee_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">WITH ranked AS (
+  SELECT employee_id, effective_date, salary,
+         ROW_NUMBER() OVER (PARTITION BY employee_id
+                            ORDER BY effective_date DESC) AS rn
+  FROM salary_history
+  WHERE effective_date &lt;= &#x27;2024-12-31&#x27;
+)
+SELECT employee_id, effective_date, salary AS salary_2024_12_31
+FROM ranked
+WHERE rn = 1
+ORDER BY employee_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>188 employees had a salary on that date; the 32 hired in 2025 have no row yet. Putting the date condition in the
+outer query instead (<code>WHERE rn = 1 AND effective_date &lt;= '2024-12-31'</code>) gives a different, wrong answer: it takes each
+employee's newest row (April 2025 for most people) and then discards it, so almost everyone disappears.</p>
+<h2 id="latest-and-previous-together">Latest and previous together</h2>
+<p>Because the rows are already ordered, <code>LAG</code> can bring the previous value onto the latest row. This answers "what was
+each employee's most recent raise?":</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Most recent raise per employee</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Most recent raise per employee</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> with_prev <span class="k">AS</span> (
+  <span class="k">SELECT</span> employee_id, effective_date, salary,
+         <span class="f">LAG</span>(salary) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> employee_id <span class="k">ORDER</span> <span class="k">BY</span> effective_date) <span class="k">AS</span> prev_salary,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> employee_id <span class="k">ORDER</span> <span class="k">BY</span> effective_date <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> salary_history
+)
+<span class="k">SELECT</span> employee_id, effective_date, prev_salary, salary,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (salary - prev_salary) / prev_salary, <span class="m">1</span>) <span class="k">AS</span> raise_pct
+<span class="k">FROM</span> with_prev
+<span class="k">WHERE</span> rn = <span class="m">1</span> <span class="k">AND</span> prev_salary <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+<span class="k">ORDER</span> <span class="k">BY</span> raise_pct <span class="k">DESC</span>, employee_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">WITH with_prev AS (
+  SELECT employee_id, effective_date, salary,
+         LAG(salary) OVER (PARTITION BY employee_id ORDER BY effective_date) AS prev_salary,
+         ROW_NUMBER() OVER (PARTITION BY employee_id ORDER BY effective_date DESC) AS rn
+  FROM salary_history
+)
+SELECT employee_id, effective_date, prev_salary, salary,
+       ROUND(100.0 * (salary - prev_salary) / prev_salary, 1) AS raise_pct
+FROM with_prev
+WHERE rn = 1 AND prev_salary IS NOT NULL
+ORDER BY raise_pct DESC, employee_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The two windows use opposite orderings, which is allowed: each window function has its own <code>OVER</code>. Employees with a
+single salary row have no previous salary and are filtered out.</p>
+<h2 id="deduplicating-keep-the-newest-copy">Deduplicating: keep the newest copy</h2>
+<p>The CRM export <code>raw_leads</code> contains the same person several times. Treat leads with the same email (ignoring case and
+spaces) as duplicates and keep the newest copy, the one with the highest <code>lead_id</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">One lead per email, newest copy kept</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: One lead per email, newest copy kept</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> lead_id, full_name, email, source,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> <span class="f">lower</span>(<span class="f">trim</span>(email))
+                            <span class="k">ORDER</span> <span class="k">BY</span> lead_id <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> raw_leads
+  <span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+)
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> leads_with_email,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> rn = <span class="m">1</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> unique_emails,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> rn &gt; <span class="m">1</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> duplicates_to_drop
+<span class="k">FROM</span> ranked;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">WITH ranked AS (
+  SELECT lead_id, full_name, email, source,
+         ROW_NUMBER() OVER (PARTITION BY lower(trim(email))
+                            ORDER BY lead_id DESC) AS rn
+  FROM raw_leads
+  WHERE email IS NOT NULL
+)
+SELECT COUNT(*) AS leads_with_email,
+       SUM(CASE WHEN rn = 1 THEN 1 ELSE 0 END) AS unique_emails,
+       SUM(CASE WHEN rn &gt; 1 THEN 1 ELSE 0 END) AS duplicates_to_drop
+FROM ranked;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>268 leads with an email, 216 unique addresses, 52 duplicates. To remove them from a table you own, delete every row
+that is not the newest copy:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Delete the older duplicates, then count what is left</span></figcaption><div class="ed "><label class="sr-only" for="ed9">SQL editor: Delete the older duplicates, then count what is left</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">DELETE</span> <span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+  <span class="k">AND</span> lead_id <span class="k">NOT</span> <span class="k">IN</span> (<span class="k">SELECT</span> <span class="f">MAX</span>(lead_id)
+                      <span class="k">FROM</span> raw_leads
+                      <span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+                      <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">lower</span>(<span class="f">trim</span>(email)));
+
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> remaining_leads <span class="k">FROM</span> raw_leads;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">DELETE FROM raw_leads
+WHERE email IS NOT NULL
+  AND lead_id NOT IN (SELECT MAX(lead_id)
+                      FROM raw_leads
+                      WHERE email IS NOT NULL
+                      GROUP BY lower(trim(email)));
+
+SELECT COUNT(*) AS remaining_leads FROM raw_leads;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>296 rows become 244. Run the <code>SELECT</code> version first, and in a real database wrap the <code>DELETE</code> in a transaction so you
+can roll back if the count is not what you expected. Leads without an email are left alone: NULL is not a duplicate
+of NULL.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Shortcuts for "first row per group"</span></p><p>PostgreSQL's <code>DISTINCT ON</code> keeps the first row of each group according to <code>ORDER BY</code>. Snowflake, BigQuery and
+Databricks use <code>QUALIFY</code>. SQL Server can sort by the row number itself with <code>TOP (1) WITH TIES</code>, or fetch one row per
+key with <code>CROSS APPLY</code>.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> <span class="k">ON</span> (employee_id) employee_id, effective_date, salary
+<span class="k">FROM</span> salary_history
+<span class="k">ORDER</span> <span class="k">BY</span> employee_id, effective_date <span class="k">DESC</span>;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="k">TOP</span> (<span class="m">1</span>) <span class="k">WITH</span> <span class="k">TIES</span> employee_id, effective_date, salary
+<span class="k">FROM</span> salary_history
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> employee_id <span class="k">ORDER</span> <span class="k">BY</span> effective_date <span class="k">DESC</span>);</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">Snowflake</span><button type="button" class="btn-copy" aria-label="Copy Snowflake code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> employee_id, effective_date, salary
+<span class="k">FROM</span> salary_history
+<span class="k">QUALIFY</span> <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> employee_id <span class="k">ORDER</span> <span class="k">BY</span> effective_date <span class="k">DESC</span>) = <span class="m">1</span>;</code></pre></figure>
+<p>The SQL Server trick works because every employee's newest row has row number 1, so <code>TOP (1) WITH TIES</code> returns all
+rows tied at 1. It is compact but harder to read than the CTE.</p>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="14-analytics-patterns/04-latest-record-dedup#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Latest subscription per customer</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For every customer who has ever subscribed, return their <strong>latest subscription</strong> (the one with the latest
+<code>start_date</code>; if two start on the same day, the higher <code>subscription_id</code>). Return <code>customer_id</code>, <code>plan</code>, <code>start_date</code>
+and <code>status</code>, one row per customer.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Latest subscription per customer</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY start_date DESC, subscription_id DESC)</code> in a CTE, then
+<code>WHERE rn = 1</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, <span class="k">plan</span>, start_date, status,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id
+                            <span class="k">ORDER</span> <span class="k">BY</span> start_date <span class="k">DESC</span>, subscription_id <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> subscriptions
+)
+<span class="k">SELECT</span> customer_id, <span class="k">plan</span>, start_date, status
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn = <span class="m">1</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>264 rows, one per customer. The <code>subscription_id DESC</code> tie-breaker guarantees a single row even if a customer had two
+subscriptions starting on the same date.</p></details><template class="sol-src">WITH ranked AS (
+  SELECT customer_id, plan, start_date, status,
+         ROW_NUMBER() OVER (PARTITION BY customer_id
+                            ORDER BY start_date DESC, subscription_id DESC) AS rn
+  FROM subscriptions
+)
+SELECT customer_id, plan, start_date, status
+FROM ranked
+WHERE rn = 1;</template></section>
+<section class="ex" id="ex-2" data-ex="14-analytics-patterns/04-latest-record-dedup#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Salary at the end of 2023</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For every employee with at least one <code>salary_history</code> row dated on or before <strong>31 December 2023</strong>, return
+<code>employee_id</code> and <code>salary_2023</code>, the salary in effect on that date (from their latest row on or before it). Include
+employees who later left the company.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Salary at the end of 2023</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> employee_id, effective_date, salary,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> employee_id <span class="k">ORDER</span> <span class="k">BY</span> effective_date <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> salary_history
+)
+<span class="k">SELECT</span> employee_id, salary <span class="k">AS</span> salary_2023
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn = <span class="m">1</span> <span class="k">AND</span> effective_date &lt;= <span class="s">&#x27;2023-12-31&#x27;</span>;
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">WITH ranked AS (
+  SELECT employee_id, effective_date, salary,
+         ROW_NUMBER() OVER (PARTITION BY employee_id ORDER BY effective_date DESC) AS rn
+  FROM salary_history
+)
+SELECT employee_id, salary AS salary_2023
+FROM ranked
+WHERE rn = 1 AND effective_date &lt;= &#x27;2023-12-31&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Filter <code>effective_date &lt;= '2023-12-31'</code> inside the CTE, before ranking with <code>ORDER BY effective_date DESC</code>, then keep
+<code>rn = 1</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> employee_id, effective_date, salary,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> employee_id
+                            <span class="k">ORDER</span> <span class="k">BY</span> effective_date <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> salary_history
+  <span class="k">WHERE</span> effective_date &lt;= <span class="s">&#x27;2023-12-31&#x27;</span>
+)
+<span class="k">SELECT</span> employee_id, salary <span class="k">AS</span> salary_2023
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn = <span class="m">1</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The starter ranks all rows first, so rank 1 is usually a 2025 row, and then the date filter throws it away: only
+employees whose history stopped before 2024 survive. Filtering first makes rank 1 the latest row that existed on the
+date.</p></details><template class="sol-src">WITH ranked AS (
+  SELECT employee_id, effective_date, salary,
+         ROW_NUMBER() OVER (PARTITION BY employee_id
+                            ORDER BY effective_date DESC) AS rn
+  FROM salary_history
+  WHERE effective_date &lt;= &#x27;2023-12-31&#x27;
+)
+SELECT employee_id, salary AS salary_2023
+FROM ranked
+WHERE rn = 1;</template></section>
+<section class="ex" id="ex-3" data-ex="14-analytics-patterns/04-latest-record-dedup#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Lapsed members</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Marketing wants to win back members who are <strong>no longer subscribed</strong>. Return the customers whose <strong>latest</strong>
+subscription (latest <code>start_date</code>, ties broken by the higher <code>subscription_id</code>) has status <code>'Cancelled'</code>. Return
+<code>customer_id</code>, <code>plan</code> and <code>end_date</code> of that latest subscription. Customers who cancelled once and later subscribed
+again must not appear.</p></div><div class="ed "><label class="sr-only" for="ed12">Your answer for: Lapsed members</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Find each customer's latest subscription first, then filter its status in the outer query. Filtering <code>status =
+'Cancelled'</code> before ranking would pick their latest cancelled subscription instead, even if a newer active one
+exists.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, <span class="k">plan</span>, end_date, status,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id
+                            <span class="k">ORDER</span> <span class="k">BY</span> start_date <span class="k">DESC</span>, subscription_id <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> subscriptions
+)
+<span class="k">SELECT</span> customer_id, <span class="k">plan</span>, end_date
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn = <span class="m">1</span>
+  <span class="k">AND</span> status = <span class="s">&#x27;Cancelled&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>165 customers. This is the mirror image of the as-of exercise: there the filter defined which rows existed, so it went
+before ranking; here the filter describes the latest row, so it goes after.</p></details><template class="sol-src">WITH ranked AS (
+  SELECT customer_id, plan, end_date, status,
+         ROW_NUMBER() OVER (PARTITION BY customer_id
+                            ORDER BY start_date DESC, subscription_id DESC) AS rn
+  FROM subscriptions
+)
+SELECT customer_id, plan, end_date
+FROM ranked
+WHERE rn = 1
+  AND status = &#x27;Cancelled&#x27;;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="14-analytics-patterns/04-latest-record-dedup#c1" data-a="2"><div class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span><p>Two rows for customer 42 share the latest <code>start_date</code>. Which approach still returns exactly one row for that
+customer?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>Join back to <code>SELECT customer_id, MAX(start_date) ... GROUP BY customer_id</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>WHERE start_date = (SELECT MAX(start_date) FROM subscriptions s2 WHERE s2.customer_id = s.customer_id)</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY start_date DESC, subscription_id DESC)</code> and <code>rn = 1</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span><code>RANK() OVER (PARTITION BY customer_id ORDER BY start_date DESC)</code> and <code>rnk = 1</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Both rows equal the maximum date, so the MAX join, the correlated subquery and RANK all return two rows. ROW_NUMBER always assigns distinct numbers, and the unique tie-breaker makes the choice repeatable.</p></div></div>
+<div class="chk" data-chk="14-analytics-patterns/04-latest-record-dedup#c2" data-a="0"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>You need each employee's salary as of 30 June 2024. Where does <code>effective_date &lt;= '2024-06-30'</code> belong?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>Inside the CTE, before <code>ROW_NUMBER</code> is computed</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>In the outer query, together with <code>rn = 1</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>In the window: <code>OVER (PARTITION BY employee_id ORDER BY effective_date DESC WHERE ...)</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>Either place gives the same result</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Rows dated after 30 June 2024 had not happened yet on that date, so they must be removed before deciding which row is the latest. Filtering afterwards discards everyone whose newest row is later than the date.</p></div></div>
+<div class="chk" data-chk="14-analytics-patterns/04-latest-record-dedup#c3" data-a="2"><div class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span><p><code>SELECT employee_id, MAX(effective_date), salary FROM salary_history GROUP BY employee_id</code> returns sensible salaries in
+SQLite. What happens in PostgreSQL?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>It returns the same result</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>It returns the salary from a random row</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>It fails, because <code>salary</code> must be in GROUP BY or inside an aggregate</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>It returns the highest salary per employee</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">PostgreSQL and SQL Server reject non-aggregated columns that are not grouped. Returning the row of the MAX is an SQLite-specific behavior, and MySQL without ONLY_FULL_GROUP_BY picks an arbitrary row. Use ROW_NUMBER for portable code.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Latest row per key: <code>ROW_NUMBER() OVER (PARTITION BY key ORDER BY date DESC, unique_id DESC)</code>, keep <code>rn = 1</code>.</li>
+<li>MAX-and-join and correlated subqueries work everywhere but return duplicates when the latest date ties.</li>
+<li>Point-in-time questions: filter the dates before ranking. Questions about the latest state: rank, then filter.</li>
+<li>Dedup by numbering copies of the same normalized key and keeping one; preview with SELECT before you DELETE.</li>
+</ul><div class="lesson-done" data-lesson="14-analytics-patterns/04-latest-record-dedup" data-review="For the latest row per key, number rows with ROW_NUMBER() OVER (PARTITION BY key ORDER BY date DESC, unique_id DESC) and keep rn = 1; for &quot;as of a date&quot;, filter the dates before ranking."><p class="ld-review"><strong>Key idea:</strong> For the latest row per key, number rows with ROW_NUMBER() OVER (PARTITION BY key ORDER BY date DESC, unique_id DESC) and keep rn = 1; for "as of a date", filter the dates before ranking.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/14-analytics-patterns/03-pivot-unpivot.html"><span>Previous</span>Pivoting and unpivoting</a><a class="pg-next" href="../../course/14-analytics-patterns/05-share-and-growth.html"><span>Next</span>Market share, YoY and contribution</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

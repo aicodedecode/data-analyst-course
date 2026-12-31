@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datasets | SQL for Data Analysts</title>
+<meta name="description" content="Schema, row counts and CSV downloads for the 16 Brightcart tables used in the SQL course.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/reference/datasets.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Datasets | SQL for Data Analysts">
+<meta property="og:description" content="Schema, row counts and CSV downloads for the 16 Brightcart tables used in the SQL course.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/reference/datasets.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../index.html">Learning path</a></li><li><a href="../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../powerbi/index.html">Power BI</a></li><li><a href="../../glossary.html">Glossary</a></li><li><a href="../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../index.html">SQL track</a><ul><li><a href="../course/index.html">Course</a></li><li><a href="../projects/index.html">Case studies</a></li><li><a href="../interview/index.html">Interview prep</a></li><li><a href="../reference/index.html" aria-current="page">Reference</a></li><li><a href="../playground.html">Playground</a></li><li><a href="../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../reference/index.html">Reference</a></li><li aria-current="page">Datasets</li></ol></nav>
+<div class="wrap narrow"><article class="prose"><header class="page-head"><h1>The Brightcart datasets</h1><p class="lede">One SQLite database with 16 tables covering retail sales, HR, web analytics, subscriptions and finance, plus a deliberately messy CRM export. Every editor in the course loads it. Money is in Indian rupees (INR); dates are ISO text.</p></header><h2>How the tables connect</h2><figure class="code"><figcaption><span class="lang">Diagram</span><span class="cap">&lt; means many</span></figcaption><pre tabindex="0"><code>customers ─┬─&lt; orders ─┬─&lt; order_items &gt;── products
+           │           │        └──&lt; returns
+           │           └──&gt; stores ──&gt; employees (manager)
+           ├─&lt; subscriptions
+           ├─&lt; app_logins
+           ├─&lt; web_events &gt;── products
+           └── customers (referred_by)
+
+departments ─&lt; employees ─&lt; salary_history
+employees ── employees (manager_id)
+
+gl_accounts ─&lt; gl_transactions        gl_accounts ─&lt; budgets
+raw_leads   (standalone, messy on purpose)</code></pre></figure><p>Download the whole database as <a href="../assets/db/course.sqlite" download>course.sqlite</a> (open it in DB Browser for SQLite or DBeaver), or the CSVs below to load into PostgreSQL, SQL Server or MySQL.</p><nav aria-label="Tables"><ul class="chip-list"><li><a href="#t-products">products</a></li><li><a href="#t-customers">customers</a></li><li><a href="#t-departments">departments</a></li><li><a href="#t-employees">employees</a></li><li><a href="#t-salary_history">salary_history</a></li><li><a href="#t-stores">stores</a></li><li><a href="#t-orders">orders</a></li><li><a href="#t-order_items">order_items</a></li><li><a href="#t-returns">returns</a></li><li><a href="#t-web_events">web_events</a></li><li><a href="#t-subscriptions">subscriptions</a></li><li><a href="#t-app_logins">app_logins</a></li><li><a href="#t-gl_accounts">gl_accounts</a></li><li><a href="#t-gl_transactions">gl_transactions</a></li><li><a href="#t-budgets">budgets</a></li><li><a href="#t-raw_leads">raw_leads</a></li></ul></nav><section class="ds" id="t-products"><h2><code>products</code></h2><p>Product catalogue with list price and cost. 46 rows. <a href="../data/products.csv" download>Download products.csv</a></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columns of products"><table><thead><tr><th>Column</th><th>Type</th><th>Key</th></tr></thead><tbody><tr><td><code>product_id</code></td><td>INTEGER</td><td>PK</td></tr><tr><td><code>product_name</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>category</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>subcategory</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>brand</code></td><td>TEXT</td><td></td></tr><tr><td><code>unit_price</code></td><td>REAL</td><td> · NOT NULL</td></tr><tr><td><code>unit_cost</code></td><td>REAL</td><td> · NOT NULL</td></tr><tr><td><code>launch_date</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>is_active</code></td><td>INTEGER</td><td> · NOT NULL</td></tr></tbody></table></div><details><summary>CREATE TABLE statement</summary><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> products (
+  product_id   <span class="k">INTEGER</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  product_name <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  category     <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  subcategory  <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  brand        <span class="k">TEXT</span>,            <span class="c">-- NULL for unbranded items</span>
+  unit_price   <span class="k">REAL</span> <span class="k">NOT</span> <span class="k">NULL</span>,   <span class="c">-- current list price, INR</span>
+  unit_cost    <span class="k">REAL</span> <span class="k">NOT</span> <span class="k">NULL</span>,   <span class="c">-- INR</span>
+  launch_date  <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  is_active    <span class="k">INTEGER</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="c">-- 1 = still sold, 0 = discontinued</span>
+)</code></pre></details></section><section class="ds" id="t-customers"><h2><code>customers</code></h2><p>Brightcart customers (B2C and B2B). 600 rows. <a href="../data/customers.csv" download>Download customers.csv</a></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columns of customers"><table><thead><tr><th>Column</th><th>Type</th><th>Key</th></tr></thead><tbody><tr><td><code>customer_id</code></td><td>INTEGER</td><td>PK</td></tr><tr><td><code>first_name</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>last_name</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>email</code></td><td>TEXT</td><td></td></tr><tr><td><code>phone</code></td><td>TEXT</td><td></td></tr><tr><td><code>city</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>state</code></td><td>TEXT</td><td></td></tr><tr><td><code>country</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>signup_date</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>segment</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>referred_by</code></td><td>INTEGER</td><td></td></tr></tbody></table></div><details><summary>CREATE TABLE statement</summary><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> customers (
+  customer_id <span class="k">INTEGER</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  first_name  <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  last_name   <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  email       <span class="k">TEXT</span>,             <span class="c">-- NULL when not provided</span>
+  phone       <span class="k">TEXT</span>,
+  city        <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  state       <span class="k">TEXT</span>,             <span class="c">-- NULL outside India</span>
+  country     <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  signup_date <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  segment     <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,    <span class="c">-- Consumer / Small Business / Corporate</span>
+  referred_by <span class="k">INTEGER</span> <span class="k">REFERENCES</span> <span class="f">customers</span>(customer_id)  <span class="c">-- self-reference, NULL if organic</span>
+)</code></pre></details></section><section class="ds" id="t-departments"><h2><code>departments</code></h2><p>Departments with annual people budget. 9 rows. <a href="../data/departments.csv" download>Download departments.csv</a></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columns of departments"><table><thead><tr><th>Column</th><th>Type</th><th>Key</th></tr></thead><tbody><tr><td><code>department_id</code></td><td>INTEGER</td><td>PK</td></tr><tr><td><code>department_name</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>annual_budget</code></td><td>REAL</td><td> · NOT NULL</td></tr><tr><td><code>location</code></td><td>TEXT</td><td> · NOT NULL</td></tr></tbody></table></div><details><summary>CREATE TABLE statement</summary><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> departments (
+  department_id   <span class="k">INTEGER</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  department_name <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">UNIQUE</span>,
+  annual_budget   <span class="k">REAL</span> <span class="k">NOT</span> <span class="k">NULL</span>,   <span class="c">-- INR</span>
+  location        <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>
+)</code></pre></details></section><section class="ds" id="t-employees"><h2><code>employees</code></h2><p>Brightcart staff, past and present. 220 rows. <a href="../data/employees.csv" download>Download employees.csv</a></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columns of employees"><table><thead><tr><th>Column</th><th>Type</th><th>Key</th></tr></thead><tbody><tr><td><code>employee_id</code></td><td>INTEGER</td><td>PK</td></tr><tr><td><code>first_name</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>last_name</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>email</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>department_id</code></td><td>INTEGER</td><td> · NOT NULL</td></tr><tr><td><code>job_title</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>manager_id</code></td><td>INTEGER</td><td></td></tr><tr><td><code>hire_date</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>termination_date</code></td><td>TEXT</td><td></td></tr><tr><td><code>salary</code></td><td>REAL</td><td> · NOT NULL</td></tr><tr><td><code>gender</code></td><td>TEXT</td><td></td></tr><tr><td><code>location</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>performance_rating</code></td><td>INTEGER</td><td></td></tr></tbody></table></div><details><summary>CREATE TABLE statement</summary><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> employees (
+  employee_id        <span class="k">INTEGER</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  first_name         <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  last_name          <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  email              <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">UNIQUE</span>,
+  department_id      <span class="k">INTEGER</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">REFERENCES</span> <span class="f">departments</span>(department_id),
+  job_title          <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  manager_id         <span class="k">INTEGER</span> <span class="k">REFERENCES</span> <span class="f">employees</span>(employee_id),  <span class="c">-- NULL for the CEO</span>
+  hire_date          <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  termination_date   <span class="k">TEXT</span>,            <span class="c">-- NULL = still employed</span>
+  salary             <span class="k">REAL</span> <span class="k">NOT</span> <span class="k">NULL</span>,   <span class="c">-- current annual salary, INR</span>
+  gender             <span class="k">TEXT</span>,            <span class="c">-- &#x27;F&#x27;, &#x27;M&#x27; or NULL (not disclosed)</span>
+  location           <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  performance_rating <span class="k">INTEGER</span>          <span class="c">-- 1..5, NULL if hired too recently</span>
+)</code></pre></details></section><section class="ds" id="t-salary_history"><h2><code>salary_history</code></h2><p>One row per salary change (hire, then each April revision). 787 rows. <a href="../data/salary_history.csv" download>Download salary_history.csv</a></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columns of salary_history"><table><thead><tr><th>Column</th><th>Type</th><th>Key</th></tr></thead><tbody><tr><td><code>employee_id</code></td><td>INTEGER</td><td>PK</td></tr><tr><td><code>effective_date</code></td><td>TEXT</td><td>PK</td></tr><tr><td><code>salary</code></td><td>REAL</td><td> · NOT NULL</td></tr></tbody></table></div><details><summary>CREATE TABLE statement</summary><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> salary_history (
+  employee_id    <span class="k">INTEGER</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">REFERENCES</span> <span class="f">employees</span>(employee_id),
+  effective_date <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  salary         <span class="k">REAL</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  <span class="k">PRIMARY</span> <span class="k">KEY</span> (employee_id, effective_date)
+)</code></pre></details></section><section class="ds" id="t-stores"><h2><code>stores</code></h2><p>Physical stores. Online orders have store_id NULL. 10 rows. <a href="../data/stores.csv" download>Download stores.csv</a></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columns of stores"><table><thead><tr><th>Column</th><th>Type</th><th>Key</th></tr></thead><tbody><tr><td><code>store_id</code></td><td>INTEGER</td><td>PK</td></tr><tr><td><code>store_name</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>city</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>region</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>opened_date</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>manager_employee_id</code></td><td>INTEGER</td><td></td></tr></tbody></table></div><details><summary>CREATE TABLE statement</summary><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> stores (
+  store_id            <span class="k">INTEGER</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  store_name          <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  city                <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  region              <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  opened_date         <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  manager_employee_id <span class="k">INTEGER</span> <span class="k">REFERENCES</span> <span class="f">employees</span>(employee_id)
+)</code></pre></details></section><section class="ds" id="t-orders"><h2><code>orders</code></h2><p>One row per order, 2023-01-01 to 2025-12-31. 2,957 rows. <a href="../data/orders.csv" download>Download orders.csv</a></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columns of orders"><table><thead><tr><th>Column</th><th>Type</th><th>Key</th></tr></thead><tbody><tr><td><code>order_id</code></td><td>INTEGER</td><td>PK</td></tr><tr><td><code>customer_id</code></td><td>INTEGER</td><td> · NOT NULL</td></tr><tr><td><code>order_date</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>ship_date</code></td><td>TEXT</td><td></td></tr><tr><td><code>status</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>channel</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>store_id</code></td><td>INTEGER</td><td></td></tr><tr><td><code>region</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>discount_code</code></td><td>TEXT</td><td></td></tr></tbody></table></div><details><summary>CREATE TABLE statement</summary><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> orders (
+  order_id      <span class="k">INTEGER</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  customer_id   <span class="k">INTEGER</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">REFERENCES</span> <span class="f">customers</span>(customer_id),
+  order_date    <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,   <span class="c">-- &#x27;YYYY-MM-DD HH:MM:SS&#x27;, local time</span>
+  ship_date     <span class="k">TEXT</span>,            <span class="c">-- NULL when cancelled or still processing</span>
+  status        <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,   <span class="c">-- Delivered / Shipped / Processing / Cancelled / Returned</span>
+  channel       <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,   <span class="c">-- Online / Store / Marketplace</span>
+  store_id      <span class="k">INTEGER</span> <span class="k">REFERENCES</span> <span class="f">stores</span>(store_id),  <span class="c">-- NULL unless channel = &#x27;Store&#x27;</span>
+  region        <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,   <span class="c">-- customer&#x27;s region</span>
+  discount_code <span class="k">TEXT</span>
+)</code></pre></details></section><section class="ds" id="t-order_items"><h2><code>order_items</code></h2><p>Order lines. Line revenue = quantity * unit_price * (1 - discount). 5,167 rows. <a href="../data/order_items.csv" download>Download order_items.csv</a></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columns of order_items"><table><thead><tr><th>Column</th><th>Type</th><th>Key</th></tr></thead><tbody><tr><td><code>order_item_id</code></td><td>INTEGER</td><td>PK</td></tr><tr><td><code>order_id</code></td><td>INTEGER</td><td> · NOT NULL</td></tr><tr><td><code>product_id</code></td><td>INTEGER</td><td> · NOT NULL</td></tr><tr><td><code>quantity</code></td><td>INTEGER</td><td> · NOT NULL</td></tr><tr><td><code>unit_price</code></td><td>REAL</td><td> · NOT NULL</td></tr><tr><td><code>discount</code></td><td>REAL</td><td> · NOT NULL</td></tr></tbody></table></div><details><summary>CREATE TABLE statement</summary><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> order_items (
+  order_item_id <span class="k">INTEGER</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  order_id      <span class="k">INTEGER</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">REFERENCES</span> <span class="f">orders</span>(order_id),
+  product_id    <span class="k">INTEGER</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">REFERENCES</span> <span class="f">products</span>(product_id),
+  quantity      <span class="k">INTEGER</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">CHECK</span> (quantity &gt; <span class="m">0</span>),
+  unit_price    <span class="k">REAL</span> <span class="k">NOT</span> <span class="k">NULL</span>,    <span class="c">-- price charged per unit before discount, INR</span>
+  discount      <span class="k">REAL</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">DEFAULT</span> <span class="m">0</span>  <span class="c">-- fraction, 0.10 = 10% off</span>
+)</code></pre></details></section><section class="ds" id="t-returns"><h2><code>returns</code></h2><p>Returned order lines and the refund paid. 126 rows. <a href="../data/returns.csv" download>Download returns.csv</a></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columns of returns"><table><thead><tr><th>Column</th><th>Type</th><th>Key</th></tr></thead><tbody><tr><td><code>return_id</code></td><td>INTEGER</td><td>PK</td></tr><tr><td><code>order_item_id</code></td><td>INTEGER</td><td> · NOT NULL</td></tr><tr><td><code>return_date</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>reason</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>refund_amount</code></td><td>REAL</td><td> · NOT NULL</td></tr></tbody></table></div><details><summary>CREATE TABLE statement</summary><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> <span class="k">returns</span> (
+  return_id     <span class="k">INTEGER</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  order_item_id <span class="k">INTEGER</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">REFERENCES</span> <span class="f">order_items</span>(order_item_id),
+  return_date   <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  reason        <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  refund_amount <span class="k">REAL</span> <span class="k">NOT</span> <span class="k">NULL</span>
+)</code></pre></details></section><section class="ds" id="t-web_events"><h2><code>web_events</code></h2><p>Website clickstream, 2025-09-01 to 2025-11-30. No session id: you build sessions yourself. 7,315 rows. <a href="../data/web_events.csv" download>Download web_events.csv</a></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columns of web_events"><table><thead><tr><th>Column</th><th>Type</th><th>Key</th></tr></thead><tbody><tr><td><code>event_id</code></td><td>INTEGER</td><td>PK</td></tr><tr><td><code>customer_id</code></td><td>INTEGER</td><td></td></tr><tr><td><code>anonymous_id</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>event_time</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>event_type</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>page</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>product_id</code></td><td>INTEGER</td><td></td></tr><tr><td><code>device</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>utm_source</code></td><td>TEXT</td><td></td></tr></tbody></table></div><details><summary>CREATE TABLE statement</summary><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> web_events (
+  event_id     <span class="k">INTEGER</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  customer_id  <span class="k">INTEGER</span> <span class="k">REFERENCES</span> <span class="f">customers</span>(customer_id),  <span class="c">-- NULL when not logged in</span>
+  anonymous_id <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,  <span class="c">-- cookie id, stable per visitor</span>
+  event_time   <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,  <span class="c">-- &#x27;YYYY-MM-DD HH:MM:SS&#x27;</span>
+  event_type   <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,  <span class="c">-- page_view / product_view / add_to_cart / checkout / purchase</span>
+  page         <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  product_id   <span class="k">INTEGER</span> <span class="k">REFERENCES</span> <span class="f">products</span>(product_id),
+  device       <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,  <span class="c">-- mobile / desktop / tablet</span>
+  utm_source   <span class="k">TEXT</span>            <span class="c">-- NULL = unknown</span>
+)</code></pre></details></section><section class="ds" id="t-subscriptions"><h2><code>subscriptions</code></h2><p>Brightcart Plus membership (free delivery). A customer can cancel and re-subscribe. 302 rows. <a href="../data/subscriptions.csv" download>Download subscriptions.csv</a></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columns of subscriptions"><table><thead><tr><th>Column</th><th>Type</th><th>Key</th></tr></thead><tbody><tr><td><code>subscription_id</code></td><td>INTEGER</td><td>PK</td></tr><tr><td><code>customer_id</code></td><td>INTEGER</td><td> · NOT NULL</td></tr><tr><td><code>plan</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>monthly_fee</code></td><td>REAL</td><td> · NOT NULL</td></tr><tr><td><code>start_date</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>end_date</code></td><td>TEXT</td><td></td></tr><tr><td><code>status</code></td><td>TEXT</td><td> · NOT NULL</td></tr></tbody></table></div><details><summary>CREATE TABLE statement</summary><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> subscriptions (
+  subscription_id <span class="k">INTEGER</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  customer_id     <span class="k">INTEGER</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">REFERENCES</span> <span class="f">customers</span>(customer_id),
+  <span class="k">plan</span>            <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,   <span class="c">-- Basic / Plus / Family</span>
+  monthly_fee     <span class="k">REAL</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  start_date      <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  end_date        <span class="k">TEXT</span>,            <span class="c">-- NULL while active</span>
+  status          <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>    <span class="c">-- Active / Cancelled</span>
+)</code></pre></details></section><section class="ds" id="t-app_logins"><h2><code>app_logins</code></h2><p>One row per customer per day they opened the mobile app (Oct to Dec 2025). Used for streaks and gaps-and-islands. 6,456 rows. <a href="../data/app_logins.csv" download>Download app_logins.csv</a></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columns of app_logins"><table><thead><tr><th>Column</th><th>Type</th><th>Key</th></tr></thead><tbody><tr><td><code>customer_id</code></td><td>INTEGER</td><td>PK</td></tr><tr><td><code>login_date</code></td><td>TEXT</td><td>PK</td></tr></tbody></table></div><details><summary>CREATE TABLE statement</summary><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> app_logins (
+  customer_id <span class="k">INTEGER</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">REFERENCES</span> <span class="f">customers</span>(customer_id),
+  login_date  <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  <span class="k">PRIMARY</span> <span class="k">KEY</span> (customer_id, login_date)
+)</code></pre></details></section><section class="ds" id="t-gl_accounts"><h2><code>gl_accounts</code></h2><p>Chart of accounts (general ledger). 10 rows. <a href="../data/gl_accounts.csv" download>Download gl_accounts.csv</a></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columns of gl_accounts"><table><thead><tr><th>Column</th><th>Type</th><th>Key</th></tr></thead><tbody><tr><td><code>account_id</code></td><td>INTEGER</td><td>PK</td></tr><tr><td><code>account_name</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>account_type</code></td><td>TEXT</td><td> · NOT NULL</td></tr></tbody></table></div><details><summary>CREATE TABLE statement</summary><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> gl_accounts (
+  account_id   <span class="k">INTEGER</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  account_name <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  account_type <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>   <span class="c">-- Revenue / COGS / Expense</span>
+)</code></pre></details></section><section class="ds" id="t-gl_transactions"><h2><code>gl_transactions</code></h2><p>General-ledger postings for 2024 and 2025. 3,367 rows. <a href="../data/gl_transactions.csv" download>Download gl_transactions.csv</a></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columns of gl_transactions"><table><thead><tr><th>Column</th><th>Type</th><th>Key</th></tr></thead><tbody><tr><td><code>txn_id</code></td><td>INTEGER</td><td>PK</td></tr><tr><td><code>txn_date</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>account_id</code></td><td>INTEGER</td><td> · NOT NULL</td></tr><tr><td><code>cost_center</code></td><td>TEXT</td><td> · NOT NULL</td></tr><tr><td><code>amount</code></td><td>REAL</td><td> · NOT NULL</td></tr><tr><td><code>description</code></td><td>TEXT</td><td> · NOT NULL</td></tr></tbody></table></div><details><summary>CREATE TABLE statement</summary><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> gl_transactions (
+  txn_id      <span class="k">INTEGER</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  txn_date    <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  account_id  <span class="k">INTEGER</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">REFERENCES</span> <span class="f">gl_accounts</span>(account_id),
+  cost_center <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,   <span class="c">-- HQ / Retail / Online / Warehouse</span>
+  amount      <span class="k">REAL</span> <span class="k">NOT</span> <span class="k">NULL</span>,   <span class="c">-- revenue positive, costs negative (INR)</span>
+  description <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>
+)</code></pre></details></section><section class="ds" id="t-budgets"><h2><code>budgets</code></h2><p>Monthly budget per account and cost centre. 960 rows. <a href="../data/budgets.csv" download>Download budgets.csv</a></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columns of budgets"><table><thead><tr><th>Column</th><th>Type</th><th>Key</th></tr></thead><tbody><tr><td><code>budget_month</code></td><td>TEXT</td><td>PK</td></tr><tr><td><code>account_id</code></td><td>INTEGER</td><td>PK</td></tr><tr><td><code>cost_center</code></td><td>TEXT</td><td>PK</td></tr><tr><td><code>budget_amount</code></td><td>REAL</td><td> · NOT NULL</td></tr></tbody></table></div><details><summary>CREATE TABLE statement</summary><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> budgets (
+  budget_month  <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,   <span class="c">-- &#x27;YYYY-MM&#x27;</span>
+  account_id    <span class="k">INTEGER</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">REFERENCES</span> <span class="f">gl_accounts</span>(account_id),
+  cost_center   <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  budget_amount <span class="k">REAL</span> <span class="k">NOT</span> <span class="k">NULL</span>,   <span class="c">-- positive for every account type</span>
+  <span class="k">PRIMARY</span> <span class="k">KEY</span> (budget_month, account_id, cost_center)
+)</code></pre></details></section><section class="ds" id="t-raw_leads"><h2><code>raw_leads</code></h2><p>Messy CRM export for the data-cleaning module. Duplicates included on purpose. 296 rows. <a href="../data/raw_leads.csv" download>Download raw_leads.csv</a></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columns of raw_leads"><table><thead><tr><th>Column</th><th>Type</th><th>Key</th></tr></thead><tbody><tr><td><code>lead_id</code></td><td>INTEGER</td><td>PK</td></tr><tr><td><code>full_name</code></td><td>TEXT</td><td></td></tr><tr><td><code>email</code></td><td>TEXT</td><td></td></tr><tr><td><code>phone</code></td><td>TEXT</td><td></td></tr><tr><td><code>city</code></td><td>TEXT</td><td></td></tr><tr><td><code>created_at</code></td><td>TEXT</td><td></td></tr><tr><td><code>source</code></td><td>TEXT</td><td></td></tr><tr><td><code>deal_value</code></td><td>TEXT</td><td></td></tr></tbody></table></div><details><summary>CREATE TABLE statement</summary><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> raw_leads (
+  lead_id    <span class="k">INTEGER</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  full_name  <span class="k">TEXT</span>,   <span class="c">-- inconsistent case and stray spaces</span>
+  email      <span class="k">TEXT</span>,   <span class="c">-- mixed case, some NULL</span>
+  phone      <span class="k">TEXT</span>,   <span class="c">-- many formats, some empty strings</span>
+  city       <span class="k">TEXT</span>,   <span class="c">-- spelling variants (Bangalore/Bengaluru, Bombay/Mumbai)</span>
+  created_at <span class="k">TEXT</span>,   <span class="c">-- FOUR different date formats, stored as text</span>
+  source     <span class="k">TEXT</span>,   <span class="c">-- inconsistent labels</span>
+  deal_value <span class="k">TEXT</span>    <span class="c">-- &#x27;25000&#x27;, &#x27;₹25,000&#x27;, &#x27;25k&#x27;, &#x27;N/A&#x27;, &#x27;&#x27; or NULL</span>
+)</code></pre></details></section></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../assets/js/app.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INNER JOIN | SQL for Data Analysts</title>
+<meta name="description" content="INNER JOIN: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Facts and descriptions live in separate tables, so nearly every report you build (sales by store, headcount by department, revenue by category) starts with a join.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/05-joins/01-inner-join.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="INNER JOIN | SQL for Data Analysts">
+<meta property="og:description" content="INNER JOIN: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Facts and descriptions live in separate tables, so nearly every report you build (sales by store, headcount by department, revenue by category) starts with a join.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/05-joins/01-inner-join.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/05-joins/index.html">05 Joining tables</a></li><li aria-current="page">INNER JOIN</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 05</span><span class="ln-title">Joining tables</span></summary><ol><li><a href="../../course/05-joins/01-inner-join.html" aria-current="page" data-lesson="05-joins/01-inner-join"><span class="ls-n">1</span><span class="ls-t">INNER JOIN</span></a></li><li><a href="../../course/05-joins/02-outer-joins.html" data-lesson="05-joins/02-outer-joins"><span class="ls-n">2</span><span class="ls-t">LEFT, RIGHT and FULL OUTER JOIN</span></a></li><li><a href="../../course/05-joins/03-multi-table-joins.html" data-lesson="05-joins/03-multi-table-joins"><span class="ls-n">3</span><span class="ls-t">Joining three or more tables</span></a></li><li><a href="../../course/05-joins/04-self-joins.html" data-lesson="05-joins/04-self-joins"><span class="ls-n">4</span><span class="ls-t">Self joins and hierarchies</span></a></li><li><a href="../../course/05-joins/05-semi-and-anti-joins.html" data-lesson="05-joins/05-semi-and-anti-joins"><span class="ls-n">5</span><span class="ls-t">Semi joins and anti joins</span></a></li><li><a href="../../course/05-joins/06-cross-joins.html" data-lesson="05-joins/06-cross-joins"><span class="ls-n">6</span><span class="ls-t">CROSS JOIN and generating combinations</span></a></li><li><a href="../../course/05-joins/07-join-pitfalls.html" data-lesson="05-joins/07-join-pitfalls"><span class="ls-n">7</span><span class="ls-t">Join pitfalls, fan-out and double counting</span></a></li><li><a href="../../course/05-joins/quiz.html" class="ls-quiz" data-quiz="05-joins"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="05-joins/01-inner-join"><header class="lesson-head"><p class="kicker">Module 05 · Lesson 1 of 7 · 30 min</p><h1>INNER JOIN</h1><p class="job"><span class="job-label">On the job</span> Facts and descriptions live in separate tables, so nearly every report you build (sales by store, headcount by department, revenue by category) starts with a join.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Combine two tables with INNER JOIN and a join condition in ON</li><li>Choose between ON and USING, and know which databases support USING</li><li>Use table aliases and qualify column names to avoid ambiguity errors</li><li>Predict which rows an inner join keeps and which it drops</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The regional manager asks: "How many in-store orders did each store take?" The <code>orders</code> table knows the
+<code>store_id</code> of every in-store order, but not the store's name or city. Those live in <code>stores</code>. To answer in words a
+manager understands, you need columns from both tables in one result. A join does exactly that.</p>
+<h2 id="why-data-is-split-across-tables">Why data is split across tables</h2>
+<p>Brightcart stores each fact once. A store's name and city sit in one row of <code>stores</code>; each order only carries the
+store's key, <code>store_id</code>. This avoids repeating "Brightcart Mumbai, Mumbai, West" on 174 order rows, and it means a
+renamed store is fixed in one place. The price you pay is that questions crossing tables need a join.</p>
+<p>The link is a <strong>key</strong>: <code>stores.store_id</code> is the primary key of <code>stores</code> (unique, one row per store), and
+<code>orders.store_id</code> is a foreign key pointing at it. Most joins you write follow a foreign key to its primary key.</p>
+<h2 id="the-shape-of-an-inner-join">The shape of an inner join</h2>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">In-store orders with the store&#x27;s name</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: In-store orders with the store&#x27;s name</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> orders.order_id,
+       orders.order_date,
+       stores.store_name,
+       stores.city
+<span class="k">FROM</span> orders
+<span class="k">INNER</span> <span class="k">JOIN</span> stores
+  <span class="k">ON</span> orders.store_id = stores.store_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT orders.order_id,
+       orders.order_date,
+       stores.store_name,
+       stores.city
+FROM orders
+INNER JOIN stores
+  ON orders.store_id = stores.store_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Read it as: for every pair of one <code>orders</code> row and one <code>stores</code> row, keep the pair when the <code>ON</code> condition is
+true. Each order matches at most one store, so the result has one row per in-store order, now carrying the
+store's name and city.</p>
+<p><code>INNER</code> is optional: <code>JOIN</code> on its own means <code>INNER JOIN</code> in every major database. This course writes <code>JOIN</code>
+from here on.</p>
+<h2 id="what-an-inner-join-drops">What an inner join drops</h2>
+<p>An inner join keeps only rows that found a partner. Online and marketplace orders have <code>store_id</code> NULL, and
+<code>NULL = 3</code> is never true, so those orders vanish from the result.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">How many orders survive the join</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: How many orders survive the join</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> orders_with_a_store
+<span class="k">FROM</span> orders
+<span class="k">JOIN</span> stores
+  <span class="k">ON</span> orders.store_id = stores.store_id;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT COUNT(*) AS orders_with_a_store
+FROM orders
+JOIN stores
+  ON orders.store_id = stores.store_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The result is 902, the number of orders with <code>channel = 'Store'</code>, out of 2,957 orders in total. That is correct
+for "orders per store", but it would be a silent bug if the question were "orders per region": you would lose
+two thirds of the business. Always ask what the join removes.</p>
+<h2 id="table-aliases">Table aliases</h2>
+<p>Writing <code>orders.</code> and <code>stores.</code> in front of every column gets long. A <strong>table alias</strong> is a short name given in
+<code>FROM</code> or <code>JOIN</code>; once you define it, use it everywhere in the query.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">In-store orders per store</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: In-store orders per store</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> s.store_name,
+       s.city,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> stores <span class="k">AS</span> s
+  <span class="k">ON</span> o.store_id = s.store_id
+<span class="k">GROUP</span> <span class="k">BY</span> s.store_id, s.store_name, s.city
+<span class="k">ORDER</span> <span class="k">BY</span> orders <span class="k">DESC</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT s.store_name,
+       s.city,
+       COUNT(*) AS orders
+FROM orders AS o
+JOIN stores AS s
+  ON o.store_id = s.store_id
+GROUP BY s.store_id, s.store_name, s.city
+ORDER BY orders DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>One row per store. <code>AS</code> is optional for table aliases (<code>FROM orders o</code>), and that short form is the common
+style. Pick aliases that hint at the table (<code>o</code>, <code>oi</code>, <code>p</code>, <code>c</code>), not <code>a</code>, <code>b</code>, <code>c</code> in order of appearance.</p>
+<aside class="callout co-note"><p class="co-head"><span class="co-icon" aria-hidden="true">i</span><span class="co-kind">Note</span><span class="co-title">Oracle and table aliases</span></p><p>Oracle rejects <code>AS</code> before a table alias: write <code>FROM orders o</code>, not <code>FROM orders AS o</code>. Leaving <code>AS</code> out
+works in every database, so it is the portable habit.</p></aside>
+<h2 id="ambiguous-column-names">Ambiguous column names</h2>
+<p>Both <code>orders</code> and <code>stores</code> have a <code>region</code> column. In <code>orders</code> it is the <strong>customer's</strong> region; in <code>stores</code> it is
+the store's. If you write <code>region</code> without saying which table, the database cannot choose and stops:</p>
+<figure class="sql-run expect-error" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">This query fails on purpose</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> o.order_id, region
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> stores s <span class="k">ON</span> o.store_id = s.store_id;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT o.order_id, region
+FROM orders o
+JOIN stores s ON o.store_id = s.store_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>SQLite reports <code>ambiguous column name: region</code>; PostgreSQL, SQL Server and MySQL raise the same kind of error.
+The fix is to qualify the column, and the choice matters: 97 in-store orders came from customers whose home
+region differs from the store's region.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Customer region next to store region</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Customer region next to store region</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> o.order_id,
+       o.region <span class="k">AS</span> customer_region,
+       s.region <span class="k">AS</span> store_region,
+       s.store_name
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> stores s <span class="k">ON</span> o.store_id = s.store_id
+<span class="k">WHERE</span> o.region &lt;&gt; s.region
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT o.order_id,
+       o.region AS customer_region,
+       s.region AS store_region,
+       s.store_name
+FROM orders o
+JOIN stores s ON o.store_id = s.store_id
+WHERE o.region &lt;&gt; s.region
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Qualify every column once you join</span></p><p>Even when a column name is unique today, write <code>o.order_date</code>, not <code>order_date</code>. If someone later adds an
+<code>order_date</code> column to the other table, an unqualified query breaks. Qualified columns also tell the reader
+where each value comes from.</p></aside>
+<h2 id="on-versus-using">ON versus USING</h2>
+<p>When the key column has the <strong>same name</strong> in both tables, <code>USING</code> is a shorter way to write an equality join:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Headcount of active staff by department</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Headcount of active staff by department</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> d.department_name,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> active_staff
+<span class="k">FROM</span> employees e
+<span class="k">JOIN</span> departments d <span class="k">USING</span> (department_id)
+<span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> d.department_name
+<span class="k">ORDER</span> <span class="k">BY</span> active_staff <span class="k">DESC</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT d.department_name,
+       COUNT(*) AS active_staff
+FROM employees e
+JOIN departments d USING (department_id)
+WHERE e.termination_date IS NULL
+GROUP BY d.department_name
+ORDER BY active_staff DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>JOIN departments d USING (department_id)</code> means the same as <code>ON e.department_id = d.department_id</code>, with one
+difference: the result has a single merged <code>department_id</code> column, which you may refer to without a table
+prefix. <code>SELECT *</code> shows it once.</p>
+<p>Use <code>ON</code> when:</p>
+<ul>
+<li>the column names differ, for example <code>stores.manager_employee_id = employees.employee_id</code>;</li>
+<li>the condition is not plain equality, or has several parts (<code>ON a.x = b.x AND b.status = 'Active'</code>);</li>
+<li>you need the query to run on SQL Server.</li>
+</ul>
+<p><code>ON</code> works everywhere and handles every case, so many teams use it exclusively. Recognize <code>USING</code> when you read it.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A join where the key names differ: store managers</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: A join where the key names differ: store managers</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> s.store_name,
+       e.first_name,
+       e.last_name,
+       e.job_title
+<span class="k">FROM</span> stores s
+<span class="k">JOIN</span> employees e
+  <span class="k">ON</span> s.manager_employee_id = e.employee_id
+<span class="k">ORDER</span> <span class="k">BY</span> s.store_id;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT s.store_name,
+       e.first_name,
+       e.last_name,
+       e.job_title
+FROM stores s
+JOIN employees e
+  ON s.manager_employee_id = e.employee_id
+ORDER BY s.store_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">USING support</span></p><p>PostgreSQL, MySQL, Oracle, SQLite, BigQuery and Snowflake support <code>USING</code>. SQL Server does not; write the
+equality in <code>ON</code>.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> d.department_name, <span class="f">COUNT</span>(*) <span class="k">AS</span> active_staff
+<span class="k">FROM</span> employees <span class="k">AS</span> e
+<span class="k">JOIN</span> departments <span class="k">AS</span> d
+  <span class="k">ON</span> e.department_id = d.department_id
+<span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> d.department_name;</code></pre></figure>
+<aside class="callout co-warning"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Warning</span><span class="co-title">Avoid NATURAL JOIN</span></p><p><code>NATURAL JOIN</code> joins on <strong>every</strong> column whose name appears in both tables. <code>orders NATURAL JOIN stores</code>
+would match on <code>store_id</code> <em>and</em> <code>region</code>, silently dropping the 97 orders above. Name your join columns.</p></aside>
+<h2 id="the-old-comma-syntax">The old comma syntax</h2>
+<p>You will meet older code that lists tables with commas and puts the join condition in <code>WHERE</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Comma join (old style)</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: Comma join (old style)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> o.order_id, s.store_name
+<span class="k">FROM</span> orders o, stores s
+<span class="k">WHERE</span> o.store_id = s.store_id
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT o.order_id, s.store_name
+FROM orders o, stores s
+WHERE o.store_id = s.store_id
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>It returns the same rows as the <code>JOIN ... ON</code> version. The risk is that forgetting the <code>WHERE</code> condition pairs
+every order with every store (2,957 x 10 = 29,570 rows) instead of raising an error. Write explicit <code>JOIN ... ON</code>.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Joining on the wrong columns</span></p><p><code>ON o.order_id = s.store_id</code> runs without complaint, because both are integers, and returns nonsense: order 3
+paired with the Delhi store. The database checks only that the condition is true, not that it makes sense.
+Join a foreign key to the primary key it references, and sanity-check the row count afterwards.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="05-joins/01-inner-join#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Employees and their departments</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>first_name</code>, <code>last_name</code> and <code>department_name</code> of every employee who works in the <strong>Finance</strong>
+department (include people who have left). One row per employee.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Employees and their departments</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> e.first_name, e.last_name
+<span class="k">FROM</span> employees e
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT e.first_name, e.last_name
+FROM employees e</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join <code>employees</code> to <code>departments</code> on <code>department_id</code>, then filter on <code>department_name</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> e.first_name, e.last_name, d.department_name
+<span class="k">FROM</span> employees e
+<span class="k">JOIN</span> departments d <span class="k">ON</span> e.department_id = d.department_id
+<span class="k">WHERE</span> d.department_name = <span class="s">&#x27;Finance&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The department name lives only in <code>departments</code>, so you need the join before you can filter on it. Each
+employee matches exactly one department, so there is one row per Finance employee.</p></details><template class="sol-src">SELECT e.first_name, e.last_name, d.department_name
+FROM employees e
+JOIN departments d ON e.department_id = d.department_id
+WHERE d.department_name = &#x27;Finance&#x27;;</template></section>
+<section class="ex" id="ex-2" data-ex="05-joins/01-inner-join#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Revenue by product category</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return each product <code>category</code> and its total line revenue as <code>revenue</code>, rounded to 2 decimals, across all
+order lines (include cancelled orders for this exercise). Line revenue is <code>quantity * unit_price * (1 - discount)</code>,
+using the price stored on <code>order_items</code>. One row per category, highest revenue first.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Revenue by product category</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> p.category
+<span class="k">FROM</span> order_items oi
+<span class="k">JOIN</span> products p <span class="k">ON</span> oi.product_id = p.product_id
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT p.category
+FROM order_items oi
+JOIN products p ON oi.product_id = p.product_id</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join <code>order_items</code> to <code>products</code> on <code>product_id</code>. Use <code>oi.unit_price</code> (the price charged), not <code>p.unit_price</code>
+(today's list price). Group by category.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> p.category,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> order_items oi
+<span class="k">JOIN</span> products p <span class="k">ON</span> oi.product_id = p.product_id
+<span class="k">GROUP</span> <span class="k">BY</span> p.category
+<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Both tables have a <code>unit_price</code> column, so it must be qualified. <code>oi.unit_price</code> is what the customer paid on the
+day; <code>p.unit_price</code> is the current list price and would misstate history. The five category totals are all
+different, so <code>ORDER BY revenue DESC</code> fully determines the order.</p></details><template class="sol-src">SELECT p.category,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue
+FROM order_items oi
+JOIN products p ON oi.product_id = p.product_id
+GROUP BY p.category
+ORDER BY revenue DESC;</template></section>
+<section class="ex" id="ex-3" data-ex="05-joins/01-inner-join#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>In-store sales by store region</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For orders that are <strong>not cancelled</strong>, count in-store orders by the <strong>store's</strong> region (not the customer's).
+Return <code>store_region</code> and <code>orders</code>, one row per store region, most orders first.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: In-store sales by store region</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Both tables have <code>region</code>. You need <code>s.region</code>. Filter <code>o.status &lt;&gt; 'Cancelled'</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> s.region <span class="k">AS</span> store_region,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> stores s <span class="k">ON</span> o.store_id = s.store_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> s.region
+<span class="k">ORDER</span> <span class="k">BY</span> orders <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>o.region</code> would group by where the customer lives. The question is about where the store is, so qualify with
+<code>s.</code>. The inner join also correctly removes online and marketplace orders, which have no store.</p></details><template class="sol-src">SELECT s.region AS store_region,
+       COUNT(*) AS orders
+FROM orders o
+JOIN stores s ON o.store_id = s.store_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY s.region
+ORDER BY orders DESC;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="05-joins/01-inner-join#c1" data-a="1"><div class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span><p><code>orders</code> has 2,957 rows. 902 of them have a non-NULL <code>store_id</code>, and every one of those matches a store.
+How many rows does <code>SELECT * FROM orders o JOIN stores s ON o.store_id = s.store_id</code> return?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>2,957</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>902</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>10</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>29,570</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">An inner join keeps only rows that found a partner. Rows with a NULL <code>store_id</code> never satisfy the equality, so they are dropped. 29,570 is what you would get with no join condition at all.</p></div></div>
+<div class="chk" data-chk="05-joins/01-inner-join#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Which query fails with an "ambiguous column" error?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>SELECT o.region FROM orders o JOIN stores s ON o.store_id = s.store_id;</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>SELECT store_id FROM orders o JOIN stores s ON o.store_id = s.store_id;</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>SELECT store_id FROM orders o JOIN stores s USING (store_id);</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span><code>SELECT s.store_name FROM orders o JOIN stores s ON o.store_id = s.store_id;</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">With <code>ON</code>, both <code>o.store_id</code> and <code>s.store_id</code> exist, so an unqualified <code>store_id</code> is ambiguous. <code>USING</code> merges the key into one column, which you may name without a prefix.</p></div></div>
+<div class="chk" data-chk="05-joins/01-inner-join#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>You must run a query on SQL Server that joins <code>employees</code> to <code>departments</code> on <code>department_id</code>. Which join clause works?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span><code>JOIN departments d USING (department_id)</code></span></label><label class="opt"><input type="radio" name="chk3" value="1"><span><code>JOIN departments d ON e.department_id = d.department_id</code></span></label><label class="opt"><input type="radio" name="chk3" value="2"><span><code>NATURAL JOIN departments d</code></span></label><label class="opt"><input type="radio" name="chk3" value="3"><span><code>JOIN departments d WITH department_id</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">SQL Server supports neither <code>USING</code> nor <code>NATURAL JOIN</code>. <code>ON</code> with an explicit equality works in every database.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>JOIN ... ON</code> pairs rows from two tables and keeps the pairs where the condition is true.</li>
+<li>An inner join drops rows without a partner, including rows whose key is NULL. Check what it removed.</li>
+<li>Give tables short aliases and qualify every column; ambiguous names are an error, and a wrong choice is a silent bug.</li>
+<li><code>USING (col)</code> is shorthand for an equality on a same-named column; <code>ON</code> works everywhere, including SQL Server.</li>
+</ul><div class="lesson-done" data-lesson="05-joins/01-inner-join" data-review="INNER JOIN keeps only the row pairs whose join condition is true; qualify every column with a table alias so the query is unambiguous."><p class="ld-review"><strong>Key idea:</strong> INNER JOIN keeps only the row pairs whose join condition is true; qualify every column with a table alias so the query is unambiguous.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/04-aggregation/06-order-of-execution.html"><span>Previous</span>How a query is evaluated</a><a class="pg-next" href="../../course/05-joins/02-outer-joins.html"><span>Next</span>LEFT, RIGHT and FULL OUTER JOIN</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

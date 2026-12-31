@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cohort analysis | SQL for Data Analysts</title>
+<meta name="description" content="Cohort analysis: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. When someone asks &quot;are the customers we acquire now better or worse than last year&#x27;s?&quot;, a cohort retention table is the standard answer, and building it in SQL is a common take-home task.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/10-time-analysis/03-cohorts.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cohort analysis | SQL for Data Analysts">
+<meta property="og:description" content="Cohort analysis: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. When someone asks &quot;are the customers we acquire now better or worse than last year&#x27;s?&quot;, a cohort retention table is the standard answer, and building it in SQL is a common take-home task.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/10-time-analysis/03-cohorts.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/10-time-analysis/index.html">10 Time-based analysis</a></li><li aria-current="page">Cohort analysis</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 10</span><span class="ln-title">Time-based analysis</span></summary><ol><li><a href="../../course/10-time-analysis/01-date-spines.html" data-lesson="10-time-analysis/01-date-spines"><span class="ls-n">1</span><span class="ls-t">Date spines and filling gaps</span></a></li><li><a href="../../course/10-time-analysis/02-period-over-period.html" data-lesson="10-time-analysis/02-period-over-period"><span class="ls-n">2</span><span class="ls-t">Month-over-month and year-over-year</span></a></li><li><a href="../../course/10-time-analysis/03-cohorts.html" aria-current="page" data-lesson="10-time-analysis/03-cohorts"><span class="ls-n">3</span><span class="ls-t">Cohort analysis</span></a></li><li><a href="../../course/10-time-analysis/04-retention-and-churn.html" data-lesson="10-time-analysis/04-retention-and-churn"><span class="ls-n">4</span><span class="ls-t">Retention and churn</span></a></li><li><a href="../../course/10-time-analysis/05-funnels.html" data-lesson="10-time-analysis/05-funnels"><span class="ls-n">5</span><span class="ls-t">Conversion funnels</span></a></li><li><a href="../../course/10-time-analysis/06-sessionization.html" data-lesson="10-time-analysis/06-sessionization"><span class="ls-n">6</span><span class="ls-t">Sessionization</span></a></li><li><a href="../../course/10-time-analysis/quiz.html" class="ls-quiz" data-quiz="10-time-analysis"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="10-time-analysis/03-cohorts"><header class="lesson-head"><p class="kicker">Module 10 · Lesson 3 of 6 · 40 min</p><h1>Cohort analysis</h1><p class="job"><span class="job-label">On the job</span> When someone asks "are the customers we acquire now better or worse than last year's?", a cohort retention table is the standard answer, and building it in SQL is a common take-home task.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Assign each customer to a cohort by the month of their first order</li><li>Calculate the number of months between a cohort month and each later order</li><li>Pivot cohort activity into a retention matrix with conditional aggregation</li><li>Mark periods that have not happened yet as NULL instead of 0</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Brightcart acquired 211 new customers in 2025, more than in any earlier year. The marketing lead asks: "Do these
+new customers come back as often as the ones we won in 2024?" Total monthly active customers cannot answer that,
+because old and new customers are mixed together. A <strong>cohort analysis</strong> separates them: it groups customers by when
+they started and follows each group over time.</p>
+<h2 id="step-1-one-cohort-per-customer">Step 1: one cohort per customer</h2>
+<p>A cohort is a group of customers who share a starting event in the same period. The most common choice is the
+month of the first order. Define it from the <strong>whole</strong> history, using non-cancelled orders, so the first order is
+one the customer actually completed.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">First-order month per customer</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: First-order month per customer</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id,
+       <span class="f">MIN</span>(order_date) <span class="k">AS</span> first_order_at,
+       <span class="f">date</span>(<span class="f">MIN</span>(order_date), <span class="s">&#x27;start of month&#x27;</span>) <span class="k">AS</span> cohort_month
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id
+<span class="k">ORDER</span> <span class="k">BY</span> customer_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT customer_id,
+       MIN(order_date) AS first_order_at,
+       date(MIN(order_date), &#x27;start of month&#x27;) AS cohort_month
+FROM orders
+WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY customer_id
+ORDER BY customer_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>One row per customer. Counting customers per <code>cohort_month</code> gives the cohort sizes, which is also the "new
+customers per month" metric:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">New customers (cohort size) per month in 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: New customers (cohort size) per month in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> first_orders <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id,
+         <span class="f">date</span>(<span class="f">MIN</span>(order_date), <span class="s">&#x27;start of month&#x27;</span>) <span class="k">AS</span> cohort_month
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, cohort_month) <span class="k">AS</span> cohort,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> new_customers
+<span class="k">FROM</span> first_orders
+<span class="k">WHERE</span> cohort_month &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> cohort_month
+<span class="k">ORDER</span> <span class="k">BY</span> cohort_month;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14">WITH first_orders AS (
+  SELECT customer_id,
+         date(MIN(order_date), &#x27;start of month&#x27;) AS cohort_month
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY customer_id
+)
+SELECT strftime(&#x27;%Y-%m&#x27;, cohort_month) AS cohort,
+       COUNT(*) AS new_customers
+FROM first_orders
+WHERE cohort_month &gt;= &#x27;2025-01-01&#x27;
+GROUP BY cohort_month
+ORDER BY cohort_month;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Finding the "first" order after filtering the date range</span></p><p><code>SELECT customer_id, MIN(order_date) FROM orders WHERE status &lt;&gt; 'Cancelled' AND order_date &gt;= '2025-01-01' GROUP BY customer_id</code> finds each
+customer's first order <strong>in 2025</strong>, so every returning customer from 2023 and 2024 looks new. That query
+finds 462 "new" customers in 2025; the true number is 211. Compute the first order over all history in a CTE,
+then filter the cohorts.</p></aside>
+<h2 id="step-2-months-since-the-first-order">Step 2: months since the first order</h2>
+<p>To line cohorts up, measure every later order as "month 0, month 1, month 2..." after the cohort month. Turn each
+month into a single number (<code>year * 12 + month</code>) and subtract:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Month numbers for a few orders</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Month numbers for a few orders</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_date,
+       <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, order_date) <span class="k">AS</span> <span class="k">INTEGER</span>) * <span class="m">12</span>
+         + <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%m&#x27;</span>, order_date) <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> month_index
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_id <span class="k">IN</span> (<span class="m">1</span>, <span class="m">500</span>, <span class="m">1500</span>);
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT order_date,
+       CAST(strftime(&#x27;%Y&#x27;, order_date) AS INTEGER) * 12
+         + CAST(strftime(&#x27;%m&#x27;, order_date) AS INTEGER) AS month_index
+FROM orders
+WHERE order_id IN (1, 500, 1500);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The difference between two month indexes is the number of calendar months between them: an order on 31 March and
+another on 1 April are one month apart, which is exactly what a monthly cohort table needs. Now attach a
+<code>month_number</code> to every non-cancelled order. <code>DISTINCT</code> keeps one row per customer per month, because a customer
+who orders three times in one month is still one active customer that month.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Activity by months since first order</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Activity by months since first order</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> first_orders <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id,
+         <span class="f">date</span>(<span class="f">MIN</span>(order_date), <span class="s">&#x27;start of month&#x27;</span>) <span class="k">AS</span> cohort_month
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+),
+activity <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">DISTINCT</span>
+         f.customer_id,
+         f.cohort_month,
+         (<span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) <span class="k">AS</span> <span class="k">INTEGER</span>) * <span class="m">12</span> + <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%m&#x27;</span>, o.order_date) <span class="k">AS</span> <span class="k">INTEGER</span>))
+       - (<span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, f.cohort_month) <span class="k">AS</span> <span class="k">INTEGER</span>) * <span class="m">12</span> + <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%m&#x27;</span>, f.cohort_month) <span class="k">AS</span> <span class="k">INTEGER</span>))
+         <span class="k">AS</span> month_number
+  <span class="k">FROM</span> first_orders <span class="k">AS</span> f
+  <span class="k">JOIN</span> orders <span class="k">AS</span> o
+    <span class="k">ON</span> o.customer_id = f.customer_id
+   <span class="k">AND</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, cohort_month) <span class="k">AS</span> cohort,
+       month_number,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> active_customers
+<span class="k">FROM</span> activity
+<span class="k">WHERE</span> cohort_month = <span class="s">&#x27;2025-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> cohort_month, month_number
+<span class="k">ORDER</span> <span class="k">BY</span> month_number;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH first_orders AS (
+  SELECT customer_id,
+         date(MIN(order_date), &#x27;start of month&#x27;) AS cohort_month
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY customer_id
+),
+activity AS (
+  SELECT DISTINCT
+         f.customer_id,
+         f.cohort_month,
+         (CAST(strftime(&#x27;%Y&#x27;, o.order_date) AS INTEGER) * 12 + CAST(strftime(&#x27;%m&#x27;, o.order_date) AS INTEGER))
+       - (CAST(strftime(&#x27;%Y&#x27;, f.cohort_month) AS INTEGER) * 12 + CAST(strftime(&#x27;%m&#x27;, f.cohort_month) AS INTEGER))
+         AS month_number
+  FROM first_orders AS f
+  JOIN orders AS o
+    ON o.customer_id = f.customer_id
+   AND o.status &lt;&gt; &#x27;Cancelled&#x27;
+)
+SELECT strftime(&#x27;%Y-%m&#x27;, cohort_month) AS cohort,
+       month_number,
+       COUNT(*) AS active_customers
+FROM activity
+WHERE cohort_month = &#x27;2025-01-01&#x27;
+GROUP BY cohort_month, month_number
+ORDER BY month_number;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>This is the "long" shape: one row per cohort per month number. Month 0 always equals the cohort size (20 for
+January 2025), because every customer ordered in their own first month. Month numbers with nobody active simply do
+not appear, the same gap problem as in the <a href="01-date-spines.html">date spines lesson</a>.</p>
+<h2 id="step-3-pivot-into-a-retention-matrix">Step 3: pivot into a retention matrix</h2>
+<p>Stakeholders read cohorts as a matrix: one row per cohort, one column per month number, each cell the percentage
+of the cohort still active. Conditional aggregation does the pivot: <code>COUNT(DISTINCT CASE WHEN month_number = 1
+THEN customer_id END)</code> counts only customers active in month 1.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Retention matrix for the 2024 cohorts (% of cohort active)</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Retention matrix for the 2024 cohorts (% of cohort active)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> first_orders <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id,
+         <span class="f">date</span>(<span class="f">MIN</span>(order_date), <span class="s">&#x27;start of month&#x27;</span>) <span class="k">AS</span> cohort_month
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+),
+activity <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">DISTINCT</span>
+         f.customer_id,
+         f.cohort_month,
+         (<span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) <span class="k">AS</span> <span class="k">INTEGER</span>) * <span class="m">12</span> + <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%m&#x27;</span>, o.order_date) <span class="k">AS</span> <span class="k">INTEGER</span>))
+       - (<span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, f.cohort_month) <span class="k">AS</span> <span class="k">INTEGER</span>) * <span class="m">12</span> + <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%m&#x27;</span>, f.cohort_month) <span class="k">AS</span> <span class="k">INTEGER</span>))
+         <span class="k">AS</span> month_number
+  <span class="k">FROM</span> first_orders <span class="k">AS</span> f
+  <span class="k">JOIN</span> orders <span class="k">AS</span> o
+    <span class="k">ON</span> o.customer_id = f.customer_id
+   <span class="k">AND</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, cohort_month) <span class="k">AS</span> cohort,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id) <span class="k">AS</span> cohort_size,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> month_number = <span class="m">1</span>  <span class="k">THEN</span> customer_id <span class="k">END</span>) / <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id), <span class="m">1</span>) <span class="k">AS</span> m1,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> month_number = <span class="m">2</span>  <span class="k">THEN</span> customer_id <span class="k">END</span>) / <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id), <span class="m">1</span>) <span class="k">AS</span> m2,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> month_number = <span class="m">3</span>  <span class="k">THEN</span> customer_id <span class="k">END</span>) / <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id), <span class="m">1</span>) <span class="k">AS</span> m3,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> month_number = <span class="m">6</span>  <span class="k">THEN</span> customer_id <span class="k">END</span>) / <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id), <span class="m">1</span>) <span class="k">AS</span> m6,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> month_number = <span class="m">12</span> <span class="k">THEN</span> customer_id <span class="k">END</span>) / <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id), <span class="m">1</span>) <span class="k">AS</span> m12
+<span class="k">FROM</span> activity
+<span class="k">WHERE</span> cohort_month &gt;= <span class="s">&#x27;2024-01-01&#x27;</span> <span class="k">AND</span> cohort_month &lt; <span class="s">&#x27;2025-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> cohort_month
+<span class="k">ORDER</span> <span class="k">BY</span> cohort_month;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH first_orders AS (
+  SELECT customer_id,
+         date(MIN(order_date), &#x27;start of month&#x27;) AS cohort_month
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY customer_id
+),
+activity AS (
+  SELECT DISTINCT
+         f.customer_id,
+         f.cohort_month,
+         (CAST(strftime(&#x27;%Y&#x27;, o.order_date) AS INTEGER) * 12 + CAST(strftime(&#x27;%m&#x27;, o.order_date) AS INTEGER))
+       - (CAST(strftime(&#x27;%Y&#x27;, f.cohort_month) AS INTEGER) * 12 + CAST(strftime(&#x27;%m&#x27;, f.cohort_month) AS INTEGER))
+         AS month_number
+  FROM first_orders AS f
+  JOIN orders AS o
+    ON o.customer_id = f.customer_id
+   AND o.status &lt;&gt; &#x27;Cancelled&#x27;
+)
+SELECT strftime(&#x27;%Y-%m&#x27;, cohort_month) AS cohort,
+       COUNT(DISTINCT customer_id) AS cohort_size,
+       ROUND(100.0 * COUNT(DISTINCT CASE WHEN month_number = 1  THEN customer_id END) / COUNT(DISTINCT customer_id), 1) AS m1,
+       ROUND(100.0 * COUNT(DISTINCT CASE WHEN month_number = 2  THEN customer_id END) / COUNT(DISTINCT customer_id), 1) AS m2,
+       ROUND(100.0 * COUNT(DISTINCT CASE WHEN month_number = 3  THEN customer_id END) / COUNT(DISTINCT customer_id), 1) AS m3,
+       ROUND(100.0 * COUNT(DISTINCT CASE WHEN month_number = 6  THEN customer_id END) / COUNT(DISTINCT customer_id), 1) AS m6,
+       ROUND(100.0 * COUNT(DISTINCT CASE WHEN month_number = 12 THEN customer_id END) / COUNT(DISTINCT customer_id), 1) AS m12
+FROM activity
+WHERE cohort_month &gt;= &#x27;2024-01-01&#x27; AND cohort_month &lt; &#x27;2025-01-01&#x27;
+GROUP BY cohort_month
+ORDER BY cohort_month;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Each row is one cohort; <code>COUNT(DISTINCT customer_id)</code> over all its activity rows is the cohort size, because every
+customer has a month-0 row. Read across a row to see how one cohort decays; read down a column to see whether newer
+cohorts retain better at the same age. The cohorts are small (8 to 20 customers), so a single customer moves a cell
+by 5 to 12.5 points: always show the cohort size next to the percentages.</p>
+<p><code>CASE</code> without <code>ELSE</code> returns <code>NULL</code>, and <code>COUNT(DISTINCT ...)</code> ignores <code>NULL</code>, so each column counts only the
+customers whose activity matches that month.</p>
+<h2 id="step-4-do-not-report-the-future-as-zero">Step 4: do not report the future as zero</h2>
+<p>For the 2025 cohorts, many cells are in the future. The October 2025 cohort cannot have month-3 activity yet,
+because month 3 is January 2026 and the data ends in December 2025. Showing 0% there tells the reader the cohort
+collapsed. Return <code>NULL</code> for cells that cannot be observed yet.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">2025 cohorts with unobservable cells as NULL</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: 2025 cohorts with unobservable cells as NULL</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> first_orders <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id,
+         <span class="f">date</span>(<span class="f">MIN</span>(order_date), <span class="s">&#x27;start of month&#x27;</span>) <span class="k">AS</span> cohort_month
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+),
+activity <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">DISTINCT</span>
+         f.customer_id,
+         f.cohort_month,
+         (<span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) <span class="k">AS</span> <span class="k">INTEGER</span>) * <span class="m">12</span> + <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%m&#x27;</span>, o.order_date) <span class="k">AS</span> <span class="k">INTEGER</span>))
+       - (<span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, f.cohort_month) <span class="k">AS</span> <span class="k">INTEGER</span>) * <span class="m">12</span> + <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%m&#x27;</span>, f.cohort_month) <span class="k">AS</span> <span class="k">INTEGER</span>))
+         <span class="k">AS</span> month_number
+  <span class="k">FROM</span> first_orders <span class="k">AS</span> f
+  <span class="k">JOIN</span> orders <span class="k">AS</span> o
+    <span class="k">ON</span> o.customer_id = f.customer_id
+   <span class="k">AND</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, cohort_month) <span class="k">AS</span> cohort,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id) <span class="k">AS</span> cohort_size,
+       <span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">date</span>(cohort_month, <span class="s">&#x27;+1 month&#x27;</span>) &lt;= <span class="s">&#x27;2025-12-01&#x27;</span>
+            <span class="k">THEN</span> <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> month_number = <span class="m">1</span> <span class="k">THEN</span> customer_id <span class="k">END</span>) / <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id), <span class="m">1</span>)
+       <span class="k">END</span> <span class="k">AS</span> m1,
+       <span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">date</span>(cohort_month, <span class="s">&#x27;+3 months&#x27;</span>) &lt;= <span class="s">&#x27;2025-12-01&#x27;</span>
+            <span class="k">THEN</span> <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> month_number = <span class="m">3</span> <span class="k">THEN</span> customer_id <span class="k">END</span>) / <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id), <span class="m">1</span>)
+       <span class="k">END</span> <span class="k">AS</span> m3,
+       <span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">date</span>(cohort_month, <span class="s">&#x27;+6 months&#x27;</span>) &lt;= <span class="s">&#x27;2025-12-01&#x27;</span>
+            <span class="k">THEN</span> <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> month_number = <span class="m">6</span> <span class="k">THEN</span> customer_id <span class="k">END</span>) / <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id), <span class="m">1</span>)
+       <span class="k">END</span> <span class="k">AS</span> m6
+<span class="k">FROM</span> activity
+<span class="k">WHERE</span> cohort_month &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> cohort_month
+<span class="k">ORDER</span> <span class="k">BY</span> cohort_month;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH first_orders AS (
+  SELECT customer_id,
+         date(MIN(order_date), &#x27;start of month&#x27;) AS cohort_month
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY customer_id
+),
+activity AS (
+  SELECT DISTINCT
+         f.customer_id,
+         f.cohort_month,
+         (CAST(strftime(&#x27;%Y&#x27;, o.order_date) AS INTEGER) * 12 + CAST(strftime(&#x27;%m&#x27;, o.order_date) AS INTEGER))
+       - (CAST(strftime(&#x27;%Y&#x27;, f.cohort_month) AS INTEGER) * 12 + CAST(strftime(&#x27;%m&#x27;, f.cohort_month) AS INTEGER))
+         AS month_number
+  FROM first_orders AS f
+  JOIN orders AS o
+    ON o.customer_id = f.customer_id
+   AND o.status &lt;&gt; &#x27;Cancelled&#x27;
+)
+SELECT strftime(&#x27;%Y-%m&#x27;, cohort_month) AS cohort,
+       COUNT(DISTINCT customer_id) AS cohort_size,
+       CASE WHEN date(cohort_month, &#x27;+1 month&#x27;) &lt;= &#x27;2025-12-01&#x27;
+            THEN ROUND(100.0 * COUNT(DISTINCT CASE WHEN month_number = 1 THEN customer_id END) / COUNT(DISTINCT customer_id), 1)
+       END AS m1,
+       CASE WHEN date(cohort_month, &#x27;+3 months&#x27;) &lt;= &#x27;2025-12-01&#x27;
+            THEN ROUND(100.0 * COUNT(DISTINCT CASE WHEN month_number = 3 THEN customer_id END) / COUNT(DISTINCT customer_id), 1)
+       END AS m3,
+       CASE WHEN date(cohort_month, &#x27;+6 months&#x27;) &lt;= &#x27;2025-12-01&#x27;
+            THEN ROUND(100.0 * COUNT(DISTINCT CASE WHEN month_number = 6 THEN customer_id END) / COUNT(DISTINCT customer_id), 1)
+       END AS m6
+FROM activity
+WHERE cohort_month &gt;= &#x27;2025-01-01&#x27;
+GROUP BY cohort_month
+ORDER BY cohort_month;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>'2025-12-01'</code> is the last month in the data. In production you would compute it, for example
+<code>(SELECT date(MAX(order_date), 'start of month') FROM orders)</code>. Note also that December 2025 is still a partial
+month if the data was extracted mid-month; many teams exclude the current month from cohort tables for that reason.</p>
+<aside class="callout co-job"><p class="co-head"><span class="co-icon" aria-hidden="true">◆</span><span class="co-kind">On the job</span><span class="co-title">Variations you will be asked for</span></p><p>The same skeleton answers many questions: change the starting event (signup date, first subscription), the
+period (weeks, quarters), or the measure (revenue per cohort member instead of % active). "Revenue retention"
+cells use <code>SUM(CASE WHEN month_number = k THEN revenue END) / cohort_size</code>.</p>
+<p>[!dialect] Month differences in other databases
+SQL Server's <code>DATEDIFF(month, a, b)</code> counts month boundaries crossed, which is exactly the cohort month number.
+MySQL's <code>TIMESTAMPDIFF(MONTH, a, b)</code> counts <strong>complete</strong> months (31 March to 1 April is 0), so apply it to month
+starts only. PostgreSQL has no direct function; use the year*12 + month arithmetic.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">DATEDIFF</span>(month, f.cohort_month, o.order_date) <span class="k">AS</span> month_number
+<span class="k">FROM</span> first_orders <span class="k">AS</span> f
+<span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.customer_id = f.customer_id;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">TIMESTAMPDIFF</span>(MONTH, f.cohort_month, <span class="f">DATE_FORMAT</span>(o.order_date, <span class="s">&#x27;%Y-%m-01&#x27;</span>)) <span class="k">AS</span> month_number
+<span class="k">FROM</span> first_orders <span class="k">AS</span> f
+<span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.customer_id = f.customer_id;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> (<span class="f">EXTRACT</span>(YEAR <span class="k">FROM</span> o.order_date) - <span class="f">EXTRACT</span>(YEAR <span class="k">FROM</span> f.cohort_month)) * <span class="m">12</span>
+     + (<span class="f">EXTRACT</span>(MONTH <span class="k">FROM</span> o.order_date) - <span class="f">EXTRACT</span>(MONTH <span class="k">FROM</span> f.cohort_month)) <span class="k">AS</span> month_number
+<span class="k">FROM</span> first_orders <span class="k">AS</span> f
+<span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.customer_id = f.customer_id;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="10-time-analysis/03-cohorts#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>New customers per quarter</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Count new customers by the <strong>quarter</strong> of their first non-cancelled order, for all quarters in the data. Return
+<code>cohort_quarter</code> as text like <code>2024-Q3</code> and <code>new_customers</code>. One row per quarter, sorted by <code>cohort_quarter</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: New customers per quarter</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id, <span class="f">MIN</span>(order_date) <span class="k">AS</span> first_order_at
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT customer_id, MIN(order_date) AS first_order_at
+FROM orders
+WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY customer_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Find <code>MIN(order_date)</code> per customer first. The quarter number is <code>(month + 2) / 3</code> with integer division; build the
+label with <code>strftime('%Y', ...) || '-Q' || ...</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> first_orders <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, <span class="f">MIN</span>(order_date) <span class="k">AS</span> first_order_at
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, first_order_at) || <span class="s">&#x27;-Q&#x27;</span> ||
+       ((<span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%m&#x27;</span>, first_order_at) <span class="k">AS</span> <span class="k">INTEGER</span>) + <span class="m">2</span>) / <span class="m">3</span>) <span class="k">AS</span> cohort_quarter,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> new_customers
+<span class="k">FROM</span> first_orders
+<span class="k">GROUP</span> <span class="k">BY</span> cohort_quarter
+<span class="k">ORDER</span> <span class="k">BY</span> cohort_quarter;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Integer division maps months 1-3 to 1, 4-6 to 2, and so on. The labels sort correctly as text because the year
+comes first.</p></details><template class="sol-src">WITH first_orders AS (
+  SELECT customer_id, MIN(order_date) AS first_order_at
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY customer_id
+)
+SELECT strftime(&#x27;%Y&#x27;, first_order_at) || &#x27;-Q&#x27; ||
+       ((CAST(strftime(&#x27;%m&#x27;, first_order_at) AS INTEGER) + 2) / 3) AS cohort_quarter,
+       COUNT(*) AS new_customers
+FROM first_orders
+GROUP BY cohort_quarter
+ORDER BY cohort_quarter;</template></section>
+<section class="ex" id="ex-2" data-ex="10-time-analysis/03-cohorts#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Active customers by month number, 2024 cohorts</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For customers whose first non-cancelled order was in <strong>2024</strong>, count how many were active (placed at least one
+non-cancelled order) in each month after their first order, for month numbers <strong>0 to 6</strong>. Return <code>month_number</code> and
+<code>active_customers</code>. One row per month number, sorted by <code>month_number</code>.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Active customers by month number, 2024 cohorts</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Build <code>first_orders</code> and the <code>activity</code> CTE with <code>DISTINCT customer_id, cohort_month, month_number</code>, then filter to
+2024 cohorts and <code>month_number &lt;= 6</code>, and group by <code>month_number</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> first_orders <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id,
+         <span class="f">date</span>(<span class="f">MIN</span>(order_date), <span class="s">&#x27;start of month&#x27;</span>) <span class="k">AS</span> cohort_month
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+),
+activity <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">DISTINCT</span>
+         f.customer_id,
+         f.cohort_month,
+         (<span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) <span class="k">AS</span> <span class="k">INTEGER</span>) * <span class="m">12</span> + <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%m&#x27;</span>, o.order_date) <span class="k">AS</span> <span class="k">INTEGER</span>))
+       - (<span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, f.cohort_month) <span class="k">AS</span> <span class="k">INTEGER</span>) * <span class="m">12</span> + <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%m&#x27;</span>, f.cohort_month) <span class="k">AS</span> <span class="k">INTEGER</span>))
+         <span class="k">AS</span> month_number
+  <span class="k">FROM</span> first_orders <span class="k">AS</span> f
+  <span class="k">JOIN</span> orders <span class="k">AS</span> o
+    <span class="k">ON</span> o.customer_id = f.customer_id
+   <span class="k">AND</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+)
+<span class="k">SELECT</span> month_number,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> active_customers
+<span class="k">FROM</span> activity
+<span class="k">WHERE</span> cohort_month &gt;= <span class="s">&#x27;2024-01-01&#x27;</span> <span class="k">AND</span> cohort_month &lt; <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> month_number &lt;= <span class="m">6</span>
+<span class="k">GROUP</span> <span class="k">BY</span> month_number
+<span class="k">ORDER</span> <span class="k">BY</span> month_number;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Month 0 is the combined size of the twelve 2024 cohorts (176). The DISTINCT in <code>activity</code> is what makes each row
+"one customer active in one month"; without it, a customer with two orders in a month would count twice.</p></details><template class="sol-src">WITH first_orders AS (
+  SELECT customer_id,
+         date(MIN(order_date), &#x27;start of month&#x27;) AS cohort_month
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY customer_id
+),
+activity AS (
+  SELECT DISTINCT
+         f.customer_id,
+         f.cohort_month,
+         (CAST(strftime(&#x27;%Y&#x27;, o.order_date) AS INTEGER) * 12 + CAST(strftime(&#x27;%m&#x27;, o.order_date) AS INTEGER))
+       - (CAST(strftime(&#x27;%Y&#x27;, f.cohort_month) AS INTEGER) * 12 + CAST(strftime(&#x27;%m&#x27;, f.cohort_month) AS INTEGER))
+         AS month_number
+  FROM first_orders AS f
+  JOIN orders AS o
+    ON o.customer_id = f.customer_id
+   AND o.status &lt;&gt; &#x27;Cancelled&#x27;
+)
+SELECT month_number,
+       COUNT(*) AS active_customers
+FROM activity
+WHERE cohort_month &gt;= &#x27;2024-01-01&#x27; AND cohort_month &lt; &#x27;2025-01-01&#x27;
+  AND month_number &lt;= 6
+GROUP BY month_number
+ORDER BY month_number;</template></section>
+<section class="ex" id="ex-3" data-ex="10-time-analysis/03-cohorts#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Repeat rate within three months</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each <strong>2024</strong> cohort month, return <code>cohort</code> (text, <code>YYYY-MM</code>), <code>cohort_size</code>, and <code>repeat_3m_pct</code>: the
+percentage of the cohort that placed a non-cancelled order in <strong>month 1, 2 or 3</strong> after their first month, rounded
+to 1 decimal. One row per cohort, sorted by <code>cohort</code>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Repeat rate within three months</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use the same <code>activity</code> CTE. A customer active in both month 1 and month 3 must count once, so use
+<code>COUNT(DISTINCT CASE WHEN month_number BETWEEN 1 AND 3 THEN customer_id END)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> first_orders <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id,
+         <span class="f">date</span>(<span class="f">MIN</span>(order_date), <span class="s">&#x27;start of month&#x27;</span>) <span class="k">AS</span> cohort_month
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+),
+activity <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">DISTINCT</span>
+         f.customer_id,
+         f.cohort_month,
+         (<span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) <span class="k">AS</span> <span class="k">INTEGER</span>) * <span class="m">12</span> + <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%m&#x27;</span>, o.order_date) <span class="k">AS</span> <span class="k">INTEGER</span>))
+       - (<span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, f.cohort_month) <span class="k">AS</span> <span class="k">INTEGER</span>) * <span class="m">12</span> + <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%m&#x27;</span>, f.cohort_month) <span class="k">AS</span> <span class="k">INTEGER</span>))
+         <span class="k">AS</span> month_number
+  <span class="k">FROM</span> first_orders <span class="k">AS</span> f
+  <span class="k">JOIN</span> orders <span class="k">AS</span> o
+    <span class="k">ON</span> o.customer_id = f.customer_id
+   <span class="k">AND</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, cohort_month) <span class="k">AS</span> cohort,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id) <span class="k">AS</span> cohort_size,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> month_number <span class="k">BETWEEN</span> <span class="m">1</span> <span class="k">AND</span> <span class="m">3</span> <span class="k">THEN</span> customer_id <span class="k">END</span>)
+             / <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id), <span class="m">1</span>) <span class="k">AS</span> repeat_3m_pct
+<span class="k">FROM</span> activity
+<span class="k">WHERE</span> cohort_month &gt;= <span class="s">&#x27;2024-01-01&#x27;</span> <span class="k">AND</span> cohort_month &lt; <span class="s">&#x27;2025-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> cohort_month
+<span class="k">ORDER</span> <span class="k">BY</span> cohort_month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>COUNT(DISTINCT ...) counts a customer once even if they ordered in several of the three months. Summing the m1,
+m2 and m3 percentages instead would double count those customers.</p></details><template class="sol-src">WITH first_orders AS (
+  SELECT customer_id,
+         date(MIN(order_date), &#x27;start of month&#x27;) AS cohort_month
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY customer_id
+),
+activity AS (
+  SELECT DISTINCT
+         f.customer_id,
+         f.cohort_month,
+         (CAST(strftime(&#x27;%Y&#x27;, o.order_date) AS INTEGER) * 12 + CAST(strftime(&#x27;%m&#x27;, o.order_date) AS INTEGER))
+       - (CAST(strftime(&#x27;%Y&#x27;, f.cohort_month) AS INTEGER) * 12 + CAST(strftime(&#x27;%m&#x27;, f.cohort_month) AS INTEGER))
+         AS month_number
+  FROM first_orders AS f
+  JOIN orders AS o
+    ON o.customer_id = f.customer_id
+   AND o.status &lt;&gt; &#x27;Cancelled&#x27;
+)
+SELECT strftime(&#x27;%Y-%m&#x27;, cohort_month) AS cohort,
+       COUNT(DISTINCT customer_id) AS cohort_size,
+       ROUND(100.0 * COUNT(DISTINCT CASE WHEN month_number BETWEEN 1 AND 3 THEN customer_id END)
+             / COUNT(DISTINCT customer_id), 1) AS repeat_3m_pct
+FROM activity
+WHERE cohort_month &gt;= &#x27;2024-01-01&#x27; AND cohort_month &lt; &#x27;2025-01-01&#x27;
+GROUP BY cohort_month
+ORDER BY cohort_month;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="10-time-analysis/03-cohorts#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Why must the first-order date be calculated over all history rather than inside the reporting window?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>MIN() does not work with a WHERE clause</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>Otherwise customers who first ordered before the window look like new customers</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>A WHERE clause makes MIN() return the latest date</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>Cohorts must always start in January</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Filtering first and then taking MIN finds the first order inside the window. A customer from 2023 who ordered again in 2025 would be counted as a 2025 cohort member.</p></div></div>
+<div class="chk" data-chk="10-time-analysis/03-cohorts#c2" data-a="2"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>In a retention matrix, the October 2025 cohort shows 0% in the month-6 column, and the data ends in December 2025. What is wrong?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>Nothing; nobody from that cohort came back</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>The cohort size is wrong</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>Month 6 is April 2026, which has not happened yet, so the cell should be NULL, not 0</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>Month numbers should start at 1, not 0</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">A cell you cannot observe yet must be NULL (blank). Showing 0 makes the newest cohorts look as if they collapsed.</p></div></div>
+<div class="chk" data-chk="10-time-analysis/03-cohorts#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>What does <code>COUNT(DISTINCT CASE WHEN month_number = 2 THEN customer_id END)</code> count?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>All customers, with month 2 customers counted twice</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Customers with activity in month 2; the CASE returns NULL for other rows and COUNT ignores NULLs</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>The number of orders placed in month 2</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>Customers with no activity in month 2</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">CASE without ELSE yields NULL for non-matching rows, and COUNT skips NULLs. DISTINCT makes it customers, not activity rows.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Cohort = customers grouped by their starting period, computed over all history.</li>
+<li>Month number = (order year<em>12 + month) minus (cohort year</em>12 + month).</li>
+<li>Pivot month numbers into columns with <code>COUNT(DISTINCT CASE WHEN month_number = k THEN customer_id END)</code>.</li>
+<li>Show cohort sizes next to percentages, and use NULL for cells that have not happened yet.</li>
+</ul><div class="lesson-done" data-lesson="10-time-analysis/03-cohorts" data-review="A cohort table groups customers by when they started (first order month), measures activity by months since that start, and pivots the months into columns with COUNT(DISTINCT CASE ...)."><p class="ld-review"><strong>Key idea:</strong> A cohort table groups customers by when they started (first order month), measures activity by months since that start, and pivots the months into columns with COUNT(DISTINCT CASE ...).</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/10-time-analysis/02-period-over-period.html"><span>Previous</span>Month-over-month and year-over-year</a><a class="pg-next" href="../../course/10-time-analysis/04-retention-and-churn.html"><span>Next</span>Retention and churn</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

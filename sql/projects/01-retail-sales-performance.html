@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail sales performance review | SQL for Data Analysts</title>
+<meta name="description" content="Brightcart&#x27;s Head of Sales is preparing the 2026 plan and wants a fact base first. You will size revenue growth from 2023 to 2025, break it down by month, category, region and channel, measure what discounts cost in margin, find which categories get returned most, and show how concentrated revenue i">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/projects/01-retail-sales-performance.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Retail sales performance review | SQL for Data Analysts">
+<meta property="og:description" content="Brightcart&#x27;s Head of Sales is preparing the 2026 plan and wants a fact base first. You will size revenue growth from 2023 to 2025, break it down by month, category, region and channel, measure what discounts cost in margin, find which categories get returned most, and show how concentrated revenue i">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/projects/01-retail-sales-performance.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../index.html">Learning path</a></li><li><a href="../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../powerbi/index.html">Power BI</a></li><li><a href="../../glossary.html">Glossary</a></li><li><a href="../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../index.html">SQL track</a><ul><li><a href="../course/index.html">Course</a></li><li><a href="../projects/index.html" aria-current="page">Case studies</a></li><li><a href="../interview/index.html">Interview prep</a></li><li><a href="../reference/index.html">Reference</a></li><li><a href="../playground.html">Playground</a></li><li><a href="../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../projects/index.html">Case studies</a></li><li aria-current="page">Retail sales performance review</li></ol></nav>
+<div class="wrap narrow"><article class="prose page-project" data-page="projects/01-retail-sales-performance"><header class="page-head"><h1>Retail sales performance review</h1><p class="lede">Brightcart's Head of Sales is preparing the 2026 plan and wants a fact base first. You will size revenue growth from 2023 to 2025, break it down by month, category, region and channel, measure what discounts cost in margin, find which categories get returned most, and show how concentrated revenue is in a handful of customers. The output is a short written review backed by ten queries.</p><dl class="facts"><div><dt>Level</dt><dd>Intermediate</dd></div><div><dt>Tables</dt><dd>orders, order_items, products, customers, stores</dd></div><div><dt>Skills</dt><dd>joins, aggregation, conditional aggregation, CTEs, window functions</dd></div></dl><p class="db-note">Queries here run in your browser on the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><h2 id="the-brief">The brief</h2>
+<p><strong>Stakeholder:</strong> Sneha Agarwal, Head of Sales.</p>
+<p><strong>The question:</strong> "Before we set 2026 targets, I need to know where 2025 revenue came from. Which categories,
+regions and channels drove growth, are discounts paying for themselves, what are we losing to returns, and how
+dependent are we on our biggest customers?"</p>
+<p><strong>Deadline:</strong> a one-page review with supporting queries by Friday.</p>
+<p><strong>Definitions agreed with Finance</strong> (use them in every task):</p>
+<ul>
+<li>Revenue = <code>quantity * unit_price * (1 - discount)</code> summed over <code>order_items</code>.</li>
+<li>Cancelled orders are excluded from revenue: <code>o.status &lt;&gt; 'Cancelled'</code>. Returned orders stay in revenue; returns
+  are measured separately in task 8.</li>
+<li>Gross profit = revenue minus <code>products.unit_cost * quantity</code>. Gross margin % = gross profit / revenue * 100.</li>
+<li>Average order value (AOV) = revenue / number of distinct orders.</li>
+<li>A year or month is taken from <code>order_date</code>, which includes a time part.</li>
+</ul>
+<h2 id="the-data">The data</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Grain</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../data/orders.csv">orders.csv</a></td>
+<td>one row per order</td>
+<td>dates, status, channel, region, discount code</td>
+</tr>
+<tr>
+<td><a href="../data/order_items.csv">order_items.csv</a></td>
+<td>one row per order line</td>
+<td>quantity, price charged, line discount</td>
+</tr>
+<tr>
+<td><a href="../data/products.csv">products.csv</a></td>
+<td>one row per product</td>
+<td>category and unit cost</td>
+</tr>
+<tr>
+<td><a href="../data/customers.csv">customers.csv</a></td>
+<td>one row per customer</td>
+<td>name and segment</td>
+</tr>
+<tr>
+<td><a href="../data/stores.csv">stores.csv</a></td>
+<td>one row per physical store</td>
+<td>store names for the Store channel</td>
+</tr>
+<tr>
+<td><a href="../data/returns.csv">returns.csv</a></td>
+<td>one row per returned order line</td>
+<td>return rate and refunds</td>
+</tr>
+</tbody>
+</table></div>
+<p>You can also download the whole database as one SQLite file: <a href="../assets/db/course.sqlite">course.sqlite</a>.
+It opens in DB Browser for SQLite, DBeaver, or Python's <code>sqlite3</code> module.</p>
+<p>Revenue lives on <code>order_items</code>, but dates, status and channel live on <code>orders</code>, so almost every query joins the
+two. Joining one order to many lines is safe for sums of line revenue; it is <strong>not</strong> safe for counting orders,
+so count orders with <code>COUNT(DISTINCT o.order_id)</code>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The core join every task builds on</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: The core join every task builds on</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> o.order_id, o.order_date, o.status, o.channel, o.region,
+       p.category, oi.quantity, oi.unit_price, oi.discount,
+       oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">AS</span> line_revenue
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.product_id = oi.product_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT o.order_id, o.order_date, o.status, o.channel, o.region,
+       p.category, oi.quantity, oi.unit_price, oi.discount,
+       oi.quantity * oi.unit_price * (1 - oi.discount) AS line_revenue
+FROM orders AS o
+JOIN order_items AS oi ON oi.order_id = o.order_id
+JOIN products AS p ON p.product_id = oi.product_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="tasks">Tasks</h2>
+<p>Work through the tasks in order. Each one adds a piece of the final review.</p>
+<section class="ex" id="ex-1" data-ex="projects/01-retail-sales-performance#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol>
+<li>Sanity-check order statuses</li>
+</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Before measuring revenue, check what you are excluding. Return one row per order <code>status</code> with <code>orders</code> (the
+number of orders) and <code>pct_of_orders</code> (that count as a percentage of all orders, rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed2">Your answer for: 1. Sanity-check order statuses</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> status, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> status;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT status, COUNT(*) AS orders
+FROM orders
+GROUP BY status;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Group <code>orders</code> by <code>status</code>. For the percentage, divide by the total count, which <code>SUM(COUNT(*)) OVER ()</code> gives you
+on every row, and multiply by 100.0 so the division is not integer division.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> status,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(*) / <span class="f">SUM</span>(<span class="f">COUNT</span>(*)) <span class="k">OVER</span> (), <span class="m">1</span>) <span class="k">AS</span> pct_of_orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> status;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>SUM(COUNT(*)) OVER ()</code> sums the per-group counts across all groups, so every row can be divided by the grand
+total without a second query. Cancelled orders are about 7% of all orders: worth knowing before you exclude them.</p></details><template class="sol-src">SELECT status,
+       COUNT(*) AS orders,
+       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS pct_of_orders
+FROM orders
+GROUP BY status;</template></section>
+<section class="ex" id="ex-2" data-ex="projects/01-retail-sales-performance#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="2">
+<li>Revenue, orders and AOV by year</li>
+</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per calendar year with <code>year</code> (text such as <code>'2025'</code>), <code>orders</code> (distinct non-cancelled orders),
+<code>revenue</code> (rounded to 2 decimals) and <code>aov</code> (revenue / orders, rounded to 2 decimals).</p></div><div class="ed "><label class="sr-only" for="ed3">Your answer for: 2. Revenue, orders and AOV by year</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) <span class="k">AS</span> year,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">GROUP</span> <span class="k">BY</span> year;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT strftime(&#x27;%Y&#x27;, o.order_date) AS year,
+       COUNT(*) AS orders
+FROM orders AS o
+JOIN order_items AS oi ON oi.order_id = o.order_id
+GROUP BY year;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join <code>orders</code> to <code>order_items</code>, exclude cancelled orders, group by <code>strftime('%Y', o.order_date)</code>. Count orders
+with <code>COUNT(DISTINCT o.order_id)</code> because the join repeats each order once per line.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) <span class="k">AS</span> year,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id) <span class="k">AS</span> orders,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) / <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id), <span class="m">2</span>) <span class="k">AS</span> aov
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> year;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>COUNT(*)</code> after the join counts order lines, not orders, which would understate AOV. Revenue almost doubled each
+year while AOV stayed near 6,200 to 6,600, so growth came from more orders, not bigger baskets.</p></details><template class="sol-src">SELECT strftime(&#x27;%Y&#x27;, o.order_date) AS year,
+       COUNT(DISTINCT o.order_id) AS orders,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) / COUNT(DISTINCT o.order_id), 2) AS aov
+FROM orders AS o
+JOIN order_items AS oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY year;</template></section>
+<section class="ex" id="ex-3" data-ex="projects/01-retail-sales-performance#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="3">
+<li>Monthly revenue in 2025 against 2024</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Show seasonality and growth together. Return one row per month of 2025 with <code>month</code> (<code>'YYYY-MM'</code>), <code>revenue</code>
+(rounded to 2 decimals), <code>revenue_prev_year</code> (the same month of 2024, rounded to 2 decimals) and <code>yoy_pct</code>
+(percentage change from the 2024 month to the 2025 month, rounded to 1 decimal). Sort by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: 3. Monthly revenue in 2025 against 2024</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Build monthly revenue for every month in a CTE, then use <code>LAG(revenue, 12) OVER (ORDER BY month)</code> to fetch the
+value twelve rows earlier. Filter to 2025 in an outer query, after the window function has run.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date) <span class="k">AS</span> month,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> month
+),
+with_prev <span class="k">AS</span> (
+  <span class="k">SELECT</span> month, revenue,
+         <span class="f">LAG</span>(revenue, <span class="m">12</span>) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> month) <span class="k">AS</span> revenue_prev_year
+  <span class="k">FROM</span> monthly
+)
+<span class="k">SELECT</span> month,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(revenue_prev_year, <span class="m">2</span>) <span class="k">AS</span> revenue_prev_year,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (revenue - revenue_prev_year) / revenue_prev_year, <span class="m">1</span>) <span class="k">AS</span> yoy_pct
+<span class="k">FROM</span> with_prev
+<span class="k">WHERE</span> month &gt;= <span class="s">&#x27;2025-01&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>LAG(revenue, 12)</code> is only correct when every month is present; check that first (all 36 months have orders here).
+If you filtered to 2025 inside the CTE, the 2024 rows would be gone before LAG could see them and every
+<code>revenue_prev_year</code> would be NULL. October and November, the festive season, are roughly double a normal month.</p></details><template class="sol-src">WITH monthly AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, o.order_date) AS month,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY month
+),
+with_prev AS (
+  SELECT month, revenue,
+         LAG(revenue, 12) OVER (ORDER BY month) AS revenue_prev_year
+  FROM monthly
+)
+SELECT month,
+       ROUND(revenue, 2) AS revenue,
+       ROUND(revenue_prev_year, 2) AS revenue_prev_year,
+       ROUND(100.0 * (revenue - revenue_prev_year) / revenue_prev_year, 1) AS yoy_pct
+FROM with_prev
+WHERE month &gt;= &#x27;2025-01&#x27;
+ORDER BY month;</template></section>
+<section class="ex" id="ex-4" data-ex="projects/01-retail-sales-performance#e4" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="4">
+<li>Category mix and margin in 2025</li>
+</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For orders placed in 2025, return one row per product <code>category</code> with <code>revenue</code>, <code>gross_profit</code> (revenue minus
+<code>unit_cost * quantity</code>), both rounded to 2 decimals, <code>margin_pct</code> (gross profit / revenue * 100, rounded to 1
+decimal) and <code>revenue_share_pct</code> (the category's share of 2025 revenue, rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: 4. Category mix and margin in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join <code>products</code> for <code>category</code> and <code>unit_cost</code>. Filter 2025 with a half-open range on <code>order_date</code>. The share
+needs the total across categories: divide by <code>SUM(SUM(revenue_expression)) OVER ()</code>, or compute totals in a CTE.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> cat <span class="k">AS</span> (
+  <span class="k">SELECT</span> p.category,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue,
+         <span class="f">SUM</span>(oi.quantity * p.unit_cost) <span class="k">AS</span> cost
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> p.category
+)
+<span class="k">SELECT</span> category,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(revenue - cost, <span class="m">2</span>) <span class="k">AS</span> gross_profit,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (revenue - cost) / revenue, <span class="m">1</span>) <span class="k">AS</span> margin_pct,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * revenue / <span class="f">SUM</span>(revenue) <span class="k">OVER</span> (), <span class="m">1</span>) <span class="k">AS</span> revenue_share_pct
+<span class="k">FROM</span> cat;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Electronics is well over half of revenue at a margin close to the company average; Home is the second engine with
+the best margin. Grocery and Books are small and Grocery has the thinnest margin.</p></details><template class="sol-src">WITH cat AS (
+  SELECT p.category,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue,
+         SUM(oi.quantity * p.unit_cost) AS cost
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  JOIN products AS p ON p.product_id = oi.product_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY p.category
+)
+SELECT category,
+       ROUND(revenue, 2) AS revenue,
+       ROUND(revenue - cost, 2) AS gross_profit,
+       ROUND(100.0 * (revenue - cost) / revenue, 1) AS margin_pct,
+       ROUND(100.0 * revenue / SUM(revenue) OVER (), 1) AS revenue_share_pct
+FROM cat;</template></section>
+<section class="ex" id="ex-5" data-ex="projects/01-retail-sales-performance#e5" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="5">
+<li>Regional growth from 2024 to 2025</li>
+</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per <code>region</code> (from <code>orders.region</code>) with <code>revenue_2024</code> and <code>revenue_2025</code> (each rounded to 2
+decimals) and <code>growth_pct</code> (percentage change from 2024 to 2025, rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: 5. Regional growth from 2024 to 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use conditional aggregation: <code>SUM(CASE WHEN o.order_date &gt;= '2025-01-01' AND o.order_date &lt; '2026-01-01' THEN
+&lt;revenue&gt; END)</code>. Restrict the WHERE clause to 2024 and 2025 orders.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> r <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.region,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &lt; <span class="s">&#x27;2025-01-01&#x27;</span>
+                  <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">END</span>) <span class="k">AS</span> revenue_2024,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+                  <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">END</span>) <span class="k">AS</span> revenue_2025
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.region
+)
+<span class="k">SELECT</span> region,
+       <span class="f">ROUND</span>(revenue_2024, <span class="m">2</span>) <span class="k">AS</span> revenue_2024,
+       <span class="f">ROUND</span>(revenue_2025, <span class="m">2</span>) <span class="k">AS</span> revenue_2025,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (revenue_2025 - revenue_2024) / revenue_2024, <span class="m">1</span>) <span class="k">AS</span> growth_pct
+<span class="k">FROM</span> r;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Conditional aggregation puts two years side by side in one pass, which is easier to read than a self-join.
+International more than quadrupled from a tiny base: report the absolute numbers next to the percentage so a
+small base does not look like the biggest story. West overtook South as the largest region.</p></details><template class="sol-src">WITH r AS (
+  SELECT o.region,
+         SUM(CASE WHEN o.order_date &lt; &#x27;2025-01-01&#x27;
+                  THEN oi.quantity * oi.unit_price * (1 - oi.discount) END) AS revenue_2024,
+         SUM(CASE WHEN o.order_date &gt;= &#x27;2025-01-01&#x27;
+                  THEN oi.quantity * oi.unit_price * (1 - oi.discount) END) AS revenue_2025
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2024-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY o.region
+)
+SELECT region,
+       ROUND(revenue_2024, 2) AS revenue_2024,
+       ROUND(revenue_2025, 2) AS revenue_2025,
+       ROUND(100.0 * (revenue_2025 - revenue_2024) / revenue_2024, 1) AS growth_pct
+FROM r;</template></section>
+<section class="ex" id="ex-6" data-ex="projects/01-retail-sales-performance#e6" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="6">
+<li>Channel performance in 2025</li>
+</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For orders placed in 2025, return one row per <code>channel</code> with <code>orders</code> (distinct non-cancelled orders), <code>revenue</code>
+(rounded to 2 decimals), <code>aov</code> (rounded to 2 decimals) and <code>revenue_share_pct</code> (rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: 6. Channel performance in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Same pattern as task 2, grouped by <code>o.channel</code> and filtered to 2025. For the share, wrap the aggregates in a CTE
+and divide by <code>SUM(revenue) OVER ()</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> ch <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.channel,
+         <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id) <span class="k">AS</span> orders,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.channel
+)
+<span class="k">SELECT</span> channel,
+       orders,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(revenue / orders, <span class="m">2</span>) <span class="k">AS</span> aov,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * revenue / <span class="f">SUM</span>(revenue) <span class="k">OVER</span> (), <span class="m">1</span>) <span class="k">AS</span> revenue_share_pct
+<span class="k">FROM</span> ch;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Online carries more than half of revenue. AOV is similar across channels, so channel mix is about volume, not basket size.</p></details><template class="sol-src">WITH ch AS (
+  SELECT o.channel,
+         COUNT(DISTINCT o.order_id) AS orders,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY o.channel
+)
+SELECT channel,
+       orders,
+       ROUND(revenue, 2) AS revenue,
+       ROUND(revenue / orders, 2) AS aov,
+       ROUND(100.0 * revenue / SUM(revenue) OVER (), 1) AS revenue_share_pct
+FROM ch;</template></section>
+<section class="ex" id="ex-7" data-ex="projects/01-retail-sales-performance#e7" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="7">
+<li>What discounts cost in margin</li>
+</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Using all non-cancelled orders (2023 to 2025), return one row per line-level <code>discount</code> value (0, 0.05, 0.1, 0.15,
+0.2) with <code>lines</code> (number of order lines), <code>revenue</code> (rounded to 2 decimals), <code>discount_given</code> (the list value given
+away, <code>quantity * unit_price * discount</code>, rounded to 2 decimals) and <code>margin_pct</code> (gross margin %, rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: 7. What discounts cost in margin</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Group by <code>oi.discount</code>. Gross profit is revenue minus <code>oi.quantity * p.unit_cost</code>, so you need <code>products</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> oi.discount,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> lines,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * oi.discount), <span class="m">2</span>) <span class="k">AS</span> discount_given,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) - oi.quantity * p.unit_cost)
+             / <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">1</span>) <span class="k">AS</span> margin_pct
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.product_id = oi.product_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> oi.discount;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Margin falls steadily with depth of discount, from about 38% at full price to about 21% at 20% off. Compute margin
+as a ratio of sums, not an average of per-line percentages, so large lines carry their real weight.</p></details><template class="sol-src">SELECT oi.discount,
+       COUNT(*) AS lines,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue,
+       ROUND(SUM(oi.quantity * oi.unit_price * oi.discount), 2) AS discount_given,
+       ROUND(100.0 * SUM(oi.quantity * oi.unit_price * (1 - oi.discount) - oi.quantity * p.unit_cost)
+             / SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 1) AS margin_pct
+FROM orders AS o
+JOIN order_items AS oi ON oi.order_id = o.order_id
+JOIN products AS p ON p.product_id = oi.product_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY oi.discount;</template></section>
+<section class="ex" id="ex-8" data-ex="projects/01-retail-sales-performance#e8" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="8">
+<li>Return rate by category</li>
+</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Using all non-cancelled orders, return one row per product <code>category</code> with <code>lines_sold</code> (order lines),
+<code>lines_returned</code> (lines that appear in <code>returns</code>), <code>return_rate_pct</code> (returned / sold * 100, rounded to 2
+decimals) and <code>refunds</code> (total <code>refund_amount</code>, rounded to 2 decimals; 0 if none).</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: 8. Return rate by category</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>LEFT JOIN <code>returns</code> on <code>order_item_id</code> so lines without a return stay in the count. <code>COUNT(r.return_id)</code> counts
+only matched rows. Wrap the refund sum in <code>COALESCE(..., 0)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> p.category,
+       <span class="f">COUNT</span>(oi.order_item_id) <span class="k">AS</span> lines_sold,
+       <span class="f">COUNT</span>(r.return_id) <span class="k">AS</span> lines_returned,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(r.return_id) / <span class="f">COUNT</span>(oi.order_item_id), <span class="m">2</span>) <span class="k">AS</span> return_rate_pct,
+       <span class="f">ROUND</span>(<span class="f">COALESCE</span>(<span class="f">SUM</span>(r.refund_amount), <span class="m">0</span>), <span class="m">2</span>) <span class="k">AS</span> refunds
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.product_id = oi.product_id
+<span class="k">LEFT</span> <span class="k">JOIN</span> <span class="k">returns</span> <span class="k">AS</span> r <span class="k">ON</span> r.order_item_id = oi.order_item_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> p.category;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>An INNER JOIN to <code>returns</code> would keep only returned lines and every rate would be 100%. Return rates are close
+(about 2 to 3%), but Electronics accounts for most of the money refunded because its items are expensive.</p></details><template class="sol-src">SELECT p.category,
+       COUNT(oi.order_item_id) AS lines_sold,
+       COUNT(r.return_id) AS lines_returned,
+       ROUND(100.0 * COUNT(r.return_id) / COUNT(oi.order_item_id), 2) AS return_rate_pct,
+       ROUND(COALESCE(SUM(r.refund_amount), 0), 2) AS refunds
+FROM orders AS o
+JOIN order_items AS oi ON oi.order_id = o.order_id
+JOIN products AS p ON p.product_id = oi.product_id
+LEFT JOIN returns AS r ON r.order_item_id = oi.order_item_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY p.category;</template></section>
+<section class="ex" id="ex-9" data-ex="projects/01-retail-sales-performance#e9" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="9">
+<li>Top 10 customers by revenue</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return the ten customers with the highest revenue across 2023 to 2025: <code>customer_id</code>, <code>customer_name</code> (first and
+last name separated by one space), <code>segment</code>, <code>orders</code> (distinct non-cancelled orders), <code>revenue</code> (rounded to 2
+decimals) and <code>revenue_share_pct</code> (share of all customers' revenue, rounded to 2 decimals). Sort by revenue
+descending, then <code>customer_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: 9. Top 10 customers by revenue</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Aggregate per customer in a CTE, compute the share with <code>SUM(revenue) OVER ()</code> before you limit to ten rows
+(otherwise the total is only the top ten), then join <code>customers</code> for the name.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> c <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.customer_id,
+         <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id) <span class="k">AS</span> orders,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.customer_id
+),
+shared <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, orders, revenue,
+         <span class="m">100.0</span> * revenue / <span class="f">SUM</span>(revenue) <span class="k">OVER</span> () <span class="k">AS</span> share
+  <span class="k">FROM</span> c
+)
+<span class="k">SELECT</span> s.customer_id,
+       cu.first_name || <span class="s">&#x27; &#x27;</span> || cu.last_name <span class="k">AS</span> customer_name,
+       cu.segment,
+       s.orders,
+       <span class="f">ROUND</span>(s.revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(s.share, <span class="m">2</span>) <span class="k">AS</span> revenue_share_pct
+<span class="k">FROM</span> shared <span class="k">AS</span> s
+<span class="k">JOIN</span> customers <span class="k">AS</span> cu <span class="k">ON</span> cu.customer_id = s.customer_id
+<span class="k">ORDER</span> <span class="k">BY</span> s.revenue <span class="k">DESC</span>, s.customer_id
+<span class="k">LIMIT</span> <span class="m">10</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Window functions run before <code>LIMIT</code>, so the share is of all 530 buying customers. One consumer account alone is
+almost 9% of three years of revenue, with 240 orders: an outlier worth checking with the business (a reseller
+buying on a consumer account is a common explanation).</p></details><template class="sol-src">WITH c AS (
+  SELECT o.customer_id,
+         COUNT(DISTINCT o.order_id) AS orders,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.customer_id
+),
+shared AS (
+  SELECT customer_id, orders, revenue,
+         100.0 * revenue / SUM(revenue) OVER () AS share
+  FROM c
+)
+SELECT s.customer_id,
+       cu.first_name || &#x27; &#x27; || cu.last_name AS customer_name,
+       cu.segment,
+       s.orders,
+       ROUND(s.revenue, 2) AS revenue,
+       ROUND(s.share, 2) AS revenue_share_pct
+FROM shared AS s
+JOIN customers AS cu ON cu.customer_id = s.customer_id
+ORDER BY s.revenue DESC, s.customer_id
+LIMIT 10;</template></section>
+<section class="ex" id="ex-10" data-ex="projects/01-retail-sales-performance#e10" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="10">
+<li>Revenue concentration in the top 10% of customers</li>
+</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Split buying customers into ten equal groups by total revenue (2023 to 2025, cancelled excluded) and return one
+row with <code>customers</code> (number of buying customers), <code>top_decile_customers</code> (customers in the highest group) and
+<code>top_decile_share_pct</code> (that group's share of revenue, rounded to 1 decimal). Use <code>NTILE(10)</code> ordered by revenue
+descending, then <code>customer_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: 10. Revenue concentration in the top 10% of customers</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Aggregate revenue per customer, assign <code>NTILE(10) OVER (ORDER BY revenue DESC, customer_id)</code> in a second CTE, then
+use conditional aggregation where the tile equals 1.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> c <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.customer_id,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.customer_id
+),
+tiled <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, revenue,
+         <span class="f">NTILE</span>(<span class="m">10</span>) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>, customer_id) <span class="k">AS</span> decile
+  <span class="k">FROM</span> c
+)
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> customers,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> decile = <span class="m">1</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> top_decile_customers,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> decile = <span class="m">1</span> <span class="k">THEN</span> revenue <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) / <span class="f">SUM</span>(revenue), <span class="m">1</span>) <span class="k">AS</span> top_decile_share_pct
+<span class="k">FROM</span> tiled;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>NTILE deals 530 customers into ten groups of 53. Just over half of all revenue comes from those 53 customers, so
+retention of the top accounts matters more than any single acquisition campaign.</p></details><template class="sol-src">WITH c AS (
+  SELECT o.customer_id,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.customer_id
+),
+tiled AS (
+  SELECT customer_id, revenue,
+         NTILE(10) OVER (ORDER BY revenue DESC, customer_id) AS decile
+  FROM c
+)
+SELECT COUNT(*) AS customers,
+       SUM(CASE WHEN decile = 1 THEN 1 ELSE 0 END) AS top_decile_customers,
+       ROUND(100.0 * SUM(CASE WHEN decile = 1 THEN revenue ELSE 0 END) / SUM(revenue), 1) AS top_decile_share_pct
+FROM tiled;</template></section>
+<h2 id="findings-to-write-up">Findings to write up</h2>
+<p>These are the numbers the queries above return. A strong review states each finding in one sentence, gives the
+number, and says what to do about it.</p>
+<ol>
+<li><strong>Revenue is growing fast, driven by order volume.</strong> Revenue was 2,034,603.45 in 2023, 5,619,172.75 in 2024 and
+   9,873,277.70 in 2025 (+75.7% year over year). Orders rose from 852 to 1,565 while AOV moved only from 6,595.27
+   to 6,308.80. Cancelled orders are 211 of 2,957 (7.1%).</li>
+<li><strong>The festive season is the year.</strong> October (1,486,353.25) and November (1,572,241.40) 2025 together are 31% of
+   2025 revenue and roughly double a normal month. Every 2025 month grew over the same month of 2024, from +34.2%
+   (March) to +203.3% (June); the peak months grew +71.4% (October) and +54.7% (November). Inventory and staffing
+   plans should be built around this peak.</li>
+<li><strong>Electronics carries the business; Home carries the margin.</strong> In 2025 Electronics was 58.1% of revenue
+   (5,734,961.80) at 38.2% margin; Home was 26.6% at 39.7% margin, the best of the five. Grocery is 2.2% of revenue
+   at only 26.9% margin.</li>
+<li><strong>West is now the largest region.</strong> West revenue grew from 1,723,027.90 to 3,473,251.15 (+101.6%) and overtook
+   South (3,278,186.85, +54.3%). International grew +377.0% but from 58,056.15 to 276,925.80, so it is still under
+   3% of revenue.</li>
+<li><strong>Online is the main channel.</strong> In 2025 Online brought 55.0% of revenue (845 orders), Store 30.3% and Marketplace
+   14.7%. AOV is similar across channels (6,132 to 6,429).</li>
+<li><strong>Discounts cost real margin.</strong> Full-price lines earn a 37.7% gross margin; 10% off earns 29.3% and 20% off only
+   20.7%. Over three years Brightcart gave away 505,211.10 in line discounts. Recommend capping routine discounts
+   at 10% and testing whether 15% and 20% offers bring incremental orders.</li>
+<li><strong>Returns are small, but Electronics refunds dominate.</strong> Return rates range from 1.82% (Home) to 3.16% (Grocery);
+   Electronics returns 3.12% of lines but accounts for 338,246.00 of the 482,259.10 refunded (70%). The top reason
+   across all returns is "Changed mind" (32 of 126).</li>
+<li><strong>Revenue is concentrated.</strong> The top 10% of buying customers (53 of 530) generate 52.2% of revenue. The single
+   largest account (customer 126, a Consumer-segment customer in Mumbai) generated 1,549,095.20, 8.84% of all
+   revenue, from 240 orders. Treat this account as a key-account risk and confirm whether it is a reseller.</li>
+</ol>
+<h2 id="portfolio-readme-template">Portfolio README template</h2>
+<figure class="code"><figcaption><span class="lang">Text</span><button type="button" class="btn-copy" aria-label="Copy Text code">Copy</button></figcaption><pre tabindex="0"><code># Retail sales performance review (SQL)
+
+## Business question
+Brightcart&#x27;s Head of Sales asked where 2025 revenue came from before setting 2026 targets:
+which categories, regions and channels drove growth, what discounts and returns cost,
+and how concentrated revenue is in the largest customers.
+
+## Data
+Brightcart sample retail database (SQLite): orders, order_items, products, customers,
+stores, returns. 2,957 orders from 2023 to 2025. Revenue = quantity * unit_price * (1 - discount),
+cancelled orders excluded.
+
+## Approach
+- Validated statuses and the order-to-line grain before aggregating (COUNT DISTINCT for orders)
+- Yearly and monthly revenue with year-over-year change (LAG over a monthly CTE)
+- Category, region and channel mix with window-function shares
+- Margin by discount depth; return rate by category with a LEFT JOIN
+- Customer concentration with NTILE deciles
+
+## Key findings
+- Revenue grew 75.7% in 2025 to 9.87M, driven by order volume; AOV was flat
+- October and November are 31% of annual revenue
+- 20% discounts cut gross margin from 37.7% to 20.7%
+- The top 10% of customers generate 52.2% of revenue; one account is 8.8%
+
+## Recommendations
+1. Plan inventory and staffing around the October-November peak
+2. Cap routine discounts at 10% and A/B test deeper offers
+3. Set up a key-account program for the top decile of customers
+
+## Files
+- queries.sql: all queries, one section per task
+- findings.md: the one-page review</code></pre></figure></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../assets/js/app.js?v=1" defer></script><script src="../assets/js/sqlcheck.js?v=1" defer></script><script src="../assets/js/sqlrunner.js?v=1" defer></script><script src="../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

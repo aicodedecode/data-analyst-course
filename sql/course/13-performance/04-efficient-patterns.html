@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efficient query patterns | SQL for Data Analysts</title>
+<meta name="description" content="Efficient query patterns: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. On a warehouse billed by bytes scanned, or a shared database where your report competes with everyone else&#x27;s, these habits decide whether your query takes seconds or holds up the team ">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/13-performance/04-efficient-patterns.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Efficient query patterns | SQL for Data Analysts">
+<meta property="og:description" content="Efficient query patterns: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. On a warehouse billed by bytes scanned, or a shared database where your report competes with everyone else&#x27;s, these habits decide whether your query takes seconds or holds up the team ">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/13-performance/04-efficient-patterns.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/13-performance/index.html">13 Query performance</a></li><li aria-current="page">Efficient query patterns</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 13</span><span class="ln-title">Query performance</span></summary><ol><li><a href="../../course/13-performance/01-how-queries-run.html" data-lesson="13-performance/01-how-queries-run"><span class="ls-n">1</span><span class="ls-t">How a database runs your query</span></a></li><li><a href="../../course/13-performance/02-explain.html" data-lesson="13-performance/02-explain"><span class="ls-n">2</span><span class="ls-t">Reading EXPLAIN plans</span></a></li><li><a href="../../course/13-performance/03-sargable-queries.html" data-lesson="13-performance/03-sargable-queries"><span class="ls-n">3</span><span class="ls-t">Writing index-friendly queries</span></a></li><li><a href="../../course/13-performance/04-efficient-patterns.html" aria-current="page" data-lesson="13-performance/04-efficient-patterns"><span class="ls-n">4</span><span class="ls-t">Efficient query patterns</span></a></li><li><a href="../../course/13-performance/quiz.html" class="ls-quiz" data-quiz="13-performance"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="13-performance/04-efficient-patterns"><header class="lesson-head"><p class="kicker">Module 13 · Lesson 4 of 4 · 35 min</p><h1>Efficient query patterns</h1><p class="job"><span class="job-label">On the job</span> On a warehouse billed by bytes scanned, or a shared database where your report competes with everyone else's, these habits decide whether your query takes seconds or holds up the team for an hour.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Reduce the rows and columns a query reads by filtering early and naming columns</li><li>Choose between EXISTS, IN and JOIN for "has at least one" questions, and NOT EXISTS for "has none"</li><li>Pre-aggregate before joining, prefer UNION ALL, and replace correlated subqueries on big tables</li><li>Explore large tables cheaply without being misled by LIMIT</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Your query works on the sample data and returns the right answer. Then it runs against two years of production
+orders, or a 3-billion-row event table in the warehouse, and takes 20 minutes or costs a noticeable amount of
+money. Most slow analyst queries are not exotic: they read more data than needed, multiply rows in a join and
+then remove them again, or repeat work row by row. This lesson collects the patterns that avoid that.</p>
+<h2 id="read-fewer-rows-filter-early">Read fewer rows: filter early</h2>
+<p>Every row a query reads has to be fetched, joined, grouped and sorted. Put filters where they remove rows
+<strong>before</strong> expensive steps. Optimizers push simple <code>WHERE</code> conditions down for you, but not across every boundary:
+a filter applied after a window function, a <code>GROUP BY</code> or a <code>DISTINCT</code> in a CTE often cannot be moved inside it,
+because it would change the result.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Filter inside the CTE, before the window function</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Filter inside the CTE, before the window function</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> nov_events <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, event_time, event_type,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> event_time) <span class="k">AS</span> event_seq
+  <span class="k">FROM</span> web_events
+  <span class="k">WHERE</span> event_time &gt;= <span class="s">&#x27;2025-11-01&#x27;</span> <span class="k">AND</span> event_time &lt; <span class="s">&#x27;2025-12-01&#x27;</span>   <span class="c">-- uses idx_web_events_time</span>
+)
+<span class="k">SELECT</span> event_type, <span class="f">COUNT</span>(*) <span class="k">AS</span> first_events
+<span class="k">FROM</span> nov_events
+<span class="k">WHERE</span> event_seq = <span class="m">1</span>
+<span class="k">GROUP</span> <span class="k">BY</span> event_type
+<span class="k">ORDER</span> <span class="k">BY</span> first_events <span class="k">DESC</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">WITH nov_events AS (
+  SELECT anonymous_id, event_time, event_type,
+         ROW_NUMBER() OVER (PARTITION BY anonymous_id ORDER BY event_time) AS event_seq
+  FROM web_events
+  WHERE event_time &gt;= &#x27;2025-11-01&#x27; AND event_time &lt; &#x27;2025-12-01&#x27;   -- uses idx_web_events_time
+)
+SELECT event_type, COUNT(*) AS first_events
+FROM nov_events
+WHERE event_seq = 1
+GROUP BY event_type
+ORDER BY first_events DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The date filter sits inside the CTE, so only November's rows are numbered. Moving it outside would number all
+7,315 events first, and it would also change the meaning: "first event ever, if it happened in November" rather
+than "first event in November".</p>
+<p>In warehouses, filtering on the <strong>partition column</strong> (usually a date) is the single biggest saving: BigQuery and
+Snowflake skip whole partitions or micro-partitions that cannot match.</p>
+<h2 id="read-fewer-columns-avoid-select">Read fewer columns: avoid SELECT *</h2>
+<p><code>SELECT *</code> reads every column. In a columnar warehouse you pay for each column scanned, so <code>SELECT *</code> on a wide
+event table can cost 20 times more than the three columns you need. In row databases it prevents covering
+indexes and moves more data over the network. It also breaks downstream code when someone adds a column.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Covering: both columns are in the index (order_id is the rowid)</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Covering: both columns are in the index (order_id is the rowid)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> customer_id, order_id
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> customer_id <span class="k">BETWEEN</span> <span class="m">100</span> <span class="k">AND</span> <span class="m">120</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">EXPLAIN QUERY PLAN
+SELECT customer_id, order_id
+FROM orders
+WHERE customer_id BETWEEN 100 AND 120;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">SELECT * must visit the table for every row</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: SELECT * must visit the table for every row</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> *
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> customer_id <span class="k">BETWEEN</span> <span class="m">100</span> <span class="k">AND</span> <span class="m">120</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">EXPLAIN QUERY PLAN
+SELECT *
+FROM orders
+WHERE customer_id BETWEEN 100 AND 120;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Use <code>SELECT *</code> only to peek at a table with <code>LIMIT</code>, never in saved queries, views or dashboards.</p>
+<h2 id="exists-in-or-join-for-has-at-least-one">EXISTS, IN or JOIN for "has at least one"</h2>
+<p>"Which customers have at least one returned order?" is a <strong>semi-join</strong>: you want each customer once, whatever
+the number of matches. A plain <code>JOIN</code> returns one row per matching order, so people add <code>DISTINCT</code> to undo the
+duplication: extra work, and a sign the query says something different from the question.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">JOIN plus DISTINCT: duplicates created, then removed</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: JOIN plus DISTINCT: duplicates created, then removed</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> <span class="k">DISTINCT</span> c.customer_id, c.first_name
+<span class="k">FROM</span> customers c
+<span class="k">JOIN</span> orders o <span class="k">ON</span> o.customer_id = c.customer_id
+<span class="k">WHERE</span> o.status = <span class="s">&#x27;Returned&#x27;</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">EXPLAIN QUERY PLAN
+SELECT DISTINCT c.customer_id, c.first_name
+FROM customers c
+JOIN orders o ON o.customer_id = c.customer_id
+WHERE o.status = &#x27;Returned&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">EXISTS: stops at the first match per customer</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: EXISTS: stops at the first match per customer</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> c.customer_id, c.first_name
+<span class="k">FROM</span> customers c
+<span class="k">WHERE</span> <span class="k">EXISTS</span> (
+  <span class="k">SELECT</span> <span class="m">1</span> <span class="k">FROM</span> orders o
+  <span class="k">WHERE</span> o.customer_id = c.customer_id
+    <span class="k">AND</span> o.status = <span class="s">&#x27;Returned&#x27;</span>
+);
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">EXPLAIN QUERY PLAN
+SELECT c.customer_id, c.first_name
+FROM customers c
+WHERE EXISTS (
+  SELECT 1 FROM orders o
+  WHERE o.customer_id = c.customer_id
+    AND o.status = &#x27;Returned&#x27;
+);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The first plan needs <code>USE TEMP B-TREE FOR DISTINCT</code>. The second checks each customer through the index and stops
+at the first returned order. Both return 78 customers; the join produced 106 rows before <code>DISTINCT</code>.</p>
+<p><code>WHERE c.customer_id IN (SELECT customer_id FROM orders WHERE status = 'Returned')</code> expresses the same semi-join,
+and PostgreSQL and SQL Server usually plan <code>IN</code> and <code>EXISTS</code> the same way. SQLite does not: it builds the <code>IN</code>
+list once and runs a correlated <code>EXISTS</code> once per customer through the index, and both are fast here. Pick the one
+that reads most clearly; reach for <code>JOIN</code> when you need columns from the other table.</p>
+<p>For <strong>"has none"</strong> (an anti-join), prefer <code>NOT EXISTS</code>. <code>NOT IN</code> returns no rows at all if the subquery produces
+a single <code>NULL</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">NOT IN with a NULL in the list returns nothing</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: NOT IN with a NULL in the list returns nothing</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span>
+  (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> customers
+   <span class="k">WHERE</span> customer_id <span class="k">NOT</span> <span class="k">IN</span> (<span class="k">SELECT</span> referred_by <span class="k">FROM</span> customers))            <span class="k">AS</span> not_in_result,
+  (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> customers c
+   <span class="k">WHERE</span> <span class="k">NOT</span> <span class="k">EXISTS</span> (<span class="k">SELECT</span> <span class="m">1</span> <span class="k">FROM</span> customers r
+                     <span class="k">WHERE</span> r.referred_by = c.customer_id))                  <span class="k">AS</span> not_exists_result;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT
+  (SELECT COUNT(*) FROM customers
+   WHERE customer_id NOT IN (SELECT referred_by FROM customers))            AS not_in_result,
+  (SELECT COUNT(*) FROM customers c
+   WHERE NOT EXISTS (SELECT 1 FROM customers r
+                     WHERE r.referred_by = c.customer_id))                  AS not_exists_result;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>"Customers who never referred anyone": <code>NOT IN</code> says 0 because <code>referred_by</code> is <code>NULL</code> for organic sign-ups, and
+<code>x NOT IN (..., NULL)</code> is never true. <code>NOT EXISTS</code> gives the right answer, 498.</p>
+<h2 id="union-all-unless-you-need-deduplication">UNION ALL unless you need deduplication</h2>
+<p><code>UNION</code> sorts or hashes the combined rows to remove duplicates. <code>UNION ALL</code> just appends. When the parts cannot
+overlap (different years, different sources with a label column), or duplicates are wanted, use <code>UNION ALL</code>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">UNION ALL: no deduplication step</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: UNION ALL: no deduplication step</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> <span class="s">&#x27;store&#x27;</span> <span class="k">AS</span> source, customer_id <span class="k">FROM</span> orders <span class="k">WHERE</span> channel = <span class="s">&#x27;Store&#x27;</span>
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="s">&#x27;plus&#x27;</span>, customer_id <span class="k">FROM</span> subscriptions;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">EXPLAIN QUERY PLAN
+SELECT &#x27;store&#x27; AS source, customer_id FROM orders WHERE channel = &#x27;Store&#x27;
+UNION ALL
+SELECT &#x27;plus&#x27;, customer_id FROM subscriptions;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The plan has no <code>USING TEMP B-TREE</code> line, unlike the <code>UNION</code> version in the previous lesson. Because of the
+<code>source</code> label, the two halves could never produce identical rows anyway, so <code>UNION</code> would only add cost.</p>
+<h2 id="pre-aggregate-before-joining">Pre-aggregate before joining</h2>
+<p>Joining two detail tables and then aggregating multiplies rows (every order line times every subscription of
+the customer) and often double counts, as you saw in
+<a href="../05-joins/07-join-pitfalls.html">join pitfalls</a>. Aggregate each side to the grain you need first, then join
+the small results.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Revenue and refunds per customer, each aggregated first</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: Revenue and refunds per customer, each aggregated first</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> revenue <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.customer_id,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.customer_id
+),
+refunds <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.customer_id, <span class="f">SUM</span>(r.refund_amount) <span class="k">AS</span> refunds
+  <span class="k">FROM</span> <span class="k">returns</span> r
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_item_id = r.order_item_id
+  <span class="k">JOIN</span> orders o       <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">GROUP</span> <span class="k">BY</span> o.customer_id
+)
+<span class="k">SELECT</span> rf.customer_id,
+       <span class="f">ROUND</span>(rv.revenue, <span class="m">2</span>)                    <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(rf.refunds, <span class="m">2</span>)                    <span class="k">AS</span> refunds,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * rf.refunds / rv.revenue, <span class="m">1</span>) <span class="k">AS</span> refund_pct
+<span class="k">FROM</span> refunds rf
+<span class="k">JOIN</span> revenue rv <span class="k">ON</span> rv.customer_id = rf.customer_id
+<span class="k">ORDER</span> <span class="k">BY</span> rf.refunds <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH revenue AS (
+  SELECT o.customer_id,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.customer_id
+),
+refunds AS (
+  SELECT o.customer_id, SUM(r.refund_amount) AS refunds
+  FROM returns r
+  JOIN order_items oi ON oi.order_item_id = r.order_item_id
+  JOIN orders o       ON o.order_id = oi.order_id
+  GROUP BY o.customer_id
+)
+SELECT rf.customer_id,
+       ROUND(rv.revenue, 2)                    AS revenue,
+       ROUND(rf.refunds, 2)                    AS refunds,
+       ROUND(100.0 * rf.refunds / rv.revenue, 1) AS refund_pct
+FROM refunds rf
+JOIN revenue rv ON rv.customer_id = rf.customer_id
+ORDER BY rf.refunds DESC
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Each CTE returns at most one row per customer, so the final join is one-to-one: fast, and no double counting.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">DISTINCT as a fix for a join that multiplied rows</span></p><p>When totals look too big or rows repeat, adding <code>DISTINCT</code> hides the symptom and adds a sort. It can also
+silently drop legitimate duplicates (two identical order lines). Find the join that changed the grain and
+aggregate before it, or use <code>EXISTS</code>.</p></aside>
+<h2 id="replace-correlated-subqueries-on-big-tables">Replace correlated subqueries on big tables</h2>
+<p>A correlated subquery runs once per outer row. With an index on the correlation column this can be acceptable,
+but on large tables, or without an index, it means millions of lookups. A window function or a join to an
+aggregated table computes the same thing in one pass.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Correlated: the product average is recomputed for each of 5,167 lines</span></figcaption><div class="ed "><label class="sr-only" for="ed9">SQL editor: Correlated: the product average is recomputed for each of 5,167 lines</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> oi.order_item_id
+<span class="k">FROM</span> order_items oi
+<span class="k">WHERE</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) &gt;
+      (<span class="k">SELECT</span> <span class="f">AVG</span>(x.quantity * x.unit_price * (<span class="m">1</span> - x.discount))
+       <span class="k">FROM</span> order_items x
+       <span class="k">WHERE</span> x.product_id = oi.product_id);
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">EXPLAIN QUERY PLAN
+SELECT oi.order_item_id
+FROM order_items oi
+WHERE oi.quantity * oi.unit_price * (1 - oi.discount) &gt;
+      (SELECT AVG(x.quantity * x.unit_price * (1 - x.discount))
+       FROM order_items x
+       WHERE x.product_id = oi.product_id);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Window function: one pass computes every product&#x27;s average</span></figcaption><div class="ed "><label class="sr-only" for="ed10">SQL editor: Window function: one pass computes every product&#x27;s average</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> lines <span class="k">AS</span> (
+  <span class="k">SELECT</span> order_item_id,
+         product_id,
+         quantity * unit_price * (<span class="m">1</span> - discount) <span class="k">AS</span> line_revenue,
+         <span class="f">AVG</span>(quantity * unit_price * (<span class="m">1</span> - discount)) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> product_id) <span class="k">AS</span> product_avg
+  <span class="k">FROM</span> order_items
+)
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> lines_above_product_avg
+<span class="k">FROM</span> lines
+<span class="k">WHERE</span> line_revenue &gt; product_avg;
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">WITH lines AS (
+  SELECT order_item_id,
+         product_id,
+         quantity * unit_price * (1 - discount) AS line_revenue,
+         AVG(quantity * unit_price * (1 - discount)) OVER (PARTITION BY product_id) AS product_avg
+  FROM order_items
+)
+SELECT COUNT(*) AS lines_above_product_avg
+FROM lines
+WHERE line_revenue &gt; product_avg;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="explore-with-limit-but-know-what-it-saves">Explore with LIMIT, but know what it saves</h2>
+<p><code>LIMIT 20</code> is the right way to look at a table you do not know. But <code>LIMIT</code> is applied last: with <code>ORDER BY</code>,
+<code>GROUP BY</code>, <code>DISTINCT</code> or a window function, the database still processes every row before keeping 20. A
+<code>LIMIT</code> on an aggregate query saves almost nothing, and in a columnar warehouse <code>SELECT * ... LIMIT 10</code> may still
+bill for scanning whole columns (use the table preview instead, which is free in BigQuery).</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Sampling large tables</span></p><p>To explore a fraction of a huge table, PostgreSQL and SQL Server support <code>TABLESAMPLE</code>
+(<code>FROM web_events TABLESAMPLE SYSTEM (1)</code> reads about 1% of pages), Snowflake <code>SAMPLE (1)</code> and BigQuery
+<code>TABLESAMPLE SYSTEM (1 PERCENT)</code>. Samples are for exploring; never report totals from them.</p>
+<p>[!job] A checklist before you share a heavy query
+Does it filter on the partition or indexed column without wrapping it? Does it name only the columns it needs?
+Does every join keep the grain you expect (check row counts before and after)? Is any <code>DISTINCT</code> hiding a
+fan-out? Could a <code>UNION</code> be <code>UNION ALL</code>? Then read the plan.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="13-performance/04-efficient-patterns#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Customers with a returned order</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return <code>customer_id</code>, <code>first_name</code> and <code>last_name</code> of every customer with at least one order whose status is
+<strong>Returned</strong>, one row per customer, ordered by <code>customer_id</code>. Use <code>EXISTS</code> (or <code>IN</code>) rather than a join with DISTINCT.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Customers with a returned order</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> c.customer_id, c.first_name, c.last_name
+<span class="k">FROM</span> customers c
+<span class="k">JOIN</span> orders o <span class="k">ON</span> o.customer_id = c.customer_id
+<span class="k">ORDER</span> <span class="k">BY</span> c.customer_id;
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT DISTINCT c.customer_id, c.first_name, c.last_name
+FROM customers c
+JOIN orders o ON o.customer_id = c.customer_id
+ORDER BY c.customer_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id AND o.status = 'Returned')</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> c.customer_id, c.first_name, c.last_name
+<span class="k">FROM</span> customers c
+<span class="k">WHERE</span> <span class="k">EXISTS</span> (
+  <span class="k">SELECT</span> <span class="m">1</span>
+  <span class="k">FROM</span> orders o
+  <span class="k">WHERE</span> o.customer_id = c.customer_id
+    <span class="k">AND</span> o.status = <span class="s">&#x27;Returned&#x27;</span>
+)
+<span class="k">ORDER</span> <span class="k">BY</span> c.customer_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>EXISTS returns each customer once and can stop at the first matching order. The join version needs DISTINCT to
+remove the extra rows it created for customers with several returned orders.</p></details><template class="sol-src">SELECT c.customer_id, c.first_name, c.last_name
+FROM customers c
+WHERE EXISTS (
+  SELECT 1
+  FROM orders o
+  WHERE o.customer_id = c.customer_id
+    AND o.status = &#x27;Returned&#x27;
+)
+ORDER BY c.customer_id;</template></section>
+<section class="ex" id="ex-2" data-ex="13-performance/04-efficient-patterns#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Refunds per region without double counting</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each order <code>region</code>, return <code>revenue</code> (line revenue of non-cancelled orders) and <code>refunds</code> (sum of
+<code>returns.refund_amount</code>), both rounded to 2 decimals, one row per region, ordered by <code>region</code>. Aggregate revenue
+and refunds separately before combining them.</p></div><div class="ed "><label class="sr-only" for="ed12">Your answer for: Refunds per region without double counting</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>One CTE sums revenue by <code>o.region</code> from <code>orders</code> joined to <code>order_items</code>; another sums refunds by <code>o.region</code> from
+<code>returns</code> joined to <code>order_items</code> and <code>orders</code>. Then join the two CTEs on <code>region</code>. Every region has refunds.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> revenue <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.region,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.region
+),
+refunds <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.region, <span class="f">SUM</span>(r.refund_amount) <span class="k">AS</span> refunds
+  <span class="k">FROM</span> <span class="k">returns</span> r
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_item_id = r.order_item_id
+  <span class="k">JOIN</span> orders o       <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">GROUP</span> <span class="k">BY</span> o.region
+)
+<span class="k">SELECT</span> rv.region,
+       <span class="f">ROUND</span>(rv.revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(rf.refunds, <span class="m">2</span>) <span class="k">AS</span> refunds
+<span class="k">FROM</span> revenue rv
+<span class="k">JOIN</span> refunds rf <span class="k">ON</span> rf.region = rv.region
+<span class="k">ORDER</span> <span class="k">BY</span> rv.region;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Joining <code>returns</code> into the revenue query directly would either drop orders without returns (inner join) or
+repeat each order line's revenue per return. Aggregating each side to one row per region first makes the final
+join one-to-one.</p></details><template class="sol-src">WITH revenue AS (
+  SELECT o.region,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.region
+),
+refunds AS (
+  SELECT o.region, SUM(r.refund_amount) AS refunds
+  FROM returns r
+  JOIN order_items oi ON oi.order_item_id = r.order_item_id
+  JOIN orders o       ON o.order_id = oi.order_id
+  GROUP BY o.region
+)
+SELECT rv.region,
+       ROUND(rv.revenue, 2) AS revenue,
+       ROUND(rf.refunds, 2) AS refunds
+FROM revenue rv
+JOIN refunds rf ON rf.region = rv.region
+ORDER BY rv.region;</template></section>
+<section class="ex" id="ex-3" data-ex="13-performance/04-efficient-patterns#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Lines above their product's average</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each product <code>category</code>, count the order lines whose line revenue is <strong>greater than the average line
+revenue of the same product</strong> (across all order lines, no status filter). Return <code>category</code> and
+<code>lines_above_avg</code>, one row per category, ordered by <code>category</code>. Use a window function instead of a correlated
+subquery.</p></div><div class="ed "><label class="sr-only" for="ed13">Your answer for: Lines above their product&#x27;s average</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed13" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>In a CTE, compute <code>quantity * unit_price * (1 - discount)</code> and <code>AVG(...) OVER (PARTITION BY product_id)</code>. Then
+join to <code>products</code>, keep rows where line revenue exceeds the average, and group by category.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> lines <span class="k">AS</span> (
+  <span class="k">SELECT</span> product_id,
+         quantity * unit_price * (<span class="m">1</span> - discount) <span class="k">AS</span> line_revenue,
+         <span class="f">AVG</span>(quantity * unit_price * (<span class="m">1</span> - discount)) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> product_id) <span class="k">AS</span> product_avg
+  <span class="k">FROM</span> order_items
+)
+<span class="k">SELECT</span> p.category, <span class="f">COUNT</span>(*) <span class="k">AS</span> lines_above_avg
+<span class="k">FROM</span> lines l
+<span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = l.product_id
+<span class="k">WHERE</span> l.line_revenue &gt; l.product_avg
+<span class="k">GROUP</span> <span class="k">BY</span> p.category
+<span class="k">ORDER</span> <span class="k">BY</span> p.category;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The window computes every product's average in one pass over <code>order_items</code>. The correlated version returns the
+same counts but recomputes an average for each of the 5,167 lines.</p></details><template class="sol-src">WITH lines AS (
+  SELECT product_id,
+         quantity * unit_price * (1 - discount) AS line_revenue,
+         AVG(quantity * unit_price * (1 - discount)) OVER (PARTITION BY product_id) AS product_avg
+  FROM order_items
+)
+SELECT p.category, COUNT(*) AS lines_above_avg
+FROM lines l
+JOIN products p ON p.product_id = l.product_id
+WHERE l.line_revenue &gt; l.product_avg
+GROUP BY p.category
+ORDER BY p.category;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="13-performance/04-efficient-patterns#c1" data-a="1"><div class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span><p>You need customers who have <strong>never</strong> placed a Store order. Which query is correct even when <code>orders.customer_id</code>
+could contain NULLs?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code>WHERE customer_id NOT IN (SELECT customer_id FROM orders WHERE channel = 'Store')</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id AND o.channel = 'Store')</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>JOIN orders o ON o.customer_id = c.customer_id WHERE o.channel &lt;&gt; 'Store'</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span><code>WHERE customer_id &lt;&gt; ALL (SELECT DISTINCT channel FROM orders)</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">NOT IN returns nothing if the subquery contains a NULL. The JOIN option keeps customers who have any non-Store order, even if they also shopped in a store. NOT EXISTS is the reliable anti-join.</p></div></div>
+<div class="chk" data-chk="13-performance/04-efficient-patterns#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>You combine 2024 orders from one table and 2025 orders from another, with no overlap possible. Which is better?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>UNION</code>, because it is the standard operator</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>UNION ALL</code>, because no duplicates can exist and it skips the deduplication step</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>FULL OUTER JOIN</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span><code>INTERSECT</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">UNION removes duplicates by sorting or hashing every row. When the parts cannot overlap that work is wasted.</p></div></div>
+<div class="chk" data-chk="13-performance/04-efficient-patterns#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span><code>SELECT region, COUNT(*) FROM huge_events GROUP BY region LIMIT 5;</code> runs for minutes. Why does LIMIT not help?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>LIMIT is ignored when GROUP BY is present</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Every row must be read and grouped before the first five groups can be returned</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>LIMIT only works with ORDER BY</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>LIMIT 5 reads five rows per region</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">LIMIT is applied at the end. With aggregation, the full input is processed first. Filter the rows (for example by date) to make it cheaper.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Filter as early as possible, especially on partition and indexed columns, and name only the columns you need.</li>
+<li>Use <code>EXISTS</code>/<code>IN</code> for "has at least one" and <code>NOT EXISTS</code> for "has none"; avoid JOIN plus DISTINCT.</li>
+<li>Prefer <code>UNION ALL</code>; pre-aggregate each side before joining.</li>
+<li>Replace correlated subqueries on big tables with window functions or joins to aggregates.</li>
+<li><code>LIMIT</code> is for looking, not for making heavy queries cheap.</li>
+</ul><div class="lesson-done" data-lesson="13-performance/04-efficient-patterns" data-review="Read less (filter early, name columns), shrink before you join (pre-aggregate), avoid work you do not need (UNION ALL, EXISTS instead of JOIN plus DISTINCT), and check the plan."><p class="ld-review"><strong>Key idea:</strong> Read less (filter early, name columns), shrink before you join (pre-aggregate), avoid work you do not need (UNION ALL, EXISTS instead of JOIN plus DISTINCT), and check the plan.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/13-performance/03-sargable-queries.html"><span>Previous</span>Writing index-friendly queries</a><a class="pg-next" href="../../course/13-performance/quiz.html"><span>Next</span>Module quiz: Query performance</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

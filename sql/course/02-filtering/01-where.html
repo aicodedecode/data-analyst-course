@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filtering with WHERE | SQL for Data Analysts</title>
+<meta name="description" content="Filtering with WHERE: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Almost every request you get starts with a filter, such as &quot;only last quarter&quot;, &quot;only Mumbai&quot; or &quot;only cancelled orders&quot;, and WHERE is how you apply it.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/02-filtering/01-where.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Filtering with WHERE | SQL for Data Analysts">
+<meta property="og:description" content="Filtering with WHERE: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Almost every request you get starts with a filter, such as &quot;only last quarter&quot;, &quot;only Mumbai&quot; or &quot;only cancelled orders&quot;, and WHERE is how you apply it.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/02-filtering/01-where.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/02-filtering/index.html">02 Filtering rows</a></li><li aria-current="page">Filtering with WHERE</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 02</span><span class="ln-title">Filtering rows</span></summary><ol><li><a href="../../course/02-filtering/01-where.html" aria-current="page" data-lesson="02-filtering/01-where"><span class="ls-n">1</span><span class="ls-t">Filtering with WHERE</span></a></li><li><a href="../../course/02-filtering/02-and-or-not.html" data-lesson="02-filtering/02-and-or-not"><span class="ls-n">2</span><span class="ls-t">Combining conditions with AND, OR and NOT</span></a></li><li><a href="../../course/02-filtering/03-in-and-between.html" data-lesson="02-filtering/03-in-and-between"><span class="ls-n">3</span><span class="ls-t">IN and BETWEEN</span></a></li><li><a href="../../course/02-filtering/04-like-patterns.html" data-lesson="02-filtering/04-like-patterns"><span class="ls-n">4</span><span class="ls-t">Pattern matching with LIKE</span></a></li><li><a href="../../course/02-filtering/05-null-logic.html" data-lesson="02-filtering/05-null-logic"><span class="ls-n">5</span><span class="ls-t">NULL and three-valued logic</span></a></li><li><a href="../../course/02-filtering/quiz.html" class="ls-quiz" data-quiz="02-filtering"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="02-filtering/01-where"><header class="lesson-head"><p class="kicker">Module 02 · Lesson 1 of 5 · 25 min</p><h1>Filtering with WHERE</h1><p class="job"><span class="job-label">On the job</span> Almost every request you get starts with a filter, such as "only last quarter", "only Mumbai" or "only cancelled orders", and WHERE is how you apply it.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Filter rows with the comparison operators =, &lt;&gt;, &lt;, &lt;=, &gt; and &gt;=</li><li>Write text and date conditions with correct quoting</li><li>Predict how many rows a filter keeps before you run it</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Your manager asks: "How many orders did we cancel, and which ones were they?" The <code>orders</code> table holds every
+order Brightcart ever took, almost 3,000 of them. You need a way to keep only the rows that answer the question.
+That is the job of <code>WHERE</code>.</p>
+<h2 id="the-shape-of-a-filtered-query">The shape of a filtered query</h2>
+<p><code>WHERE</code> goes after <code>FROM</code>. It takes a condition, and the database keeps each row for which that condition is true.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Cancelled orders</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Cancelled orders</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, customer_id, order_date, status
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status = <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT order_id, customer_id, order_date, status
+FROM orders
+WHERE status = &#x27;Cancelled&#x27;
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Every row in the result has <code>status = 'Cancelled'</code>. The other rows are still in the table: <code>WHERE</code> only changes
+what this query returns, never the data itself.</p>
+<h2 id="comparison-operators">Comparison operators</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=</code></td>
+<td>equal to</td>
+<td><code>region = 'South'</code></td>
+</tr>
+<tr>
+<td><code>&lt;&gt;</code> or <code>!=</code></td>
+<td>not equal to</td>
+<td><code>status &lt;&gt; 'Delivered'</code></td>
+</tr>
+<tr>
+<td><code>&lt;</code> and <code>&lt;=</code></td>
+<td>less than (or equal)</td>
+<td><code>unit_price &lt; 500</code></td>
+</tr>
+<tr>
+<td><code>&gt;</code> and <code>&gt;=</code></td>
+<td>greater than (or equal)</td>
+<td><code>salary &gt;= 2000000</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Numbers are written without quotes. This finds products that cost at least ₹10,000:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, category, unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> unit_price &gt;= <span class="m">10000</span>
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT product_name, category, unit_price
+FROM products
+WHERE unit_price &gt;= 10000
+ORDER BY unit_price DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>&lt;&gt;</code> is the standard way to write "not equal". Most databases also accept <code>!=</code>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Everything that was not delivered</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Everything that was not delivered</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> status, channel, order_date
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Delivered&#x27;</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT status, channel, order_date
+FROM orders
+WHERE status &lt;&gt; &#x27;Delivered&#x27;
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="text-values-need-single-quotes">Text values need single quotes</h2>
+<p>Text (strings) goes inside single quotes: <code>'Pune'</code>. Without quotes, the database thinks <code>Pune</code> is a column name
+and stops with an error:</p>
+<figure class="sql-run expect-error" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">This query fails on purpose</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> first_name, city
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> city = Pune;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT first_name, city
+FROM customers
+WHERE city = Pune;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Double quotes are for identifiers (column and table names) in standard SQL, so use single quotes for values.
+Text comparison is exact: <code>'pune'</code> and <code>'Pune '</code> (with a trailing space) are different values from <code>'Pune'</code> in most databases.</p>
+<h2 id="filtering-dates">Filtering dates</h2>
+<p>Brightcart stores dates as text in ISO format, <code>YYYY-MM-DD</code>, and order timestamps as <code>YYYY-MM-DD HH:MM:SS</code>.
+ISO dates sort in the same order as time, so <code>&lt;</code> and <code>&gt;</code> work as you would expect:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Customers who signed up in 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Customers who signed up in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id, first_name, signup_date
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> signup_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> signup_date
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT customer_id, first_name, signup_date
+FROM customers
+WHERE signup_date &gt;= &#x27;2025-01-01&#x27;
+ORDER BY signup_date
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Missing the last day because of the time part</span></p><p><code>order_date &lt;= '2025-12-31'</code> misses every order placed <em>during</em> 31 December, because <code>'2025-12-31 14:05:00'</code>
+is greater than <code>'2025-12-31'</code>. Use a strict upper bound on the next day instead: <code>order_date &lt; '2026-01-01'</code>.</p></aside>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Every order placed in 2025 (both bounds)</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Every order placed in 2025 (both bounds)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> orders_2025
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT COUNT(*) AS orders_2025
+FROM orders
+WHERE order_date &gt;= &#x27;2025-01-01&#x27;
+  AND order_date &lt;  &#x27;2026-01-01&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>You will combine conditions with <code>AND</code> properly in the next lesson; here it simply means "both must be true".</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Date literals in other databases</span></p><p>PostgreSQL, SQL Server and MySQL have real <code>DATE</code> and <code>TIMESTAMP</code> types. The comparison looks the same, and the
+half-open range (<code>&gt;=</code> start, <code>&lt;</code> next start) is the safe habit everywhere.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> order_id, order_date
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date &gt;= <span class="k">DATE</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="k">DATE</span> <span class="s">&#x27;2026-01-01&#x27;</span>;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> order_id, order_date
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>;</code></pre></figure>
+<h2 id="filtering-on-a-calculation">Filtering on a calculation</h2>
+<p>The condition can be any expression, including arithmetic on columns. This finds order lines where the
+customer got more than 10% off:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_item_id, order_id, quantity, unit_price, discount
+<span class="k">FROM</span> order_items
+<span class="k">WHERE</span> discount &gt; <span class="m">0.10</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT order_item_id, order_id, quantity, unit_price, discount
+FROM order_items
+WHERE discount &gt; 0.10
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Estimate before you run</span></p><p>Before running a filter, guess roughly how many rows it should return. If you expect "a few hundred" and get
+3 or 3,000, stop and look: a wrong quote, a typo in a value or a time part is usually the cause.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="02-filtering/01-where#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Corporate customers</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>customer_id</code>, <code>first_name</code> and <code>city</code> of every customer in the <strong>Corporate</strong> segment.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Corporate customers</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id, first_name, city
+<span class="k">FROM</span> customers
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT customer_id, first_name, city
+FROM customers</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>The segment is in the <code>segment</code> column of <code>customers</code>. Text values need single quotes.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> customer_id, first_name, city
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> segment = <span class="s">&#x27;Corporate&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>WHERE segment = 'Corporate'</code> keeps only rows whose segment is exactly that text.</p></details><template class="sol-src">SELECT customer_id, first_name, city
+FROM customers
+WHERE segment = &#x27;Corporate&#x27;;</template></section>
+<section class="ex" id="ex-2" data-ex="02-filtering/01-where#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>High earners</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>List the <code>first_name</code>, <code>last_name</code> and <code>salary</code> of employees earning <strong>more than ₹30,00,000</strong> (3000000) a year,
+highest salary first. Break ties by <code>employee_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: High earners</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use <code>&gt;</code> (strictly more than), no quotes around the number, then <code>ORDER BY salary DESC, employee_id</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> first_name, last_name, salary
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> salary &gt; <span class="m">3000000</span>
+<span class="k">ORDER</span> <span class="k">BY</span> salary <span class="k">DESC</span>, employee_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Numbers are compared without quotes. Sorting by <code>employee_id</code> second makes the order fully defined when two
+people earn the same.</p></details><template class="sol-src">SELECT first_name, last_name, salary
+FROM employees
+WHERE salary &gt; 3000000
+ORDER BY salary DESC, employee_id;</template></section>
+<section class="ex" id="ex-3" data-ex="02-filtering/01-where#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Orders shipped in November 2025</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>order_id</code> and <code>ship_date</code> of every order with a <code>ship_date</code> in <strong>November 2025</strong>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Orders shipped in November 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use a half-open range: on or after <code>'2025-11-01'</code> and before <code>'2025-12-01'</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> order_id, ship_date
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> ship_date &gt;= <span class="s">&#x27;2025-11-01&#x27;</span>
+  <span class="k">AND</span> ship_date &lt;  <span class="s">&#x27;2025-12-01&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>A half-open range includes the whole first day and excludes the next month, and it keeps working if the column
+later gains a time part.</p></details><template class="sol-src">SELECT order_id, ship_date
+FROM orders
+WHERE ship_date &gt;= &#x27;2025-11-01&#x27;
+  AND ship_date &lt;  &#x27;2025-12-01&#x27;;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="02-filtering/01-where#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Which query returns products priced below ₹500?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code>SELECT * FROM products WHERE unit_price &lt; '500 rupees';</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>SELECT * FROM products WHERE unit_price &lt; 500;</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>SELECT * FROM products WHERE "unit_price" &lt; "500";</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span><code>SELECT * FROM products HAVING unit_price &lt; 500;</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Numbers are compared without quotes. Double quotes mark identifiers, not values, and HAVING is for filtering groups.</p></div></div>
+<div class="chk" data-chk="02-filtering/01-where#c2" data-a="2"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><code>order_date</code> holds values like <code>2025-12-31 18:20:00</code>. Which filter returns <strong>all</strong> orders from 31 December 2025?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>WHERE order_date = '2025-12-31'</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>WHERE order_date &lt;= '2025-12-31'</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>WHERE order_date &gt;= '2025-12-31' AND order_date &lt; '2026-01-01'</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span><code>WHERE order_date &gt; '2025-12-30'</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The time part makes every value on 31 December greater than <code>'2025-12-31'</code>, so <code>=</code> and <code>&lt;=</code> miss them. The last option has no upper bound and also lets in orders from 30 December (<code>'2025-12-30 18:00:00'</code> is greater than <code>'2025-12-30'</code>). The half-open range is exact.</p></div></div>
+<div class="chk" data-chk="02-filtering/01-where#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>What does <code>WHERE status &lt;&gt; 'Delivered'</code> do to the <code>orders</code> table?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>Deletes delivered orders</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Returns only rows whose status is not Delivered, leaving the table unchanged</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Changes the status of every order to Delivered</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>Returns an error, because <code>&lt;&gt;</code> is not valid SQL</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">A SELECT with WHERE only filters what the query returns. <code>&lt;&gt;</code> is the standard not-equal operator.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>WHERE</code> keeps the rows for which its condition is true.</li>
+<li>Numbers go without quotes; text and dates go in single quotes.</li>
+<li>For date ranges, use <code>&gt;=</code> the first day and <code>&lt;</code> the day after the last, so time parts never cut rows off.</li>
+</ul><div class="lesson-done" data-lesson="02-filtering/01-where" data-review="WHERE keeps only the rows for which the condition is true; text and dates go in single quotes, numbers do not."><p class="ld-review"><strong>Key idea:</strong> WHERE keeps only the rows for which the condition is true; text and dates go in single quotes, numbers do not.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/01-select-basics/06-style-and-comments.html"><span>Previous</span>Readable SQL, comments and style</a><a class="pg-next" href="../../course/02-filtering/02-and-or-not.html"><span>Next</span>Combining conditions with AND, OR and NOT</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

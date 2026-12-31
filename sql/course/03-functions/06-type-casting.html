@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data types and CAST | SQL for Data Analysts</title>
+<meta name="description" content="Data types and CAST: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Numbers stored as text sort wrongly and refuse to add up, and dates arrive as strings, so converting types deliberately is part of almost every data-cleaning and reporting task.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/03-functions/06-type-casting.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Data types and CAST | SQL for Data Analysts">
+<meta property="og:description" content="Data types and CAST: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Numbers stored as text sort wrongly and refuse to add up, and dates arrive as strings, so converting types deliberately is part of almost every data-cleaning and reporting task.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/03-functions/06-type-casting.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/03-functions/index.html">03 Functions and expressions</a></li><li aria-current="page">Data types and CAST</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 03</span><span class="ln-title">Functions and expressions</span></summary><ol><li><a href="../../course/03-functions/01-string-functions.html" data-lesson="03-functions/01-string-functions"><span class="ls-n">1</span><span class="ls-t">String functions</span></a></li><li><a href="../../course/03-functions/02-numeric-functions.html" data-lesson="03-functions/02-numeric-functions"><span class="ls-n">2</span><span class="ls-t">Numbers, rounding and division</span></a></li><li><a href="../../course/03-functions/03-date-functions.html" data-lesson="03-functions/03-date-functions"><span class="ls-n">3</span><span class="ls-t">Dates and times</span></a></li><li><a href="../../course/03-functions/04-null-functions.html" data-lesson="03-functions/04-null-functions"><span class="ls-n">4</span><span class="ls-t">COALESCE, NULLIF and friends</span></a></li><li><a href="../../course/03-functions/05-case-expressions.html" data-lesson="03-functions/05-case-expressions"><span class="ls-n">5</span><span class="ls-t">CASE expressions</span></a></li><li><a href="../../course/03-functions/06-type-casting.html" aria-current="page" data-lesson="03-functions/06-type-casting"><span class="ls-n">6</span><span class="ls-t">Data types and CAST</span></a></li><li><a href="../../course/03-functions/quiz.html" class="ls-quiz" data-quiz="03-functions"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="03-functions/06-type-casting"><header class="lesson-head"><p class="kicker">Module 03 · Lesson 6 of 6 · 35 min</p><h1>Data types and CAST</h1><p class="job"><span class="job-label">On the job</span> Numbers stored as text sort wrongly and refuse to add up, and dates arrive as strings, so converting types deliberately is part of almost every data-cleaning and reporting task.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Check a value's type with typeof() and explain SQLite's storage classes and type affinity</li><li>Convert values with CAST and predict the result, including for invalid input</li><li>Explain how SQLite's flexible typing differs from the strict types of PostgreSQL, SQL Server and MySQL</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Sales ops sends a question about the <code>raw_leads</code> export: "What are our ten biggest deals?" You sort by <code>deal_value</code>
+descending and the first rows are values like <code>₹92,000</code>; among the plain numbers, 98000 ranks above a 456000 deal.
+The column holds text, and text sorts character by character. Before you can compare, add or round values, they have to be the right type.
+This lesson covers how SQLite thinks about types, how to convert with <code>CAST</code>, and why the same query can behave
+differently in a stricter database.</p>
+<h2 id="five-storage-classes">Five storage classes</h2>
+<p>Every value in SQLite belongs to one of five storage classes. <code>typeof()</code> tells you which:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Storage class</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>integer</code></td>
+<td><code>42</code>, <code>-7</code>, <code>customer_id</code></td>
+</tr>
+<tr>
+<td><code>real</code></td>
+<td><code>3.5</code>, <code>unit_price</code></td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td><code>'Pune'</code>, <code>'2025-01-03 08:09:03'</code></td>
+</tr>
+<tr>
+<td><code>blob</code></td>
+<td>raw bytes (rare in analytics)</td>
+</tr>
+<tr>
+<td><code>null</code></td>
+<td>NULL</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">What type is each value?</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: What type is each value?</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">typeof</span>(product_id)  <span class="k">AS</span> id_type,
+       <span class="f">typeof</span>(unit_price)  <span class="k">AS</span> price_type,
+       <span class="f">typeof</span>(launch_date) <span class="k">AS</span> date_type,
+       <span class="f">typeof</span>(brand)       <span class="k">AS</span> brand_type,
+       <span class="f">typeof</span>(<span class="s">&#x27;42&#x27;</span>)        <span class="k">AS</span> quoted_number,
+       <span class="f">typeof</span>(<span class="m">42</span>)          <span class="k">AS</span> bare_number
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> product_id = <span class="m">11</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT typeof(product_id)  AS id_type,
+       typeof(unit_price)  AS price_type,
+       typeof(launch_date) AS date_type,
+       typeof(brand)       AS brand_type,
+       typeof(&#x27;42&#x27;)        AS quoted_number,
+       typeof(42)          AS bare_number
+FROM products
+WHERE product_id = 11;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Dates are <code>text</code>: SQLite has no date type, which is why <a href="03-date-functions.html">Dates and times</a> works with ISO
+strings. <code>brand</code> is <code>null</code> for the Screen Guard, and <code>'42'</code> in quotes is text even though it looks like a number.</p>
+<h2 id="type-affinity-sqlites-flexible-columns">Type affinity: SQLite's flexible columns</h2>
+<p>In most databases a column's declared type is a rule: an <code>INTEGER</code> column holds only integers. In SQLite the
+declared type is a <strong>preference</strong>, called type affinity. When you insert a value, SQLite converts it to the
+column's preferred type if it can do so without losing information, and otherwise stores it as it is. One column
+can therefore hold values of different types.</p>
+<p><code>raw_leads.deal_value</code> is declared <code>TEXT</code>, so everything in it is text, including values that look numeric:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A column of numbers stored as text</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: A column of numbers stored as text</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> lead_id,
+       deal_value,
+       <span class="f">typeof</span>(deal_value) <span class="k">AS</span> stored_as
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> deal_value <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT lead_id,
+       deal_value,
+       typeof(deal_value) AS stored_as
+FROM raw_leads
+WHERE deal_value IS NOT NULL
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Affinity also affects comparisons. When one side is a column with numeric affinity and the other is text, SQLite
+converts the text: <code>WHERE customer_id = '5'</code> finds customer 5. When neither side is a column (two literals, or the
+output of a function such as <code>strftime</code>), nothing is converted, and text never equals a number:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Text and numbers compared</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Text and numbers compared</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="s">&#x27;10&#x27;</span> = <span class="m">10</span>     <span class="k">AS</span> text_vs_number,
+       <span class="s">&#x27;100&#x27;</span> &lt; <span class="s">&#x27;9&#x27;</span>   <span class="k">AS</span> text_order,
+       <span class="m">100</span> &lt; <span class="m">9</span>       <span class="k">AS</span> number_order;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT &#x27;10&#x27; = 10     AS text_vs_number,
+       &#x27;100&#x27; &lt; &#x27;9&#x27;   AS text_order,
+       100 &lt; 9       AS number_order;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>'10' = 10</code> is false (0), and <code>'100' &lt; '9'</code> is true (1) because text compares character by character and <code>'1'</code>
+comes before <code>'9'</code>. That is exactly why the deal values sorted wrongly.</p>
+<h2 id="cast-convert-explicitly">CAST: convert explicitly</h2>
+<p><code>CAST(expression AS type)</code> converts a value. The types you will use in SQLite are <code>INTEGER</code>, <code>REAL</code>, <code>TEXT</code> and
+<code>NUMERIC</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">CAST examples</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: CAST examples</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">CAST</span>(<span class="s">&#x27;42&#x27;</span> <span class="k">AS</span> <span class="k">INTEGER</span>)       <span class="k">AS</span> text_to_int,
+       <span class="f">CAST</span>(<span class="s">&#x27;3.75&#x27;</span> <span class="k">AS</span> <span class="k">REAL</span>)        <span class="k">AS</span> text_to_real,
+       <span class="f">CAST</span>(<span class="m">42</span> <span class="k">AS</span> <span class="k">TEXT</span>) || <span class="s">&#x27; units&#x27;</span> <span class="k">AS</span> int_to_text,
+       <span class="f">CAST</span>(<span class="m">7</span> <span class="k">AS</span> <span class="k">REAL</span>) / <span class="m">2</span>         <span class="k">AS</span> real_division,
+       <span class="f">CAST</span>(<span class="m">2.9</span> <span class="k">AS</span> <span class="k">INTEGER</span>)        <span class="k">AS</span> real_to_int,
+       <span class="f">CAST</span>(-<span class="m">2.9</span> <span class="k">AS</span> <span class="k">INTEGER</span>)       <span class="k">AS</span> negative_to_int;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT CAST(&#x27;42&#x27; AS INTEGER)       AS text_to_int,
+       CAST(&#x27;3.75&#x27; AS REAL)        AS text_to_real,
+       CAST(42 AS TEXT) || &#x27; units&#x27; AS int_to_text,
+       CAST(7 AS REAL) / 2         AS real_division,
+       CAST(2.9 AS INTEGER)        AS real_to_int,
+       CAST(-2.9 AS INTEGER)       AS negative_to_int;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Two results to remember: <code>CAST(7 AS REAL) / 2</code> is 3.5, a way to avoid integer division (see
+<a href="02-numeric-functions.html">Numbers, rounding and division</a>), and <code>CAST(2.9 AS INTEGER)</code> is 2. Converting a decimal
+to an integer <strong>truncates</strong> toward zero; it does not round.</p>
+<p>Now sort the deals numerically. Only some values are plain digits, so filter those first (more on that below):</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Ten biggest deals, sorted as numbers</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Ten biggest deals, sorted as numbers</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> lead_id,
+       deal_value,
+       <span class="f">CAST</span>(deal_value <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> deal_amount
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> deal_value <span class="k">GLOB</span> <span class="s">&#x27;[0-9]*&#x27;</span>
+  <span class="k">AND</span> deal_value <span class="k">NOT</span> <span class="k">GLOB</span> <span class="s">&#x27;*[^0-9]*&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> deal_amount <span class="k">DESC</span>, lead_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT lead_id,
+       deal_value,
+       CAST(deal_value AS INTEGER) AS deal_amount
+FROM raw_leads
+WHERE deal_value GLOB &#x27;[0-9]*&#x27;
+  AND deal_value NOT GLOB &#x27;*[^0-9]*&#x27;
+ORDER BY deal_amount DESC, lead_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The top deal is now 456000. The two <code>GLOB</code> tests keep values that start with a digit and contain no character
+other than digits, which excludes <code>''</code>, <code>'N/A'</code>, <code>'150k'</code> and <code>'₹203,000'</code>.</p>
+<h2 id="cast-never-fails-in-sqlite">CAST never fails in SQLite</h2>
+<p>SQLite's <code>CAST</code> does its best and never raises an error. Text that is not a number becomes 0, or the number at its
+start:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Lenient casts: silent wrong answers</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Lenient casts: silent wrong answers</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">CAST</span>(<span class="s">&#x27;150k&#x27;</span> <span class="k">AS</span> <span class="k">INTEGER</span>)     <span class="k">AS</span> from_150k,
+       <span class="f">CAST</span>(<span class="s">&#x27;₹203,000&#x27;</span> <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> from_rupee_text,
+       <span class="f">CAST</span>(<span class="s">&#x27;N/A&#x27;</span> <span class="k">AS</span> <span class="k">INTEGER</span>)      <span class="k">AS</span> from_na,
+       <span class="f">CAST</span>(<span class="s">&#x27;&#x27;</span> <span class="k">AS</span> <span class="k">INTEGER</span>)         <span class="k">AS</span> from_empty,
+       <span class="f">CAST</span>(<span class="k">NULL</span> <span class="k">AS</span> <span class="k">INTEGER</span>)       <span class="k">AS</span> from_null;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT CAST(&#x27;150k&#x27; AS INTEGER)     AS from_150k,
+       CAST(&#x27;₹203,000&#x27; AS INTEGER) AS from_rupee_text,
+       CAST(&#x27;N/A&#x27; AS INTEGER)      AS from_na,
+       CAST(&#x27;&#x27; AS INTEGER)         AS from_empty,
+       CAST(NULL AS INTEGER)       AS from_null;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>'150k'</code> becomes 150 (not 150000), <code>'₹203,000'</code> and <code>'N/A'</code> become 0, and only NULL stays NULL. If you summed
+<code>CAST(deal_value AS INTEGER)</code> over the whole column, you would get a confident, wrong total.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Casting dirty text and trusting the result</span></p><p>In SQLite, <code>CAST(x AS INTEGER)</code> turns anything unparseable into 0 or a partial number, with no warning. Before
+casting, check that the text is clean (for example with <code>GLOB</code> as above), or clean it first with <code>REPLACE</code> and
+<code>TRIM</code>. You will build a full parser for values like <code>'₹25,000'</code> and <code>'25k'</code> in
+<a href="../09-data-cleaning/04-numbers-from-text.html">Numbers stored as text</a>.</p>
+<p>[!note] STRICT tables
+Since version 3.37, SQLite also supports <code>STRICT</code> tables (<code>CREATE TABLE t (...) STRICT</code>), which reject a value
+that does not match the column type, as other databases do. Brightcart's tables are ordinary, flexible tables.</p></aside>
+<h2 id="strict-types-in-other-databases">Strict types in other databases</h2>
+<p>PostgreSQL, SQL Server and MySQL check types when data is inserted, so a numeric column cannot hold <code>'N/A'</code>. Casts
+are stricter too:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>SQLite</th>
+<th>PostgreSQL</th>
+<th>SQL Server</th>
+<th>MySQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CAST('150k' AS ...integer...)</code></td>
+<td>150</td>
+<td>error</td>
+<td>error</td>
+<td>150 with a warning</td>
+</tr>
+<tr>
+<td><code>CAST(2.9 AS ...integer...)</code></td>
+<td>2 (truncates)</td>
+<td>3 (rounds)</td>
+<td>2 (truncates)</td>
+<td>3 (rounds)</td>
+</tr>
+<tr>
+<td><code>'10' = 10</code></td>
+<td>false</td>
+<td>true (the quoted literal is read as a number)</td>
+<td>true (text converted)</td>
+<td>true (text converted)</td>
+</tr>
+<tr>
+<td>Safe cast that returns NULL on failure</td>
+<td>none</td>
+<td>none built in</td>
+<td><code>TRY_CAST</code></td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
+<p>The integer type is written differently in each: <code>INTEGER</code> in SQLite and PostgreSQL, <code>INT</code> in SQL Server, and
+<code>SIGNED</code> in MySQL's <code>CAST</code> (<code>CAST(x AS INTEGER)</code> is a syntax error in MySQL).</p>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">CAST</span>(<span class="s">&#x27;42&#x27;</span> <span class="k">AS</span> <span class="k">INTEGER</span>)            <span class="k">AS</span> standard_syntax,
+       <span class="s">&#x27;42&#x27;</span>::<span class="k">integer</span>                    <span class="k">AS</span> postgres_shorthand,
+       <span class="f">CAST</span>(unit_price <span class="k">AS</span> <span class="k">NUMERIC</span>(<span class="m">10</span>, <span class="m">2</span>)) <span class="k">AS</span> price_exact
+<span class="k">FROM</span> products;
+
+<span class="k">SELECT</span> <span class="f">CAST</span>(deal_value <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">FROM</span> raw_leads;
+<span class="c">-- ERROR: invalid input syntax for type integer: &quot;₹203,000&quot;</span></code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">TRY_CAST</span>(deal_value <span class="k">AS</span> <span class="k">INT</span>)        <span class="k">AS</span> deal_amount,  <span class="c">-- NULL instead of an error</span>
+       <span class="f">CONVERT</span>(<span class="k">VARCHAR</span>(<span class="m">10</span>), <span class="f">GETDATE</span>(), <span class="m">23</span>) <span class="k">AS</span> today_iso    <span class="c">-- style 23 = yyyy-mm-dd</span>
+<span class="k">FROM</span> raw_leads;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">CAST</span>(deal_value <span class="k">AS</span> SIGNED)          <span class="k">AS</span> deal_amount  <span class="c">-- &#x27;150k&#x27; gives 150, with a warning</span>
+<span class="k">FROM</span> raw_leads;
+
+<span class="k">SELECT</span> <span class="f">CAST</span>(unit_price <span class="k">AS</span> <span class="k">DECIMAL</span>(<span class="m">10</span>, <span class="m">2</span>))  <span class="k">AS</span> price_exact,
+       <span class="f">CAST</span>(<span class="s">&#x27;2025-03-09&#x27;</span> <span class="k">AS</span> <span class="k">DATE</span>)          <span class="k">AS</span> a_real_date
+<span class="k">FROM</span> products;</code></pre></figure>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Common types by database</span></p><p>Whole numbers: <code>INTEGER</code>/<code>BIGINT</code> (PostgreSQL), <code>INT</code>/<code>BIGINT</code> (SQL Server, MySQL). Exact decimals for money:
+<code>NUMERIC(p, s)</code> or <code>DECIMAL(p, s)</code> everywhere except SQLite, which stores decimals as binary floating point. Text:
+<code>TEXT</code> or <code>VARCHAR(n)</code> (PostgreSQL), <code>VARCHAR(n)</code>/<code>NVARCHAR(n)</code> (SQL Server), <code>VARCHAR(n)</code>/<code>TEXT</code> (MySQL). Dates:
+<code>DATE</code> and <code>TIMESTAMP</code> (PostgreSQL), <code>DATE</code> and <code>DATETIME2</code> (SQL Server), <code>DATE</code> and <code>DATETIME</code> (MySQL).
+Booleans: <code>BOOLEAN</code> (PostgreSQL), <code>BIT</code> (SQL Server), <code>TINYINT(1)</code> behind <code>BOOLEAN</code> (MySQL). Types in depth:
+<a href="../12-ddl-dml/01-create-table.html">CREATE TABLE and data types</a>.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="03-functions/06-type-casting#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Biggest clean deals</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>From <code>raw_leads</code>, consider only rows whose <code>deal_value</code> consists of <strong>digits only</strong> (at least one digit, nothing
+else). Return <code>lead_id</code>, <code>deal_value</code> and <code>deal_amount</code> (the value converted to an integer) for the <strong>10 largest
+amounts</strong>, largest first, breaking ties by <code>lead_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Biggest clean deals</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> lead_id, deal_value, <span class="f">CAST</span>(deal_value <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> deal_amount
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> deal_value <span class="k">GLOB</span> <span class="s">&#x27;[0-9]*&#x27;</span>
+  <span class="k">AND</span> deal_value <span class="k">NOT</span> <span class="k">GLOB</span> <span class="s">&#x27;*[^0-9]*&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> deal_value <span class="k">DESC</span>, lead_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT lead_id, deal_value, CAST(deal_value AS INTEGER) AS deal_amount
+FROM raw_leads
+WHERE deal_value GLOB &#x27;[0-9]*&#x27;
+  AND deal_value NOT GLOB &#x27;*[^0-9]*&#x27;
+ORDER BY deal_value DESC, lead_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Filter with <code>deal_value GLOB '[0-9]*' AND deal_value NOT GLOB '*[^0-9]*'</code>, then sort by
+<code>CAST(deal_value AS INTEGER)</code>, not by the text column.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> lead_id,
+       deal_value,
+       <span class="f">CAST</span>(deal_value <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> deal_amount
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> deal_value <span class="k">GLOB</span> <span class="s">&#x27;[0-9]*&#x27;</span>
+  <span class="k">AND</span> deal_value <span class="k">NOT</span> <span class="k">GLOB</span> <span class="s">&#x27;*[^0-9]*&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> deal_amount <span class="k">DESC</span>, lead_id
+<span class="k">LIMIT</span> <span class="m">10</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The starter sorts the text, so <code>'98000'</code> beats <code>'456000'</code> because <code>'9'</code> comes after <code>'4'</code>. Sorting the converted
+integer gives the real ranking.</p></details><template class="sol-src">SELECT lead_id,
+       deal_value,
+       CAST(deal_value AS INTEGER) AS deal_amount
+FROM raw_leads
+WHERE deal_value GLOB &#x27;[0-9]*&#x27;
+  AND deal_value NOT GLOB &#x27;*[^0-9]*&#x27;
+ORDER BY deal_amount DESC, lead_id
+LIMIT 10;</template></section>
+<section class="ex" id="ex-2" data-ex="03-functions/06-type-casting#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>December sign-ups with numeric date parts</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return <code>customer_id</code>, <code>signup_date</code>, <code>signup_year</code> and <code>signup_month</code> for every customer who signed up in
+<strong>December</strong> of any year. <code>signup_year</code> and <code>signup_month</code> must be <strong>integers</strong> (for example 2024 and 12).</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: December sign-ups with numeric date parts</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id, signup_date,
+       <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, signup_date) <span class="k">AS</span> signup_year,
+       <span class="f">strftime</span>(<span class="s">&#x27;%m&#x27;</span>, signup_date) <span class="k">AS</span> signup_month
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> <span class="f">strftime</span>(<span class="s">&#x27;%m&#x27;</span>, signup_date) = <span class="m">12</span>
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT customer_id, signup_date,
+       strftime(&#x27;%Y&#x27;, signup_date) AS signup_year,
+       strftime(&#x27;%m&#x27;, signup_date) AS signup_month
+FROM customers
+WHERE strftime(&#x27;%m&#x27;, signup_date) = 12</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>strftime('%m', signup_date)</code> returns the text <code>'12'</code>. Wrap it in <code>CAST(... AS INTEGER)</code> both in the <code>SELECT</code> list
+and in the filter (or compare the text with <code>'12'</code>).</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> customer_id,
+       signup_date,
+       <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, signup_date) <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> signup_year,
+       <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%m&#x27;</span>, signup_date) <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> signup_month
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%m&#x27;</span>, signup_date) <span class="k">AS</span> <span class="k">INTEGER</span>) = <span class="m">12</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The starter compares text with a number and returns nothing. Casting gives real integers that compare and sort
+as numbers.</p></details><template class="sol-src">SELECT customer_id,
+       signup_date,
+       CAST(strftime(&#x27;%Y&#x27;, signup_date) AS INTEGER) AS signup_year,
+       CAST(strftime(&#x27;%m&#x27;, signup_date) AS INTEGER) AS signup_month
+FROM customers
+WHERE CAST(strftime(&#x27;%m&#x27;, signup_date) AS INTEGER) = 12;</template></section>
+<section class="ex" id="ex-3" data-ex="03-functions/06-type-casting#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Monthly salary in whole rupees</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For every employee in department <strong>9</strong> (Data &amp; Analytics), return <code>employee_id</code>, <code>salary</code> and <code>monthly_salary</code>:
+the annual salary divided by 12, <strong>truncated</strong> to a whole number of rupees (drop the fraction, do not round).</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Monthly salary in whole rupees</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, salary, <span class="f">ROUND</span>(salary / <span class="m">12</span>) <span class="k">AS</span> monthly_salary
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> department_id = <span class="m">9</span>
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT employee_id, salary, ROUND(salary / 12) AS monthly_salary
+FROM employees
+WHERE department_id = 9</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>CAST(... AS INTEGER)</code> truncates; <code>ROUND</code> would round 311916.67 up to 311917.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> employee_id,
+       salary,
+       <span class="f">CAST</span>(salary / <span class="m">12</span> <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> monthly_salary
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> department_id = <span class="m">9</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>salary</code> is REAL, so <code>salary / 12</code> keeps its fraction, and <code>CAST</code> to <code>INTEGER</code> drops it. In PostgreSQL or MySQL the
+same <code>CAST</code> would round instead; there you would use <code>TRUNC</code> or <code>FLOOR</code> (<code>TRUNCATE</code> in MySQL) to truncate.</p></details><template class="sol-src">SELECT employee_id,
+       salary,
+       CAST(salary / 12 AS INTEGER) AS monthly_salary
+FROM employees
+WHERE department_id = 9;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="03-functions/06-type-casting#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>What does <code>SELECT CAST('25k' AS INTEGER)</code> return in SQLite?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>25000</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>25</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>NULL</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>An error</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">SQLite reads the longest numeric prefix and ignores the rest, so <code>'25k'</code> becomes 25. It never raises an error, which is why you must validate text before casting it. PostgreSQL and SQL Server would raise an error here.</p></div></div>
+<div class="chk" data-chk="03-functions/06-type-casting#c2" data-a="1"><div class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><p><code>deal_value</code> is a TEXT column holding <code>'98000'</code>, <code>'456000'</code> and <code>'120000'</code>. In what order does
+<code>ORDER BY deal_value DESC</code> return them?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>'456000'</code>, <code>'120000'</code>, <code>'98000'</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>'98000'</code>, <code>'456000'</code>, <code>'120000'</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>'120000'</code>, <code>'456000'</code>, <code>'98000'</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>The order is random</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Text sorts character by character: <code>'9'</code> &gt; <code>'4'</code> &gt; <code>'1'</code>. Sort by <code>CAST(deal_value AS INTEGER)</code> to get numeric order.</p></div></div>
+<div class="chk" data-chk="03-functions/06-type-casting#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span><code>CAST(2.9 AS INTEGER)</code> returns 2 in SQLite. What does the same expression return in PostgreSQL?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>2, because every database truncates</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>3, because PostgreSQL rounds when converting to an integer</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>2.9, because PostgreSQL keeps the decimal</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>An error, because PostgreSQL cannot convert decimals</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">SQLite and SQL Server truncate toward zero; PostgreSQL and MySQL round. To truncate everywhere, use <code>FLOOR</code> for positive numbers or the dialect's truncation function before casting.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>typeof()</code> shows a value's storage class: integer, real, text, blob or null. SQLite dates are text.</li>
+<li>SQLite columns have a type preference (affinity), not a rule; a TEXT column of numbers sorts as text.</li>
+<li><code>CAST(x AS INTEGER | REAL | TEXT)</code> converts; decimal to integer truncates in SQLite.</li>
+<li>SQLite's <code>CAST</code> never fails: dirty text becomes 0 or a partial number. Validate first.</li>
+<li>PostgreSQL and SQL Server reject bad casts (SQL Server has <code>TRY_CAST</code>), MySQL warns, and integer type names differ.</li>
+</ul><div class="lesson-done" data-lesson="03-functions/06-type-casting" data-review="SQLite stores each value with its own type and CAST never fails (bad text becomes 0), while PostgreSQL and SQL Server reject invalid casts; check that text really is numeric before you CAST it."><p class="ld-review"><strong>Key idea:</strong> SQLite stores each value with its own type and CAST never fails (bad text becomes 0), while PostgreSQL and SQL Server reject invalid casts; check that text really is numeric before you CAST it.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/03-functions/05-case-expressions.html"><span>Previous</span>CASE expressions</a><a class="pg-next" href="../../course/03-functions/quiz.html"><span>Next</span>Module quiz: Functions and expressions</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

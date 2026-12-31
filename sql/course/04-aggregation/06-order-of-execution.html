@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a query is evaluated | SQL for Data Analysts</title>
+<meta name="description" content="How a query is evaluated: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. When a query fails with &quot;column does not exist&quot; or returns surprising numbers, knowing the logical order of the clauses is how you find the cause in seconds instead of guessing.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/04-aggregation/06-order-of-execution.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How a query is evaluated | SQL for Data Analysts">
+<meta property="og:description" content="How a query is evaluated: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. When a query fails with &quot;column does not exist&quot; or returns surprising numbers, knowing the logical order of the clauses is how you find the cause in seconds instead of guessing.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/04-aggregation/06-order-of-execution.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/04-aggregation/index.html">04 Aggregation and grouping</a></li><li aria-current="page">How a query is evaluated</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 04</span><span class="ln-title">Aggregation and grouping</span></summary><ol><li><a href="../../course/04-aggregation/01-aggregate-functions.html" data-lesson="04-aggregation/01-aggregate-functions"><span class="ls-n">1</span><span class="ls-t">COUNT, SUM, AVG, MIN and MAX</span></a></li><li><a href="../../course/04-aggregation/02-group-by.html" data-lesson="04-aggregation/02-group-by"><span class="ls-n">2</span><span class="ls-t">Grouping with GROUP BY</span></a></li><li><a href="../../course/04-aggregation/03-having.html" data-lesson="04-aggregation/03-having"><span class="ls-n">3</span><span class="ls-t">Filtering groups with HAVING</span></a></li><li><a href="../../course/04-aggregation/04-conditional-aggregation.html" data-lesson="04-aggregation/04-conditional-aggregation"><span class="ls-n">4</span><span class="ls-t">Conditional aggregation</span></a></li><li><a href="../../course/04-aggregation/05-distinct-counts-and-ratios.html" data-lesson="04-aggregation/05-distinct-counts-and-ratios"><span class="ls-n">5</span><span class="ls-t">Distinct counts, ratios and percentages</span></a></li><li><a href="../../course/04-aggregation/06-order-of-execution.html" aria-current="page" data-lesson="04-aggregation/06-order-of-execution"><span class="ls-n">6</span><span class="ls-t">How a query is evaluated</span></a></li><li><a href="../../course/04-aggregation/quiz.html" class="ls-quiz" data-quiz="04-aggregation"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="04-aggregation/06-order-of-execution"><header class="lesson-head"><p class="kicker">Module 04 · Lesson 6 of 6 · 25 min</p><h1>How a query is evaluated</h1><p class="job"><span class="job-label">On the job</span> When a query fails with "column does not exist" or returns surprising numbers, knowing the logical order of the clauses is how you find the cause in seconds instead of guessing.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>List the logical order in which SQL clauses are evaluated</li><li>Explain why a SELECT alias cannot be used in WHERE, and where it can be used</li><li>Rewrite a query that filters on a calculated column so it runs in any database</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>You write <code>SELECT unit_price * 1.18 AS price_incl_gst ... WHERE price_incl_gst &gt; 25000</code> and PostgreSQL answers
+<code>column "price_incl_gst" does not exist</code>. But the alias is right there in your query. The reason is that SQL is not
+evaluated in the order you type it. Once you know the real order, this error and several others stop being
+mysterious.</p>
+<h2 id="written-order-vs-logical-order">Written order vs logical order</h2>
+<p>You <strong>write</strong> a query in this order: <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>ORDER BY</code>, <code>LIMIT</code>.
+The database <strong>evaluates</strong> it, logically, in this order:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Clause</th>
+<th>What it does</th>
+<th>Result after the step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>FROM</code> / <code>JOIN ... ON</code></td>
+<td>picks the tables and combines them</td>
+<td>all candidate rows</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>WHERE</code></td>
+<td>keeps rows that pass the row conditions</td>
+<td>fewer rows</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>GROUP BY</code></td>
+<td>forms groups</td>
+<td>one row per group</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>HAVING</code></td>
+<td>keeps groups that pass the group conditions</td>
+<td>fewer groups</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>SELECT</code></td>
+<td>computes expressions, aggregates, window functions, aliases</td>
+<td>the output columns</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>DISTINCT</code></td>
+<td>removes duplicate output rows</td>
+<td>unique rows</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>ORDER BY</code></td>
+<td>sorts</td>
+<td>sorted rows</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>LIMIT</code> / <code>OFFSET</code></td>
+<td>keeps a slice</td>
+<td>the final result</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each step only sees what earlier steps produced. That single idea explains the rules you have met so far:</p>
+<ul>
+<li><code>WHERE</code> cannot use aggregates, because groups do not exist until step 3.</li>
+<li><code>HAVING</code> can use aggregates, because it runs after grouping.</li>
+<li><code>ORDER BY</code> can use a <code>SELECT</code> alias, because it runs after step 5.</li>
+<li><code>LIMIT</code> applies to the sorted result, so "top 5" needs <code>ORDER BY</code> first, or you get 5 arbitrary rows.</li>
+</ul>
+<h2 id="walking-through-one-query">Walking through one query</h2>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Top two high-paying departments</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Top two high-paying departments</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> department_id,
+       <span class="f">COUNT</span>(*)              <span class="k">AS</span> headcount,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(salary), <span class="m">0</span>) <span class="k">AS</span> avg_salary
+<span class="k">FROM</span> employees                          <span class="c">-- 1. all 220 employees</span>
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>          <span class="c">-- 2. 191 active employees</span>
+<span class="k">GROUP</span> <span class="k">BY</span> department_id                  <span class="c">-- 3. one group per department</span>
+<span class="k">HAVING</span> <span class="f">AVG</span>(salary) &gt; <span class="m">1500000</span>            <span class="c">-- 4. groups averaging over 15 lakh</span>
+<span class="k">ORDER</span> <span class="k">BY</span> avg_salary <span class="k">DESC</span>                <span class="c">-- 7. highest first (alias is known here)</span>
+<span class="k">LIMIT</span> <span class="m">2</span>;                                <span class="c">-- 8. keep two rows</span>
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT department_id,
+       COUNT(*)              AS headcount,
+       ROUND(AVG(salary), 0) AS avg_salary
+FROM employees                          -- 1. all 220 employees
+WHERE termination_date IS NULL          -- 2. 191 active employees
+GROUP BY department_id                  -- 3. one group per department
+HAVING AVG(salary) &gt; 1500000            -- 4. groups averaging over 15 lakh
+ORDER BY avg_salary DESC                -- 7. highest first (alias is known here)
+LIMIT 2;                                -- 8. keep two rows</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Step 5 (<code>SELECT</code>) runs between <code>HAVING</code> and <code>ORDER BY</code>. That is why <code>HAVING</code> repeats <code>AVG(salary)</code> but <code>ORDER BY</code> can
+say <code>avg_salary</code>.</p>
+<aside class="callout co-note"><p class="co-head"><span class="co-icon" aria-hidden="true">i</span><span class="co-kind">Note</span><span class="co-title">Logical, not physical</span></p><p>This is the order the result is <strong>defined</strong> by, not the order the engine must work in. Optimizers reorder
+freely, for example pushing a <code>WHERE</code> into an index lookup, as long as the result is the same as the logical
+order would give. Reason about correctness with the logical order; reason about speed with <code>EXPLAIN</code> (module 13).</p></aside>
+<h2 id="why-aliases-cannot-be-used-in-where">Why aliases cannot be used in WHERE</h2>
+<p><code>WHERE</code> runs at step 2. The alias is created at step 5. In standard SQL, and in PostgreSQL, SQL Server, MySQL and
+Oracle, the alias does not exist yet when <code>WHERE</code> runs:</p>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="c">-- ERROR: column &quot;price_incl_gst&quot; does not exist</span>
+<span class="k">SELECT</span> product_name, unit_price * <span class="m">1.18</span> <span class="k">AS</span> price_incl_gst
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> price_incl_gst &gt; <span class="m">25000</span>;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="c">-- Msg 207: Invalid column name &#x27;price_incl_gst&#x27;.</span>
+<span class="k">SELECT</span> product_name, unit_price * <span class="m">1.18</span> <span class="k">AS</span> price_incl_gst
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> price_incl_gst &gt; <span class="m">25000</span>;</code></pre></figure>
+<p>The portable fix is to repeat the expression in <code>WHERE</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Repeat the expression in WHERE</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Repeat the expression in WHERE</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name,
+       unit_price,
+       unit_price * <span class="m">1.18</span> <span class="k">AS</span> price_incl_gst
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> unit_price * <span class="m">1.18</span> &gt; <span class="m">25000</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT product_name,
+       unit_price,
+       unit_price * 1.18 AS price_incl_gst
+FROM products
+WHERE unit_price * 1.18 &gt; 25000;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>When the expression is long, wrap the query and filter outside it. The inner query creates the alias; the outer
+query sees it as an ordinary column:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Filter on an alias from an inner query</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Filter on an alias from an inner query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, margin_pct
+<span class="k">FROM</span> (
+    <span class="k">SELECT</span> product_name,
+           <span class="f">ROUND</span>(<span class="m">100.0</span> * (unit_price - unit_cost) / unit_price, <span class="m">1</span>) <span class="k">AS</span> margin_pct
+    <span class="k">FROM</span> products
+) <span class="k">AS</span> p
+<span class="k">WHERE</span> margin_pct &gt; <span class="m">50</span>
+<span class="k">ORDER</span> <span class="k">BY</span> margin_pct <span class="k">DESC</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT product_name, margin_pct
+FROM (
+    SELECT product_name,
+           ROUND(100.0 * (unit_price - unit_cost) / unit_price, 1) AS margin_pct
+    FROM products
+) AS p
+WHERE margin_pct &gt; 50
+ORDER BY margin_pct DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>You will meet this "derived table" pattern, and its tidier form <code>WITH</code> (a CTE), in module 6.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Trusting SQLite's alias leniency</span></p><p>SQLite resolves a <code>SELECT</code> alias in <code>WHERE</code>, so <code>WHERE price_incl_gst &gt; 25000</code> runs here and fails everywhere
+else. Worse, when the alias has the same name as a real column, SQLite's <code>WHERE</code> uses the <strong>column</strong>, not your
+calculation. The query below looks like it filters on the GST-inclusive price, but it filters on the original
+<code>unit_price</code> and silently drops the Orbit Feature Phone (₹23,839 before GST, ₹28,130 after). Never use aliases in
+<code>WHERE</code>, and never give an alias the name of an existing column.</p></aside>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The alias is ignored: WHERE uses the table column</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: The alias is ignored: WHERE uses the table column</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name,
+       unit_price * <span class="m">1.18</span> <span class="k">AS</span> unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> unit_price &gt; <span class="m">25000</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT product_name,
+       unit_price * 1.18 AS unit_price
+FROM products
+WHERE unit_price &gt; 25000;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="where-each-database-lets-you-use-an-alias">Where each database lets you use an alias</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Clause</th>
+<th>SQLite</th>
+<th>PostgreSQL</th>
+<th>MySQL</th>
+<th>SQL Server</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WHERE</code></td>
+<td>yes (avoid)</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>GROUP BY</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>HAVING</code></td>
+<td>yes</td>
+<td>no</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>ORDER BY</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only <code>ORDER BY</code> is safe everywhere. In the other clauses, repeat the expression or use an inner query.</p>
+<h2 id="other-consequences-of-the-order">Other consequences of the order</h2>
+<p><strong>Window functions run in step 5</strong>, after <code>WHERE</code>, so you cannot filter on them in <code>WHERE</code> either. Ranking and then
+keeping the top 3 needs an inner query (module 8):</p>
+<figure class="sql-run expect-error" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">This query fails on purpose</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name,
+       <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>) <span class="k">AS</span> price_rank
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> price_rank &lt;= <span class="m">3</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT product_name,
+       ROW_NUMBER() OVER (ORDER BY unit_price DESC) AS price_rank
+FROM products
+WHERE price_rank &lt;= 3;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><strong>DISTINCT runs before ORDER BY.</strong> After <code>SELECT DISTINCT category</code>, each output row stands for many products, so
+sorting by <code>unit_price</code> is meaningless. PostgreSQL rejects it (<code>for SELECT DISTINCT, ORDER BY expressions must
+appear in select list</code>); SQLite sorts by a value from an arbitrary row. Sort by a selected column, or group and
+sort by an aggregate such as <code>MAX(unit_price)</code>.</p>
+<p><strong>LIMIT runs last.</strong> <code>LIMIT</code> with no <code>ORDER BY</code> returns whichever rows the engine reaches first, which can change
+between runs. Ties need a tie-breaker too:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Top 5 customers by 2025 orders, with a tie-breaker</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Top 5 customers by 2025 orders, with a tie-breaker</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id
+<span class="k">ORDER</span> <span class="k">BY</span> orders <span class="k">DESC</span>, customer_id
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT customer_id,
+       COUNT(*) AS orders
+FROM orders
+WHERE order_date &gt;= &#x27;2025-01-01&#x27;
+  AND order_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY customer_id
+ORDER BY orders DESC, customer_id
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Customers 64 and 406 both have 27 orders; the <code>customer_id</code> tie-breaker decides that 64 makes the top 5. Without it,
+either could appear. When ties matter to the business, say so in the report or show both.</p>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="04-aggregation/06-order-of-execution#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>High-margin products</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return every product whose gross margin percentage, <code>100.0 * (unit_price - unit_cost) / unit_price</code>, is <strong>greater
+than 50</strong>. Return <code>product_name</code> and <code>margin_pct</code> (the margin rounded to 1 decimal). Sort by <code>margin_pct</code> descending,
+then <code>product_name</code>. Filter on the unrounded margin.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: High-margin products</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Repeat the full expression in WHERE (an alias cannot be used there portably), or compute it in an inner query and filter outside.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> product_name,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (unit_price - unit_cost) / unit_price, <span class="m">1</span>) <span class="k">AS</span> margin_pct
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> <span class="m">100.0</span> * (unit_price - unit_cost) / unit_price &gt; <span class="m">50</span>
+<span class="k">ORDER</span> <span class="k">BY</span> margin_pct <span class="k">DESC</span>, product_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>WHERE runs before SELECT, so it repeats the calculation. ORDER BY runs after SELECT, so it can use the alias.</p></details><template class="sol-src">SELECT product_name,
+       ROUND(100.0 * (unit_price - unit_cost) / unit_price, 1) AS margin_pct
+FROM products
+WHERE 100.0 * (unit_price - unit_cost) / unit_price &gt; 50
+ORDER BY margin_pct DESC, product_name;</template></section>
+<section class="ex" id="ex-2" data-ex="04-aggregation/06-order-of-execution#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Expensive categories</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Using <strong>active</strong> products only (<code>is_active = 1</code>), return the categories whose average <code>unit_price</code> is <strong>above
+1000</strong>. Return <code>category</code>, <code>active_products</code> (the count) and <code>avg_price</code> (average unit price rounded to 2 decimals),
+sorted by <code>avg_price</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Expensive categories</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Row condition in WHERE, group condition in HAVING with the aggregate repeated, and ORDER BY can use the alias.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> category,
+       <span class="f">COUNT</span>(*)                  <span class="k">AS</span> active_products,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(unit_price), <span class="m">2</span>) <span class="k">AS</span> avg_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> is_active = <span class="m">1</span>
+<span class="k">GROUP</span> <span class="k">BY</span> category
+<span class="k">HAVING</span> <span class="f">AVG</span>(unit_price) &gt; <span class="m">1000</span>
+<span class="k">ORDER</span> <span class="k">BY</span> avg_price <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>HAVING avg_price &gt; 1000</code> would run in SQLite and MySQL but fail in PostgreSQL and SQL Server, because HAVING is evaluated before SELECT creates the alias.</p></details><template class="sol-src">SELECT category,
+       COUNT(*)                  AS active_products,
+       ROUND(AVG(unit_price), 2) AS avg_price
+FROM products
+WHERE is_active = 1
+GROUP BY category
+HAVING AVG(unit_price) &gt; 1000
+ORDER BY avg_price DESC;</template></section>
+<section class="ex" id="ex-3" data-ex="04-aggregation/06-order-of-execution#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Busiest order days of 2025</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return the <strong>3</strong> calendar days in 2025 with the most orders. Return <code>order_day</code> (the date part of <code>order_date</code>,
+<code>YYYY-MM-DD</code>) and <code>orders</code>. Sort by <code>orders</code> descending, then <code>order_day</code> ascending, and keep the first 3 rows.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Busiest order days of 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Group by <code>date(order_date)</code>. LIMIT runs after ORDER BY, so sort first, then LIMIT 3.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">date</span>(order_date) <span class="k">AS</span> order_day,
+       <span class="f">COUNT</span>(*)         <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">date</span>(order_date)
+<span class="k">ORDER</span> <span class="k">BY</span> orders <span class="k">DESC</span>, order_day
+<span class="k">LIMIT</span> <span class="m">3</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The tie-breaker on <code>order_day</code> makes the top 3 fully defined even when several days share the same count.</p></details><template class="sol-src">SELECT date(order_date) AS order_day,
+       COUNT(*)         AS orders
+FROM orders
+WHERE order_date &gt;= &#x27;2025-01-01&#x27;
+  AND order_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY date(order_date)
+ORDER BY orders DESC, order_day
+LIMIT 3;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="04-aggregation/06-order-of-execution#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>In which logical order are these clauses evaluated?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>FROM, GROUP BY, WHERE, SELECT, HAVING, ORDER BY</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>FROM, WHERE, SELECT, GROUP BY, HAVING, ORDER BY</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Rows are chosen (FROM, WHERE), grouped and filtered as groups (GROUP BY, HAVING), then the output columns are computed (SELECT), and finally sorted (ORDER BY) and limited.</p></div></div>
+<div class="chk" data-chk="04-aggregation/06-order-of-execution#c2" data-a="1"><div class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><p>This query runs in SQLite but fails in PostgreSQL. Why?</p>
+<pre tabindex="0"><code>SELECT customer_id, COUNT(*) AS n
+FROM orders
+GROUP BY customer_id
+HAVING n &gt; 10;
+</code></pre></div><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>PostgreSQL does not support HAVING</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>HAVING is evaluated before SELECT, so PostgreSQL does not know the alias <code>n</code> there</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>The alias <code>n</code> is a reserved word</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>COUNT(*) needs a column name in PostgreSQL</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">PostgreSQL follows the logical order strictly in HAVING. Write <code>HAVING COUNT(*) &gt; 10</code>, which runs everywhere.</p></div></div>
+<div class="chk" data-chk="04-aggregation/06-order-of-execution#c3" data-a="3"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Which clause can use a SELECT alias in every major database?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>WHERE</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>GROUP BY</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>HAVING</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>ORDER BY</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">ORDER BY is evaluated after SELECT, so the alias exists. SQL Server rejects aliases in GROUP BY and HAVING, and only SQLite accepts them in WHERE.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Logical order: FROM, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT.</li>
+<li>Aliases are created in SELECT, so <code>WHERE</code> cannot use them; repeat the expression or filter in an outer query.</li>
+<li>SQLite's alias leniency hides bugs, especially when an alias shadows a real column name.</li>
+<li><code>LIMIT</code> needs <code>ORDER BY</code> with a tie-breaker to return a defined set of rows.</li>
+</ul><div class="lesson-done" data-lesson="04-aggregation/06-order-of-execution" data-review="SQL is evaluated FROM, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT, so a SELECT alias exists only for ORDER BY (and, in some databases, a few other places)."><p class="ld-review"><strong>Key idea:</strong> SQL is evaluated FROM, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT, so a SELECT alias exists only for ORDER BY (and, in some databases, a few other places).</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/04-aggregation/05-distinct-counts-and-ratios.html"><span>Previous</span>Distinct counts, ratios and percentages</a><a class="pg-next" href="../../course/04-aggregation/quiz.html"><span>Next</span>Module quiz: Aggregation and grouping</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

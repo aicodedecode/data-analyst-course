@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medians and percentiles without built-ins | SQL for Data Analysts</title>
+<meta name="description" content="Medians and percentiles without built-ins: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Salary benchmarks, typical order values, delivery-time SLAs (&quot;90% of orders ship within 3 days&quot;) and outlier cut-offs are all medians or percentiles, and you will ofte">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/14-analytics-patterns/07-medians-and-percentiles.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Medians and percentiles without built-ins | SQL for Data Analysts">
+<meta property="og:description" content="Medians and percentiles without built-ins: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Salary benchmarks, typical order values, delivery-time SLAs (&quot;90% of orders ship within 3 days&quot;) and outlier cut-offs are all medians or percentiles, and you will ofte">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/14-analytics-patterns/07-medians-and-percentiles.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/14-analytics-patterns/index.html">14 Analytics patterns</a></li><li aria-current="page">Medians and percentiles without built-ins</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 14</span><span class="ln-title">Analytics patterns</span></summary><ol><li><a href="../../course/14-analytics-patterns/01-top-n-per-group.html" data-lesson="14-analytics-patterns/01-top-n-per-group"><span class="ls-n">1</span><span class="ls-t">Top N per group</span></a></li><li><a href="../../course/14-analytics-patterns/02-gaps-and-islands.html" data-lesson="14-analytics-patterns/02-gaps-and-islands"><span class="ls-n">2</span><span class="ls-t">Gaps and islands</span></a></li><li><a href="../../course/14-analytics-patterns/03-pivot-unpivot.html" data-lesson="14-analytics-patterns/03-pivot-unpivot"><span class="ls-n">3</span><span class="ls-t">Pivoting and unpivoting</span></a></li><li><a href="../../course/14-analytics-patterns/04-latest-record-dedup.html" data-lesson="14-analytics-patterns/04-latest-record-dedup"><span class="ls-n">4</span><span class="ls-t">Latest record per key</span></a></li><li><a href="../../course/14-analytics-patterns/05-share-and-growth.html" data-lesson="14-analytics-patterns/05-share-and-growth"><span class="ls-n">5</span><span class="ls-t">Market share, YoY and contribution</span></a></li><li><a href="../../course/14-analytics-patterns/06-pareto-and-rfm.html" data-lesson="14-analytics-patterns/06-pareto-and-rfm"><span class="ls-n">6</span><span class="ls-t">Pareto (ABC) and RFM segmentation</span></a></li><li><a href="../../course/14-analytics-patterns/07-medians-and-percentiles.html" aria-current="page" data-lesson="14-analytics-patterns/07-medians-and-percentiles"><span class="ls-n">7</span><span class="ls-t">Medians and percentiles without built-ins</span></a></li><li><a href="../../course/14-analytics-patterns/quiz.html" class="ls-quiz" data-quiz="14-analytics-patterns"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="14-analytics-patterns/07-medians-and-percentiles"><header class="lesson-head"><p class="kicker">Module 14 · Lesson 7 of 7 · 40 min</p><h1>Medians and percentiles without built-ins</h1><p class="job"><span class="job-label">On the job</span> Salary benchmarks, typical order values, delivery-time SLAs ("90% of orders ship within 3 days") and outlier cut-offs are all medians or percentiles, and you will often need them in a database that has no function for them.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Compute a median for odd and even row counts with ROW_NUMBER and COUNT, overall and per group</li><li>Compute a discrete percentile by picking the row at rank ceil(p * n)</li><li>Compute a continuous percentile by interpolating at position 1 + p * (n - 1)</li><li>Explain why NTILE bucket edges are not percentiles, and map the patterns to PERCENTILE_CONT, PERCENTILE_DISC and MEDIAN in other databases</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>HR asks: "What does a typical Brightcart employee earn?" The average salary of current staff is about 13.08 lakh,
+but one salary of 95 lakh (the CEO's) pulls it up. The <strong>median</strong>, the middle salary once they are sorted, is 11.62
+lakh, and it does not move when the top salary doubles. SQLite, like MySQL, has no <code>MEDIAN</code> or <code>PERCENTILE_CONT</code>
+function. In this lesson you build them from <code>ROW_NUMBER</code> and <code>COUNT</code>, which also shows you exactly what the
+built-ins in other databases compute.</p>
+<h2 id="why-the-median-not-the-average">Why the median, not the average</h2>
+<p>The average adds every value, so a few very large values move it a lot. Order values are a typical example: most
+orders are small, a few are very large. Compare the average with the smallest and largest 2025 order values:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">2025 order values: average versus range</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: 2025 order values: average versus range</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> order_values <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.order_id,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> order_value
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.order_id
+)
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> orders,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(order_value), <span class="m">2</span>) <span class="k">AS</span> avg_order_value,
+       <span class="f">ROUND</span>(<span class="f">MIN</span>(order_value), <span class="m">2</span>) <span class="k">AS</span> min_order_value,
+       <span class="f">ROUND</span>(<span class="f">MAX</span>(order_value), <span class="m">2</span>) <span class="k">AS</span> max_order_value
+<span class="k">FROM</span> order_values;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="16">WITH order_values AS (
+  SELECT o.order_id,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS order_value
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY o.order_id
+)
+SELECT COUNT(*) AS orders,
+       ROUND(AVG(order_value), 2) AS avg_order_value,
+       ROUND(MIN(order_value), 2) AS min_order_value,
+       ROUND(MAX(order_value), 2) AS max_order_value
+FROM order_values;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>1,565 orders with an average of 6,308.80. You will see below that the median is only 2,568: half of all orders are
+worth less than that. Reporting "a typical order is worth about 6,300" would mislead the marketing team. For skewed
+measures (money, durations, counts per customer), report the median, and often a few percentiles next to it.</p>
+<h2 id="the-median-with-row_number-and-count">The median with ROW_NUMBER and COUNT</h2>
+<p>Sort the values, number them 1 to n, and keep the middle:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>Middle row(s)</th>
+<th>Median</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>odd, e.g. 5</td>
+<td>row 3</td>
+<td>that value</td>
+</tr>
+<tr>
+<td>even, e.g. 6</td>
+<td>rows 3 and 4</td>
+<td>the average of the two</td>
+</tr>
+</tbody>
+</table></div>
+<p>One formula covers both cases with integer division: keep rows <code>(n + 1) / 2</code> and <code>(n + 2) / 2</code>. For n = 5 both are
+3 (6 / 2 and 7 / 2 both truncate to 3); for n = 6 they are 3 and 4. Then <code>AVG</code> of the kept rows is the median: the
+value itself when one row is kept, the midpoint when two are.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The even case on four values</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: The even case on four values</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="f">v</span>(x) <span class="k">AS</span> (<span class="k">VALUES</span> (<span class="m">10</span>), (<span class="m">20</span>), (<span class="m">30</span>), (<span class="m">40</span>)),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> x,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> x) <span class="k">AS</span> rn,
+         <span class="f">COUNT</span>(*) <span class="k">OVER</span> () <span class="k">AS</span> n
+  <span class="k">FROM</span> v
+)
+<span class="k">SELECT</span> x, rn, n,
+       (n + <span class="m">1</span>) / <span class="m">2</span> <span class="k">AS</span> low_middle,
+       (n + <span class="m">2</span>) / <span class="m">2</span> <span class="k">AS</span> high_middle
+<span class="k">FROM</span> ranked;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">WITH v(x) AS (VALUES (10), (20), (30), (40)),
+ranked AS (
+  SELECT x,
+         ROW_NUMBER() OVER (ORDER BY x) AS rn,
+         COUNT(*) OVER () AS n
+  FROM v
+)
+SELECT x, rn, n,
+       (n + 1) / 2 AS low_middle,
+       (n + 2) / 2 AS high_middle
+FROM ranked;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Rows 2 and 3 (values 20 and 30) are the middle, so the median is 25, a value that does not appear in the data. Now the
+real question, the median salary of current employees:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Median salary of active employees</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Median salary of active employees</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> salary,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> salary) <span class="k">AS</span> rn,
+         <span class="f">COUNT</span>(*) <span class="k">OVER</span> () <span class="k">AS</span> n
+  <span class="k">FROM</span> employees
+  <span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+)
+<span class="k">SELECT</span> <span class="f">MIN</span>(n) <span class="k">AS</span> employees,
+       <span class="f">AVG</span>(salary) <span class="k">AS</span> median_salary
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn <span class="k">IN</span> ((n + <span class="m">1</span>) / <span class="m">2</span>, (n + <span class="m">2</span>) / <span class="m">2</span>);
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">WITH ranked AS (
+  SELECT salary,
+         ROW_NUMBER() OVER (ORDER BY salary) AS rn,
+         COUNT(*) OVER () AS n
+  FROM employees
+  WHERE termination_date IS NULL
+)
+SELECT MIN(n) AS employees,
+       AVG(salary) AS median_salary
+FROM ranked
+WHERE rn IN ((n + 1) / 2, (n + 2) / 2);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>191 employees, an odd count, so only row 96 is kept and the median is 11,62,000. <code>COUNT(*) OVER ()</code> puts the total on
+every row so the filter can compare each row number with it. Ties do not matter: equal salaries get distinct row
+numbers, and whichever one is row 96 has the right value.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Taking the row at n / 2</span></p><p><code>WHERE rn = n / 2</code> looks like "the middle" but is wrong twice: for n = 191 it picks row 95, one below the middle,
+and for an even n it returns only the lower of the two middle values instead of their average. Keep both rows
+<code>(n + 1) / 2</code> and <code>(n + 2) / 2</code> and average them. Watch the arithmetic too: this formula relies on integer
+division, so <code>n</code> must be an integer (it is, from <code>COUNT</code>); <code>(n + 1) / 2.0</code> would give 3.5 for n = 6 and match no
+row at all.</p></aside>
+<h2 id="nulls-must-go-before-you-count">NULLs must go before you count</h2>
+<p>Built-in median and percentile functions ignore NULLs. Your version must do the same, and the place to do it is a
+<code>WHERE</code> before the numbering. Otherwise <code>COUNT(*)</code> counts the NULLs, and because SQLite sorts NULLs first, they also
+take the first row numbers:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">NULLs shift the middle</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: NULLs shift the middle</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="f">v</span>(x) <span class="k">AS</span> (<span class="k">VALUES</span> (<span class="k">NULL</span>), (<span class="k">NULL</span>), (<span class="m">10</span>), (<span class="m">20</span>), (<span class="m">30</span>)),
+wrong <span class="k">AS</span> (
+  <span class="k">SELECT</span> x, <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> x) <span class="k">AS</span> rn, <span class="f">COUNT</span>(*) <span class="k">OVER</span> () <span class="k">AS</span> n
+  <span class="k">FROM</span> v
+),
+right_way <span class="k">AS</span> (
+  <span class="k">SELECT</span> x, <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> x) <span class="k">AS</span> rn, <span class="f">COUNT</span>(*) <span class="k">OVER</span> () <span class="k">AS</span> n
+  <span class="k">FROM</span> v
+  <span class="k">WHERE</span> x <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+)
+<span class="k">SELECT</span> (<span class="k">SELECT</span> <span class="f">AVG</span>(x) <span class="k">FROM</span> wrong     <span class="k">WHERE</span> rn <span class="k">IN</span> ((n + <span class="m">1</span>) / <span class="m">2</span>, (n + <span class="m">2</span>) / <span class="m">2</span>)) <span class="k">AS</span> median_with_nulls,
+       (<span class="k">SELECT</span> <span class="f">AVG</span>(x) <span class="k">FROM</span> right_way <span class="k">WHERE</span> rn <span class="k">IN</span> ((n + <span class="m">1</span>) / <span class="m">2</span>, (n + <span class="m">2</span>) / <span class="m">2</span>)) <span class="k">AS</span> median_correct;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">WITH v(x) AS (VALUES (NULL), (NULL), (10), (20), (30)),
+wrong AS (
+  SELECT x, ROW_NUMBER() OVER (ORDER BY x) AS rn, COUNT(*) OVER () AS n
+  FROM v
+),
+right_way AS (
+  SELECT x, ROW_NUMBER() OVER (ORDER BY x) AS rn, COUNT(*) OVER () AS n
+  FROM v
+  WHERE x IS NOT NULL
+)
+SELECT (SELECT AVG(x) FROM wrong     WHERE rn IN ((n + 1) / 2, (n + 2) / 2)) AS median_with_nulls,
+       (SELECT AVG(x) FROM right_way WHERE rn IN ((n + 1) / 2, (n + 2) / 2)) AS median_correct;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>With the NULLs counted, n is 5 and row 3 is the value 10; the true median of 10, 20, 30 is 20. Columns such as
+<code>performance_rating</code> (NULL for recent hires) need this filter. PostgreSQL sorts NULLs last in ascending order, so
+there the unfiltered version gives a different wrong answer: filter first in every database.</p>
+<h2 id="median-per-group">Median per group</h2>
+<p>Add <code>PARTITION BY</code> to both window functions, so each group gets its own numbering and its own count, then group the
+kept rows:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Median and average salary per department</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Median and average salary per department</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> d.department_name, e.salary,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> d.department_name <span class="k">ORDER</span> <span class="k">BY</span> e.salary) <span class="k">AS</span> rn,
+         <span class="f">COUNT</span>(*)     <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> d.department_name) <span class="k">AS</span> n
+  <span class="k">FROM</span> employees e
+  <span class="k">JOIN</span> departments d <span class="k">ON</span> d.department_id = e.department_id
+  <span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+),
+medians <span class="k">AS</span> (
+  <span class="k">SELECT</span> department_name, <span class="f">MIN</span>(n) <span class="k">AS</span> employees, <span class="f">AVG</span>(salary) <span class="k">AS</span> median_salary
+  <span class="k">FROM</span> ranked
+  <span class="k">WHERE</span> rn <span class="k">IN</span> ((n + <span class="m">1</span>) / <span class="m">2</span>, (n + <span class="m">2</span>) / <span class="m">2</span>)
+  <span class="k">GROUP</span> <span class="k">BY</span> department_name
+),
+averages <span class="k">AS</span> (
+  <span class="k">SELECT</span> d.department_name, <span class="f">AVG</span>(e.salary) <span class="k">AS</span> avg_salary
+  <span class="k">FROM</span> employees e
+  <span class="k">JOIN</span> departments d <span class="k">ON</span> d.department_id = e.department_id
+  <span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> d.department_name
+)
+<span class="k">SELECT</span> m.department_name, m.employees,
+       <span class="f">ROUND</span>(m.median_salary, <span class="m">2</span>) <span class="k">AS</span> median_salary,
+       <span class="f">ROUND</span>(a.avg_salary, <span class="m">2</span>) <span class="k">AS</span> avg_salary
+<span class="k">FROM</span> medians m
+<span class="k">JOIN</span> averages a <span class="k">ON</span> a.department_name = m.department_name
+<span class="k">ORDER</span> <span class="k">BY</span> m.median_salary <span class="k">DESC</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH ranked AS (
+  SELECT d.department_name, e.salary,
+         ROW_NUMBER() OVER (PARTITION BY d.department_name ORDER BY e.salary) AS rn,
+         COUNT(*)     OVER (PARTITION BY d.department_name) AS n
+  FROM employees e
+  JOIN departments d ON d.department_id = e.department_id
+  WHERE e.termination_date IS NULL
+),
+medians AS (
+  SELECT department_name, MIN(n) AS employees, AVG(salary) AS median_salary
+  FROM ranked
+  WHERE rn IN ((n + 1) / 2, (n + 2) / 2)
+  GROUP BY department_name
+),
+averages AS (
+  SELECT d.department_name, AVG(e.salary) AS avg_salary
+  FROM employees e
+  JOIN departments d ON d.department_id = e.department_id
+  WHERE e.termination_date IS NULL
+  GROUP BY d.department_name
+)
+SELECT m.department_name, m.employees,
+       ROUND(m.median_salary, 2) AS median_salary,
+       ROUND(a.avg_salary, 2) AS avg_salary
+FROM medians m
+JOIN averages a ON a.department_name = m.department_name
+ORDER BY m.median_salary DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>One row per department. Customer Support has 18 employees, an even count, so its median (4,14,500) is the average of
+rows 9 and 10. In Finance the average (16.27 lakh) is far above the median (11.55 lakh): a few senior salaries pull it
+up. The averages come from a separate CTE because the <code>WHERE rn IN (...)</code> filter keeps only the middle rows; an <code>AVG</code>
+in the same query would average those one or two rows, not the department.</p>
+<h2 id="percentiles-discrete-by-rank">Percentiles: discrete, by rank</h2>
+<p>A percentile answers "which value has p of the data at or below it?" The 90th percentile (P90) of delivery time is the
+time that 90% of orders beat. The <strong>discrete</strong> percentile, <code>PERCENTILE_DISC</code> in other databases, always returns a
+real value from the data: the first value whose cumulative share reaches p. In row numbers, that is row
+<code>ceil(p * n)</code>.</p>
+<p>For P90 of 191 salaries: 0.9 * 191 = 171.9, so row 172. Row 171 covers only 171 / 191 = 89.5% of employees, row 172
+covers 90.1%, the first to reach 90%.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">P90 salary of active employees (discrete)</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: P90 salary of active employees (discrete)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> salary,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> salary) <span class="k">AS</span> rn,
+         <span class="f">COUNT</span>(*) <span class="k">OVER</span> () <span class="k">AS</span> n
+  <span class="k">FROM</span> employees
+  <span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+)
+<span class="k">SELECT</span> rn, n, salary <span class="k">AS</span> p90_salary
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn = <span class="f">ceil</span>(<span class="m">0.9</span> * n);
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">WITH ranked AS (
+  SELECT salary,
+         ROW_NUMBER() OVER (ORDER BY salary) AS rn,
+         COUNT(*) OVER () AS n
+  FROM employees
+  WHERE termination_date IS NULL
+)
+SELECT rn, n, salary AS p90_salary
+FROM ranked
+WHERE rn = ceil(0.9 * n);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Row 172, a salary of 20,02,000. <code>ceil</code> returns a real number (172.0); comparing it with the integer <code>rn</code> works
+because SQLite compares numbers by value. The discrete median follows the same rule: <code>ceil(0.5 * n)</code> is row 96 for
+n = 191, and for an even n it is the <strong>lower</strong> middle row, not the average. For p = 0 the formula gives row 0, which
+does not exist; use <code>max(1, ceil(p * n))</code> if p can be 0 (the 0th percentile is the minimum).</p>
+<aside class="callout co-warning"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Warning</span><span class="co-title">Floating point near whole numbers</span></p><p><code>p * n</code> is computed in binary floating point, and a product that should be a whole number can land just above it:
+<code>0.07 * 100</code> is <code>7.000000000000001</code>, so <code>ceil</code> returns 8 instead of 7. When p * n can be a whole number, round the
+product first: <code>ceil(round(p * n, 9))</code>.</p></aside>
+<h2 id="percentiles-continuous-by-interpolation">Percentiles: continuous, by interpolation</h2>
+<p>The <strong>continuous</strong> percentile, <code>PERCENTILE_CONT</code> in other databases, treats the sorted values as points on a line and
+reads the line at position <code>r = 1 + p * (n - 1)</code>:</p>
+<ul>
+<li>If r is a whole number, the answer is the value in row r.</li>
+<li>Otherwise take the rows just below and above, <code>floor(r)</code> and <code>ceil(r)</code>, and move from the lower value toward the
+  upper one by the fractional part: <code>lower + (r - floor(r)) * (upper - lower)</code>.</li>
+</ul>
+<p>p = 0 gives row 1 (the minimum), p = 1 gives row n (the maximum), and p = 0.5 gives exactly the median from the
+previous sections, including the average of the two middle rows for an even n. Here are the quartiles and P90 of 2025
+order values, with both definitions side by side. The <code>percentiles</code> CTE is a small list of the p values you want, so
+one query returns one row per percentile:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Quartiles and P90 of 2025 order values, continuous and discrete</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Quartiles and P90 of 2025 order values, continuous and discrete</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> order_values <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.order_id,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> order_value
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.order_id
+),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> order_value,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> order_value) <span class="k">AS</span> rn,
+         <span class="f">COUNT</span>(*) <span class="k">OVER</span> () <span class="k">AS</span> n
+  <span class="k">FROM</span> order_values
+),
+<span class="f">percentiles</span>(p) <span class="k">AS</span> (<span class="k">VALUES</span> (<span class="m">0.25</span>), (<span class="m">0.5</span>), (<span class="m">0.75</span>), (<span class="m">0.9</span>)),
+positions <span class="k">AS</span> (
+  <span class="k">SELECT</span> p, n, <span class="m">1</span> + p * (n - <span class="m">1</span>) <span class="k">AS</span> r
+  <span class="k">FROM</span> percentiles
+  <span class="k">CROSS</span> <span class="k">JOIN</span> (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> n <span class="k">FROM</span> order_values)
+)
+<span class="k">SELECT</span> pos.p,
+       <span class="f">ROUND</span>(pos.r, <span class="m">2</span>) <span class="k">AS</span> position,
+       <span class="f">ROUND</span>(<span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> k.rn = <span class="f">floor</span>(pos.r) <span class="k">THEN</span> k.order_value <span class="k">END</span>)
+             + (pos.r - <span class="f">floor</span>(pos.r))
+               * (<span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> k.rn = <span class="f">ceil</span>(pos.r)  <span class="k">THEN</span> k.order_value <span class="k">END</span>)
+                  - <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> k.rn = <span class="f">floor</span>(pos.r) <span class="k">THEN</span> k.order_value <span class="k">END</span>)), <span class="m">2</span>) <span class="k">AS</span> percentile_cont,
+       <span class="f">ROUND</span>(<span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> k.rn = <span class="f">ceil</span>(pos.p * pos.n) <span class="k">THEN</span> k.order_value <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> percentile_disc
+<span class="k">FROM</span> positions pos
+<span class="k">JOIN</span> ranked k <span class="k">ON</span> k.rn <span class="k">IN</span> (<span class="f">floor</span>(pos.r), <span class="f">ceil</span>(pos.r), <span class="f">ceil</span>(pos.p * pos.n))
+<span class="k">GROUP</span> <span class="k">BY</span> pos.p, pos.r
+<span class="k">ORDER</span> <span class="k">BY</span> pos.p;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH order_values AS (
+  SELECT o.order_id,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS order_value
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY o.order_id
+),
+ranked AS (
+  SELECT order_value,
+         ROW_NUMBER() OVER (ORDER BY order_value) AS rn,
+         COUNT(*) OVER () AS n
+  FROM order_values
+),
+percentiles(p) AS (VALUES (0.25), (0.5), (0.75), (0.9)),
+positions AS (
+  SELECT p, n, 1 + p * (n - 1) AS r
+  FROM percentiles
+  CROSS JOIN (SELECT COUNT(*) AS n FROM order_values)
+)
+SELECT pos.p,
+       ROUND(pos.r, 2) AS position,
+       ROUND(MAX(CASE WHEN k.rn = floor(pos.r) THEN k.order_value END)
+             + (pos.r - floor(pos.r))
+               * (MAX(CASE WHEN k.rn = ceil(pos.r)  THEN k.order_value END)
+                  - MAX(CASE WHEN k.rn = floor(pos.r) THEN k.order_value END)), 2) AS percentile_cont,
+       ROUND(MAX(CASE WHEN k.rn = ceil(pos.p * pos.n) THEN k.order_value END), 2) AS percentile_disc
+FROM positions pos
+JOIN ranked k ON k.rn IN (floor(pos.r), ceil(pos.r), ceil(pos.p * pos.n))
+GROUP BY pos.p, pos.r
+ORDER BY pos.p;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>For P90, r = 1 + 0.9 * 1,564 = 1,408.6: the answer is 60% of the way from row 1,408 to row 1,409, which gives
+16,623.60, a value no order actually has. The discrete P90 is row ceil(0.9 * 1,565) = 1,409, the order worth
+16,716. For the quartiles and median the two definitions agree here: with n = 1,565 their positions are whole numbers
+that land on the same rows. The join keeps only the rows each percentile needs, and <code>MAX(CASE ...)</code> pulls them onto one line.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Which one to report</span></p><p>Use the continuous version for measures such as money and time, where a value between two observations makes sense,
+and when you need to match <code>PERCENTILE_CONT</code> or <code>MEDIAN</code> in another tool. Use the discrete version when the answer
+must be a real observation (an actual order, an actual rating) and to match <code>PERCENTILE_DISC</code>. Spreadsheet
+<code>PERCENTILE.INC</code> and <code>MEDIAN</code> use the same interpolation as <code>PERCENTILE_CONT</code>. Whichever you use, say which: on small
+groups the two can differ a lot.</p></aside>
+<h2 id="ntile-is-not-a-percentile">NTILE is not a percentile</h2>
+<p><code>NTILE(4)</code> puts rows into four buckets of nearly equal size, and it is tempting to call the largest value in bucket 1
+"the 25th percentile". Three things go wrong:</p>
+<ul>
+<li><strong>Bucket edges follow row counts, not the percentile rules.</strong> When n does not divide evenly, the first buckets get
+  one extra row each, so the edges shift.</li>
+<li><strong>Ties are split.</strong> Equal values can land in different buckets, so "quartile 1" and "quartile 2" can contain the
+  same value.</li>
+<li><strong>Small groups leave buckets empty.</strong> <code>NTILE(100)</code> on 46 products fills buckets 1 to 46 only, so there is no
+  "bucket 90" to read a P90 from.</li>
+</ul>
+<p>Six values show the first problem:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">NTILE(4) bucket edges versus percentiles</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: NTILE(4) bucket edges versus percentiles</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="f">v</span>(x) <span class="k">AS</span> (<span class="k">VALUES</span> (<span class="m">10</span>), (<span class="m">20</span>), (<span class="m">30</span>), (<span class="m">40</span>), (<span class="m">50</span>), (<span class="m">60</span>)),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> x,
+         <span class="f">NTILE</span>(<span class="m">4</span>) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> x) <span class="k">AS</span> bucket,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> x) <span class="k">AS</span> rn,
+         <span class="f">COUNT</span>(*) <span class="k">OVER</span> () <span class="k">AS</span> n
+  <span class="k">FROM</span> v
+)
+<span class="k">SELECT</span> bucket,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> rows_in_bucket,
+       <span class="f">MAX</span>(x) <span class="k">AS</span> bucket_max
+<span class="k">FROM</span> ranked
+<span class="k">GROUP</span> <span class="k">BY</span> bucket
+<span class="k">ORDER</span> <span class="k">BY</span> bucket;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">WITH v(x) AS (VALUES (10), (20), (30), (40), (50), (60)),
+ranked AS (
+  SELECT x,
+         NTILE(4) OVER (ORDER BY x) AS bucket,
+         ROW_NUMBER() OVER (ORDER BY x) AS rn,
+         COUNT(*) OVER () AS n
+  FROM v
+)
+SELECT bucket,
+       COUNT(*) AS rows_in_bucket,
+       MAX(x) AS bucket_max
+FROM ranked
+GROUP BY bucket
+ORDER BY bucket;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The buckets hold 2, 2, 1 and 1 rows, so bucket 2 ends at 40. The discrete median is row ceil(0.5 * 6) = 3 (the value
+30) and the continuous median is 35; neither is 40. NTILE is the right tool for <strong>grouping</strong> rows into equal-sized
+bands, as in the RFM scores of the <a href="06-pareto-and-rfm.html">previous lesson</a>. For a cut-off value, compute the
+percentile.</p>
+<h2 id="built-ins-in-other-databases">Built-ins in other databases</h2>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Median and percentile functions</span></p><p>PostgreSQL has <code>percentile_cont</code> and <code>percentile_disc</code> as ordered-set aggregates with <code>WITHIN GROUP (ORDER BY ...)</code>;
+they work with <code>GROUP BY</code> but cannot be used as window functions, and there is no <code>MEDIAN</code>
+(<a href="https://www.postgresql.org/docs/current/functions-aggregate.html">docs</a>). SQL Server and Azure SQL have <code>PERCENTILE_CONT</code> and
+<code>PERCENTILE_DISC</code> only as analytic functions with a required <code>OVER</code> clause, so every row gets its group's value and
+you add <code>DISTINCT</code> to get one row per group
+(<a href="https://learn.microsoft.com/en-us/sql/t-sql/functions/percentile-cont-transact-sql">docs</a>). MySQL has neither
+function nor <code>MEDIAN</code>: use the <code>ROW_NUMBER</code> pattern from this lesson (MySQL 8.0 and later have window functions).
+Oracle and Snowflake have <code>MEDIAN</code> plus both percentile functions. BigQuery has <code>PERCENTILE_CONT(x, p) OVER (...)</code>
+only as a window function, and <code>APPROX_QUANTILES</code> as an approximate aggregate (below). All of them ignore NULLs, and <code>CONT</code> uses
+the same 1 + p * (n - 1) interpolation you built.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> d.department_name,
+       <span class="f">percentile_cont</span>(<span class="m">0.5</span>) WITHIN <span class="k">GROUP</span> (<span class="k">ORDER</span> <span class="k">BY</span> e.salary) <span class="k">AS</span> median_salary,
+       <span class="f">percentile_disc</span>(<span class="m">0.9</span>) WITHIN <span class="k">GROUP</span> (<span class="k">ORDER</span> <span class="k">BY</span> e.salary) <span class="k">AS</span> p90_salary
+<span class="k">FROM</span> employees e
+<span class="k">JOIN</span> departments d <span class="k">ON</span> d.department_id = e.department_id
+<span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> d.department_name;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> d.department_name,
+       <span class="f">PERCENTILE_CONT</span>(<span class="m">0.5</span>) WITHIN <span class="k">GROUP</span> (<span class="k">ORDER</span> <span class="k">BY</span> e.salary)
+           <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> d.department_name) <span class="k">AS</span> median_salary,
+       <span class="f">PERCENTILE_DISC</span>(<span class="m">0.9</span>) WITHIN <span class="k">GROUP</span> (<span class="k">ORDER</span> <span class="k">BY</span> e.salary)
+           <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> d.department_name) <span class="k">AS</span> p90_salary
+<span class="k">FROM</span> employees e
+<span class="k">JOIN</span> departments d <span class="k">ON</span> d.department_id = e.department_id
+<span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">BigQuery</span><button type="button" class="btn-copy" aria-label="Copy BigQuery code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> department_id,
+       <span class="f">APPROX_QUANTILES</span>(salary, <span class="m">100</span>)<span class="q">[OFFSET(90)]</span> <span class="k">AS</span> approx_p90_salary
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> department_id;</code></pre></figure>
+<p>Even where built-ins exist, the manual pattern is worth knowing: interviewers ask for it, and it lets you check
+what a BI tool's "median" actually computed.</p>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="14-analytics-patterns/07-medians-and-percentiles#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Median 2025 order value per channel</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For orders placed in 2025 that are not cancelled, compute each order's value (the sum of <code>quantity * unit_price * (1 -
+discount)</code> over its lines). Return one row per <code>channel</code> with <code>channel</code>, <code>orders</code> (the number of such orders) and
+<code>median_order_value</code>, rounded to 2 decimals. When a channel has an even number of orders, the median is the average of
+the two middle values.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Median 2025 order value per channel</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> order_values <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.order_id, o.channel,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> order_value
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.order_id, o.channel
+)
+<span class="k">SELECT</span> channel, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders, <span class="f">ROUND</span>(<span class="f">AVG</span>(order_value), <span class="m">2</span>) <span class="k">AS</span> median_order_value
+<span class="k">FROM</span> order_values
+<span class="k">GROUP</span> <span class="k">BY</span> channel;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14">WITH order_values AS (
+  SELECT o.order_id, o.channel,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS order_value
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY o.order_id, o.channel
+)
+SELECT channel, COUNT(*) AS orders, ROUND(AVG(order_value), 2) AS median_order_value
+FROM order_values
+GROUP BY channel;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Build order values in a CTE, then number them with <code>ROW_NUMBER() OVER (PARTITION BY channel ORDER BY order_value)</code> and
+count them with <code>COUNT(*) OVER (PARTITION BY channel)</code>. Keep rows <code>(n + 1) / 2</code> and <code>(n + 2) / 2</code> and average them per
+channel.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> order_values <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.order_id, o.channel,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> order_value
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.order_id, o.channel
+),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> channel, order_value,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> channel <span class="k">ORDER</span> <span class="k">BY</span> order_value) <span class="k">AS</span> rn,
+         <span class="f">COUNT</span>(*)     <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> channel) <span class="k">AS</span> n
+  <span class="k">FROM</span> order_values
+)
+<span class="k">SELECT</span> channel,
+       <span class="f">MIN</span>(n) <span class="k">AS</span> orders,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(order_value), <span class="m">2</span>) <span class="k">AS</span> median_order_value
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn <span class="k">IN</span> ((n + <span class="m">1</span>) / <span class="m">2</span>, (n + <span class="m">2</span>) / <span class="m">2</span>)
+<span class="k">GROUP</span> <span class="k">BY</span> channel;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The starter returns the average, which is more than twice the median in every channel. The medians are close
+(about 2,500 to 2,700), so a typical order looks similar across channels even though the averages are driven by a
+few large orders. Marketplace has 237 orders, an odd count, so its median is a single order's value.</p></details><template class="sol-src">WITH order_values AS (
+  SELECT o.order_id, o.channel,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS order_value
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY o.order_id, o.channel
+),
+ranked AS (
+  SELECT channel, order_value,
+         ROW_NUMBER() OVER (PARTITION BY channel ORDER BY order_value) AS rn,
+         COUNT(*)     OVER (PARTITION BY channel) AS n
+  FROM order_values
+)
+SELECT channel,
+       MIN(n) AS orders,
+       ROUND(AVG(order_value), 2) AS median_order_value
+FROM ranked
+WHERE rn IN ((n + 1) / 2, (n + 2) / 2)
+GROUP BY channel;</template></section>
+<section class="ex" id="ex-2" data-ex="14-analytics-patterns/07-medians-and-percentiles#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>P90 salary per department</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For active employees (<code>termination_date IS NULL</code>), compute the <strong>discrete</strong> 90th percentile of <code>salary</code> in each
+department: sort the department's salaries from lowest to highest and take the value in row <code>ceil(0.9 * n)</code>, where n
+is the number of active employees in that department. Return one row per department with <code>department_name</code>,
+<code>employees</code> (n) and <code>p90_salary</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: P90 salary per department</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> d.department_name, <span class="f">COUNT</span>(*) <span class="k">AS</span> employees, <span class="f">MAX</span>(e.salary) <span class="k">AS</span> p90_salary
+<span class="k">FROM</span> employees e
+<span class="k">JOIN</span> departments d <span class="k">ON</span> d.department_id = e.department_id
+<span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> d.department_name;
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT d.department_name, COUNT(*) AS employees, MAX(e.salary) AS p90_salary
+FROM employees e
+JOIN departments d ON d.department_id = e.department_id
+WHERE e.termination_date IS NULL
+GROUP BY d.department_name;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join <code>employees</code> to <code>departments</code>, then add <code>ROW_NUMBER()</code> and <code>COUNT(*)</code> windows partitioned by department. Keep the
+row where <code>rn = ceil(0.9 * n)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> d.department_name, e.salary,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> d.department_name <span class="k">ORDER</span> <span class="k">BY</span> e.salary) <span class="k">AS</span> rn,
+         <span class="f">COUNT</span>(*)     <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> d.department_name) <span class="k">AS</span> n
+  <span class="k">FROM</span> employees e
+  <span class="k">JOIN</span> departments d <span class="k">ON</span> d.department_id = e.department_id
+  <span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+)
+<span class="k">SELECT</span> department_name, n <span class="k">AS</span> employees, salary <span class="k">AS</span> p90_salary
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn = <span class="f">ceil</span>(<span class="m">0.9</span> * n);</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>For Customer Support (n = 18), 0.9 * 18 = 16.2, so row 17. For Executive (n = 1), ceil(0.9) = 1 and the only salary
+is the P90. No department size here makes 0.9 * n a whole number, so the floating-point guard is not needed. This is
+what <code>PERCENTILE_DISC(0.9) WITHIN GROUP (ORDER BY salary)</code> returns per department in PostgreSQL.</p></details><template class="sol-src">WITH ranked AS (
+  SELECT d.department_name, e.salary,
+         ROW_NUMBER() OVER (PARTITION BY d.department_name ORDER BY e.salary) AS rn,
+         COUNT(*)     OVER (PARTITION BY d.department_name) AS n
+  FROM employees e
+  JOIN departments d ON d.department_id = e.department_id
+  WHERE e.termination_date IS NULL
+)
+SELECT department_name, n AS employees, salary AS p90_salary
+FROM ranked
+WHERE rn = ceil(0.9 * n);</template></section>
+<section class="ex" id="ex-3" data-ex="14-analytics-patterns/07-medians-and-percentiles#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Interquartile range of 2025 order values by region</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For orders placed in 2025 that are not cancelled, compute each order's value (the sum of <code>quantity * unit_price * (1 -
+discount)</code> over its lines). For each <code>region</code>, compute the <strong>continuous</strong> 25th and 75th percentiles of order value:
+with n orders in the region, the position is <code>r = 1 + p * (n - 1)</code>, and the percentile is the value in row <code>floor(r)</code>
+plus <code>(r - floor(r))</code> times the difference between the values in rows <code>ceil(r)</code> and <code>floor(r)</code> (rows numbered from
+the lowest value). Return one row per region with <code>region</code>, <code>p25</code>, <code>p75</code> and <code>iqr</code> (<code>p75 - p25</code>, computed from the unrounded
+percentiles), each rounded to whole rupees with <code>ROUND(..., 0)</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Interquartile range of 2025 order values by region</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> order_values <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.order_id, o.region,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> order_value
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.order_id, o.region
+)
+<span class="k">SELECT</span> region, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> order_values
+<span class="k">GROUP</span> <span class="k">BY</span> region;
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14">WITH order_values AS (
+  SELECT o.order_id, o.region,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS order_value
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY o.order_id, o.region
+)
+SELECT region, COUNT(*) AS orders
+FROM order_values
+GROUP BY region;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Number the orders per region and count them. Compute <code>r25 = 1 + 0.25 * (n - 1)</code> and <code>r75 = 1 + 0.75 * (n - 1)</code> on
+every row, then use <code>MAX(CASE WHEN rn = floor(r25) THEN order_value END)</code> and the matching <code>ceil</code> version per region.
+Compute the unrounded percentiles in one CTE and round only in the final SELECT.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> order_values <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.order_id, o.region,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> order_value
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.order_id, o.region
+),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> region, order_value,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> region <span class="k">ORDER</span> <span class="k">BY</span> order_value) <span class="k">AS</span> rn,
+         <span class="m">1</span> + <span class="m">0.25</span> * (<span class="f">COUNT</span>(*) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> region) - <span class="m">1</span>) <span class="k">AS</span> r25,
+         <span class="m">1</span> + <span class="m">0.75</span> * (<span class="f">COUNT</span>(*) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> region) - <span class="m">1</span>) <span class="k">AS</span> r75
+  <span class="k">FROM</span> order_values
+),
+quartiles <span class="k">AS</span> (
+  <span class="k">SELECT</span> region,
+         <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> rn = <span class="f">floor</span>(r25) <span class="k">THEN</span> order_value <span class="k">END</span>)
+           + (<span class="f">MAX</span>(r25) - <span class="f">floor</span>(<span class="f">MAX</span>(r25)))
+             * (<span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> rn = <span class="f">ceil</span>(r25)  <span class="k">THEN</span> order_value <span class="k">END</span>)
+                - <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> rn = <span class="f">floor</span>(r25) <span class="k">THEN</span> order_value <span class="k">END</span>)) <span class="k">AS</span> p25,
+         <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> rn = <span class="f">floor</span>(r75) <span class="k">THEN</span> order_value <span class="k">END</span>)
+           + (<span class="f">MAX</span>(r75) - <span class="f">floor</span>(<span class="f">MAX</span>(r75)))
+             * (<span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> rn = <span class="f">ceil</span>(r75)  <span class="k">THEN</span> order_value <span class="k">END</span>)
+                - <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> rn = <span class="f">floor</span>(r75) <span class="k">THEN</span> order_value <span class="k">END</span>)) <span class="k">AS</span> p75
+  <span class="k">FROM</span> ranked
+  <span class="k">GROUP</span> <span class="k">BY</span> region
+)
+<span class="k">SELECT</span> region,
+       <span class="f">ROUND</span>(p25, <span class="m">0</span>) <span class="k">AS</span> p25,
+       <span class="f">ROUND</span>(p75, <span class="m">0</span>) <span class="k">AS</span> p75,
+       <span class="f">ROUND</span>(p75 - p25, <span class="m">0</span>) <span class="k">AS</span> iqr
+<span class="k">FROM</span> quartiles;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>r25</code> and <code>r75</code> are the same on every row of a region, so <code>MAX(r25)</code> just reads that value in the aggregate. The
+interquartile range is the spread of the middle half of orders; unlike the full range, one very large order cannot
+stretch it. Analysts often flag values above <code>p75 + 1.5 * iqr</code> as outliers for review.</p></details><template class="sol-src">WITH order_values AS (
+  SELECT o.order_id, o.region,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS order_value
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY o.order_id, o.region
+),
+ranked AS (
+  SELECT region, order_value,
+         ROW_NUMBER() OVER (PARTITION BY region ORDER BY order_value) AS rn,
+         1 + 0.25 * (COUNT(*) OVER (PARTITION BY region) - 1) AS r25,
+         1 + 0.75 * (COUNT(*) OVER (PARTITION BY region) - 1) AS r75
+  FROM order_values
+),
+quartiles AS (
+  SELECT region,
+         MAX(CASE WHEN rn = floor(r25) THEN order_value END)
+           + (MAX(r25) - floor(MAX(r25)))
+             * (MAX(CASE WHEN rn = ceil(r25)  THEN order_value END)
+                - MAX(CASE WHEN rn = floor(r25) THEN order_value END)) AS p25,
+         MAX(CASE WHEN rn = floor(r75) THEN order_value END)
+           + (MAX(r75) - floor(MAX(r75)))
+             * (MAX(CASE WHEN rn = ceil(r75)  THEN order_value END)
+                - MAX(CASE WHEN rn = floor(r75) THEN order_value END)) AS p75
+  FROM ranked
+  GROUP BY region
+)
+SELECT region,
+       ROUND(p25, 0) AS p25,
+       ROUND(p75, 0) AS p75,
+       ROUND(p75 - p25, 0) AS iqr
+FROM quartiles;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="14-analytics-patterns/07-medians-and-percentiles#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>A table has 8 non-NULL values. Which rows does the filter <code>rn IN ((n + 1) / 2, (n + 2) / 2)</code> keep, with <code>n</code> an integer?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>Row 4 only</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>Rows 4 and 5</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>Rows 4.5 and 5</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>Rows 5 and 6</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Integer division truncates: (8 + 1) / 2 = 4 and (8 + 2) / 2 = 5. Averaging rows 4 and 5 gives the median of an even count. For an odd n, both expressions give the same row, so AVG returns that single value.</p></div></div>
+<div class="chk" data-chk="14-analytics-patterns/07-medians-and-percentiles#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>For 11 sorted, non-NULL values, what does the continuous 75th percentile (<code>PERCENTILE_CONT(0.75)</code>) return?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>The value in row 9, because ceil(0.75 * 11) = 9</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>The value halfway between rows 8 and 9, because 1 + 0.75 * 10 = 8.5</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>The value in row 8, because 0.75 * 11 rounds down to 8</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>The average of all values from row 8 to row 11</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The continuous position is 1 + p * (n - 1) = 8.5, so it interpolates halfway between rows 8 and 9. Row 9 is the discrete answer (<code>PERCENTILE_DISC</code>), which always returns an actual value from the data.</p></div></div>
+<div class="chk" data-chk="14-analytics-patterns/07-medians-and-percentiles#c3" data-a="2"><div class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span><p>A colleague reports the "median order value" as <code>MAX(order_value)</code> of bucket 2 from <code>NTILE(4) OVER (ORDER BY
+order_value)</code>. What is the problem?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>Nothing; bucket 2 always ends exactly at the median</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>NTILE ignores the ORDER BY, so the buckets are random</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Bucket sizes follow row counts with extra rows in the first buckets, so the edge can miss the median, and for an even count it never averages the two middle values</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>NTILE only works with a PARTITION BY</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">NTILE is built for equal-sized groups. Its bucket edges are not defined as percentiles: with 6 values the buckets hold 2, 2, 1 and 1 rows, so bucket 2 ends at row 4 while the median sits between rows 3 and 4.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Filter out NULLs, then number the values with <code>ROW_NUMBER()</code> and count them with <code>COUNT(*) OVER ()</code>.</li>
+<li>Median: <code>AVG</code> of rows <code>(n + 1) / 2</code> and <code>(n + 2) / 2</code> (integer division); per group, partition both windows.</li>
+<li>Discrete percentile: the value at row <code>ceil(p * n)</code>. Continuous percentile: interpolate at <code>1 + p * (n - 1)</code>.</li>
+<li><code>NTILE</code> makes equal-sized groups; its bucket edges are not percentiles.</li>
+<li>PostgreSQL (aggregate), SQL Server (window only), Oracle, Snowflake and BigQuery have built-ins; MySQL does not.</li>
+</ul><div class="lesson-done" data-lesson="14-analytics-patterns/07-medians-and-percentiles" data-review="Number the non-NULL values with ROW_NUMBER and count them with COUNT(*) OVER (); the median is the AVG of rows (n + 1) / 2 and (n + 2) / 2 (integer division), PERCENTILE_DISC is the row at ceil(p * n), and PERCENTILE_CONT interpolates between the rows around 1 + p * (n - 1)."><p class="ld-review"><strong>Key idea:</strong> Number the non-NULL values with ROW_NUMBER and count them with COUNT(*) OVER (); the median is the AVG of rows (n + 1) / 2 and (n + 2) / 2 (integer division), PERCENTILE_DISC is the row at ceil(p * n), and PERCENTILE_CONT interpolates between the rows around 1 + p * (n - 1).</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/14-analytics-patterns/06-pareto-and-rfm.html"><span>Previous</span>Pareto (ABC) and RFM segmentation</a><a class="pg-next" href="../../course/14-analytics-patterns/quiz.html"><span>Next</span>Module quiz: Analytics patterns</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

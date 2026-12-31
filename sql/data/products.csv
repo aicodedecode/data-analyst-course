@@ -1,0 +1,47 @@
+product_id,product_name,category,subcategory,brand,unit_price,unit_cost,launch_date,is_active
+1,Orbit Smartphone 5G,Electronics,Phones,Orbit,13479.0,6798.42,2024-11-22,1
+2,Orbit Smartphone Lite,Electronics,Phones,Orbit,12409.0,6604.25,2023-07-26,1
+3,Nimbus Smartphone Pro,Electronics,Phones,Nimbus,27209.0,20036.06,2025-06-01,1
+4,Orbit Feature Phone,Electronics,Phones,Orbit,23839.0,13049.66,2024-08-26,1
+5,Pulse Wireless Earbuds,Electronics,Audio,Pulse,8999.0,5199.71,2024-10-07,1
+6,Kestrel Bluetooth Speaker,Electronics,Audio,Kestrel,3709.0,1859.93,2022-03-15,0
+7,Sonora Over-Ear Headphones,Electronics,Audio,Sonora,3799.0,2695.05,2023-03-01,1
+8,Pulse USB-C Charger,Electronics,Accessories,Pulse,439.0,263.29,2023-12-25,1
+9,Orbit Power Bank 10000mAh,Electronics,Accessories,Orbit,359.0,211.67,2022-03-19,1
+10,Pulse Phone Case,Electronics,Accessories,Pulse,1359.0,720.35,2021-10-03,1
+11,Screen Guard,Electronics,Accessories,,599.0,395.43,2024-11-25,1
+12,Copperline Pressure Cooker 5L,Home,Kitchen,Copperline,889.0,424.21,2022-01-16,0
+13,Tulsi Mixer Grinder,Home,Kitchen,Tulsi,4409.0,2519.04,2024-05-26,0
+14,Copperline Steel Tiffin Set,Home,Kitchen,Copperline,1709.0,865.68,2023-09-25,1
+15,Hearth Non-stick Tawa,Home,Kitchen,Hearth,1889.0,987.13,2023-04-16,1
+16,Indigo Loom Cotton Cushion Cover,Home,Decor,Indigo Loom,2049.0,1430.54,2025-05-30,1
+17,Indigo Loom Brass Diya Set,Home,Decor,Indigo Loom,679.0,404.83,2023-10-03,1
+18,Hearth Wall Clock,Home,Decor,Hearth,769.0,458.9,2022-03-09,1
+19,Teakwood Study Table,Home,Furniture,Teakwood,9869.0,6107.13,2024-10-27,1
+20,Hearth Bookshelf,Home,Furniture,Hearth,6819.0,4764.64,2023-10-12,1
+21,Teakwood Folding Chair,Home,Furniture,Teakwood,9169.0,4435.85,2024-07-26,1
+22,Indigo Loom Linen Shirt,Fashion,Men,Indigo Loom,759.0,522.35,2024-10-17,1
+23,Indigo Loom Cotton Kurta,Fashion,Men,Indigo Loom,2339.0,1776.11,2021-12-14,1
+24,Indigo Loom Slim Chinos,Fashion,Men,Indigo Loom,1209.0,873.39,2023-09-08,1
+25,Saffron Block Print Kurti,Fashion,Women,Saffron,1809.0,988.96,2024-03-14,1
+26,Saffron Silk Dupatta,Fashion,Women,Saffron,2979.0,2097.36,2022-12-25,1
+27,Saffron Palazzo Pants,Fashion,Women,Saffron,749.0,594.57,2021-09-21,1
+28,Stride Running Shoes,Fashion,Footwear,Stride,2809.0,1480.52,2021-04-05,1
+29,Urban Khadi Leather Sandals,Fashion,Footwear,Urban Khadi,1789.0,1212.53,2023-04-06,1
+30,Urban Khadi Canvas Sneakers,Fashion,Footwear,Urban Khadi,1889.0,1285.67,2021-07-26,1
+31,Tulsi Basmati Rice 5kg,Grocery,Staples,Tulsi,379.0,289.7,2022-03-17,1
+32,Annapurna Toor Dal 1kg,Grocery,Staples,Annapurna,349.0,180.97,2023-05-15,1
+33,Annapurna Cold-pressed Oil 1L,Grocery,Staples,Annapurna,179.0,120.38,2022-08-28,0
+34,Chaiwala Assam Tea 500g,Grocery,Beverages,Chaiwala,659.0,526.71,2021-06-27,1
+35,Annapurna Filter Coffee 250g,Grocery,Beverages,Annapurna,479.0,392.02,2023-10-22,1
+36,Annapurna Green Tea 100 bags,Grocery,Beverages,Annapurna,159.0,77.83,2022-02-18,0
+37,Chaiwala Masala Peanuts,Grocery,Snacks,Chaiwala,169.0,109.19,2023-10-09,1
+38,Crunchery Banana Chips,Grocery,Snacks,Crunchery,179.0,90.3,2025-01-03,1
+39,Crunchery Millet Cookies,Grocery,Snacks,Crunchery,179.0,140.72,2023-03-23,1
+40,Inkpot The Monsoon Letters,Books,Fiction,Inkpot,349.0,160.34,2023-04-14,0
+41,Inkpot City of Lamps,Books,Fiction,Inkpot,559.0,319.01,2023-04-05,1
+42,Pagewise Data Stories,Books,Non-fiction,Pagewise,609.0,310.11,2024-03-04,1
+43,Pagewise Practical Statistics,Books,Non-fiction,Pagewise,469.0,211.31,2024-09-23,1
+44,Inkpot Money Basics,Books,Non-fiction,Inkpot,439.0,344.53,2023-04-08,1
+45,Pagewise Panchatantra Tales,Books,Kids,Pagewise,349.0,217.59,2022-10-10,1
+46,Pagewise Learn to Count,Books,Kids,Pagewise,369.0,271.52,2025-04-11,0

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percentiles, FIRST_VALUE and distributions | SQL for Data Analysts</title>
+<meta name="description" content="Percentiles, FIRST_VALUE and distributions: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. HR asks where each salary sits within its band, marketing wants the top 10% of customers, and product wants every customer&#x27;s first and latest channel; distribution an">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/08-window-functions/06-distribution-functions.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Percentiles, FIRST_VALUE and distributions | SQL for Data Analysts">
+<meta property="og:description" content="Percentiles, FIRST_VALUE and distributions: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. HR asks where each salary sits within its band, marketing wants the top 10% of customers, and product wants every customer&#x27;s first and latest channel; distribution an">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/08-window-functions/06-distribution-functions.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/08-window-functions/index.html">08 Window functions</a></li><li aria-current="page">Percentiles, FIRST_VALUE and distributions</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 08</span><span class="ln-title">Window functions</span></summary><ol><li><a href="../../course/08-window-functions/01-over-and-partition.html" data-lesson="08-window-functions/01-over-and-partition"><span class="ls-n">1</span><span class="ls-t">OVER and PARTITION BY</span></a></li><li><a href="../../course/08-window-functions/02-ranking.html" data-lesson="08-window-functions/02-ranking"><span class="ls-n">2</span><span class="ls-t">ROW_NUMBER, RANK, DENSE_RANK and NTILE</span></a></li><li><a href="../../course/08-window-functions/03-running-totals-and-frames.html" data-lesson="08-window-functions/03-running-totals-and-frames"><span class="ls-n">3</span><span class="ls-t">Running totals and window frames</span></a></li><li><a href="../../course/08-window-functions/04-lag-lead.html" data-lesson="08-window-functions/04-lag-lead"><span class="ls-n">4</span><span class="ls-t">LAG and LEAD</span></a></li><li><a href="../../course/08-window-functions/05-moving-averages.html" data-lesson="08-window-functions/05-moving-averages"><span class="ls-n">5</span><span class="ls-t">Moving averages and rolling windows</span></a></li><li><a href="../../course/08-window-functions/06-distribution-functions.html" aria-current="page" data-lesson="08-window-functions/06-distribution-functions"><span class="ls-n">6</span><span class="ls-t">Percentiles, FIRST_VALUE and distributions</span></a></li><li><a href="../../course/08-window-functions/quiz.html" class="ls-quiz" data-quiz="08-window-functions"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="08-window-functions/06-distribution-functions"><header class="lesson-head"><p class="kicker">Module 08 · Lesson 6 of 6 · 35 min</p><h1>Percentiles, FIRST_VALUE and distributions</h1><p class="job"><span class="job-label">On the job</span> HR asks where each salary sits within its band, marketing wants the top 10% of customers, and product wants every customer's first and latest channel; distribution and value functions answer all three.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Compute relative position with PERCENT_RANK and CUME_DIST and explain how they treat ties</li><li>Pick values from a window with FIRST_VALUE, LAST_VALUE and NTH_VALUE</li><li>Avoid the LAST_VALUE frame trap by writing the frame explicitly</li><li>Reuse a window definition with the WINDOW clause, and know where PERCENTILE_CONT exists</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The compensation team asks: "For each analyst, what percentage of the team earns less, and how far are they from
+the top salary in the department?" The first part is a relative position, the second is a value taken from
+another row of the window. Both are window functions you have not met yet.</p>
+<h2 id="percent_rank-and-cume_dist">PERCENT_RANK and CUME_DIST</h2>
+<p>Both return a number between 0 and 1 that places a row within its partition, based on the window's <code>ORDER BY</code>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Formula</th>
+<th>Lowest row</th>
+<th>Highest row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PERCENT_RANK()</code></td>
+<td>(rank - 1) / (rows in partition - 1)</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>CUME_DIST()</code></td>
+<td>rows with a value &lt;= the current one / rows in partition</td>
+<td>1 / n</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Relative position of Grocery prices</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Relative position of Grocery prices</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, unit_price,
+       <span class="f">RANK</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> unit_price)                  <span class="k">AS</span> rnk,
+       <span class="f">ROUND</span>(<span class="f">PERCENT_RANK</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> unit_price), <span class="m">3</span>) <span class="k">AS</span> pct_rank,
+       <span class="f">ROUND</span>(<span class="f">CUME_DIST</span>()    <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> unit_price), <span class="m">3</span>) <span class="k">AS</span> cume_dist
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Grocery&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price, product_name;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT product_name, unit_price,
+       RANK() OVER (ORDER BY unit_price)                  AS rnk,
+       ROUND(PERCENT_RANK() OVER (ORDER BY unit_price), 3) AS pct_rank,
+       ROUND(CUME_DIST()    OVER (ORDER BY unit_price), 3) AS cume_dist
+FROM products
+WHERE category = &#x27;Grocery&#x27;
+ORDER BY unit_price, product_name;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Read the three ₹179 products. Their rank is 3 of 9, so <code>PERCENT_RANK</code> is (3 - 1) / (9 - 1) = 0.25: a quarter of the
+other products are cheaper. <code>CUME_DIST</code> is 5 / 9 = 0.556, because five products cost ₹179 or less. Ties share the
+same value in both functions. In words: <code>PERCENT_RANK</code> is "share of the others below me", <code>CUME_DIST</code> is "share of
+everyone at or below me".</p>
+<p><code>CUME_DIST</code> is the natural tool for "top 10%": rows with <code>CUME_DIST() OVER (ORDER BY spend) &gt; 0.9</code> are the
+customers for whom more than 90% of all customers (themselves included) spend the same or less. As always, filter on it in an outer query.</p>
+<h2 id="first_value-a-value-from-the-first-row-of-the-window">FIRST_VALUE: a value from the first row of the window</h2>
+<p><code>FIRST_VALUE(expr)</code> returns <code>expr</code> from the first row of the frame. With <code>ORDER BY salary DESC</code>, that is the top
+earner in the partition, available on every row.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Each analyst against the department&#x27;s top salary</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Each analyst against the department&#x27;s top salary</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, first_name, job_title, salary,
+       <span class="f">FIRST_VALUE</span>(salary) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> salary <span class="k">DESC</span>) <span class="k">AS</span> top_salary,
+       <span class="f">FIRST_VALUE</span>(salary) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> salary <span class="k">DESC</span>) - salary <span class="k">AS</span> gap_to_top,
+       <span class="f">ROUND</span>(<span class="f">PERCENT_RANK</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> salary), <span class="m">2</span>) <span class="k">AS</span> pct_rank
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> department_id = <span class="m">9</span>
+  <span class="k">AND</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">ORDER</span> <span class="k">BY</span> salary <span class="k">DESC</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT employee_id, first_name, job_title, salary,
+       FIRST_VALUE(salary) OVER (ORDER BY salary DESC) AS top_salary,
+       FIRST_VALUE(salary) OVER (ORDER BY salary DESC) - salary AS gap_to_top,
+       ROUND(PERCENT_RANK() OVER (ORDER BY salary), 2) AS pct_rank
+FROM employees
+WHERE department_id = 9
+  AND termination_date IS NULL
+ORDER BY salary DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>FIRST_VALUE</code> can return a column other than the one you sort by, which <code>MAX</code> cannot do:
+<code>FIRST_VALUE(first_name) OVER (ORDER BY salary DESC)</code> gives the top earner's name.</p>
+<h2 id="the-last_value-trap">The LAST_VALUE trap</h2>
+<p>You would expect <code>LAST_VALUE(salary) OVER (ORDER BY salary DESC)</code> to return the lowest salary. It does not:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">LAST_VALUE with the default frame</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: LAST_VALUE with the default frame</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, salary,
+       <span class="f">LAST_VALUE</span>(salary) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> salary <span class="k">DESC</span>) <span class="k">AS</span> last_value_default,
+       <span class="f">LAST_VALUE</span>(salary) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> salary <span class="k">DESC</span>
+                                <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">UNBOUNDED</span> <span class="k">FOLLOWING</span>) <span class="k">AS</span> last_value_full
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> department_id = <span class="m">9</span>
+  <span class="k">AND</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">ORDER</span> <span class="k">BY</span> salary <span class="k">DESC</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT employee_id, salary,
+       LAST_VALUE(salary) OVER (ORDER BY salary DESC) AS last_value_default,
+       LAST_VALUE(salary) OVER (ORDER BY salary DESC
+                                ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS last_value_full
+FROM employees
+WHERE department_id = 9
+  AND termination_date IS NULL
+ORDER BY salary DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>last_value_default</code> simply repeats each row's own salary. With an <code>ORDER BY</code> and no frame, the frame is <code>RANGE
+BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code> (from the running totals lesson), so the last row of the frame is the
+current row (or its last tied peer). <code>FIRST_VALUE</code> works by accident because the frame always starts at the top.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">LAST_VALUE without a full frame</span></p><p><code>LAST_VALUE(x) OVER (ORDER BY y)</code> returns the current row's value, not the partition's last value. Write
+<code>ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING</code>, or flip the sort and use <code>FIRST_VALUE</code>:
+<code>FIRST_VALUE(x) OVER (ORDER BY y DESC)</code> gives the same answer with no frame to forget.</p></aside>
+<h2 id="nth_value-the-value-in-position-n">NTH_VALUE: the value in position n</h2>
+<p><code>NTH_VALUE(expr, n)</code> returns <code>expr</code> from the nth row of the frame, or NULL if the frame has fewer than n rows. It
+has the same frame issue as <code>LAST_VALUE</code>: with the default frame, rows near the top see a frame too short to have
+an nth row.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Second most expensive product in each category</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Second most expensive product in each category</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> category, product_name, unit_price,
+       <span class="f">NTH_VALUE</span>(product_name, <span class="m">2</span>) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> category <span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>
+                                        <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">UNBOUNDED</span> <span class="k">FOLLOWING</span>) <span class="k">AS</span> second_priciest
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> category, unit_price <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">12</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT category, product_name, unit_price,
+       NTH_VALUE(product_name, 2) OVER (PARTITION BY category ORDER BY unit_price DESC
+                                        ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS second_priciest
+FROM products
+ORDER BY category, unit_price DESC
+LIMIT 12;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>NTH_VALUE</code> counts rows, not distinct values. With a tie for first place, the "second" row has the same price as
+the first; use <code>DENSE_RANK() = 2</code> when you mean the second distinct value.</p>
+<h2 id="naming-a-window-with-window">Naming a window with WINDOW</h2>
+<p>When several functions share a window, repeating the full <code>OVER (...)</code> is noisy and error-prone. Define it once in a
+<code>WINDOW</code> clause, placed after <code>HAVING</code> and before <code>ORDER BY</code>, and refer to it by name:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">One window definition, four functions</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: One window definition, four functions</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, department_id, salary,
+       <span class="f">RANK</span>()                   <span class="k">OVER</span> w     <span class="k">AS</span> salary_rank,
+       <span class="f">ROUND</span>(<span class="f">PERCENT_RANK</span>()     <span class="k">OVER</span> w, <span class="m">2</span>) <span class="k">AS</span> pct_rank,
+       <span class="f">ROUND</span>(<span class="f">CUME_DIST</span>()        <span class="k">OVER</span> w, <span class="m">2</span>) <span class="k">AS</span> cume_dist,
+       <span class="f">FIRST_VALUE</span>(employee_id) <span class="k">OVER</span> w     <span class="k">AS</span> lowest_paid_employee
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">WINDOW</span> w <span class="k">AS</span> (<span class="k">PARTITION</span> <span class="k">BY</span> department_id <span class="k">ORDER</span> <span class="k">BY</span> salary)
+<span class="k">ORDER</span> <span class="k">BY</span> department_id, salary
+<span class="k">LIMIT</span> <span class="m">15</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT employee_id, department_id, salary,
+       RANK()                   OVER w     AS salary_rank,
+       ROUND(PERCENT_RANK()     OVER w, 2) AS pct_rank,
+       ROUND(CUME_DIST()        OVER w, 2) AS cume_dist,
+       FIRST_VALUE(employee_id) OVER w     AS lowest_paid_employee
+FROM employees
+WHERE termination_date IS NULL
+WINDOW w AS (PARTITION BY department_id ORDER BY salary)
+ORDER BY department_id, salary
+LIMIT 15;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>A named window can be extended in place, for example <code>OVER (w ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED
+FOLLOWING)</code>, as long as <code>w</code> itself has no frame.</p>
+<h2 id="medians-and-percentile_cont">Medians and PERCENTILE_CONT</h2>
+<p>The median is the 50th percentile: half the values are below it. Most warehouses have a function for it, but
+SQLite (and MySQL) do not, so you cannot run it in this course's editor. <code>PERCENTILE_CONT(0.5)</code> interpolates between
+the two middle values when the count is even; <code>PERCENTILE_DISC(0.5)</code> returns an actual value from the data.</p>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="c">-- PostgreSQL: an ordered-set aggregate, used with GROUP BY (not as a window function)</span>
+<span class="k">SELECT</span> department_id,
+       <span class="f">PERCENTILE_CONT</span>(<span class="m">0.5</span>) WITHIN <span class="k">GROUP</span> (<span class="k">ORDER</span> <span class="k">BY</span> salary) <span class="k">AS</span> median_salary
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> department_id;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="c">-- SQL Server: only available as a window function, so DISTINCT collapses the repeated rows</span>
+<span class="k">SELECT</span> <span class="k">DISTINCT</span> department_id,
+       <span class="f">PERCENTILE_CONT</span>(<span class="m">0.5</span>) WITHIN <span class="k">GROUP</span> (<span class="k">ORDER</span> <span class="k">BY</span> salary)
+         <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> department_id) <span class="k">AS</span> median_salary
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">BigQuery</span><button type="button" class="btn-copy" aria-label="Copy BigQuery code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> department_id,
+       <span class="f">PERCENTILE_CONT</span>(salary, <span class="m">0.5</span>) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> department_id) <span class="k">AS</span> median_salary
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>;</code></pre></figure>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Who supports what</span></p><p><code>PERCENT_RANK</code>, <code>CUME_DIST</code>, <code>FIRST_VALUE</code> and <code>LAST_VALUE</code> work in PostgreSQL, SQL Server 2012+, MySQL 8,
+Oracle, BigQuery and Snowflake. <code>NTH_VALUE</code> exists in PostgreSQL, MySQL 8, Oracle, BigQuery, Snowflake and
+SQLite, but not in SQL Server. The <code>WINDOW</code> clause is supported by PostgreSQL, MySQL 8, SQLite and SQL Server 2022,
+but not by older SQL Server versions. MySQL has no <code>PERCENTILE_CONT</code>; you compute a median there with
+<code>ROW_NUMBER</code> and <code>COUNT</code>, the technique in
+<a href="../14-analytics-patterns/07-medians-and-percentiles.html">Medians and percentiles without built-ins</a>.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="08-window-functions/06-distribution-functions#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Salary percent rank within department</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For every <strong>active</strong> employee, return <code>employee_id</code>, <code>department_id</code>, <code>salary</code> and <code>pct_rank</code>: the
+<code>PERCENT_RANK</code> of their salary within their department, lowest salary = 0, rounded to 3 decimals. One row per
+active employee.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: Salary percent rank within department</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, department_id, salary
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT employee_id, department_id, salary
+FROM employees
+WHERE termination_date IS NULL;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>PERCENT_RANK() OVER (PARTITION BY department_id ORDER BY salary)</code>. A department with one person gets 0.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> employee_id, department_id, salary,
+       <span class="f">ROUND</span>(<span class="f">PERCENT_RANK</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> department_id <span class="k">ORDER</span> <span class="k">BY</span> salary), <span class="m">3</span>) <span class="k">AS</span> pct_rank
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Ascending order puts the lowest salary at 0 and the highest at 1. The single Executive employee has a partition of
+one row, and PERCENT_RANK defines that case as 0.</p></details><template class="sol-src">SELECT employee_id, department_id, salary,
+       ROUND(PERCENT_RANK() OVER (PARTITION BY department_id ORDER BY salary), 3) AS pct_rank
+FROM employees
+WHERE termination_date IS NULL;</template></section>
+<section class="ex" id="ex-2" data-ex="08-window-functions/06-distribution-functions#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>First and latest channel per customer</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For every customer with at least one order, return <code>customer_id</code>, <code>first_channel</code> (the <code>channel</code> of their earliest
+order) and <code>latest_channel</code> (the <code>channel</code> of their most recent order). Order by <code>order_date</code>, then <code>order_id</code>, to
+break ties. One row per customer.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: First and latest channel per customer</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>FIRST_VALUE(channel) OVER (PARTITION BY customer_id ORDER BY order_date, order_id)</code> for the first; for the latest,
+either <code>LAST_VALUE</code> with <code>ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING</code>, or <code>FIRST_VALUE</code> with the order
+reversed. Use <code>SELECT DISTINCT</code> to keep one row per customer.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="k">DISTINCT</span> customer_id,
+       <span class="f">FIRST_VALUE</span>(channel) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> order_date, order_id) <span class="k">AS</span> first_channel,
+       <span class="f">LAST_VALUE</span>(channel)  <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> order_date, order_id
+                                  <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">UNBOUNDED</span> <span class="k">FOLLOWING</span>) <span class="k">AS</span> latest_channel
+<span class="k">FROM</span> orders;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Both values are the same on every row of a customer, so DISTINCT collapses them to one row. Without the full frame,
+LAST_VALUE would return each order's own channel and DISTINCT would leave several rows for many customers.</p></details><template class="sol-src">SELECT DISTINCT customer_id,
+       FIRST_VALUE(channel) OVER (PARTITION BY customer_id ORDER BY order_date, order_id) AS first_channel,
+       LAST_VALUE(channel)  OVER (PARTITION BY customer_id ORDER BY order_date, order_id
+                                  ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS latest_channel
+FROM orders;</template></section>
+<section class="ex" id="ex-3" data-ex="08-window-functions/06-distribution-functions#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Top 10% of customers by spend</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Using lifetime spend per customer (line revenue, excluding cancelled orders), return the customers whose
+<code>CUME_DIST</code> over spend in ascending order is <strong>greater than 0.9</strong>. Return <code>customer_id</code> and <code>lifetime_spend</code>
+rounded to 2 decimals, highest spend first, ties broken by <code>customer_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Top 10% of customers by spend</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>CTE 1: spend per customer. CTE 2: add <code>CUME_DIST() OVER (ORDER BY lifetime_spend)</code>. Outer query: filter
+<code>&gt; 0.9</code> and sort.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> spend <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.customer_id,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> lifetime_spend
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.customer_id
+),
+dist <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, lifetime_spend,
+         <span class="f">CUME_DIST</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> lifetime_spend) <span class="k">AS</span> cd
+  <span class="k">FROM</span> spend
+)
+<span class="k">SELECT</span> customer_id, <span class="f">ROUND</span>(lifetime_spend, <span class="m">2</span>) <span class="k">AS</span> lifetime_spend
+<span class="k">FROM</span> dist
+<span class="k">WHERE</span> cd &gt; <span class="m">0.9</span>
+<span class="k">ORDER</span> <span class="k">BY</span> lifetime_spend <span class="k">DESC</span>, customer_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>CUME_DIST is the share of customers spending the same or less. Above 0.9 means more than 90% of customers spend no
+more than this one. The filter needs its own step because WHERE cannot see window results.</p></details><template class="sol-src">WITH spend AS (
+  SELECT o.customer_id,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS lifetime_spend
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.customer_id
+),
+dist AS (
+  SELECT customer_id, lifetime_spend,
+         CUME_DIST() OVER (ORDER BY lifetime_spend) AS cd
+  FROM spend
+)
+SELECT customer_id, ROUND(lifetime_spend, 2) AS lifetime_spend
+FROM dist
+WHERE cd &gt; 0.9
+ORDER BY lifetime_spend DESC, customer_id;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="08-window-functions/06-distribution-functions#c1" data-a="2"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Five rows have values 10, 20, 20, 30, 40. What does <code>CUME_DIST() OVER (ORDER BY value)</code> return for the rows with 20?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>0.25</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>0.4</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>0.6</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>0.5</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Three of the five rows have a value of 20 or less, so 3 / 5 = 0.6 for both tied rows. PERCENT_RANK for them would be (2 - 1) / (5 - 1) = 0.25.</p></div></div>
+<div class="chk" data-chk="08-window-functions/06-distribution-functions#c2" data-a="1"><div class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><p><code>LAST_VALUE(salary) OVER (PARTITION BY department_id ORDER BY hire_date)</code> is meant to show the salary of each
+department's most recently hired employee. What does it actually return?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>The most recent hire's salary on every row</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>Each row's own salary (or that of its last same-day hire), because the default frame ends at the current row</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>NULL on every row</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>The highest salary in the department</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">With ORDER BY and no frame, the frame is RANGE UNBOUNDED PRECEDING to CURRENT ROW. Add ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING, or use FIRST_VALUE with ORDER BY hire_date DESC.</p></div></div>
+<div class="chk" data-chk="08-window-functions/06-distribution-functions#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>You need the median order value and you work in MySQL 8. What do you use?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span><code>PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY order_value)</code></span></label><label class="opt"><input type="radio" name="chk3" value="1"><span><code>MEDIAN(order_value)</code></span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>A query that numbers the rows with <code>ROW_NUMBER()</code> and averages the middle one or two</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span><code>NTH_VALUE(order_value, 0.5)</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">MySQL has neither PERCENTILE_CONT nor MEDIAN. NTH_VALUE takes a whole-number position, not a fraction. Numbering rows and picking the middle works in every database with window functions.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>PERCENT_RANK</code> = (rank - 1) / (n - 1); <code>CUME_DIST</code> = share of rows at or below; ties share a value.</li>
+<li><code>FIRST_VALUE</code> works with the default frame; <code>LAST_VALUE</code> and <code>NTH_VALUE</code> need a full <code>ROWS</code> frame.</li>
+<li><code>WINDOW w AS (...)</code> defines a window once for several functions.</li>
+<li><code>PERCENTILE_CONT</code> exists in PostgreSQL, SQL Server, Oracle, BigQuery and Snowflake, but not in MySQL or SQLite.</li>
+</ul><div class="lesson-done" data-lesson="08-window-functions/06-distribution-functions" data-review="PERCENT_RANK is (rank - 1) / (rows - 1) and CUME_DIST is the share of rows at or below the current value; LAST_VALUE and NTH_VALUE need ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING or they only see up to the current row."><p class="ld-review"><strong>Key idea:</strong> PERCENT_RANK is (rank - 1) / (rows - 1) and CUME_DIST is the share of rows at or below the current value; LAST_VALUE and NTH_VALUE need ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING or they only see up to the current row.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/08-window-functions/05-moving-averages.html"><span>Previous</span>Moving averages and rolling windows</a><a class="pg-next" href="../../course/08-window-functions/quiz.html"><span>Next</span>Module quiz: Window functions</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

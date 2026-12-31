@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL in the data analyst job | SQL for Data Analysts</title>
+<meta name="description" content="SQL in the data analyst job: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Most analyst job descriptions list SQL first, because nearly every number a business asks for starts as a query against a database.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/00-start-here/02-sql-in-the-analyst-job.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SQL in the data analyst job | SQL for Data Analysts">
+<meta property="og:description" content="SQL in the data analyst job: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Most analyst job descriptions list SQL first, because nearly every number a business asks for starts as a query against a database.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/00-start-here/02-sql-in-the-analyst-job.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/00-start-here/index.html">00 Start here</a></li><li aria-current="page">SQL in the data analyst job</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 00</span><span class="ln-title">Start here</span></summary><ol><li><a href="../../course/00-start-here/01-how-this-course-works.html" data-lesson="00-start-here/01-how-this-course-works"><span class="ls-n">1</span><span class="ls-t">How this course works</span></a></li><li><a href="../../course/00-start-here/02-sql-in-the-analyst-job.html" aria-current="page" data-lesson="00-start-here/02-sql-in-the-analyst-job"><span class="ls-n">2</span><span class="ls-t">SQL in the data analyst job</span></a></li><li><a href="../../course/00-start-here/03-relational-databases.html" data-lesson="00-start-here/03-relational-databases"><span class="ls-n">3</span><span class="ls-t">Tables, rows, keys and relationships</span></a></li><li><a href="../../course/00-start-here/04-meet-the-data.html" data-lesson="00-start-here/04-meet-the-data"><span class="ls-n">4</span><span class="ls-t">Meet the Brightcart datasets</span></a></li><li><a href="../../course/00-start-here/05-setup-and-dialects.html" data-lesson="00-start-here/05-setup-and-dialects"><span class="ls-n">5</span><span class="ls-t">Set up a real database and know your dialect</span></a></li><li><a href="../../course/00-start-here/quiz.html" class="ls-quiz" data-quiz="00-start-here"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="00-start-here/02-sql-in-the-analyst-job"><header class="lesson-head"><p class="kicker">Module 00 · Lesson 2 of 5 · 20 min</p><h1>SQL in the data analyst job</h1><p class="job"><span class="job-label">On the job</span> Most analyst job descriptions list SQL first, because nearly every number a business asks for starts as a query against a database.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Describe the kinds of requests a data analyst answers with SQL</li><li>Translate a plain-English business request into the pieces a query needs</li><li>Choose between SQL, Excel and a BI tool for a given task</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Before you learn the syntax, it helps to see where SQL fits in the job you are training for. This lesson walks
+through a typical week for an analyst at Brightcart, the requests that land in their inbox, and why SQL, rather than
+Excel or a dashboard tool, is the first thing they reach for.</p>
+<h2 id="a-day-in-the-life">A day in the life</h2>
+<p>Priya is a data analyst in Brightcart's Data &amp; Analytics team in Bengaluru. A normal Tuesday looks like this:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Task</th>
+<th>Where SQL comes in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9:30</td>
+<td>Check the morning sales dashboard; one region looks low</td>
+<td>Query yesterday's orders by region to confirm the dip is real, not a data delay</td>
+</tr>
+<tr>
+<td>11:00</td>
+<td>Marketing asks how many customers used the code <code>FESTIVE15</code></td>
+<td>A filter and a count on <code>orders</code></td>
+</tr>
+<tr>
+<td>14:00</td>
+<td>Finance wants monthly revenue against budget for Q3</td>
+<td>Join orders, order lines and budgets, group by month</td>
+</tr>
+<tr>
+<td>16:00</td>
+<td>A product manager asks why returns rose</td>
+<td>Join <code>returns</code> to <code>order_items</code> and <code>products</code>, count by reason</td>
+</tr>
+<tr>
+<td>17:30</td>
+<td>Update the SQL behind a dashboard so it excludes cancelled orders</td>
+<td>Edit and test an existing query</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice the pattern: someone asks a question in business words, and Priya turns it into a query, checks the numbers
+make sense, and hands back an answer with context.</p>
+<h2 id="typical-requests-and-the-query-behind-them">Typical requests, and the query behind them</h2>
+<p>Here is the 11:00 request as a query. You will learn every part of it in the coming modules; for now, read it top to
+bottom and run it.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">How many orders used FESTIVE15?</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: How many orders used FESTIVE15?</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> festive15_orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> discount_code = <span class="s">&#x27;FESTIVE15&#x27;</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT COUNT(*) AS festive15_orders
+FROM orders
+WHERE discount_code = &#x27;FESTIVE15&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The answer is a single row with a single number. Most requests are like this: a precise question, a small answer.</p>
+<p>The 16:00 request, "why did returns go up?", usually starts with a breakdown:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Returns by reason</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Returns by reason</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> reason, <span class="f">COUNT</span>(*) <span class="k">AS</span> returned_lines
+<span class="k">FROM</span> <span class="k">returns</span>
+<span class="k">GROUP</span> <span class="k">BY</span> reason
+<span class="k">ORDER</span> <span class="k">BY</span> returned_lines <span class="k">DESC</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT reason, COUNT(*) AS returned_lines
+FROM returns
+GROUP BY reason
+ORDER BY returned_lines DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>One row per return reason, largest first. A breakdown like this is often the first step of an investigation: it
+tells you where to look next.</p>
+<p>Requests also come as lists that someone will act on, such as "send me the Corporate customers in Mumbai so the
+sales team can call them":</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A contact list for the sales team</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: A contact list for the sales team</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> first_name, last_name, email, phone
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> segment = <span class="s">&#x27;Corporate&#x27;</span>
+  <span class="k">AND</span> city = <span class="s">&#x27;Mumbai&#x27;</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT first_name, last_name, email, phone
+FROM customers
+WHERE segment = &#x27;Corporate&#x27;
+  AND city = &#x27;Mumbai&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-job"><p class="co-head"><span class="co-icon" aria-hidden="true">◆</span><span class="co-kind">On the job</span><span class="co-title">From request to query</span></p><p>Before writing anything, rewrite the request as four answers: <strong>which table(s)</strong> hold the facts, <strong>which rows</strong>
+count (filters), <strong>what grain</strong> the answer has (one row per what?) and <strong>which measure</strong> (count, sum, average).
+"Monthly revenue by region for 2025, excluding cancellations" becomes: orders and order lines; 2025 and not
+cancelled; one row per month and region; sum of line revenue.</p></aside>
+<h2 id="sql-excel-or-a-bi-tool">SQL, Excel or a BI tool?</h2>
+<p>Analysts use all three, for different jobs.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Best at</th>
+<th>Weak at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQL</td>
+<td>Pulling exact rows from millions of records, joining tables, repeatable logic, totals at any grain</td>
+<td>Charts, quick what-if edits, sharing with non-technical people</td>
+</tr>
+<tr>
+<td>Excel / Google Sheets</td>
+<td>Small extracts, ad hoc formulas, one-off models, quick charts</td>
+<td>Large data (Excel stops at 1,048,576 rows), joining many tables, repeating the same steps reliably</td>
+</tr>
+<tr>
+<td>BI tools (Power BI, Tableau, Looker)</td>
+<td>Interactive dashboards, filters for stakeholders, scheduled refresh</td>
+<td>Complex data preparation; slow or wrong when fed messy, unjoined data</td>
+</tr>
+</tbody>
+</table></div>
+<p>In practice they form a chain: SQL prepares a clean, correct dataset; the BI tool or spreadsheet presents it.
+The better your SQL, the simpler and faster everything downstream becomes.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The kind of tidy result a BI tool loves</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: The kind of tidy result a BI tool loves</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> channel, status, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> channel, status
+<span class="k">ORDER</span> <span class="k">BY</span> channel, status;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT channel, status, COUNT(*) AS orders
+FROM orders
+GROUP BY channel, status
+ORDER BY channel, status;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>One row per channel and status, ready to drop into a chart or a pivot table.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Exporting everything to Excel first</span></p><p>A common beginner habit is to download a whole table and filter it in a spreadsheet. It breaks on large tables,
+the steps cannot be repeated or reviewed, and the numbers drift from the database. Filter, join and aggregate in
+SQL, and export only the small result you need.</p></aside>
+<h2 id="what-employers-test">What employers test</h2>
+<p>Analyst interviews and take-home tests check the same skills this course builds, roughly in this order:</p>
+<ol>
+<li>Selecting, filtering and sorting (modules 1 and 2)</li>
+<li>Functions, <code>CASE</code>, and <code>NULL</code> handling (module 3)</li>
+<li>Aggregation with <code>GROUP BY</code> and <code>HAVING</code> (module 4)</li>
+<li>Joins, including spotting double counting (module 5)</li>
+<li>Subqueries and CTEs (module 6)</li>
+<li>Window functions for rankings, running totals and period-over-period (module 8)</li>
+<li>Real-world patterns: cohorts, funnels, deduplication, top N per group (modules 9, 10 and 14)</li>
+</ol>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="00-start-here/02-sql-in-the-analyst-job#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Change the discount code</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Marketing now asks about a different campaign. Return one row with one column: the number of orders that used the
+discount code <code>DIWALI10</code>.</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: Change the discount code</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> orders_with_code
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> discount_code = <span class="s">&#x27;FESTIVE15&#x27;</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT COUNT(*) AS orders_with_code
+FROM orders
+WHERE discount_code = &#x27;FESTIVE15&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Run the starter, then change the text inside the quotes. Codes are stored in capitals, exactly as written.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> orders_with_code
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> discount_code = <span class="s">&#x27;DIWALI10&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Reusing a working query and changing one value is a real part of the job. The rest of the query stays the same.</p></details><template class="sol-src">SELECT COUNT(*) AS orders_with_code
+FROM orders
+WHERE discount_code = &#x27;DIWALI10&#x27;;</template></section>
+<section class="ex" id="ex-2" data-ex="00-start-here/02-sql-in-the-analyst-job#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>A product list for the Books team</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>The Books category manager wants a list of their products. Return the <code>product_name</code> and <code>unit_price</code> of every
+product in the <code>Books</code> category.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: A product list for the Books team</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Electronics&#x27;</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT product_name, unit_price
+FROM products
+WHERE category = &#x27;Electronics&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Start from the starter and change the category value in the <code>WHERE</code> line.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Books&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The <code>WHERE</code> line decides which rows appear. Changing <code>'Electronics'</code> to <code>'Books'</code> switches the whole list.</p></details><template class="sol-src">SELECT product_name, unit_price
+FROM products
+WHERE category = &#x27;Books&#x27;;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="00-start-here/02-sql-in-the-analyst-job#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>A stakeholder asks: "What was our revenue per month in 2025?" What is the grain of the answer?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>One row per order</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>One row per month</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>One row per customer</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>A single number for the whole year</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Grain is "one row per what". Revenue per month means twelve rows, one for each month of 2025.</p></div></div>
+<div class="chk" data-chk="00-start-here/02-sql-in-the-analyst-job#c2" data-a="0"><div class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><p>You need a list of 40,000 customers who placed more than three orders in 2025, joined to their subscription status,
+refreshed every week. Which tool should do the core work?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>SQL, because it handles large tables, joins and repeatable logic</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>Excel, because it can filter any list</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>A BI dashboard, because it can show tables</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>Email the database administrator each week</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Joining tables, filtering on counts and repeating the same logic every week are what SQL is built for. A spreadsheet or BI tool can present the result afterwards.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Analysts turn business questions into queries, check the numbers and explain the answer.</li>
+<li>Rewrite every request as tables, filters, grain and measure before writing SQL.</li>
+<li>SQL prepares exact, repeatable datasets; Excel and BI tools explore and present them.</li>
+</ul><div class="lesson-done" data-lesson="00-start-here/02-sql-in-the-analyst-job" data-review="SQL is how an analyst pulls exactly the rows and totals a question needs from the database; Excel and BI tools are where those results are explored and shown."><p class="ld-review"><strong>Key idea:</strong> SQL is how an analyst pulls exactly the rows and totals a question needs from the database; Excel and BI tools are where those results are explored and shown.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/00-start-here/01-how-this-course-works.html"><span>Previous</span>How this course works</a><a class="pg-next" href="../../course/00-start-here/03-relational-databases.html"><span>Next</span>Tables, rows, keys and relationships</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

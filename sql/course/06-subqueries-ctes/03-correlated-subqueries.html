@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correlated subqueries | SQL for Data Analysts</title>
+<meta name="description" content="Correlated subqueries: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Comparisons where the benchmark changes from row to row (above their own category average, each customer&#x27;s first order date) are correlated subqueries, and you will also read them constan">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/06-subqueries-ctes/03-correlated-subqueries.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Correlated subqueries | SQL for Data Analysts">
+<meta property="og:description" content="Correlated subqueries: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Comparisons where the benchmark changes from row to row (above their own category average, each customer&#x27;s first order date) are correlated subqueries, and you will also read them constan">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/06-subqueries-ctes/03-correlated-subqueries.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/06-subqueries-ctes/index.html">06 Subqueries and CTEs</a></li><li aria-current="page">Correlated subqueries</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 06</span><span class="ln-title">Subqueries and CTEs</span></summary><ol><li><a href="../../course/06-subqueries-ctes/01-scalar-subqueries.html" data-lesson="06-subqueries-ctes/01-scalar-subqueries"><span class="ls-n">1</span><span class="ls-t">Scalar subqueries</span></a></li><li><a href="../../course/06-subqueries-ctes/02-subqueries-in-from-and-in.html" data-lesson="06-subqueries-ctes/02-subqueries-in-from-and-in"><span class="ls-n">2</span><span class="ls-t">Subqueries in FROM and IN</span></a></li><li><a href="../../course/06-subqueries-ctes/03-correlated-subqueries.html" aria-current="page" data-lesson="06-subqueries-ctes/03-correlated-subqueries"><span class="ls-n">3</span><span class="ls-t">Correlated subqueries</span></a></li><li><a href="../../course/06-subqueries-ctes/04-ctes.html" data-lesson="06-subqueries-ctes/04-ctes"><span class="ls-n">4</span><span class="ls-t">Common table expressions (WITH)</span></a></li><li><a href="../../course/06-subqueries-ctes/05-recursive-ctes.html" data-lesson="06-subqueries-ctes/05-recursive-ctes"><span class="ls-n">5</span><span class="ls-t">Recursive CTEs</span></a></li><li><a href="../../course/06-subqueries-ctes/quiz.html" class="ls-quiz" data-quiz="06-subqueries-ctes"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="06-subqueries-ctes/03-correlated-subqueries"><header class="lesson-head"><p class="kicker">Module 06 · Lesson 3 of 5 · 35 min</p><h1>Correlated subqueries</h1><p class="job"><span class="job-label">On the job</span> Comparisons where the benchmark changes from row to row (above their own category average, each customer's first order date) are correlated subqueries, and you will also read them constantly in other people's SQL.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Write a correlated subquery that refers to a column of the outer query</li><li>Compare each row with a benchmark for its own group, such as its category or department</li><li>Use a correlated scalar subquery in SELECT to look up a per-row value</li><li>Explain the performance cost and rewrite a correlated subquery as a join to an aggregate</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>In the last two lessons, each subquery could run on its own: "the average price of all products" is one number.
+Now the category manager asks a sharper question: "Which products are priced above the average <strong>of their own
+category</strong>?" A ₹4,000 product is expensive among books and cheap among phones. The benchmark changes with every
+row, so the subquery has to know which row it is working for.</p>
+<h2 id="a-subquery-that-refers-to-the-outer-row">A subquery that refers to the outer row</h2>
+<p>A <strong>correlated subquery</strong> mentions a column from the outer query. Here the inner query uses <code>p.category</code>, the
+category of the product the outer query is currently looking at:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Products priced above their category&#x27;s average</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Products priced above their category&#x27;s average</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> p.product_name,
+       p.category,
+       p.unit_price
+<span class="k">FROM</span> products p
+<span class="k">WHERE</span> p.unit_price &gt; (
+  <span class="k">SELECT</span> <span class="f">AVG</span>(p2.unit_price)
+  <span class="k">FROM</span> products p2
+  <span class="k">WHERE</span> p2.category = p.category
+)
+<span class="k">ORDER</span> <span class="k">BY</span> p.category, p.unit_price <span class="k">DESC</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT p.product_name,
+       p.category,
+       p.unit_price
+FROM products p
+WHERE p.unit_price &gt; (
+  SELECT AVG(p2.unit_price)
+  FROM products p2
+  WHERE p2.category = p.category
+)
+ORDER BY p.category, p.unit_price DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Read it from the outside in. For each product <code>p</code>, compute the average price of products <code>p2</code> in the same category,
+then keep <code>p</code> if it is more expensive. 20 products qualify, a different list from the 11 that beat the overall
+average in <a href="01-scalar-subqueries.html">Scalar subqueries</a>: cheaper categories like Books now contribute products too.</p>
+<p>The aliases do real work here. <code>products</code> appears twice, so the inner copy (<code>p2</code>) needs a different name from the
+outer one (<code>p</code>). The condition <code>p2.category = p.category</code> is the <strong>correlation</strong>: it ties the inner query to the
+current outer row.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Losing the correlation</span></p><p>Writing <code>WHERE category = category</code> inside the subquery compares the inner table's column with itself. It is
+always true (for non-NULL values), so the subquery returns the overall average and the query quietly returns the 11
+products above the company-wide average instead of 20. When a table appears at two levels, qualify every column
+with its alias.</p></aside>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Same query with the correlation lost (wrong)</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Same query with the correlation lost (wrong)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> products_returned
+<span class="k">FROM</span> products p
+<span class="k">WHERE</span> p.unit_price &gt; (
+  <span class="k">SELECT</span> <span class="f">AVG</span>(unit_price)
+  <span class="k">FROM</span> products
+  <span class="k">WHERE</span> category = category
+);
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT COUNT(*) AS products_returned
+FROM products p
+WHERE p.unit_price &gt; (
+  SELECT AVG(unit_price)
+  FROM products
+  WHERE category = category
+);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="comparing-with-your-own-group">Comparing with your own group</h2>
+<p>The same shape works for any "compared with its own group" question. Active employees paid more than the average of
+active colleagues in their department:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Above their department&#x27;s average salary</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Above their department&#x27;s average salary</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> e.employee_id,
+       e.first_name,
+       e.department_id,
+       e.salary
+<span class="k">FROM</span> employees e
+<span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+  <span class="k">AND</span> e.salary &gt; (
+    <span class="k">SELECT</span> <span class="f">AVG</span>(e2.salary)
+    <span class="k">FROM</span> employees e2
+    <span class="k">WHERE</span> e2.department_id = e.department_id
+      <span class="k">AND</span> e2.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+  )
+<span class="k">ORDER</span> <span class="k">BY</span> e.department_id, e.salary <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">SELECT e.employee_id,
+       e.first_name,
+       e.department_id,
+       e.salary
+FROM employees e
+WHERE e.termination_date IS NULL
+  AND e.salary &gt; (
+    SELECT AVG(e2.salary)
+    FROM employees e2
+    WHERE e2.department_id = e.department_id
+      AND e2.termination_date IS NULL
+  )
+ORDER BY e.department_id, e.salary DESC
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>74 employees qualify. The inner query repeats the "active" filter, because the benchmark should be built from the
+same population as the rows being compared.</p>
+<h2 id="correlated-subqueries-in-select">Correlated subqueries in SELECT</h2>
+<p>A correlated scalar subquery in the <code>SELECT</code> list looks up one value per row:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Each customer&#x27;s first order date and order count</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Each customer&#x27;s first order date and order count</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> c.customer_id,
+       c.first_name,
+       c.signup_date,
+       (<span class="k">SELECT</span> <span class="f">MIN</span>(<span class="f">date</span>(o.order_date))
+        <span class="k">FROM</span> orders o
+        <span class="k">WHERE</span> o.customer_id = c.customer_id) <span class="k">AS</span> first_order_day,
+       (<span class="k">SELECT</span> <span class="f">COUNT</span>(*)
+        <span class="k">FROM</span> orders o
+        <span class="k">WHERE</span> o.customer_id = c.customer_id) <span class="k">AS</span> orders
+<span class="k">FROM</span> customers c
+<span class="k">ORDER</span> <span class="k">BY</span> c.customer_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">SELECT c.customer_id,
+       c.first_name,
+       c.signup_date,
+       (SELECT MIN(date(o.order_date))
+        FROM orders o
+        WHERE o.customer_id = c.customer_id) AS first_order_day,
+       (SELECT COUNT(*)
+        FROM orders o
+        WHERE o.customer_id = c.customer_id) AS orders
+FROM customers c
+ORDER BY c.customer_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>One row per customer. A customer with no orders gets NULL for <code>first_order_day</code> (MIN over no rows) and 0 for
+<code>orders</code> (COUNT over no rows), with no <code>LEFT JOIN</code> needed. Each subquery must still return a single value, which is
+why both use an aggregate.</p>
+<h2 id="exists-is-correlated-too">EXISTS is correlated too</h2>
+<p>You already used correlated subqueries in <a href="../05-joins/05-semi-and-anti-joins.html">Semi joins and anti joins</a>:
+<code>WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id)</code> refers to the outer <code>c</code>. A correlated
+subquery can also sit in a filter with a count:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Customers with two or more cancelled orders</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Customers with two or more cancelled orders</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> c.customer_id,
+       c.first_name,
+       c.last_name
+<span class="k">FROM</span> customers c
+<span class="k">WHERE</span> (<span class="k">SELECT</span> <span class="f">COUNT</span>(*)
+       <span class="k">FROM</span> orders o
+       <span class="k">WHERE</span> o.customer_id = c.customer_id
+         <span class="k">AND</span> o.status = <span class="s">&#x27;Cancelled&#x27;</span>) &gt;= <span class="m">2</span>
+<span class="k">ORDER</span> <span class="k">BY</span> c.customer_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT c.customer_id,
+       c.first_name,
+       c.last_name
+FROM customers c
+WHERE (SELECT COUNT(*)
+       FROM orders o
+       WHERE o.customer_id = c.customer_id
+         AND o.status = &#x27;Cancelled&#x27;) &gt;= 2
+ORDER BY c.customer_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>37 customers. This one is simple to read; the next section shows a version that scales better.</p>
+<h2 id="performance-once-per-row-logically">Performance: once per row, logically</h2>
+<p>Logically, a correlated subquery runs once for every outer row: 600 customers means 600 small lookups. On small
+tables this does not matter. On a table with millions of rows it can, especially when the column in the correlation
+(<code>o.customer_id</code>) has no index.</p>
+<p>Modern optimizers often <strong>decorrelate</strong> the query, rewriting it as a join internally. SQL Server and Oracle do this
+aggressively; PostgreSQL turns <code>EXISTS</code> and <code>IN</code> into semi joins but generally runs a correlated scalar subquery in
+<code>SELECT</code> or <code>WHERE</code> once per row; MySQL 8 decorrelates some cases. You cannot count on it, so learn the manual
+rewrite: aggregate once in a derived table, then join.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Rewrite: join each product to its category average</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Rewrite: join each product to its category average</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> p.product_name,
+       p.category,
+       p.unit_price,
+       <span class="f">ROUND</span>(ca.avg_price, <span class="m">2</span>) <span class="k">AS</span> category_avg
+<span class="k">FROM</span> products p
+<span class="k">JOIN</span> (
+  <span class="k">SELECT</span> category, <span class="f">AVG</span>(unit_price) <span class="k">AS</span> avg_price
+  <span class="k">FROM</span> products
+  <span class="k">GROUP</span> <span class="k">BY</span> category
+) <span class="k">AS</span> ca <span class="k">ON</span> ca.category = p.category
+<span class="k">WHERE</span> p.unit_price &gt; ca.avg_price
+<span class="k">ORDER</span> <span class="k">BY</span> p.category, p.unit_price <span class="k">DESC</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">SELECT p.product_name,
+       p.category,
+       p.unit_price,
+       ROUND(ca.avg_price, 2) AS category_avg
+FROM products p
+JOIN (
+  SELECT category, AVG(unit_price) AS avg_price
+  FROM products
+  GROUP BY category
+) AS ca ON ca.category = p.category
+WHERE p.unit_price &gt; ca.avg_price
+ORDER BY p.category, p.unit_price DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Same 20 products. The averages are computed once (one row per category) and joined, and you can show the benchmark
+next to each row, which a stakeholder usually wants anyway. In
+<a href="../08-window-functions/01-over-and-partition.html">window functions</a> you will meet a third form,
+<code>AVG(unit_price) OVER (PARTITION BY category)</code>, which is often the clearest of all.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">When to keep the correlated form</span></p><p><code>EXISTS</code> and <code>NOT EXISTS</code> are correlated and are usually the best tool for existence checks; optimizers handle them
+well. Rewrite correlated <strong>scalar</strong> subqueries (in <code>SELECT</code> or compared with <code>&gt;</code>) when the outer table is large or
+when you need several values from the same lookup: three correlated subqueries against <code>orders</code> mean three lookups
+per row, while one derived table can return all three columns.</p>
+<p>[!dialect] Correlated subqueries across databases
+Correlated subqueries are standard SQL and behave the same in PostgreSQL, SQL Server, MySQL, Oracle and SQLite.
+Performance differs, and <code>EXPLAIN</code> shows whether yours was decorrelated (see
+<a href="../13-performance/02-explain.html">Reading EXPLAIN plans</a>). SQL Server also offers <code>CROSS APPLY</code> and PostgreSQL and
+MySQL 8.0.14+ offer <code>LATERAL</code> joins, which run a correlated subquery that can return several rows and columns.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="c">-- PostgreSQL: LATERAL returns the latest two orders per customer</span>
+<span class="k">SELECT</span> c.customer_id, lo.order_id, lo.order_date
+<span class="k">FROM</span> customers <span class="k">AS</span> c
+<span class="k">CROSS</span> <span class="k">JOIN</span> <span class="k">LATERAL</span> (
+  <span class="k">SELECT</span> o.order_id, o.order_date
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">WHERE</span> o.customer_id = c.customer_id
+  <span class="k">ORDER</span> <span class="k">BY</span> o.order_date <span class="k">DESC</span>
+  <span class="k">LIMIT</span> <span class="m">2</span>
+) <span class="k">AS</span> lo;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="06-subqueries-ctes/03-correlated-subqueries#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Above their subcategory's average</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>product_name</code>, <code>subcategory</code> and <code>unit_price</code> of every product whose <code>unit_price</code> is greater than the
+average <code>unit_price</code> of products in <strong>its own subcategory</strong>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Above their subcategory&#x27;s average</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> p.product_name, p.subcategory, p.unit_price
+<span class="k">FROM</span> products p
+<span class="k">WHERE</span> p.unit_price &gt; (<span class="k">SELECT</span> <span class="f">AVG</span>(unit_price) <span class="k">FROM</span> products)
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT p.product_name, p.subcategory, p.unit_price
+FROM products p
+WHERE p.unit_price &gt; (SELECT AVG(unit_price) FROM products)</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use <code>products p</code> outside and <code>products p2</code> inside, correlated with <code>p2.subcategory = p.subcategory</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> p.product_name, p.subcategory, p.unit_price
+<span class="k">FROM</span> products p
+<span class="k">WHERE</span> p.unit_price &gt; (
+  <span class="k">SELECT</span> <span class="f">AVG</span>(p2.unit_price)
+  <span class="k">FROM</span> products p2
+  <span class="k">WHERE</span> p2.subcategory = p.subcategory
+);</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The starter compares with the overall average. The correlation makes the benchmark the average of the product's own
+subcategory.</p></details><template class="sol-src">SELECT p.product_name, p.subcategory, p.unit_price
+FROM products p
+WHERE p.unit_price &gt; (
+  SELECT AVG(p2.unit_price)
+  FROM products p2
+  WHERE p2.subcategory = p.subcategory
+);</template></section>
+<section class="ex" id="ex-2" data-ex="06-subqueries-ctes/03-correlated-subqueries#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Each store's last order day</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return each store's <code>store_name</code> and <code>last_order_day</code>, the date (without time) of its most recent order of any
+status. One row per store, sorted by <code>store_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Each store&#x27;s last order day</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>(SELECT MAX(date(o.order_date)) FROM orders o WHERE o.store_id = s.store_id)</code> in the SELECT list.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> s.store_name,
+       (<span class="k">SELECT</span> <span class="f">MAX</span>(<span class="f">date</span>(o.order_date))
+        <span class="k">FROM</span> orders o
+        <span class="k">WHERE</span> o.store_id = s.store_id) <span class="k">AS</span> last_order_day
+<span class="k">FROM</span> stores s
+<span class="k">ORDER</span> <span class="k">BY</span> s.store_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The correlated scalar subquery runs per store and returns one value thanks to MAX. A store with no orders would show
+NULL rather than disappearing.</p></details><template class="sol-src">SELECT s.store_name,
+       (SELECT MAX(date(o.order_date))
+        FROM orders o
+        WHERE o.store_id = s.store_id) AS last_order_day
+FROM stores s
+ORDER BY s.store_id;</template></section>
+<section class="ex" id="ex-3" data-ex="06-subqueries-ctes/03-correlated-subqueries#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Above their department's average, rewritten</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For <strong>active</strong> employees (<code>termination_date IS NULL</code>), return <code>employee_id</code>, <code>first_name</code>, <code>salary</code> and <code>dept_avg</code>,
+the average salary of active employees in the same department rounded to 2 decimals. Keep only employees whose
+salary is greater than <code>dept_avg</code>. One row per employee.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Above their department&#x27;s average, rewritten</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Build a derived table with <code>department_id, AVG(salary) AS dept_avg</code> for active employees, join it on
+<code>department_id</code>, and filter. Compare the unrounded average, and round only in the SELECT.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> e.employee_id,
+       e.first_name,
+       e.salary,
+       <span class="f">ROUND</span>(d.dept_avg, <span class="m">2</span>) <span class="k">AS</span> dept_avg
+<span class="k">FROM</span> employees e
+<span class="k">JOIN</span> (
+  <span class="k">SELECT</span> department_id, <span class="f">AVG</span>(salary) <span class="k">AS</span> dept_avg
+  <span class="k">FROM</span> employees
+  <span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> department_id
+) <span class="k">AS</span> d <span class="k">ON</span> d.department_id = e.department_id
+<span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+  <span class="k">AND</span> e.salary &gt; d.dept_avg;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The derived table computes nine averages once, instead of one lookup per employee, and makes the benchmark
+available as a column. The result matches the correlated version: 74 employees.</p></details><template class="sol-src">SELECT e.employee_id,
+       e.first_name,
+       e.salary,
+       ROUND(d.dept_avg, 2) AS dept_avg
+FROM employees e
+JOIN (
+  SELECT department_id, AVG(salary) AS dept_avg
+  FROM employees
+  WHERE termination_date IS NULL
+  GROUP BY department_id
+) AS d ON d.department_id = e.department_id
+WHERE e.termination_date IS NULL
+  AND e.salary &gt; d.dept_avg;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="06-subqueries-ctes/03-correlated-subqueries#c1" data-a="2"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>What makes a subquery <strong>correlated</strong>?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>It appears in the WHERE clause</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>It uses an aggregate function</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>It refers to a column of the outer query</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>It returns more than one row</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">A correlated subquery depends on the current outer row, such as <code>WHERE p2.category = p.category</code>. A subquery in WHERE with AVG but no outer reference is an ordinary scalar subquery.</p></div></div>
+<div class="chk" data-chk="06-subqueries-ctes/03-correlated-subqueries#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>In <code>SELECT * FROM products p WHERE unit_price &gt; (SELECT AVG(unit_price) FROM products WHERE category = category)</code>, what does the subquery compute?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>The average of the current product's category</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>The average of all products, because <code>category = category</code> compares the inner column with itself</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>NULL, because the condition is ambiguous</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>An error, because the table appears twice</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Unqualified names resolve to the nearest table, the inner <code>products</code>. Alias the outer table and write <code>WHERE p2.category = p.category</code>.</p></div></div>
+<div class="chk" data-chk="06-subqueries-ctes/03-correlated-subqueries#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>A correlated scalar subquery in SELECT is slow on a 10-million-row table. What is the usual rewrite?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>Add DISTINCT to the outer query</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Aggregate the inner table once in a derived table (or CTE) and join it on the correlation column</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Replace it with a CROSS JOIN</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>Move it into ORDER BY</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Aggregating once and joining computes each group's value a single time. Adding an index on the correlation column also helps, and window functions are another option.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>A correlated subquery refers to the outer row and computes a benchmark per row or per group.</li>
+<li>Use distinct aliases for the same table at each level and qualify every column.</li>
+<li>Correlated scalar subqueries in SELECT look up one value per row; zero matches give NULL (or 0 for COUNT).</li>
+<li>For large tables, rewrite as a join to a pre-aggregated derived table; keep <code>EXISTS</code> for existence checks.</li>
+</ul><div class="lesson-done" data-lesson="06-subqueries-ctes/03-correlated-subqueries" data-review="A correlated subquery refers to the outer row, so it is logically evaluated once per row; it answers &quot;compared with its own group&quot; questions, and a join to a pre-aggregated derived table is the usual faster rewrite."><p class="ld-review"><strong>Key idea:</strong> A correlated subquery refers to the outer row, so it is logically evaluated once per row; it answers "compared with its own group" questions, and a join to a pre-aggregated derived table is the usual faster rewrite.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/06-subqueries-ctes/02-subqueries-in-from-and-in.html"><span>Previous</span>Subqueries in FROM and IN</a><a class="pg-next" href="../../course/06-subqueries-ctes/04-ctes.html"><span>Next</span>Common table expressions (WITH)</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slowly changing dimensions | SQL for Data Analysts</title>
+<meta name="description" content="Slowly changing dimensions: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Whenever a report must show &quot;what was true then&quot; (the salary an employee had last June, the segment a customer was in when they ordered), you depend on a slowly changing dimension an">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/11-data-modeling/05-slowly-changing-dimensions.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Slowly changing dimensions | SQL for Data Analysts">
+<meta property="og:description" content="Slowly changing dimensions: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Whenever a report must show &quot;what was true then&quot; (the salary an employee had last June, the segment a customer was in when they ordered), you depend on a slowly changing dimension an">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/11-data-modeling/05-slowly-changing-dimensions.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/11-data-modeling/index.html">11 Data modeling</a></li><li aria-current="page">Slowly changing dimensions</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 11</span><span class="ln-title">Data modeling</span></summary><ol><li><a href="../../course/11-data-modeling/01-normalization.html" data-lesson="11-data-modeling/01-normalization"><span class="ls-n">1</span><span class="ls-t">Normalization (1NF to 3NF)</span></a></li><li><a href="../../course/11-data-modeling/02-keys-and-relationships.html" data-lesson="11-data-modeling/02-keys-and-relationships"><span class="ls-n">2</span><span class="ls-t">Keys, relationships and ER diagrams</span></a></li><li><a href="../../course/11-data-modeling/03-star-schema.html" data-lesson="11-data-modeling/03-star-schema"><span class="ls-n">3</span><span class="ls-t">Star schema, facts and dimensions</span></a></li><li><a href="../../course/11-data-modeling/04-grain.html" data-lesson="11-data-modeling/04-grain"><span class="ls-n">4</span><span class="ls-t">Grain, and why it matters</span></a></li><li><a href="../../course/11-data-modeling/05-slowly-changing-dimensions.html" aria-current="page" data-lesson="11-data-modeling/05-slowly-changing-dimensions"><span class="ls-n">5</span><span class="ls-t">Slowly changing dimensions</span></a></li><li><a href="../../course/11-data-modeling/quiz.html" class="ls-quiz" data-quiz="11-data-modeling"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="11-data-modeling/05-slowly-changing-dimensions"><header class="lesson-head"><p class="kicker">Module 11 · Lesson 5 of 5 · 40 min</p><h1>Slowly changing dimensions</h1><p class="job"><span class="job-label">On the job</span> Whenever a report must show "what was true then" (the salary an employee had last June, the segment a customer was in when they ordered), you depend on a slowly changing dimension and on querying it correctly.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Describe SCD types 0, 1, 2 and 3 and choose one for a given attribute</li><li>Build a Type 2 dimension with valid_from, valid_to and is_current from a change history</li><li>Query a Type 2 dimension at a point in time and join facts to the version valid on their date</li><li>Validate a Type 2 dimension for overlaps and missing current rows</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>HR asks: "What was our salary bill by department on 30 June 2024?" <code>employees.salary</code> holds only today's salary,
+so a query on it answers a different question: what the people employed then would cost at today's pay. Attributes
+in dimensions change slowly (salaries once a year, customer addresses now and then), and a <strong>slowly changing
+dimension (SCD)</strong> is a design decision about what to keep when they do.</p>
+<h2 id="the-four-core-types">The four core types</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>On change</th>
+<th>History kept</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Never change the value</td>
+<td>Original value only</td>
+<td>Hire date, original signup channel, date of birth</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Overwrite the value</td>
+<td>None</td>
+<td>Corrections (typo in a name), attributes nobody reports historically</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Close the current row and add a new row</td>
+<td>Full history</td>
+<td>Salary, customer segment, product category, sales territory</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Move the old value to a "previous" column</td>
+<td>One previous value</td>
+<td>Before/after a reorganization</td>
+</tr>
+</tbody>
+</table></div>
+<p>Type 2 is the workhorse of data warehouses. Types 4 and 6 are hybrids you may meet in the wild (6 combines 1, 2
+and 3), but they are built from the same ideas.</p>
+<h2 id="type-1-overwrite">Type 1: overwrite</h2>
+<p>A Type 1 change is an <code>UPDATE</code>. The table stays simple and always shows the current value, and the old value is
+gone. <code>employees.salary</code> is effectively Type 1:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Type 1: an overwrite loses history</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Type 1: an overwrite loses history</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> dim_employee_t1 <span class="k">AS</span>
+<span class="k">SELECT</span> employee_id, first_name, last_name, salary
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> employee_id = <span class="m">2</span>;
+
+<span class="k">UPDATE</span> dim_employee_t1 <span class="k">SET</span> salary = <span class="m">4500000</span> <span class="k">WHERE</span> employee_id = <span class="m">2</span>;
+
+<span class="k">SELECT</span> employee_id, first_name, salary <span class="k">FROM</span> dim_employee_t1;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">CREATE TABLE dim_employee_t1 AS
+SELECT employee_id, first_name, last_name, salary
+FROM employees
+WHERE employee_id = 2;
+
+UPDATE dim_employee_t1 SET salary = 4500000 WHERE employee_id = 2;
+
+SELECT employee_id, first_name, salary FROM dim_employee_t1;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>After the update, nothing in the table records that Sneha Agarwal ever earned 41,43,000. Any report on past
+periods now uses the new salary. That is acceptable for fixing errors and wrong for real changes you report on.</p>
+<h2 id="type-3-a-previous-value-column">Type 3: a previous-value column</h2>
+<p>Type 3 keeps exactly one earlier value in an extra column. It answers "before vs after the last change" and
+nothing older. You can build it from <code>salary_history</code> with <code>LAG</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Type 3: current and previous salary</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Type 3: current and previous salary</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> employee_id,
+         effective_date,
+         salary,
+         <span class="f">LAG</span>(salary) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> employee_id <span class="k">ORDER</span> <span class="k">BY</span> effective_date) <span class="k">AS</span> previous_salary,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> employee_id <span class="k">ORDER</span> <span class="k">BY</span> effective_date <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> salary_history
+)
+<span class="k">SELECT</span> employee_id,
+       salary          <span class="k">AS</span> current_salary,
+       previous_salary,
+       effective_date  <span class="k">AS</span> changed_on
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn = <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> employee_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="17">WITH ranked AS (
+  SELECT employee_id,
+         effective_date,
+         salary,
+         LAG(salary) OVER (PARTITION BY employee_id ORDER BY effective_date) AS previous_salary,
+         ROW_NUMBER() OVER (PARTITION BY employee_id ORDER BY effective_date DESC) AS rn
+  FROM salary_history
+)
+SELECT employee_id,
+       salary          AS current_salary,
+       previous_salary,
+       effective_date  AS changed_on
+FROM ranked
+WHERE rn = 1
+ORDER BY employee_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>previous_salary</code> is NULL for anyone who has had no revision since being hired. Type 3 suits a one-off event, such
+as "old region" and "new region" during a sales-territory reorganization.</p>
+<h2 id="type-2-a-new-row-for-every-version">Type 2: a new row for every version</h2>
+<p>A Type 2 dimension stores one row per <strong>version</strong> of each employee. Each row says when that version was valid:</p>
+<ul>
+<li><code>valid_from</code>: the first day the version applies.</li>
+<li><code>valid_to</code>: the day the next version starts, or a far-future date such as <code>'9999-12-31'</code> for the current row.</li>
+<li><code>is_current</code>: 1 for the latest version, so "today's view" is a simple filter.</li>
+<li>A <strong>surrogate key</strong> per version (here <code>employee_version_key</code>), because <code>employee_id</code> is no longer unique.</li>
+</ul>
+<p><code>salary_history</code> already lists each change, so <code>LEAD</code> can fill in when each version ends:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Build a Type 2 salary dimension</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Build a Type 2 salary dimension</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> dim_employee_scd2 <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> sh.employee_id, sh.effective_date) <span class="k">AS</span> employee_version_key,
+       sh.employee_id,
+       e.first_name || <span class="s">&#x27; &#x27;</span> || e.last_name <span class="k">AS</span> employee_name,
+       e.department_id,
+       sh.salary,
+       sh.effective_date <span class="k">AS</span> valid_from,
+       <span class="f">COALESCE</span>(<span class="f">LEAD</span>(sh.effective_date) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> sh.employee_id <span class="k">ORDER</span> <span class="k">BY</span> sh.effective_date),
+                <span class="s">&#x27;9999-12-31&#x27;</span>) <span class="k">AS</span> valid_to,
+       <span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">LEAD</span>(sh.effective_date) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> sh.employee_id <span class="k">ORDER</span> <span class="k">BY</span> sh.effective_date) <span class="k">IS</span> <span class="k">NULL</span>
+            <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> is_current
+<span class="k">FROM</span> salary_history <span class="k">AS</span> sh
+<span class="k">JOIN</span> employees <span class="k">AS</span> e <span class="k">ON</span> e.employee_id = sh.employee_id;
+
+<span class="k">SELECT</span> employee_version_key, employee_id, employee_name, salary, valid_from, valid_to, is_current
+<span class="k">FROM</span> dim_employee_scd2
+<span class="k">WHERE</span> employee_id <span class="k">IN</span> (<span class="m">2</span>, <span class="m">40</span>)
+<span class="k">ORDER</span> <span class="k">BY</span> employee_id, valid_from;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">CREATE TABLE dim_employee_scd2 AS
+SELECT ROW_NUMBER() OVER (ORDER BY sh.employee_id, sh.effective_date) AS employee_version_key,
+       sh.employee_id,
+       e.first_name || &#x27; &#x27; || e.last_name AS employee_name,
+       e.department_id,
+       sh.salary,
+       sh.effective_date AS valid_from,
+       COALESCE(LEAD(sh.effective_date) OVER (PARTITION BY sh.employee_id ORDER BY sh.effective_date),
+                &#x27;9999-12-31&#x27;) AS valid_to,
+       CASE WHEN LEAD(sh.effective_date) OVER (PARTITION BY sh.employee_id ORDER BY sh.effective_date) IS NULL
+            THEN 1 ELSE 0 END AS is_current
+FROM salary_history AS sh
+JOIN employees AS e ON e.employee_id = sh.employee_id;
+
+SELECT employee_version_key, employee_id, employee_name, salary, valid_from, valid_to, is_current
+FROM dim_employee_scd2
+WHERE employee_id IN (2, 40)
+ORDER BY employee_id, valid_from;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Sneha Agarwal has six versions, one per salary change, and only the last has <code>is_current = 1</code>. The versions
+chain together: each <code>valid_to</code> equals the next row's <code>valid_from</code>.</p>
+<p>This lesson uses <strong>half-open</strong> ranges: a version is valid on day D when <code>valid_from &lt;= D AND D &lt; valid_to</code>, the
+same habit you use for date filters. Many warehouses instead store an inclusive <code>valid_to</code> (the day before the next
+version) and query with <code>BETWEEN</code>. Both work; mixing them double counts the change day or loses it. Check which one
+your warehouse uses before writing a query.</p>
+<p>The department here is today's department, copied onto every version, because Brightcart keeps no department
+history. In a full HR model, a department transfer would also create a new version.</p>
+<h2 id="point-in-time-queries">Point-in-time queries</h2>
+<p>"As of" questions filter the Type 2 table to the version valid on the date. For the salary bill on 30 June 2024,
+also keep only people employed on that day: a Type 2 salary row says nothing about whether the person still worked
+there.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Salary bill by department on 30 June 2024</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Salary bill by department on 30 June 2024</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> dim_employee_scd2 <span class="k">AS</span>
+<span class="k">SELECT</span> sh.employee_id,
+       e.department_id,
+       sh.salary,
+       sh.effective_date <span class="k">AS</span> valid_from,
+       <span class="f">COALESCE</span>(<span class="f">LEAD</span>(sh.effective_date) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> sh.employee_id <span class="k">ORDER</span> <span class="k">BY</span> sh.effective_date),
+                <span class="s">&#x27;9999-12-31&#x27;</span>) <span class="k">AS</span> valid_to
+<span class="k">FROM</span> salary_history <span class="k">AS</span> sh
+<span class="k">JOIN</span> employees <span class="k">AS</span> e <span class="k">ON</span> e.employee_id = sh.employee_id;
+
+<span class="k">SELECT</span> d.department_name,
+       <span class="f">COUNT</span>(*)      <span class="k">AS</span> employees,
+       <span class="f">SUM</span>(v.salary) <span class="k">AS</span> salary_bill_2024_06_30
+<span class="k">FROM</span> dim_employee_scd2 <span class="k">AS</span> v
+<span class="k">JOIN</span> employees   <span class="k">AS</span> e <span class="k">ON</span> e.employee_id = v.employee_id
+<span class="k">JOIN</span> departments <span class="k">AS</span> d <span class="k">ON</span> d.department_id = v.department_id
+<span class="k">WHERE</span> v.valid_from &lt;= <span class="s">&#x27;2024-06-30&#x27;</span> <span class="k">AND</span> <span class="s">&#x27;2024-06-30&#x27;</span> &lt; v.valid_to
+  <span class="k">AND</span> e.hire_date  &lt;= <span class="s">&#x27;2024-06-30&#x27;</span>
+  <span class="k">AND</span> (e.termination_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> e.termination_date &gt; <span class="s">&#x27;2024-06-30&#x27;</span>)
+<span class="k">GROUP</span> <span class="k">BY</span> d.department_name
+<span class="k">ORDER</span> <span class="k">BY</span> salary_bill_2024_06_30 <span class="k">DESC</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">CREATE TABLE dim_employee_scd2 AS
+SELECT sh.employee_id,
+       e.department_id,
+       sh.salary,
+       sh.effective_date AS valid_from,
+       COALESCE(LEAD(sh.effective_date) OVER (PARTITION BY sh.employee_id ORDER BY sh.effective_date),
+                &#x27;9999-12-31&#x27;) AS valid_to
+FROM salary_history AS sh
+JOIN employees AS e ON e.employee_id = sh.employee_id;
+
+SELECT d.department_name,
+       COUNT(*)      AS employees,
+       SUM(v.salary) AS salary_bill_2024_06_30
+FROM dim_employee_scd2 AS v
+JOIN employees   AS e ON e.employee_id = v.employee_id
+JOIN departments AS d ON d.department_id = v.department_id
+WHERE v.valid_from &lt;= &#x27;2024-06-30&#x27; AND &#x27;2024-06-30&#x27; &lt; v.valid_to
+  AND e.hire_date  &lt;= &#x27;2024-06-30&#x27;
+  AND (e.termination_date IS NULL OR e.termination_date &gt; &#x27;2024-06-30&#x27;)
+GROUP BY d.department_name
+ORDER BY salary_bill_2024_06_30 DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>151 people were employed that day, and each contributes exactly one row: the salary version valid on 30 June. The
+same pattern, with the date taken from a fact row instead of a literal, is how facts join to a Type 2 dimension:
+<code>ON v.employee_id = f.employee_id AND v.valid_from &lt;= f.event_date AND f.event_date &lt; v.valid_to</code>. Warehouses
+usually do that lookup once during loading and store the version's surrogate key on the fact row, so reports join
+on a single key.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Joining a Type 2 dimension on the natural key alone</span></p><p><code>JOIN dim_employee_scd2 v ON v.employee_id = e.employee_id</code> matches every version of the employee, so each
+person appears once per salary change and every sum multiplies. Always add the date condition (or
+<code>is_current = 1</code> for today's view), or join on the version's surrogate key.</p></aside>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">What the natural-key-only join does</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: What the natural-key-only join does</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> dim_employee_scd2 <span class="k">AS</span>
+<span class="k">SELECT</span> sh.employee_id, sh.salary,
+       sh.effective_date <span class="k">AS</span> valid_from,
+       <span class="f">COALESCE</span>(<span class="f">LEAD</span>(sh.effective_date) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> sh.employee_id <span class="k">ORDER</span> <span class="k">BY</span> sh.effective_date),
+                <span class="s">&#x27;9999-12-31&#x27;</span>) <span class="k">AS</span> valid_to,
+       <span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">LEAD</span>(sh.effective_date) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> sh.employee_id <span class="k">ORDER</span> <span class="k">BY</span> sh.effective_date) <span class="k">IS</span> <span class="k">NULL</span>
+            <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> is_current
+<span class="k">FROM</span> salary_history <span class="k">AS</span> sh;
+
+<span class="k">SELECT</span> (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> employees <span class="k">AS</span> e
+          <span class="k">JOIN</span> dim_employee_scd2 <span class="k">AS</span> v <span class="k">ON</span> v.employee_id = e.employee_id)                         <span class="k">AS</span> natural_key_only,
+       (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> employees <span class="k">AS</span> e
+          <span class="k">JOIN</span> dim_employee_scd2 <span class="k">AS</span> v <span class="k">ON</span> v.employee_id = e.employee_id <span class="k">AND</span> v.is_current = <span class="m">1</span>)    <span class="k">AS</span> current_versions;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14">CREATE TABLE dim_employee_scd2 AS
+SELECT sh.employee_id, sh.salary,
+       sh.effective_date AS valid_from,
+       COALESCE(LEAD(sh.effective_date) OVER (PARTITION BY sh.employee_id ORDER BY sh.effective_date),
+                &#x27;9999-12-31&#x27;) AS valid_to,
+       CASE WHEN LEAD(sh.effective_date) OVER (PARTITION BY sh.employee_id ORDER BY sh.effective_date) IS NULL
+            THEN 1 ELSE 0 END AS is_current
+FROM salary_history AS sh;
+
+SELECT (SELECT COUNT(*) FROM employees AS e
+          JOIN dim_employee_scd2 AS v ON v.employee_id = e.employee_id)                         AS natural_key_only,
+       (SELECT COUNT(*) FROM employees AS e
+          JOIN dim_employee_scd2 AS v ON v.employee_id = e.employee_id AND v.is_current = 1)    AS current_versions;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="validating-a-type-2-dimension">Validating a Type 2 dimension</h2>
+<p>Two checks catch most Type 2 bugs: every entity has exactly one current row, and no two versions of the same
+entity overlap.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Type 2 sanity checks</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Type 2 sanity checks</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> dim_employee_scd2 <span class="k">AS</span>
+<span class="k">SELECT</span> sh.employee_id,
+       sh.effective_date <span class="k">AS</span> valid_from,
+       <span class="f">COALESCE</span>(<span class="f">LEAD</span>(sh.effective_date) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> sh.employee_id <span class="k">ORDER</span> <span class="k">BY</span> sh.effective_date),
+                <span class="s">&#x27;9999-12-31&#x27;</span>) <span class="k">AS</span> valid_to,
+       <span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">LEAD</span>(sh.effective_date) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> sh.employee_id <span class="k">ORDER</span> <span class="k">BY</span> sh.effective_date) <span class="k">IS</span> <span class="k">NULL</span>
+            <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> is_current
+<span class="k">FROM</span> salary_history <span class="k">AS</span> sh;
+
+<span class="k">SELECT</span> (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> (<span class="k">SELECT</span> employee_id <span class="k">FROM</span> dim_employee_scd2
+                              <span class="k">GROUP</span> <span class="k">BY</span> employee_id <span class="k">HAVING</span> <span class="f">SUM</span>(is_current) &lt;&gt; <span class="m">1</span>)) <span class="k">AS</span> bad_current_counts,
+       (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> dim_employee_scd2 <span class="k">AS</span> a
+          <span class="k">JOIN</span> dim_employee_scd2 <span class="k">AS</span> b
+            <span class="k">ON</span> a.employee_id = b.employee_id
+           <span class="k">AND</span> a.valid_from &lt; b.valid_from          <span class="c">-- each pair once</span>
+           <span class="k">AND</span> b.valid_from &lt; a.valid_to)           <span class="k">AS</span> overlapping_pairs;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="17">CREATE TABLE dim_employee_scd2 AS
+SELECT sh.employee_id,
+       sh.effective_date AS valid_from,
+       COALESCE(LEAD(sh.effective_date) OVER (PARTITION BY sh.employee_id ORDER BY sh.effective_date),
+                &#x27;9999-12-31&#x27;) AS valid_to,
+       CASE WHEN LEAD(sh.effective_date) OVER (PARTITION BY sh.employee_id ORDER BY sh.effective_date) IS NULL
+            THEN 1 ELSE 0 END AS is_current
+FROM salary_history AS sh;
+
+SELECT (SELECT COUNT(*) FROM (SELECT employee_id FROM dim_employee_scd2
+                              GROUP BY employee_id HAVING SUM(is_current) &lt;&gt; 1)) AS bad_current_counts,
+       (SELECT COUNT(*) FROM dim_employee_scd2 AS a
+          JOIN dim_employee_scd2 AS b
+            ON a.employee_id = b.employee_id
+           AND a.valid_from &lt; b.valid_from          -- each pair once
+           AND b.valid_from &lt; a.valid_to)           AS overlapping_pairs;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Both are zero. The overlap test is the standard interval rule: two ranges overlap when each one starts before the
+other ends.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Maintaining Type 2 dimensions</span></p><p>In production, a nightly load closes changed rows and inserts new versions, usually with <code>MERGE</code> (SQL Server,
+PostgreSQL 15+, Snowflake, BigQuery) or an <code>UPDATE</code> followed by an <code>INSERT</code>. Tools such as dbt generate this
+logic for you as "snapshots". The T-SQL below shows the core idea for a staging table of today's salaries.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="c">-- 1. Close the current version for employees whose salary changed</span>
+<span class="k">UPDATE</span> d
+<span class="k">SET</span> valid_to = <span class="f">CAST</span>(<span class="f">GETDATE</span>() <span class="k">AS</span> <span class="k">date</span>), is_current = <span class="m">0</span>
+<span class="k">FROM</span> dim_employee_scd2 <span class="k">AS</span> d
+<span class="k">JOIN</span> stg_employee <span class="k">AS</span> s <span class="k">ON</span> s.employee_id = d.employee_id
+<span class="k">WHERE</span> d.is_current = <span class="m">1</span> <span class="k">AND</span> d.salary &lt;&gt; s.salary;
+
+<span class="c">-- 2. Insert a new current version for new and changed employees</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> dim_employee_scd2 (employee_id, salary, valid_from, valid_to, is_current)
+<span class="k">SELECT</span> s.employee_id, s.salary, <span class="f">CAST</span>(<span class="f">GETDATE</span>() <span class="k">AS</span> <span class="k">date</span>), <span class="s">&#x27;9999-12-31&#x27;</span>, <span class="m">1</span>
+<span class="k">FROM</span> stg_employee <span class="k">AS</span> s
+<span class="k">LEFT</span> <span class="k">JOIN</span> dim_employee_scd2 <span class="k">AS</span> d
+  <span class="k">ON</span> d.employee_id = s.employee_id <span class="k">AND</span> d.is_current = <span class="m">1</span>
+<span class="k">WHERE</span> d.employee_id <span class="k">IS</span> <span class="k">NULL</span>;</code></pre></figure>
+<p>After step 1, changed employees have no current row, so step 2's anti join inserts them along with brand-new
+employees.</p>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="11-data-modeling/05-slowly-changing-dimensions#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Last raise, Type 3 style</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For employees with <code>employee_id</code> <strong>1 to 10</strong>, return <code>employee_id</code>, <code>current_salary</code> (latest row in
+<code>salary_history</code>), <code>previous_salary</code> (the row before it, NULL if none) and <code>raise_pct</code> (percentage increase from
+previous to current, rounded to 1 decimal). One row per employee, sorted by <code>employee_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Last raise, Type 3 style</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>In a CTE, add <code>LAG(salary)</code> and <code>ROW_NUMBER() ... ORDER BY effective_date DESC</code> partitioned by employee. Keep
+<code>rn = 1</code>. Use <code>NULLIF(previous_salary, 0)</code> in the division.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> employee_id,
+         salary,
+         <span class="f">LAG</span>(salary) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> employee_id <span class="k">ORDER</span> <span class="k">BY</span> effective_date) <span class="k">AS</span> previous_salary,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> employee_id <span class="k">ORDER</span> <span class="k">BY</span> effective_date <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> salary_history
+  <span class="k">WHERE</span> employee_id <span class="k">BETWEEN</span> <span class="m">1</span> <span class="k">AND</span> <span class="m">10</span>
+)
+<span class="k">SELECT</span> employee_id,
+       salary <span class="k">AS</span> current_salary,
+       previous_salary,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (salary - previous_salary) / <span class="f">NULLIF</span>(previous_salary, <span class="m">0</span>), <span class="m">1</span>) <span class="k">AS</span> raise_pct
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn = <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> employee_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>LAG is computed over the full history before the <code>rn = 1</code> filter, so the latest row still sees the one before it.
+Filtering inside the CTE would leave only one row per employee and LAG would return NULL.</p></details><template class="sol-src">WITH ranked AS (
+  SELECT employee_id,
+         salary,
+         LAG(salary) OVER (PARTITION BY employee_id ORDER BY effective_date) AS previous_salary,
+         ROW_NUMBER() OVER (PARTITION BY employee_id ORDER BY effective_date DESC) AS rn
+  FROM salary_history
+  WHERE employee_id BETWEEN 1 AND 10
+)
+SELECT employee_id,
+       salary AS current_salary,
+       previous_salary,
+       ROUND(100.0 * (salary - previous_salary) / NULLIF(previous_salary, 0), 1) AS raise_pct
+FROM ranked
+WHERE rn = 1
+ORDER BY employee_id;</template></section>
+<section class="ex" id="ex-2" data-ex="11-data-modeling/05-slowly-changing-dimensions#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Salary bill at the end of 2023</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Build a Type 2 salary table from <code>salary_history</code> (<code>valid_from</code> = <code>effective_date</code>, <code>valid_to</code> = the next
+<code>effective_date</code> or <code>'9999-12-31'</code>). Return the salary bill on <strong>31 December 2023</strong> by department: <code>department_name</code>,
+<code>employees</code> (people employed that day: hired on or before it and with no <code>termination_date</code> or one after it) and
+<code>salary_bill</code> (sum of the salary version valid that day, using <code>valid_from &lt;= date &lt; valid_to</code>). One row per
+department, sorted by <code>department_name</code>.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Salary bill at the end of 2023</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Build the version table in a CTE with LEAD, then join <code>employees</code> (for employment dates and <code>department_id</code>) and
+<code>departments</code>, and filter on both the version range and employment.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> versions <span class="k">AS</span> (
+  <span class="k">SELECT</span> employee_id,
+         salary,
+         effective_date <span class="k">AS</span> valid_from,
+         <span class="f">COALESCE</span>(<span class="f">LEAD</span>(effective_date) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> employee_id <span class="k">ORDER</span> <span class="k">BY</span> effective_date),
+                  <span class="s">&#x27;9999-12-31&#x27;</span>) <span class="k">AS</span> valid_to
+  <span class="k">FROM</span> salary_history
+)
+<span class="k">SELECT</span> d.department_name,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> employees,
+       <span class="f">SUM</span>(v.salary) <span class="k">AS</span> salary_bill
+<span class="k">FROM</span> versions <span class="k">AS</span> v
+<span class="k">JOIN</span> employees   <span class="k">AS</span> e <span class="k">ON</span> e.employee_id = v.employee_id
+<span class="k">JOIN</span> departments <span class="k">AS</span> d <span class="k">ON</span> d.department_id = e.department_id
+<span class="k">WHERE</span> v.valid_from &lt;= <span class="s">&#x27;2023-12-31&#x27;</span> <span class="k">AND</span> <span class="s">&#x27;2023-12-31&#x27;</span> &lt; v.valid_to
+  <span class="k">AND</span> e.hire_date &lt;= <span class="s">&#x27;2023-12-31&#x27;</span>
+  <span class="k">AND</span> (e.termination_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> e.termination_date &gt; <span class="s">&#x27;2023-12-31&#x27;</span>)
+<span class="k">GROUP</span> <span class="k">BY</span> d.department_name
+<span class="k">ORDER</span> <span class="k">BY</span> d.department_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The range condition picks exactly one version per employee, and the employment condition removes people who had
+not joined or had already left. Using <code>employees.salary</code> instead would value the 2023 workforce at 2025 pay.</p></details><template class="sol-src">WITH versions AS (
+  SELECT employee_id,
+         salary,
+         effective_date AS valid_from,
+         COALESCE(LEAD(effective_date) OVER (PARTITION BY employee_id ORDER BY effective_date),
+                  &#x27;9999-12-31&#x27;) AS valid_to
+  FROM salary_history
+)
+SELECT d.department_name,
+       COUNT(*) AS employees,
+       SUM(v.salary) AS salary_bill
+FROM versions AS v
+JOIN employees   AS e ON e.employee_id = v.employee_id
+JOIN departments AS d ON d.department_id = e.department_id
+WHERE v.valid_from &lt;= &#x27;2023-12-31&#x27; AND &#x27;2023-12-31&#x27; &lt; v.valid_to
+  AND e.hire_date &lt;= &#x27;2023-12-31&#x27;
+  AND (e.termination_date IS NULL OR e.termination_date &gt; &#x27;2023-12-31&#x27;)
+GROUP BY d.department_name
+ORDER BY d.department_name;</template></section>
+<section class="ex" id="ex-3" data-ex="11-data-modeling/05-slowly-changing-dimensions#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Average salary on 1 July each year</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Using the Type 2 approach, return for each year <strong>2021 to 2025</strong>: <code>year</code>, <code>employees</code> (people employed on 1 July of
+that year) and <code>avg_salary</code> (average of the salary version valid on that day, rounded to 0 decimals). Employed means
+hired on or before the date and with no <code>termination_date</code> or one after it. One row per year, sorted by <code>year</code>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Average salary on 1 July each year</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Generate the five snapshot dates with a recursive CTE (<code>'2021-07-01'</code> then <code>date(d, '+1 year')</code>), build versions
+with LEAD, then join versions and employees to the dates with range conditions.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">snapshot_dates</span>(d) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2021-07-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(d, <span class="s">&#x27;+1 year&#x27;</span>) <span class="k">FROM</span> snapshot_dates <span class="k">WHERE</span> d &lt; <span class="s">&#x27;2025-07-01&#x27;</span>
+),
+versions <span class="k">AS</span> (
+  <span class="k">SELECT</span> employee_id,
+         salary,
+         effective_date <span class="k">AS</span> valid_from,
+         <span class="f">COALESCE</span>(<span class="f">LEAD</span>(effective_date) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> employee_id <span class="k">ORDER</span> <span class="k">BY</span> effective_date),
+                  <span class="s">&#x27;9999-12-31&#x27;</span>) <span class="k">AS</span> valid_to
+  <span class="k">FROM</span> salary_history
+)
+<span class="k">SELECT</span> <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, s.d) <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> year,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> employees,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(v.salary), <span class="m">0</span>) <span class="k">AS</span> avg_salary
+<span class="k">FROM</span> snapshot_dates <span class="k">AS</span> s
+<span class="k">JOIN</span> versions  <span class="k">AS</span> v <span class="k">ON</span> v.valid_from &lt;= s.d <span class="k">AND</span> s.d &lt; v.valid_to
+<span class="k">JOIN</span> employees <span class="k">AS</span> e <span class="k">ON</span> e.employee_id = v.employee_id
+<span class="k">WHERE</span> e.hire_date &lt;= s.d
+  <span class="k">AND</span> (e.termination_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> e.termination_date &gt; s.d)
+<span class="k">GROUP</span> <span class="k">BY</span> s.d
+<span class="k">ORDER</span> <span class="k">BY</span> year;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Joining a list of dates to a Type 2 table with a range condition produces a periodic snapshot in one query: one
+version per employee per date. This is how "headcount and average pay over time" charts are built.</p></details><template class="sol-src">WITH RECURSIVE snapshot_dates(d) AS (
+  SELECT &#x27;2021-07-01&#x27;
+  UNION ALL
+  SELECT date(d, &#x27;+1 year&#x27;) FROM snapshot_dates WHERE d &lt; &#x27;2025-07-01&#x27;
+),
+versions AS (
+  SELECT employee_id,
+         salary,
+         effective_date AS valid_from,
+         COALESCE(LEAD(effective_date) OVER (PARTITION BY employee_id ORDER BY effective_date),
+                  &#x27;9999-12-31&#x27;) AS valid_to
+  FROM salary_history
+)
+SELECT CAST(strftime(&#x27;%Y&#x27;, s.d) AS INTEGER) AS year,
+       COUNT(*) AS employees,
+       ROUND(AVG(v.salary), 0) AS avg_salary
+FROM snapshot_dates AS s
+JOIN versions  AS v ON v.valid_from &lt;= s.d AND s.d &lt; v.valid_to
+JOIN employees AS e ON e.employee_id = v.employee_id
+WHERE e.hire_date &lt;= s.d
+  AND (e.termination_date IS NULL OR e.termination_date &gt; s.d)
+GROUP BY s.d
+ORDER BY year;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="11-data-modeling/05-slowly-changing-dimensions#c1" data-a="2"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>A customer moves from Pune to Bengaluru. The business wants past sales to stay under Pune and new sales to go under Bengaluru. Which SCD type fits?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>Type 0</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>Type 1</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>Type 2</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>Type 3</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Type 2 adds a new version valid from the move date, so facts before the move point to the Pune version and facts after it to the Bengaluru version. Type 1 would move all history to Bengaluru; Type 3 keeps only one previous value and does not tie facts to versions by date.</p></div></div>
+<div class="chk" data-chk="11-data-modeling/05-slowly-changing-dimensions#c2" data-a="2"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>With half-open validity ranges, which condition finds the version valid on 1 April 2024?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>valid_from = '2024-04-01'</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>valid_from &lt;= '2024-04-01' AND valid_to &lt;= '2024-04-01'</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>valid_from &lt;= '2024-04-01' AND '2024-04-01' &lt; valid_to</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span><code>is_current = 1</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The version started on or before the date and ends after it. <code>valid_from = ...</code> only finds versions that start that exact day, and <code>is_current = 1</code> gives today's version.</p></div></div>
+<div class="chk" data-chk="11-data-modeling/05-slowly-changing-dimensions#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>A report joins <code>employees</code> to a Type 2 salary dimension on <code>employee_id</code> only, and the total salary bill is about four times too high. Why?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>The dimension has NULL salaries</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Each employee matches all of their salary versions, so salaries are summed once per version</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Type 2 dimensions store salaries in thousands</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>The join should be a LEFT JOIN</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The natural key repeats across versions. Add the point-in-time condition, <code>is_current = 1</code>, or join on the version's surrogate key.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Type 0 never changes, Type 1 overwrites, Type 2 versions rows, Type 3 keeps one previous value.</li>
+<li>Type 2 rows carry <code>valid_from</code>, <code>valid_to</code>, <code>is_current</code> and a surrogate key; build them from a change history
+  with LEAD.</li>
+<li>Point-in-time: <code>valid_from &lt;= D AND D &lt; valid_to</code> (or <code>BETWEEN</code> if <code>valid_to</code> is inclusive); never join on the
+  natural key alone.</li>
+<li>Check that each entity has one current row and no overlapping versions.</li>
+</ul><div class="lesson-done" data-lesson="11-data-modeling/05-slowly-changing-dimensions" data-review="Type 1 overwrites, Type 2 adds a new row per change with valid_from, valid_to and is_current, Type 3 keeps a previous-value column; query Type 2 with valid_from &amp;lt;= date AND date &amp;lt; valid_to, never by natural key alone."><p class="ld-review"><strong>Key idea:</strong> Type 1 overwrites, Type 2 adds a new row per change with valid_from, valid_to and is_current, Type 3 keeps a previous-value column; query Type 2 with valid_from &lt;= date AND date &lt; valid_to, never by natural key alone.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/11-data-modeling/04-grain.html"><span>Previous</span>Grain, and why it matters</a><a class="pg-next" href="../../course/11-data-modeling/quiz.html"><span>Next</span>Module quiz: Data modeling</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

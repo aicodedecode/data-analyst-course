@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculated columns and aliases | SQL for Data Analysts</title>
+<meta name="description" content="Calculated columns and aliases: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Margins, line totals, full names and percentages are rarely stored in a table, so analysts calculate them in the SELECT list every day.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/01-select-basics/02-expressions-and-aliases.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculated columns and aliases | SQL for Data Analysts">
+<meta property="og:description" content="Calculated columns and aliases: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Margins, line totals, full names and percentages are rarely stored in a table, so analysts calculate them in the SELECT list every day.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/01-select-basics/02-expressions-and-aliases.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/01-select-basics/index.html">01 Querying with SELECT</a></li><li aria-current="page">Calculated columns and aliases</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 01</span><span class="ln-title">Querying with SELECT</span></summary><ol><li><a href="../../course/01-select-basics/01-select-from.html" data-lesson="01-select-basics/01-select-from"><span class="ls-n">1</span><span class="ls-t">SELECT and FROM</span></a></li><li><a href="../../course/01-select-basics/02-expressions-and-aliases.html" aria-current="page" data-lesson="01-select-basics/02-expressions-and-aliases"><span class="ls-n">2</span><span class="ls-t">Calculated columns and aliases</span></a></li><li><a href="../../course/01-select-basics/03-distinct.html" data-lesson="01-select-basics/03-distinct"><span class="ls-n">3</span><span class="ls-t">Unique values with DISTINCT</span></a></li><li><a href="../../course/01-select-basics/04-order-by.html" data-lesson="01-select-basics/04-order-by"><span class="ls-n">4</span><span class="ls-t">Sorting with ORDER BY</span></a></li><li><a href="../../course/01-select-basics/05-limit-and-top.html" data-lesson="01-select-basics/05-limit-and-top"><span class="ls-n">5</span><span class="ls-t">LIMIT, OFFSET and TOP</span></a></li><li><a href="../../course/01-select-basics/06-style-and-comments.html" data-lesson="01-select-basics/06-style-and-comments"><span class="ls-n">6</span><span class="ls-t">Readable SQL, comments and style</span></a></li><li><a href="../../course/01-select-basics/quiz.html" class="ls-quiz" data-quiz="01-select-basics"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="01-select-basics/02-expressions-and-aliases"><header class="lesson-head"><p class="kicker">Module 01 · Lesson 2 of 6 · 35 min</p><h1>Calculated columns and aliases</h1><p class="job"><span class="job-label">On the job</span> Margins, line totals, full names and percentages are rarely stored in a table, so analysts calculate them in the SELECT list every day.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Create calculated columns with arithmetic operators and parentheses</li><li>Give columns clear names with AS</li><li>Join text columns with the || operator and predict what happens with NULL</li><li>Avoid integer division when calculating ratios and percentages</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The category manager asks: "What is our margin on each product?" The <code>products</code> table stores <code>unit_price</code> and
+<code>unit_cost</code>, but not the margin. You do not need a new column in the table: you calculate it in the query. This
+lesson shows how to build calculated columns, name them clearly and avoid the two traps that catch most beginners.</p>
+<h2 id="arithmetic-in-select">Arithmetic in SELECT</h2>
+<p>Any item in the <code>SELECT</code> list can be an <strong>expression</strong>: a calculation using columns, numbers and operators.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code> <code>-</code></td>
+<td>add, subtract</td>
+<td><code>unit_price - unit_cost</code></td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>multiply</td>
+<td><code>quantity * unit_price</code></td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>divide</td>
+<td><code>salary / 12</code></td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>remainder (modulo)</td>
+<td><code>order_id % 2</code></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Margin per product</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Margin per product</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name,
+       unit_price,
+       unit_cost,
+       unit_price - unit_cost <span class="k">AS</span> margin
+<span class="k">FROM</span> products;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT product_name,
+       unit_price,
+       unit_cost,
+       unit_price - unit_cost AS margin
+FROM products;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The calculation runs once per row, so every product gets its own margin. The table itself is unchanged; <code>margin</code>
+exists only in this result.</p>
+<p>Multiplication and division happen before addition and subtraction, just as in arithmetic class. Use parentheses to
+make the order explicit. Line revenue needs them:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Line revenue for the lines in order 10</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Line revenue for the lines in order 10</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_item_id,
+       quantity,
+       unit_price,
+       discount,
+       quantity * unit_price * (<span class="m">1</span> - discount) <span class="k">AS</span> line_revenue
+<span class="k">FROM</span> order_items
+<span class="k">WHERE</span> order_id = <span class="m">10</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT order_item_id,
+       quantity,
+       unit_price,
+       discount,
+       quantity * unit_price * (1 - discount) AS line_revenue
+FROM order_items
+WHERE order_id = 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Without the parentheses, <code>quantity * unit_price * 1 - discount</code> would subtract the discount fraction (for example
+0.05) from the whole amount, a meaningless number.</p>
+<h2 id="naming-columns-with-as">Naming columns with AS</h2>
+<p>Without a name, a calculated column is labeled with its own expression, such as <code>unit_price - unit_cost</code>. An
+<strong>alias</strong> gives it a proper name with <code>AS</code>:</p>
+<ul>
+<li>Use lowercase words joined by underscores: <code>gross_margin</code>, <code>line_revenue</code>, <code>monthly_salary</code>.</li>
+<li><code>AS</code> is optional (<code>unit_price - unit_cost margin</code> also works), but writing it makes the alias obvious and avoids
+  the missing-comma confusion from the previous lesson.</li>
+<li>You can alias plain columns too, to rename them for a report: <code>segment AS customer_segment</code>.</li>
+</ul>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Rounded margin percentage</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Rounded margin percentage</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name,
+       unit_price - unit_cost <span class="k">AS</span> margin,
+       <span class="f">ROUND</span>((unit_price - unit_cost) * <span class="m">100.0</span> / unit_price, <span class="m">1</span>) <span class="k">AS</span> margin_pct
+<span class="k">FROM</span> products;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT product_name,
+       unit_price - unit_cost AS margin,
+       ROUND((unit_price - unit_cost) * 100.0 / unit_price, 1) AS margin_pct
+FROM products;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>ROUND(value, 1)</code> rounds to one decimal place. You will meet more numeric functions in module 3; <code>ROUND</code> is
+introduced now because almost every calculated column you hand to a stakeholder should be rounded.</p>
+<p>If an alias needs a space or a capital letter, wrap it in double quotes: <code>AS "Margin %"</code>. This is fine for a final
+report, but in working queries stick to underscores so you never have to quote.</p>
+<aside class="callout co-warning"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Warning</span><span class="co-title">Aliases and WHERE</span></p><p>Standard SQL evaluates <code>WHERE</code> before <code>SELECT</code>, so <code>WHERE margin &gt; 1000</code> fails in PostgreSQL, SQL Server and MySQL
+because <code>margin</code> does not exist yet. SQLite happens to allow it, but do not rely on that: repeat the expression in
+<code>WHERE</code>, or use a subquery or CTE (module 6). Aliases <strong>can</strong> be used in <code>ORDER BY</code> in every dialect.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> product_name, unit_price - unit_cost <span class="k">AS</span> margin
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> margin &gt; <span class="m">1000</span>;          <span class="c">-- ERROR: column &quot;margin&quot; does not exist</span>
+
+<span class="k">SELECT</span> product_name, unit_price - unit_cost <span class="k">AS</span> margin
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> unit_price - unit_cost &gt; <span class="m">1000</span>;   <span class="c">-- works everywhere</span></code></pre></figure>
+<h2 id="the-integer-division-trap">The integer division trap</h2>
+<p>When both sides of <code>/</code> are integers, SQLite, PostgreSQL and SQL Server perform <strong>integer division</strong>: they drop the
+fraction.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">7 divided by 2, three ways</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: 7 divided by 2, three ways</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="m">7</span> / <span class="m">2</span>       <span class="k">AS</span> integer_division,
+       <span class="m">7.0</span> / <span class="m">2</span>     <span class="k">AS</span> decimal_division,
+       <span class="f">CAST</span>(<span class="m">7</span> <span class="k">AS</span> <span class="k">REAL</span>) / <span class="m">2</span> <span class="k">AS</span> cast_division;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT 7 / 2       AS integer_division,
+       7.0 / 2     AS decimal_division,
+       CAST(7 AS REAL) / 2 AS cast_division;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The first column is <code>3</code>, not <code>3.5</code>. This bites hardest on percentages. <code>performance_rating</code> is an integer from 1 to
+5; dividing it by 5 to get "share of the top score" gives 0 for almost everyone:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A percentage that goes wrong, and the fix</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: A percentage that goes wrong, and the fix</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id,
+       performance_rating,
+       performance_rating / <span class="m">5</span> * <span class="m">100</span>     <span class="k">AS</span> wrong_pct,
+       performance_rating * <span class="m">100.0</span> / <span class="m">5</span>   <span class="k">AS</span> right_pct
+<span class="k">FROM</span> employees
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT employee_id,
+       performance_rating,
+       performance_rating / 5 * 100     AS wrong_pct,
+       performance_rating * 100.0 / 5   AS right_pct
+FROM employees
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>wrong_pct</code> is 0 for every rating below 5 (because <code>4 / 5</code> is <code>0</code>) and 100 for a 5. Writing <code>100.0</code> makes one side
+a decimal, so the whole calculation keeps its fraction. Employees with no rating get <code>NULL</code> in both columns.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Dividing two integer columns</span></p><p><code>quantity / 2</code>, <code>rating / 5</code> or a count divided by a count silently loses the fraction in SQLite, PostgreSQL and
+SQL Server. Multiply by <code>1.0</code> (or <code>100.0</code> for a percentage) before dividing, or <code>CAST</code> one side to a decimal type.
+Columns stored as <code>REAL</code>, such as <code>unit_price</code>, are already safe.</p>
+<p>[!dialect] Division in other databases
+MySQL, Oracle, BigQuery and Snowflake return a decimal from <code>/</code> even for two integers (<code>7 / 2</code> is 3.5). MySQL has
+a separate <code>DIV</code> operator for integer division. Writing <code>1.0 *</code> is harmless everywhere, so the habit makes your
+query portable.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="m">7</span> / <span class="m">2</span> <span class="k">AS</span> decimal_division,    <span class="c">-- 3.5000</span>
+       <span class="m">7</span> DIV <span class="m">2</span> <span class="k">AS</span> integer_division;  <span class="c">-- 3</span></code></pre></figure>
+<h2 id="joining-text-with">Joining text with ||</h2>
+<p>The <code>||</code> operator joins (concatenates) text. Text you type yourself goes in single quotes:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Full names for a mailing list</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Full names for a mailing list</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id,
+       first_name || <span class="s">&#x27; &#x27;</span> || last_name <span class="k">AS</span> full_name,
+       city
+<span class="k">FROM</span> customers
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT customer_id,
+       first_name || &#x27; &#x27; || last_name AS full_name,
+       city
+FROM customers
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The <code>' '</code> adds a space between the names. Numbers are converted to text automatically, so
+<code>'Order #' || order_id</code> produces <code>Order #1</code>.</p>
+<h2 id="null-spreads-through-expressions">NULL spreads through expressions</h2>
+<p><code>NULL</code> means "unknown". Any arithmetic or <code>||</code> involving <code>NULL</code> gives <code>NULL</code>: unknown plus anything is still unknown.
+Customers outside India have no <code>state</code>, so building a location label loses them entirely:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">NULL in a concatenation</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: NULL in a concatenation</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> first_name,
+       city,
+       state,
+       city || <span class="s">&#x27;, &#x27;</span> || state <span class="k">AS</span> location
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> country &lt;&gt; <span class="s">&#x27;India&#x27;</span>
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT first_name,
+       city,
+       state,
+       city || &#x27;, &#x27; || state AS location
+FROM customers
+WHERE country &lt;&gt; &#x27;India&#x27;
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Every <code>location</code> is <code>NULL</code>, even though <code>city</code> has a value. SQLite's <code>concat()</code> function treats <code>NULL</code> as empty
+text instead, and in module 3 you will learn <code>COALESCE</code>, which replaces <code>NULL</code> with a value of your choice.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">concat() skips NULLs</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: concat() skips NULLs</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> first_name,
+       <span class="f">concat</span>(city, <span class="s">&#x27;, &#x27;</span>, state) <span class="k">AS</span> location
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> country &lt;&gt; <span class="s">&#x27;India&#x27;</span>
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT first_name,
+       concat(city, &#x27;, &#x27;, state) AS location
+FROM customers
+WHERE country &lt;&gt; &#x27;India&#x27;
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Here a Dubai customer gets <code>Dubai,</code> with a trailing comma and space: better than <code>NULL</code>, but you will learn to tidy it
+properly later.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Concatenation in other databases</span></p><p>PostgreSQL, Oracle, BigQuery and Snowflake use <code>||</code> as well. SQL Server uses <code>+</code> or <code>CONCAT()</code>; SQL Server 2025 and
+Azure SQL also accept <code>||</code>. In MySQL, <code>||</code> means logical OR by default, so use <code>CONCAT()</code>. Note that MySQL's
+<code>CONCAT()</code> returns <code>NULL</code> if any argument is <code>NULL</code>, while PostgreSQL's and SQL Server's <code>CONCAT()</code> treat <code>NULL</code>
+as empty text.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> first_name + <span class="s">&#x27; &#x27;</span> + last_name <span class="k">AS</span> full_name,
+       <span class="f">CONCAT</span>(city, <span class="s">&#x27;, &#x27;</span>, state) <span class="k">AS</span> location
+<span class="k">FROM</span> customers;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">CONCAT</span>(first_name, <span class="s">&#x27; &#x27;</span>, last_name) <span class="k">AS</span> full_name
+<span class="k">FROM</span> customers;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="01-select-basics/02-expressions-and-aliases#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Margin per product</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return each product's <code>product_name</code>, <code>unit_price</code>, <code>unit_cost</code> and a column <code>margin</code> equal to <code>unit_price</code> minus
+<code>unit_cost</code>, rounded to 2 decimals (one row per product).</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Margin per product</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, unit_price, unit_cost
+<span class="k">FROM</span> products;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT product_name, unit_price, unit_cost
+FROM products;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Write the subtraction in the SELECT list, wrap it in <code>ROUND(..., 2)</code> and add <code>AS margin</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> product_name,
+       unit_price,
+       unit_cost,
+       <span class="f">ROUND</span>(unit_price - unit_cost, <span class="m">2</span>) <span class="k">AS</span> margin
+<span class="k">FROM</span> products;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Calculated columns run once per row. <code>ROUND(x, 2)</code> keeps two decimal places, which is how money is usually shown.</p></details><template class="sol-src">SELECT product_name,
+       unit_price,
+       unit_cost,
+       ROUND(unit_price - unit_cost, 2) AS margin
+FROM products;</template></section>
+<section class="ex" id="ex-2" data-ex="01-select-basics/02-expressions-and-aliases#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Monthly pay sheet</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per employee with <code>employee_id</code>, a column <code>full_name</code> made of <code>first_name</code>, a space and <code>last_name</code>
+(for example <code>Meera Kulkarni</code>), and a column <code>monthly_salary</code> equal to <code>salary</code> divided by 12, rounded to 2 decimals.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Monthly pay sheet</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join the names with <code>first_name || ' ' || last_name</code>. For the salary, use <code>ROUND(salary / 12, 2)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> employee_id,
+       first_name || <span class="s">&#x27; &#x27;</span> || last_name <span class="k">AS</span> full_name,
+       <span class="f">ROUND</span>(salary / <span class="m">12</span>, <span class="m">2</span>) <span class="k">AS</span> monthly_salary
+<span class="k">FROM</span> employees;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>salary</code> is stored as <code>REAL</code>, so dividing by 12 keeps the fraction. The <code>' '</code> literal puts a space between the names.</p></details><template class="sol-src">SELECT employee_id,
+       first_name || &#x27; &#x27; || last_name AS full_name,
+       ROUND(salary / 12, 2) AS monthly_salary
+FROM employees;</template></section>
+<section class="ex" id="ex-3" data-ex="01-select-basics/02-expressions-and-aliases#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Rating as a percentage of the top score</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per employee with <code>employee_id</code>, <code>performance_rating</code> and a column <code>rating_pct</code> equal to the rating as
+a percentage of the maximum score of 5 (a rating of 4 gives 80). Employees without a rating should show <code>NULL</code> in
+<code>rating_pct</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Rating as a percentage of the top score</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id,
+       performance_rating,
+       performance_rating / <span class="m">5</span> * <span class="m">100</span> <span class="k">AS</span> rating_pct
+<span class="k">FROM</span> employees;
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT employee_id,
+       performance_rating,
+       performance_rating / 5 * 100 AS rating_pct
+FROM employees;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>performance_rating</code> is an integer. Put a decimal number into the calculation, such as <code>* 100.0</code>, before dividing by 5.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> employee_id,
+       performance_rating,
+       performance_rating * <span class="m">100.0</span> / <span class="m">5</span> <span class="k">AS</span> rating_pct
+<span class="k">FROM</span> employees;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>In the starter, <code>4 / 5</code> is integer division and returns 0. Multiplying by <code>100.0</code> first makes the expression a
+decimal, so 4 becomes 80.0. <code>NULL</code> ratings stay <code>NULL</code> automatically.</p></details><template class="sol-src">SELECT employee_id,
+       performance_rating,
+       performance_rating * 100.0 / 5 AS rating_pct
+FROM employees;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="01-select-basics/02-expressions-and-aliases#c1" data-a="2"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>In SQLite, what does <code>SELECT 3 / 4 * 100;</code> return?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>75</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>75.0</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>0</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>0.75</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>3 / 4</code> is integer division, which gives 0, and 0 times 100 is 0. Write <code>3 * 100.0 / 4</code> to get 75.0.</p></div></div>
+<div class="chk" data-chk="01-select-basics/02-expressions-and-aliases#c2" data-a="2"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>A customer has <code>city = 'Dubai'</code> and <code>state</code> is NULL. What does <code>city || ', ' || state</code> return for them?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>Dubai,</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>Dubai</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>NULL</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>An error</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Any <code>||</code> involving NULL returns NULL. SQLite's <code>concat()</code> or <code>COALESCE</code> (module 3) avoids losing the city.</p></div></div>
+<div class="chk" data-chk="01-select-basics/02-expressions-and-aliases#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Which expression correctly calculates line revenue?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span><code>quantity * unit_price * 1 - discount</code></span></label><label class="opt"><input type="radio" name="chk3" value="1"><span><code>quantity * unit_price * (1 - discount)</code></span></label><label class="opt"><input type="radio" name="chk3" value="2"><span><code>quantity * (unit_price * 1) - discount</code></span></label><label class="opt"><input type="radio" name="chk3" value="3"><span><code>(quantity * unit_price) - (1 - discount)</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Multiplication runs before subtraction, so without parentheses the discount fraction is subtracted from the total. The parentheses apply the discount as a percentage of the line value.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Any SELECT item can be an expression; name it with <code>AS</code> in lowercase_with_underscores.</li>
+<li>Use parentheses whenever you mix <code>+</code>/<code>-</code> with <code>*</code>/<code>/</code>.</li>
+<li>Integer divided by integer drops the fraction in SQLite, PostgreSQL and SQL Server: multiply by <code>1.0</code> first.</li>
+<li><code>NULL</code> in arithmetic or <code>||</code> gives <code>NULL</code>; join text with <code>||</code> (SQLite, PostgreSQL) or <code>CONCAT()</code> (MySQL, SQL Server).</li>
+</ul><div class="lesson-done" data-lesson="01-select-basics/02-expressions-and-aliases" data-review="You can calculate new columns in SELECT and name them with AS; multiply by 1.0 before dividing integers, and remember that NULL in any part of || or arithmetic gives NULL."><p class="ld-review"><strong>Key idea:</strong> You can calculate new columns in SELECT and name them with AS; multiply by 1.0 before dividing integers, and remember that NULL in any part of || or arithmetic gives NULL.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/01-select-basics/01-select-from.html"><span>Previous</span>SELECT and FROM</a><a class="pg-next" href="../../course/01-select-basics/03-distinct.html"><span>Next</span>Unique values with DISTINCT</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

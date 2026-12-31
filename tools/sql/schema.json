@@ -1,0 +1,760 @@
+[
+ {
+  "name": "products",
+  "description": "Product catalogue with list price and cost.",
+  "rows": 46,
+  "ddl": "CREATE TABLE products (\n  product_id   INTEGER PRIMARY KEY,\n  product_name TEXT NOT NULL,\n  category     TEXT NOT NULL,\n  subcategory  TEXT NOT NULL,\n  brand        TEXT,            -- NULL for unbranded items\n  unit_price   REAL NOT NULL,   -- current list price, INR\n  unit_cost    REAL NOT NULL,   -- INR\n  launch_date  TEXT NOT NULL,\n  is_active    INTEGER NOT NULL -- 1 = still sold, 0 = discontinued\n)",
+  "columns": [
+   {
+    "name": "product_id",
+    "type": "INTEGER",
+    "notnull": false,
+    "pk": true
+   },
+   {
+    "name": "product_name",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "category",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "subcategory",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "brand",
+    "type": "TEXT",
+    "notnull": false,
+    "pk": false
+   },
+   {
+    "name": "unit_price",
+    "type": "REAL",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "unit_cost",
+    "type": "REAL",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "launch_date",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "is_active",
+    "type": "INTEGER",
+    "notnull": true,
+    "pk": false
+   }
+  ]
+ },
+ {
+  "name": "customers",
+  "description": "Brightcart customers (B2C and B2B).",
+  "rows": 600,
+  "ddl": "CREATE TABLE customers (\n  customer_id INTEGER PRIMARY KEY,\n  first_name  TEXT NOT NULL,\n  last_name   TEXT NOT NULL,\n  email       TEXT,             -- NULL when not provided\n  phone       TEXT,\n  city        TEXT NOT NULL,\n  state       TEXT,             -- NULL outside India\n  country     TEXT NOT NULL,\n  signup_date TEXT NOT NULL,\n  segment     TEXT NOT NULL,    -- Consumer / Small Business / Corporate\n  referred_by INTEGER REFERENCES customers(customer_id)  -- self-reference, NULL if organic\n)",
+  "columns": [
+   {
+    "name": "customer_id",
+    "type": "INTEGER",
+    "notnull": false,
+    "pk": true
+   },
+   {
+    "name": "first_name",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "last_name",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "email",
+    "type": "TEXT",
+    "notnull": false,
+    "pk": false
+   },
+   {
+    "name": "phone",
+    "type": "TEXT",
+    "notnull": false,
+    "pk": false
+   },
+   {
+    "name": "city",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "state",
+    "type": "TEXT",
+    "notnull": false,
+    "pk": false
+   },
+   {
+    "name": "country",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "signup_date",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "segment",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "referred_by",
+    "type": "INTEGER",
+    "notnull": false,
+    "pk": false
+   }
+  ]
+ },
+ {
+  "name": "departments",
+  "description": "Departments with annual people budget.",
+  "rows": 9,
+  "ddl": "CREATE TABLE departments (\n  department_id   INTEGER PRIMARY KEY,\n  department_name TEXT NOT NULL UNIQUE,\n  annual_budget   REAL NOT NULL,   -- INR\n  location        TEXT NOT NULL\n)",
+  "columns": [
+   {
+    "name": "department_id",
+    "type": "INTEGER",
+    "notnull": false,
+    "pk": true
+   },
+   {
+    "name": "department_name",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "annual_budget",
+    "type": "REAL",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "location",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   }
+  ]
+ },
+ {
+  "name": "employees",
+  "description": "Brightcart staff, past and present.",
+  "rows": 220,
+  "ddl": "CREATE TABLE employees (\n  employee_id        INTEGER PRIMARY KEY,\n  first_name         TEXT NOT NULL,\n  last_name          TEXT NOT NULL,\n  email              TEXT NOT NULL UNIQUE,\n  department_id      INTEGER NOT NULL REFERENCES departments(department_id),\n  job_title          TEXT NOT NULL,\n  manager_id         INTEGER REFERENCES employees(employee_id),  -- NULL for the CEO\n  hire_date          TEXT NOT NULL,\n  termination_date   TEXT,            -- NULL = still employed\n  salary             REAL NOT NULL,   -- current annual salary, INR\n  gender             TEXT,            -- 'F', 'M' or NULL (not disclosed)\n  location           TEXT NOT NULL,\n  performance_rating INTEGER          -- 1..5, NULL if hired too recently\n)",
+  "columns": [
+   {
+    "name": "employee_id",
+    "type": "INTEGER",
+    "notnull": false,
+    "pk": true
+   },
+   {
+    "name": "first_name",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "last_name",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "email",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "department_id",
+    "type": "INTEGER",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "job_title",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "manager_id",
+    "type": "INTEGER",
+    "notnull": false,
+    "pk": false
+   },
+   {
+    "name": "hire_date",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "termination_date",
+    "type": "TEXT",
+    "notnull": false,
+    "pk": false
+   },
+   {
+    "name": "salary",
+    "type": "REAL",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "gender",
+    "type": "TEXT",
+    "notnull": false,
+    "pk": false
+   },
+   {
+    "name": "location",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "performance_rating",
+    "type": "INTEGER",
+    "notnull": false,
+    "pk": false
+   }
+  ]
+ },
+ {
+  "name": "salary_history",
+  "description": "One row per salary change (hire, then each April revision).",
+  "rows": 787,
+  "ddl": "CREATE TABLE salary_history (\n  employee_id    INTEGER NOT NULL REFERENCES employees(employee_id),\n  effective_date TEXT NOT NULL,\n  salary         REAL NOT NULL,\n  PRIMARY KEY (employee_id, effective_date)\n)",
+  "columns": [
+   {
+    "name": "employee_id",
+    "type": "INTEGER",
+    "notnull": true,
+    "pk": true
+   },
+   {
+    "name": "effective_date",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": true
+   },
+   {
+    "name": "salary",
+    "type": "REAL",
+    "notnull": true,
+    "pk": false
+   }
+  ]
+ },
+ {
+  "name": "stores",
+  "description": "Physical stores. Online orders have store_id NULL.",
+  "rows": 10,
+  "ddl": "CREATE TABLE stores (\n  store_id            INTEGER PRIMARY KEY,\n  store_name          TEXT NOT NULL,\n  city                TEXT NOT NULL,\n  region              TEXT NOT NULL,\n  opened_date         TEXT NOT NULL,\n  manager_employee_id INTEGER REFERENCES employees(employee_id)\n)",
+  "columns": [
+   {
+    "name": "store_id",
+    "type": "INTEGER",
+    "notnull": false,
+    "pk": true
+   },
+   {
+    "name": "store_name",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "city",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "region",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "opened_date",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "manager_employee_id",
+    "type": "INTEGER",
+    "notnull": false,
+    "pk": false
+   }
+  ]
+ },
+ {
+  "name": "orders",
+  "description": "One row per order, 2023-01-01 to 2025-12-31.",
+  "rows": 2957,
+  "ddl": "CREATE TABLE orders (\n  order_id      INTEGER PRIMARY KEY,\n  customer_id   INTEGER NOT NULL REFERENCES customers(customer_id),\n  order_date    TEXT NOT NULL,   -- 'YYYY-MM-DD HH:MM:SS', local time\n  ship_date     TEXT,            -- NULL when cancelled or still processing\n  status        TEXT NOT NULL,   -- Delivered / Shipped / Processing / Cancelled / Returned\n  channel       TEXT NOT NULL,   -- Online / Store / Marketplace\n  store_id      INTEGER REFERENCES stores(store_id),  -- NULL unless channel = 'Store'\n  region        TEXT NOT NULL,   -- customer's region\n  discount_code TEXT\n)",
+  "columns": [
+   {
+    "name": "order_id",
+    "type": "INTEGER",
+    "notnull": false,
+    "pk": true
+   },
+   {
+    "name": "customer_id",
+    "type": "INTEGER",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "order_date",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "ship_date",
+    "type": "TEXT",
+    "notnull": false,
+    "pk": false
+   },
+   {
+    "name": "status",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "channel",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "store_id",
+    "type": "INTEGER",
+    "notnull": false,
+    "pk": false
+   },
+   {
+    "name": "region",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "discount_code",
+    "type": "TEXT",
+    "notnull": false,
+    "pk": false
+   }
+  ]
+ },
+ {
+  "name": "order_items",
+  "description": "Order lines. Line revenue = quantity * unit_price * (1 - discount).",
+  "rows": 5167,
+  "ddl": "CREATE TABLE order_items (\n  order_item_id INTEGER PRIMARY KEY,\n  order_id      INTEGER NOT NULL REFERENCES orders(order_id),\n  product_id    INTEGER NOT NULL REFERENCES products(product_id),\n  quantity      INTEGER NOT NULL CHECK (quantity > 0),\n  unit_price    REAL NOT NULL,    -- price charged per unit before discount, INR\n  discount      REAL NOT NULL DEFAULT 0  -- fraction, 0.10 = 10% off\n)",
+  "columns": [
+   {
+    "name": "order_item_id",
+    "type": "INTEGER",
+    "notnull": false,
+    "pk": true
+   },
+   {
+    "name": "order_id",
+    "type": "INTEGER",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "product_id",
+    "type": "INTEGER",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "quantity",
+    "type": "INTEGER",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "unit_price",
+    "type": "REAL",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "discount",
+    "type": "REAL",
+    "notnull": true,
+    "pk": false
+   }
+  ]
+ },
+ {
+  "name": "returns",
+  "description": "Returned order lines and the refund paid.",
+  "rows": 126,
+  "ddl": "CREATE TABLE returns (\n  return_id     INTEGER PRIMARY KEY,\n  order_item_id INTEGER NOT NULL REFERENCES order_items(order_item_id),\n  return_date   TEXT NOT NULL,\n  reason        TEXT NOT NULL,\n  refund_amount REAL NOT NULL\n)",
+  "columns": [
+   {
+    "name": "return_id",
+    "type": "INTEGER",
+    "notnull": false,
+    "pk": true
+   },
+   {
+    "name": "order_item_id",
+    "type": "INTEGER",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "return_date",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "reason",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "refund_amount",
+    "type": "REAL",
+    "notnull": true,
+    "pk": false
+   }
+  ]
+ },
+ {
+  "name": "web_events",
+  "description": "Website clickstream, 2025-09-01 to 2025-11-30. No session id: you build sessions yourself.",
+  "rows": 7315,
+  "ddl": "CREATE TABLE web_events (\n  event_id     INTEGER PRIMARY KEY,\n  customer_id  INTEGER REFERENCES customers(customer_id),  -- NULL when not logged in\n  anonymous_id TEXT NOT NULL,  -- cookie id, stable per visitor\n  event_time   TEXT NOT NULL,  -- 'YYYY-MM-DD HH:MM:SS'\n  event_type   TEXT NOT NULL,  -- page_view / product_view / add_to_cart / checkout / purchase\n  page         TEXT NOT NULL,\n  product_id   INTEGER REFERENCES products(product_id),\n  device       TEXT NOT NULL,  -- mobile / desktop / tablet\n  utm_source   TEXT            -- NULL = unknown\n)",
+  "columns": [
+   {
+    "name": "event_id",
+    "type": "INTEGER",
+    "notnull": false,
+    "pk": true
+   },
+   {
+    "name": "customer_id",
+    "type": "INTEGER",
+    "notnull": false,
+    "pk": false
+   },
+   {
+    "name": "anonymous_id",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "event_time",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "event_type",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "page",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "product_id",
+    "type": "INTEGER",
+    "notnull": false,
+    "pk": false
+   },
+   {
+    "name": "device",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "utm_source",
+    "type": "TEXT",
+    "notnull": false,
+    "pk": false
+   }
+  ]
+ },
+ {
+  "name": "subscriptions",
+  "description": "Brightcart Plus membership (free delivery). A customer can cancel and re-subscribe.",
+  "rows": 302,
+  "ddl": "CREATE TABLE subscriptions (\n  subscription_id INTEGER PRIMARY KEY,\n  customer_id     INTEGER NOT NULL REFERENCES customers(customer_id),\n  plan            TEXT NOT NULL,   -- Basic / Plus / Family\n  monthly_fee     REAL NOT NULL,\n  start_date      TEXT NOT NULL,\n  end_date        TEXT,            -- NULL while active\n  status          TEXT NOT NULL    -- Active / Cancelled\n)",
+  "columns": [
+   {
+    "name": "subscription_id",
+    "type": "INTEGER",
+    "notnull": false,
+    "pk": true
+   },
+   {
+    "name": "customer_id",
+    "type": "INTEGER",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "plan",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "monthly_fee",
+    "type": "REAL",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "start_date",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "end_date",
+    "type": "TEXT",
+    "notnull": false,
+    "pk": false
+   },
+   {
+    "name": "status",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   }
+  ]
+ },
+ {
+  "name": "app_logins",
+  "description": "One row per customer per day they opened the mobile app (Oct to Dec 2025). Used for streaks and gaps-and-islands.",
+  "rows": 6456,
+  "ddl": "CREATE TABLE app_logins (\n  customer_id INTEGER NOT NULL REFERENCES customers(customer_id),\n  login_date  TEXT NOT NULL,\n  PRIMARY KEY (customer_id, login_date)\n)",
+  "columns": [
+   {
+    "name": "customer_id",
+    "type": "INTEGER",
+    "notnull": true,
+    "pk": true
+   },
+   {
+    "name": "login_date",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": true
+   }
+  ]
+ },
+ {
+  "name": "gl_accounts",
+  "description": "Chart of accounts (general ledger).",
+  "rows": 10,
+  "ddl": "CREATE TABLE gl_accounts (\n  account_id   INTEGER PRIMARY KEY,\n  account_name TEXT NOT NULL,\n  account_type TEXT NOT NULL   -- Revenue / COGS / Expense\n)",
+  "columns": [
+   {
+    "name": "account_id",
+    "type": "INTEGER",
+    "notnull": false,
+    "pk": true
+   },
+   {
+    "name": "account_name",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "account_type",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   }
+  ]
+ },
+ {
+  "name": "gl_transactions",
+  "description": "General-ledger postings for 2024 and 2025.",
+  "rows": 3367,
+  "ddl": "CREATE TABLE gl_transactions (\n  txn_id      INTEGER PRIMARY KEY,\n  txn_date    TEXT NOT NULL,\n  account_id  INTEGER NOT NULL REFERENCES gl_accounts(account_id),\n  cost_center TEXT NOT NULL,   -- HQ / Retail / Online / Warehouse\n  amount      REAL NOT NULL,   -- revenue positive, costs negative (INR)\n  description TEXT NOT NULL\n)",
+  "columns": [
+   {
+    "name": "txn_id",
+    "type": "INTEGER",
+    "notnull": false,
+    "pk": true
+   },
+   {
+    "name": "txn_date",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "account_id",
+    "type": "INTEGER",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "cost_center",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "amount",
+    "type": "REAL",
+    "notnull": true,
+    "pk": false
+   },
+   {
+    "name": "description",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": false
+   }
+  ]
+ },
+ {
+  "name": "budgets",
+  "description": "Monthly budget per account and cost centre.",
+  "rows": 960,
+  "ddl": "CREATE TABLE budgets (\n  budget_month  TEXT NOT NULL,   -- 'YYYY-MM'\n  account_id    INTEGER NOT NULL REFERENCES gl_accounts(account_id),\n  cost_center   TEXT NOT NULL,\n  budget_amount REAL NOT NULL,   -- positive for every account type\n  PRIMARY KEY (budget_month, account_id, cost_center)\n)",
+  "columns": [
+   {
+    "name": "budget_month",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": true
+   },
+   {
+    "name": "account_id",
+    "type": "INTEGER",
+    "notnull": true,
+    "pk": true
+   },
+   {
+    "name": "cost_center",
+    "type": "TEXT",
+    "notnull": true,
+    "pk": true
+   },
+   {
+    "name": "budget_amount",
+    "type": "REAL",
+    "notnull": true,
+    "pk": false
+   }
+  ]
+ },
+ {
+  "name": "raw_leads",
+  "description": "Messy CRM export for the data-cleaning module. Duplicates included on purpose.",
+  "rows": 296,
+  "ddl": "CREATE TABLE raw_leads (\n  lead_id    INTEGER PRIMARY KEY,\n  full_name  TEXT,   -- inconsistent case and stray spaces\n  email      TEXT,   -- mixed case, some NULL\n  phone      TEXT,   -- many formats, some empty strings\n  city       TEXT,   -- spelling variants (Bangalore/Bengaluru, Bombay/Mumbai)\n  created_at TEXT,   -- FOUR different date formats, stored as text\n  source     TEXT,   -- inconsistent labels\n  deal_value TEXT    -- '25000', '\u20b925,000', '25k', 'N/A', '' or NULL\n)",
+  "columns": [
+   {
+    "name": "lead_id",
+    "type": "INTEGER",
+    "notnull": false,
+    "pk": true
+   },
+   {
+    "name": "full_name",
+    "type": "TEXT",
+    "notnull": false,
+    "pk": false
+   },
+   {
+    "name": "email",
+    "type": "TEXT",
+    "notnull": false,
+    "pk": false
+   },
+   {
+    "name": "phone",
+    "type": "TEXT",
+    "notnull": false,
+    "pk": false
+   },
+   {
+    "name": "city",
+    "type": "TEXT",
+    "notnull": false,
+    "pk": false
+   },
+   {
+    "name": "created_at",
+    "type": "TEXT",
+    "notnull": false,
+    "pk": false
+   },
+   {
+    "name": "source",
+    "type": "TEXT",
+    "notnull": false,
+    "pk": false
+   },
+   {
+    "name": "deal_value",
+    "type": "TEXT",
+    "notnull": false,
+    "pk": false
+   }
+  ]
+ }
+]

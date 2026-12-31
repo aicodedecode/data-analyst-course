@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subqueries in FROM and IN | SQL for Data Analysts</title>
+<meta name="description" content="Subqueries in FROM and IN: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Metrics like &quot;average order value&quot; or &quot;customers by number of orders&quot; need two levels of aggregation, and filters like &quot;customers who bought Books&quot; need a list computed on the fly; de">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/06-subqueries-ctes/02-subqueries-in-from-and-in.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Subqueries in FROM and IN | SQL for Data Analysts">
+<meta property="og:description" content="Subqueries in FROM and IN: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Metrics like &quot;average order value&quot; or &quot;customers by number of orders&quot; need two levels of aggregation, and filters like &quot;customers who bought Books&quot; need a list computed on the fly; de">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/06-subqueries-ctes/02-subqueries-in-from-and-in.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/06-subqueries-ctes/index.html">06 Subqueries and CTEs</a></li><li aria-current="page">Subqueries in FROM and IN</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 06</span><span class="ln-title">Subqueries and CTEs</span></summary><ol><li><a href="../../course/06-subqueries-ctes/01-scalar-subqueries.html" data-lesson="06-subqueries-ctes/01-scalar-subqueries"><span class="ls-n">1</span><span class="ls-t">Scalar subqueries</span></a></li><li><a href="../../course/06-subqueries-ctes/02-subqueries-in-from-and-in.html" aria-current="page" data-lesson="06-subqueries-ctes/02-subqueries-in-from-and-in"><span class="ls-n">2</span><span class="ls-t">Subqueries in FROM and IN</span></a></li><li><a href="../../course/06-subqueries-ctes/03-correlated-subqueries.html" data-lesson="06-subqueries-ctes/03-correlated-subqueries"><span class="ls-n">3</span><span class="ls-t">Correlated subqueries</span></a></li><li><a href="../../course/06-subqueries-ctes/04-ctes.html" data-lesson="06-subqueries-ctes/04-ctes"><span class="ls-n">4</span><span class="ls-t">Common table expressions (WITH)</span></a></li><li><a href="../../course/06-subqueries-ctes/05-recursive-ctes.html" data-lesson="06-subqueries-ctes/05-recursive-ctes"><span class="ls-n">5</span><span class="ls-t">Recursive CTEs</span></a></li><li><a href="../../course/06-subqueries-ctes/quiz.html" class="ls-quiz" data-quiz="06-subqueries-ctes"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="06-subqueries-ctes/02-subqueries-in-from-and-in"><header class="lesson-head"><p class="kicker">Module 06 · Lesson 2 of 5 · 35 min</p><h1>Subqueries in FROM and IN</h1><p class="job"><span class="job-label">On the job</span> Metrics like "average order value" or "customers by number of orders" need two levels of aggregation, and filters like "customers who bought Books" need a list computed on the fly; derived tables and IN subqueries handle both.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Use a subquery in FROM (a derived table) to aggregate in two steps</li><li>Name derived tables and their computed columns, and know which databases require the alias</li><li>Filter with IN and a subquery that returns a list, including multi-column IN</li><li>Choose the right grain before averaging</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Finance asks: "What is our average order value?" Revenue is stored per order <strong>line</strong>, not per order, so
+<code>AVG(quantity * unit_price * (1 - discount))</code> would give the average line (about 3,647 for non-cancelled orders),
+which is not what they asked for. You first need one row per order with its total, and then the average of those totals. That is two
+aggregations stacked on top of each other, and a subquery in <code>FROM</code> lets you write exactly that.</p>
+<h2 id="a-subquery-in-from-is-a-table-you-build">A subquery in FROM is a table you build</h2>
+<p>Any <code>SELECT</code> returns a table. Put it in parentheses in the <code>FROM</code> clause, give it a name, and the outer query can
+read it like any other table. This is called a <strong>derived table</strong> (some tools say "inline view").</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Step 1 on its own: one row per order with its value</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Step 1 on its own: one row per order with its value</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> o.order_id,
+       <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> order_value
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> o.order_id
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT o.order_id,
+       SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS order_value
+FROM orders o
+JOIN order_items oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY o.order_id
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Now wrap it and aggregate again:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Average order value, in two steps</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Average order value, in two steps</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">ROUND</span>(<span class="f">AVG</span>(order_value), <span class="m">2</span>) <span class="k">AS</span> avg_order_value,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> (
+  <span class="k">SELECT</span> o.order_id,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> order_value
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.order_id
+) <span class="k">AS</span> order_totals;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT ROUND(AVG(order_value), 2) AS avg_order_value,
+       COUNT(*) AS orders
+FROM (
+  SELECT o.order_id,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS order_value
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.order_id
+) AS order_totals;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The average order value is 6,382.76 across 2,746 non-cancelled orders. The inner query runs first and produces one
+row per order; the outer query sees only <code>order_totals</code>, with its two columns <code>order_id</code> and <code>order_value</code>.</p>
+<p>Two naming rules make derived tables work:</p>
+<ul>
+<li><strong>The derived table gets an alias</strong> (<code>order_totals</code>). The outer query uses it to qualify columns, and several
+  databases refuse a derived table without one.</li>
+<li><strong>Computed columns get aliases</strong> (<code>order_value</code>). Without one, the outer query would have to refer to a column
+  named something like <code>SUM(oi.quantity * ...)</code>, and different databases name it differently.</li>
+</ul>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Is the derived-table alias required?</span></p><p>MySQL ("Every derived table must have its own alias") and SQL Server require it. PostgreSQL required it until
+version 16, which made it optional. SQLite and Oracle accept a derived table without an alias. Always write one:
+it is portable and makes the outer query readable. Oracle does not accept <code>AS</code> before the alias.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">AVG</span>(order_value)
+<span class="k">FROM</span> (<span class="k">SELECT</span> order_id, <span class="f">SUM</span>(quantity * unit_price * (<span class="m">1</span> - discount)) <span class="k">AS</span> order_value
+      <span class="k">FROM</span> order_items
+      <span class="k">GROUP</span> <span class="k">BY</span> order_id) <span class="k">AS</span> order_totals;   <span class="c">-- MySQL errors without &quot;AS order_totals&quot;</span></code></pre></figure>
+<h2 id="grouping-a-derived-table">Grouping a derived table</h2>
+<p>The outer query can group too. Average order value by channel:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Average order value by channel</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Average order value by channel</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> channel,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(order_value), <span class="m">2</span>) <span class="k">AS</span> avg_order_value
+<span class="k">FROM</span> (
+  <span class="k">SELECT</span> o.order_id,
+         o.channel,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> order_value
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.order_id, o.channel
+) <span class="k">AS</span> t
+<span class="k">GROUP</span> <span class="k">BY</span> channel
+<span class="k">ORDER</span> <span class="k">BY</span> avg_order_value <span class="k">DESC</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">SELECT channel,
+       COUNT(*) AS orders,
+       ROUND(AVG(order_value), 2) AS avg_order_value
+FROM (
+  SELECT o.order_id,
+         o.channel,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS order_value
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.order_id, o.channel
+) AS t
+GROUP BY channel
+ORDER BY avg_order_value DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Any column the outer query needs (<code>channel</code>) must be passed through the inner <code>SELECT</code>. <code>o.channel</code> is in the
+inner <code>GROUP BY</code> as well; since each order has one channel, it does not split any order.</p>
+<h3 id="a-distribution-customers-by-number-of-orders">A distribution: customers by number of orders</h3>
+<p>"How many customers ordered once, twice, three times?" First count orders per customer, then count customers per
+order count:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">How many customers placed 1, 2, 3 ... orders</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: How many customers placed 1, 2, 3 ... orders</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> orders_placed,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> customers
+<span class="k">FROM</span> (
+  <span class="k">SELECT</span> customer_id, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders_placed
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+) <span class="k">AS</span> per_customer
+<span class="k">GROUP</span> <span class="k">BY</span> orders_placed
+<span class="k">ORDER</span> <span class="k">BY</span> orders_placed
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">SELECT orders_placed,
+       COUNT(*) AS customers
+FROM (
+  SELECT customer_id, COUNT(*) AS orders_placed
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY customer_id
+) AS per_customer
+GROUP BY orders_placed
+ORDER BY orders_placed
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>118 customers bought once and 107 twice. Customers with zero orders are not here, because the inner query only
+sees customers who have orders; joining the summary to <code>customers</code> with a <code>LEFT JOIN</code> would add them.</p>
+<h2 id="joining-a-derived-table">Joining a derived table</h2>
+<p>A derived table can be joined like any table. This is the standard fix for fan-out from
+<a href="../05-joins/07-join-pitfalls.html">Join pitfalls</a>: aggregate first, then join the small summary.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Each customer with lifetime revenue and order count</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Each customer with lifetime revenue and order count</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> c.customer_id,
+       c.first_name,
+       c.segment,
+       s.orders,
+       <span class="f">ROUND</span>(s.revenue, <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> customers c
+<span class="k">JOIN</span> (
+  <span class="k">SELECT</span> o.customer_id,
+         <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id) <span class="k">AS</span> orders,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.customer_id
+) <span class="k">AS</span> s <span class="k">ON</span> s.customer_id = c.customer_id
+<span class="k">ORDER</span> <span class="k">BY</span> s.revenue <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">SELECT c.customer_id,
+       c.first_name,
+       c.segment,
+       s.orders,
+       ROUND(s.revenue, 2) AS revenue
+FROM customers c
+JOIN (
+  SELECT o.customer_id,
+         COUNT(DISTINCT o.order_id) AS orders,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.customer_id
+) AS s ON s.customer_id = c.customer_id
+ORDER BY s.revenue DESC
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>s</code> has one row per customer, so the join to <code>customers</code> is one-to-one. Inside, <code>COUNT(DISTINCT o.order_id)</code> is
+needed because the inner rows are order lines.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Averaging at the wrong grain</span></p><p><code>AVG(line_revenue)</code> is the average order <strong>line</strong>, not the average order. Before you average, ask what one row
+represents and what the stakeholder means by "average X". If the grain is wrong, build the right one in a derived
+table first.</p></aside>
+<h2 id="in-with-a-subquery-filter-by-a-computed-list">IN with a subquery: filter by a computed list</h2>
+<p><code>IN (subquery)</code> keeps rows whose value appears in the list the subquery returns. The subquery must return
+<strong>one column</strong>, and it may return any number of rows.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Customers who have bought at least one book</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Customers who have bought at least one book</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id,
+       first_name,
+       last_name
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> customer_id <span class="k">IN</span> (
+  <span class="k">SELECT</span> o.customer_id
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id   = o.order_id
+  <span class="k">JOIN</span> products    p  <span class="k">ON</span> p.product_id  = oi.product_id
+  <span class="k">WHERE</span> p.category = <span class="s">&#x27;Books&#x27;</span>
+)
+<span class="k">ORDER</span> <span class="k">BY</span> customer_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14">SELECT customer_id,
+       first_name,
+       last_name
+FROM customers
+WHERE customer_id IN (
+  SELECT o.customer_id
+  FROM orders o
+  JOIN order_items oi ON oi.order_id   = o.order_id
+  JOIN products    p  ON p.product_id  = oi.product_id
+  WHERE p.category = &#x27;Books&#x27;
+)
+ORDER BY customer_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>318 customers. The subquery returns a customer id for every Books line, with many repeats, but <code>IN</code> only asks
+"is this value in the list", so each customer appears once. This is a semi join, as in
+<a href="../05-joins/05-semi-and-anti-joins.html">Semi joins and anti joins</a>. For the negative version, prefer <code>NOT EXISTS</code>:
+<code>NOT IN</code> returns nothing if the list contains a NULL.</p>
+<h3 id="multi-column-in">Multi-column IN</h3>
+<p>SQLite, PostgreSQL, MySQL and Oracle let you compare several columns at once with a row value. A classic use is
+"the latest row per key": each employee's most recent salary record.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Each employee&#x27;s latest salary record</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Each employee&#x27;s latest salary record</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, effective_date, salary
+<span class="k">FROM</span> salary_history
+<span class="k">WHERE</span> (employee_id, effective_date) <span class="k">IN</span> (
+  <span class="k">SELECT</span> employee_id, <span class="f">MAX</span>(effective_date)
+  <span class="k">FROM</span> salary_history
+  <span class="k">GROUP</span> <span class="k">BY</span> employee_id
+)
+<span class="k">ORDER</span> <span class="k">BY</span> employee_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT employee_id, effective_date, salary
+FROM salary_history
+WHERE (employee_id, effective_date) IN (
+  SELECT employee_id, MAX(effective_date)
+  FROM salary_history
+  GROUP BY employee_id
+)
+ORDER BY employee_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The subquery returns one <code>(employee_id, latest date)</code> pair per employee, and the outer query keeps the matching
+rows: 220 rows, one per employee.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Row-value IN in SQL Server</span></p><p>SQL Server does not support <code>(a, b) IN (SELECT ...)</code>. Use a join to the derived table instead, which works
+everywhere:</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> h.employee_id, h.effective_date, h.salary
+<span class="k">FROM</span> salary_history <span class="k">AS</span> h
+<span class="k">JOIN</span> (<span class="k">SELECT</span> employee_id, <span class="f">MAX</span>(effective_date) <span class="k">AS</span> latest
+      <span class="k">FROM</span> salary_history
+      <span class="k">GROUP</span> <span class="k">BY</span> employee_id) <span class="k">AS</span> m
+  <span class="k">ON</span> m.employee_id = h.employee_id
+ <span class="k">AND</span> m.latest      = h.effective_date;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="06-subqueries-ctes/02-subqueries-in-from-and-in#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Book buyers</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>customer_id</code>, <code>first_name</code> and <code>last_name</code> of every customer who has at least one order line for a
+product in the <strong>Books</strong> category (any order status). One row per customer.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Book buyers</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id, first_name, last_name
+<span class="k">FROM</span> customers
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT customer_id, first_name, last_name
+FROM customers</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>WHERE customer_id IN (SELECT o.customer_id FROM orders o JOIN order_items oi ... JOIN products p ... WHERE p.category = 'Books')</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> customer_id, first_name, last_name
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> customer_id <span class="k">IN</span> (
+  <span class="k">SELECT</span> o.customer_id
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id  = o.order_id
+  <span class="k">JOIN</span> products    p  <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> p.category = <span class="s">&#x27;Books&#x27;</span>
+);</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>IN</code> ignores repeats in the list, so each customer appears once even if they bought many books. Joining customers
+directly to the order lines would repeat them.</p></details><template class="sol-src">SELECT customer_id, first_name, last_name
+FROM customers
+WHERE customer_id IN (
+  SELECT o.customer_id
+  FROM orders o
+  JOIN order_items oi ON oi.order_id  = o.order_id
+  JOIN products    p  ON p.product_id = oi.product_id
+  WHERE p.category = &#x27;Books&#x27;
+);</template></section>
+<section class="ex" id="ex-2" data-ex="06-subqueries-ctes/02-subqueries-in-from-and-in#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Average order value by channel</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For <strong>non-cancelled</strong> orders, return each <code>channel</code> with <code>avg_order_value</code>: the average of each order's total line
+revenue (<code>quantity * unit_price * (1 - discount)</code> summed per order), rounded to 2 decimals. One row per channel,
+highest average first.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Average order value by channel</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> o.channel,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> avg_order_value
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> o.channel
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT o.channel,
+       ROUND(AVG(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS avg_order_value
+FROM orders o
+JOIN order_items oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY o.channel</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Inner query: one row per order with <code>channel</code> and <code>SUM(...) AS order_value</code>. Outer query: <code>AVG(order_value)</code> grouped
+by channel.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> channel,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(order_value), <span class="m">2</span>) <span class="k">AS</span> avg_order_value
+<span class="k">FROM</span> (
+  <span class="k">SELECT</span> o.order_id,
+         o.channel,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> order_value
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.order_id, o.channel
+) <span class="k">AS</span> t
+<span class="k">GROUP</span> <span class="k">BY</span> channel
+<span class="k">ORDER</span> <span class="k">BY</span> avg_order_value <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The starter averages lines, which understates order value because many orders have several lines. The derived
+table moves the data to one row per order before averaging.</p></details><template class="sol-src">SELECT channel,
+       ROUND(AVG(order_value), 2) AS avg_order_value
+FROM (
+  SELECT o.order_id,
+         o.channel,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS order_value
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.order_id, o.channel
+) AS t
+GROUP BY channel
+ORDER BY avg_order_value DESC;</template></section>
+<section class="ex" id="ex-3" data-ex="06-subqueries-ctes/02-subqueries-in-from-and-in#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Repeat-purchase distribution</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Count how many customers placed each number of <strong>non-cancelled</strong> orders. Return <code>orders_placed</code> and <code>customers</code>,
+one row per distinct order count (customers with no orders are not included), sorted by <code>orders_placed</code> ascending.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Repeat-purchase distribution</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Inner query: <code>customer_id, COUNT(*) AS orders_placed ... GROUP BY customer_id</code>. Outer query: group by
+<code>orders_placed</code> and count rows.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> orders_placed,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> customers
+<span class="k">FROM</span> (
+  <span class="k">SELECT</span> customer_id, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders_placed
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+) <span class="k">AS</span> per_customer
+<span class="k">GROUP</span> <span class="k">BY</span> orders_placed
+<span class="k">ORDER</span> <span class="k">BY</span> orders_placed;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Two levels of GROUP BY: first per customer, then per order count. A single query cannot group by the result of its
+own aggregate, so the derived table is required.</p></details><template class="sol-src">SELECT orders_placed,
+       COUNT(*) AS customers
+FROM (
+  SELECT customer_id, COUNT(*) AS orders_placed
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY customer_id
+) AS per_customer
+GROUP BY orders_placed
+ORDER BY orders_placed;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="06-subqueries-ctes/02-subqueries-in-from-and-in#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Why does <code>SELECT AVG(quantity * unit_price * (1 - discount)) FROM order_items</code> not give the average order value?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>AVG ignores discounts</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>Each row is an order line, so it averages lines; orders with several lines are split into smaller values</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>It includes NULL prices</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>AVG cannot be used on expressions</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Average order value needs one row per order. Sum lines per order in a derived table, then average those totals.</p></div></div>
+<div class="chk" data-chk="06-subqueries-ctes/02-subqueries-in-from-and-in#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Which query runs in MySQL?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>SELECT AVG(n) FROM (SELECT customer_id, COUNT(*) AS n FROM orders GROUP BY customer_id);</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>SELECT AVG(n) FROM (SELECT customer_id, COUNT(*) AS n FROM orders GROUP BY customer_id) AS t;</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>SELECT AVG(COUNT(*)) FROM orders GROUP BY customer_id;</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span><code>SELECT AVG(n) FROM orders GROUP BY customer_id HAVING n = COUNT(*);</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">MySQL requires every derived table to have an alias. Nesting <code>AVG(COUNT(*))</code> is not allowed in standard SQL; the two aggregations need two query levels.</p></div></div>
+<div class="chk" data-chk="06-subqueries-ctes/02-subqueries-in-from-and-in#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>What must the subquery in <code>WHERE customer_id IN (subquery)</code> return?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>Exactly one row</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>One column, with any number of rows</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>The same number of rows as the outer table</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>A column named <code>customer_id</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">IN compares one value against a list, so the subquery returns a single column. The column name does not matter, and repeated values in it are harmless.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>A subquery in <code>FROM</code> is a derived table: build a result in one step, then query it in the next.</li>
+<li>Alias every derived table and every computed column inside it.</li>
+<li>Two-level metrics (average order value, customers per order count) need a derived table at the right grain.</li>
+<li><code>IN (subquery)</code> filters by a computed one-column list; prefer <code>NOT EXISTS</code> over <code>NOT IN</code>.</li>
+<li>Row-value <code>(a, b) IN (...)</code> works in SQLite, PostgreSQL, MySQL and Oracle, not SQL Server.</li>
+</ul><div class="lesson-done" data-lesson="06-subqueries-ctes/02-subqueries-in-from-and-in" data-review="A subquery in FROM is a temporary table you build, aggregate or filter in steps; give it an alias, and use IN (subquery) to filter by a list the database computes."><p class="ld-review"><strong>Key idea:</strong> A subquery in FROM is a temporary table you build, aggregate or filter in steps; give it an alias, and use IN (subquery) to filter by a list the database computes.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/06-subqueries-ctes/01-scalar-subqueries.html"><span>Previous</span>Scalar subqueries</a><a class="pg-next" href="../../course/06-subqueries-ctes/03-correlated-subqueries.html"><span>Next</span>Correlated subqueries</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

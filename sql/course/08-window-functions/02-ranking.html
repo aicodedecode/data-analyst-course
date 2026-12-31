@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROW_NUMBER, RANK, DENSE_RANK and NTILE | SQL for Data Analysts</title>
+<meta name="description" content="ROW_NUMBER, RANK, DENSE_RANK and NTILE: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Requests such as top 3 products per category, each customer&#x27;s latest order, or spend quartiles arrive every week, and each one is a ranking function plus a filter.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/08-window-functions/02-ranking.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ROW_NUMBER, RANK, DENSE_RANK and NTILE | SQL for Data Analysts">
+<meta property="og:description" content="ROW_NUMBER, RANK, DENSE_RANK and NTILE: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Requests such as top 3 products per category, each customer&#x27;s latest order, or spend quartiles arrive every week, and each one is a ranking function plus a filter.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/08-window-functions/02-ranking.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/08-window-functions/index.html">08 Window functions</a></li><li aria-current="page">ROW_NUMBER, RANK, DENSE_RANK and NTILE</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 08</span><span class="ln-title">Window functions</span></summary><ol><li><a href="../../course/08-window-functions/01-over-and-partition.html" data-lesson="08-window-functions/01-over-and-partition"><span class="ls-n">1</span><span class="ls-t">OVER and PARTITION BY</span></a></li><li><a href="../../course/08-window-functions/02-ranking.html" aria-current="page" data-lesson="08-window-functions/02-ranking"><span class="ls-n">2</span><span class="ls-t">ROW_NUMBER, RANK, DENSE_RANK and NTILE</span></a></li><li><a href="../../course/08-window-functions/03-running-totals-and-frames.html" data-lesson="08-window-functions/03-running-totals-and-frames"><span class="ls-n">3</span><span class="ls-t">Running totals and window frames</span></a></li><li><a href="../../course/08-window-functions/04-lag-lead.html" data-lesson="08-window-functions/04-lag-lead"><span class="ls-n">4</span><span class="ls-t">LAG and LEAD</span></a></li><li><a href="../../course/08-window-functions/05-moving-averages.html" data-lesson="08-window-functions/05-moving-averages"><span class="ls-n">5</span><span class="ls-t">Moving averages and rolling windows</span></a></li><li><a href="../../course/08-window-functions/06-distribution-functions.html" data-lesson="08-window-functions/06-distribution-functions"><span class="ls-n">6</span><span class="ls-t">Percentiles, FIRST_VALUE and distributions</span></a></li><li><a href="../../course/08-window-functions/quiz.html" class="ls-quiz" data-quiz="08-window-functions"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="08-window-functions/02-ranking"><header class="lesson-head"><p class="kicker">Module 08 · Lesson 2 of 6 · 35 min</p><h1>ROW_NUMBER, RANK, DENSE_RANK and NTILE</h1><p class="job"><span class="job-label">On the job</span> Requests such as top 3 products per category, each customer's latest order, or spend quartiles arrive every week, and each one is a ranking function plus a filter.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Choose between ROW_NUMBER, RANK and DENSE_RANK based on how ties should be numbered</li><li>Return the top N rows per group by filtering a ranked subquery or CTE</li><li>Make ROW_NUMBER deterministic with a tie-breaker</li><li>Split rows into equal-sized buckets with NTILE and explain how it handles remainders</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The merchandising team wants "the three best-selling products in each category for 2025". <code>ORDER BY revenue DESC
+LIMIT 3</code> gives the top three overall, not per category. You need to number the products inside each category and
+keep numbers 1 to 3. Ranking functions do the numbering.</p>
+<h2 id="three-ways-to-number-rows">Three ways to number rows</h2>
+<p>Ranking functions take no argument; what matters is the <code>ORDER BY</code> inside <code>OVER</code>, which decides who comes first.
+They differ only in how they treat <strong>ties</strong> (rows with the same sort value). Grocery has three products priced at
+₹179, which makes the difference visible:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">ROW_NUMBER, RANK and DENSE_RANK on the same ordering</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: ROW_NUMBER, RANK and DENSE_RANK on the same ordering</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, unit_price,
+       <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>) <span class="k">AS</span> row_num,
+       <span class="f">RANK</span>()       <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>) <span class="k">AS</span> rnk,
+       <span class="f">DENSE_RANK</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>) <span class="k">AS</span> dense_rnk
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Grocery&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>, product_name;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT product_name, unit_price,
+       ROW_NUMBER() OVER (ORDER BY unit_price DESC) AS row_num,
+       RANK()       OVER (ORDER BY unit_price DESC) AS rnk,
+       DENSE_RANK() OVER (ORDER BY unit_price DESC) AS dense_rnk
+FROM products
+WHERE category = &#x27;Grocery&#x27;
+ORDER BY unit_price DESC, product_name;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Ties get</th>
+<th>After a 3-way tie at 5</th>
+<th>Use it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ROW_NUMBER()</code></td>
+<td>different numbers</td>
+<td>5, 6, 7, then 8</td>
+<td>you need exactly one row per position (dedup, latest record)</td>
+</tr>
+<tr>
+<td><code>RANK()</code></td>
+<td>the same number</td>
+<td>5, 5, 5, then <strong>8</strong></td>
+<td>"competition" ranking: three people tied for 5th, nobody is 6th</td>
+</tr>
+<tr>
+<td><code>DENSE_RANK()</code></td>
+<td>the same number</td>
+<td>5, 5, 5, then <strong>6</strong></td>
+<td>you want the Nth distinct value (second-highest salary)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Always give a ranking function an <code>ORDER BY</code> inside <code>OVER</code>: SQL Server and Oracle reject it without one. The
+databases that accept it treat every row as tied, so <code>ROW_NUMBER</code> numbers the rows in no guaranteed order and
+<code>RANK</code> gives every row 1. Use <code>DESC</code> when "biggest" should be number 1.</p>
+<h2 id="ranking-inside-groups">Ranking inside groups</h2>
+<p>Add <code>PARTITION BY</code> and the numbering restarts at 1 in each partition:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Price rank within each category</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Price rank within each category</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> category, product_name, unit_price,
+       <span class="f">DENSE_RANK</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> category <span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>) <span class="k">AS</span> price_rank
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> category, price_rank, product_name;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT category, product_name, unit_price,
+       DENSE_RANK() OVER (PARTITION BY category ORDER BY unit_price DESC) AS price_rank
+FROM products
+ORDER BY category, price_rank, product_name;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="top-n-per-group-rank-in-a-cte-filter-outside">Top N per group: rank in a CTE, filter outside</h2>
+<p>Window functions run after <code>WHERE</code>, so you cannot write <code>WHERE ROW_NUMBER() OVER (...) &lt;= 3</code>. The standard
+pattern is two steps: compute the rank in a CTE (or subquery), then filter the CTE.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Top 3 products by 2025 revenue in each category</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Top 3 products by 2025 revenue in each category</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> product_rev <span class="k">AS</span> (
+  <span class="k">SELECT</span> p.category, p.product_name,
+         <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> order_items oi
+  <span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> p.category, p.product_name
+),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> category, product_name, revenue,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> category <span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>, product_name) <span class="k">AS</span> rn
+  <span class="k">FROM</span> product_rev
+)
+<span class="k">SELECT</span> category, rn, product_name, revenue
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn &lt;= <span class="m">3</span>
+<span class="k">ORDER</span> <span class="k">BY</span> category, rn;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH product_rev AS (
+  SELECT p.category, p.product_name,
+         ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue
+  FROM order_items oi
+  JOIN orders o   ON o.order_id = oi.order_id
+  JOIN products p ON p.product_id = oi.product_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY p.category, p.product_name
+),
+ranked AS (
+  SELECT category, product_name, revenue,
+         ROW_NUMBER() OVER (PARTITION BY category ORDER BY revenue DESC, product_name) AS rn
+  FROM product_rev
+)
+SELECT category, rn, product_name, revenue
+FROM ranked
+WHERE rn &lt;= 3
+ORDER BY category, rn;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Fifteen rows: three per category. Choose the function by what the business wants on a tie. <code>ROW_NUMBER</code> always
+returns exactly three per category. <code>RANK() ... WHERE rnk &lt;= 3</code> returns four or more rows if two products tie for
+third, which is often the fairer answer for a leaderboard.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">QUALIFY: filtering windows without a subquery</span></p><p>Snowflake, BigQuery and Databricks (also DuckDB and Teradata) have a <code>QUALIFY</code> clause that filters on window
+results, the way <code>HAVING</code> filters on aggregates. PostgreSQL, SQL Server, MySQL and SQLite do not have it, so the
+CTE pattern above is the portable one.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">Snowflake</span><button type="button" class="btn-copy" aria-label="Copy Snowflake code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> category, product_name, revenue
+<span class="k">FROM</span> product_rev
+<span class="k">QUALIFY</span> <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> category <span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>) &lt;= <span class="m">3</span>;</code></pre></figure>
+<h2 id="latest-record-per-key">Latest record per key</h2>
+<p>The same pattern with <code>ORDER BY ... DESC</code> and <code>rn = 1</code> keeps one row per group: each customer's most recent order,
+each employee's current salary row, the newest copy of a duplicated record.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Each customer&#x27;s most recent order</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Each customer&#x27;s most recent order</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, order_id, order_date, status,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id
+                            <span class="k">ORDER</span> <span class="k">BY</span> order_date <span class="k">DESC</span>, order_id <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> orders
+)
+<span class="k">SELECT</span> customer_id, order_id, order_date, status
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn = <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> customer_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">WITH ranked AS (
+  SELECT customer_id, order_id, order_date, status,
+         ROW_NUMBER() OVER (PARTITION BY customer_id
+                            ORDER BY order_date DESC, order_id DESC) AS rn
+  FROM orders
+)
+SELECT customer_id, order_id, order_date, status
+FROM ranked
+WHERE rn = 1
+ORDER BY customer_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">ROW_NUMBER without a tie-breaker</span></p><p>If two rows tie on the <code>ORDER BY</code> inside <code>OVER</code>, <code>ROW_NUMBER</code> picks between them arbitrarily, and the choice can
+change between runs, servers or after an index is added. Your "latest order" or "top 3" then silently changes.
+Always end the window's <code>ORDER BY</code> with a unique column, such as <code>order_id DESC</code> above, so the numbering is
+fully determined.</p></aside>
+<h2 id="ntile-equal-sized-buckets">NTILE: equal-sized buckets</h2>
+<p><code>NTILE(n)</code> splits the ordered rows into <code>n</code> buckets of (nearly) equal size and returns the bucket number. Analysts
+use it for quartiles (<code>NTILE(4)</code>), deciles (<code>NTILE(10)</code>) and A/B/C segments.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Customers in spend quartiles (1 = top spenders)</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Customers in spend quartiles (1 = top spenders)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> spend <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.customer_id,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> lifetime_spend
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.customer_id
+),
+bucketed <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, lifetime_spend,
+         <span class="f">NTILE</span>(<span class="m">4</span>) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> lifetime_spend <span class="k">DESC</span>, customer_id) <span class="k">AS</span> quartile
+  <span class="k">FROM</span> spend
+)
+<span class="k">SELECT</span> quartile,
+       <span class="f">COUNT</span>(*)                     <span class="k">AS</span> customers,
+       <span class="f">ROUND</span>(<span class="f">MIN</span>(lifetime_spend), <span class="m">2</span>) <span class="k">AS</span> min_spend,
+       <span class="f">ROUND</span>(<span class="f">MAX</span>(lifetime_spend), <span class="m">2</span>) <span class="k">AS</span> max_spend,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(lifetime_spend), <span class="m">2</span>) <span class="k">AS</span> total_spend
+<span class="k">FROM</span> bucketed
+<span class="k">GROUP</span> <span class="k">BY</span> quartile
+<span class="k">ORDER</span> <span class="k">BY</span> quartile;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH spend AS (
+  SELECT o.customer_id,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS lifetime_spend
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.customer_id
+),
+bucketed AS (
+  SELECT customer_id, lifetime_spend,
+         NTILE(4) OVER (ORDER BY lifetime_spend DESC, customer_id) AS quartile
+  FROM spend
+)
+SELECT quartile,
+       COUNT(*)                     AS customers,
+       ROUND(MIN(lifetime_spend), 2) AS min_spend,
+       ROUND(MAX(lifetime_spend), 2) AS max_spend,
+       ROUND(SUM(lifetime_spend), 2) AS total_spend
+FROM bucketed
+GROUP BY quartile
+ORDER BY quartile;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>530 customers do not split evenly into 4, so the buckets hold 133, 133, 132 and 132: when rows do not divide
+evenly, the <strong>first</strong> buckets get one extra row each. The top quartile brings in about 73% of all spend, a typical
+finding that leads to a loyalty program discussion.</p>
+<p>Two cautions. <code>NTILE</code> counts rows, not values, so customers with identical spend can land in different buckets
+(add a tie-breaker so at least the split is repeatable). And with fewer rows than buckets, some buckets are simply
+empty.</p>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="08-window-functions/02-ranking#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Salary rank within department</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For every <strong>active</strong> employee, return <code>employee_id</code>, <code>department_id</code>, <code>salary</code> and <code>salary_rank</code>: their position
+by salary within their department, highest salary = 1, where employees with equal salaries share a rank and the
+next rank follows without a gap. One row per active employee.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: Salary rank within department</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, department_id, salary
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT employee_id, department_id, salary
+FROM employees
+WHERE termination_date IS NULL;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>"Share a rank, no gap" is <code>DENSE_RANK()</code>. Partition by department and order by salary descending.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> employee_id, department_id, salary,
+       <span class="f">DENSE_RANK</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> department_id <span class="k">ORDER</span> <span class="k">BY</span> salary <span class="k">DESC</span>) <span class="k">AS</span> salary_rank
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>DENSE_RANK</code> gives tied salaries the same number and continues with the next integer. <code>RANK</code> would leave a gap
+after a tie, and <code>ROW_NUMBER</code> would number tied employees differently.</p></details><template class="sol-src">SELECT employee_id, department_id, salary,
+       DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS salary_rank
+FROM employees
+WHERE termination_date IS NULL;</template></section>
+<section class="ex" id="ex-2" data-ex="08-window-functions/02-ranking#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>First order of every customer</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per customer with their <strong>first</strong> order: <code>customer_id</code>, <code>order_id</code> and <code>order_date</code>. If a customer
+has two orders at the same timestamp, keep the one with the smaller <code>order_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: First order of every customer</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date, order_id)</code> in a CTE, then keep <code>rn = 1</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, order_id, order_date,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> order_date, order_id) <span class="k">AS</span> rn
+  <span class="k">FROM</span> orders
+)
+<span class="k">SELECT</span> customer_id, order_id, order_date
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn = <span class="m">1</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Ascending order puts the earliest order first. <code>order_id</code> as the second sort key makes the pick deterministic.
+The filter must happen outside the CTE because window results do not exist yet in <code>WHERE</code>.</p></details><template class="sol-src">WITH ranked AS (
+  SELECT customer_id, order_id, order_date,
+         ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date, order_id) AS rn
+  FROM orders
+)
+SELECT customer_id, order_id, order_date
+FROM ranked
+WHERE rn = 1;</template></section>
+<section class="ex" id="ex-3" data-ex="08-window-functions/02-ranking#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Top 2 stores per region</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Using 2025 orders from the <strong>Store</strong> channel (excluding cancelled orders), find the two stores with the highest
+revenue in each region. Return <code>region</code>, <code>store_name</code> and <code>revenue</code> rounded to 2 decimals, sorted by region, then
+revenue from highest to lowest. Use the store's <code>region</code> from the <code>stores</code> table.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Top 2 stores per region</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Aggregate revenue per store in a CTE (join <code>orders</code>, <code>order_items</code> and <code>stores</code>), add
+<code>ROW_NUMBER() OVER (PARTITION BY region ORDER BY revenue DESC)</code> in a second CTE, then keep <code>rn &lt;= 2</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> store_rev <span class="k">AS</span> (
+  <span class="k">SELECT</span> s.region, s.store_name,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">JOIN</span> stores s       <span class="k">ON</span> s.store_id = o.store_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.channel = <span class="s">&#x27;Store&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> s.region, s.store_name
+),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> region, store_name, revenue,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> region <span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>, store_name) <span class="k">AS</span> rn
+  <span class="k">FROM</span> store_rev
+)
+<span class="k">SELECT</span> region, store_name, <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn &lt;= <span class="m">2</span>
+<span class="k">ORDER</span> <span class="k">BY</span> region, revenue <span class="k">DESC</span>, store_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>East has only one store, so it returns one row; every other region returns two. Ranking and
+filtering happen in separate steps because <code>WHERE</code> cannot see window results.</p></details><template class="sol-src">WITH store_rev AS (
+  SELECT s.region, s.store_name,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  JOIN stores s       ON s.store_id = o.store_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.channel = &#x27;Store&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY s.region, s.store_name
+),
+ranked AS (
+  SELECT region, store_name, revenue,
+         ROW_NUMBER() OVER (PARTITION BY region ORDER BY revenue DESC, store_name) AS rn
+  FROM store_rev
+)
+SELECT region, store_name, ROUND(revenue, 2) AS revenue
+FROM ranked
+WHERE rn &lt;= 2
+ORDER BY region, revenue DESC, store_name;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="08-window-functions/02-ranking#c1" data-a="2"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Salaries in a department are 90, 80, 80, 70. What does <code>RANK() OVER (ORDER BY salary DESC)</code> return for the 70?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>2</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>3</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>4</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>5</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">RANK gives both 80s rank 2 and then skips to 4, because three people are ahead of the 70. DENSE_RANK would return 3, and ROW_NUMBER would also return 4 here.</p></div></div>
+<div class="chk" data-chk="08-window-functions/02-ranking#c2" data-a="2"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>You need each customer's single latest subscription, even if two start on the same date. Which window is right?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>RANK() OVER (PARTITION BY customer_id ORDER BY start_date DESC)</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>DENSE_RANK() OVER (PARTITION BY customer_id ORDER BY start_date DESC)</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY start_date DESC, subscription_id DESC)</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span><code>ROW_NUMBER() OVER (ORDER BY start_date DESC)</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Only ROW_NUMBER guarantees one row per customer when you keep <code>= 1</code>, and the unique tie-breaker makes the choice repeatable. RANK and DENSE_RANK give tied rows the same number, so both would survive. Without PARTITION BY you number all customers together.</p></div></div>
+<div class="chk" data-chk="08-window-functions/02-ranking#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span><code>NTILE(4)</code> is applied to 10 rows. How many rows land in each bucket, from bucket 1 to bucket 4?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>2, 2, 3, 3</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>3, 3, 2, 2</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>3, 3, 3, 1</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>2, 2, 2, 4</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">10 / 4 = 2 with remainder 2, so the first two buckets get one extra row each. NTILE keeps bucket sizes within one row of each other.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>ROW_NUMBER</code> is unique per row, <code>RANK</code> ties then gaps, <code>DENSE_RANK</code> ties without gaps.</li>
+<li>Top N per group: rank in a CTE, then <code>WHERE rn &lt;= N</code> outside (or <code>QUALIFY</code> where supported).</li>
+<li>End a <code>ROW_NUMBER</code> ordering with a unique column so results are repeatable.</li>
+<li><code>NTILE(n)</code> makes equal-count buckets; the first buckets take the remainder.</li>
+</ul><div class="lesson-done" data-lesson="08-window-functions/02-ranking" data-review="ROW_NUMBER gives unique numbers (ties broken arbitrarily unless you add a tie-breaker), RANK leaves gaps after ties, DENSE_RANK does not; to keep the top N, rank in a CTE and filter outside."><p class="ld-review"><strong>Key idea:</strong> ROW_NUMBER gives unique numbers (ties broken arbitrarily unless you add a tie-breaker), RANK leaves gaps after ties, DENSE_RANK does not; to keep the top N, rank in a CTE and filter outside.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/08-window-functions/01-over-and-partition.html"><span>Previous</span>OVER and PARTITION BY</a><a class="pg-next" href="../../course/08-window-functions/03-running-totals-and-frames.html"><span>Next</span>Running totals and window frames</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

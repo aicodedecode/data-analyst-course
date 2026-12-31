@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursive CTEs | SQL for Data Analysts</title>
+<meta name="description" content="Recursive CTEs: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Org charts of any depth, referral chains, bill-of-materials trees and gap-free date series all come up in analyst work, and a recursive CTE is the standard SQL way to build them.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/06-subqueries-ctes/05-recursive-ctes.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Recursive CTEs | SQL for Data Analysts">
+<meta property="og:description" content="Recursive CTEs: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Org charts of any depth, referral chains, bill-of-materials trees and gap-free date series all come up in analyst work, and a recursive CTE is the standard SQL way to build them.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/06-subqueries-ctes/05-recursive-ctes.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/06-subqueries-ctes/index.html">06 Subqueries and CTEs</a></li><li aria-current="page">Recursive CTEs</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 06</span><span class="ln-title">Subqueries and CTEs</span></summary><ol><li><a href="../../course/06-subqueries-ctes/01-scalar-subqueries.html" data-lesson="06-subqueries-ctes/01-scalar-subqueries"><span class="ls-n">1</span><span class="ls-t">Scalar subqueries</span></a></li><li><a href="../../course/06-subqueries-ctes/02-subqueries-in-from-and-in.html" data-lesson="06-subqueries-ctes/02-subqueries-in-from-and-in"><span class="ls-n">2</span><span class="ls-t">Subqueries in FROM and IN</span></a></li><li><a href="../../course/06-subqueries-ctes/03-correlated-subqueries.html" data-lesson="06-subqueries-ctes/03-correlated-subqueries"><span class="ls-n">3</span><span class="ls-t">Correlated subqueries</span></a></li><li><a href="../../course/06-subqueries-ctes/04-ctes.html" data-lesson="06-subqueries-ctes/04-ctes"><span class="ls-n">4</span><span class="ls-t">Common table expressions (WITH)</span></a></li><li><a href="../../course/06-subqueries-ctes/05-recursive-ctes.html" aria-current="page" data-lesson="06-subqueries-ctes/05-recursive-ctes"><span class="ls-n">5</span><span class="ls-t">Recursive CTEs</span></a></li><li><a href="../../course/06-subqueries-ctes/quiz.html" class="ls-quiz" data-quiz="06-subqueries-ctes"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="06-subqueries-ctes/05-recursive-ctes"><header class="lesson-head"><p class="kicker">Module 06 · Lesson 5 of 5 · 40 min</p><h1>Recursive CTEs</h1><p class="job"><span class="job-label">On the job</span> Org charts of any depth, referral chains, bill-of-materials trees and gap-free date series all come up in analyst work, and a recursive CTE is the standard SQL way to build them.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Explain the anchor member, the recursive member and how the recursion stops</li><li>Generate a number or date series and use it to zero-fill a daily report</li><li>Walk a hierarchy of unknown depth, producing level and path columns</li><li>Guard a recursive query against infinite loops with depth limits and cycle checks</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>HR asks for the full org chart: everyone, with their level below the CEO and the chain of managers above them. With
+self joins you can climb one level per join, as in <a href="../05-joins/04-self-joins.html">Self joins and hierarchies</a>,
+but that only works if you know the depth in advance, and org charts change. You need a query that keeps joining
+until there is nothing left to join. That is a <strong>recursive CTE</strong>.</p>
+<h2 id="how-recursion-works">How recursion works</h2>
+<p>A recursive CTE has two parts joined by <code>UNION ALL</code>:</p>
+<ol>
+<li>The <strong>anchor member</strong>: an ordinary query that produces the starting rows.</li>
+<li>The <strong>recursive member</strong>: a query that refers to the CTE itself and produces the next rows from the previous ones.</li>
+</ol>
+<p>The database runs the anchor once. It then runs the recursive member using only the rows produced in the previous
+round, adds the new rows to the result, and repeats. When a round produces <strong>no rows</strong>, it stops.</p>
+<p>The simplest example counts from 1 to 5:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Counting from 1 to 5</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Counting from 1 to 5</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> numbers (n) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="m">1</span>                 <span class="c">-- anchor: the first row</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> n + <span class="m">1</span>             <span class="c">-- recursive member: next row from the previous one</span>
+  <span class="k">FROM</span> numbers
+  <span class="k">WHERE</span> n &lt; <span class="m">5</span>              <span class="c">-- stop condition</span>
+)
+<span class="k">SELECT</span> n <span class="k">FROM</span> numbers;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">WITH RECURSIVE numbers (n) AS (
+  SELECT 1                 -- anchor: the first row
+  UNION ALL
+  SELECT n + 1             -- recursive member: next row from the previous one
+  FROM numbers
+  WHERE n &lt; 5              -- stop condition
+)
+SELECT n FROM numbers;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Round 0 (anchor) gives 1. Round 1 reads 1 and gives 2. Round 4 reads 4 and gives 5. Round 5 reads 5, <code>5 &lt; 5</code> is
+false, no row is produced, and the recursion ends. Without <code>WHERE n &lt; 5</code> it would never end.</p>
+<h2 id="generating-a-date-series">Generating a date series</h2>
+<p>Analysts use the same pattern to build a calendar. Here is every day of 2025, with the number of orders placed on
+each day, zeros included:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Every day of 2025 with its order count</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Every day of 2025 with its order count</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> days (day) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(day, <span class="s">&#x27;+1 day&#x27;</span>)
+  <span class="k">FROM</span> days
+  <span class="k">WHERE</span> day &lt; <span class="s">&#x27;2025-12-31&#x27;</span>
+)
+<span class="k">SELECT</span> d.day,
+       <span class="f">COUNT</span>(o.order_id) <span class="k">AS</span> orders
+<span class="k">FROM</span> days d
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders o
+  <span class="k">ON</span> <span class="f">date</span>(o.order_date) = d.day
+<span class="k">GROUP</span> <span class="k">BY</span> d.day
+<span class="k">ORDER</span> <span class="k">BY</span> orders, d.day
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="16">WITH RECURSIVE days (day) AS (
+  SELECT &#x27;2025-01-01&#x27;
+  UNION ALL
+  SELECT date(day, &#x27;+1 day&#x27;)
+  FROM days
+  WHERE day &lt; &#x27;2025-12-31&#x27;
+)
+SELECT d.day,
+       COUNT(o.order_id) AS orders
+FROM days d
+LEFT JOIN orders o
+  ON date(o.order_date) = d.day
+GROUP BY d.day
+ORDER BY orders, d.day
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>365 days in total. Sorting by the count shows the seven days of 2025 with no orders at all, such as 12 February,
+rows that a plain <code>GROUP BY date(order_date)</code> would never show. This is the date spine from
+<a href="../05-joins/06-cross-joins.html">CROSS JOIN and generating combinations</a>, built without any calendar table. You
+will use it heavily in <a href="../10-time-analysis/01-date-spines.html">Date spines and filling gaps</a>.</p>
+<p>The stop condition compares ISO date strings, which sort in date order, so <code>day &lt; '2025-12-31'</code> works. The last row
+produced is <code>'2025-12-31'</code>, generated from <code>'2025-12-30'</code>.</p>
+<h2 id="walking-an-org-chart">Walking an org chart</h2>
+<p>For a hierarchy, the anchor selects the top (the CEO, whose <code>manager_id</code> is NULL), and the recursive member joins
+<code>employees</code> to the rows found so far, finding each person's direct reports:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Org chart with level and path</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Org chart with level and path</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> org (employee_id, name, job_title, level, path) <span class="k">AS</span> (
+  <span class="k">SELECT</span> employee_id,
+         first_name || <span class="s">&#x27; &#x27;</span> || last_name,
+         job_title,
+         <span class="m">0</span>,
+         first_name || <span class="s">&#x27; &#x27;</span> || last_name
+  <span class="k">FROM</span> employees
+  <span class="k">WHERE</span> manager_id <span class="k">IS</span> <span class="k">NULL</span>
+
+  <span class="k">UNION</span> <span class="k">ALL</span>
+
+  <span class="k">SELECT</span> e.employee_id,
+         e.first_name || <span class="s">&#x27; &#x27;</span> || e.last_name,
+         e.job_title,
+         org.level + <span class="m">1</span>,
+         org.path || <span class="s">&#x27; &gt; &#x27;</span> || e.first_name || <span class="s">&#x27; &#x27;</span> || e.last_name
+  <span class="k">FROM</span> employees e
+  <span class="k">JOIN</span> org <span class="k">ON</span> e.manager_id = org.employee_id
+)
+<span class="k">SELECT</span> employee_id, name, job_title, level, path
+<span class="k">FROM</span> org
+<span class="k">ORDER</span> <span class="k">BY</span> path
+<span class="k">LIMIT</span> <span class="m">15</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH RECURSIVE org (employee_id, name, job_title, level, path) AS (
+  SELECT employee_id,
+         first_name || &#x27; &#x27; || last_name,
+         job_title,
+         0,
+         first_name || &#x27; &#x27; || last_name
+  FROM employees
+  WHERE manager_id IS NULL
+
+  UNION ALL
+
+  SELECT e.employee_id,
+         e.first_name || &#x27; &#x27; || e.last_name,
+         e.job_title,
+         org.level + 1,
+         org.path || &#x27; &gt; &#x27; || e.first_name || &#x27; &#x27; || e.last_name
+  FROM employees e
+  JOIN org ON e.manager_id = org.employee_id
+)
+SELECT employee_id, name, job_title, level, path
+FROM org
+ORDER BY path
+LIMIT 15;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<ul>
+<li><code>level</code> starts at 0 and adds 1 per round, so it is the distance from the CEO.</li>
+<li><code>path</code> starts with the CEO's name and appends each person, so it shows the whole chain of command.</li>
+<li>Ordering by <code>path</code> lists each manager directly above their team, like an indented org chart.</li>
+</ul>
+<p>All 220 employees appear, at levels 0 to 3. The recursion stopped by itself: in round 4, nobody reported to any
+level-3 employee, the join produced no rows, and the query finished.</p>
+<p>To get one subtree, change the anchor. Everyone under the Head of Sales (employee 2), at any depth:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Everyone in the Head of Sales&#x27; organization</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Everyone in the Head of Sales&#x27; organization</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> team (employee_id, level) <span class="k">AS</span> (
+  <span class="k">SELECT</span> employee_id, <span class="m">0</span>
+  <span class="k">FROM</span> employees
+  <span class="k">WHERE</span> employee_id = <span class="m">2</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> e.employee_id, team.level + <span class="m">1</span>
+  <span class="k">FROM</span> employees e
+  <span class="k">JOIN</span> team <span class="k">ON</span> e.manager_id = team.employee_id
+)
+<span class="k">SELECT</span> level, <span class="f">COUNT</span>(*) <span class="k">AS</span> people
+<span class="k">FROM</span> team
+<span class="k">WHERE</span> level &gt; <span class="m">0</span>
+<span class="k">GROUP</span> <span class="k">BY</span> level
+<span class="k">ORDER</span> <span class="k">BY</span> level;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">WITH RECURSIVE team (employee_id, level) AS (
+  SELECT employee_id, 0
+  FROM employees
+  WHERE employee_id = 2
+  UNION ALL
+  SELECT e.employee_id, team.level + 1
+  FROM employees e
+  JOIN team ON e.manager_id = team.employee_id
+)
+SELECT level, COUNT(*) AS people
+FROM team
+WHERE level &gt; 0
+GROUP BY level
+ORDER BY level;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>40 direct reports and 11 more one level down: 51 people, past and present.</p>
+<h2 id="referral-chains">Referral chains</h2>
+<p><code>customers.referred_by</code> forms the same kind of tree. Starting from organic customers (not referred by anyone), the
+recursion follows referrals down, carrying the original referrer along as <code>root</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Referral chains from each organic customer</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Referral chains from each organic customer</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> chain (customer_id, root_id, depth, path) <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, customer_id, <span class="m">0</span>, <span class="f">CAST</span>(customer_id <span class="k">AS</span> <span class="k">TEXT</span>)
+  <span class="k">FROM</span> customers
+  <span class="k">WHERE</span> referred_by <span class="k">IS</span> <span class="k">NULL</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> c.customer_id,
+         chain.root_id,
+         chain.depth + <span class="m">1</span>,
+         chain.path || <span class="s">&#x27; &gt; &#x27;</span> || c.customer_id
+  <span class="k">FROM</span> customers c
+  <span class="k">JOIN</span> chain <span class="k">ON</span> c.referred_by = chain.customer_id
+)
+<span class="k">SELECT</span> customer_id, root_id, depth, path
+<span class="k">FROM</span> chain
+<span class="k">WHERE</span> depth &gt;= <span class="m">2</span>
+<span class="k">ORDER</span> <span class="k">BY</span> depth <span class="k">DESC</span>, path
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH RECURSIVE chain (customer_id, root_id, depth, path) AS (
+  SELECT customer_id, customer_id, 0, CAST(customer_id AS TEXT)
+  FROM customers
+  WHERE referred_by IS NULL
+  UNION ALL
+  SELECT c.customer_id,
+         chain.root_id,
+         chain.depth + 1,
+         chain.path || &#x27; &gt; &#x27; || c.customer_id
+  FROM customers c
+  JOIN chain ON c.referred_by = chain.customer_id
+)
+SELECT customer_id, root_id, depth, path
+FROM chain
+WHERE depth &gt;= 2
+ORDER BY depth DESC, path
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The longest chains have depth 3, for example <code>4 &gt; 32 &gt; 80 &gt; 348</code>: customer 4 referred 32, who referred 80, who
+referred 348. Grouping by <code>root_id</code> gives the size of each referral network, which a self join could only
+approximate one level at a time.</p>
+<h2 id="termination-safety">Termination safety</h2>
+<p>A recursive CTE stops only when a round adds no rows. Two things can prevent that:</p>
+<ul>
+<li><strong>No stop condition</strong> in a generator, such as <code>SELECT n + 1 FROM numbers</code> without <code>WHERE n &lt; ...</code>.</li>
+<li><strong>A cycle in the data</strong>: if A refers B, B refers C and C (by a data error) refers A, the walk goes round forever.</li>
+</ul>
+<p>Real data has errors, so production recursive queries carry guards. The block below builds a three-row table with a
+deliberate cycle and walks it safely:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A cycle, stopped by a path check and a depth limit</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: A cycle, stopped by a path check and a depth limit</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> refs (customer_id <span class="k">INTEGER</span>, referred_by <span class="k">INTEGER</span>);
+<span class="k">INSERT</span> <span class="k">INTO</span> refs <span class="k">VALUES</span> (<span class="m">1</span>, <span class="m">3</span>), (<span class="m">2</span>, <span class="m">1</span>), (<span class="m">3</span>, <span class="m">2</span>);   <span class="c">-- 1 &lt;- 2 &lt;- 3 &lt;- 1: a loop</span>
+
+<span class="k">WITH</span> <span class="k">RECURSIVE</span> walk (customer_id, depth, path) <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, <span class="m">0</span>, <span class="s">&#x27;,&#x27;</span> || customer_id || <span class="s">&#x27;,&#x27;</span>
+  <span class="k">FROM</span> refs
+  <span class="k">WHERE</span> customer_id = <span class="m">1</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> r.customer_id,
+         w.depth + <span class="m">1</span>,
+         w.path || r.customer_id || <span class="s">&#x27;,&#x27;</span>
+  <span class="k">FROM</span> refs r
+  <span class="k">JOIN</span> walk w <span class="k">ON</span> r.referred_by = w.customer_id
+  <span class="k">WHERE</span> <span class="f">instr</span>(w.path, <span class="s">&#x27;,&#x27;</span> || r.customer_id || <span class="s">&#x27;,&#x27;</span>) = <span class="m">0</span>   <span class="c">-- cycle check: not visited yet</span>
+    <span class="k">AND</span> w.depth &lt; <span class="m">20</span>                                     <span class="c">-- hard depth limit</span>
+)
+<span class="k">SELECT</span> customer_id, depth, path <span class="k">FROM</span> walk;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">CREATE TABLE refs (customer_id INTEGER, referred_by INTEGER);
+INSERT INTO refs VALUES (1, 3), (2, 1), (3, 2);   -- 1 &lt;- 2 &lt;- 3 &lt;- 1: a loop
+
+WITH RECURSIVE walk (customer_id, depth, path) AS (
+  SELECT customer_id, 0, &#x27;,&#x27; || customer_id || &#x27;,&#x27;
+  FROM refs
+  WHERE customer_id = 1
+  UNION ALL
+  SELECT r.customer_id,
+         w.depth + 1,
+         w.path || r.customer_id || &#x27;,&#x27;
+  FROM refs r
+  JOIN walk w ON r.referred_by = w.customer_id
+  WHERE instr(w.path, &#x27;,&#x27; || r.customer_id || &#x27;,&#x27;) = 0   -- cycle check: not visited yet
+    AND w.depth &lt; 20                                     -- hard depth limit
+)
+SELECT customer_id, depth, path FROM walk;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The walk visits 1, 2 and 3, then refuses to revisit 1 because <code>,1,</code> is already in the path. The commas around each id
+stop <code>,1,</code> from matching inside <code>,11,</code>. The depth limit is a second safety net: set it comfortably above the deepest
+level you expect.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">A recursive CTE with no way to stop</span></p><p>Forgetting the stop condition, or running a hierarchy walk on data with a cycle, makes the query run until it hits a
+limit or exhausts memory. SQLite has no built-in recursion limit at all. Always include a stop condition, and for
+data-driven hierarchies add a depth limit and, where cycles are possible, a path check.</p></aside>
+<p>Other databases add their own guards and syntax:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Database</th>
+<th>Keyword</th>
+<th>Built-in guard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PostgreSQL</td>
+<td><code>WITH RECURSIVE</code></td>
+<td>none by default; <code>CYCLE</code> clause (version 14+) detects loops</td>
+</tr>
+<tr>
+<td>SQL Server</td>
+<td>plain <code>WITH</code></td>
+<td>stops with an error after 100 levels; change with <code>OPTION (MAXRECURSION n)</code>, 0 = unlimited</td>
+</tr>
+<tr>
+<td>MySQL 8</td>
+<td><code>WITH RECURSIVE</code></td>
+<td>error after 1,000 levels (<code>cte_max_recursion_depth</code>)</td>
+</tr>
+<tr>
+<td>Oracle</td>
+<td>plain <code>WITH</code> (column list required)</td>
+<td><code>CYCLE</code> clause</td>
+</tr>
+<tr>
+<td>SQLite</td>
+<td><code>WITH RECURSIVE</code> (keyword optional)</td>
+<td>none; use <code>WHERE</code> limits or <code>LIMIT</code></td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Recursive syntax in SQL Server and PostgreSQL</span></p><p>SQL Server rejects the <code>RECURSIVE</code> keyword, and the anchor and recursive columns must have exactly the same types,
+so text paths need an explicit <code>CAST(... AS VARCHAR(MAX))</code> in the anchor. PostgreSQL also needs matching types:
+cast the anchor path to <code>text</code>. Neither allows aggregates such as <code>SUM</code> in the recursive member. <code>UNION</code> instead of
+<code>UNION ALL</code> also discards rows already produced, which can stop exact-duplicate loops, but rows that carry a level
+or path are never exact duplicates, so it is no substitute for a real guard.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">WITH</span> org (employee_id, level, path) <span class="k">AS</span> (
+  <span class="k">SELECT</span> employee_id, <span class="m">0</span>, <span class="f">CAST</span>(first_name <span class="k">AS</span> <span class="k">VARCHAR</span>(MAX))
+  <span class="k">FROM</span> employees
+  <span class="k">WHERE</span> manager_id <span class="k">IS</span> <span class="k">NULL</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> e.employee_id, o.level + <span class="m">1</span>, o.path + <span class="s">&#x27; &gt; &#x27;</span> + e.first_name
+  <span class="k">FROM</span> employees <span class="k">AS</span> e
+  <span class="k">JOIN</span> org <span class="k">AS</span> o <span class="k">ON</span> e.manager_id = o.employee_id
+)
+<span class="k">SELECT</span> employee_id, level, path
+<span class="k">FROM</span> org
+OPTION (MAXRECURSION <span class="m">50</span>);</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> org (employee_id, manager_id, level) <span class="k">AS</span> (
+  <span class="k">SELECT</span> employee_id, manager_id, <span class="m">0</span> <span class="k">FROM</span> employees <span class="k">WHERE</span> manager_id <span class="k">IS</span> <span class="k">NULL</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> e.employee_id, e.manager_id, o.level + <span class="m">1</span>
+  <span class="k">FROM</span> employees <span class="k">AS</span> e
+  <span class="k">JOIN</span> org <span class="k">AS</span> o <span class="k">ON</span> e.manager_id = o.employee_id
+) CYCLE employee_id <span class="k">SET</span> is_cycle <span class="k">USING</span> visited
+<span class="k">SELECT</span> employee_id, level <span class="k">FROM</span> org <span class="k">WHERE</span> <span class="k">NOT</span> is_cycle;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="06-subqueries-ctes/05-recursive-ctes#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Orders per day in March 2025</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Generate every date from <strong>2025-03-01</strong> to <strong>2025-03-31</strong> with a recursive CTE, and return <code>day</code> (text
+<code>YYYY-MM-DD</code>) and <code>orders</code>, the number of orders of <strong>any status</strong> placed that day, with 0 for days without orders.
+One row per day (31 rows), sorted by <code>day</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Orders per day in March 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">date</span>(order_date) <span class="k">AS</span> day, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-03-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2025-04-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> day
+<span class="k">ORDER</span> <span class="k">BY</span> day
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT date(order_date) AS day, COUNT(*) AS orders
+FROM orders
+WHERE order_date &gt;= &#x27;2025-03-01&#x27;
+  AND order_date &lt;  &#x27;2025-04-01&#x27;
+GROUP BY day
+ORDER BY day</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Anchor <code>SELECT '2025-03-01'</code>, recursive member <code>SELECT date(day, '+1 day') FROM days WHERE day &lt; '2025-03-31'</code>,
+then <code>LEFT JOIN orders ON date(o.order_date) = d.day</code> and count <code>o.order_id</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="k">RECURSIVE</span> days (day) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-03-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(day, <span class="s">&#x27;+1 day&#x27;</span>)
+  <span class="k">FROM</span> days
+  <span class="k">WHERE</span> day &lt; <span class="s">&#x27;2025-03-31&#x27;</span>
+)
+<span class="k">SELECT</span> d.day,
+       <span class="f">COUNT</span>(o.order_id) <span class="k">AS</span> orders
+<span class="k">FROM</span> days d
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders o <span class="k">ON</span> <span class="f">date</span>(o.order_date) = d.day
+<span class="k">GROUP</span> <span class="k">BY</span> d.day
+<span class="k">ORDER</span> <span class="k">BY</span> d.day;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The generated calendar guarantees all 31 days; the LEFT JOIN and <code>COUNT(o.order_id)</code> turn days without orders
+into 0. The starter misses 17 and 25 March, which had no orders.</p></details><template class="sol-src">WITH RECURSIVE days (day) AS (
+  SELECT &#x27;2025-03-01&#x27;
+  UNION ALL
+  SELECT date(day, &#x27;+1 day&#x27;)
+  FROM days
+  WHERE day &lt; &#x27;2025-03-31&#x27;
+)
+SELECT d.day,
+       COUNT(o.order_id) AS orders
+FROM days d
+LEFT JOIN orders o ON date(o.order_date) = d.day
+GROUP BY d.day
+ORDER BY d.day;</template></section>
+<section class="ex" id="ex-2" data-ex="06-subqueries-ctes/05-recursive-ctes#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>The Head of Sales' organization</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return everyone who reports to employee <strong>2</strong> (the Head of Sales) <strong>directly or indirectly</strong>, past and present.
+Return <code>employee_id</code>, <code>first_name</code>, <code>job_title</code> and <code>level</code>, where direct reports have level 1, their reports level 2,
+and so on. Do not include employee 2. Sort by <code>level</code>, then <code>employee_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: The Head of Sales&#x27; organization</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Anchor on <code>employee_id = 2</code> with level 0, join <code>employees e ON e.manager_id = team.employee_id</code> in the recursive
+member, and filter <code>level &gt; 0</code> at the end. Carry <code>first_name</code> and <code>job_title</code> along, or join <code>employees</code> afterwards.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="k">RECURSIVE</span> team (employee_id, level) <span class="k">AS</span> (
+  <span class="k">SELECT</span> employee_id, <span class="m">0</span>
+  <span class="k">FROM</span> employees
+  <span class="k">WHERE</span> employee_id = <span class="m">2</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> e.employee_id, team.level + <span class="m">1</span>
+  <span class="k">FROM</span> employees e
+  <span class="k">JOIN</span> team <span class="k">ON</span> e.manager_id = team.employee_id
+)
+<span class="k">SELECT</span> e.employee_id, e.first_name, e.job_title, t.level
+<span class="k">FROM</span> team t
+<span class="k">JOIN</span> employees e <span class="k">ON</span> e.employee_id = t.employee_id
+<span class="k">WHERE</span> t.level &gt; <span class="m">0</span>
+<span class="k">ORDER</span> <span class="k">BY</span> t.level, e.employee_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The recursion keeps only ids and levels, and the final join adds the descriptive columns. Starting from a different
+anchor gives any manager's full organization.</p></details><template class="sol-src">WITH RECURSIVE team (employee_id, level) AS (
+  SELECT employee_id, 0
+  FROM employees
+  WHERE employee_id = 2
+  UNION ALL
+  SELECT e.employee_id, team.level + 1
+  FROM employees e
+  JOIN team ON e.manager_id = team.employee_id
+)
+SELECT e.employee_id, e.first_name, e.job_title, t.level
+FROM team t
+JOIN employees e ON e.employee_id = t.employee_id
+WHERE t.level &gt; 0
+ORDER BY t.level, e.employee_id;</template></section>
+<section class="ex" id="ex-3" data-ex="06-subqueries-ctes/05-recursive-ctes#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Largest referral networks</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each organic customer (<code>referred_by IS NULL</code>), count everyone in their referral network: customers they
+referred directly or indirectly, at any depth (not counting themselves). Return <code>root_id</code> and <code>network_size</code> for
+networks of <strong>3 or more</strong> customers, sorted by <code>network_size</code> highest first, then <code>root_id</code> ascending.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Largest referral networks</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Recursive CTE carrying <code>root_id</code> from the anchor (<code>customer_id AS root_id</code>) down every level. Then group by <code>root_id</code>
+and count rows with depth above 0.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="k">RECURSIVE</span> chain (customer_id, root_id, depth) <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, customer_id, <span class="m">0</span>
+  <span class="k">FROM</span> customers
+  <span class="k">WHERE</span> referred_by <span class="k">IS</span> <span class="k">NULL</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> c.customer_id, chain.root_id, chain.depth + <span class="m">1</span>
+  <span class="k">FROM</span> customers c
+  <span class="k">JOIN</span> chain <span class="k">ON</span> c.referred_by = chain.customer_id
+  <span class="k">WHERE</span> chain.depth &lt; <span class="m">20</span>
+)
+<span class="k">SELECT</span> root_id,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> network_size
+<span class="k">FROM</span> chain
+<span class="k">WHERE</span> depth &gt; <span class="m">0</span>
+<span class="k">GROUP</span> <span class="k">BY</span> root_id
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt;= <span class="m">3</span>
+<span class="k">ORDER</span> <span class="k">BY</span> network_size <span class="k">DESC</span>, root_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>root_id</code> is copied unchanged from parent to child, so every descendant remembers where its chain started. The depth
+limit costs nothing on clean data and protects the query if a referral loop ever appears.</p></details><template class="sol-src">WITH RECURSIVE chain (customer_id, root_id, depth) AS (
+  SELECT customer_id, customer_id, 0
+  FROM customers
+  WHERE referred_by IS NULL
+  UNION ALL
+  SELECT c.customer_id, chain.root_id, chain.depth + 1
+  FROM customers c
+  JOIN chain ON c.referred_by = chain.customer_id
+  WHERE chain.depth &lt; 20
+)
+SELECT root_id,
+       COUNT(*) AS network_size
+FROM chain
+WHERE depth &gt; 0
+GROUP BY root_id
+HAVING COUNT(*) &gt;= 3
+ORDER BY network_size DESC, root_id;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="06-subqueries-ctes/05-recursive-ctes#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>When does a recursive CTE stop?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>After a fixed 100 rounds in every database</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>When a round of the recursive member produces no new rows</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>When the anchor member returns NULL</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>When the result reaches 1,000 rows</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Each round works on the previous round's rows; an empty round ends the recursion. Limits such as SQL Server's 100 levels are safety errors, not the normal way to stop.</p></div></div>
+<div class="chk" data-chk="06-subqueries-ctes/05-recursive-ctes#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>In the org chart query, what does the anchor member select?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>Every employee</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>The starting point, here the CEO with <code>manager_id IS NULL</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>The deepest level of employees</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>The employees with no direct reports</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The anchor runs once and seeds the recursion. Change it (for example to <code>employee_id = 2</code>) to walk a single subtree.</p></div></div>
+<div class="chk" data-chk="06-subqueries-ctes/05-recursive-ctes#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>A referral table contains a loop (A refers B, B refers A). Which guard makes the recursive walk finish correctly?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>Use <code>UNION</code> instead of <code>UNION ALL</code>, since rows carry a growing depth column</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Add <code>ORDER BY</code> inside the recursive member</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Track the visited ids in a path column and stop when the next id is already in it, plus a depth limit</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>Nothing; SQLite detects cycles automatically</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Rows with a depth or path column are never exact duplicates, so <code>UNION</code> cannot stop the loop. SQLite has no built-in limit. A path check prevents revisiting, and a depth limit is a backstop.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Recursive CTE = anchor <code>UNION ALL</code> recursive member that joins back to the CTE.</li>
+<li>It stops when a round adds no rows, so every recursive query needs a condition that guarantees it.</li>
+<li>Generate number and date series for gap-free reports; walk hierarchies with <code>level</code> and <code>path</code> columns.</li>
+<li>Guard data-driven recursion with a depth limit and, where cycles are possible, a visited-path check.</li>
+<li>Syntax and limits differ: <code>WITH RECURSIVE</code> in PostgreSQL, MySQL and SQLite; plain <code>WITH</code> and <code>MAXRECURSION</code> in SQL Server.</li>
+</ul><div class="lesson-done" data-lesson="06-subqueries-ctes/05-recursive-ctes" data-review="A recursive CTE is an anchor query UNION ALL a query that joins back to the CTE itself; it stops when a step adds no rows, so always give it a condition that guarantees that, such as a depth limit or a cycle check."><p class="ld-review"><strong>Key idea:</strong> A recursive CTE is an anchor query UNION ALL a query that joins back to the CTE itself; it stops when a step adds no rows, so always give it a condition that guarantees that, such as a depth limit or a cycle check.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/06-subqueries-ctes/04-ctes.html"><span>Previous</span>Common table expressions (WITH)</a><a class="pg-next" href="../../course/06-subqueries-ctes/quiz.html"><span>Next</span>Module quiz: Subqueries and CTEs</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

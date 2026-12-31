@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept questions | SQL for Data Analysts</title>
+<meta name="description" content="Forty conceptual SQL questions asked in data analyst interviews, each with the answer a strong candidate gives and a short example on the Brightcart database or in the dialect that matters.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/interview/01-concepts.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Concept questions | SQL for Data Analysts">
+<meta property="og:description" content="Forty conceptual SQL questions asked in data analyst interviews, each with the answer a strong candidate gives and a short example on the Brightcart database or in the dialect that matters.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/interview/01-concepts.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../index.html">Learning path</a></li><li><a href="../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../powerbi/index.html">Power BI</a></li><li><a href="../../glossary.html">Glossary</a></li><li><a href="../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../index.html">SQL track</a><ul><li><a href="../course/index.html">Course</a></li><li><a href="../projects/index.html">Case studies</a></li><li><a href="../interview/index.html" aria-current="page">Interview prep</a></li><li><a href="../reference/index.html">Reference</a></li><li><a href="../playground.html">Playground</a></li><li><a href="../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../interview/index.html">Interview prep</a></li><li aria-current="page">Concept questions</li></ol></nav>
+<div class="wrap narrow"><article class="prose page-interview" data-page="interview/01-concepts"><header class="page-head"><h1>Concept questions</h1><p class="lede">Forty conceptual SQL questions asked in data analyst interviews, each with the answer a strong candidate gives and a short example on the Brightcart database or in the dialect that matters.</p><p class="db-note">Queries here run in your browser on the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>These are the questions interviewers use to check that you understand what your queries do, not only that they
+run. A strong answer is short: the definition in one or two sentences, the practical consequence, and an example.
+Practise saying each answer out loud in under a minute. Runnable examples use SQLite; where PostgreSQL, SQL Server
+or MySQL differ, the difference is shown.</p>
+<h2 id="fundamentals">Fundamentals</h2>
+<article class="iq"><h3 id="in-what-order-does-the-database-logically-process-a-select-statement">In what order does the database logically process a SELECT statement?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p><code>FROM</code> and <code>JOIN</code>s first (build the row set), then <code>WHERE</code> (filter rows), <code>GROUP BY</code> (form groups), <code>HAVING</code> (filter
+groups), window functions, <code>SELECT</code> (compute output columns), <code>DISTINCT</code>, <code>ORDER BY</code>, and finally <code>LIMIT</code> /
+<code>OFFSET</code>. This is the logical order, not necessarily the physical plan the optimizer chooses, but it explains most
+rules you run into.</p>
+<p>For example, you cannot use a SELECT alias in <code>WHERE</code>, because WHERE is evaluated before SELECT. You can use it in
+<code>ORDER BY</code> in every major database, and SQLite and MySQL also allow it in <code>GROUP BY</code> and <code>HAVING</code> as an extension
+(PostgreSQL allows it in <code>GROUP BY</code> but not in <code>HAVING</code>; SQL Server allows neither).</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> region, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>      <span class="c">-- rows filtered first</span>
+<span class="k">GROUP</span> <span class="k">BY</span> region                  <span class="c">-- then grouped</span>
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt; <span class="m">100</span>            <span class="c">-- then groups filtered</span>
+<span class="k">ORDER</span> <span class="k">BY</span> orders <span class="k">DESC</span>;            <span class="c">-- alias usable here</span>
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT region, COUNT(*) AS orders
+FROM orders
+WHERE status &lt;&gt; &#x27;Cancelled&#x27;      -- rows filtered first
+GROUP BY region                  -- then grouped
+HAVING COUNT(*) &gt; 100            -- then groups filtered
+ORDER BY orders DESC;            -- alias usable here</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+</details></article><article class="iq"><h3 id="what-is-the-difference-between-where-and-having">What is the difference between WHERE and HAVING?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p><code>WHERE</code> filters individual rows before grouping and cannot contain aggregates. <code>HAVING</code> filters groups after
+<code>GROUP BY</code> and usually contains an aggregate. Put every condition that does not need an aggregate in WHERE: it
+removes rows early, so less data is grouped, and the intent is clearer.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders_2025
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>   <span class="c">-- row filter</span>
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt;= <span class="m">10</span>;                                           <span class="c">-- group filter</span>
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT customer_id, COUNT(*) AS orders_2025
+FROM orders
+WHERE order_date &gt;= &#x27;2025-01-01&#x27; AND order_date &lt; &#x27;2026-01-01&#x27;   -- row filter
+GROUP BY customer_id
+HAVING COUNT(*) &gt;= 10;                                           -- group filter</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+</details></article><article class="iq"><h3 id="what-are-ddl-dml-dcl-and-tcl">What are DDL, DML, DCL and TCL?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>They are the four families of SQL statements. DDL (data definition) changes structure: <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>,
+<code>TRUNCATE</code>. DML (data manipulation) reads and changes rows: <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>MERGE</code>. DCL
+(data control) manages permissions: <code>GRANT</code>, <code>REVOKE</code>. TCL (transaction control) groups changes: <code>BEGIN</code>,
+<code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code>.</p>
+<p>As an analyst you mostly write DML (<code>SELECT</code>), sometimes DDL for temp tables and views. Some classifications put
+<code>SELECT</code> in its own group (DQL, data query language); mention it if the interviewer uses that term.</p>
+</details></article><article class="iq"><h3 id="what-is-the-difference-between-count-countcolumn-and-countdistinct-column">What is the difference between COUNT(*), COUNT(column) and COUNT(DISTINCT column)?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p><code>COUNT(*)</code> counts rows. <code>COUNT(column)</code> counts rows where that column is not NULL. <code>COUNT(DISTINCT column)</code> counts
+distinct non-NULL values. The difference between the first two is a fast way to count NULLs.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*)              <span class="k">AS</span> customers,
+       <span class="f">COUNT</span>(email)          <span class="k">AS</span> with_email,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> city)  <span class="k">AS</span> cities,
+       <span class="f">COUNT</span>(state)          <span class="k">AS</span> with_state      <span class="c">-- NULL outside India</span>
+<span class="k">FROM</span> customers;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT COUNT(*)              AS customers,
+       COUNT(email)          AS with_email,
+       COUNT(DISTINCT city)  AS cities,
+       COUNT(state)          AS with_state      -- NULL outside India
+FROM customers;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+</details></article><article class="iq"><h3 id="how-does-a-case-expression-work-and-what-is-conditional-aggregation">How does a CASE expression work, and what is conditional aggregation?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p><code>CASE WHEN condition THEN value ... ELSE value END</code> returns the value of the first true condition, or the ELSE
+value (NULL if there is no ELSE). Putting CASE inside an aggregate is conditional aggregation: it computes several
+filtered metrics in one pass and is the portable way to pivot rows into columns.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> region,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> status = <span class="s">&#x27;Cancelled&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> cancelled,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> status = <span class="s">&#x27;Cancelled&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) / <span class="f">COUNT</span>(*), <span class="m">2</span>) <span class="k">AS</span> cancel_pct
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> region
+<span class="k">ORDER</span> <span class="k">BY</span> cancel_pct <span class="k">DESC</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT region,
+       COUNT(*) AS orders,
+       SUM(CASE WHEN status = &#x27;Cancelled&#x27; THEN 1 ELSE 0 END) AS cancelled,
+       ROUND(100.0 * SUM(CASE WHEN status = &#x27;Cancelled&#x27; THEN 1 ELSE 0 END) / COUNT(*), 2) AS cancel_pct
+FROM orders
+GROUP BY region
+ORDER BY cancel_pct DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>PostgreSQL and SQLite also support <code>COUNT(*) FILTER (WHERE status = 'Cancelled')</code>, which reads more cleanly but is
+not available in SQL Server or MySQL.</p>
+</details></article><h2 id="joins">Joins</h2>
+<article class="iq"><h3 id="how-do-inner-left-right-and-full-outer-join-differ">How do INNER, LEFT, RIGHT and FULL OUTER JOIN differ?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>An <code>INNER JOIN</code> returns only pairs of rows that match the join condition. A <code>LEFT JOIN</code> returns every row from the
+left table, with matching right-table columns or NULLs when there is no match. <code>RIGHT JOIN</code> is the mirror image
+(rarely used; swap the tables and use LEFT). <code>FULL OUTER JOIN</code> returns every row from both sides, matched where
+possible and NULL-padded otherwise. MySQL has no FULL OUTER JOIN; you emulate it with a LEFT JOIN <code>UNION</code> a RIGHT
+JOIN.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Customers with their order counts, including those with none</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Customers with their order counts, including those with none</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> c.customer_id, c.first_name, <span class="f">COUNT</span>(o.order_id) <span class="k">AS</span> orders
+<span class="k">FROM</span> customers <span class="k">AS</span> c
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.customer_id = c.customer_id
+<span class="k">GROUP</span> <span class="k">BY</span> c.customer_id, c.first_name
+<span class="k">ORDER</span> <span class="k">BY</span> orders
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT c.customer_id, c.first_name, COUNT(o.order_id) AS orders
+FROM customers AS c
+LEFT JOIN orders AS o ON o.customer_id = c.customer_id
+GROUP BY c.customer_id, c.first_name
+ORDER BY orders
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>COUNT(o.order_id)</code> returns 0 for customers without orders; <code>COUNT(*)</code> would return 1, because the NULL-padded row
+still counts.</p>
+</details></article><article class="iq"><h3 id="why-does-a-condition-in-the-where-clause-turn-a-left-join-into-an-inner-join">Why does a condition in the WHERE clause turn a LEFT JOIN into an inner join?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>A LEFT JOIN keeps unmatched left rows by filling the right side with NULLs. A WHERE condition on a right-table
+column, such as <code>o.status = 'Delivered'</code>, is then unknown for those NULL rows, so WHERE removes them, and you are
+left with only matches. To filter the right table while keeping all left rows, put the condition in the <code>ON</code>
+clause.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Keeps every customer; counts only their delivered orders</span>
+<span class="k">SELECT</span> c.customer_id, <span class="f">COUNT</span>(o.order_id) <span class="k">AS</span> delivered_orders
+<span class="k">FROM</span> customers <span class="k">AS</span> c
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders <span class="k">AS</span> o
+  <span class="k">ON</span> o.customer_id = c.customer_id
+ <span class="k">AND</span> o.status = <span class="s">&#x27;Delivered&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> c.customer_id
+<span class="k">ORDER</span> <span class="k">BY</span> delivered_orders
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">-- Keeps every customer; counts only their delivered orders
+SELECT c.customer_id, COUNT(o.order_id) AS delivered_orders
+FROM customers AS c
+LEFT JOIN orders AS o
+  ON o.customer_id = c.customer_id
+ AND o.status = &#x27;Delivered&#x27;
+GROUP BY c.customer_id
+ORDER BY delivered_orders
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The exception is a deliberate <code>WHERE o.order_id IS NULL</code>, which is how you find left rows with no match (an
+anti-join).</p>
+</details></article><article class="iq"><h3 id="what-is-a-self-join-and-when-do-you-use-one">What is a self join, and when do you use one?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>A self join joins a table to itself under two aliases, so one row can be compared with another row of the same
+table. Typical uses are hierarchies (employee and manager), referrals (customer and referrer), and comparing rows of
+the same entity (two orders of one customer).</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> e.first_name <span class="k">AS</span> employee, m.first_name <span class="k">AS</span> manager, e.job_title
+<span class="k">FROM</span> employees <span class="k">AS</span> e
+<span class="k">LEFT</span> <span class="k">JOIN</span> employees <span class="k">AS</span> m <span class="k">ON</span> m.employee_id = e.manager_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT e.first_name AS employee, m.first_name AS manager, e.job_title
+FROM employees AS e
+LEFT JOIN employees AS m ON m.employee_id = e.manager_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The LEFT JOIN keeps the CEO, whose <code>manager_id</code> is NULL.</p>
+</details></article><article class="iq"><h3 id="what-is-a-cross-join-and-when-is-it-useful">What is a CROSS JOIN, and when is it useful?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>A <code>CROSS JOIN</code> returns every combination of rows from two tables (the Cartesian product): 10 stores times 12
+months gives 120 rows. It is useful for building a complete grid, such as every store for every month, which you
+then LEFT JOIN to the facts so that months with no sales show 0 instead of disappearing. An accidental cross join
+(a missing join condition) is a classic cause of exploding row counts.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> months <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">DISTINCT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, order_date) <span class="k">AS</span> month
+  <span class="k">FROM</span> orders <span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+)
+<span class="k">SELECT</span> s.store_name, m.month
+<span class="k">FROM</span> stores <span class="k">AS</span> s
+<span class="k">CROSS</span> <span class="k">JOIN</span> months <span class="k">AS</span> m
+<span class="k">ORDER</span> <span class="k">BY</span> s.store_name, m.month
+<span class="k">LIMIT</span> <span class="m">12</span>;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">WITH months AS (
+  SELECT DISTINCT strftime(&#x27;%Y-%m&#x27;, order_date) AS month
+  FROM orders WHERE order_date &gt;= &#x27;2025-01-01&#x27;
+)
+SELECT s.store_name, m.month
+FROM stores AS s
+CROSS JOIN months AS m
+ORDER BY s.store_name, m.month
+LIMIT 12;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+</details></article><article class="iq"><h3 id="what-is-join-fan-out-and-how-do-you-avoid-double-counting">What is join fan-out, and how do you avoid double counting?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>Fan-out happens when you join a table to another at a finer grain: each order joins to several order lines, so any
+order-level value (a shipping fee, an order count via <code>COUNT(*)</code>) is repeated once per line and gets inflated when
+summed. The fix is to aggregate each table to the grain you need before joining, or to count distinct keys.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed9">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*)                   <span class="k">AS</span> joined_rows,      <span class="c">-- order lines, not orders</span>
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT COUNT(*)                   AS joined_rows,      -- order lines, not orders
+       COUNT(DISTINCT o.order_id) AS orders
+FROM orders AS o
+JOIN order_items AS oi ON oi.order_id = o.order_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Always know the grain of every table ("one row per order line") and check row counts after each join.</p>
+</details></article><article class="iq"><h3 id="when-would-you-use-exists-in-or-a-join-to-filter-by-another-table">When would you use EXISTS, IN or a JOIN to filter by another table?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>All three can express "customers who have an order". <code>IN (subquery)</code> and <code>EXISTS</code> are semi-joins: they return each
+outer row at most once, however many matches there are. A plain JOIN returns one row per match, so it can duplicate
+outer rows unless you add DISTINCT. Modern optimizers usually plan IN and EXISTS the same way.</p>
+<p>The real difference is with negation: <code>NOT IN</code> returns no rows if the subquery produces any NULL, while <code>NOT EXISTS</code>
+behaves as expected. Prefer <code>NOT EXISTS</code> (or <code>LEFT JOIN ... IS NULL</code>) for anti-joins.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed10">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> customers_with_orders
+<span class="k">FROM</span> customers <span class="k">AS</span> c
+<span class="k">WHERE</span> <span class="k">EXISTS</span> (<span class="k">SELECT</span> <span class="m">1</span> <span class="k">FROM</span> orders <span class="k">AS</span> o <span class="k">WHERE</span> o.customer_id = c.customer_id);
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT COUNT(*) AS customers_with_orders
+FROM customers AS c
+WHERE EXISTS (SELECT 1 FROM orders AS o WHERE o.customer_id = c.customer_id);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+</details></article><h2 id="nulls">NULLs</h2>
+<article class="iq"><h3 id="how-do-nulls-behave-in-comparisons-arithmetic-and-aggregates">How do NULLs behave in comparisons, arithmetic and aggregates?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>NULL means unknown or missing. Any comparison with NULL (<code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>) yields UNKNOWN, not TRUE or FALSE, and
+WHERE keeps only TRUE rows, so <code>WHERE email = NULL</code> returns nothing; use <code>IS NULL</code> / <code>IS NOT NULL</code>. Arithmetic or
+concatenation with NULL yields NULL. Aggregates such as <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> and <code>COUNT(col)</code> ignore NULLs,
+so <code>AVG(performance_rating)</code> is the average of rated employees only.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed11">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> employees,
+       <span class="f">COUNT</span>(performance_rating) <span class="k">AS</span> rated,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(performance_rating), <span class="m">2</span>) <span class="k">AS</span> avg_of_rated,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(<span class="f">COALESCE</span>(performance_rating, <span class="m">0</span>)), <span class="m">2</span>) <span class="k">AS</span> avg_treating_null_as_0
+<span class="k">FROM</span> employees;
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT COUNT(*) AS employees,
+       COUNT(performance_rating) AS rated,
+       ROUND(AVG(performance_rating), 2) AS avg_of_rated,
+       ROUND(AVG(COALESCE(performance_rating, 0)), 2) AS avg_treating_null_as_0
+FROM employees;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The last two columns differ, which is why you should decide deliberately whether a NULL means "unknown" or "zero".</p>
+</details></article><article class="iq"><h3 id="why-is-not-in-dangerous-when-the-subquery-can-return-null">Why is NOT IN dangerous when the subquery can return NULL?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p><code>x NOT IN (1, 2, NULL)</code> means <code>x &lt;&gt; 1 AND x &lt;&gt; 2 AND x &lt;&gt; NULL</code>. The last comparison is UNKNOWN, so the whole
+condition can never be TRUE, and the query returns zero rows without any error. <code>NOT EXISTS</code> does not have this
+problem because it only checks whether a matching row exists.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed12">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Returns 0: one referred_by value in the list is NULL</span>
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> never_referred_anyone
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> customer_id <span class="k">NOT</span> <span class="k">IN</span> (<span class="k">SELECT</span> referred_by <span class="k">FROM</span> customers);
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">-- Returns 0: one referred_by value in the list is NULL
+SELECT COUNT(*) AS never_referred_anyone
+FROM customers
+WHERE customer_id NOT IN (SELECT referred_by FROM customers);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed13">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Correct</span>
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> never_referred_anyone
+<span class="k">FROM</span> customers <span class="k">AS</span> c
+<span class="k">WHERE</span> <span class="k">NOT</span> <span class="k">EXISTS</span> (<span class="k">SELECT</span> <span class="m">1</span> <span class="k">FROM</span> customers <span class="k">AS</span> r <span class="k">WHERE</span> r.referred_by = c.customer_id);
+</code></pre><textarea id="ed13" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">-- Correct
+SELECT COUNT(*) AS never_referred_anyone
+FROM customers AS c
+WHERE NOT EXISTS (SELECT 1 FROM customers AS r WHERE r.referred_by = c.customer_id);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+</details></article><article class="iq"><h3 id="what-do-coalesce-and-nullif-do">What do COALESCE and NULLIF do?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p><code>COALESCE(a, b, c)</code> returns the first non-NULL argument; use it to label or default missing values. <code>NULLIF(a, b)</code>
+returns NULL when <code>a = b</code>, otherwise <code>a</code>; its classic use is avoiding division by zero, because dividing by NULL
+gives NULL instead of an error (PostgreSQL and SQL Server raise an error on division by zero).</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed14">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COALESCE</span>(state, <span class="s">&#x27;Outside India&#x27;</span>) <span class="k">AS</span> state_label,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> customers
+<span class="k">FROM</span> customers
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">COALESCE</span>(state, <span class="s">&#x27;Outside India&#x27;</span>)
+<span class="k">ORDER</span> <span class="k">BY</span> customers <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed14" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT COALESCE(state, &#x27;Outside India&#x27;) AS state_label,
+       COUNT(*) AS customers
+FROM customers
+GROUP BY COALESCE(state, &#x27;Outside India&#x27;)
+ORDER BY customers DESC
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> revenue / <span class="f">NULLIF</span>(orders, <span class="m">0</span>) <span class="k">AS</span> avg_order_value <span class="k">FROM</span> daily_summary;</code></pre></figure>
+<p>SQL Server also has <code>ISNULL(a, b)</code> and MySQL <code>IFNULL(a, b)</code>, two-argument versions of COALESCE.</p>
+</details></article><article class="iq"><h3 id="how-do-nulls-behave-in-group-by-order-by-and-distinct">How do NULLs behave in GROUP BY, ORDER BY and DISTINCT?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>For grouping and DISTINCT, NULLs are treated as equal to each other: all NULLs form one group. For sorting, the
+position differs by dialect: SQLite, MySQL and SQL Server sort NULLs first in ascending order; PostgreSQL and
+Oracle sort them last. PostgreSQL, Oracle and SQLite (3.30+) support <code>NULLS FIRST</code> / <code>NULLS LAST</code> to make it
+explicit; in SQL Server and MySQL you sort on a CASE expression.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed15">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> brand, <span class="f">COUNT</span>(*) <span class="k">AS</span> products
+<span class="k">FROM</span> products
+<span class="k">GROUP</span> <span class="k">BY</span> brand
+<span class="k">ORDER</span> <span class="k">BY</span> brand <span class="k">NULLS</span> LAST;
+</code></pre><textarea id="ed15" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT brand, COUNT(*) AS products
+FROM products
+GROUP BY brand
+ORDER BY brand NULLS LAST;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+</details></article><h2 id="keys-and-design">Keys and design</h2>
+<article class="iq"><h3 id="what-is-the-difference-between-a-primary-key-a-unique-key-and-a-foreign-key">What is the difference between a primary key, a unique key and a foreign key?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>A primary key uniquely identifies each row and cannot be NULL; a table has at most one. A unique constraint also
+enforces uniqueness, but a table can have several, and most databases allow NULLs in it (SQL Server allows only
+one NULL in a unique column; PostgreSQL, MySQL and SQLite allow many). A foreign key requires each value to exist
+as a key in the referenced table, which protects referential integrity: <code>orders.customer_id</code> must point at a real
+customer.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed16">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> name, sql <span class="k">FROM</span> sqlite_master <span class="k">WHERE</span> name <span class="k">IN</span> (<span class="s">&#x27;orders&#x27;</span>, <span class="s">&#x27;salary_history&#x27;</span>);
+</code></pre><textarea id="ed16" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT name, sql FROM sqlite_master WHERE name IN (&#x27;orders&#x27;, &#x27;salary_history&#x27;);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>salary_history</code> has a composite primary key <code>(employee_id, effective_date)</code>: one salary per employee per date.</p>
+</details></article><article class="iq"><h3 id="what-is-the-difference-between-a-natural-key-and-a-surrogate-key">What is the difference between a natural key and a surrogate key?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>A natural key comes from the business (an email, a GST number, a product SKU). A surrogate key is a meaningless
+generated id (<code>customer_id</code>). Surrogate keys are stable, compact and never change when business facts change (a
+customer can change their email), so warehouses use them for joins, while keeping the natural key as a unique
+attribute for lookups and deduplication.</p>
+</details></article><article class="iq"><h3 id="what-constraints-can-a-table-have-and-why-should-an-analyst-care">What constraints can a table have, and why should an analyst care?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p><code>NOT NULL</code>, <code>UNIQUE</code>, <code>PRIMARY KEY</code>, <code>FOREIGN KEY</code>, <code>CHECK</code> and <code>DEFAULT</code>. Constraints are the guarantees you can
+rely on when writing queries: if <code>order_items.quantity</code> has <code>CHECK (quantity &gt; 0)</code>, you do not need to defend
+against negative quantities. When a source has no constraints (raw exports, logs), you must test those assumptions
+yourself before trusting a result.</p>
+<figure class="sql-run expect-error" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">This query fails on purpose</span></figcaption><div class="ed "><label class="sr-only" for="ed17">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Fails: the CHECK constraint rejects a zero quantity</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> order_items (order_item_id, order_id, product_id, quantity, unit_price, discount)
+<span class="k">VALUES</span> (<span class="m">999999</span>, <span class="m">1</span>, <span class="m">1</span>, <span class="m">0</span>, <span class="m">100</span>, <span class="m">0</span>);
+</code></pre><textarea id="ed17" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">-- Fails: the CHECK constraint rejects a zero quantity
+INSERT INTO order_items (order_item_id, order_id, product_id, quantity, unit_price, discount)
+VALUES (999999, 1, 1, 0, 100, 0);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+</details></article><article class="iq"><h3 id="what-is-normalization-and-what-are-1nf-2nf-and-3nf">What is normalization, and what are 1NF, 2NF and 3NF?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>Normalization organizes tables so each fact is stored once, which prevents update anomalies (changing a price in
+one row but not another). First normal form (1NF): each column holds a single atomic value, with no repeating groups
+or comma-separated lists. Second normal form (2NF): 1NF, and every non-key column depends on the whole primary key,
+not part of a composite key. Third normal form (3NF): 2NF, and non-key columns depend only on the key, not on other
+non-key columns.</p>
+<p>Brightcart's design is normalized: <code>department_name</code> lives in <code>departments</code>, not repeated on every employee row,
+and <code>order_items</code> holds lines separately from <code>orders</code>. Storing <code>customer_city</code> on <code>orders</code> would violate 3NF,
+because city depends on the customer, not the order.</p>
+</details></article><article class="iq"><h3 id="when-would-you-denormalize">When would you denormalize?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>In analytics. Reporting tables and data warehouses deliberately repeat attributes (for example, <code>region</code> on each
+order, or a wide sales table with product and customer attributes) to avoid joins, make queries simpler and scan
+faster. The cost is redundancy and the need for a pipeline that keeps copies in sync. OLTP systems stay normalized
+for safe writes; OLAP models denormalize for fast reads. Brightcart's <code>orders.region</code> is a small example: it copies
+the customer's region at order time.</p>
+</details></article><h2 id="indexes-and-performance">Indexes and performance</h2>
+<article class="iq"><h3 id="what-is-an-index-and-what-does-it-cost">What is an index, and what does it cost?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>An index is a separate sorted structure (usually a B-tree) on one or more columns that lets the database find rows
+without scanning the whole table, like a book's index. It speeds up filters, joins and sorts on the indexed columns.
+The costs: extra storage, and slower <code>INSERT</code>, <code>UPDATE</code> and <code>DELETE</code>, because every index must be maintained.
+Indexes help most on selective filters (few matching rows); for a query that reads most of a table, a full scan can
+be faster.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed18">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- The course database already has an index on orders(customer_id)</span>
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> orders <span class="k">WHERE</span> customer_id = <span class="m">126</span>;
+</code></pre><textarea id="ed18" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">-- The course database already has an index on orders(customer_id)
+EXPLAIN QUERY PLAN
+SELECT * FROM orders WHERE customer_id = 126;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The plan shows <code>SEARCH orders USING INDEX idx_orders_customer (customer_id=?)</code> instead of <code>SCAN orders</code>. Creating
+one is a single statement: <code>CREATE INDEX idx_orders_customer ON orders (customer_id);</code>.</p>
+</details></article><article class="iq"><h3 id="what-is-the-difference-between-a-clustered-and-a-non-clustered-index">What is the difference between a clustered and a non-clustered index?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>A clustered index defines the physical order in which the table's rows are stored, so a table can have only one (in
+SQL Server, the primary key is clustered by default; MySQL InnoDB always clusters on the primary key). A non-clustered
+index is a separate structure holding the key columns plus a pointer to the row, and a table can have many. A
+covering index includes every column a query needs, so the database never visits the table. PostgreSQL has no
+maintained clustered index: tables are heaps, and <code>CLUSTER</code> reorders them only once.</p>
+</details></article><article class="iq"><h3 id="what-makes-a-predicate-sargable-and-why-does-it-matter">What makes a predicate sargable, and why does it matter?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>A sargable (search-argument-able) predicate lets the database use an index: the indexed column appears on its own on
+one side of the comparison. Wrapping the column in a function or calculation usually prevents index use, because
+the index is sorted by the raw values.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed19">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- web_events has an index on event_time</span>
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> web_events <span class="k">WHERE</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, event_time) = <span class="s">&#x27;2025-10&#x27;</span>;   <span class="c">-- scan</span>
+</code></pre><textarea id="ed19" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">-- web_events has an index on event_time
+EXPLAIN QUERY PLAN
+SELECT COUNT(*) FROM web_events WHERE strftime(&#x27;%Y-%m&#x27;, event_time) = &#x27;2025-10&#x27;;   -- scan</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed20">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> web_events
+<span class="k">WHERE</span> event_time &gt;= <span class="s">&#x27;2025-10-01&#x27;</span> <span class="k">AND</span> event_time &lt; <span class="s">&#x27;2025-11-01&#x27;</span>;                   <span class="c">-- index range search</span>
+</code></pre><textarea id="ed20" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">EXPLAIN QUERY PLAN
+SELECT COUNT(*) FROM web_events
+WHERE event_time &gt;= &#x27;2025-10-01&#x27; AND event_time &lt; &#x27;2025-11-01&#x27;;                   -- index range search</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The first plan reads <code>SCAN ... USING COVERING INDEX</code>: every index entry is visited and the function evaluated on
+each. The second reads <code>SEARCH ... (event_time&gt;? AND event_time&lt;?)</code>: the database jumps straight to the range.</p>
+<p>Other non-sargable patterns: <code>LIKE '%term'</code> (leading wildcard), <code>salary * 1.1 &gt; 100000</code>, and implicit type
+conversions. For a composite index on <code>(a, b)</code>, filters on <code>a</code> alone can use it, filters on <code>b</code> alone usually cannot
+(the leftmost-prefix rule).</p>
+</details></article><article class="iq"><h3 id="how-do-you-approach-optimizing-a-slow-query">How do you approach optimizing a slow query?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>Start with the plan, not guesses: <code>EXPLAIN</code> (SQLite <code>EXPLAIN QUERY PLAN</code>, PostgreSQL <code>EXPLAIN ANALYZE</code>, SQL Server
+the actual execution plan). Look for full scans of large tables, row estimates far from reality, and huge
+intermediate results. Then, in rough order of payoff: filter early and select only needed columns, make predicates
+sargable, aggregate before joining (avoid fan-out), replace correlated subqueries that run per row with joins or
+window functions, add or fix indexes on filter and join columns, and for warehouses, use partition and cluster keys
+so less data is scanned.</p>
+<p>Always confirm the rewritten query returns the same result as the original, then measure. A faster wrong query is
+not an optimization.</p>
+</details></article><h2 id="transactions">Transactions</h2>
+<article class="iq"><h3 id="what-is-a-transaction-and-what-does-acid-mean">What is a transaction, and what does ACID mean?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>A transaction is a group of statements that succeed or fail as one unit. ACID describes its guarantees: Atomicity
+(all changes apply or none do), Consistency (constraints hold before and after), Isolation (concurrent transactions
+do not see each other's partial work, to the degree the isolation level promises) and Durability (once committed,
+changes survive a crash).</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed21">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">BEGIN</span>;
+<span class="k">UPDATE</span> products <span class="k">SET</span> unit_price = unit_price * <span class="m">1.10</span> <span class="k">WHERE</span> category = <span class="s">&#x27;Books&#x27;</span>;
+<span class="k">ROLLBACK</span>;                                   <span class="c">-- undo: nothing was changed</span>
+<span class="k">SELECT</span> product_name, unit_price <span class="k">FROM</span> products <span class="k">WHERE</span> category = <span class="s">&#x27;Books&#x27;</span> <span class="k">LIMIT</span> <span class="m">3</span>;
+</code></pre><textarea id="ed21" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">BEGIN;
+UPDATE products SET unit_price = unit_price * 1.10 WHERE category = &#x27;Books&#x27;;
+ROLLBACK;                                   -- undo: nothing was changed
+SELECT product_name, unit_price FROM products WHERE category = &#x27;Books&#x27; LIMIT 3;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The prices shown are the originals, because the transaction was rolled back.</p>
+</details></article><article class="iq"><h3 id="what-are-isolation-levels-and-which-anomalies-do-they-prevent">What are isolation levels, and which anomalies do they prevent?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>Isolation levels trade consistency for concurrency. The SQL standard defines four: READ UNCOMMITTED (allows dirty
+reads, seeing another transaction's uncommitted changes), READ COMMITTED (no dirty reads, but re-reading a row can
+return a different value: a non-repeatable read), REPEATABLE READ (rows you read stay the same, but new matching
+rows can appear: phantoms) and SERIALIZABLE (results as if transactions ran one after another).</p>
+<p>Defaults differ: PostgreSQL, SQL Server and Oracle use READ COMMITTED; MySQL InnoDB uses REPEATABLE READ. For an
+analyst this explains why a long report run during heavy writes can see slightly inconsistent numbers, and why
+snapshot reads on a replica or warehouse are preferred for reporting.</p>
+</details></article><article class="iq"><h3 id="what-is-the-difference-between-delete-truncate-and-drop">What is the difference between DELETE, TRUNCATE and DROP?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p><code>DELETE</code> is DML: it removes the rows that match an optional WHERE, one by one, fires row triggers and can be rolled
+back. <code>TRUNCATE</code> is DDL: it removes all rows at once, much faster, usually resets identity counters and cannot take a
+WHERE. <code>DROP</code> removes the table itself, structure and data. TRUNCATE can be rolled back inside a transaction in
+PostgreSQL and SQL Server, but in MySQL and Oracle it commits implicitly. SQLite has no TRUNCATE; <code>DELETE FROM t</code>
+without WHERE is optimized to do the same.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed22">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">DELETE</span> <span class="k">FROM</span> <span class="k">returns</span> <span class="k">WHERE</span> reason = <span class="s">&#x27;Changed mind&#x27;</span>;
+<span class="k">SELECT</span> reason, <span class="f">COUNT</span>(*) <span class="k">AS</span> returns_left <span class="k">FROM</span> <span class="k">returns</span> <span class="k">GROUP</span> <span class="k">BY</span> reason;
+</code></pre><textarea id="ed22" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">DELETE FROM returns WHERE reason = &#x27;Changed mind&#x27;;
+SELECT reason, COUNT(*) AS returns_left FROM returns GROUP BY reason;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">TRUNCATE</span> <span class="k">TABLE</span> staging_orders;   <span class="c">-- all rows, fast, no WHERE</span>
+<span class="k">DROP</span> <span class="k">TABLE</span> staging_orders;       <span class="c">-- table gone</span></code></pre></figure>
+</details></article><h2 id="views-ctes-and-temporary-tables">Views, CTEs and temporary tables</h2>
+<article class="iq"><h3 id="what-is-a-view-and-how-does-it-differ-from-a-materialized-view">What is a view, and how does it differ from a materialized view?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>A view is a saved query with a name. It stores no data: every time you select from it, the query runs against the
+current tables. Views simplify repeated logic (one definition of "revenue") and can restrict which columns users
+see. A materialized view stores the query's result physically, so reading it is fast, but it is only as fresh as its
+last refresh (<code>REFRESH MATERIALIZED VIEW</code> in PostgreSQL; SQL Server's equivalent is an indexed view, kept updated
+automatically). SQLite and MySQL have no materialized views; you build a summary table instead.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed23">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">VIEW</span> sales_lines <span class="k">AS</span>
+<span class="k">SELECT</span> o.order_id, o.order_date, o.region,
+       oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">AS</span> line_revenue
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>;
+
+<span class="k">SELECT</span> region, <span class="f">ROUND</span>(<span class="f">SUM</span>(line_revenue), <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> sales_lines
+<span class="k">GROUP</span> <span class="k">BY</span> region
+<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>;
+</code></pre><textarea id="ed23" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">CREATE VIEW sales_lines AS
+SELECT o.order_id, o.order_date, o.region,
+       oi.quantity * oi.unit_price * (1 - oi.discount) AS line_revenue
+FROM orders AS o
+JOIN order_items AS oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;;
+
+SELECT region, ROUND(SUM(line_revenue), 2) AS revenue
+FROM sales_lines
+GROUP BY region
+ORDER BY revenue DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+</details></article><article class="iq"><h3 id="when-would-you-use-a-cte-a-subquery-or-a-temporary-table">When would you use a CTE, a subquery or a temporary table?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>A CTE (<code>WITH name AS (...)</code>) names a step so a multi-step query reads top to bottom, and it can be referenced
+several times in the same statement; recursive CTEs walk hierarchies. A subquery is fine for a small, single-use
+piece, such as a scalar comparison in WHERE. A temporary table physically stores an intermediate result for the
+session, so it can be indexed, inspected and reused across several statements, which helps for very large or
+repeatedly used intermediate results.</p>
+<p>Performance depends on the engine: PostgreSQL 12+ inlines a CTE that is referenced once unless you write
+<code>MATERIALIZED</code>; SQL Server always inlines CTEs, so a CTE referenced twice may run twice. When a step is expensive and reused, a temp table is the
+predictable choice.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed24">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> customer_revenue <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.customer_id, <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.customer_id
+)
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> customers,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(revenue), <span class="m">2</span>) <span class="k">AS</span> avg_revenue,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> revenue &gt; (<span class="k">SELECT</span> <span class="f">AVG</span>(revenue) <span class="k">FROM</span> customer_revenue) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> above_avg
+<span class="k">FROM</span> customer_revenue;
+</code></pre><textarea id="ed24" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">WITH customer_revenue AS (
+  SELECT o.customer_id, SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.customer_id
+)
+SELECT COUNT(*) AS customers,
+       ROUND(AVG(revenue), 2) AS avg_revenue,
+       SUM(CASE WHEN revenue &gt; (SELECT AVG(revenue) FROM customer_revenue) THEN 1 ELSE 0 END) AS above_avg
+FROM customer_revenue;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+</details></article><article class="iq"><h3 id="what-is-the-difference-between-a-correlated-and-a-non-correlated-subquery">What is the difference between a correlated and a non-correlated subquery?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>A non-correlated subquery runs independently of the outer query, logically once (for example, the company average
+salary). A correlated subquery references a column of the outer row, so logically it runs once per outer row (for
+example, the average salary of that row's department). Correlated subqueries are expressive but can be slow on large
+tables; window functions or a join to a pre-aggregated CTE often do the same work in one pass.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed25">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> e.employee_id, e.department_id, e.salary
+<span class="k">FROM</span> employees <span class="k">AS</span> e
+<span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+  <span class="k">AND</span> e.salary &gt; (<span class="k">SELECT</span> <span class="f">AVG</span>(e2.salary)
+                  <span class="k">FROM</span> employees <span class="k">AS</span> e2
+                  <span class="k">WHERE</span> e2.department_id = e.department_id
+                    <span class="k">AND</span> e2.termination_date <span class="k">IS</span> <span class="k">NULL</span>)
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed25" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT e.employee_id, e.department_id, e.salary
+FROM employees AS e
+WHERE e.termination_date IS NULL
+  AND e.salary &gt; (SELECT AVG(e2.salary)
+                  FROM employees AS e2
+                  WHERE e2.department_id = e.department_id
+                    AND e2.termination_date IS NULL)
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+</details></article><article class="iq"><h3 id="what-is-a-recursive-cte">What is a recursive CTE?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>A CTE that refers to itself. It has an anchor member (the starting rows) and a recursive member joined to the rows
+produced so far, combined with <code>UNION ALL</code>; recursion stops when the recursive member returns no new rows. Uses:
+org charts, category trees, bill of materials, and generating series of dates or numbers. SQL Server writes it
+without the <code>RECURSIVE</code> keyword.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed26">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">chain</span>(employee_id, first_name, manager_id, level) <span class="k">AS</span> (
+  <span class="k">SELECT</span> employee_id, first_name, manager_id, <span class="m">0</span>
+  <span class="k">FROM</span> employees <span class="k">WHERE</span> employee_id = <span class="m">120</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> m.employee_id, m.first_name, m.manager_id, c.level + <span class="m">1</span>
+  <span class="k">FROM</span> employees <span class="k">AS</span> m
+  <span class="k">JOIN</span> chain <span class="k">AS</span> c <span class="k">ON</span> m.employee_id = c.manager_id
+)
+<span class="k">SELECT</span> * <span class="k">FROM</span> chain;
+</code></pre><textarea id="ed26" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">WITH RECURSIVE chain(employee_id, first_name, manager_id, level) AS (
+  SELECT employee_id, first_name, manager_id, 0
+  FROM employees WHERE employee_id = 120
+  UNION ALL
+  SELECT m.employee_id, m.first_name, m.manager_id, c.level + 1
+  FROM employees AS m
+  JOIN chain AS c ON m.employee_id = c.manager_id
+)
+SELECT * FROM chain;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>This walks from employee 120 up to the CEO.</p>
+</details></article><h2 id="set-operations">Set operations</h2>
+<article class="iq"><h3 id="what-is-the-difference-between-union-and-union-all">What is the difference between UNION and UNION ALL?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>Both stack the results of two queries with the same number of compatible columns. <code>UNION</code> removes duplicate rows
+from the combined result, which requires a sort or hash step; <code>UNION ALL</code> keeps every row and is faster. Use UNION
+ALL unless you specifically need deduplication, and remember that UNION can silently remove legitimate repeated rows
+(two identical transactions). Column names come from the first query.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed27">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> (<span class="k">SELECT</span> city <span class="k">FROM</span> customers
+                              <span class="k">UNION</span> <span class="k">ALL</span>
+                              <span class="k">SELECT</span> location <span class="k">FROM</span> employees)) <span class="k">AS</span> union_all_rows,
+       (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> (<span class="k">SELECT</span> city <span class="k">FROM</span> customers
+                              <span class="k">UNION</span>
+                              <span class="k">SELECT</span> location <span class="k">FROM</span> employees)) <span class="k">AS</span> union_rows;
+</code></pre><textarea id="ed27" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT (SELECT COUNT(*) FROM (SELECT city FROM customers
+                              UNION ALL
+                              SELECT location FROM employees)) AS union_all_rows,
+       (SELECT COUNT(*) FROM (SELECT city FROM customers
+                              UNION
+                              SELECT location FROM employees)) AS union_rows;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>UNION ALL</code> returns all 820 rows (600 customers plus 220 employees); <code>UNION</code> returns only the distinct city names.</p>
+<p><code>INTERSECT</code> returns rows present in both results and <code>EXCEPT</code> rows in the first but not the second (<code>MINUS</code> in
+Oracle); MySQL supports both only from 8.0.31.</p>
+</details></article><h2 id="window-functions">Window functions</h2>
+<article class="iq"><h3 id="what-is-a-window-function-and-how-does-it-differ-from-group-by">What is a window function, and how does it differ from GROUP BY?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>A window function computes a value across a set of rows related to the current row (the window) without collapsing
+them: every input row stays in the output. GROUP BY collapses each group to one row. The window is defined by
+<code>OVER (PARTITION BY ... ORDER BY ... frame)</code>. Window functions run after WHERE, GROUP BY and HAVING, so you cannot
+filter on them in the same query's WHERE; wrap the query in a CTE.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed28">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, department_id, salary,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(salary) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> department_id), <span class="m">0</span>) <span class="k">AS</span> dept_avg,
+       <span class="f">ROUND</span>(salary - <span class="f">AVG</span>(salary) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> department_id), <span class="m">0</span>) <span class="k">AS</span> diff_from_avg
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed28" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT employee_id, department_id, salary,
+       ROUND(AVG(salary) OVER (PARTITION BY department_id), 0) AS dept_avg,
+       ROUND(salary - AVG(salary) OVER (PARTITION BY department_id), 0) AS diff_from_avg
+FROM employees
+WHERE termination_date IS NULL
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+</details></article><article class="iq"><h3 id="what-is-the-difference-between-row_number-rank-and-dense_rank">What is the difference between ROW_NUMBER, RANK and DENSE_RANK?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>All three number rows in window order. On ties, <code>ROW_NUMBER</code> gives distinct numbers in an arbitrary order (1, 2, 3),
+<code>RANK</code> gives tied rows the same number and leaves a gap (1, 1, 3), and <code>DENSE_RANK</code> gives the same number without a
+gap (1, 1, 2). Use ROW_NUMBER to pick exactly one row per group (with a tie-breaker in ORDER BY), DENSE_RANK for
+"the top N distinct values", RANK for competition-style rankings.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed29">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> salary,
+       <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> salary <span class="k">DESC</span>) <span class="k">AS</span> row_num,
+       <span class="f">RANK</span>()       <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> salary <span class="k">DESC</span>) <span class="k">AS</span> rnk,
+       <span class="f">DENSE_RANK</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> salary <span class="k">DESC</span>) <span class="k">AS</span> dense_rnk
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> salary <span class="k">IN</span> (<span class="m">1049000</span>, <span class="m">1102000</span>)
+<span class="k">ORDER</span> <span class="k">BY</span> salary <span class="k">DESC</span>;
+</code></pre><textarea id="ed29" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT salary,
+       ROW_NUMBER() OVER (ORDER BY salary DESC) AS row_num,
+       RANK()       OVER (ORDER BY salary DESC) AS rnk,
+       DENSE_RANK() OVER (ORDER BY salary DESC) AS dense_rnk
+FROM employees
+WHERE salary IN (1049000, 1102000)
+ORDER BY salary DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+</details></article><article class="iq"><h3 id="what-do-lag-and-lead-do">What do LAG and LEAD do?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p><code>LAG(col, n, default)</code> returns the value from n rows before the current row in the window order; <code>LEAD</code> returns the
+value n rows after. They replace self joins for comparing a row with its neighbor: month-over-month change, time
+since the previous order, the next event in a funnel.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed30">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, order_date,
+       <span class="f">LAG</span>(order_date) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> order_date, order_id) <span class="k">AS</span> previous_order,
+       <span class="f">ROUND</span>(<span class="f">julianday</span>(order_date)
+             - <span class="f">julianday</span>(<span class="f">LAG</span>(order_date) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> order_date, order_id)), <span class="m">2</span>) <span class="k">AS</span> days_since_previous
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> customer_id = <span class="m">126</span>
+<span class="k">ORDER</span> <span class="k">BY</span> order_date
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed30" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT order_id, order_date,
+       LAG(order_date) OVER (ORDER BY order_date, order_id) AS previous_order,
+       ROUND(julianday(order_date)
+             - julianday(LAG(order_date) OVER (ORDER BY order_date, order_id)), 2) AS days_since_previous
+FROM orders
+WHERE customer_id = 126
+ORDER BY order_date
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+</details></article><article class="iq"><h3 id="what-is-a-window-frame-and-why-does-last_value-often-give-the-wrong-answer">What is a window frame, and why does LAST_VALUE often give the wrong answer?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>The frame decides which rows within the partition an aggregate window function sees. <code>ROWS BETWEEN 6 PRECEDING AND
+CURRENT ROW</code> means a fixed number of physical rows; <code>RANGE</code> means all rows whose ORDER BY value falls in a range,
+so ties are included together. When you write <code>ORDER BY</code> without a frame, the default is <code>RANGE BETWEEN UNBOUNDED
+PRECEDING AND CURRENT ROW</code>: a running total. That default is why <code>LAST_VALUE(x) OVER (ORDER BY d)</code> returns the
+current row's value rather than the partition's last value. Specify the full frame.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed31">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> login_date,
+       <span class="f">LAST_VALUE</span>(login_date) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> login_date) <span class="k">AS</span> default_frame,
+       <span class="f">LAST_VALUE</span>(login_date) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> login_date
+         <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">UNBOUNDED</span> <span class="k">FOLLOWING</span>) <span class="k">AS</span> full_frame
+<span class="k">FROM</span> app_logins
+<span class="k">WHERE</span> customer_id = <span class="m">1</span>
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed31" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT login_date,
+       LAST_VALUE(login_date) OVER (ORDER BY login_date) AS default_frame,
+       LAST_VALUE(login_date) OVER (ORDER BY login_date
+         ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS full_frame
+FROM app_logins
+WHERE customer_id = 1
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+</details></article><h2 id="data-modeling-and-warehousing">Data modeling and warehousing</h2>
+<article class="iq"><h3 id="what-is-the-difference-between-oltp-and-olap">What is the difference between OLTP and OLAP?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>OLTP (online transaction processing) systems run the business: many small, concurrent reads and writes of single
+rows (place an order, update stock), normalized schemas, row-oriented storage, strict transactions. OLAP (online
+analytical processing) systems answer questions: fewer, large read queries that scan and aggregate millions of rows,
+denormalized star schemas, columnar storage (Snowflake, BigQuery, Redshift). Analysts query OLAP copies so heavy
+reports do not slow down the production database.</p>
+</details></article><article class="iq"><h3 id="what-is-a-star-schema-how-does-it-differ-from-a-snowflake-schema">What is a star schema? How does it differ from a snowflake schema?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>A star schema has a central fact table of measurable events at a declared grain (one row per order line, with
+quantity and revenue) surrounded by dimension tables that describe them (date, product, customer, store). Facts
+hold foreign keys and numbers; dimensions hold descriptive attributes used to filter and group. A snowflake schema
+normalizes dimensions further (product points to a separate category table), saving space at the cost of more
+joins. Star schemas are the default for BI tools such as Power BI because they are simple and fast.</p>
+<p>In Brightcart, <code>order_items</code> is the natural fact table; <code>products</code>, <code>customers</code>, <code>stores</code> and a date dimension would
+be its dimensions.</p>
+</details></article><article class="iq"><h3 id="what-does-the-grain-of-a-table-mean">What does the grain of a table mean?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>The grain is what one row represents: "one row per order", "one row per customer per day", "one row per salary
+change". Stating the grain is the first step of any analysis, because it tells you what <code>COUNT(*)</code> counts, which
+joins are safe, and which metrics can be summed. Mixing grains in one table, or joining tables of different grains
+without aggregating, is the root of most double-counting bugs.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed32">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Check a claimed grain: one row per customer per day</span>
+<span class="k">SELECT</span> customer_id, login_date, <span class="f">COUNT</span>(*) <span class="k">AS</span> n
+<span class="k">FROM</span> app_logins
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id, login_date
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt; <span class="m">1</span>;
+</code></pre><textarea id="ed32" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">-- Check a claimed grain: one row per customer per day
+SELECT customer_id, login_date, COUNT(*) AS n
+FROM app_logins
+GROUP BY customer_id, login_date
+HAVING COUNT(*) &gt; 1;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>No rows returned means the grain holds.</p>
+</details></article><article class="iq"><h3 id="what-is-a-slowly-changing-dimension-and-how-do-type-1-and-type-2-differ">What is a slowly changing dimension, and how do type 1 and type 2 differ?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>A slowly changing dimension (SCD) is an attribute that changes occasionally, such as a customer's city or an
+employee's salary. Type 1 overwrites the old value: simple, but history is lost, so last year's report changes when
+it is re-run. Type 2 adds a new row per change with validity dates (<code>valid_from</code>, <code>valid_to</code>, often an
+<code>is_current</code> flag), so you can join facts to the value that was true at the time. Brightcart's <code>salary_history</code> is
+type 2 style; <code>employees.salary</code> is type 1.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed33">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Salary in effect on 2023-01-01 for employee 2 (an &quot;as of&quot; lookup)</span>
+<span class="k">SELECT</span> employee_id, effective_date, salary
+<span class="k">FROM</span> salary_history
+<span class="k">WHERE</span> employee_id = <span class="m">2</span> <span class="k">AND</span> effective_date &lt;= <span class="s">&#x27;2023-01-01&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> effective_date <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">1</span>;
+</code></pre><textarea id="ed33" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">-- Salary in effect on 2023-01-01 for employee 2 (an &quot;as of&quot; lookup)
+SELECT employee_id, effective_date, salary
+FROM salary_history
+WHERE employee_id = 2 AND effective_date &lt;= &#x27;2023-01-01&#x27;
+ORDER BY effective_date DESC
+LIMIT 1;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+</details></article><h2 id="dialects">Dialects</h2>
+<article class="iq"><h3 id="what-are-the-most-common-syntax-differences-between-sql-dialects">What are the most common syntax differences between SQL dialects?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>Row limits: <code>LIMIT 10</code> (PostgreSQL, MySQL, SQLite), <code>TOP 10</code> (SQL Server), <code>FETCH FIRST 10 ROWS ONLY</code> (standard,
+PostgreSQL, Oracle 12c+; SQL Server needs <code>ORDER BY ... OFFSET 0 ROWS FETCH NEXT 10 ROWS ONLY</code>). String concatenation: <code>||</code> (PostgreSQL, SQLite, Oracle),
+<code>+</code> or <code>CONCAT()</code> (SQL Server), <code>CONCAT()</code> (MySQL). Case-insensitive matching: <code>LIKE</code> is case-insensitive in SQLite
+(ASCII), MySQL (default collations) and SQL Server (default collations), but case-sensitive in PostgreSQL, which
+has <code>ILIKE</code>. Identifier quoting: double quotes (standard, PostgreSQL), square brackets (SQL Server), backticks
+(MySQL).</p>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> first_name || <span class="s">&#x27; &#x27;</span> || last_name <span class="k">AS</span> name <span class="k">FROM</span> customers <span class="k">WHERE</span> city <span class="k">ILIKE</span> <span class="s">&#x27;pune&#x27;</span> <span class="k">LIMIT</span> <span class="m">10</span>;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="k">TOP</span> <span class="m">10</span> first_name + <span class="s">&#x27; &#x27;</span> + last_name <span class="k">AS</span> name <span class="k">FROM</span> customers <span class="k">WHERE</span> city <span class="k">LIKE</span> <span class="s">&#x27;pune&#x27;</span>;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">CONCAT</span>(first_name, <span class="s">&#x27; &#x27;</span>, last_name) <span class="k">AS</span> name <span class="k">FROM</span> customers <span class="k">WHERE</span> city <span class="k">LIKE</span> <span class="s">&#x27;pune&#x27;</span> <span class="k">LIMIT</span> <span class="m">10</span>;</code></pre></figure>
+</details></article><article class="iq"><h3 id="how-do-date-functions-differ-across-dialects">How do date functions differ across dialects?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>Truncating to a month: <code>DATE_TRUNC('month', d)</code> in PostgreSQL and Snowflake, <code>DATETRUNC(month, d)</code> in SQL Server
+2022+ (older: <code>DATEFROMPARTS(YEAR(d), MONTH(d), 1)</code>), <code>DATE_FORMAT(d, '%Y-%m-01')</code> in MySQL, and
+<code>date(d, 'start of month')</code> in SQLite. Differences: <code>d2 - d1</code> gives days for dates in PostgreSQL, <code>DATEDIFF(day, d1,
+d2)</code> in SQL Server, <code>DATEDIFF(d2, d1)</code> in MySQL (note the reversed argument order and no unit), and
+<code>julianday(d2) - julianday(d1)</code> in SQLite. Adding intervals: <code>d + INTERVAL '7 days'</code>, <code>DATEADD(day, 7, d)</code>,
+<code>DATE_ADD(d, INTERVAL 7 DAY)</code>, <code>date(d, '+7 days')</code>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed34">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_date,
+       <span class="f">date</span>(order_date, <span class="s">&#x27;start of month&#x27;</span>) <span class="k">AS</span> month_start,
+       <span class="f">date</span>(order_date, <span class="s">&#x27;+7 days&#x27;</span>) <span class="k">AS</span> plus_7_days,
+       <span class="f">ROUND</span>(<span class="f">julianday</span>(ship_date) - <span class="f">julianday</span>(order_date), <span class="m">1</span>) <span class="k">AS</span> days_to_ship
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> ship_date <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed34" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT order_date,
+       date(order_date, &#x27;start of month&#x27;) AS month_start,
+       date(order_date, &#x27;+7 days&#x27;) AS plus_7_days,
+       ROUND(julianday(ship_date) - julianday(order_date), 1) AS days_to_ship
+FROM orders
+WHERE ship_date IS NOT NULL
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">DATE_TRUNC</span>(<span class="s">&#x27;month&#x27;</span>, order_date) <span class="k">AS</span> month_start,
+       order_date + <span class="k">INTERVAL</span> <span class="s">&#x27;7 days&#x27;</span> <span class="k">AS</span> plus_7_days,
+       ship_date - order_date::<span class="k">date</span> <span class="k">AS</span> days_to_ship
+<span class="k">FROM</span> orders <span class="k">LIMIT</span> <span class="m">5</span>;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">DATETRUNC</span>(month, order_date) <span class="k">AS</span> month_start,
+       <span class="f">DATEADD</span>(day, <span class="m">7</span>, order_date) <span class="k">AS</span> plus_7_days,
+       <span class="f">DATEDIFF</span>(day, order_date, ship_date) <span class="k">AS</span> days_to_ship
+<span class="k">FROM</span> orders;</code></pre></figure>
+</details></article><article class="iq"><h3 id="why-can-7-2-return-3-and-how-do-you-avoid-it">Why can 7 / 2 return 3, and how do you avoid it?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p>When both operands are integers, SQLite, PostgreSQL and SQL Server perform integer division and truncate the result,
+so <code>7 / 2 = 3</code> and a percentage like <code>cancelled / total * 100</code> becomes 0. MySQL and Oracle return a decimal for <code>/</code>.
+Convert one operand first: multiply by <code>1.0</code> or <code>100.0</code>, or <code>CAST(x AS REAL)</code> (SQLite), <code>x::numeric</code> (PostgreSQL),
+<code>CAST(x AS DECIMAL(10, 2))</code> (SQL Server).</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed35">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="m">7</span> / <span class="m">2</span> <span class="k">AS</span> integer_division,
+       <span class="m">7</span> * <span class="m">1.0</span> / <span class="m">2</span> <span class="k">AS</span> decimal_division,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="m">211</span> / <span class="m">2957</span>, <span class="m">2</span>) <span class="k">AS</span> cancel_pct;
+</code></pre><textarea id="ed35" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT 7 / 2 AS integer_division,
+       7 * 1.0 / 2 AS decimal_division,
+       ROUND(100.0 * 211 / 2957, 2) AS cancel_pct;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+</details></article><article class="iq"><h3 id="how-do-you-remove-duplicate-rows-and-which-method-do-you-choose">How do you remove duplicate rows, and which method do you choose?</h3><details class="iq-a"><summary>Show model answer</summary>
+<p><code>SELECT DISTINCT</code> removes rows that are identical in every selected column. <code>GROUP BY</code> does the same and lets you
+aggregate. When duplicates differ in some columns and you must keep one specific row (the latest, the most
+complete), use <code>ROW_NUMBER() OVER (PARTITION BY &lt;business key&gt; ORDER BY &lt;preference&gt;)</code> and keep row 1: it is the
+only method that controls which row survives. To delete duplicates from a table, delete the rows whose number is
+above 1, after checking the count with a SELECT.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed36">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> lead_id, <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)) <span class="k">AS</span> email,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)) <span class="k">ORDER</span> <span class="k">BY</span> lead_id <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> raw_leads
+  <span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+)
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> leads, <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> rn = <span class="m">1</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> unique_emails
+<span class="k">FROM</span> ranked;
+</code></pre><textarea id="ed36" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">WITH ranked AS (
+  SELECT lead_id, LOWER(TRIM(email)) AS email,
+         ROW_NUMBER() OVER (PARTITION BY LOWER(TRIM(email)) ORDER BY lead_id DESC) AS rn
+  FROM raw_leads
+  WHERE email IS NOT NULL
+)
+SELECT COUNT(*) AS leads, SUM(CASE WHEN rn = 1 THEN 1 ELSE 0 END) AS unique_emails
+FROM ranked;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure></details></article></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../assets/js/app.js?v=1" defer></script><script src="../assets/js/sqlcheck.js?v=1" defer></script><script src="../assets/js/sqlrunner.js?v=1" defer></script><script src="../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

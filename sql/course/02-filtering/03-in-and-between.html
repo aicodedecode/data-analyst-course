@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IN and BETWEEN | SQL for Data Analysts</title>
+<meta name="description" content="IN and BETWEEN: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Lists (&quot;only these five stores&quot;) and ranges (&quot;prices from 500 to 1,000&quot;, &quot;orders in March&quot;) appear in nearly every report filter, and the NOT IN and BETWEEN-on-timestamps traps are favorite inte">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/02-filtering/03-in-and-between.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IN and BETWEEN | SQL for Data Analysts">
+<meta property="og:description" content="IN and BETWEEN: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Lists (&quot;only these five stores&quot;) and ranges (&quot;prices from 500 to 1,000&quot;, &quot;orders in March&quot;) appear in nearly every report filter, and the NOT IN and BETWEEN-on-timestamps traps are favorite inte">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/02-filtering/03-in-and-between.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/02-filtering/index.html">02 Filtering rows</a></li><li aria-current="page">IN and BETWEEN</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 02</span><span class="ln-title">Filtering rows</span></summary><ol><li><a href="../../course/02-filtering/01-where.html" data-lesson="02-filtering/01-where"><span class="ls-n">1</span><span class="ls-t">Filtering with WHERE</span></a></li><li><a href="../../course/02-filtering/02-and-or-not.html" data-lesson="02-filtering/02-and-or-not"><span class="ls-n">2</span><span class="ls-t">Combining conditions with AND, OR and NOT</span></a></li><li><a href="../../course/02-filtering/03-in-and-between.html" aria-current="page" data-lesson="02-filtering/03-in-and-between"><span class="ls-n">3</span><span class="ls-t">IN and BETWEEN</span></a></li><li><a href="../../course/02-filtering/04-like-patterns.html" data-lesson="02-filtering/04-like-patterns"><span class="ls-n">4</span><span class="ls-t">Pattern matching with LIKE</span></a></li><li><a href="../../course/02-filtering/05-null-logic.html" data-lesson="02-filtering/05-null-logic"><span class="ls-n">5</span><span class="ls-t">NULL and three-valued logic</span></a></li><li><a href="../../course/02-filtering/quiz.html" class="ls-quiz" data-quiz="02-filtering"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="02-filtering/03-in-and-between"><header class="lesson-head"><p class="kicker">Module 02 · Lesson 3 of 5 · 30 min</p><h1>IN and BETWEEN</h1><p class="job"><span class="job-label">On the job</span> Lists ("only these five stores") and ranges ("prices from 500 to 1,000", "orders in March") appear in nearly every report filter, and the NOT IN and BETWEEN-on-timestamps traps are favorite interview questions.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Replace chains of OR with IN, and explain why NOT IN returns nothing when the list contains NULL</li><li>Filter inclusive ranges with BETWEEN and know when a half-open range is safer</li><li>Recognize how NOT IN and BETWEEN treat rows whose value is NULL</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The operations lead asks: "How many orders did stores 1, 3 and 5 take, and which products sit in our ₹500 to
+₹1,000 price band?" You could write both with <code>OR</code>, <code>&gt;=</code> and <code>&lt;=</code>, but SQL has two shortcuts that read like the
+question: <code>IN</code> for a list of values and <code>BETWEEN</code> for a range. Both are simple, and both have one trap you need to
+know cold.</p>
+<h2 id="in-match-any-value-in-a-list">IN: match any value in a list</h2>
+<p><code>col IN (a, b, c)</code> is shorthand for <code>col = a OR col = b OR col = c</code>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Orders taken at stores 1, 3 and 5</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Orders taken at stores 1, 3 and 5</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, store_id, order_date
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> store_id <span class="k">IN</span> (<span class="m">1</span>, <span class="m">3</span>, <span class="m">5</span>)
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT order_id, store_id, order_date
+FROM orders
+WHERE store_id IN (1, 3, 5)
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Text values go in quotes as usual. <code>IN</code> also removes the need for parentheses when you combine it with <code>AND</code>,
+because it is a single condition:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Cancelled or returned orders in the South</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Cancelled or returned orders in the South</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> region = <span class="s">&#x27;South&#x27;</span>
+  <span class="k">AND</span> status <span class="k">IN</span> (<span class="s">&#x27;Cancelled&#x27;</span>, <span class="s">&#x27;Returned&#x27;</span>);
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT COUNT(*) AS orders
+FROM orders
+WHERE region = &#x27;South&#x27;
+  AND status IN (&#x27;Cancelled&#x27;, &#x27;Returned&#x27;);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>This returns 109, the same as the parenthesized <code>OR</code> version from the previous lesson, with less room for error.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">IN works with subqueries too</span></p><p>The list can come from another query: <code>WHERE customer_id IN (SELECT customer_id FROM subscriptions)</code>. You will
+use that pattern in <a href="../06-subqueries-ctes/02-subqueries-in-from-and-in.html">Subqueries in FROM and IN</a>. The
+rules in this lesson apply to it unchanged.</p></aside>
+<h2 id="not-in-exclude-a-list">NOT IN: exclude a list</h2>
+<p><code>NOT IN</code> keeps rows whose value matches <strong>none</strong> of the list:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Customers outside the three largest metros</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Customers outside the three largest metros</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id, first_name, city
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> city <span class="k">NOT</span> <span class="k">IN</span> (<span class="s">&#x27;Mumbai&#x27;</span>, <span class="s">&#x27;Delhi&#x27;</span>, <span class="s">&#x27;Bengaluru&#x27;</span>)
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT customer_id, first_name, city
+FROM customers
+WHERE city NOT IN (&#x27;Mumbai&#x27;, &#x27;Delhi&#x27;, &#x27;Bengaluru&#x27;)
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Logically, <code>x NOT IN (a, b)</code> means <code>x &lt;&gt; a AND x &lt;&gt; b</code>. Keep that expansion in mind, because it explains both
+traps below.</p>
+<h3 id="trap-1-rows-where-the-column-is-null-disappear">Trap 1: rows where the column is NULL disappear</h3>
+<p>Online orders have no store, so their <code>store_id</code> is NULL. You might expect "orders not at stores 1 or 2" to
+include them:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">NULL store_id is not kept by NOT IN</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: NULL store_id is not kept by NOT IN</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> store_id <span class="k">NOT</span> <span class="k">IN</span> (<span class="m">1</span>, <span class="m">2</span>);
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT COUNT(*) AS orders
+FROM orders
+WHERE store_id NOT IN (1, 2);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>It returns 651, only store orders. For an online order the test becomes <code>NULL &lt;&gt; 1 AND NULL &lt;&gt; 2</code>, and any
+comparison with NULL is unknown, not true, so <code>WHERE</code> drops the row. If you want those orders, say so:
+<code>WHERE store_id NOT IN (1, 2) OR store_id IS NULL</code>.</p>
+<h3 id="trap-2-a-null-inside-the-list-returns-nothing-at-all">Trap 2: a NULL inside the list returns nothing at all</h3>
+<p>Now put a NULL <strong>in</strong> the list:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A NULL in the list empties the result</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: A NULL in the list empties the result</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> store_id <span class="k">NOT</span> <span class="k">IN</span> (<span class="m">1</span>, <span class="m">2</span>, <span class="k">NULL</span>);
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT COUNT(*) AS orders
+FROM orders
+WHERE store_id NOT IN (1, 2, NULL);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Zero rows. For store 7 the test is <code>7 &lt;&gt; 1 AND 7 &lt;&gt; 2 AND 7 &lt;&gt; NULL</code>, which is <code>true AND true AND unknown</code>, which
+is unknown. No row can ever be proven different from an unknown value.</p>
+<p>Nobody types <code>NULL</code> into a list on purpose. It arrives through a subquery. "Customers who never referred anyone"
+looks like this:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Wrong: the subquery returns NULLs</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Wrong: the subquery returns NULLs</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> customers
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> customer_id <span class="k">NOT</span> <span class="k">IN</span> (<span class="k">SELECT</span> referred_by <span class="k">FROM</span> customers);
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT COUNT(*) AS customers
+FROM customers
+WHERE customer_id NOT IN (SELECT referred_by FROM customers);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Most customers signed up on their own, so <code>referred_by</code> is NULL for them, the list contains NULL, and the answer
+is 0. Remove the NULLs from the list and the real answer appears:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Right: filter NULLs out of the list</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Right: filter NULLs out of the list</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> customers
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> customer_id <span class="k">NOT</span> <span class="k">IN</span> (
+  <span class="k">SELECT</span> referred_by <span class="k">FROM</span> customers <span class="k">WHERE</span> referred_by <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+);
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT COUNT(*) AS customers
+FROM customers
+WHERE customer_id NOT IN (
+  SELECT referred_by FROM customers WHERE referred_by IS NOT NULL
+);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>498 customers never referred anyone.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">NOT IN with a list that can contain NULL</span></p><p>If any value in a <code>NOT IN</code> list is NULL, the filter returns zero rows, with no error. Whenever the list comes
+from a column that allows NULL, add <code>WHERE col IS NOT NULL</code> inside the subquery, or use <code>NOT EXISTS</code>, which you
+will meet in <a href="../05-joins/05-semi-and-anti-joins.html">Semi joins and anti joins</a>. <code>IN</code> (without <code>NOT</code>) is not
+affected: a match is a match, and a NULL in the list simply never matches.</p></aside>
+<h2 id="between-an-inclusive-range">BETWEEN: an inclusive range</h2>
+<p><code>col BETWEEN low AND high</code> means <code>col &gt;= low AND col &lt;= high</code>. Both ends are <strong>included</strong>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Products priced from 500 to 1,000 inclusive</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: Products priced from 500 to 1,000 inclusive</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> unit_price <span class="k">BETWEEN</span> <span class="m">500</span> <span class="k">AND</span> <span class="m">1000</span>
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT product_name, unit_price
+FROM products
+WHERE unit_price BETWEEN 500 AND 1000
+ORDER BY unit_price;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>A product priced exactly 500 or exactly 1000 would be in this result. The low value must come first:
+<code>BETWEEN 1000 AND 500</code> means <code>&gt;= 1000 AND &lt;= 500</code>, which no number satisfies, so it returns nothing.</p>
+<p><code>NOT BETWEEN low AND high</code> means <code>col &lt; low OR col &gt; high</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Products outside the 500 to 5,000 band</span></figcaption><div class="ed "><label class="sr-only" for="ed9">SQL editor: Products outside the 500 to 5,000 band</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> unit_price <span class="k">NOT</span> <span class="k">BETWEEN</span> <span class="m">500</span> <span class="k">AND</span> <span class="m">5000</span>
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT product_name, unit_price
+FROM products
+WHERE unit_price NOT BETWEEN 500 AND 5000
+ORDER BY unit_price;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="between-with-dates-and-timestamps">BETWEEN with dates and timestamps</h2>
+<p>On a column that holds only dates, <code>BETWEEN</code> works: <code>signup_date BETWEEN '2025-01-01' AND '2025-03-31'</code> keeps
+the whole first quarter, both ends included.</p>
+<p>On a column with a time part, it quietly loses the last day. Compare two ways of counting January 2025 orders:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">BETWEEN misses most of 31 January</span></figcaption><div class="ed "><label class="sr-only" for="ed10">SQL editor: BETWEEN misses most of 31 January</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> jan_orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date <span class="k">BETWEEN</span> <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> <span class="s">&#x27;2025-01-31&#x27;</span>;
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT COUNT(*) AS jan_orders
+FROM orders
+WHERE order_date BETWEEN &#x27;2025-01-01&#x27; AND &#x27;2025-01-31&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Half-open range: complete</span></figcaption><div class="ed "><label class="sr-only" for="ed11">SQL editor: Half-open range: complete</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> jan_orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2025-02-01&#x27;</span>;
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT COUNT(*) AS jan_orders
+FROM orders
+WHERE order_date &gt;= &#x27;2025-01-01&#x27;
+  AND order_date &lt;  &#x27;2025-02-01&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>98 against 101. The upper bound <code>'2025-01-31'</code> means midnight at the start of 31 January, so the three orders
+placed later that day (<code>'2025-01-31 13:28:49'</code> and so on) are greater than it and fall outside. Writing
+<code>'2025-01-31 23:59:59'</code> patches it here, but breaks again if the column ever stores fractions of a second.</p>
+<aside class="callout co-warning"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Warning</span><span class="co-title">Use half-open ranges for time</span></p><p>For any date-time column, prefer <code>&gt;= first_day AND &lt; day_after_last_day</code>. It is correct whatever precision the
+column stores, and consecutive periods never overlap or leave gaps.</p></aside>
+<h2 id="between-with-text">BETWEEN with text</h2>
+<p><code>BETWEEN</code> also compares text, alphabetically. That is rarely what you want: <code>city BETWEEN 'A' AND 'C'</code> keeps
+Ahmedabad, Bengaluru and Bhubaneswar but not Chennai, because <code>'Chennai'</code> sorts after <code>'C'</code>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Alphabetical ranges cut off at the boundary</span></figcaption><div class="ed "><label class="sr-only" for="ed12">SQL editor: Alphabetical ranges cut off at the boundary</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> city
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> city <span class="k">BETWEEN</span> <span class="s">&#x27;A&#x27;</span> <span class="k">AND</span> <span class="s">&#x27;C&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> city;
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT DISTINCT city
+FROM customers
+WHERE city BETWEEN &#x27;A&#x27; AND &#x27;C&#x27;
+ORDER BY city;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">BETWEEN and IN elsewhere</span></p><p><code>IN</code>, <code>NOT IN</code> and <code>BETWEEN</code> behave the same in PostgreSQL, SQL Server and MySQL, including the NULL rules.
+The time-part trap is just as real with <code>DATETIME</code>, <code>DATETIME2</code> and <code>TIMESTAMP</code> columns. PostgreSQL adds
+<code>BETWEEN SYMMETRIC</code>, which accepts the two bounds in either order.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> unit_price <span class="k">BETWEEN</span> SYMMETRIC <span class="m">1000</span> <span class="k">AND</span> <span class="m">500</span>;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="c">-- Same half-open habit in SQL Server</span>
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> jan_orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2025-02-01&#x27;</span>;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="02-filtering/03-in-and-between#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Orders from three stores</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>order_id</code>, <code>store_id</code> and <code>status</code> of every order taken at store <strong>2, 4 or 6</strong>.</p></div><div class="ed "><label class="sr-only" for="ed13">Your answer for: Orders from three stores</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, store_id, status
+<span class="k">FROM</span> orders
+</code></pre><textarea id="ed13" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT order_id, store_id, status
+FROM orders</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use <code>store_id IN (...)</code> with the three numbers, no quotes.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> order_id, store_id, status
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> store_id <span class="k">IN</span> (<span class="m">2</span>, <span class="m">4</span>, <span class="m">6</span>);</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>IN (2, 4, 6)</code> is shorthand for three <code>=</code> tests joined by <code>OR</code>.</p></details><template class="sol-src">SELECT order_id, store_id, status
+FROM orders
+WHERE store_id IN (2, 4, 6);</template></section>
+<section class="ex" id="ex-2" data-ex="02-filtering/03-in-and-between#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>March 2025 problem orders</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>order_id</code>, <code>order_date</code> and <code>status</code> of every order placed in <strong>March 2025</strong> whose status is
+<strong>Cancelled or Returned</strong>. <code>order_date</code> includes a time of day, so make sure orders from 31 March are included.</p></div><div class="ed "><label class="sr-only" for="ed14">Your answer for: March 2025 problem orders</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, order_date, status
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date <span class="k">BETWEEN</span> <span class="s">&#x27;2025-03-01&#x27;</span> <span class="k">AND</span> <span class="s">&#x27;2025-03-31&#x27;</span>
+</code></pre><textarea id="ed14" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT order_id, order_date, status
+FROM orders
+WHERE order_date BETWEEN &#x27;2025-03-01&#x27; AND &#x27;2025-03-31&#x27;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use <code>status IN (...)</code> and a half-open range: <code>order_date &gt;= '2025-03-01' AND order_date &lt; '2025-04-01'</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> order_id, order_date, status
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status <span class="k">IN</span> (<span class="s">&#x27;Cancelled&#x27;</span>, <span class="s">&#x27;Returned&#x27;</span>)
+  <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-03-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2025-04-01&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>BETWEEN '2025-03-01' AND '2025-03-31'</code> would stop at midnight on 31 March. The half-open range keeps the whole day.</p></details><template class="sol-src">SELECT order_id, order_date, status
+FROM orders
+WHERE status IN (&#x27;Cancelled&#x27;, &#x27;Returned&#x27;)
+  AND order_date &gt;= &#x27;2025-03-01&#x27;
+  AND order_date &lt;  &#x27;2025-04-01&#x27;;</template></section>
+<section class="ex" id="ex-3" data-ex="02-filtering/03-in-and-between#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Q1 2025 sign-ups outside the big three</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>customer_id</code>, <code>city</code> and <code>signup_date</code> of customers who signed up between <strong>1 January and 31 March
+2025</strong> (both included; <code>signup_date</code> has no time part) and who do <strong>not</strong> live in Mumbai, Delhi or Bengaluru.</p></div><div class="ed "><label class="sr-only" for="ed15">Your answer for: Q1 2025 sign-ups outside the big three</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed15" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>signup_date BETWEEN '2025-01-01' AND '2025-03-31'</code> is safe here because the column holds dates only. Add
+<code>city NOT IN (...)</code>. <code>city</code> never contains NULL.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> customer_id, city, signup_date
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> signup_date <span class="k">BETWEEN</span> <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> <span class="s">&#x27;2025-03-31&#x27;</span>
+  <span class="k">AND</span> city <span class="k">NOT</span> <span class="k">IN</span> (<span class="s">&#x27;Mumbai&#x27;</span>, <span class="s">&#x27;Delhi&#x27;</span>, <span class="s">&#x27;Bengaluru&#x27;</span>);</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>BETWEEN</code> includes both end dates, which is correct for a date-only column. <code>NOT IN</code> is safe because neither the
+column nor the literal list contains NULL.</p></details><template class="sol-src">SELECT customer_id, city, signup_date
+FROM customers
+WHERE signup_date BETWEEN &#x27;2025-01-01&#x27; AND &#x27;2025-03-31&#x27;
+  AND city NOT IN (&#x27;Mumbai&#x27;, &#x27;Delhi&#x27;, &#x27;Bengaluru&#x27;);</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="02-filtering/03-in-and-between#c1" data-a="1"><div class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span><p><code>referred_by</code> is NULL for most customers. What does this return?</p>
+<pre tabindex="0"><code>SELECT COUNT(*) FROM customers
+WHERE customer_id NOT IN (SELECT referred_by FROM customers);
+</code></pre></div><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>The number of customers who never referred anyone</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>0</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>An error, because the subquery returns NULL</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>All 600 customers</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The list contains NULL, so <code>customer_id &lt;&gt; NULL</code> is unknown for every row and the whole <code>NOT IN</code> can never be true. SQL raises no error. Filter NULLs out of the subquery (or use <code>NOT EXISTS</code>) to get the real count.</p></div></div>
+<div class="chk" data-chk="02-filtering/03-in-and-between#c2" data-a="2"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><code>unit_price</code> is exactly 1000 for a product. Which filter <strong>excludes</strong> it?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>WHERE unit_price BETWEEN 500 AND 1000</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>WHERE unit_price IN (1000, 2000)</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>WHERE unit_price NOT BETWEEN 500 AND 1000</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span><code>WHERE unit_price &gt;= 1000</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>BETWEEN</code> includes both bounds, so 1000 is inside the range and <code>NOT BETWEEN</code> drops it.</p></div></div>
+<div class="chk" data-chk="02-filtering/03-in-and-between#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Which filter returns <strong>every</strong> order placed on 31 January 2025, given values like <code>2025-01-31 20:40:28</code>?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span><code>WHERE order_date BETWEEN '2025-01-01' AND '2025-01-31'</code></span></label><label class="opt"><input type="radio" name="chk3" value="1"><span><code>WHERE order_date IN ('2025-01-31')</code></span></label><label class="opt"><input type="radio" name="chk3" value="2"><span><code>WHERE order_date &gt;= '2025-01-31' AND order_date &lt; '2025-02-01'</code></span></label><label class="opt"><input type="radio" name="chk3" value="3"><span><code>WHERE order_date BETWEEN '2025-01-31' AND '2025-01-31'</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Any time later than midnight makes the value greater than <code>'2025-01-31'</code>, so every option that stops at that bound misses it. The half-open range covers the whole day.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>IN (a, b, c)</code> replaces a chain of <code>OR</code>s and needs no extra parentheses.</li>
+<li><code>NOT IN</code> drops rows where the column is NULL, and returns nothing at all if the list contains NULL.</li>
+<li><code>BETWEEN low AND high</code> includes both ends; the low bound comes first.</li>
+<li>For date-time columns, use <code>&gt;= start AND &lt; next_start</code> instead of <code>BETWEEN</code>.</li>
+</ul><div class="lesson-done" data-lesson="02-filtering/03-in-and-between" data-review="IN is a shortcut for a chain of ORs and BETWEEN includes both ends; never use NOT IN on a list that can contain NULL, and never use BETWEEN for a date range on a column with a time part."><p class="ld-review"><strong>Key idea:</strong> IN is a shortcut for a chain of ORs and BETWEEN includes both ends; never use NOT IN on a list that can contain NULL, and never use BETWEEN for a date range on a column with a time part.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/02-filtering/02-and-or-not.html"><span>Previous</span>Combining conditions with AND, OR and NOT</a><a class="pg-next" href="../../course/02-filtering/04-like-patterns.html"><span>Next</span>Pattern matching with LIKE</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

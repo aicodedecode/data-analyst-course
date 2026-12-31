@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dates and times | SQL for Data Analysts</title>
+<meta name="description" content="Dates and times: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Nearly every report is cut by time (by month, by weekday, days to ship, tenure), so you need to truncate, shift and subtract dates fluently in whichever database your company uses.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/03-functions/03-date-functions.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dates and times | SQL for Data Analysts">
+<meta property="og:description" content="Dates and times: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Nearly every report is cut by time (by month, by weekday, days to ship, tenure), so you need to truncate, shift and subtract dates fluently in whichever database your company uses.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/03-functions/03-date-functions.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/03-functions/index.html">03 Functions and expressions</a></li><li aria-current="page">Dates and times</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 03</span><span class="ln-title">Functions and expressions</span></summary><ol><li><a href="../../course/03-functions/01-string-functions.html" data-lesson="03-functions/01-string-functions"><span class="ls-n">1</span><span class="ls-t">String functions</span></a></li><li><a href="../../course/03-functions/02-numeric-functions.html" data-lesson="03-functions/02-numeric-functions"><span class="ls-n">2</span><span class="ls-t">Numbers, rounding and division</span></a></li><li><a href="../../course/03-functions/03-date-functions.html" aria-current="page" data-lesson="03-functions/03-date-functions"><span class="ls-n">3</span><span class="ls-t">Dates and times</span></a></li><li><a href="../../course/03-functions/04-null-functions.html" data-lesson="03-functions/04-null-functions"><span class="ls-n">4</span><span class="ls-t">COALESCE, NULLIF and friends</span></a></li><li><a href="../../course/03-functions/05-case-expressions.html" data-lesson="03-functions/05-case-expressions"><span class="ls-n">5</span><span class="ls-t">CASE expressions</span></a></li><li><a href="../../course/03-functions/06-type-casting.html" data-lesson="03-functions/06-type-casting"><span class="ls-n">6</span><span class="ls-t">Data types and CAST</span></a></li><li><a href="../../course/03-functions/quiz.html" class="ls-quiz" data-quiz="03-functions"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="03-functions/03-date-functions"><header class="lesson-head"><p class="kicker">Module 03 · Lesson 3 of 6 · 40 min</p><h1>Dates and times</h1><p class="job"><span class="job-label">On the job</span> Nearly every report is cut by time (by month, by weekday, days to ship, tenure), so you need to truncate, shift and subtract dates fluently in whichever database your company uses.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Extract the date, month, weekday or hour from a timestamp with date() and strftime()</li><li>Shift dates with modifiers such as '+7 days' and 'start of month'</li><li>Calculate the number of days between two dates with julianday()</li><li>Translate the same logic to DATE_TRUNC, DATEADD, DATEDIFF, EXTRACT and DATE_FORMAT in other databases</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The operations lead asks: "How many days do we take to ship an order, and are weekend orders slower?" The <code>orders</code>
+table has <code>order_date</code> (a timestamp such as <code>2025-01-02 14:33:35</code>) and <code>ship_date</code> (a date). To answer, you need
+the day of the week of each order and the number of days between two dates. SQLite handles both with a small set
+of date functions.</p>
+<h2 id="how-sqlite-stores-dates">How SQLite stores dates</h2>
+<p>SQLite has no separate date type. Brightcart stores dates as ISO 8601 text: <code>YYYY-MM-DD</code> for dates and
+<code>YYYY-MM-DD HH:MM:SS</code> for timestamps. That format sorts correctly as text, which is why the range filters in
+<a href="../02-filtering/01-where.html">Filtering with WHERE</a> work. Five functions read and produce these values:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Returns</th>
+<th>Example result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>date(x, ...)</code></td>
+<td><code>YYYY-MM-DD</code></td>
+<td><code>2025-01-02</code></td>
+</tr>
+<tr>
+<td><code>time(x, ...)</code></td>
+<td><code>HH:MM:SS</code></td>
+<td><code>14:33:35</code></td>
+</tr>
+<tr>
+<td><code>datetime(x, ...)</code></td>
+<td><code>YYYY-MM-DD HH:MM:SS</code></td>
+<td><code>2025-01-02 14:33:35</code></td>
+</tr>
+<tr>
+<td><code>strftime(format, x, ...)</code></td>
+<td>text in any format you choose</td>
+<td><code>2025-01</code></td>
+</tr>
+<tr>
+<td><code>julianday(x, ...)</code></td>
+<td>a number of days (decimal)</td>
+<td><code>2460678.106655</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="parts-of-a-timestamp-date-and-strftime">Parts of a timestamp: date() and strftime()</h2>
+<p><code>date()</code> drops the time part. <code>strftime()</code> formats a value using codes such as <code>%Y</code> for the year:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Day, month, hour and weekday of each order</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Day, month, hour and weekday of each order</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id,
+       order_date,
+       <span class="f">date</span>(order_date)              <span class="k">AS</span> order_day,
+       <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, order_date) <span class="k">AS</span> order_month,
+       <span class="f">strftime</span>(<span class="s">&#x27;%H&#x27;</span>, order_date)    <span class="k">AS</span> order_hour,
+       <span class="f">strftime</span>(<span class="s">&#x27;%w&#x27;</span>, order_date)    <span class="k">AS</span> weekday_num
+<span class="k">FROM</span> orders
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT order_id,
+       order_date,
+       date(order_date)              AS order_day,
+       strftime(&#x27;%Y-%m&#x27;, order_date) AS order_month,
+       strftime(&#x27;%H&#x27;, order_date)    AS order_hour,
+       strftime(&#x27;%w&#x27;, order_date)    AS weekday_num
+FROM orders
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The examples are for <code>'2025-03-09 14:05:00'</code>, a Sunday:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%Y</code></td>
+<td>four-digit year</td>
+<td><code>2025</code></td>
+</tr>
+<tr>
+<td><code>%m</code></td>
+<td>month, <code>01</code> to <code>12</code></td>
+<td><code>03</code></td>
+</tr>
+<tr>
+<td><code>%d</code></td>
+<td>day of month, <code>01</code> to <code>31</code></td>
+<td><code>09</code></td>
+</tr>
+<tr>
+<td><code>%H</code></td>
+<td>hour, <code>00</code> to <code>23</code></td>
+<td><code>14</code></td>
+</tr>
+<tr>
+<td><code>%w</code></td>
+<td>weekday, <code>0</code> = Sunday to <code>6</code> = Saturday</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>%u</code></td>
+<td>ISO weekday, <code>1</code> = Monday to <code>7</code> = Sunday</td>
+<td><code>7</code></td>
+</tr>
+<tr>
+<td><code>%j</code></td>
+<td>day of year, <code>001</code> to <code>366</code></td>
+<td><code>068</code></td>
+</tr>
+<tr>
+<td><code>%W</code></td>
+<td>week of year, <code>00</code> to <code>53</code> (weeks start Monday)</td>
+<td><code>09</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>strftime('%Y-%m', ...)</code> is the usual way to label months for a report; you will group by it in
+<a href="../04-aggregation/02-group-by.html">Grouping with GROUP BY</a>. A weekday filter uses <code>%w</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Orders placed on a Sunday in December 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Orders placed on a Sunday in December 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, order_date
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> <span class="f">strftime</span>(<span class="s">&#x27;%w&#x27;</span>, order_date) = <span class="s">&#x27;0&#x27;</span>
+  <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-12-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT order_id, order_date
+FROM orders
+WHERE strftime(&#x27;%w&#x27;, order_date) = &#x27;0&#x27;
+  AND order_date &gt;= &#x27;2025-12-01&#x27;
+  AND order_date &lt;  &#x27;2026-01-01&#x27;
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Comparing strftime() output with a number</span></p><p><code>strftime()</code> always returns <strong>text</strong>. In SQLite, the text <code>'2025'</code> is not equal to the number <code>2025</code>, so
+<code>WHERE strftime('%Y', order_date) = 2025</code> returns zero rows, without an error. Compare with a quoted value
+(<code>= '2025'</code>), or convert with <code>CAST(strftime('%Y', order_date) AS INTEGER)</code>. Even better, filter years with a
+range on the raw column (<code>order_date &gt;= '2025-01-01' AND order_date &lt; '2026-01-01'</code>), which can use an index.</p></aside>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The text-versus-number trap, counted</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: The text-versus-number trap, counted</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">SUM</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, order_date) = <span class="m">2025</span>)   <span class="k">AS</span> compared_to_number,
+       <span class="f">SUM</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, order_date) = <span class="s">&#x27;2025&#x27;</span>) <span class="k">AS</span> compared_to_text
+<span class="k">FROM</span> orders;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT SUM(strftime(&#x27;%Y&#x27;, order_date) = 2025)   AS compared_to_number,
+       SUM(strftime(&#x27;%Y&#x27;, order_date) = &#x27;2025&#x27;) AS compared_to_text
+FROM orders;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>0 against 1,692. (<code>SUM</code> of a true/false test counts the true rows; you will use that pattern in
+<a href="../04-aggregation/04-conditional-aggregation.html">Conditional aggregation</a>.)</p>
+<h2 id="shifting-dates-with-modifiers">Shifting dates with modifiers</h2>
+<p><code>date()</code>, <code>datetime()</code>, <code>strftime()</code> and <code>julianday()</code> accept <strong>modifiers</strong> after the value, applied left to right:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 3"><table>
+<thead>
+<tr>
+<th>Modifier</th>
+<th>Effect</th>
+<th><code>date('2025-03-15', modifier)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>'+7 days'</code>, <code>'-1 day'</code></td>
+<td>add or subtract days</td>
+<td><code>2025-03-22</code>, <code>2025-03-14</code></td>
+</tr>
+<tr>
+<td><code>'+1 month'</code>, <code>'-1 year'</code></td>
+<td>add or subtract months or years</td>
+<td><code>2025-04-15</code>, <code>2024-03-15</code></td>
+</tr>
+<tr>
+<td><code>'start of month'</code></td>
+<td>first day of the month</td>
+<td><code>2025-03-01</code></td>
+</tr>
+<tr>
+<td><code>'start of year'</code></td>
+<td>1 January of the year</td>
+<td><code>2025-01-01</code></td>
+</tr>
+<tr>
+<td><code>'weekday 1'</code></td>
+<td>next Monday, or the same day if it already is one (<code>0</code> = Sunday)</td>
+<td><code>2025-03-17</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Modifiers chain. The last day of the month is "start of month, plus one month, minus one day":</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Return window and month boundaries</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Return window and month boundaries</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id,
+       <span class="f">date</span>(order_date)                                        <span class="k">AS</span> order_day,
+       <span class="f">date</span>(order_date, <span class="s">&#x27;+30 days&#x27;</span>)                            <span class="k">AS</span> return_deadline,
+       <span class="f">date</span>(order_date, <span class="s">&#x27;start of month&#x27;</span>)                      <span class="k">AS</span> month_start,
+       <span class="f">date</span>(order_date, <span class="s">&#x27;start of month&#x27;</span>, <span class="s">&#x27;+1 month&#x27;</span>, <span class="s">&#x27;-1 day&#x27;</span>) <span class="k">AS</span> month_end
+<span class="k">FROM</span> orders
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT order_id,
+       date(order_date)                                        AS order_day,
+       date(order_date, &#x27;+30 days&#x27;)                            AS return_deadline,
+       date(order_date, &#x27;start of month&#x27;)                      AS month_start,
+       date(order_date, &#x27;start of month&#x27;, &#x27;+1 month&#x27;, &#x27;-1 day&#x27;) AS month_end
+FROM orders
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>'start of month'</code> is the SQLite version of truncating a date to its month. Unlike a <code>'YYYY-MM'</code> label, it is
+still a valid date, so you can compare it, subtract from it and join on it.</p>
+<aside class="callout co-warning"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Warning</span><span class="co-title">Adding months to the 31st</span></p><p>SQLite adds a month by changing the month number and then normalizing: <code>date('2025-01-31', '+1 month')</code> is
+<code>2025-03-03</code>, because 31 February does not exist. PostgreSQL, SQL Server and MySQL return <code>2025-02-28</code>. In SQLite
+3.46 and later, adding the <code>'floor'</code> modifier gives the same answer: <code>date('2025-01-31', '+1 month', 'floor')</code>.
+For monthly logic, the safest habit is to work from <code>'start of month'</code>.</p></aside>
+<h2 id="days-between-two-dates-julianday">Days between two dates: julianday()</h2>
+<p><code>julianday()</code> turns a date into a count of days since a fixed point in 4714 BC. Subtracting two of them gives the
+days in between, including fractions of a day for times:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Days from order to shipment</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Days from order to shipment</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id,
+       order_date,
+       ship_date,
+       <span class="f">julianday</span>(ship_date) - <span class="f">julianday</span>(<span class="f">date</span>(order_date)) <span class="k">AS</span> days_to_ship,
+       <span class="f">julianday</span>(ship_date) - <span class="f">julianday</span>(order_date)       <span class="k">AS</span> raw_difference
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status = <span class="s">&#x27;Delivered&#x27;</span>
+  <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT order_id,
+       order_date,
+       ship_date,
+       julianday(ship_date) - julianday(date(order_date)) AS days_to_ship,
+       julianday(ship_date) - julianday(order_date)       AS raw_difference
+FROM orders
+WHERE status = &#x27;Delivered&#x27;
+  AND order_date &gt;= &#x27;2025-01-01&#x27;
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>ship_date</code> has no time, so it means midnight. Subtracting the full <code>order_date</code> timestamp gives fractions, and an
+order shipped the same afternoon gets a negative number (-0.78 for order 1267). Apply <code>date()</code> to the timestamp
+first, so both sides are whole days.</p>
+<p>Tenure works the same way. Pick a fixed "as of" date so the result does not change every time you run it:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Tenure in years at 1 January 2026</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Tenure in years at 1 January 2026</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id,
+       hire_date,
+       <span class="f">ROUND</span>((<span class="f">julianday</span>(<span class="s">&#x27;2026-01-01&#x27;</span>) - <span class="f">julianday</span>(hire_date)) / <span class="m">365.25</span>, <span class="m">1</span>) <span class="k">AS</span> tenure_years
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT employee_id,
+       hire_date,
+       ROUND((julianday(&#x27;2026-01-01&#x27;) - julianday(hire_date)) / 365.25, 1) AS tenure_years
+FROM employees
+WHERE termination_date IS NULL
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">'now' is not reproducible</span></p><p><code>date('now')</code> returns today's date in UTC (<code>date('now', 'localtime')</code> for local time). It is handy for live
+dashboards, but a query that uses it gives a different answer tomorrow, and Brightcart's data stops at
+31 December 2025. In analysis you will share, use a fixed as-of date.</p></aside>
+<h2 id="other-databases">Other databases</h2>
+<p>Date functions are the least portable part of SQL. The same five jobs in each dialect:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 4"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>SQLite</th>
+<th>PostgreSQL</th>
+<th>SQL Server</th>
+<th>MySQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Truncate to month</td>
+<td><code>date(d, 'start of month')</code></td>
+<td><code>DATE_TRUNC('month', d)</code></td>
+<td><code>DATETRUNC(month, d)</code> (2022+)</td>
+<td><code>DATE_FORMAT(d, '%Y-%m-01')</code></td>
+</tr>
+<tr>
+<td>Part of a date</td>
+<td><code>strftime('%m', d)</code></td>
+<td><code>EXTRACT(MONTH FROM d)</code></td>
+<td><code>DATEPART(month, d)</code>, <code>MONTH(d)</code></td>
+<td><code>EXTRACT(MONTH FROM d)</code>, <code>MONTH(d)</code></td>
+</tr>
+<tr>
+<td>Add 7 days</td>
+<td><code>date(d, '+7 days')</code></td>
+<td><code>d + INTERVAL '7 days'</code></td>
+<td><code>DATEADD(day, 7, d)</code></td>
+<td><code>DATE_ADD(d, INTERVAL 7 DAY)</code></td>
+</tr>
+<tr>
+<td>Days between</td>
+<td><code>julianday(b) - julianday(a)</code></td>
+<td><code>b::date - a::date</code></td>
+<td><code>DATEDIFF(day, a, b)</code></td>
+<td><code>DATEDIFF(b, a)</code></td>
+</tr>
+<tr>
+<td>Format as text</td>
+<td><code>strftime('%Y-%m', d)</code></td>
+<td><code>TO_CHAR(d, 'YYYY-MM')</code></td>
+<td><code>FORMAT(d, 'yyyy-MM')</code></td>
+<td><code>DATE_FORMAT(d, '%Y-%m')</code></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">DATE_TRUNC</span>(<span class="s">&#x27;month&#x27;</span>, order_date)          <span class="k">AS</span> order_month,   <span class="c">-- a timestamp, e.g. 2025-03-01 00:00:00</span>
+       <span class="f">EXTRACT</span>(DOW <span class="k">FROM</span> order_date)             <span class="k">AS</span> weekday_num,   <span class="c">-- 0 = Sunday</span>
+       ship_date - order_date::<span class="k">date</span>             <span class="k">AS</span> days_to_ship,  <span class="c">-- integer</span>
+       order_date + <span class="k">INTERVAL</span> <span class="s">&#x27;30 days&#x27;</span>          <span class="k">AS</span> return_deadline
+<span class="k">FROM</span> orders;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">DATETRUNC</span>(month, order_date)              <span class="k">AS</span> order_month,  <span class="c">-- SQL Server 2022+</span>
+       <span class="f">DATEFROMPARTS</span>(<span class="f">YEAR</span>(order_date), <span class="f">MONTH</span>(order_date), <span class="m">1</span>) <span class="k">AS</span> order_month_older_versions,
+       <span class="f">DATEDIFF</span>(day, order_date, ship_date)      <span class="k">AS</span> days_to_ship,
+       <span class="f">DATEADD</span>(day, <span class="m">30</span>, order_date)              <span class="k">AS</span> return_deadline,
+       <span class="f">EOMONTH</span>(order_date)                       <span class="k">AS</span> month_end
+<span class="k">FROM</span> orders;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">DATE_FORMAT</span>(order_date, <span class="s">&#x27;%Y-%m-01&#x27;</span>)       <span class="k">AS</span> order_month,
+       <span class="f">DAYOFWEEK</span>(order_date)                     <span class="k">AS</span> weekday_num,  <span class="c">-- 1 = Sunday</span>
+       <span class="f">DATEDIFF</span>(ship_date, order_date)           <span class="k">AS</span> days_to_ship, <span class="c">-- later date first</span>
+       <span class="f">DATE_ADD</span>(order_date, <span class="k">INTERVAL</span> <span class="m">30</span> DAY)     <span class="k">AS</span> return_deadline,
+       <span class="f">LAST_DAY</span>(order_date)                      <span class="k">AS</span> month_end
+<span class="k">FROM</span> orders;</code></pre></figure>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">DATEDIFF is not the same function everywhere</span></p><p>SQL Server's <code>DATEDIFF(unit, start, end)</code> counts <strong>boundaries crossed</strong>, not elapsed time:
+<code>DATEDIFF(month, '2025-01-31', '2025-02-01')</code> is 1 and <code>DATEDIFF(year, '2025-12-31', '2026-01-01')</code> is 1. MySQL's
+<code>DATEDIFF(end, start)</code> takes the <strong>later date first</strong> and only counts days. Weekday numbers differ too: SQLite
+and PostgreSQL use 0 for Sunday, MySQL's <code>DAYOFWEEK</code> uses 1 for Sunday, and SQL Server's <code>DATEPART(weekday, d)</code>
+depends on the session's <code>DATEFIRST</code> setting. Check the documentation before you trust a weekday number.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="03-functions/03-date-functions#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Sunday orders in December 2025</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>order_id</code> and <code>order_date</code> of every order placed on a <strong>Sunday</strong> in <strong>December 2025</strong>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Sunday orders in December 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, order_date
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> <span class="f">strftime</span>(<span class="s">&#x27;%w&#x27;</span>, order_date) = <span class="m">0</span>
+  <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-12-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT order_id, order_date
+FROM orders
+WHERE strftime(&#x27;%w&#x27;, order_date) = 0
+  AND order_date &gt;= &#x27;2025-12-01&#x27;
+  AND order_date &lt;  &#x27;2026-01-01&#x27;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>strftime('%w', order_date)</code> is <code>'0'</code> on Sundays (as text). Add a half-open range for December 2025.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> order_id, order_date
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> <span class="f">strftime</span>(<span class="s">&#x27;%w&#x27;</span>, order_date) = <span class="s">&#x27;0&#x27;</span>
+  <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-12-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The starter compares text with the number 0 and returns nothing. Quoting <code>'0'</code> compares text with text.</p></details><template class="sol-src">SELECT order_id, order_date
+FROM orders
+WHERE strftime(&#x27;%w&#x27;, order_date) = &#x27;0&#x27;
+  AND order_date &gt;= &#x27;2025-12-01&#x27;
+  AND order_date &lt;  &#x27;2026-01-01&#x27;;</template></section>
+<section class="ex" id="ex-2" data-ex="03-functions/03-date-functions#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Days to ship in January 2025</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For every <strong>Delivered</strong> order placed in <strong>January 2025</strong>, return <code>order_id</code>, <code>order_date</code>, <code>ship_date</code> and
+<code>days_to_ship</code>: the number of whole days from the order's <strong>calendar date</strong> to <code>ship_date</code> (an order shipped the
+same day has 0).</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Days to ship in January 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, order_date, ship_date,
+       <span class="f">julianday</span>(ship_date) - <span class="f">julianday</span>(order_date) <span class="k">AS</span> days_to_ship
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status = <span class="s">&#x27;Delivered&#x27;</span>
+  <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2025-02-01&#x27;</span>
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT order_id, order_date, ship_date,
+       julianday(ship_date) - julianday(order_date) AS days_to_ship
+FROM orders
+WHERE status = &#x27;Delivered&#x27;
+  AND order_date &gt;= &#x27;2025-01-01&#x27;
+  AND order_date &lt;  &#x27;2025-02-01&#x27;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>julianday(ship_date) - julianday(date(order_date))</code>. Wrapping <code>order_date</code> in <code>date()</code> removes the time part.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> order_id,
+       order_date,
+       ship_date,
+       <span class="f">julianday</span>(ship_date) - <span class="f">julianday</span>(<span class="f">date</span>(order_date)) <span class="k">AS</span> days_to_ship
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status = <span class="s">&#x27;Delivered&#x27;</span>
+  <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2025-02-01&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Without <code>date()</code>, the time of day leaks into the difference and produces fractions and negative values.</p></details><template class="sol-src">SELECT order_id,
+       order_date,
+       ship_date,
+       julianday(ship_date) - julianday(date(order_date)) AS days_to_ship
+FROM orders
+WHERE status = &#x27;Delivered&#x27;
+  AND order_date &gt;= &#x27;2025-01-01&#x27;
+  AND order_date &lt;  &#x27;2025-02-01&#x27;;</template></section>
+<section class="ex" id="ex-3" data-ex="03-functions/03-date-functions#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>How long Family memberships lasted</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For every <strong>Cancelled</strong> subscription on the <strong>Family</strong> plan, return <code>subscription_id</code>, <code>start_date</code>, <code>end_date</code>,
+<code>days_active</code> (days from <code>start_date</code> to <code>end_date</code>) and <code>start_month</code> (the first day of the start month, as a
+<code>YYYY-MM-DD</code> date).</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: How long Family memberships lasted</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Both columns are plain dates, so <code>julianday(end_date) - julianday(start_date)</code> gives whole days. The month start
+is <code>date(start_date, 'start of month')</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> subscription_id,
+       start_date,
+       end_date,
+       <span class="f">julianday</span>(end_date) - <span class="f">julianday</span>(start_date) <span class="k">AS</span> days_active,
+       <span class="f">date</span>(start_date, <span class="s">&#x27;start of month&#x27;</span>)          <span class="k">AS</span> start_month
+<span class="k">FROM</span> subscriptions
+<span class="k">WHERE</span> status = <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> <span class="k">plan</span> = <span class="s">&#x27;Family&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>'start of month'</code> keeps the value a real date, which is what a cohort analysis later in the course needs.</p></details><template class="sol-src">SELECT subscription_id,
+       start_date,
+       end_date,
+       julianday(end_date) - julianday(start_date) AS days_active,
+       date(start_date, &#x27;start of month&#x27;)          AS start_month
+FROM subscriptions
+WHERE status = &#x27;Cancelled&#x27;
+  AND plan = &#x27;Family&#x27;;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="03-functions/03-date-functions#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>What does <code>date('2025-03-15 18:22:01', 'start of month', '+1 month', '-1 day')</code> return?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code>2025-04-14</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>2025-03-31</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>2025-04-01</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span><code>2025-03-31 18:22:01</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Modifiers apply left to right: <code>2025-03-01</code>, then <code>2025-04-01</code>, then <code>2025-03-31</code>. <code>date()</code> returns only the date part, so no time appears.</p></div></div>
+<div class="chk" data-chk="03-functions/03-date-functions#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Why does <code>WHERE strftime('%m', order_date) = 3</code> return no rows in SQLite?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>%m</code> is the code for minutes</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>strftime</code> returns the text <code>'03'</code>, which is not equal to the number 3</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>SQLite cannot filter on a function</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>March has no orders</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>strftime</code> returns text, zero-padded. Compare with <code>'03'</code>, or convert with <code>CAST(... AS INTEGER) = 3</code>. (<code>%M</code> with a capital M is minutes.)</p></div></div>
+<div class="chk" data-chk="03-functions/03-date-functions#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>In SQL Server, what does <code>DATEDIFF(year, '2025-12-31', '2026-01-01')</code> return?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>0, because only one day has passed</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>1, because it counts year boundaries crossed</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>0.0027, the fraction of a year</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>An error, because the dates are in different years</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">SQL Server's <code>DATEDIFF</code> counts how many unit boundaries lie between the two values. One New Year falls in between, so the answer is 1 even though only a day passed. For true age or tenure, compare days instead.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>SQLite dates are ISO text; <code>date()</code>, <code>strftime()</code> and <code>julianday()</code> read them.</li>
+<li><code>strftime()</code> returns text: compare with <code>'2025'</code> or <code>'0'</code>, never the bare number.</li>
+<li>Modifiers chain left to right: <code>date(d, 'start of month', '+1 month', '-1 day')</code> is the month end.</li>
+<li><code>julianday(b) - julianday(a)</code> gives days between; strip time parts with <code>date()</code> first.</li>
+<li>Other databases use <code>DATE_TRUNC</code>, <code>DATEADD</code>, <code>DATEDIFF</code>, <code>EXTRACT</code> and <code>DATE_FORMAT</code>, with different argument
+  orders and weekday numbering.</li>
+</ul><div class="lesson-done" data-lesson="03-functions/03-date-functions" data-review="In SQLite, dates are ISO text handled by date(), strftime() and julianday(); strftime returns text, so compare its result with &#x27;2025&#x27;, not 2025."><p class="ld-review"><strong>Key idea:</strong> In SQLite, dates are ISO text handled by date(), strftime() and julianday(); strftime returns text, so compare its result with '2025', not 2025.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/03-functions/02-numeric-functions.html"><span>Previous</span>Numbers, rounding and division</a><a class="pg-next" href="../../course/03-functions/04-null-functions.html"><span>Next</span>COALESCE, NULLIF and friends</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

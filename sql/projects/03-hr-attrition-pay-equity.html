@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR attrition and pay equity review | SQL for Data Analysts</title>
+<meta name="description" content="Brightcart&#x27;s HR Manager must brief the leadership team on people risk before the April 2026 salary review. You will build headcount and attrition trends, find which departments and tenure bands lose people, compare pay for women and men doing the same job, test whether raises follow performance, and">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/projects/03-hr-attrition-pay-equity.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HR attrition and pay equity review | SQL for Data Analysts">
+<meta property="og:description" content="Brightcart&#x27;s HR Manager must brief the leadership team on people risk before the April 2026 salary review. You will build headcount and attrition trends, find which departments and tenure bands lose people, compare pay for women and men doing the same job, test whether raises follow performance, and">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/projects/03-hr-attrition-pay-equity.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../index.html">Learning path</a></li><li><a href="../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../powerbi/index.html">Power BI</a></li><li><a href="../../glossary.html">Glossary</a></li><li><a href="../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../index.html">SQL track</a><ul><li><a href="../course/index.html">Course</a></li><li><a href="../projects/index.html" aria-current="page">Case studies</a></li><li><a href="../interview/index.html">Interview prep</a></li><li><a href="../reference/index.html">Reference</a></li><li><a href="../playground.html">Playground</a></li><li><a href="../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../projects/index.html">Case studies</a></li><li aria-current="page">HR attrition and pay equity review</li></ol></nav>
+<div class="wrap narrow"><article class="prose page-project" data-page="projects/03-hr-attrition-pay-equity"><header class="page-head"><h1>HR attrition and pay equity review</h1><p class="lede">Brightcart's HR Manager must brief the leadership team on people risk before the April 2026 salary review. You will build headcount and attrition trends, find which departments and tenure bands lose people, compare pay for women and men doing the same job, test whether raises follow performance, and check managers' spans of control. The deliverable is a people-analytics memo with ten supporting queries.</p><dl class="facts"><div><dt>Level</dt><dd>Intermediate</dd></div><div><dt>Tables</dt><dd>employees, departments, salary_history</dd></div><div><dt>Skills</dt><dd>aggregation, conditional aggregation, self joins, window functions, CTEs</dd></div></dl><p class="db-note">Queries here run in your browser on the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><h2 id="the-brief">The brief</h2>
+<p><strong>Stakeholder:</strong> Pooja Taylor, HR Manager, presenting to the CEO and department heads.</p>
+<p><strong>The question:</strong> "Before the April salary review I need three answers. Where are we losing people and when in
+their tenure? Do we pay women and men fairly for the same job? And are raises rewarding performance? Also flag any
+manager whose team is too large or too small."</p>
+<p><strong>Deadline:</strong> a two-page memo for the leadership meeting next Thursday.</p>
+<p><strong>Definitions agreed with HR:</strong></p>
+<ul>
+<li>An employee is <strong>active</strong> when <code>termination_date IS NULL</code>; a <strong>leaver</strong> has a termination date.</li>
+<li><strong>Headcount at a date</strong> = employees hired on or before that date and not yet terminated on that date.</li>
+<li><strong>Annual attrition rate</strong> = leavers in the year / average of the headcount at the start and at the end of the
+  year * 100.</li>
+<li><strong>Tenure</strong> runs from <code>hire_date</code> to <code>termination_date</code>, or to <code>'2025-12-31'</code> for active employees, in years of
+  365.25 days.</li>
+<li>Pay comparisons use current <code>salary</code> of active employees whose <code>gender</code> is recorded (<code>'F'</code> or <code>'M'</code>).
+  Three employees have not disclosed gender; they are excluded from gender comparisons only.</li>
+</ul>
+<h2 id="the-data">The data</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Grain</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../data/employees.csv">employees.csv</a></td>
+<td>one row per employee, past and present</td>
+<td>department, title, manager, dates, salary, gender, rating</td>
+</tr>
+<tr>
+<td><a href="../data/departments.csv">departments.csv</a></td>
+<td>one row per department</td>
+<td>department names</td>
+</tr>
+<tr>
+<td><a href="../data/salary_history.csv">salary_history.csv</a></td>
+<td>one row per salary change</td>
+<td>raises over time</td>
+</tr>
+</tbody>
+</table></div>
+<p>The whole database is also available as one SQLite file: <a href="../assets/db/course.sqlite">course.sqlite</a>.</p>
+<p><code>salary_history</code> has one row at hire and one row for each April revision. The first row per employee is the hiring
+salary, not a raise, so it has no previous salary to compare with. <code>manager_id</code> points back to <code>employees</code>, so
+spans of control need a self join.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Active employees with their department and manager</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Active employees with their department and manager</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> e.employee_id, e.first_name, e.job_title, d.department_name,
+       m.first_name || <span class="s">&#x27; &#x27;</span> || m.last_name <span class="k">AS</span> manager_name, e.salary
+<span class="k">FROM</span> employees <span class="k">AS</span> e
+<span class="k">JOIN</span> departments <span class="k">AS</span> d <span class="k">ON</span> d.department_id = e.department_id
+<span class="k">LEFT</span> <span class="k">JOIN</span> employees <span class="k">AS</span> m <span class="k">ON</span> m.employee_id = e.manager_id
+<span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT e.employee_id, e.first_name, e.job_title, d.department_name,
+       m.first_name || &#x27; &#x27; || m.last_name AS manager_name, e.salary
+FROM employees AS e
+JOIN departments AS d ON d.department_id = e.department_id
+LEFT JOIN employees AS m ON m.employee_id = e.manager_id
+WHERE e.termination_date IS NULL
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="tasks">Tasks</h2>
+<section class="ex" id="ex-1" data-ex="projects/03-hr-attrition-pay-equity#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol>
+<li>Department snapshot</li>
+</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per department with <code>department_name</code>, <code>active_headcount</code> (active employees), <code>leavers</code> (employees
+who have left, at any time) and <code>avg_active_salary</code> (average salary of active employees, rounded to 0 decimals).</p></div><div class="ed "><label class="sr-only" for="ed2">Your answer for: 1. Department snapshot</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> d.department_name, <span class="f">COUNT</span>(*) <span class="k">AS</span> employees
+<span class="k">FROM</span> employees <span class="k">AS</span> e
+<span class="k">JOIN</span> departments <span class="k">AS</span> d <span class="k">ON</span> d.department_id = e.department_id
+<span class="k">GROUP</span> <span class="k">BY</span> d.department_name;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT d.department_name, COUNT(*) AS employees
+FROM employees AS e
+JOIN departments AS d ON d.department_id = e.department_id
+GROUP BY d.department_name;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join <code>employees</code> to <code>departments</code> and use conditional aggregation: <code>SUM(CASE WHEN e.termination_date IS NULL THEN
+1 ELSE 0 END)</code>. <code>AVG(CASE WHEN ... THEN e.salary END)</code> averages only the active rows because the others are NULL.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> d.department_name,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> active_headcount,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> e.termination_date <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> leavers,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(<span class="k">CASE</span> <span class="k">WHEN</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">THEN</span> e.salary <span class="k">END</span>), <span class="m">0</span>) <span class="k">AS</span> avg_active_salary
+<span class="k">FROM</span> employees <span class="k">AS</span> e
+<span class="k">JOIN</span> departments <span class="k">AS</span> d <span class="k">ON</span> d.department_id = e.department_id
+<span class="k">GROUP</span> <span class="k">BY</span> d.department_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Sales is the largest team (43 active) and also has the most leavers (9). The CASE without ELSE returns NULL for
+leavers, and AVG ignores NULLs, so the average covers active staff only.</p></details><template class="sol-src">SELECT d.department_name,
+       SUM(CASE WHEN e.termination_date IS NULL THEN 1 ELSE 0 END) AS active_headcount,
+       SUM(CASE WHEN e.termination_date IS NOT NULL THEN 1 ELSE 0 END) AS leavers,
+       ROUND(AVG(CASE WHEN e.termination_date IS NULL THEN e.salary END), 0) AS avg_active_salary
+FROM employees AS e
+JOIN departments AS d ON d.department_id = e.department_id
+GROUP BY d.department_name;</template></section>
+<section class="ex" id="ex-2" data-ex="projects/03-hr-attrition-pay-equity#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="2">
+<li>Hires, leavers and headcount by year</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each year from 2019 to 2025, return <code>year</code> (integer), <code>hires</code> (employees hired that year), <code>leavers</code>
+(employees terminated that year) and <code>year_end_headcount</code> (employees hired on or before 31 December of that year
+and not terminated on or before that date). Sort by <code>year</code>.</p></div><div class="ed "><label class="sr-only" for="ed3">Your answer for: 2. Hires, leavers and headcount by year</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Create the list of years with a recursive CTE or <code>VALUES</code>, then use scalar subqueries (or a join with conditional
+aggregation) against <code>employees</code>. Compare dates as text: <code>hire_date &lt;= year || '-12-31'</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">years</span>(year) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="m">2019</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> year + <span class="m">1</span> <span class="k">FROM</span> years <span class="k">WHERE</span> year &lt; <span class="m">2025</span>
+)
+<span class="k">SELECT</span> y.year,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> e.hire_date &gt;= y.year || <span class="s">&#x27;-01-01&#x27;</span> <span class="k">AND</span> e.hire_date &lt;= y.year || <span class="s">&#x27;-12-31&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> hires,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> e.termination_date &gt;= y.year || <span class="s">&#x27;-01-01&#x27;</span> <span class="k">AND</span> e.termination_date &lt;= y.year || <span class="s">&#x27;-12-31&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> leavers,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> e.hire_date &lt;= y.year || <span class="s">&#x27;-12-31&#x27;</span>
+                 <span class="k">AND</span> (e.termination_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> e.termination_date &gt; y.year || <span class="s">&#x27;-12-31&#x27;</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> year_end_headcount
+<span class="k">FROM</span> years <span class="k">AS</span> y
+<span class="k">CROSS</span> <span class="k">JOIN</span> employees <span class="k">AS</span> e
+<span class="k">GROUP</span> <span class="k">BY</span> y.year
+<span class="k">ORDER</span> <span class="k">BY</span> y.year;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The CROSS JOIN pairs every year with every employee (7 x 220 rows), and conditional aggregation decides which
+pairs count for each measure. <code>year || '-12-31'</code> turns the integer into a date string. Headcount more than doubled
+from 89 at the end of 2021 to 191 at the end of 2025.</p></details><template class="sol-src">WITH RECURSIVE years(year) AS (
+  SELECT 2019
+  UNION ALL
+  SELECT year + 1 FROM years WHERE year &lt; 2025
+)
+SELECT y.year,
+       SUM(CASE WHEN e.hire_date &gt;= y.year || &#x27;-01-01&#x27; AND e.hire_date &lt;= y.year || &#x27;-12-31&#x27; THEN 1 ELSE 0 END) AS hires,
+       SUM(CASE WHEN e.termination_date &gt;= y.year || &#x27;-01-01&#x27; AND e.termination_date &lt;= y.year || &#x27;-12-31&#x27; THEN 1 ELSE 0 END) AS leavers,
+       SUM(CASE WHEN e.hire_date &lt;= y.year || &#x27;-12-31&#x27;
+                 AND (e.termination_date IS NULL OR e.termination_date &gt; y.year || &#x27;-12-31&#x27;) THEN 1 ELSE 0 END) AS year_end_headcount
+FROM years AS y
+CROSS JOIN employees AS e
+GROUP BY y.year
+ORDER BY y.year;</template></section>
+<section class="ex" id="ex-3" data-ex="projects/03-hr-attrition-pay-equity#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="3">
+<li>Annual attrition rate</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For 2022 to 2025, return <code>year</code>, <code>start_headcount</code> (employees hired before 1 January and not terminated before 1
+January), <code>end_headcount</code> (as in task 2), <code>leavers</code> and <code>attrition_pct</code> (leavers / average of start and end
+headcount * 100, rounded to 1 decimal). Sort by <code>year</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: 3. Annual attrition rate</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Reuse the years-by-employees pattern. Start headcount: <code>hire_date &lt; year || '-01-01'</code> and termination NULL or on or
+after <code>year || '-01-01'</code>. Divide by <code>(start + end) / 2.0</code> so the division is not integer division.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">years</span>(year) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="m">2022</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> year + <span class="m">1</span> <span class="k">FROM</span> years <span class="k">WHERE</span> year &lt; <span class="m">2025</span>
+),
+counts <span class="k">AS</span> (
+  <span class="k">SELECT</span> y.year,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> e.hire_date &lt; y.year || <span class="s">&#x27;-01-01&#x27;</span>
+                   <span class="k">AND</span> (e.termination_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> e.termination_date &gt;= y.year || <span class="s">&#x27;-01-01&#x27;</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> start_headcount,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> e.hire_date &lt;= y.year || <span class="s">&#x27;-12-31&#x27;</span>
+                   <span class="k">AND</span> (e.termination_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> e.termination_date &gt; y.year || <span class="s">&#x27;-12-31&#x27;</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> end_headcount,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> e.termination_date &gt;= y.year || <span class="s">&#x27;-01-01&#x27;</span>
+                   <span class="k">AND</span> e.termination_date &lt;= y.year || <span class="s">&#x27;-12-31&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> leavers
+  <span class="k">FROM</span> years <span class="k">AS</span> y
+  <span class="k">CROSS</span> <span class="k">JOIN</span> employees <span class="k">AS</span> e
+  <span class="k">GROUP</span> <span class="k">BY</span> y.year
+)
+<span class="k">SELECT</span> year, start_headcount, end_headcount, leavers,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * leavers / ((start_headcount + end_headcount) / <span class="m">2.0</span>), <span class="m">1</span>) <span class="k">AS</span> attrition_pct
+<span class="k">FROM</span> counts
+<span class="k">ORDER</span> <span class="k">BY</span> year;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Dividing by average headcount is the standard HR convention; dividing by end headcount would understate attrition
+in a growing company. Attrition has stayed between 4.0% and 7.3%, low for retail; it peaked in 2023 and fell in 2024 and 2025.</p></details><template class="sol-src">WITH RECURSIVE years(year) AS (
+  SELECT 2022
+  UNION ALL
+  SELECT year + 1 FROM years WHERE year &lt; 2025
+),
+counts AS (
+  SELECT y.year,
+         SUM(CASE WHEN e.hire_date &lt; y.year || &#x27;-01-01&#x27;
+                   AND (e.termination_date IS NULL OR e.termination_date &gt;= y.year || &#x27;-01-01&#x27;) THEN 1 ELSE 0 END) AS start_headcount,
+         SUM(CASE WHEN e.hire_date &lt;= y.year || &#x27;-12-31&#x27;
+                   AND (e.termination_date IS NULL OR e.termination_date &gt; y.year || &#x27;-12-31&#x27;) THEN 1 ELSE 0 END) AS end_headcount,
+         SUM(CASE WHEN e.termination_date &gt;= y.year || &#x27;-01-01&#x27;
+                   AND e.termination_date &lt;= y.year || &#x27;-12-31&#x27; THEN 1 ELSE 0 END) AS leavers
+  FROM years AS y
+  CROSS JOIN employees AS e
+  GROUP BY y.year
+)
+SELECT year, start_headcount, end_headcount, leavers,
+       ROUND(100.0 * leavers / ((start_headcount + end_headcount) / 2.0), 1) AS attrition_pct
+FROM counts
+ORDER BY year;</template></section>
+<section class="ex" id="ex-4" data-ex="projects/03-hr-attrition-pay-equity#e4" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="4">
+<li>Which departments lose people</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per department that has ever had a leaver, with <code>department_name</code>, <code>ever_employed</code> (all employees,
+past and present), <code>leavers</code> and <code>left_pct</code> (leavers / ever employed * 100, rounded to 1 decimal). Sort by
+<code>left_pct</code> descending, then <code>department_name</code>.</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: 4. Which departments lose people</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Group by department and keep groups with <code>HAVING SUM(CASE WHEN termination_date IS NOT NULL THEN 1 ELSE 0 END) &gt; 0</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> d.department_name,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> ever_employed,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> e.termination_date <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> leavers,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> e.termination_date <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) / <span class="f">COUNT</span>(*), <span class="m">1</span>) <span class="k">AS</span> left_pct
+<span class="k">FROM</span> employees <span class="k">AS</span> e
+<span class="k">JOIN</span> departments <span class="k">AS</span> d <span class="k">ON</span> d.department_id = e.department_id
+<span class="k">GROUP</span> <span class="k">BY</span> d.department_name
+<span class="k">HAVING</span> <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> e.termination_date <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) &gt; <span class="m">0</span>
+<span class="k">ORDER</span> <span class="k">BY</span> left_pct <span class="k">DESC</span>, d.department_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>This is a cumulative rate over the company's whole history, not an annual rate, so say so in the memo. Data &amp;
+Analytics (5 of 21) and Human Resources (2 of 9) lose the highest share, but the HR number rests on two people:
+small denominators make percentages jumpy.</p></details><template class="sol-src">SELECT d.department_name,
+       COUNT(*) AS ever_employed,
+       SUM(CASE WHEN e.termination_date IS NOT NULL THEN 1 ELSE 0 END) AS leavers,
+       ROUND(100.0 * SUM(CASE WHEN e.termination_date IS NOT NULL THEN 1 ELSE 0 END) / COUNT(*), 1) AS left_pct
+FROM employees AS e
+JOIN departments AS d ON d.department_id = e.department_id
+GROUP BY d.department_name
+HAVING SUM(CASE WHEN e.termination_date IS NOT NULL THEN 1 ELSE 0 END) &gt; 0
+ORDER BY left_pct DESC, d.department_name;</template></section>
+<section class="ex" id="ex-5" data-ex="projects/03-hr-attrition-pay-equity#e5" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="5">
+<li>Attrition by tenure band</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Put every employee in a tenure band, <code>'Under 1 year'</code>, <code>'1 to 2 years'</code>, <code>'2 to 4 years'</code> or <code>'4 years or more'</code>
+(lower bound inclusive), using tenure to <code>termination_date</code> or to <code>'2025-12-31'</code> for active staff. Return
+<code>tenure_band</code>, <code>employees</code>, <code>leavers</code> and <code>left_pct</code> (rounded to 1 decimal), sorted from the shortest band to the
+longest.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: 5. Attrition by tenure band</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Compute tenure in years with <code>(julianday(COALESCE(termination_date, '2025-12-31')) - julianday(hire_date)) /
+365.25</code> in a CTE, band it with CASE, and sort with a CASE that maps each band to 1 to 4.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> t <span class="k">AS</span> (
+  <span class="k">SELECT</span> termination_date,
+         (<span class="f">julianday</span>(<span class="f">COALESCE</span>(termination_date, <span class="s">&#x27;2025-12-31&#x27;</span>)) - <span class="f">julianday</span>(hire_date)) / <span class="m">365.25</span> <span class="k">AS</span> tenure_years
+  <span class="k">FROM</span> employees
+),
+banded <span class="k">AS</span> (
+  <span class="k">SELECT</span> termination_date,
+         <span class="k">CASE</span>
+           <span class="k">WHEN</span> tenure_years &lt; <span class="m">1</span> <span class="k">THEN</span> <span class="s">&#x27;Under 1 year&#x27;</span>
+           <span class="k">WHEN</span> tenure_years &lt; <span class="m">2</span> <span class="k">THEN</span> <span class="s">&#x27;1 to 2 years&#x27;</span>
+           <span class="k">WHEN</span> tenure_years &lt; <span class="m">4</span> <span class="k">THEN</span> <span class="s">&#x27;2 to 4 years&#x27;</span>
+           <span class="k">ELSE</span> <span class="s">&#x27;4 years or more&#x27;</span>
+         <span class="k">END</span> <span class="k">AS</span> tenure_band
+  <span class="k">FROM</span> t
+)
+<span class="k">SELECT</span> tenure_band,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> employees,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> termination_date <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> leavers,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> termination_date <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) / <span class="f">COUNT</span>(*), <span class="m">1</span>) <span class="k">AS</span> left_pct
+<span class="k">FROM</span> banded
+<span class="k">GROUP</span> <span class="k">BY</span> tenure_band
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="k">CASE</span> tenure_band
+           <span class="k">WHEN</span> <span class="s">&#x27;Under 1 year&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">WHEN</span> <span class="s">&#x27;1 to 2 years&#x27;</span> <span class="k">THEN</span> <span class="m">2</span>
+           <span class="k">WHEN</span> <span class="s">&#x27;2 to 4 years&#x27;</span> <span class="k">THEN</span> <span class="m">3</span> <span class="k">ELSE</span> <span class="m">4</span> <span class="k">END</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Leavers fall in the first four years; nobody with four or more years of tenure has left. The memo should say
+"retention risk is concentrated in the first four years" and suggest onboarding and year-two career conversations.</p></details><template class="sol-src">WITH t AS (
+  SELECT termination_date,
+         (julianday(COALESCE(termination_date, &#x27;2025-12-31&#x27;)) - julianday(hire_date)) / 365.25 AS tenure_years
+  FROM employees
+),
+banded AS (
+  SELECT termination_date,
+         CASE
+           WHEN tenure_years &lt; 1 THEN &#x27;Under 1 year&#x27;
+           WHEN tenure_years &lt; 2 THEN &#x27;1 to 2 years&#x27;
+           WHEN tenure_years &lt; 4 THEN &#x27;2 to 4 years&#x27;
+           ELSE &#x27;4 years or more&#x27;
+         END AS tenure_band
+  FROM t
+)
+SELECT tenure_band,
+       COUNT(*) AS employees,
+       SUM(CASE WHEN termination_date IS NOT NULL THEN 1 ELSE 0 END) AS leavers,
+       ROUND(100.0 * SUM(CASE WHEN termination_date IS NOT NULL THEN 1 ELSE 0 END) / COUNT(*), 1) AS left_pct
+FROM banded
+GROUP BY tenure_band
+ORDER BY CASE tenure_band
+           WHEN &#x27;Under 1 year&#x27; THEN 1 WHEN &#x27;1 to 2 years&#x27; THEN 2
+           WHEN &#x27;2 to 4 years&#x27; THEN 3 ELSE 4 END;</template></section>
+<section class="ex" id="ex-6" data-ex="projects/03-hr-attrition-pay-equity#e6" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="6">
+<li>Pay by gender within job title</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Compare like with like. For active employees, return one row per <code>job_title</code> that has at least 3 women and at
+least 3 men, with <code>job_title</code>, <code>women</code>, <code>men</code>, <code>avg_salary_women</code>, <code>avg_salary_men</code> (both rounded to 0 decimals)
+and <code>gap_pct</code> ((men's average - women's average) / men's average * 100, rounded to 1 decimal; positive means
+women are paid less). Sort by <code>gap_pct</code> descending, then <code>job_title</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: 6. Pay by gender within job title</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Group active employees by <code>job_title</code> with <code>SUM(CASE WHEN gender = 'F' THEN 1 ELSE 0 END)</code> and
+<code>AVG(CASE WHEN gender = 'F' THEN salary END)</code>; filter titles in <code>HAVING</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> t <span class="k">AS</span> (
+  <span class="k">SELECT</span> job_title,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> gender = <span class="s">&#x27;F&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> women,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> gender = <span class="s">&#x27;M&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> men,
+         <span class="f">AVG</span>(<span class="k">CASE</span> <span class="k">WHEN</span> gender = <span class="s">&#x27;F&#x27;</span> <span class="k">THEN</span> salary <span class="k">END</span>) <span class="k">AS</span> avg_f,
+         <span class="f">AVG</span>(<span class="k">CASE</span> <span class="k">WHEN</span> gender = <span class="s">&#x27;M&#x27;</span> <span class="k">THEN</span> salary <span class="k">END</span>) <span class="k">AS</span> avg_m
+  <span class="k">FROM</span> employees
+  <span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> job_title
+  <span class="k">HAVING</span> <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> gender = <span class="s">&#x27;F&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) &gt;= <span class="m">3</span>
+     <span class="k">AND</span> <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> gender = <span class="s">&#x27;M&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) &gt;= <span class="m">3</span>
+)
+<span class="k">SELECT</span> job_title, women, men,
+       <span class="f">ROUND</span>(avg_f, <span class="m">0</span>) <span class="k">AS</span> avg_salary_women,
+       <span class="f">ROUND</span>(avg_m, <span class="m">0</span>) <span class="k">AS</span> avg_salary_men,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (avg_m - avg_f) / avg_m, <span class="m">1</span>) <span class="k">AS</span> gap_pct
+<span class="k">FROM</span> t
+<span class="k">ORDER</span> <span class="k">BY</span> gap_pct <span class="k">DESC</span>, job_title;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Comparing within a title removes the effect of job mix. The minimum of three per group keeps one person's salary
+from being published as a group average, a common privacy rule in pay reporting. Gaps run in both directions;
+the widest against women is Performance Marketer (9.5%, 5 women and 4 men).</p></details><template class="sol-src">WITH t AS (
+  SELECT job_title,
+         SUM(CASE WHEN gender = &#x27;F&#x27; THEN 1 ELSE 0 END) AS women,
+         SUM(CASE WHEN gender = &#x27;M&#x27; THEN 1 ELSE 0 END) AS men,
+         AVG(CASE WHEN gender = &#x27;F&#x27; THEN salary END) AS avg_f,
+         AVG(CASE WHEN gender = &#x27;M&#x27; THEN salary END) AS avg_m
+  FROM employees
+  WHERE termination_date IS NULL
+  GROUP BY job_title
+  HAVING SUM(CASE WHEN gender = &#x27;F&#x27; THEN 1 ELSE 0 END) &gt;= 3
+     AND SUM(CASE WHEN gender = &#x27;M&#x27; THEN 1 ELSE 0 END) &gt;= 3
+)
+SELECT job_title, women, men,
+       ROUND(avg_f, 0) AS avg_salary_women,
+       ROUND(avg_m, 0) AS avg_salary_men,
+       ROUND(100.0 * (avg_m - avg_f) / avg_m, 1) AS gap_pct
+FROM t
+ORDER BY gap_pct DESC, job_title;</template></section>
+<section class="ex" id="ex-7" data-ex="projects/03-hr-attrition-pay-equity#e7" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="7">
+<li>Raw gap versus like-for-like gap</li>
+</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row with <code>raw_gap_pct</code> (company-wide average salary of active men minus that of active women, divided
+by the men's average * 100, rounded to 1 decimal) and <code>adjusted_gap_pct</code>: for each active woman whose job title
+has at least one active man, divide her salary by the average salary of active men in her title; the adjusted gap
+is (1 - the average of those ratios) * 100, rounded to 1 decimal. Positive values mean women are paid less.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: 7. Raw gap versus like-for-like gap</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Build a CTE of active employees with known gender and a second CTE with the men's average per <code>job_title</code>. Join
+women to it on <code>job_title</code>; the inner join drops titles with no men automatically.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> active <span class="k">AS</span> (
+  <span class="k">SELECT</span> job_title, gender, salary
+  <span class="k">FROM</span> employees
+  <span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+    <span class="k">AND</span> gender <span class="k">IN</span> (<span class="s">&#x27;F&#x27;</span>, <span class="s">&#x27;M&#x27;</span>)
+),
+men_by_title <span class="k">AS</span> (
+  <span class="k">SELECT</span> job_title, <span class="f">AVG</span>(salary) <span class="k">AS</span> men_avg
+  <span class="k">FROM</span> active
+  <span class="k">WHERE</span> gender = <span class="s">&#x27;M&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> job_title
+)
+<span class="k">SELECT</span>
+  (<span class="k">SELECT</span> <span class="f">ROUND</span>(<span class="m">100.0</span> * (<span class="f">AVG</span>(<span class="k">CASE</span> <span class="k">WHEN</span> gender = <span class="s">&#x27;M&#x27;</span> <span class="k">THEN</span> salary <span class="k">END</span>) - <span class="f">AVG</span>(<span class="k">CASE</span> <span class="k">WHEN</span> gender = <span class="s">&#x27;F&#x27;</span> <span class="k">THEN</span> salary <span class="k">END</span>))
+                / <span class="f">AVG</span>(<span class="k">CASE</span> <span class="k">WHEN</span> gender = <span class="s">&#x27;M&#x27;</span> <span class="k">THEN</span> salary <span class="k">END</span>), <span class="m">1</span>)
+   <span class="k">FROM</span> active) <span class="k">AS</span> raw_gap_pct,
+  (<span class="k">SELECT</span> <span class="f">ROUND</span>(<span class="m">100.0</span> * (<span class="m">1</span> - <span class="f">AVG</span>(a.salary / m.men_avg)), <span class="m">1</span>)
+   <span class="k">FROM</span> active <span class="k">AS</span> a
+   <span class="k">JOIN</span> men_by_title <span class="k">AS</span> m <span class="k">ON</span> m.job_title = a.job_title
+   <span class="k">WHERE</span> a.gender = <span class="s">&#x27;F&#x27;</span>) <span class="k">AS</span> adjusted_gap_pct;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The raw figure is negative: women earn more on average, because more women hold the senior titles. The
+like-for-like figure is close to zero. Both numbers are true; they answer different questions (representation
+versus equal pay for equal work), and a good memo reports both.</p></details><template class="sol-src">WITH active AS (
+  SELECT job_title, gender, salary
+  FROM employees
+  WHERE termination_date IS NULL
+    AND gender IN (&#x27;F&#x27;, &#x27;M&#x27;)
+),
+men_by_title AS (
+  SELECT job_title, AVG(salary) AS men_avg
+  FROM active
+  WHERE gender = &#x27;M&#x27;
+  GROUP BY job_title
+)
+SELECT
+  (SELECT ROUND(100.0 * (AVG(CASE WHEN gender = &#x27;M&#x27; THEN salary END) - AVG(CASE WHEN gender = &#x27;F&#x27; THEN salary END))
+                / AVG(CASE WHEN gender = &#x27;M&#x27; THEN salary END), 1)
+   FROM active) AS raw_gap_pct,
+  (SELECT ROUND(100.0 * (1 - AVG(a.salary / m.men_avg)), 1)
+   FROM active AS a
+   JOIN men_by_title AS m ON m.job_title = a.job_title
+   WHERE a.gender = &#x27;F&#x27;) AS adjusted_gap_pct;</template></section>
+<section class="ex" id="ex-8" data-ex="projects/03-hr-attrition-pay-equity#e8" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="8">
+<li>Raises by year</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Using <code>salary_history</code>, compute each raise as the percentage change from the previous salary row of the same
+employee. Return one row per year of <code>effective_date</code> with <code>year</code> (text), <code>raises</code>, <code>avg_raise_pct</code>,
+<code>min_raise_pct</code> and <code>max_raise_pct</code> (each rounded to 2 decimals). Exclude hiring rows, which have no previous
+salary. Sort by <code>year</code>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: 8. Raises by year</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>LAG(salary) OVER (PARTITION BY employee_id ORDER BY effective_date)</code> gives the previous salary. Filter
+<code>previous_salary IS NOT NULL</code> in the outer query.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> h <span class="k">AS</span> (
+  <span class="k">SELECT</span> employee_id, effective_date, salary,
+         <span class="f">LAG</span>(salary) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> employee_id <span class="k">ORDER</span> <span class="k">BY</span> effective_date) <span class="k">AS</span> previous_salary
+  <span class="k">FROM</span> salary_history
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, effective_date) <span class="k">AS</span> year,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> raises,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(<span class="m">100.0</span> * (salary - previous_salary) / previous_salary), <span class="m">2</span>) <span class="k">AS</span> avg_raise_pct,
+       <span class="f">ROUND</span>(<span class="f">MIN</span>(<span class="m">100.0</span> * (salary - previous_salary) / previous_salary), <span class="m">2</span>) <span class="k">AS</span> min_raise_pct,
+       <span class="f">ROUND</span>(<span class="f">MAX</span>(<span class="m">100.0</span> * (salary - previous_salary) / previous_salary), <span class="m">2</span>) <span class="k">AS</span> max_raise_pct
+<span class="k">FROM</span> h
+<span class="k">WHERE</span> previous_salary <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> year
+<span class="k">ORDER</span> <span class="k">BY</span> year;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Raises have averaged about 8% every year since 2021, always between roughly 4% and 12%. Note that leavers'
+rows stay in <code>salary_history</code>, so each year includes everyone employed at that April revision.</p></details><template class="sol-src">WITH h AS (
+  SELECT employee_id, effective_date, salary,
+         LAG(salary) OVER (PARTITION BY employee_id ORDER BY effective_date) AS previous_salary
+  FROM salary_history
+)
+SELECT strftime(&#x27;%Y&#x27;, effective_date) AS year,
+       COUNT(*) AS raises,
+       ROUND(AVG(100.0 * (salary - previous_salary) / previous_salary), 2) AS avg_raise_pct,
+       ROUND(MIN(100.0 * (salary - previous_salary) / previous_salary), 2) AS min_raise_pct,
+       ROUND(MAX(100.0 * (salary - previous_salary) / previous_salary), 2) AS max_raise_pct
+FROM h
+WHERE previous_salary IS NOT NULL
+GROUP BY year
+ORDER BY year;</template></section>
+<section class="ex" id="ex-9" data-ex="projects/03-hr-attrition-pay-equity#e9" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="9">
+<li>Do raises follow performance?</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For the April 2025 revision, return one row per <code>performance_rating</code> (from <code>employees</code>) with <code>performance_rating</code>,
+<code>raises</code> (number of 2025 raises) and <code>avg_raise_pct</code> (rounded to 2 decimals). Sort by <code>performance_rating</code>
+ascending.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: 9. Do raises follow performance?</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Compute raises as in task 8, keep rows where <code>effective_date</code> starts with <code>'2025'</code>, then join <code>employees</code> for the
+rating, then group by <code>e.performance_rating</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> h <span class="k">AS</span> (
+  <span class="k">SELECT</span> employee_id, effective_date, salary,
+         <span class="f">LAG</span>(salary) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> employee_id <span class="k">ORDER</span> <span class="k">BY</span> effective_date) <span class="k">AS</span> previous_salary
+  <span class="k">FROM</span> salary_history
+)
+<span class="k">SELECT</span> e.performance_rating,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> raises,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(<span class="m">100.0</span> * (h.salary - h.previous_salary) / h.previous_salary), <span class="m">2</span>) <span class="k">AS</span> avg_raise_pct
+<span class="k">FROM</span> h
+<span class="k">JOIN</span> employees <span class="k">AS</span> e <span class="k">ON</span> e.employee_id = h.employee_id
+<span class="k">WHERE</span> h.previous_salary <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+  <span class="k">AND</span> h.effective_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> h.effective_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> e.performance_rating
+<span class="k">ORDER</span> <span class="k">BY</span> e.performance_rating;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Rating 5 gets about 8.6% and rating 2 about 7.5%, but rating 1 gets slightly more than rating 3 and 4: raises
+barely track performance. Caveat for the memo: <code>performance_rating</code> is the current rating, not necessarily the one
+used in April 2025. The 17 employees with no rating were all hired between June and October 2025, after the
+April revision, so they have no 2025 raise and no NULL group appears.</p></details><template class="sol-src">WITH h AS (
+  SELECT employee_id, effective_date, salary,
+         LAG(salary) OVER (PARTITION BY employee_id ORDER BY effective_date) AS previous_salary
+  FROM salary_history
+)
+SELECT e.performance_rating,
+       COUNT(*) AS raises,
+       ROUND(AVG(100.0 * (h.salary - h.previous_salary) / h.previous_salary), 2) AS avg_raise_pct
+FROM h
+JOIN employees AS e ON e.employee_id = h.employee_id
+WHERE h.previous_salary IS NOT NULL
+  AND h.effective_date &gt;= &#x27;2025-01-01&#x27;
+  AND h.effective_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY e.performance_rating
+ORDER BY e.performance_rating;</template></section>
+<section class="ex" id="ex-10" data-ex="projects/03-hr-attrition-pay-equity#e10" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="10">
+<li>Span of control</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per manager who has at least one active direct report, with <code>manager_id</code>, <code>manager_name</code> (first
+and last name separated by a space), <code>job_title</code> (the manager's) and <code>direct_reports</code> (active employees whose
+<code>manager_id</code> is that manager). Sort by <code>direct_reports</code> descending, then <code>manager_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: 10. Span of control</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Self join: <code>employees AS e JOIN employees AS m ON m.employee_id = e.manager_id</code>, filter <code>e.termination_date IS
+NULL</code>, group by the manager's columns.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> m.employee_id <span class="k">AS</span> manager_id,
+       m.first_name || <span class="s">&#x27; &#x27;</span> || m.last_name <span class="k">AS</span> manager_name,
+       m.job_title,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> direct_reports
+<span class="k">FROM</span> employees <span class="k">AS</span> e
+<span class="k">JOIN</span> employees <span class="k">AS</span> m <span class="k">ON</span> m.employee_id = e.manager_id
+<span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> m.employee_id, m.first_name, m.last_name, m.job_title
+<span class="k">ORDER</span> <span class="k">BY</span> direct_reports <span class="k">DESC</span>, m.employee_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The organization is flat at the top: three department heads have 31 to 35 direct reports each, while twelve
+managers have exactly one. A common guideline is about 5 to 10 direct reports per manager, so the memo should
+recommend adding team leads under the Head of Sales, the CTO and the Head of Operations.</p></details><template class="sol-src">SELECT m.employee_id AS manager_id,
+       m.first_name || &#x27; &#x27; || m.last_name AS manager_name,
+       m.job_title,
+       COUNT(*) AS direct_reports
+FROM employees AS e
+JOIN employees AS m ON m.employee_id = e.manager_id
+WHERE e.termination_date IS NULL
+GROUP BY m.employee_id, m.first_name, m.last_name, m.job_title
+ORDER BY direct_reports DESC, m.employee_id;</template></section>
+<h2 id="findings-to-write-up">Findings to write up</h2>
+<ol>
+<li><strong>Growth with low attrition.</strong> Year-end headcount grew from 89 (2021) to 191 (2025). Annual attrition was 4.0%
+   in 2022 (4 leavers), 7.3% in 2023 (9), 5.3% in 2024 (8) and 4.5% in 2025 (8, on average headcount of 179).</li>
+<li><strong>Where people leave.</strong> Over the company's history Data &amp; Analytics has lost 23.8% of everyone it employed (5 of
+   21), Human Resources 22.2% (2 of 9), Customer Support 18.2% (4 of 22) and Sales 17.3% (9 of 52). Technology
+   (5.4%) and Marketing (7.7%) retain best. Sales has the most leavers in absolute terms.</li>
+<li><strong>When people leave.</strong> All 29 leavers left within four years: the leaver share is 20.5% for tenure under 1
+   year, 21.3% for 1 to 2 years and 19.6% for 2 to 4 years, and 0 of 78 for 4 years or more. Leavers stayed 1.65
+   years on average.</li>
+<li><strong>Pay equity: no like-for-like gap overall.</strong> Active women earn 10.0% <strong>more</strong> than active men on average (raw
+   gap -10.0%), because more women hold senior titles (5 of the 7 head and chief roles held by people who disclosed
+   gender). Comparing each woman with men in her own title, the adjusted gap is 0.4%: effectively parity.</li>
+<li><strong>But check specific titles.</strong> Within titles with at least three women and three men, gaps range from 9.5%
+   against women (Performance Marketer) to 14.3% in women's favor (Content Specialist). Performance Marketer,
+   Support Agent (5.7%) and QA Engineer (4.8%) should be reviewed individually in the April cycle.</li>
+<li><strong>Raises do not follow performance.</strong> The April raise has averaged about 8% every year (8.09% in 2025, range 4.00%
+   to 12.04%). In 2025, rating-5 employees averaged 8.60%, rating 4 8.14%, rating 3 8.13%, rating 2 7.48% and
+   rating 1 8.16%. Recommend a merit matrix that ties the raise budget to rating.</li>
+<li><strong>Spans of control are unbalanced.</strong> 23 managers have active reports, 8.26 on average. The Head of Sales has 35
+   direct reports, the CTO 34 and the Head of Operations 31, while 12 managers have only one.</li>
+</ol>
+<h2 id="portfolio-readme-template">Portfolio README template</h2>
+<figure class="code"><figcaption><span class="lang">Text</span><button type="button" class="btn-copy" aria-label="Copy Text code">Copy</button></figcaption><pre tabindex="0"><code># HR attrition and pay equity review (SQL)
+
+## Business question
+Before the April 2026 salary review, Brightcart&#x27;s HR Manager needed to know where and when
+employees leave, whether women and men are paid equally for the same job, whether raises
+reward performance, and whether managers&#x27; spans of control are reasonable.
+
+## Data
+Brightcart HR tables (SQLite): employees (220, past and present), departments, salary_history (787 rows).
+
+## Approach
+- Headcount, hires and leavers per year with a generated year list and conditional aggregation
+- Annual attrition on average headcount; cumulative attrition by department and tenure band
+- Pay comparison within job title (minimum 3 per gender), raw vs like-for-like gap
+- Raises from salary history with LAG; raises by performance rating
+- Span of control with a self join
+
+## Key findings
+- Attrition fell to 4.5% in 2025; all leavers left within their first four years
+- Raw gap: women earn 10% more on average (senior mix); like-for-like gap: 0.4% (parity)
+- Three titles show 5-10% gaps against women and need individual review
+- Raises average ~8% regardless of rating (rating 1: 8.16%, rating 5: 8.60%)
+- Three leaders have 31-35 direct reports each
+
+## Recommendations
+1. Focus retention on years 1-4: onboarding, year-two career conversations
+2. Review pay in Performance Marketer, Support Agent and QA Engineer
+3. Introduce a merit matrix for the April raise
+4. Add team leads under the three largest teams
+
+## Files
+- queries.sql: one section per task
+- memo.md: the two-page leadership memo</code></pre></figure></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../assets/js/app.js?v=1" defer></script><script src="../assets/js/sqlcheck.js?v=1" defer></script><script src="../assets/js/sqlrunner.js?v=1" defer></script><script src="../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

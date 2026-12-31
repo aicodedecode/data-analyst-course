@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COALESCE, NULLIF and friends | SQL for Data Analysts</title>
+<meta name="description" content="COALESCE, NULLIF and friends: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Reports need a readable label instead of a blank, a fallback contact when the email is missing and ratios that do not crash on a zero, and COALESCE and NULLIF handle all three.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/03-functions/04-null-functions.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="COALESCE, NULLIF and friends | SQL for Data Analysts">
+<meta property="og:description" content="COALESCE, NULLIF and friends: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Reports need a readable label instead of a blank, a fallback contact when the email is missing and ratios that do not crash on a zero, and COALESCE and NULLIF handle all three.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/03-functions/04-null-functions.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/03-functions/index.html">03 Functions and expressions</a></li><li aria-current="page">COALESCE, NULLIF and friends</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 03</span><span class="ln-title">Functions and expressions</span></summary><ol><li><a href="../../course/03-functions/01-string-functions.html" data-lesson="03-functions/01-string-functions"><span class="ls-n">1</span><span class="ls-t">String functions</span></a></li><li><a href="../../course/03-functions/02-numeric-functions.html" data-lesson="03-functions/02-numeric-functions"><span class="ls-n">2</span><span class="ls-t">Numbers, rounding and division</span></a></li><li><a href="../../course/03-functions/03-date-functions.html" data-lesson="03-functions/03-date-functions"><span class="ls-n">3</span><span class="ls-t">Dates and times</span></a></li><li><a href="../../course/03-functions/04-null-functions.html" aria-current="page" data-lesson="03-functions/04-null-functions"><span class="ls-n">4</span><span class="ls-t">COALESCE, NULLIF and friends</span></a></li><li><a href="../../course/03-functions/05-case-expressions.html" data-lesson="03-functions/05-case-expressions"><span class="ls-n">5</span><span class="ls-t">CASE expressions</span></a></li><li><a href="../../course/03-functions/06-type-casting.html" data-lesson="03-functions/06-type-casting"><span class="ls-n">6</span><span class="ls-t">Data types and CAST</span></a></li><li><a href="../../course/03-functions/quiz.html" class="ls-quiz" data-quiz="03-functions"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="03-functions/04-null-functions"><header class="lesson-head"><p class="kicker">Module 03 · Lesson 4 of 6 · 30 min</p><h1>COALESCE, NULLIF and friends</h1><p class="job"><span class="job-label">On the job</span> Reports need a readable label instead of a blank, a fallback contact when the email is missing and ratios that do not crash on a zero, and COALESCE and NULLIF handle all three.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Replace NULL with a fallback value using COALESCE (and recognize IFNULL, ISNULL and NVL)</li><li>Turn sentinel values such as empty strings or zero into NULL with NULLIF</li><li>Write safe division with NULLIF and decide whether the result should be NULL or 0</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The sales team wants a contact list where every customer has something in the contact column: their email, or
+their phone if there is no email, or the words "No contact". Marketing wants a conversion rate per campaign that
+does not break when a campaign got no clicks. Both requests are about handling missing or troublesome values,
+and two small functions do most of the work: <code>COALESCE</code> and <code>NULLIF</code>.</p>
+<h2 id="coalesce-the-first-value-that-is-not-null">COALESCE: the first value that is not NULL</h2>
+<p><code>COALESCE(a, b, c, ...)</code> checks its arguments from left to right and returns the first one that is not NULL. If
+all of them are NULL, it returns NULL.</p>
+<p>The simplest use is a default label. One product has no brand:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A label instead of a blank</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: A label instead of a blank</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name,
+       brand,
+       <span class="f">COALESCE</span>(brand, <span class="s">&#x27;Unbranded&#x27;</span>) <span class="k">AS</span> brand_label
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Electronics&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> brand_label, product_name;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT product_name,
+       brand,
+       COALESCE(brand, &#x27;Unbranded&#x27;) AS brand_label
+FROM products
+WHERE category = &#x27;Electronics&#x27;
+ORDER BY brand_label, product_name;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>With more arguments, <code>COALESCE</code> is a chain of fallbacks:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Best available contact for each customer</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Best available contact for each customer</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id,
+       email,
+       phone,
+       <span class="f">COALESCE</span>(email, phone, <span class="s">&#x27;No contact&#x27;</span>) <span class="k">AS</span> contact
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> city = <span class="s">&#x27;Kolkata&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> customer_id
+<span class="k">LIMIT</span> <span class="m">15</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT customer_id,
+       email,
+       phone,
+       COALESCE(email, phone, &#x27;No contact&#x27;) AS contact
+FROM customers
+WHERE city = &#x27;Kolkata&#x27;
+ORDER BY customer_id
+LIMIT 15;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Customers with an email get the email; those without one get their phone; the one Kolkata customer with neither
+gets <code>No contact</code>. All arguments should be the same kind of value (here all text).</p>
+<p><code>COALESCE</code> also fixes the concatenation problem from <a href="01-string-functions.html">String functions</a>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Concatenation that survives a missing email</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Concatenation that survives a missing email</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id,
+       first_name || <span class="s">&#x27; &lt;&#x27;</span> || <span class="f">COALESCE</span>(email, <span class="s">&#x27;no email&#x27;</span>) || <span class="s">&#x27;&gt;&#x27;</span> <span class="k">AS</span> contact_line
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> customer_id <span class="k">IN</span> (<span class="m">1</span>, <span class="m">2</span>, <span class="m">3</span>)
+<span class="k">ORDER</span> <span class="k">BY</span> customer_id;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT customer_id,
+       first_name || &#x27; &lt;&#x27; || COALESCE(email, &#x27;no email&#x27;) || &#x27;&gt;&#x27; AS contact_line
+FROM customers
+WHERE customer_id IN (1, 2, 3)
+ORDER BY customer_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="when-not-to-replace-null">When not to replace NULL</h2>
+<p>Replacing NULL changes the meaning of the data. A NULL <code>performance_rating</code> means "not rated yet", not "rated
+zero". Watch what happens to the average if you fill the gaps with 0:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Filling NULL with 0 distorts an average</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Filling NULL with 0 distorts an average</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">AVG</span>(performance_rating)              <span class="k">AS</span> avg_of_rated,
+       <span class="f">AVG</span>(<span class="f">COALESCE</span>(performance_rating, <span class="m">0</span>)) <span class="k">AS</span> avg_with_zeros
+<span class="k">FROM</span> employees;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT AVG(performance_rating)              AS avg_of_rated,
+       AVG(COALESCE(performance_rating, 0)) AS avg_with_zeros
+FROM employees;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The real average of rated employees is 3.28. Counting the 17 unrated people as zeros drags it to 3.02, as if they
+had all scored below the lowest possible rating of 1. (<code>AVG</code> ignores NULLs; more in
+<a href="../04-aggregation/01-aggregate-functions.html">COUNT, SUM, AVG, MIN and MAX</a>.)</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">COALESCE(x, 0) when NULL means unknown</span></p><p>Use <code>COALESCE(x, 0)</code> only when a missing value really means zero, such as "no refunds recorded, so refunds are
+0" in a sum. When NULL means unknown or not applicable (a rating, a price not yet set, a missing survey answer),
+leave it NULL, or replace it with a label such as <code>'Not rated'</code> for display only.</p></aside>
+<h2 id="nullif-turn-a-value-into-null">NULLIF: turn a value into NULL</h2>
+<p><code>NULLIF(a, b)</code> returns NULL if <code>a</code> equals <code>b</code>, and <code>a</code> otherwise. It is the reverse of <code>COALESCE</code>: instead of
+removing NULLs, it creates them where a placeholder value really means "missing".</p>
+<p>The <code>raw_leads</code> export stores missing phone numbers as empty strings. <code>NULLIF(TRIM(phone), '')</code> turns empty and
+all-space values into a true NULL, and <code>COALESCE</code> can then supply a label:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Empty strings become NULL, then a label</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Empty strings become NULL, then a label</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> lead_id,
+       <span class="s">&#x27;[&#x27;</span> || phone || <span class="s">&#x27;]&#x27;</span>                         <span class="k">AS</span> original,
+       <span class="f">NULLIF</span>(<span class="f">TRIM</span>(phone), <span class="s">&#x27;&#x27;</span>)                     <span class="k">AS</span> phone_or_null,
+       <span class="f">COALESCE</span>(<span class="f">NULLIF</span>(<span class="f">TRIM</span>(phone), <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;missing&#x27;</span>) <span class="k">AS</span> phone_label
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> lead_id <span class="k">BETWEEN</span> <span class="m">1</span> <span class="k">AND</span> <span class="m">15</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT lead_id,
+       &#x27;[&#x27; || phone || &#x27;]&#x27;                         AS original,
+       NULLIF(TRIM(phone), &#x27;&#x27;)                     AS phone_or_null,
+       COALESCE(NULLIF(TRIM(phone), &#x27;&#x27;), &#x27;missing&#x27;) AS phone_label
+FROM raw_leads
+WHERE lead_id BETWEEN 1 AND 15;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Lead 9 has an empty phone: <code>phone_or_null</code> is NULL and <code>phone_label</code> says <code>missing</code>. This
+<code>COALESCE(NULLIF(TRIM(x), ''), ...)</code> pattern is the standard way to normalize blanks before you count or join.</p>
+<h2 id="safe-division-with-nullif">Safe division with NULLIF</h2>
+<p>Dividing by zero is an error in PostgreSQL and SQL Server and returns NULL in SQLite and MySQL (see
+<a href="02-numeric-functions.html">Numbers, rounding and division</a>). <code>x / NULLIF(y, 0)</code> makes the behavior explicit and
+identical everywhere: when <code>y</code> is 0, the divisor becomes NULL and so does the result.</p>
+<p>The block below builds a small campaigns table inside the query (<code>WITH ... VALUES</code>, covered in
+<a href="../06-subqueries-ctes/04-ctes.html">Common table expressions</a>), including one campaign that got no clicks:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Conversion rate that cannot divide by zero</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Conversion rate that cannot divide by zero</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="f">campaigns</span>(campaign, clicks, orders) <span class="k">AS</span> (
+  <span class="k">VALUES</span> (<span class="s">&#x27;Diwali email&#x27;</span>, <span class="m">1200</span>, <span class="m">54</span>),
+         (<span class="s">&#x27;Instagram reel&#x27;</span>, <span class="m">3400</span>, <span class="m">61</span>),
+         (<span class="s">&#x27;Paused banner&#x27;</span>, <span class="m">0</span>, <span class="m">0</span>)
+)
+<span class="k">SELECT</span> campaign,
+       clicks,
+       orders,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * orders / <span class="f">NULLIF</span>(clicks, <span class="m">0</span>), <span class="m">2</span>)              <span class="k">AS</span> conversion_pct,
+       <span class="f">COALESCE</span>(<span class="f">ROUND</span>(<span class="m">100.0</span> * orders / <span class="f">NULLIF</span>(clicks, <span class="m">0</span>), <span class="m">2</span>), <span class="m">0</span>) <span class="k">AS</span> conversion_pct_or_zero
+<span class="k">FROM</span> campaigns;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">WITH campaigns(campaign, clicks, orders) AS (
+  VALUES (&#x27;Diwali email&#x27;, 1200, 54),
+         (&#x27;Instagram reel&#x27;, 3400, 61),
+         (&#x27;Paused banner&#x27;, 0, 0)
+)
+SELECT campaign,
+       clicks,
+       orders,
+       ROUND(100.0 * orders / NULLIF(clicks, 0), 2)              AS conversion_pct,
+       COALESCE(ROUND(100.0 * orders / NULLIF(clicks, 0), 2), 0) AS conversion_pct_or_zero
+FROM campaigns;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Which column is right depends on the question. NULL says "no rate can be computed", which is honest and keeps the
+campaign out of averages. Zero says "it converted nobody", which reads naturally in a table for a manager but
+pulls averages down. Decide deliberately, and label it in the report.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Make it a habit</span></p><p>Write every ratio as <code>numerator / NULLIF(denominator, 0)</code>, even when you believe the denominator can never be
+zero. Data changes, and the query then fails safely instead of crashing a dashboard refresh in PostgreSQL or
+SQL Server.</p></aside>
+<h2 id="ifnull-isnull-nvl-the-two-argument-cousins">IFNULL, ISNULL, NVL: the two-argument cousins</h2>
+<p>Every database also has a two-argument shortcut. Prefer <code>COALESCE</code>: it is standard SQL, it takes any number of
+arguments, and it means the same thing everywhere.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Database</th>
+<th>Shortcut</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQLite</td>
+<td><code>IFNULL(a, b)</code></td>
+<td>same as <code>COALESCE(a, b)</code></td>
+</tr>
+<tr>
+<td>MySQL</td>
+<td><code>IFNULL(a, b)</code></td>
+<td><code>ISNULL(a)</code> in MySQL is a <strong>test</strong> that returns 1 or 0</td>
+</tr>
+<tr>
+<td>SQL Server</td>
+<td><code>ISNULL(a, b)</code></td>
+<td>result takes the data type of <code>a</code></td>
+</tr>
+<tr>
+<td>Oracle</td>
+<td><code>NVL(a, b)</code></td>
+<td></td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>none</td>
+<td>use <code>COALESCE</code></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">IFNULL in SQLite</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: IFNULL in SQLite</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id,
+       <span class="f">IFNULL</span>(discount_code, <span class="s">&#x27;NONE&#x27;</span>) <span class="k">AS</span> code
+<span class="k">FROM</span> orders
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT order_id,
+       IFNULL(discount_code, &#x27;NONE&#x27;) AS code
+FROM orders
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Same name, different function</span></p><p>SQL Server's <code>ISNULL(code, 'NONE')</code> replaces NULL. MySQL's <code>ISNULL(code)</code> takes one argument and returns 1 if it
+is NULL, so <code>ISNULL(code, 'NONE')</code> is an error in MySQL. SQL Server's <code>ISNULL</code> also converts the fallback to the
+first argument's type: if <code>code</code> is <code>VARCHAR(4)</code>, <code>ISNULL(code, 'Unknown')</code> returns <code>'Unkn'</code>. <code>COALESCE</code> avoids
+both traps.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">COALESCE</span>(discount_code, <span class="s">&#x27;NONE&#x27;</span>) <span class="k">AS</span> code_portable,
+       <span class="f">ISNULL</span>(discount_code, <span class="s">&#x27;NONE&#x27;</span>)   <span class="k">AS</span> code_sql_server_only
+<span class="k">FROM</span> orders;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">COALESCE</span>(discount_code, <span class="s">&#x27;NONE&#x27;</span>) <span class="k">AS</span> code_portable,
+       <span class="f">IFNULL</span>(discount_code, <span class="s">&#x27;NONE&#x27;</span>)   <span class="k">AS</span> code_mysql,
+       <span class="f">ISNULL</span>(discount_code)           <span class="k">AS</span> is_missing   <span class="c">-- 1 or 0</span>
+<span class="k">FROM</span> orders;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="03-functions/04-null-functions#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Brand labels for electronics</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For every product in the <strong>Electronics</strong> category, return <code>product_name</code> and <code>brand_label</code>: the <code>brand</code>, or the
+text <strong>Unbranded</strong> when the brand is missing.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Brand labels for electronics</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, brand <span class="k">AS</span> brand_label
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Electronics&#x27;</span>
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT product_name, brand AS brand_label
+FROM products
+WHERE category = &#x27;Electronics&#x27;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>COALESCE(brand, 'Unbranded')</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> product_name,
+       <span class="f">COALESCE</span>(brand, <span class="s">&#x27;Unbranded&#x27;</span>) <span class="k">AS</span> brand_label
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Electronics&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>COALESCE</code> returns the brand when there is one and falls back to the label for the Screen Guard, which has none.</p></details><template class="sol-src">SELECT product_name,
+       COALESCE(brand, &#x27;Unbranded&#x27;) AS brand_label
+FROM products
+WHERE category = &#x27;Electronics&#x27;;</template></section>
+<section class="ex" id="ex-2" data-ex="03-functions/04-null-functions#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Contact list for Kolkata</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For every customer in <strong>Kolkata</strong>, return <code>customer_id</code> and <code>contact</code>: the <code>email</code> if there is one, otherwise the
+<code>phone</code>, otherwise the text <strong>No contact</strong>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Contact list for Kolkata</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>COALESCE</code> accepts more than two arguments and uses the first non-NULL one, in the order you list them.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> customer_id,
+       <span class="f">COALESCE</span>(email, phone, <span class="s">&#x27;No contact&#x27;</span>) <span class="k">AS</span> contact
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> city = <span class="s">&#x27;Kolkata&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The order of the arguments is the order of preference. Swapping <code>email</code> and <code>phone</code> would give a different column.</p></details><template class="sol-src">SELECT customer_id,
+       COALESCE(email, phone, &#x27;No contact&#x27;) AS contact
+FROM customers
+WHERE city = &#x27;Kolkata&#x27;;</template></section>
+<section class="ex" id="ex-3" data-ex="03-functions/04-null-functions#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Referral leads with a usable phone label</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For every lead in <code>raw_leads</code> whose <code>source</code> is exactly <strong>Referral</strong>, return <code>lead_id</code> and <code>phone_label</code>: the
+<code>phone</code> with spaces trimmed from both ends, or the text <strong>missing</strong> when the phone is NULL, empty or only spaces.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Referral leads with a usable phone label</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> lead_id, <span class="f">COALESCE</span>(phone, <span class="s">&#x27;missing&#x27;</span>) <span class="k">AS</span> phone_label
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> source = <span class="s">&#x27;Referral&#x27;</span>
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT lead_id, COALESCE(phone, &#x27;missing&#x27;) AS phone_label
+FROM raw_leads
+WHERE source = &#x27;Referral&#x27;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>COALESCE(phone, 'missing')</code> is not enough, because the export uses empty strings, not NULL. Turn blanks into NULL
+first with <code>NULLIF(TRIM(phone), '')</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> lead_id,
+       <span class="f">COALESCE</span>(<span class="f">NULLIF</span>(<span class="f">TRIM</span>(phone), <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;missing&#x27;</span>) <span class="k">AS</span> phone_label
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> source = <span class="s">&#x27;Referral&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>TRIM</code> reduces an all-space value to <code>''</code>, <code>NULLIF</code> turns <code>''</code> into NULL, and <code>COALESCE</code> replaces that NULL with
+the label. A NULL phone passes straight through <code>TRIM</code> and <code>NULLIF</code> as NULL, so it is labeled too.</p></details><template class="sol-src">SELECT lead_id,
+       COALESCE(NULLIF(TRIM(phone), &#x27;&#x27;), &#x27;missing&#x27;) AS phone_label
+FROM raw_leads
+WHERE source = &#x27;Referral&#x27;;</template></section>
+<section class="ex" id="ex-4" data-ex="03-functions/04-null-functions#e4" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Conversion rate with zero for no clicks</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Using the campaigns table built in the starter, return <code>campaign</code> and <code>conversion_pct</code>: orders as a percentage of
+clicks, rounded to <strong>2 decimals</strong>. A campaign with <strong>0 clicks must show 0</strong>, not NULL.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Conversion rate with zero for no clicks</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="f">campaigns</span>(campaign, clicks, orders) <span class="k">AS</span> (
+  <span class="k">VALUES</span> (<span class="s">&#x27;Diwali email&#x27;</span>, <span class="m">1200</span>, <span class="m">54</span>),
+         (<span class="s">&#x27;Instagram reel&#x27;</span>, <span class="m">3400</span>, <span class="m">61</span>),
+         (<span class="s">&#x27;Paused banner&#x27;</span>, <span class="m">0</span>, <span class="m">0</span>)
+)
+<span class="k">SELECT</span> campaign,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * orders / clicks, <span class="m">2</span>) <span class="k">AS</span> conversion_pct
+<span class="k">FROM</span> campaigns;
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">WITH campaigns(campaign, clicks, orders) AS (
+  VALUES (&#x27;Diwali email&#x27;, 1200, 54),
+         (&#x27;Instagram reel&#x27;, 3400, 61),
+         (&#x27;Paused banner&#x27;, 0, 0)
+)
+SELECT campaign,
+       ROUND(100.0 * orders / clicks, 2) AS conversion_pct
+FROM campaigns;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Protect the division with <code>NULLIF(clicks, 0)</code>, round it, then wrap the whole thing in <code>COALESCE(..., 0)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="f">campaigns</span>(campaign, clicks, orders) <span class="k">AS</span> (
+  <span class="k">VALUES</span> (<span class="s">&#x27;Diwali email&#x27;</span>, <span class="m">1200</span>, <span class="m">54</span>),
+         (<span class="s">&#x27;Instagram reel&#x27;</span>, <span class="m">3400</span>, <span class="m">61</span>),
+         (<span class="s">&#x27;Paused banner&#x27;</span>, <span class="m">0</span>, <span class="m">0</span>)
+)
+<span class="k">SELECT</span> campaign,
+       <span class="f">COALESCE</span>(<span class="f">ROUND</span>(<span class="m">100.0</span> * orders / <span class="f">NULLIF</span>(clicks, <span class="m">0</span>), <span class="m">2</span>), <span class="m">0</span>) <span class="k">AS</span> conversion_pct
+<span class="k">FROM</span> campaigns;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>NULLIF</code> makes the division safe in every database, and <code>COALESCE</code> then applies the business rule that no clicks
+means a 0% rate. The starter returns NULL in SQLite and would fail outright in PostgreSQL or SQL Server.</p></details><template class="sol-src">WITH campaigns(campaign, clicks, orders) AS (
+  VALUES (&#x27;Diwali email&#x27;, 1200, 54),
+         (&#x27;Instagram reel&#x27;, 3400, 61),
+         (&#x27;Paused banner&#x27;, 0, 0)
+)
+SELECT campaign,
+       COALESCE(ROUND(100.0 * orders / NULLIF(clicks, 0), 2), 0) AS conversion_pct
+FROM campaigns;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="03-functions/04-null-functions#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>What does <code>COALESCE(NULL, '', 'n/a')</code> return?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>NULL</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>''</code> (an empty string)</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>'n/a'</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>An error, because the arguments mix NULL and text</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>COALESCE</code> returns the first argument that is not NULL. An empty string is a value, not NULL, so it wins. To skip blanks too, wrap them: <code>COALESCE(NULLIF('', ''), 'n/a')</code>.</p></div></div>
+<div class="chk" data-chk="03-functions/04-null-functions#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><code>returns_count</code> is 0 for a product. What does <code>refund_total / NULLIF(returns_count, 0)</code> return for it?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>0</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>NULL</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>refund_total</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>A division-by-zero error in every database</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>NULLIF(0, 0)</code> is NULL, and dividing by NULL gives NULL, in every database. Wrap the expression in <code>COALESCE(..., 0)</code> only if zero is the right business answer.</p></div></div>
+<div class="chk" data-chk="03-functions/04-null-functions#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>A colleague moves this line from SQL Server to MySQL: <code>ISNULL(discount_code, 'NONE')</code>. What happens?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>It works the same way</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>It fails, because MySQL's ISNULL takes one argument and only tests for NULL</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>It returns <code>'NONE'</code> for every row</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>It returns the code in upper case</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">In MySQL, <code>ISNULL(x)</code> returns 1 or 0. The portable replacement for SQL Server's <code>ISNULL(a, b)</code> is <code>COALESCE(a, b)</code>, which works in every major database.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>COALESCE(a, b, ...)</code> returns the first non-NULL argument; use it for labels and fallback chains.</li>
+<li>Only replace NULL with 0 when missing really means zero; otherwise you distort averages and counts.</li>
+<li><code>NULLIF(a, b)</code> returns NULL when <code>a = b</code>: use it to turn <code>''</code> or other placeholders into NULL.</li>
+<li><code>x / NULLIF(y, 0)</code> is portable safe division; add <code>COALESCE(..., 0)</code> only if zero is the right answer.</li>
+<li><code>IFNULL</code>, <code>ISNULL</code> and <code>NVL</code> are dialect-specific; <code>COALESCE</code> works everywhere.</li>
+</ul><div class="lesson-done" data-lesson="03-functions/04-null-functions" data-review="COALESCE returns its first non-NULL argument and NULLIF(a, b) returns NULL when a equals b; together, x / NULLIF(y, 0) is the portable safe division."><p class="ld-review"><strong>Key idea:</strong> COALESCE returns its first non-NULL argument and NULLIF(a, b) returns NULL when a equals b; together, x / NULLIF(y, 0) is the portable safe division.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/03-functions/03-date-functions.html"><span>Previous</span>Dates and times</a><a class="pg-next" href="../../course/03-functions/05-case-expressions.html"><span>Next</span>CASE expressions</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

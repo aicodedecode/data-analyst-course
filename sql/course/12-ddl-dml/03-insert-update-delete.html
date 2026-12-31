@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INSERT, UPDATE, DELETE and UPSERT | SQL for Data Analysts</title>
+<meta name="description" content="INSERT, UPDATE, DELETE and UPSERT: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. You load target and mapping tables, fix a mislabeled batch of rows, and refresh summary tables without creating duplicates, all with these four statements.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/12-ddl-dml/03-insert-update-delete.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="INSERT, UPDATE, DELETE and UPSERT | SQL for Data Analysts">
+<meta property="og:description" content="INSERT, UPDATE, DELETE and UPSERT: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. You load target and mapping tables, fix a mislabeled batch of rows, and refresh summary tables without creating duplicates, all with these four statements.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/12-ddl-dml/03-insert-update-delete.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/12-ddl-dml/index.html">12 Creating and changing data</a></li><li aria-current="page">INSERT, UPDATE, DELETE and UPSERT</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 12</span><span class="ln-title">Creating and changing data</span></summary><ol><li><a href="../../course/12-ddl-dml/01-create-table.html" data-lesson="12-ddl-dml/01-create-table"><span class="ls-n">1</span><span class="ls-t">CREATE TABLE and data types</span></a></li><li><a href="../../course/12-ddl-dml/02-constraints.html" data-lesson="12-ddl-dml/02-constraints"><span class="ls-n">2</span><span class="ls-t">Constraints</span></a></li><li><a href="../../course/12-ddl-dml/03-insert-update-delete.html" aria-current="page" data-lesson="12-ddl-dml/03-insert-update-delete"><span class="ls-n">3</span><span class="ls-t">INSERT, UPDATE, DELETE and UPSERT</span></a></li><li><a href="../../course/12-ddl-dml/04-transactions.html" data-lesson="12-ddl-dml/04-transactions"><span class="ls-n">4</span><span class="ls-t">Transactions</span></a></li><li><a href="../../course/12-ddl-dml/05-views.html" data-lesson="12-ddl-dml/05-views"><span class="ls-n">5</span><span class="ls-t">Views</span></a></li><li><a href="../../course/12-ddl-dml/06-indexes.html" data-lesson="12-ddl-dml/06-indexes"><span class="ls-n">6</span><span class="ls-t">Indexes</span></a></li><li><a href="../../course/12-ddl-dml/quiz.html" class="ls-quiz" data-quiz="12-ddl-dml"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="12-ddl-dml/03-insert-update-delete"><header class="lesson-head"><p class="kicker">Module 12 · Lesson 3 of 6 · 40 min</p><h1>INSERT, UPDATE, DELETE and UPSERT</h1><p class="job"><span class="job-label">On the job</span> You load target and mapping tables, fix a mislabeled batch of rows, and refresh summary tables without creating duplicates, all with these four statements.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Insert rows with VALUES (one or many) and with INSERT ... SELECT</li><li>Change and remove rows with UPDATE and DELETE, always scoped by WHERE</li><li>Insert-or-update in one statement with ON CONFLICT, MERGE or ON DUPLICATE KEY UPDATE</li><li>Return the affected rows with RETURNING (OUTPUT in SQL Server)</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Finance sends revised targets every month: some regions change, one region is new. You could delete the old
+targets and load the new ones, or update the changed rows and insert the new one. The statements that change
+data are called <strong>DML</strong> (data manipulation language): <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> and the combined
+insert-or-update called <strong>UPSERT</strong>. <code>SELECT</code> only reads; these write, so mistakes are not just wrong results
+but wrong data.</p>
+<h2 id="insert-values">INSERT ... VALUES</h2>
+<p>List the target columns in parentheses, then one parenthesized row per record. Columns you leave out get their
+<code>DEFAULT</code>, or <code>NULL</code> if they have none.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Insert one row, then several</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Insert one row, then several</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">INSERT</span> <span class="k">INTO</span> departments (department_name, annual_budget, location)
+<span class="k">VALUES</span> (<span class="s">&#x27;Sustainability&#x27;</span>, <span class="m">6000000</span>, <span class="s">&#x27;Pune&#x27;</span>);
+
+<span class="k">INSERT</span> <span class="k">INTO</span> departments (department_name, annual_budget, location) <span class="k">VALUES</span>
+  (<span class="s">&#x27;Legal&#x27;</span>,       <span class="m">7500000</span>, <span class="s">&#x27;Mumbai&#x27;</span>),
+  (<span class="s">&#x27;Procurement&#x27;</span>, <span class="m">8200000</span>, <span class="s">&#x27;Pune&#x27;</span>);
+
+<span class="k">SELECT</span> department_id, department_name, annual_budget, location
+<span class="k">FROM</span> departments
+<span class="k">ORDER</span> <span class="k">BY</span> department_id <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">4</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">INSERT INTO departments (department_name, annual_budget, location)
+VALUES (&#x27;Sustainability&#x27;, 6000000, &#x27;Pune&#x27;);
+
+INSERT INTO departments (department_name, annual_budget, location) VALUES
+  (&#x27;Legal&#x27;,       7500000, &#x27;Mumbai&#x27;),
+  (&#x27;Procurement&#x27;, 8200000, &#x27;Pune&#x27;);
+
+SELECT department_id, department_name, annual_budget, location
+FROM departments
+ORDER BY department_id DESC
+LIMIT 4;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>department_id</code> is an <code>INTEGER PRIMARY KEY</code>, so SQLite numbered the new rows 10, 11 and 12. A multi-row
+<code>VALUES</code> list is one statement: if any row breaks a constraint, none of them is inserted.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Always name the columns</span></p><p><code>INSERT INTO departments VALUES (...)</code> without a column list depends on the table's column order. When someone
+adds a column later, the insert breaks or, worse, puts values in the wrong columns.</p></aside>
+<h2 id="insert-select">INSERT ... SELECT</h2>
+<p>Replace <code>VALUES</code> with a query to insert its result. This is how analysts fill summary and staging tables.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Load 2025 top spenders into a table</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Load 2025 top spenders into a table</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> vip_customers (
+  customer_id  <span class="k">INTEGER</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  spend_2025   <span class="k">REAL</span> <span class="k">NOT</span> <span class="k">NULL</span>
+);
+
+<span class="k">INSERT</span> <span class="k">INTO</span> vip_customers (customer_id, spend_2025)
+<span class="k">SELECT</span> o.customer_id,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>)
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> o.customer_id
+<span class="k">HAVING</span> <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) &gt;= <span class="m">150000</span>;
+
+<span class="k">SELECT</span> * <span class="k">FROM</span> vip_customers <span class="k">ORDER</span> <span class="k">BY</span> spend_2025 <span class="k">DESC</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">CREATE TABLE vip_customers (
+  customer_id  INTEGER PRIMARY KEY,
+  spend_2025   REAL NOT NULL
+);
+
+INSERT INTO vip_customers (customer_id, spend_2025)
+SELECT o.customer_id,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2)
+FROM orders o
+JOIN order_items oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+  AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY o.customer_id
+HAVING SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) &gt;= 150000;
+
+SELECT * FROM vip_customers ORDER BY spend_2025 DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The query's columns are matched to the target columns by position, not by name, so the order in <code>SELECT</code> must
+match the column list.</p>
+<h2 id="update-set-where">UPDATE ... SET ... WHERE</h2>
+<p><code>UPDATE</code> changes values in existing rows. <code>SET</code> says what to change; <code>WHERE</code> says which rows.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Raise Books prices by 5%, rounded to the rupee</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Raise Books prices by 5%, rounded to the rupee</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">UPDATE</span> products
+<span class="k">SET</span> unit_price = <span class="f">ROUND</span>(unit_price * <span class="m">1.05</span>)
+<span class="k">WHERE</span> category = <span class="s">&#x27;Books&#x27;</span>;
+
+<span class="k">SELECT</span> product_id, product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Books&#x27;</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">UPDATE products
+SET unit_price = ROUND(unit_price * 1.05)
+WHERE category = &#x27;Books&#x27;;
+
+SELECT product_id, product_name, unit_price
+FROM products
+WHERE category = &#x27;Books&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>SET</code> can change several columns at once (<code>SET unit_price = ..., is_active = 0</code>), and the right side can use
+the row's current values. Every expression reads the values from <strong>before</strong> the update.</p>
+<p>You can also update from another table. SQLite 3.33+, PostgreSQL and SQL Server support <code>UPDATE ... FROM</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Flag products that sold in December 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Flag products that sold in December 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> product_flags <span class="k">AS</span>
+<span class="k">SELECT</span> product_id, product_name, <span class="m">0</span> <span class="k">AS</span> sold_dec_2025
+<span class="k">FROM</span> products;
+
+<span class="k">UPDATE</span> product_flags
+<span class="k">SET</span> sold_dec_2025 = <span class="m">1</span>
+<span class="k">FROM</span> (
+  <span class="k">SELECT</span> <span class="k">DISTINCT</span> oi.product_id
+  <span class="k">FROM</span> order_items oi
+  <span class="k">JOIN</span> orders o <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">WHERE</span> o.order_date &gt;= <span class="s">&#x27;2025-12-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+) <span class="k">AS</span> dec_sales
+<span class="k">WHERE</span> product_flags.product_id = dec_sales.product_id;
+
+<span class="k">SELECT</span> sold_dec_2025, <span class="f">COUNT</span>(*) <span class="k">AS</span> products
+<span class="k">FROM</span> product_flags
+<span class="k">GROUP</span> <span class="k">BY</span> sold_dec_2025;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">CREATE TABLE product_flags AS
+SELECT product_id, product_name, 0 AS sold_dec_2025
+FROM products;
+
+UPDATE product_flags
+SET sold_dec_2025 = 1
+FROM (
+  SELECT DISTINCT oi.product_id
+  FROM order_items oi
+  JOIN orders o ON o.order_id = oi.order_id
+  WHERE o.order_date &gt;= &#x27;2025-12-01&#x27; AND o.order_date &lt; &#x27;2026-01-01&#x27;
+) AS dec_sales
+WHERE product_flags.product_id = dec_sales.product_id;
+
+SELECT sold_dec_2025, COUNT(*) AS products
+FROM product_flags
+GROUP BY sold_dec_2025;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="the-missing-where">The missing WHERE</h2>
+<p>Without <code>WHERE</code>, <code>UPDATE</code> changes <strong>every row</strong> in the table. <code>changes()</code> reports how many rows the last
+statement touched:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">One forgotten line changes the whole catalogue</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: One forgotten line changes the whole catalogue</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">UPDATE</span> products
+<span class="k">SET</span> unit_price = unit_price * <span class="m">1.10</span>;   <span class="c">-- meant: WHERE category = &#x27;Books&#x27;</span>
+
+<span class="k">SELECT</span> <span class="f">changes</span>() <span class="k">AS</span> rows_updated;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">UPDATE products
+SET unit_price = unit_price * 1.10;   -- meant: WHERE category = &#x27;Books&#x27;
+
+SELECT changes() AS rows_updated;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>All 46 products just got 10% more expensive. In a real database there is no undo button unless you were inside
+a transaction (next lesson) or someone restores a backup.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Running UPDATE or DELETE without testing the WHERE first</span></p><p>Write the change as a <code>SELECT</code> with the same <code>WHERE</code>, check the row count and a sample of rows, and only then
+turn it into <code>UPDATE</code> or <code>DELETE</code>. Better still, run it inside <code>BEGIN</code> so you can <code>ROLLBACK</code>. Many SQL clients
+warn about this, and MySQL's safe-updates mode (on by default in MySQL Workbench) refuses it.</p></aside>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Step 1: preview the rows you are about to change</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Step 1: preview the rows you are about to change</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> rows_to_change
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Books&#x27;</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT COUNT(*) AS rows_to_change
+FROM products
+WHERE category = &#x27;Books&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="delete">DELETE</h2>
+<p><code>DELETE FROM table WHERE condition</code> removes the matching rows. The same rule applies: no <code>WHERE</code> removes
+everything.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Remove events logged by a broken tracking tag</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Remove events logged by a broken tracking tag</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">DELETE</span> <span class="k">FROM</span> web_events
+<span class="k">WHERE</span> event_time &lt; <span class="s">&#x27;2025-09-08&#x27;</span>;
+
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> events_left
+<span class="k">FROM</span> web_events;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">DELETE FROM web_events
+WHERE event_time &lt; &#x27;2025-09-08&#x27;;
+
+SELECT COUNT(*) AS events_left
+FROM web_events;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The tracking team reported that the website tag was broken during the first week of September 2025, so those
+569 events are removed and 6,746 remain. Notice the half-open condition: the same date-range habits you use in
+<code>SELECT</code> protect you here, where a wrong boundary deletes real data. To empty a whole table fast, PostgreSQL,
+SQL Server and MySQL have <code>TRUNCATE TABLE name;</code>. SQLite has no <code>TRUNCATE</code>; <code>DELETE FROM name;</code> does the same job.</p>
+<h2 id="upsert-insert-or-update-in-one-statement">UPSERT: insert or update in one statement</h2>
+<p>Back to the revised targets. New keys should be inserted and existing keys updated. Doing that with separate
+statements is error-prone; an upsert does it in one. In SQLite and PostgreSQL the syntax is
+<code>INSERT ... ON CONFLICT (key) DO UPDATE</code>. The conflict target must be a primary key or unique constraint, and
+<code>excluded</code> refers to the row you tried to insert.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Apply revised targets: update South, add East</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: Apply revised targets: update South, add East</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> region_targets (
+  region      <span class="k">TEXT</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  target_inr  <span class="k">REAL</span> <span class="k">NOT</span> <span class="k">NULL</span>
+);
+<span class="k">INSERT</span> <span class="k">INTO</span> region_targets <span class="k">VALUES</span> (<span class="s">&#x27;North&#x27;</span>, <span class="m">2500000</span>), (<span class="s">&#x27;South&#x27;</span>, <span class="m">4000000</span>), (<span class="s">&#x27;West&#x27;</span>, <span class="m">4200000</span>);
+
+<span class="k">INSERT</span> <span class="k">INTO</span> region_targets (region, target_inr) <span class="k">VALUES</span>
+  (<span class="s">&#x27;South&#x27;</span>, <span class="m">4300000</span>),
+  (<span class="s">&#x27;East&#x27;</span>,   <span class="m">900000</span>)
+<span class="k">ON</span> <span class="k">CONFLICT</span> (region) <span class="k">DO</span> <span class="k">UPDATE</span>
+<span class="k">SET</span> target_inr = excluded.target_inr;
+
+<span class="k">SELECT</span> * <span class="k">FROM</span> region_targets <span class="k">ORDER</span> <span class="k">BY</span> region;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14">CREATE TABLE region_targets (
+  region      TEXT PRIMARY KEY,
+  target_inr  REAL NOT NULL
+);
+INSERT INTO region_targets VALUES (&#x27;North&#x27;, 2500000), (&#x27;South&#x27;, 4000000), (&#x27;West&#x27;, 4200000);
+
+INSERT INTO region_targets (region, target_inr) VALUES
+  (&#x27;South&#x27;, 4300000),
+  (&#x27;East&#x27;,   900000)
+ON CONFLICT (region) DO UPDATE
+SET target_inr = excluded.target_inr;
+
+SELECT * FROM region_targets ORDER BY region;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>South changed to 4,300,000, East was added, and North and West were untouched. <code>DO NOTHING</code> instead of
+<code>DO UPDATE</code> skips conflicting rows, which is handy for "insert only what is new". <code>DO UPDATE</code> can also combine
+old and new values, such as <code>SET qty = qty + excluded.qty</code> for stock counts.</p>
+<aside class="callout co-warning"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Warning</span><span class="co-title">INSERT OR REPLACE is not an update</span></p><p>SQLite's older <code>INSERT OR REPLACE</code> (and MySQL's <code>REPLACE</code>) deletes the conflicting row and inserts a new one.
+Columns you did not supply are reset to their defaults, and with foreign key cascades the delete can remove
+child rows. Prefer <code>ON CONFLICT ... DO UPDATE</code>.</p></aside>
+<p>With <code>INSERT ... SELECT</code>, SQLite needs a <code>WHERE</code> clause before <code>ON CONFLICT</code> so it can tell where the query
+ends; <code>WHERE true</code> is the usual idiom: <code>INSERT INTO t SELECT ... FROM src WHERE true ON CONFLICT (id) DO NOTHING;</code>.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">UPSERT across databases</span></p><p>PostgreSQL supports the same <code>ON CONFLICT</code> syntax, and since version 15 also the standard <code>MERGE</code>. SQL Server
+uses <code>MERGE</code>. MySQL uses <code>INSERT ... ON DUPLICATE KEY UPDATE</code>; in MySQL 8.0.20+ refer to the new row through a
+row alias rather than the deprecated <code>VALUES()</code> function.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">MERGE</span> <span class="k">INTO</span> region_targets <span class="k">AS</span> t
+<span class="k">USING</span> revised_targets <span class="k">AS</span> s
+   <span class="k">ON</span> t.region = s.region
+<span class="k">WHEN</span> <span class="k">MATCHED</span> <span class="k">THEN</span>
+  <span class="k">UPDATE</span> <span class="k">SET</span> target_inr = s.target_inr
+<span class="k">WHEN</span> <span class="k">NOT</span> <span class="k">MATCHED</span> <span class="k">THEN</span>
+  <span class="k">INSERT</span> (region, target_inr) <span class="k">VALUES</span> (s.region, s.target_inr);</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">MERGE</span> dbo.region_targets <span class="k">AS</span> t
+<span class="k">USING</span> dbo.revised_targets <span class="k">AS</span> s
+   <span class="k">ON</span> t.region = s.region
+<span class="k">WHEN</span> <span class="k">MATCHED</span> <span class="k">THEN</span>
+  <span class="k">UPDATE</span> <span class="k">SET</span> target_inr = s.target_inr
+<span class="k">WHEN</span> <span class="k">NOT</span> <span class="k">MATCHED</span> <span class="k">BY</span> TARGET <span class="k">THEN</span>
+  <span class="k">INSERT</span> (region, target_inr) <span class="k">VALUES</span> (s.region, s.target_inr);   <span class="c">-- MERGE must end with ;</span></code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">INSERT</span> <span class="k">INTO</span> region_targets (region, target_inr)
+<span class="k">VALUES</span> (<span class="s">&#x27;South&#x27;</span>, <span class="m">4300000</span>), (<span class="s">&#x27;East&#x27;</span>, <span class="m">900000</span>) <span class="k">AS</span> new
+<span class="k">ON</span> DUPLICATE <span class="k">KEY</span> <span class="k">UPDATE</span> target_inr = new.target_inr;</code></pre></figure>
+<h2 id="returning-see-what-you-changed">RETURNING: see what you changed</h2>
+<p><code>RETURNING</code> makes <code>INSERT</code>, <code>UPDATE</code> or <code>DELETE</code> return the affected rows, including values the database
+generated, such as new ids or defaults. SQLite (3.35+) and PostgreSQL support it.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Return the new order line with its generated id and default discount</span></figcaption><div class="ed "><label class="sr-only" for="ed9">SQL editor: Return the new order line with its generated id and default discount</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">INSERT</span> <span class="k">INTO</span> order_items (order_id, product_id, quantity, unit_price)
+<span class="k">VALUES</span> (<span class="m">2950</span>, <span class="m">42</span>, <span class="m">2</span>, <span class="m">609</span>)
+<span class="k">RETURNING</span> order_item_id, order_id, quantity, discount;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">INSERT INTO order_items (order_id, product_id, quantity, unit_price)
+VALUES (2950, 42, 2, 609)
+RETURNING order_item_id, order_id, quantity, discount;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Return the rows a cancellation update touched</span></figcaption><div class="ed "><label class="sr-only" for="ed10">SQL editor: Return the rows a cancellation update touched</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">UPDATE</span> orders
+<span class="k">SET</span> status = <span class="s">&#x27;Cancelled&#x27;</span>, ship_date = <span class="k">NULL</span>
+<span class="k">WHERE</span> status = <span class="s">&#x27;Processing&#x27;</span>
+  <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2025-12-24&#x27;</span>
+<span class="k">RETURNING</span> order_id, order_date, status;
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">UPDATE orders
+SET status = &#x27;Cancelled&#x27;, ship_date = NULL
+WHERE status = &#x27;Processing&#x27;
+  AND order_date &lt; &#x27;2025-12-24&#x27;
+RETURNING order_id, order_date, status;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">RETURNING in other databases</span></p><p>SQL Server uses <code>OUTPUT inserted.col</code> (or <code>deleted.col</code> for old values), placed before <code>VALUES</code>/<code>WHERE</code>.
+MySQL has no <code>RETURNING</code>; use <code>LAST_INSERT_ID()</code> for the newest auto-increment id.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">UPDATE</span> dbo.orders
+<span class="k">SET</span> status = <span class="s">&#x27;Cancelled&#x27;</span>
+OUTPUT inserted.order_id, deleted.status <span class="k">AS</span> old_status, inserted.status <span class="k">AS</span> new_status
+<span class="k">WHERE</span> status = <span class="s">&#x27;Processing&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2025-12-24&#x27;</span>;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="12-ddl-dml/03-insert-update-delete#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Add two stores</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Insert two new stores in one statement: ('Brightcart Lucknow', 'Lucknow', 'North', '2026-02-01') and
+('Brightcart Indore', 'Indore', 'West', '2026-03-15') into the columns <code>store_name</code>, <code>city</code>, <code>region</code> and
+<code>opened_date</code> (leave <code>store_id</code> and <code>manager_employee_id</code> out). Then return <code>store_id</code>, <code>store_name</code> and <code>region</code>
+for every store opened in 2026, ordered by <code>store_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Add two stores</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">INSERT</span> <span class="k">INTO</span> stores (store_name, city, region, opened_date) <span class="k">VALUES</span>
+  (<span class="s">&#x27;Brightcart Lucknow&#x27;</span>, <span class="s">&#x27;Lucknow&#x27;</span>, <span class="s">&#x27;North&#x27;</span>, <span class="s">&#x27;2026-02-01&#x27;</span>);
+
+<span class="k">SELECT</span> store_id, store_name, region
+<span class="k">FROM</span> stores
+<span class="k">WHERE</span> opened_date &gt;= <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> store_id;
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">INSERT INTO stores (store_name, city, region, opened_date) VALUES
+  (&#x27;Brightcart Lucknow&#x27;, &#x27;Lucknow&#x27;, &#x27;North&#x27;, &#x27;2026-02-01&#x27;);
+
+SELECT store_id, store_name, region
+FROM stores
+WHERE opened_date &gt;= &#x27;2026-01-01&#x27;
+ORDER BY store_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>One <code>INSERT INTO stores (store_name, city, region, opened_date) VALUES (...), (...);</code>, then a SELECT with
+<code>WHERE opened_date &gt;= '2026-01-01'</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">INSERT</span> <span class="k">INTO</span> stores (store_name, city, region, opened_date) <span class="k">VALUES</span>
+  (<span class="s">&#x27;Brightcart Lucknow&#x27;</span>, <span class="s">&#x27;Lucknow&#x27;</span>, <span class="s">&#x27;North&#x27;</span>, <span class="s">&#x27;2026-02-01&#x27;</span>),
+  (<span class="s">&#x27;Brightcart Indore&#x27;</span>,  <span class="s">&#x27;Indore&#x27;</span>,  <span class="s">&#x27;West&#x27;</span>,  <span class="s">&#x27;2026-03-15&#x27;</span>);
+
+<span class="k">SELECT</span> store_id, store_name, region
+<span class="k">FROM</span> stores
+<span class="k">WHERE</span> opened_date &gt;= <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> store_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The new rows get store_id 11 and 12 automatically. <code>manager_employee_id</code> has no default, so it is NULL for both.</p></details><template class="sol-src">INSERT INTO stores (store_name, city, region, opened_date) VALUES
+  (&#x27;Brightcart Lucknow&#x27;, &#x27;Lucknow&#x27;, &#x27;North&#x27;, &#x27;2026-02-01&#x27;),
+  (&#x27;Brightcart Indore&#x27;,  &#x27;Indore&#x27;,  &#x27;West&#x27;,  &#x27;2026-03-15&#x27;);
+
+SELECT store_id, store_name, region
+FROM stores
+WHERE opened_date &gt;= &#x27;2026-01-01&#x27;
+ORDER BY store_id;</template></section>
+<section class="ex" id="ex-2" data-ex="12-ddl-dml/03-insert-update-delete#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>A price cut on premium electronics</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Cut the price of every <strong>active</strong> Electronics product priced <strong>above 20000</strong> by 15%, rounded to the nearest
+rupee (<code>ROUND(unit_price * 0.85)</code>). Leave every other product unchanged. Then return <code>product_id</code>,
+<code>product_name</code> and <code>unit_price</code> for <strong>all</strong> Electronics products, ordered by <code>product_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed12">Your answer for: A price cut on premium electronics</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_id, product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Electronics&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> product_id;
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT product_id, product_name, unit_price
+FROM products
+WHERE category = &#x27;Electronics&#x27;
+ORDER BY product_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Three conditions in the WHERE: <code>category = 'Electronics'</code>, <code>unit_price &gt; 20000</code> and <code>is_active = 1</code>. Preview them
+with a SELECT before you turn it into an UPDATE.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">UPDATE</span> products
+<span class="k">SET</span> unit_price = <span class="f">ROUND</span>(unit_price * <span class="m">0.85</span>)
+<span class="k">WHERE</span> category = <span class="s">&#x27;Electronics&#x27;</span>
+  <span class="k">AND</span> unit_price &gt; <span class="m">20000</span>
+  <span class="k">AND</span> is_active = <span class="m">1</span>;
+
+<span class="k">SELECT</span> product_id, product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Electronics&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> product_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Only products 3 and 4 match all three conditions; the rest of the Electronics list keeps its old prices. No
+discontinued product is above 20000 today, but keeping <code>is_active = 1</code> makes the statement match the request
+even after the catalogue changes.</p></details><template class="sol-src">UPDATE products
+SET unit_price = ROUND(unit_price * 0.85)
+WHERE category = &#x27;Electronics&#x27;
+  AND unit_price &gt; 20000
+  AND is_active = 1;
+
+SELECT product_id, product_name, unit_price
+FROM products
+WHERE category = &#x27;Electronics&#x27;
+ORDER BY product_id;</template></section>
+<section class="ex" id="ex-3" data-ex="12-ddl-dml/03-insert-update-delete#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Upsert stock counts</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Create <code>stock</code> with <code>product_id</code> INTEGER PRIMARY KEY and <code>units</code> INTEGER NOT NULL, and insert (1, 20), (2, 5)
+and (3, 0). A delivery arrives: 10 units of product 2, 8 units of product 3 and 12 units of product 4. In one
+<code>INSERT ... ON CONFLICT</code> statement, add the delivered units to existing rows and insert rows for new products.
+Return <code>product_id</code> and <code>units</code> for all rows, ordered by <code>product_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed13">Your answer for: Upsert stock counts</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> stock (
+  product_id <span class="k">INTEGER</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  units      <span class="k">INTEGER</span> <span class="k">NOT</span> <span class="k">NULL</span>
+);
+<span class="k">INSERT</span> <span class="k">INTO</span> stock <span class="k">VALUES</span> (<span class="m">1</span>, <span class="m">20</span>), (<span class="m">2</span>, <span class="m">5</span>), (<span class="m">3</span>, <span class="m">0</span>);
+
+<span class="k">SELECT</span> product_id, units <span class="k">FROM</span> stock <span class="k">ORDER</span> <span class="k">BY</span> product_id;
+</code></pre><textarea id="ed13" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">CREATE TABLE stock (
+  product_id INTEGER PRIMARY KEY,
+  units      INTEGER NOT NULL
+);
+INSERT INTO stock VALUES (1, 20), (2, 5), (3, 0);
+
+SELECT product_id, units FROM stock ORDER BY product_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>ON CONFLICT (product_id) DO UPDATE SET units = units + excluded.units</code>. Inside DO UPDATE, <code>units</code> is the
+current value and <code>excluded.units</code> the incoming one.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">CREATE</span> <span class="k">TABLE</span> stock (
+  product_id <span class="k">INTEGER</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  units      <span class="k">INTEGER</span> <span class="k">NOT</span> <span class="k">NULL</span>
+);
+<span class="k">INSERT</span> <span class="k">INTO</span> stock <span class="k">VALUES</span> (<span class="m">1</span>, <span class="m">20</span>), (<span class="m">2</span>, <span class="m">5</span>), (<span class="m">3</span>, <span class="m">0</span>);
+
+<span class="k">INSERT</span> <span class="k">INTO</span> stock (product_id, units) <span class="k">VALUES</span> (<span class="m">2</span>, <span class="m">10</span>), (<span class="m">3</span>, <span class="m">8</span>), (<span class="m">4</span>, <span class="m">12</span>)
+<span class="k">ON</span> <span class="k">CONFLICT</span> (product_id) <span class="k">DO</span> <span class="k">UPDATE</span>
+<span class="k">SET</span> units = units + excluded.units;
+
+<span class="k">SELECT</span> product_id, units <span class="k">FROM</span> stock <span class="k">ORDER</span> <span class="k">BY</span> product_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Products 2 and 3 conflict on the primary key, so their units are increased to 15 and 8. Product 4 is new and is
+inserted with 12. Product 1 is untouched.</p></details><template class="sol-src">CREATE TABLE stock (
+  product_id INTEGER PRIMARY KEY,
+  units      INTEGER NOT NULL
+);
+INSERT INTO stock VALUES (1, 20), (2, 5), (3, 0);
+
+INSERT INTO stock (product_id, units) VALUES (2, 10), (3, 8), (4, 12)
+ON CONFLICT (product_id) DO UPDATE
+SET units = units + excluded.units;
+
+SELECT product_id, units FROM stock ORDER BY product_id;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="12-ddl-dml/03-insert-update-delete#c1" data-a="2"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>What does <code>UPDATE customers SET segment = 'Corporate';</code> do?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>Nothing, because UPDATE requires a WHERE clause</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>Updates only the first row</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>Sets segment to Corporate for every customer</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>Returns an error unless a transaction is open</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Without WHERE, UPDATE applies to every row. The database will not stop you, which is why you preview with a SELECT using the same WHERE first.</p></div></div>
+<div class="chk" data-chk="12-ddl-dml/03-insert-update-delete#c2" data-a="0"><div class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><p><code>region_targets</code> has <code>region</code> as its primary key and contains ('South', 4000000). What is South's target after
+<code>INSERT INTO region_targets VALUES ('South', 4300000) ON CONFLICT (region) DO NOTHING;</code>?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>4000000</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>4300000</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>Two rows for South, one with each value</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>The statement fails with a UNIQUE error</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">DO NOTHING skips the conflicting row silently. To overwrite the value you need <code>DO UPDATE SET target_inr = excluded.target_inr</code>.</p></div></div>
+<div class="chk" data-chk="12-ddl-dml/03-insert-update-delete#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>You need to apply a monthly upsert in SQL Server. Which statement do you use?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span><code>INSERT ... ON CONFLICT DO UPDATE</code></span></label><label class="opt"><input type="radio" name="chk3" value="1"><span><code>MERGE ... WHEN MATCHED THEN UPDATE ... WHEN NOT MATCHED THEN INSERT</code></span></label><label class="opt"><input type="radio" name="chk3" value="2"><span><code>INSERT ... ON DUPLICATE KEY UPDATE</code></span></label><label class="opt"><input type="radio" name="chk3" value="3"><span><code>INSERT OR REPLACE</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">SQL Server uses MERGE. ON CONFLICT is SQLite and PostgreSQL, ON DUPLICATE KEY UPDATE is MySQL, and INSERT OR REPLACE is a SQLite-only form that deletes and reinserts.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Name the columns in every <code>INSERT</code>; use <code>INSERT ... SELECT</code> to load query results.</li>
+<li><code>UPDATE</code> and <code>DELETE</code> affect every row their <code>WHERE</code> matches, and every row when <code>WHERE</code> is missing.</li>
+<li>Preview changes with a <code>SELECT</code> using the same <code>WHERE</code>, ideally inside a transaction.</li>
+<li>Upsert with <code>ON CONFLICT</code> (SQLite, PostgreSQL), <code>MERGE</code> (SQL Server, PostgreSQL 15+) or <code>ON DUPLICATE KEY UPDATE</code> (MySQL).</li>
+<li><code>RETURNING</code> (or <code>OUTPUT</code> in SQL Server) shows exactly which rows changed.</li>
+</ul><div class="lesson-done" data-lesson="12-ddl-dml/03-insert-update-delete" data-review="INSERT adds rows, UPDATE and DELETE change every row their WHERE matches (all rows if there is no WHERE), and an UPSERT inserts new keys and updates existing ones in one statement."><p class="ld-review"><strong>Key idea:</strong> INSERT adds rows, UPDATE and DELETE change every row their WHERE matches (all rows if there is no WHERE), and an UPSERT inserts new keys and updates existing ones in one statement.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/12-ddl-dml/02-constraints.html"><span>Previous</span>Constraints</a><a class="pg-next" href="../../course/12-ddl-dml/04-transactions.html"><span>Next</span>Transactions</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

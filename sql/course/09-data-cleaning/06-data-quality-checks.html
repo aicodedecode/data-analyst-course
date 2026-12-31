@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data quality checks | SQL for Data Analysts</title>
+<meta name="description" content="Data quality checks: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Teams that run dashboards on SQL schedule data quality tests (uniqueness, completeness, valid values, relationships, reconciliations) so a broken load is caught by a failing check, not by a">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/09-data-cleaning/06-data-quality-checks.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Data quality checks | SQL for Data Analysts">
+<meta property="og:description" content="Data quality checks: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Teams that run dashboards on SQL schedule data quality tests (uniqueness, completeness, valid values, relationships, reconciliations) so a broken load is caught by a failing check, not by a">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/09-data-cleaning/06-data-quality-checks.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/09-data-cleaning/index.html">09 Data cleaning</a></li><li aria-current="page">Data quality checks</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 09</span><span class="ln-title">Data cleaning</span></summary><ol><li><a href="../../course/09-data-cleaning/01-profiling.html" data-lesson="09-data-cleaning/01-profiling"><span class="ls-n">1</span><span class="ls-t">Profiling a new dataset</span></a></li><li><a href="../../course/09-data-cleaning/02-cleaning-text.html" data-lesson="09-data-cleaning/02-cleaning-text"><span class="ls-n">2</span><span class="ls-t">Cleaning and standardizing text</span></a></li><li><a href="../../course/09-data-cleaning/03-parsing-dates.html" data-lesson="09-data-cleaning/03-parsing-dates"><span class="ls-n">3</span><span class="ls-t">Parsing messy dates</span></a></li><li><a href="../../course/09-data-cleaning/04-numbers-from-text.html" data-lesson="09-data-cleaning/04-numbers-from-text"><span class="ls-n">4</span><span class="ls-t">Numbers stored as text</span></a></li><li><a href="../../course/09-data-cleaning/05-deduplication.html" data-lesson="09-data-cleaning/05-deduplication"><span class="ls-n">5</span><span class="ls-t">Finding and removing duplicates</span></a></li><li><a href="../../course/09-data-cleaning/06-data-quality-checks.html" aria-current="page" data-lesson="09-data-cleaning/06-data-quality-checks"><span class="ls-n">6</span><span class="ls-t">Data quality checks</span></a></li><li><a href="../../course/09-data-cleaning/quiz.html" class="ls-quiz" data-quiz="09-data-cleaning"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="09-data-cleaning/06-data-quality-checks"><header class="lesson-head"><p class="kicker">Module 09 · Lesson 6 of 6 · 35 min</p><h1>Data quality checks</h1><p class="job"><span class="job-label">On the job</span> Teams that run dashboards on SQL schedule data quality tests (uniqueness, completeness, valid values, relationships, reconciliations) so a broken load is caught by a failing check, not by an executive.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Write checks that return zero rows when the data is healthy and the offending rows when it is not</li><li>Test uniqueness, completeness, accepted values, ranges and referential integrity</li><li>Reconcile a summary against its source and two tables that should agree</li><li>Combine individual checks into one summary query with UNION ALL</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Your monthly revenue dashboard is built on <code>orders</code>, <code>order_items</code> and <code>returns</code>. Last quarter a duplicated load
+doubled one day's revenue and nobody noticed for two weeks. The fix is not more care; it is a set of queries that
+run after every load and shout when a rule is broken. This lesson builds that set.</p>
+<h2 id="the-convention-a-check-returns-the-bad-rows">The convention: a check returns the bad rows</h2>
+<p>Write each check as a <code>SELECT</code> that returns the rows violating a rule. Zero rows means the check passes. This is
+the convention used by testing tools such as dbt, and it has two practical benefits: a scheduler can fail the job
+whenever a check returns anything, and when it does, the output already shows you which rows to investigate.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Check: every order line has a positive quantity (passes)</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Check: every order line has a positive quantity (passes)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_item_id, order_id, quantity
+<span class="k">FROM</span> order_items
+<span class="k">WHERE</span> quantity &lt;= <span class="m">0</span> <span class="k">OR</span> quantity <span class="k">IS</span> <span class="k">NULL</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT order_item_id, order_id, quantity
+FROM order_items
+WHERE quantity &lt;= 0 OR quantity IS NULL;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>No rows: the rule holds. Notice <code>OR quantity IS NULL</code>: a NULL fails neither <code>&gt; 0</code> nor <code>&lt;= 0</code>, so a check that
+forgets NULL lets it through.</p>
+<h2 id="uniqueness">Uniqueness</h2>
+<p>A key that should identify one row must appear once. The duplicate finder from the previous lesson is a uniqueness
+check:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Check: one row per (employee, effective date) in salary_history</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Check: one row per (employee, effective date) in salary_history</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, effective_date, <span class="f">COUNT</span>(*) <span class="k">AS</span> copies
+<span class="k">FROM</span> salary_history
+<span class="k">GROUP</span> <span class="k">BY</span> employee_id, effective_date
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt; <span class="m">1</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT employee_id, effective_date, COUNT(*) AS copies
+FROM salary_history
+GROUP BY employee_id, effective_date
+HAVING COUNT(*) &gt; 1;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Passes. The same check on the normalized email in <code>raw_leads</code> would return 40 rows, the duplicates you found
+before. Test the business key, not only the technical id: <code>lead_id</code> is unique, yet leads are duplicated.</p>
+<h2 id="completeness">Completeness</h2>
+<p>Some columns must never be missing. Others may be partly missing, but a sudden jump in the share of missing values
+signals a broken feed. Test the first kind row by row, the second against a threshold.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Check: shipped, delivered and returned orders have a ship_date (passes)</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Check: shipped, delivered and returned orders have a ship_date (passes)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, status, ship_date
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status <span class="k">IN</span> (<span class="s">&#x27;Shipped&#x27;</span>, <span class="s">&#x27;Delivered&#x27;</span>, <span class="s">&#x27;Returned&#x27;</span>)
+  <span class="k">AND</span> ship_date <span class="k">IS</span> <span class="k">NULL</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT order_id, status, ship_date
+FROM orders
+WHERE status IN (&#x27;Shipped&#x27;, &#x27;Delivered&#x27;, &#x27;Returned&#x27;)
+  AND ship_date IS NULL;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Check: no more than 10% of customers lack an email (threshold)</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Check: no more than 10% of customers lack an email (threshold)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*)                                    <span class="k">AS</span> customers,
+       <span class="f">COUNT</span>(*) - <span class="f">COUNT</span>(email)                     <span class="k">AS</span> missing_email,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (<span class="f">COUNT</span>(*) - <span class="f">COUNT</span>(email)) / <span class="f">COUNT</span>(*), <span class="m">1</span>) <span class="k">AS</span> pct_missing
+<span class="k">FROM</span> customers
+<span class="k">HAVING</span> <span class="m">100.0</span> * (<span class="f">COUNT</span>(*) - <span class="f">COUNT</span>(email)) / <span class="f">COUNT</span>(*) &gt; <span class="m">10</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT COUNT(*)                                    AS customers,
+       COUNT(*) - COUNT(email)                     AS missing_email,
+       ROUND(100.0 * (COUNT(*) - COUNT(email)) / COUNT(*), 1) AS pct_missing
+FROM customers
+HAVING 100.0 * (COUNT(*) - COUNT(email)) / COUNT(*) &gt; 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The <code>HAVING</code> on an aggregate without <code>GROUP BY</code> turns the whole table into one group, and the single summary row
+appears only when the rule is broken. About 4% of customers have no email, so the check returns nothing.</p>
+<h2 id="accepted-values-and-ranges">Accepted values and ranges</h2>
+<p>Categorical columns should hold only known values, and numbers and dates should sit in a plausible range.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Check: status is one of the known values (passes)</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Check: status is one of the known values (passes)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> status, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status <span class="k">NOT</span> <span class="k">IN</span> (<span class="s">&#x27;Delivered&#x27;</span>, <span class="s">&#x27;Shipped&#x27;</span>, <span class="s">&#x27;Processing&#x27;</span>, <span class="s">&#x27;Cancelled&#x27;</span>, <span class="s">&#x27;Returned&#x27;</span>)
+   <span class="k">OR</span> status <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> status;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT status, COUNT(*) AS orders
+FROM orders
+WHERE status NOT IN (&#x27;Delivered&#x27;, &#x27;Shipped&#x27;, &#x27;Processing&#x27;, &#x27;Cancelled&#x27;, &#x27;Returned&#x27;)
+   OR status IS NULL
+GROUP BY status;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Check: discounts between 0 and 100%, ship date not before order date (passes)</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Check: discounts between 0 and 100%, ship date not before order date (passes)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="s">&#x27;discount out of range&#x27;</span> <span class="k">AS</span> problem, order_item_id <span class="k">AS</span> row_id
+<span class="k">FROM</span> order_items
+<span class="k">WHERE</span> discount &lt; <span class="m">0</span> <span class="k">OR</span> discount &gt;= <span class="m">1</span>
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="s">&#x27;shipped before ordered&#x27;</span>, order_id
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> ship_date &lt; <span class="f">date</span>(order_date);
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT &#x27;discount out of range&#x27; AS problem, order_item_id AS row_id
+FROM order_items
+WHERE discount &lt; 0 OR discount &gt;= 1
+UNION ALL
+SELECT &#x27;shipped before ordered&#x27;, order_id
+FROM orders
+WHERE ship_date &lt; date(order_date);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Write the comparison so the time part cannot cause false alarms: <code>ship_date</code> is a date, <code>order_date</code> a timestamp,
+so the check compares against <code>date(order_date)</code>.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">A check that always returns a row</span></p><p><code>SELECT COUNT(*) AS bad_rows FROM orders WHERE ship_date &lt; date(order_date);</code> returns one row containing 0 when
+everything is fine. A scheduler that fails on "any rows returned" will fail every day, and people learn to ignore
+it. Return the offending rows themselves, or add <code>HAVING COUNT(*) &gt; 0</code> to a summary so a healthy result is empty.</p></aside>
+<h2 id="referential-integrity-orphans">Referential integrity: orphans</h2>
+<p>Every foreign key should point at an existing row. An <code>orders.customer_id</code> with no matching customer is an
+<strong>orphan</strong>, and it silently disappears from any inner join to <code>customers</code>. Find orphans with a <code>LEFT JOIN</code> and
+<code>IS NULL</code>, or <code>NOT EXISTS</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Check: every order line points to an existing order and product (passes)</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Check: every order line points to an existing order and product (passes)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> oi.order_item_id, oi.order_id, oi.product_id
+<span class="k">FROM</span> order_items oi
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+<span class="k">LEFT</span> <span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+<span class="k">WHERE</span> o.order_id <span class="k">IS</span> <span class="k">NULL</span>
+   <span class="k">OR</span> p.product_id <span class="k">IS</span> <span class="k">NULL</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT oi.order_item_id, oi.order_id, oi.product_id
+FROM order_items oi
+LEFT JOIN orders o   ON o.order_id = oi.order_id
+LEFT JOIN products p ON p.product_id = oi.product_id
+WHERE o.order_id IS NULL
+   OR p.product_id IS NULL;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>SQLite does not enforce foreign keys unless a setting is switched on, and many warehouses (Snowflake, BigQuery,
+Redshift) do not enforce them at all. Declared foreign keys are no guarantee; the check is.</p>
+<h2 id="consistency-between-related-columns">Consistency between related columns</h2>
+<p>Some rules span tables: an order line cannot be placed before its product was launched. This check fails:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Check: no product sold before its launch_date (fails)</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: Check: no product sold before its launch_date (fails)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> p.product_id, p.product_name, p.launch_date,
+       <span class="f">COUNT</span>(*)          <span class="k">AS</span> lines_before_launch,
+       <span class="f">MIN</span>(o.order_date) <span class="k">AS</span> earliest_order
+<span class="k">FROM</span> order_items oi
+<span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+<span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+<span class="k">WHERE</span> <span class="f">date</span>(o.order_date) &lt; p.launch_date
+<span class="k">GROUP</span> <span class="k">BY</span> p.product_id, p.product_name, p.launch_date
+<span class="k">ORDER</span> <span class="k">BY</span> lines_before_launch <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT p.product_id, p.product_name, p.launch_date,
+       COUNT(*)          AS lines_before_launch,
+       MIN(o.order_date) AS earliest_order
+FROM order_items oi
+JOIN orders o   ON o.order_id = oi.order_id
+JOIN products p ON p.product_id = oi.product_id
+WHERE date(o.order_date) &lt; p.launch_date
+GROUP BY p.product_id, p.product_name, p.launch_date
+ORDER BY lines_before_launch DESC
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>666 order lines across 28 products were sold before their recorded launch date. A failing check is a question, not
+a verdict. The likely explanation is that <code>launch_date</code> holds the launch of the current version of a product, not
+its first sale, but only the catalogue owner can confirm that. Until then, do not use <code>launch_date</code> for "sales since
+launch" analysis, and write the finding down.</p>
+<h2 id="reconciliation">Reconciliation</h2>
+<p>Reconciliation checks that two numbers which should agree actually do: a report against its source, or two
+systems that record the same event.</p>
+<p>A report's monthly figures must add up to the total computed directly from the source:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Check: 2025 monthly revenue adds up to the direct yearly total (passes)</span></figcaption><div class="ed "><label class="sr-only" for="ed9">SQL editor: Check: 2025 monthly revenue adds up to the direct yearly total (passes)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date) <span class="k">AS</span> month,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date)
+),
+direct <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+)
+<span class="k">SELECT</span> (<span class="k">SELECT</span> <span class="f">SUM</span>(revenue) <span class="k">FROM</span> monthly) <span class="k">AS</span> sum_of_months,
+       (<span class="k">SELECT</span> revenue <span class="k">FROM</span> direct)       <span class="k">AS</span> direct_total
+<span class="k">WHERE</span> <span class="f">abs</span>((<span class="k">SELECT</span> <span class="f">SUM</span>(revenue) <span class="k">FROM</span> monthly) - (<span class="k">SELECT</span> revenue <span class="k">FROM</span> direct)) &gt; <span class="m">0.01</span>;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH monthly AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, o.order_date) AS month,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY strftime(&#x27;%Y-%m&#x27;, o.order_date)
+),
+direct AS (
+  SELECT SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+)
+SELECT (SELECT SUM(revenue) FROM monthly) AS sum_of_months,
+       (SELECT revenue FROM direct)       AS direct_total
+WHERE abs((SELECT SUM(revenue) FROM monthly) - (SELECT revenue FROM direct)) &gt; 0.01;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Compare money with a tolerance (<code>&gt; 0.01</code>), never with <code>=</code>: floating-point sums of the same numbers in a different
+order can differ in the last digits.</p>
+<p>Two tables that record the same event should agree. An order with status <code>Returned</code> should have at least one row in
+<code>returns</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Check: every Returned order has a return record (fails)</span></figcaption><div class="ed "><label class="sr-only" for="ed10">SQL editor: Check: every Returned order has a return record (fails)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> o.order_id, o.order_date, o.status
+<span class="k">FROM</span> orders o
+<span class="k">WHERE</span> o.status = <span class="s">&#x27;Returned&#x27;</span>
+  <span class="k">AND</span> <span class="k">NOT</span> <span class="k">EXISTS</span> (
+        <span class="k">SELECT</span> <span class="m">1</span>
+        <span class="k">FROM</span> order_items oi
+        <span class="k">JOIN</span> <span class="k">returns</span> r <span class="k">ON</span> r.order_item_id = oi.order_item_id
+        <span class="k">WHERE</span> oi.order_id = o.order_id
+      )
+<span class="k">ORDER</span> <span class="k">BY</span> o.order_id;
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT o.order_id, o.order_date, o.status
+FROM orders o
+WHERE o.status = &#x27;Returned&#x27;
+  AND NOT EXISTS (
+        SELECT 1
+        FROM order_items oi
+        JOIN returns r ON r.order_item_id = oi.order_item_id
+        WHERE oi.order_id = o.order_id
+      )
+ORDER BY o.order_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>18 orders are marked Returned with no return or refund recorded. That matters for the business: either refunds are
+missing from the returns table (so refund totals are understated) or the status is wrong. The reverse check, return
+rows on orders that are not <code>Returned</code>, passes.</p>
+<h2 id="a-check-suite-in-one-query">A check suite in one query</h2>
+<p>Give each check a name and stack them with <code>UNION ALL</code>. One query then reports every rule that is broken and how
+many rows break it.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Data quality summary (only failing checks appear)</span></figcaption><div class="ed "><label class="sr-only" for="ed11">SQL editor: Data quality summary (only failing checks appear)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> check_name, failing_rows
+<span class="k">FROM</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;order_items.quantity &gt; 0&#x27;</span> <span class="k">AS</span> check_name,
+         (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> order_items <span class="k">WHERE</span> quantity &lt;= <span class="m">0</span> <span class="k">OR</span> quantity <span class="k">IS</span> <span class="k">NULL</span>) <span class="k">AS</span> failing_rows
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="s">&#x27;salary_history key unique&#x27;</span>,
+         (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> (<span class="k">SELECT</span> <span class="m">1</span> <span class="k">FROM</span> salary_history
+                                <span class="k">GROUP</span> <span class="k">BY</span> employee_id, effective_date <span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt; <span class="m">1</span>))
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="s">&#x27;orders.customer_id has a customer&#x27;</span>,
+         (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> orders o
+          <span class="k">WHERE</span> <span class="k">NOT</span> <span class="k">EXISTS</span> (<span class="k">SELECT</span> <span class="m">1</span> <span class="k">FROM</span> customers c <span class="k">WHERE</span> c.customer_id = o.customer_id))
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="s">&#x27;Returned orders have a return record&#x27;</span>,
+         (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> orders o
+          <span class="k">WHERE</span> o.status = <span class="s">&#x27;Returned&#x27;</span>
+            <span class="k">AND</span> <span class="k">NOT</span> <span class="k">EXISTS</span> (<span class="k">SELECT</span> <span class="m">1</span> <span class="k">FROM</span> order_items oi
+                            <span class="k">JOIN</span> <span class="k">returns</span> r <span class="k">ON</span> r.order_item_id = oi.order_item_id
+                            <span class="k">WHERE</span> oi.order_id = o.order_id))
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="s">&#x27;raw_leads email unique&#x27;</span>,
+         (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> (<span class="k">SELECT</span> <span class="m">1</span> <span class="k">FROM</span> raw_leads <span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+                                <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)) <span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt; <span class="m">1</span>))
+) <span class="k">AS</span> checks
+<span class="k">WHERE</span> failing_rows &gt; <span class="m">0</span>
+<span class="k">ORDER</span> <span class="k">BY</span> check_name;
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">SELECT check_name, failing_rows
+FROM (
+  SELECT &#x27;order_items.quantity &gt; 0&#x27; AS check_name,
+         (SELECT COUNT(*) FROM order_items WHERE quantity &lt;= 0 OR quantity IS NULL) AS failing_rows
+  UNION ALL
+  SELECT &#x27;salary_history key unique&#x27;,
+         (SELECT COUNT(*) FROM (SELECT 1 FROM salary_history
+                                GROUP BY employee_id, effective_date HAVING COUNT(*) &gt; 1))
+  UNION ALL
+  SELECT &#x27;orders.customer_id has a customer&#x27;,
+         (SELECT COUNT(*) FROM orders o
+          WHERE NOT EXISTS (SELECT 1 FROM customers c WHERE c.customer_id = o.customer_id))
+  UNION ALL
+  SELECT &#x27;Returned orders have a return record&#x27;,
+         (SELECT COUNT(*) FROM orders o
+          WHERE o.status = &#x27;Returned&#x27;
+            AND NOT EXISTS (SELECT 1 FROM order_items oi
+                            JOIN returns r ON r.order_item_id = oi.order_item_id
+                            WHERE oi.order_id = o.order_id))
+  UNION ALL
+  SELECT &#x27;raw_leads email unique&#x27;,
+         (SELECT COUNT(*) FROM (SELECT 1 FROM raw_leads WHERE email IS NOT NULL
+                                GROUP BY LOWER(TRIM(email)) HAVING COUNT(*) &gt; 1))
+) AS checks
+WHERE failing_rows &gt; 0
+ORDER BY check_name;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Two checks fail: the 18 Returned orders and the 40 duplicated lead emails. Everything else is healthy and stays
+out of the output.</p>
+<aside class="callout co-job"><p class="co-head"><span class="co-icon" aria-hidden="true">◆</span><span class="co-kind">On the job</span><span class="co-title">Where these checks live at work</span></p><p>In a dbt project the same rules are declared as tests (<code>unique</code>, <code>not_null</code>, <code>accepted_values</code>, <code>relationships</code>)
+or written as SQL files that must return zero rows, and they run after every load. Without dbt, a scheduled query
+plus an alert does the job. Either way, every check you write by hand in an investigation is a candidate for the
+permanent suite.</p>
+<p>[!dialect] Same SQL, different enforcement
+These checks are standard SQL and run unchanged in PostgreSQL, SQL Server and MySQL. What differs is enforcement:
+PostgreSQL, SQL Server and MySQL (InnoDB) enforce declared primary keys, unique constraints and foreign keys, so
+some checks can never fail there. Snowflake and BigQuery accept primary and foreign key declarations but do not
+enforce them (Snowflake enforces only <code>NOT NULL</code>), so in a warehouse the checks are your only protection.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="09-data-cleaning/06-data-quality-checks#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Orphaned returns</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Finance wants one review list for <code>returns</code> with two rules: <code>'orphan'</code> (the <code>order_item_id</code> has no matching row in
+<code>order_items</code>) and <code>'refund over 20000'</code> (refunds above ₹20,000, which finance approves by hand). Return
+<code>return_id</code>, <code>order_item_id</code> and <code>problem</code> (the rule's label). A return that breaks both rules appears twice.</p></div><div class="ed "><label class="sr-only" for="ed12">Your answer for: Orphaned returns</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>LEFT JOIN order_items</code> and <code>WHERE oi.order_item_id IS NULL</code> for orphans, <code>UNION ALL</code> a second SELECT with
+<code>WHERE refund_amount &gt; 20000</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> r.return_id, r.order_item_id, <span class="s">&#x27;orphan&#x27;</span> <span class="k">AS</span> problem
+<span class="k">FROM</span> <span class="k">returns</span> r
+<span class="k">LEFT</span> <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_item_id = r.order_item_id
+<span class="k">WHERE</span> oi.order_item_id <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> return_id, order_item_id, <span class="s">&#x27;refund over 20000&#x27;</span>
+<span class="k">FROM</span> <span class="k">returns</span>
+<span class="k">WHERE</span> refund_amount &gt; <span class="m">20000</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The orphan branch returns nothing because every return points at a real order line. The refund branch is a range
+check; the eight large refunds it lists are all on electronics lines, so a threshold like this is a prompt to
+review, not proof of an error.</p></details><template class="sol-src">SELECT r.return_id, r.order_item_id, &#x27;orphan&#x27; AS problem
+FROM returns r
+LEFT JOIN order_items oi ON oi.order_item_id = r.order_item_id
+WHERE oi.order_item_id IS NULL
+UNION ALL
+SELECT return_id, order_item_id, &#x27;refund over 20000&#x27;
+FROM returns
+WHERE refund_amount &gt; 20000;</template></section>
+<section class="ex" id="ex-2" data-ex="09-data-cleaning/06-data-quality-checks#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Refunds larger than the line</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Write one check on <code>returns</code> that lists every return breaking any of three rules: the <code>refund_amount</code> exceeds the
+revenue of its order line (quantity * unit_price * (1 - discount)) by more than 0.01; the <code>return_date</code> is before
+the order's date (<code>date(order_date)</code>); or, by company policy, the reason is <code>'Damaged'</code> and the refund is under
+1000 (these need a manual look). Return <code>return_id</code>, <code>refund_amount</code>, <code>line_revenue</code> rounded to 2 decimals and
+<code>return_date</code>. One row per failing return.</p></div><div class="ed "><label class="sr-only" for="ed13">Your answer for: Refunds larger than the line</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed13" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join <code>returns</code> to <code>order_items</code> and <code>orders</code>. Combine the three conditions with OR in one WHERE, and compute
+<code>line_revenue</code> in the SELECT.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> r.return_id, r.refund_amount,
+       <span class="f">ROUND</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount), <span class="m">2</span>) <span class="k">AS</span> line_revenue,
+       r.return_date
+<span class="k">FROM</span> <span class="k">returns</span> r
+<span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_item_id = r.order_item_id
+<span class="k">JOIN</span> orders o       <span class="k">ON</span> o.order_id = oi.order_id
+<span class="k">WHERE</span> r.refund_amount &gt; oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) + <span class="m">0.01</span>
+   <span class="k">OR</span> r.return_date &lt; <span class="f">date</span>(o.order_date)
+   <span class="k">OR</span> (r.reason = <span class="s">&#x27;Damaged&#x27;</span> <span class="k">AND</span> r.refund_amount &lt; <span class="m">1000</span>);</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The first two rules hold for every return, so only the small damaged-item refunds come back. Money is compared
+with a 0.01 tolerance, and the order timestamp is reduced to a date before comparing with <code>return_date</code>.</p></details><template class="sol-src">SELECT r.return_id, r.refund_amount,
+       ROUND(oi.quantity * oi.unit_price * (1 - oi.discount), 2) AS line_revenue,
+       r.return_date
+FROM returns r
+JOIN order_items oi ON oi.order_item_id = r.order_item_id
+JOIN orders o       ON o.order_id = oi.order_id
+WHERE r.refund_amount &gt; oi.quantity * oi.unit_price * (1 - oi.discount) + 0.01
+   OR r.return_date &lt; date(o.order_date)
+   OR (r.reason = &#x27;Damaged&#x27; AND r.refund_amount &lt; 1000);</template></section>
+<section class="ex" id="ex-3" data-ex="09-data-cleaning/06-data-quality-checks#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Duplicate-free, complete leads summary</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Write a summary check for <code>raw_leads</code> that returns one row per <strong>failing</strong> rule with <code>check_name</code> and
+<code>failing_rows</code>, using these three rules: <code>'email unique'</code> (number of normalized emails, <code>LOWER(TRIM(email))</code>, that
+appear more than once, ignoring NULL), <code>'phone present'</code> (rows where <code>phone</code> is NULL or <code>''</code>) and <code>'created_at
+parseable'</code> (rows where <code>created_at</code> matches none of the four GLOB patterns from the parsing lesson). Rules with 0
+failing rows must not appear. Sort by <code>check_name</code>.</p></div><div class="ed "><label class="sr-only" for="ed14">Your answer for: Duplicate-free, complete leads summary</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed14" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Three scalar subqueries combined with <code>UNION ALL</code> in a derived table, then <code>WHERE failing_rows &gt; 0</code> outside. For the
+date rule, count rows where <code>NOT (created_at GLOB ... OR created_at GLOB ... OR ...)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> check_name, failing_rows
+<span class="k">FROM</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;email unique&#x27;</span> <span class="k">AS</span> check_name,
+         (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> (<span class="k">SELECT</span> <span class="m">1</span> <span class="k">FROM</span> raw_leads <span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+                                <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)) <span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt; <span class="m">1</span>)) <span class="k">AS</span> failing_rows
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="s">&#x27;phone present&#x27;</span>,
+         (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> raw_leads <span class="k">WHERE</span> phone <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> phone = <span class="s">&#x27;&#x27;</span>)
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="s">&#x27;created_at parseable&#x27;</span>,
+         (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> raw_leads
+          <span class="k">WHERE</span> created_at <span class="k">IS</span> <span class="k">NULL</span>
+             <span class="k">OR</span> <span class="k">NOT</span> (created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27;</span>
+                  <span class="k">OR</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27;</span>
+                  <span class="k">OR</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;</span>
+                  <span class="k">OR</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;</span>))
+) <span class="k">AS</span> checks
+<span class="k">WHERE</span> failing_rows &gt; <span class="m">0</span>
+<span class="k">ORDER</span> <span class="k">BY</span> check_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Email uniqueness fails (40 duplicated addresses) and phone completeness fails (32 empty phones). Every date matches
+a known pattern, so that rule passes and is filtered out, which is exactly the behavior a scheduled suite needs.</p></details><template class="sol-src">SELECT check_name, failing_rows
+FROM (
+  SELECT &#x27;email unique&#x27; AS check_name,
+         (SELECT COUNT(*) FROM (SELECT 1 FROM raw_leads WHERE email IS NOT NULL
+                                GROUP BY LOWER(TRIM(email)) HAVING COUNT(*) &gt; 1)) AS failing_rows
+  UNION ALL
+  SELECT &#x27;phone present&#x27;,
+         (SELECT COUNT(*) FROM raw_leads WHERE phone IS NULL OR phone = &#x27;&#x27;)
+  UNION ALL
+  SELECT &#x27;created_at parseable&#x27;,
+         (SELECT COUNT(*) FROM raw_leads
+          WHERE created_at IS NULL
+             OR NOT (created_at GLOB &#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27;
+                  OR created_at GLOB &#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27;
+                  OR created_at GLOB &#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;
+                  OR created_at GLOB &#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;))
+) AS checks
+WHERE failing_rows &gt; 0
+ORDER BY check_name;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="09-data-cleaning/06-data-quality-checks#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Which query is the best data quality check that "every order has at least one order line"?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code>SELECT COUNT(*) FROM orders o WHERE NOT EXISTS (SELECT 1 FROM order_items oi WHERE oi.order_id = o.order_id);</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>SELECT o.order_id FROM orders o WHERE NOT EXISTS (SELECT 1 FROM order_items oi WHERE oi.order_id = o.order_id);</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>SELECT o.order_id FROM orders o JOIN order_items oi ON oi.order_id = o.order_id;</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span><code>SELECT COUNT(DISTINCT order_id) FROM order_items;</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The second returns the offending orders and nothing when healthy. The first always returns one row (a count, possibly 0), the third lists healthy orders, and the last needs someone to compare it by eye.</p></div></div>
+<div class="chk" data-chk="09-data-cleaning/06-data-quality-checks#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>A check <code>WHERE discount &lt; 0 OR discount &gt; 1</code> returns no rows, but some rows have a NULL discount. Why did the check miss them?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>NULL counts as 0</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>Comparisons with NULL are unknown, not true, so WHERE drops those rows; the check needs <code>OR discount IS NULL</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>The check is correct; NULL discounts are always valid</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>SQLite converts NULL to 1</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Three-valued logic: <code>NULL &lt; 0</code> is NULL, so the row is not returned. Completeness has to be tested explicitly with IS NULL.</p></div></div>
+<div class="chk" data-chk="09-data-cleaning/06-data-quality-checks#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Why do reconciliation checks on money compare with <code>abs(a - b) &gt; 0.01</code> rather than <code>a &lt;&gt; b</code>?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span><code>&lt;&gt;</code> does not work on decimals in SQLite</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Sums of floating-point values can differ in the last digits depending on the order of addition, which would raise false alarms</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>To allow differences of up to one rupee per row</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>Because ROUND cannot be used in WHERE</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">REAL values are binary floating point, so the same numbers summed in a different order may not be exactly equal. A small tolerance catches real differences without false failures.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>A check returns the rows that break a rule; zero rows means healthy.</li>
+<li>Cover uniqueness, completeness (with IS NULL), accepted values, ranges, orphans and cross-table consistency.</li>
+<li>Reconcile summaries against the source and related tables against each other, with a tolerance for money.</li>
+<li>Stack named checks with <code>UNION ALL</code> and show only the failing ones.</li>
+</ul><div class="lesson-done" data-lesson="09-data-cleaning/06-data-quality-checks" data-review="Write each data quality check as a query that returns the rows breaking a rule, so zero rows means healthy; cover uniqueness, completeness, accepted values, ranges, orphans and reconciliations."><p class="ld-review"><strong>Key idea:</strong> Write each data quality check as a query that returns the rows breaking a rule, so zero rows means healthy; cover uniqueness, completeness, accepted values, ranges, orphans and reconciliations.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/09-data-cleaning/05-deduplication.html"><span>Previous</span>Finding and removing duplicates</a><a class="pg-next" href="../../course/09-data-cleaning/quiz.html"><span>Next</span>Module quiz: Data cleaning</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

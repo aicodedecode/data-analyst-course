@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sessionization | SQL for Data Analysts</title>
+<meta name="description" content="Sessionization: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Raw clickstream rarely comes with a trustworthy session id, so analysts rebuild sessions in SQL before they can report session length, pages per session or session conversion.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/10-time-analysis/06-sessionization.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sessionization | SQL for Data Analysts">
+<meta property="og:description" content="Sessionization: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Raw clickstream rarely comes with a trustworthy session id, so analysts rebuild sessions in SQL before they can report session length, pages per session or session conversion.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/10-time-analysis/06-sessionization.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/10-time-analysis/index.html">10 Time-based analysis</a></li><li aria-current="page">Sessionization</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 10</span><span class="ln-title">Time-based analysis</span></summary><ol><li><a href="../../course/10-time-analysis/01-date-spines.html" data-lesson="10-time-analysis/01-date-spines"><span class="ls-n">1</span><span class="ls-t">Date spines and filling gaps</span></a></li><li><a href="../../course/10-time-analysis/02-period-over-period.html" data-lesson="10-time-analysis/02-period-over-period"><span class="ls-n">2</span><span class="ls-t">Month-over-month and year-over-year</span></a></li><li><a href="../../course/10-time-analysis/03-cohorts.html" data-lesson="10-time-analysis/03-cohorts"><span class="ls-n">3</span><span class="ls-t">Cohort analysis</span></a></li><li><a href="../../course/10-time-analysis/04-retention-and-churn.html" data-lesson="10-time-analysis/04-retention-and-churn"><span class="ls-n">4</span><span class="ls-t">Retention and churn</span></a></li><li><a href="../../course/10-time-analysis/05-funnels.html" data-lesson="10-time-analysis/05-funnels"><span class="ls-n">5</span><span class="ls-t">Conversion funnels</span></a></li><li><a href="../../course/10-time-analysis/06-sessionization.html" aria-current="page" data-lesson="10-time-analysis/06-sessionization"><span class="ls-n">6</span><span class="ls-t">Sessionization</span></a></li><li><a href="../../course/10-time-analysis/quiz.html" class="ls-quiz" data-quiz="10-time-analysis"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="10-time-analysis/06-sessionization"><header class="lesson-head"><p class="kicker">Module 10 · Lesson 6 of 6 · 35 min</p><h1>Sessionization</h1><p class="job"><span class="job-label">On the job</span> Raw clickstream rarely comes with a trustworthy session id, so analysts rebuild sessions in SQL before they can report session length, pages per session or session conversion.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Calculate the gap between consecutive events per visitor with LAG</li><li>Flag the start of a new session with a 30-minute inactivity rule</li><li>Assign session ids with a running SUM of the new-session flag</li><li>Aggregate events into sessions and report duration, events per session and session conversion</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The growth team asks: "How long is a typical visit to the site, how many pages do people look at per visit, and
+what share of visits end in a purchase?" <code>web_events</code> has no session column. Every event has a visitor
+(<code>anonymous_id</code>) and a timestamp, so you have to decide where one visit ends and the next begins. That is
+<strong>sessionization</strong>, and it is a classic SQL interview problem because it combines <code>LAG</code>, <code>CASE</code> and a running total.</p>
+<h2 id="the-rule-30-minutes-of-inactivity">The rule: 30 minutes of inactivity</h2>
+<p>A session is a run of events by the same visitor with no gap longer than 30 minutes between consecutive events.
+When a visitor is inactive for more than 30 minutes, the next event starts a new session. Thirty minutes is the
+default session timeout in Google Analytics, which is why most teams use it, but it is a business choice: state
+it in your report.</p>
+<p>Look at one visitor's events first:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">One visitor&#x27;s clickstream</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: One visitor&#x27;s clickstream</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> event_id, event_time, event_type, page
+<span class="k">FROM</span> web_events
+<span class="k">WHERE</span> anonymous_id = <span class="s">&#x27;a85416&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> event_time;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT event_id, event_time, event_type, page
+FROM web_events
+WHERE anonymous_id = &#x27;a85416&#x27;
+ORDER BY event_time;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Two runs of five events are visible by eye: one in the evening of 11 October, one in the early morning of
+12 October. The SQL below finds such runs for every visitor.</p>
+<h2 id="step-1-the-gap-to-the-previous-event">Step 1: the gap to the previous event</h2>
+<p><code>LAG(event_time)</code> partitioned by visitor returns the previous event's time. <code>unixepoch()</code> converts a timestamp to
+seconds since 1970, so subtracting two of them gives the gap in seconds.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Gap since the previous event, in minutes</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Gap since the previous event, in minutes</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> anonymous_id,
+       event_time,
+       event_type,
+       <span class="f">LAG</span>(event_time) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> event_time, event_id) <span class="k">AS</span> prev_time,
+       <span class="f">ROUND</span>((<span class="f">unixepoch</span>(event_time)
+              - <span class="f">unixepoch</span>(<span class="f">LAG</span>(event_time) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> event_time, event_id))) / <span class="m">60.0</span>, <span class="m">1</span>)
+         <span class="k">AS</span> gap_minutes
+<span class="k">FROM</span> web_events
+<span class="k">WHERE</span> anonymous_id <span class="k">IN</span> (<span class="s">&#x27;a85416&#x27;</span>, <span class="s">&#x27;a31685&#x27;</span>)
+<span class="k">ORDER</span> <span class="k">BY</span> anonymous_id, event_time;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT anonymous_id,
+       event_time,
+       event_type,
+       LAG(event_time) OVER (PARTITION BY anonymous_id ORDER BY event_time, event_id) AS prev_time,
+       ROUND((unixepoch(event_time)
+              - unixepoch(LAG(event_time) OVER (PARTITION BY anonymous_id ORDER BY event_time, event_id))) / 60.0, 1)
+         AS gap_minutes
+FROM web_events
+WHERE anonymous_id IN (&#x27;a85416&#x27;, &#x27;a31685&#x27;)
+ORDER BY anonymous_id, event_time;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The first event of each visitor has no previous event, so <code>prev_time</code> and <code>gap_minutes</code> are <code>NULL</code>. The jump of
+several hours in the middle of <code>a85416</code>'s events is where a new session begins.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Forgetting PARTITION BY in LAG</span></p><p><code>LAG(event_time) OVER (ORDER BY event_time)</code> compares each event with the previous event of <strong>any</strong> visitor. Busy
+sites then have tiny gaps everywhere and almost no sessions break. The gap must be measured within one visitor:
+<code>PARTITION BY anonymous_id</code>. Add <code>event_id</code> to the <code>ORDER BY</code> as a tie-breaker so two events in the same second
+keep a fixed order.</p></aside>
+<h2 id="step-2-flag-the-start-of-each-session">Step 2: flag the start of each session</h2>
+<p>An event starts a new session when it is the visitor's first event or when the gap exceeds 30 minutes
+(1,800 seconds).</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">New-session flag</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: New-session flag</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> gaps <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, event_id, event_time, event_type,
+         <span class="f">LAG</span>(event_time) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> event_time, event_id) <span class="k">AS</span> prev_time
+  <span class="k">FROM</span> web_events
+)
+<span class="k">SELECT</span> anonymous_id, event_time, event_type,
+       <span class="k">CASE</span> <span class="k">WHEN</span> prev_time <span class="k">IS</span> <span class="k">NULL</span>
+              <span class="k">OR</span> <span class="f">unixepoch</span>(event_time) - <span class="f">unixepoch</span>(prev_time) &gt; <span class="m">1800</span>
+            <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> is_new_session
+<span class="k">FROM</span> gaps
+<span class="k">WHERE</span> anonymous_id = <span class="s">&#x27;a85416&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> event_time;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">WITH gaps AS (
+  SELECT anonymous_id, event_id, event_time, event_type,
+         LAG(event_time) OVER (PARTITION BY anonymous_id ORDER BY event_time, event_id) AS prev_time
+  FROM web_events
+)
+SELECT anonymous_id, event_time, event_type,
+       CASE WHEN prev_time IS NULL
+              OR unixepoch(event_time) - unixepoch(prev_time) &gt; 1800
+            THEN 1 ELSE 0 END AS is_new_session
+FROM gaps
+WHERE anonymous_id = &#x27;a85416&#x27;
+ORDER BY event_time;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Exactly two rows have <code>is_new_session = 1</code>: the first event and the first event after the overnight gap. Using
+<code>&gt; 1800</code> means a gap of exactly 30 minutes stays in the same session; pick one convention and keep it.</p>
+<h2 id="step-3-a-running-sum-turns-flags-into-session-numbers">Step 3: a running SUM turns flags into session numbers</h2>
+<p>Here is the trick. A running total of the flag, per visitor, increases by 1 at every session start and stays flat
+inside a session. That running total <em>is</em> the session number.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Session number per event</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Session number per event</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> gaps <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, event_id, event_time, event_type,
+         <span class="f">LAG</span>(event_time) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> event_time, event_id) <span class="k">AS</span> prev_time
+  <span class="k">FROM</span> web_events
+),
+flagged <span class="k">AS</span> (
+  <span class="k">SELECT</span> *,
+         <span class="k">CASE</span> <span class="k">WHEN</span> prev_time <span class="k">IS</span> <span class="k">NULL</span>
+                <span class="k">OR</span> <span class="f">unixepoch</span>(event_time) - <span class="f">unixepoch</span>(prev_time) &gt; <span class="m">1800</span>
+              <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> is_new_session
+  <span class="k">FROM</span> gaps
+)
+<span class="k">SELECT</span> anonymous_id, event_time, event_type, is_new_session,
+       <span class="f">SUM</span>(is_new_session) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> event_time, event_id
+                                 <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>) <span class="k">AS</span> session_number
+<span class="k">FROM</span> flagged
+<span class="k">WHERE</span> anonymous_id = <span class="s">&#x27;a85416&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> event_time;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH gaps AS (
+  SELECT anonymous_id, event_id, event_time, event_type,
+         LAG(event_time) OVER (PARTITION BY anonymous_id ORDER BY event_time, event_id) AS prev_time
+  FROM web_events
+),
+flagged AS (
+  SELECT *,
+         CASE WHEN prev_time IS NULL
+                OR unixepoch(event_time) - unixepoch(prev_time) &gt; 1800
+              THEN 1 ELSE 0 END AS is_new_session
+  FROM gaps
+)
+SELECT anonymous_id, event_time, event_type, is_new_session,
+       SUM(is_new_session) OVER (PARTITION BY anonymous_id ORDER BY event_time, event_id
+                                 ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS session_number
+FROM flagged
+WHERE anonymous_id = &#x27;a85416&#x27;
+ORDER BY event_time;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The first five events get session 1 and the next five get session 2. A globally unique session id is the visitor
+plus the number, for example <code>anonymous_id || '-' || session_number</code> (<code>a85416-2</code>). The explicit <code>ROWS</code> frame makes
+the running total move one row at a time even if two events share a timestamp.</p>
+<aside class="callout co-note"><p class="co-head"><span class="co-icon" aria-hidden="true">i</span><span class="co-kind">Note</span><span class="co-title">You cannot nest window functions</span></p><p><code>SUM(CASE WHEN LAG(...) ... END) OVER (...)</code> is not allowed in SQLite, PostgreSQL, SQL Server or MySQL. Compute
+the LAG in one CTE, the flag from it, and the running SUM in the next step, as above.</p></aside>
+<h2 id="step-4-one-row-per-session">Step 4: one row per session</h2>
+<p>With a session id on every event, a <code>GROUP BY</code> produces session-level facts: start, end, duration, number of
+events, and whether the session included a purchase.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Sessions with duration, events and purchase flag</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Sessions with duration, events and purchase flag</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> gaps <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, event_id, event_time, event_type, device,
+         <span class="f">LAG</span>(event_time) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> event_time, event_id) <span class="k">AS</span> prev_time
+  <span class="k">FROM</span> web_events
+),
+flagged <span class="k">AS</span> (
+  <span class="k">SELECT</span> *,
+         <span class="k">CASE</span> <span class="k">WHEN</span> prev_time <span class="k">IS</span> <span class="k">NULL</span>
+                <span class="k">OR</span> <span class="f">unixepoch</span>(event_time) - <span class="f">unixepoch</span>(prev_time) &gt; <span class="m">1800</span>
+              <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> is_new_session
+  <span class="k">FROM</span> gaps
+),
+numbered <span class="k">AS</span> (
+  <span class="k">SELECT</span> *,
+         <span class="f">SUM</span>(is_new_session) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> event_time, event_id
+                                   <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>) <span class="k">AS</span> session_number
+  <span class="k">FROM</span> flagged
+)
+<span class="k">SELECT</span> anonymous_id || <span class="s">&#x27;-&#x27;</span> || session_number <span class="k">AS</span> session_id,
+       <span class="f">MIN</span>(event_time) <span class="k">AS</span> session_start,
+       <span class="f">MAX</span>(event_time) <span class="k">AS</span> session_end,
+       <span class="f">ROUND</span>((<span class="f">unixepoch</span>(<span class="f">MAX</span>(event_time)) - <span class="f">unixepoch</span>(<span class="f">MIN</span>(event_time))) / <span class="m">60.0</span>, <span class="m">1</span>) <span class="k">AS</span> duration_minutes,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> events,
+       <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> event_type = <span class="s">&#x27;purchase&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> has_purchase
+<span class="k">FROM</span> numbered
+<span class="k">GROUP</span> <span class="k">BY</span> anonymous_id, session_number
+<span class="k">ORDER</span> <span class="k">BY</span> session_start
+<span class="k">LIMIT</span> <span class="m">15</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH gaps AS (
+  SELECT anonymous_id, event_id, event_time, event_type, device,
+         LAG(event_time) OVER (PARTITION BY anonymous_id ORDER BY event_time, event_id) AS prev_time
+  FROM web_events
+),
+flagged AS (
+  SELECT *,
+         CASE WHEN prev_time IS NULL
+                OR unixepoch(event_time) - unixepoch(prev_time) &gt; 1800
+              THEN 1 ELSE 0 END AS is_new_session
+  FROM gaps
+),
+numbered AS (
+  SELECT *,
+         SUM(is_new_session) OVER (PARTITION BY anonymous_id ORDER BY event_time, event_id
+                                   ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS session_number
+  FROM flagged
+)
+SELECT anonymous_id || &#x27;-&#x27; || session_number AS session_id,
+       MIN(event_time) AS session_start,
+       MAX(event_time) AS session_end,
+       ROUND((unixepoch(MAX(event_time)) - unixepoch(MIN(event_time))) / 60.0, 1) AS duration_minutes,
+       COUNT(*) AS events,
+       MAX(CASE WHEN event_type = &#x27;purchase&#x27; THEN 1 ELSE 0 END) AS has_purchase
+FROM numbered
+GROUP BY anonymous_id, session_number
+ORDER BY session_start
+LIMIT 15;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Duration is the time from first to last event, so a single-event session has a duration of 0, even though the
+person probably spent some time on the page. Analytics tools have the same blind spot. Report the share of
+single-event sessions (bounces) alongside average duration so readers know how much of the average is zeros.
+Brightcart's tracking always logs a page view followed by a product view, so every session here has at least two
+events, but most real sites have many single-event sessions.</p>
+<h2 id="summary-metrics">Summary metrics</h2>
+<p>Wrap the session query in one more CTE and aggregate it:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Overall session metrics</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Overall session metrics</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> gaps <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, event_id, event_time, event_type,
+         <span class="f">LAG</span>(event_time) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> event_time, event_id) <span class="k">AS</span> prev_time
+  <span class="k">FROM</span> web_events
+),
+flagged <span class="k">AS</span> (
+  <span class="k">SELECT</span> *,
+         <span class="k">CASE</span> <span class="k">WHEN</span> prev_time <span class="k">IS</span> <span class="k">NULL</span>
+                <span class="k">OR</span> <span class="f">unixepoch</span>(event_time) - <span class="f">unixepoch</span>(prev_time) &gt; <span class="m">1800</span>
+              <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> is_new_session
+  <span class="k">FROM</span> gaps
+),
+numbered <span class="k">AS</span> (
+  <span class="k">SELECT</span> *,
+         <span class="f">SUM</span>(is_new_session) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> event_time, event_id
+                                   <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>) <span class="k">AS</span> session_number
+  <span class="k">FROM</span> flagged
+),
+sessions <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, session_number,
+         (<span class="f">unixepoch</span>(<span class="f">MAX</span>(event_time)) - <span class="f">unixepoch</span>(<span class="f">MIN</span>(event_time))) / <span class="m">60.0</span> <span class="k">AS</span> duration_minutes,
+         <span class="f">COUNT</span>(*) <span class="k">AS</span> events,
+         <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> event_type = <span class="s">&#x27;purchase&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> has_purchase
+  <span class="k">FROM</span> numbered
+  <span class="k">GROUP</span> <span class="k">BY</span> anonymous_id, session_number
+)
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> sessions,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> anonymous_id) <span class="k">AS</span> visitors,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(events), <span class="m">2</span>) <span class="k">AS</span> avg_events_per_session,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(duration_minutes), <span class="m">1</span>) <span class="k">AS</span> avg_duration_minutes,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">AVG</span>(has_purchase), <span class="m">1</span>) <span class="k">AS</span> session_conversion_pct
+<span class="k">FROM</span> sessions;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH gaps AS (
+  SELECT anonymous_id, event_id, event_time, event_type,
+         LAG(event_time) OVER (PARTITION BY anonymous_id ORDER BY event_time, event_id) AS prev_time
+  FROM web_events
+),
+flagged AS (
+  SELECT *,
+         CASE WHEN prev_time IS NULL
+                OR unixepoch(event_time) - unixepoch(prev_time) &gt; 1800
+              THEN 1 ELSE 0 END AS is_new_session
+  FROM gaps
+),
+numbered AS (
+  SELECT *,
+         SUM(is_new_session) OVER (PARTITION BY anonymous_id ORDER BY event_time, event_id
+                                   ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS session_number
+  FROM flagged
+),
+sessions AS (
+  SELECT anonymous_id, session_number,
+         (unixepoch(MAX(event_time)) - unixepoch(MIN(event_time))) / 60.0 AS duration_minutes,
+         COUNT(*) AS events,
+         MAX(CASE WHEN event_type = &#x27;purchase&#x27; THEN 1 ELSE 0 END) AS has_purchase
+  FROM numbered
+  GROUP BY anonymous_id, session_number
+)
+SELECT COUNT(*) AS sessions,
+       COUNT(DISTINCT anonymous_id) AS visitors,
+       ROUND(AVG(events), 2) AS avg_events_per_session,
+       ROUND(AVG(duration_minutes), 1) AS avg_duration_minutes,
+       ROUND(100.0 * AVG(has_purchase), 1) AS session_conversion_pct
+FROM sessions;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>2,320 visitors produced 2,819 sessions, about 2.6 events per session, and roughly 10.7% of sessions include a
+purchase. Session conversion is lower than visitor conversion (12.9% in the <a href="05-funnels.html">funnels lesson</a>)
+because some visitors need more than one visit to buy.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Test the threshold</span></p><p>Rerun with 15 and 60 minutes. If the session count barely changes, sessions are well separated in the data and
+the choice does not drive your conclusions. In this dataset no gap between consecutive events falls between about
+7 and 49 minutes, so any timeout in that range gives the same 2,819 sessions. Real clickstream is rarely this
+tidy.</p>
+<p>[!dialect] Timestamp differences in other databases
+Only the gap calculation changes. Avoid <code>DATEDIFF(minute, ...)</code> in SQL Server for this: it counts minute
+boundaries crossed, so 10:00:59 to 10:01:00 is "1 minute". Compare seconds instead.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">CASE</span> <span class="k">WHEN</span> prev_time <span class="k">IS</span> <span class="k">NULL</span>
+       <span class="k">OR</span> event_time - prev_time &gt; <span class="k">INTERVAL</span> <span class="s">&#x27;30 minutes&#x27;</span>
+     <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> is_new_session</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">CASE</span> <span class="k">WHEN</span> prev_time <span class="k">IS</span> <span class="k">NULL</span>
+       <span class="k">OR</span> <span class="f">DATEDIFF</span>(second, prev_time, event_time) &gt; <span class="m">1800</span>
+     <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> is_new_session</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">CASE</span> <span class="k">WHEN</span> prev_time <span class="k">IS</span> <span class="k">NULL</span>
+       <span class="k">OR</span> <span class="f">TIMESTAMPDIFF</span>(SECOND, prev_time, event_time) &gt; <span class="m">1800</span>
+     <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> is_new_session</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="10-time-analysis/06-sessionization#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Sessions per month</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Sessionize <code>web_events</code> with the 30-minute rule (a new session starts at a visitor's first event or after a gap of
+more than 1,800 seconds). Count sessions by the month of their <strong>first event</strong>. Return <code>session_month</code> (text,
+<code>YYYY-MM</code>) and <code>sessions</code>. One row per month, sorted by <code>session_month</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Sessions per month</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, event_time) <span class="k">AS</span> session_month,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> anonymous_id) <span class="k">AS</span> sessions
+<span class="k">FROM</span> web_events
+<span class="k">GROUP</span> <span class="k">BY</span> session_month
+<span class="k">ORDER</span> <span class="k">BY</span> session_month;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT strftime(&#x27;%Y-%m&#x27;, event_time) AS session_month,
+       COUNT(DISTINCT anonymous_id) AS sessions
+FROM web_events
+GROUP BY session_month
+ORDER BY session_month;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Because each session starts with a flagged event, you can count <code>is_new_session = 1</code> rows by month without
+building session ids at all.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> gaps <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, event_id, event_time,
+         <span class="f">LAG</span>(event_time) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> event_time, event_id) <span class="k">AS</span> prev_time
+  <span class="k">FROM</span> web_events
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, event_time) <span class="k">AS</span> session_month,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> sessions
+<span class="k">FROM</span> gaps
+<span class="k">WHERE</span> prev_time <span class="k">IS</span> <span class="k">NULL</span>
+   <span class="k">OR</span> <span class="f">unixepoch</span>(event_time) - <span class="f">unixepoch</span>(prev_time) &gt; <span class="m">1800</span>
+<span class="k">GROUP</span> <span class="k">BY</span> session_month
+<span class="k">ORDER</span> <span class="k">BY</span> session_month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Every session has exactly one starting event, so counting session starts counts sessions. The WHERE runs after
+the window function inside the CTE has already computed <code>prev_time</code>, which is why the filter is in the outer query.</p></details><template class="sol-src">WITH gaps AS (
+  SELECT anonymous_id, event_id, event_time,
+         LAG(event_time) OVER (PARTITION BY anonymous_id ORDER BY event_time, event_id) AS prev_time
+  FROM web_events
+)
+SELECT strftime(&#x27;%Y-%m&#x27;, event_time) AS session_month,
+       COUNT(*) AS sessions
+FROM gaps
+WHERE prev_time IS NULL
+   OR unixepoch(event_time) - unixepoch(prev_time) &gt; 1800
+GROUP BY session_month
+ORDER BY session_month;</template></section>
+<section class="ex" id="ex-2" data-ex="10-time-analysis/06-sessionization#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Distribution of events per session</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Sessionize <code>web_events</code> with the 30-minute rule and count how many sessions had each number of events. Return
+<code>events</code> (events in the session) and <code>sessions</code> (number of sessions with that many events). One row per event
+count, sorted by <code>events</code>.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Distribution of events per session</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Build gaps, flags and the running SUM, group by <code>anonymous_id, session_number</code> to get events per session, then
+group that result by its event count.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> gaps <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, event_id, event_time,
+         <span class="f">LAG</span>(event_time) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> event_time, event_id) <span class="k">AS</span> prev_time
+  <span class="k">FROM</span> web_events
+),
+flagged <span class="k">AS</span> (
+  <span class="k">SELECT</span> *,
+         <span class="k">CASE</span> <span class="k">WHEN</span> prev_time <span class="k">IS</span> <span class="k">NULL</span>
+                <span class="k">OR</span> <span class="f">unixepoch</span>(event_time) - <span class="f">unixepoch</span>(prev_time) &gt; <span class="m">1800</span>
+              <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> is_new_session
+  <span class="k">FROM</span> gaps
+),
+numbered <span class="k">AS</span> (
+  <span class="k">SELECT</span> *,
+         <span class="f">SUM</span>(is_new_session) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> event_time, event_id
+                                   <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>) <span class="k">AS</span> session_number
+  <span class="k">FROM</span> flagged
+),
+sessions <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, session_number, <span class="f">COUNT</span>(*) <span class="k">AS</span> events
+  <span class="k">FROM</span> numbered
+  <span class="k">GROUP</span> <span class="k">BY</span> anonymous_id, session_number
+)
+<span class="k">SELECT</span> events,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> sessions
+<span class="k">FROM</span> sessions
+<span class="k">GROUP</span> <span class="k">BY</span> events
+<span class="k">ORDER</span> <span class="k">BY</span> events;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Aggregating twice (events into sessions, then sessions into a distribution) is common in clickstream work.
+Two-event sessions (a page view and a product view, then leaving) are by far the largest group, which explains
+why the average duration is short.</p></details><template class="sol-src">WITH gaps AS (
+  SELECT anonymous_id, event_id, event_time,
+         LAG(event_time) OVER (PARTITION BY anonymous_id ORDER BY event_time, event_id) AS prev_time
+  FROM web_events
+),
+flagged AS (
+  SELECT *,
+         CASE WHEN prev_time IS NULL
+                OR unixepoch(event_time) - unixepoch(prev_time) &gt; 1800
+              THEN 1 ELSE 0 END AS is_new_session
+  FROM gaps
+),
+numbered AS (
+  SELECT *,
+         SUM(is_new_session) OVER (PARTITION BY anonymous_id ORDER BY event_time, event_id
+                                   ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS session_number
+  FROM flagged
+),
+sessions AS (
+  SELECT anonymous_id, session_number, COUNT(*) AS events
+  FROM numbered
+  GROUP BY anonymous_id, session_number
+)
+SELECT events,
+       COUNT(*) AS sessions
+FROM sessions
+GROUP BY events
+ORDER BY events;</template></section>
+<section class="ex" id="ex-3" data-ex="10-time-analysis/06-sessionization#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Session quality by device</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Sessionize <code>web_events</code> with the 30-minute rule. Give each session the <code>device</code> of its <strong>first event</strong>. For each
+device return <code>device</code>, <code>sessions</code>, <code>avg_events</code> (average events per session, rounded to 2 decimals),
+<code>avg_duration_minutes</code> (average of last event time minus first event time, in minutes, rounded to 1 decimal) and
+<code>purchase_session_pct</code> (share of sessions containing a <code>purchase</code> event, in percent, rounded to 1 decimal). One row
+per device, sorted by <code>device</code>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Session quality by device</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Carry <code>device</code> through the CTEs. In the session-level CTE, take the device from the row where <code>is_new_session = 1</code>,
+for example <code>MAX(CASE WHEN is_new_session = 1 THEN device END)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> gaps <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, event_id, event_time, event_type, device,
+         <span class="f">LAG</span>(event_time) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> event_time, event_id) <span class="k">AS</span> prev_time
+  <span class="k">FROM</span> web_events
+),
+flagged <span class="k">AS</span> (
+  <span class="k">SELECT</span> *,
+         <span class="k">CASE</span> <span class="k">WHEN</span> prev_time <span class="k">IS</span> <span class="k">NULL</span>
+                <span class="k">OR</span> <span class="f">unixepoch</span>(event_time) - <span class="f">unixepoch</span>(prev_time) &gt; <span class="m">1800</span>
+              <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> is_new_session
+  <span class="k">FROM</span> gaps
+),
+numbered <span class="k">AS</span> (
+  <span class="k">SELECT</span> *,
+         <span class="f">SUM</span>(is_new_session) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> event_time, event_id
+                                   <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>) <span class="k">AS</span> session_number
+  <span class="k">FROM</span> flagged
+),
+sessions <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, session_number,
+         <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> is_new_session = <span class="m">1</span> <span class="k">THEN</span> device <span class="k">END</span>) <span class="k">AS</span> device,
+         <span class="f">COUNT</span>(*) <span class="k">AS</span> events,
+         (<span class="f">unixepoch</span>(<span class="f">MAX</span>(event_time)) - <span class="f">unixepoch</span>(<span class="f">MIN</span>(event_time))) / <span class="m">60.0</span> <span class="k">AS</span> duration_minutes,
+         <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> event_type = <span class="s">&#x27;purchase&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> has_purchase
+  <span class="k">FROM</span> numbered
+  <span class="k">GROUP</span> <span class="k">BY</span> anonymous_id, session_number
+)
+<span class="k">SELECT</span> device,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> sessions,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(events), <span class="m">2</span>) <span class="k">AS</span> avg_events,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(duration_minutes), <span class="m">1</span>) <span class="k">AS</span> avg_duration_minutes,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">AVG</span>(has_purchase), <span class="m">1</span>) <span class="k">AS</span> purchase_session_pct
+<span class="k">FROM</span> sessions
+<span class="k">GROUP</span> <span class="k">BY</span> device
+<span class="k">ORDER</span> <span class="k">BY</span> device;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Each session has exactly one row with <code>is_new_session = 1</code>, so the MAX(CASE ...) picks that row's device. Desktop
+sessions are longer and convert more often than mobile sessions, consistent with the visitor-level funnel.</p></details><template class="sol-src">WITH gaps AS (
+  SELECT anonymous_id, event_id, event_time, event_type, device,
+         LAG(event_time) OVER (PARTITION BY anonymous_id ORDER BY event_time, event_id) AS prev_time
+  FROM web_events
+),
+flagged AS (
+  SELECT *,
+         CASE WHEN prev_time IS NULL
+                OR unixepoch(event_time) - unixepoch(prev_time) &gt; 1800
+              THEN 1 ELSE 0 END AS is_new_session
+  FROM gaps
+),
+numbered AS (
+  SELECT *,
+         SUM(is_new_session) OVER (PARTITION BY anonymous_id ORDER BY event_time, event_id
+                                   ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS session_number
+  FROM flagged
+),
+sessions AS (
+  SELECT anonymous_id, session_number,
+         MAX(CASE WHEN is_new_session = 1 THEN device END) AS device,
+         COUNT(*) AS events,
+         (unixepoch(MAX(event_time)) - unixepoch(MIN(event_time))) / 60.0 AS duration_minutes,
+         MAX(CASE WHEN event_type = &#x27;purchase&#x27; THEN 1 ELSE 0 END) AS has_purchase
+  FROM numbered
+  GROUP BY anonymous_id, session_number
+)
+SELECT device,
+       COUNT(*) AS sessions,
+       ROUND(AVG(events), 2) AS avg_events,
+       ROUND(AVG(duration_minutes), 1) AS avg_duration_minutes,
+       ROUND(100.0 * AVG(has_purchase), 1) AS purchase_session_pct
+FROM sessions
+GROUP BY device
+ORDER BY device;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="10-time-analysis/06-sessionization#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Flags per event for one visitor are <code>1, 0, 0, 1, 0, 1</code>. What does the running SUM of the flag produce?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>1, 0, 0, 1, 0, 1</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>1, 1, 1, 2, 2, 3</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>1, 2, 3, 4, 5, 6</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>3, 3, 3, 3, 3, 3</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The running total increases at each 1 and stays flat at each 0, so events in the same session share a number. The last option is the total, not a running total.</p></div></div>
+<div class="chk" data-chk="10-time-analysis/06-sessionization#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Why is LAG computed in a CTE before the running SUM instead of in one expression?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>CTEs make window functions faster</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>Window functions cannot be nested, so the LAG result must exist as a column before SUM() OVER can use it</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>SUM() OVER cannot use PARTITION BY</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>LAG only works inside a CTE</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>SUM(CASE WHEN LAG(...) ...) OVER (...)</code> is rejected by every major database. Computing LAG first and the running SUM in the next step is the standard pattern.</p></div></div>
+<div class="chk" data-chk="10-time-analysis/06-sessionization#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>A session has a single page_view event. What duration does "last event time minus first event time" give it?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>NULL</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>30 minutes, the session timeout</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>0 minutes, even though the visitor probably spent some time on the page</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>The time until the visitor's next session</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">With one event, first and last are the same timestamp. That is why single-event sessions should be reported separately rather than averaged in silently.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>A session is a run of one visitor's events with no gap longer than the timeout (30 minutes by convention).</li>
+<li>LAG per visitor gives the gap; a CASE turns it into a new-session flag; a running SUM of the flag numbers the
+  sessions.</li>
+<li>Group by visitor and session number for duration, events per session and session conversion.</li>
+<li>Measure gaps in seconds, break timestamp ties with an id, and state the timeout you used.</li>
+</ul><div class="lesson-done" data-lesson="10-time-analysis/06-sessionization" data-review="Sessionize by flagging an event as a new session when there is no previous event or the gap exceeds 30 minutes, then take a running SUM of that flag per visitor to number the sessions."><p class="ld-review"><strong>Key idea:</strong> Sessionize by flagging an event as a new session when there is no previous event or the gap exceeds 30 minutes, then take a running SUM of that flag per visitor to number the sessions.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/10-time-analysis/05-funnels.html"><span>Previous</span>Conversion funnels</a><a class="pg-next" href="../../course/10-time-analysis/quiz.html"><span>Next</span>Module quiz: Time-based analysis</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

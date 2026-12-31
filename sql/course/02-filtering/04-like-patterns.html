@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern matching with LIKE | SQL for Data Analysts</title>
+<meta name="description" content="Pattern matching with LIKE: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Analysts filter on partial text all the time, such as every Gmail address, every product with &quot;Tea&quot; in its name or every job title containing &quot;Analyst&quot;, and LIKE is the portable way ">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/02-filtering/04-like-patterns.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pattern matching with LIKE | SQL for Data Analysts">
+<meta property="og:description" content="Pattern matching with LIKE: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Analysts filter on partial text all the time, such as every Gmail address, every product with &quot;Tea&quot; in its name or every job title containing &quot;Analyst&quot;, and LIKE is the portable way ">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/02-filtering/04-like-patterns.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/02-filtering/index.html">02 Filtering rows</a></li><li aria-current="page">Pattern matching with LIKE</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 02</span><span class="ln-title">Filtering rows</span></summary><ol><li><a href="../../course/02-filtering/01-where.html" data-lesson="02-filtering/01-where"><span class="ls-n">1</span><span class="ls-t">Filtering with WHERE</span></a></li><li><a href="../../course/02-filtering/02-and-or-not.html" data-lesson="02-filtering/02-and-or-not"><span class="ls-n">2</span><span class="ls-t">Combining conditions with AND, OR and NOT</span></a></li><li><a href="../../course/02-filtering/03-in-and-between.html" data-lesson="02-filtering/03-in-and-between"><span class="ls-n">3</span><span class="ls-t">IN and BETWEEN</span></a></li><li><a href="../../course/02-filtering/04-like-patterns.html" aria-current="page" data-lesson="02-filtering/04-like-patterns"><span class="ls-n">4</span><span class="ls-t">Pattern matching with LIKE</span></a></li><li><a href="../../course/02-filtering/05-null-logic.html" data-lesson="02-filtering/05-null-logic"><span class="ls-n">5</span><span class="ls-t">NULL and three-valued logic</span></a></li><li><a href="../../course/02-filtering/quiz.html" class="ls-quiz" data-quiz="02-filtering"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="02-filtering/04-like-patterns"><header class="lesson-head"><p class="kicker">Module 02 · Lesson 4 of 5 · 30 min</p><h1>Pattern matching with LIKE</h1><p class="job"><span class="job-label">On the job</span> Analysts filter on partial text all the time, such as every Gmail address, every product with "Tea" in its name or every job title containing "Analyst", and LIKE is the portable way to do it.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Write LIKE patterns with the % and _ wildcards</li><li>Match a literal % or _ with ESCAPE</li><li>Explain how case sensitivity of LIKE differs between SQLite, PostgreSQL, SQL Server and MySQL</li><li>Use GLOB in SQLite for case-sensitive and character-class patterns</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Marketing asks: "How many of our customers use a Gmail address?" There is no <code>email_provider</code> column, only the
+full address, such as <code>krishna.mehta1@gmail.com</code>. An <code>=</code> comparison needs the whole value. You need a filter that
+matches part of a text value, and that is what <code>LIKE</code> does.</p>
+<h2 id="the-two-wildcards">The two wildcards</h2>
+<p><code>LIKE</code> compares a value to a <strong>pattern</strong>. Two characters in the pattern have special meaning:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Wildcard</th>
+<th>Matches</th>
+<th>Example pattern</th>
+<th>Matches</th>
+<th>Does not match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%</code></td>
+<td>any sequence of characters, including none</td>
+<td><code>'Orbit%'</code></td>
+<td><code>Orbit</code>, <code>Orbit Feature Phone</code></td>
+<td><code>The Orbit</code></td>
+</tr>
+<tr>
+<td><code>_</code></td>
+<td>exactly one character</td>
+<td><code>'_ish'</code></td>
+<td><code>Fish</code>, <code>dish</code></td>
+<td><code>ish</code>, <code>Swish</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Every other character must match itself. Without any wildcard, <code>LIKE</code> behaves like <code>=</code>.</p>
+<h2 id="starts-with-ends-with-contains">Starts with, ends with, contains</h2>
+<p>Where you put <code>%</code> decides the kind of match.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Ends with: Gmail addresses</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Ends with: Gmail addresses</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id, email
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> email <span class="k">LIKE</span> <span class="s">&#x27;%@gmail.com&#x27;</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT customer_id, email
+FROM customers
+WHERE email LIKE &#x27;%@gmail.com&#x27;
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Starts with: products from the Orbit brand name</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Starts with: products from the Orbit brand name</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> product_name <span class="k">LIKE</span> <span class="s">&#x27;Orbit%&#x27;</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT product_name, unit_price
+FROM products
+WHERE product_name LIKE &#x27;Orbit%&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Contains: any job title with Analyst in it</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Contains: any job title with Analyst in it</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> job_title
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> job_title <span class="k">LIKE</span> <span class="s">&#x27;%Analyst%&#x27;</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT DISTINCT job_title
+FROM employees
+WHERE job_title LIKE &#x27;%Analyst%&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The last query returns Data Analyst, Financial Analyst and Senior Data Analyst. A <code>%</code> at both ends means
+"anywhere in the value".</p>
+<h2 id="contains-is-broader-than-you-think">Contains is broader than you think</h2>
+<p>"Contains" matches inside words, not just whole words. Ask for products with "Tea" in the name:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Too broad: matches inside words</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Too broad: matches inside words</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> product_name <span class="k">LIKE</span> <span class="s">&#x27;%Tea%&#x27;</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT product_name
+FROM products
+WHERE product_name LIKE &#x27;%Tea%&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Four rows: the two teas, plus Teakwood Study Table and Teakwood Folding Chair. To match "Tea" as a word, include
+the spaces around it in the pattern, and add a second pattern for when it is the last word:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Whole word only</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Whole word only</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> product_name <span class="k">LIKE</span> <span class="s">&#x27;% Tea %&#x27;</span>
+   <span class="k">OR</span> product_name <span class="k">LIKE</span> <span class="s">&#x27;% Tea&#x27;</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT product_name
+FROM products
+WHERE product_name LIKE &#x27;% Tea %&#x27;
+   OR product_name LIKE &#x27;% Tea&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Always read the matches</span></p><p>After writing a <code>%...%</code> filter, look at the distinct values it keeps before you count anything. Unwanted
+matches such as "Teakwood" are obvious in a list and invisible in a total.</p></aside>
+<h2 id="the-single-character-wildcard">The single-character wildcard</h2>
+<p><code>_</code> is useful when the length or position is fixed. Brightcart's discount codes look like <code>DIWALI10</code> and
+<code>WELCOME5</code>. Codes whose second-to-last character is <code>1</code> (a 10% or 15% discount):</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Codes ending in 1 followed by one more character</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Codes ending in 1 followed by one more character</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> discount_code
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> discount_code <span class="k">LIKE</span> <span class="s">&#x27;%1_&#x27;</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT DISTINCT discount_code
+FROM orders
+WHERE discount_code LIKE &#x27;%1_&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>This returns DIWALI10, FESTIVE15 and SUMMER10, but not WELCOME5. Another typical use is a fixed format, such as
+<code>budget_month LIKE '2025-__'</code> for any month of 2025 in a <code>YYYY-MM</code> column.</p>
+<h2 id="negating-and-combining">Negating and combining</h2>
+<p><code>NOT LIKE</code> keeps rows that do not match. It combines with <code>AND</code> and <code>OR</code> like any other condition:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Analyst roles that are not senior</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Analyst roles that are not senior</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, first_name, job_title
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> job_title <span class="k">LIKE</span> <span class="s">&#x27;%Analyst%&#x27;</span>
+  <span class="k">AND</span> job_title <span class="k">NOT</span> <span class="k">LIKE</span> <span class="s">&#x27;Senior%&#x27;</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT employee_id, first_name, job_title
+FROM employees
+WHERE job_title LIKE &#x27;%Analyst%&#x27;
+  AND job_title NOT LIKE &#x27;Senior%&#x27;
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>As with <code>=</code>, a NULL value is neither <code>LIKE</code> nor <code>NOT LIKE</code> anything: <code>email NOT LIKE '%@gmail.com'</code> does not
+return the customers whose email is NULL.</p>
+<h2 id="case-sensitivity-depends-on-the-database">Case sensitivity depends on the database</h2>
+<p>In SQLite, <code>LIKE</code> ignores the case of ASCII letters (A to Z), so <code>'orbit%'</code> still finds <code>Orbit Smartphone 5G</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">SQLite: case-insensitive for ASCII</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: SQLite: case-insensitive for ASCII</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> product_name <span class="k">LIKE</span> <span class="s">&#x27;orbit%&#x27;</span>;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT product_name
+FROM products
+WHERE product_name LIKE &#x27;orbit%&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Letters outside ASCII, such as <code>Ä</code> and <code>ä</code>, are compared case-sensitively in SQLite. Other databases differ:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Database</th>
+<th><code>LIKE</code> case behavior</th>
+<th>Case-insensitive option</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQLite</td>
+<td>insensitive for ASCII letters only</td>
+<td>already the default</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td><strong>sensitive</strong></td>
+<td><code>ILIKE</code>, or <code>LOWER(col) LIKE 'orbit%'</code></td>
+</tr>
+<tr>
+<td>SQL Server</td>
+<td>follows the column's collation; the default collations are insensitive</td>
+<td>already the default in most installs</td>
+</tr>
+<tr>
+<td>MySQL</td>
+<td>follows the collation; the default <code>utf8mb4_0900_ai_ci</code> is case- and accent-insensitive</td>
+<td>already the default</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Portable case-insensitive matching</span></p><p><code>LOWER(col) LIKE 'lowercase pattern%'</code> works the same in every database. In PostgreSQL, <code>ILIKE</code> is the
+idiomatic shortcut. Neither <code>ILIKE</code> nor SQLite's behavior exists in SQL Server, where case depends on
+collation.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> product_name <span class="k">FROM</span> products <span class="k">WHERE</span> product_name <span class="k">ILIKE</span> <span class="s">&#x27;orbit%&#x27;</span>;
+<span class="c">-- portable version</span>
+<span class="k">SELECT</span> product_name <span class="k">FROM</span> products <span class="k">WHERE</span> <span class="f">LOWER</span>(product_name) <span class="k">LIKE</span> <span class="s">&#x27;orbit%&#x27;</span>;</code></pre></figure>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Assuming LIKE ignores case everywhere</span></p><p>A query that finds 4 Orbit products in SQLite with <code>LIKE 'orbit%'</code> finds 0 in PostgreSQL. When you move a query
+between databases, or when values come in mixed case (as in the <code>raw_leads</code> export), normalize both sides with
+<code>LOWER()</code> instead of relying on the engine.</p></aside>
+<h2 id="matching-a-literal-or-_-with-escape">Matching a literal % or _ with ESCAPE</h2>
+<p>What if the text itself contains <code>%</code> or <code>_</code>, as in a promo code <code>SAVE_10</code> or a label <code>100%OFF</code>? The pattern
+<code>'%_%'</code> matches every non-empty value, because <code>_</code> is a wildcard. To treat it as an ordinary character, choose an
+escape character and declare it with <code>ESCAPE</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Codes containing a real underscore</span></figcaption><div class="ed "><label class="sr-only" for="ed9">SQL editor: Codes containing a real underscore</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="f">promo_codes</span>(code) <span class="k">AS</span> (
+  <span class="k">VALUES</span> (<span class="s">&#x27;SAVE_10&#x27;</span>), (<span class="s">&#x27;SAVE10&#x27;</span>), (<span class="s">&#x27;100%OFF&#x27;</span>), (<span class="s">&#x27;FLAT_50%&#x27;</span>)
+)
+<span class="k">SELECT</span> code
+<span class="k">FROM</span> promo_codes
+<span class="k">WHERE</span> code <span class="k">LIKE</span> <span class="s">&#x27;%\_%&#x27;</span> <span class="k">ESCAPE</span> <span class="s">&#x27;\&#x27;</span>;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">WITH promo_codes(code) AS (
+  VALUES (&#x27;SAVE_10&#x27;), (&#x27;SAVE10&#x27;), (&#x27;100%OFF&#x27;), (&#x27;FLAT_50%&#x27;)
+)
+SELECT code
+FROM promo_codes
+WHERE code LIKE &#x27;%\_%&#x27; ESCAPE &#x27;\&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The <code>WITH ... VALUES</code> part builds a small four-row table that exists only while this query runs, so you can
+experiment without changing the database. You will learn <code>WITH</code> properly in
+<a href="../06-subqueries-ctes/04-ctes.html">Common table expressions</a>; for now, read it as "here is a table called
+<code>promo_codes</code>".</p>
+<p>In the pattern, <code>\_</code> now means "a literal underscore", so the result is <code>SAVE_10</code> and
+<code>FLAT_50%</code>. The same trick finds a literal percent sign: <code>code LIKE '%\%%' ESCAPE '\'</code> returns <code>100%OFF</code> and <code>FLAT_50%</code>.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Default escape characters</span></p><p>SQLite and SQL Server have no default escape character, so you must write <code>ESCAPE</code>. PostgreSQL and MySQL treat
+backslash as the default escape, so <code>LIKE '%\_%'</code> works there without the clause. SQL Server also accepts a
+bracket class, <code>LIKE '%[_]%'</code>. An explicit <code>ESCAPE</code> with a character that is not special in string
+literals, such as <code>LIKE '%!_%' ESCAPE '!'</code>, works in all four. Avoid <code>ESCAPE '\'</code> in MySQL, where a backslash
+also escapes characters inside the string literal itself, so you would need <code>ESCAPE '\\'</code>.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> code <span class="k">FROM</span> promo_codes <span class="k">WHERE</span> code <span class="k">LIKE</span> <span class="s">&#x27;%[_]%&#x27;</span>;</code></pre></figure>
+<h2 id="glob-sqlites-case-sensitive-patterns">GLOB: SQLite's case-sensitive patterns</h2>
+<p>SQLite also has <code>GLOB</code>, which uses Unix file-name wildcards and is <strong>case-sensitive</strong>:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 3"><table>
+<thead>
+<tr>
+<th>GLOB</th>
+<th>Meaning</th>
+<th>LIKE equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*</code></td>
+<td>any sequence of characters</td>
+<td><code>%</code></td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>exactly one character</td>
+<td><code>_</code></td>
+</tr>
+<tr>
+<td><code>[0-9]</code></td>
+<td>one character from a set or range</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>[^0-9]</code></td>
+<td>one character not in the set</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
+<p>Character classes make <code>GLOB</code> handy for checking formats, such as product names that contain a digit:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Product names that contain a digit</span></figcaption><div class="ed "><label class="sr-only" for="ed10">SQL editor: Product names that contain a digit</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> product_name <span class="k">GLOB</span> <span class="s">&#x27;*[0-9]*&#x27;</span>;
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT product_name
+FROM products
+WHERE product_name GLOB &#x27;*[0-9]*&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>GLOB</code> exists only in SQLite. PostgreSQL uses regular expressions (<code>col ~ '[0-9]'</code>), MySQL uses
+<code>REGEXP '[0-9]'</code>, and SQL Server's <code>LIKE</code> itself accepts <code>[0-9]</code>. You will use these patterns again for data
+cleaning in <a href="../09-data-cleaning/02-cleaning-text.html">Cleaning and standardizing text</a>.</p>
+<aside class="callout co-note"><p class="co-head"><span class="co-icon" aria-hidden="true">i</span><span class="co-kind">Note</span><span class="co-title">Leading wildcards are slow on big tables</span></p><p>A pattern that starts with a fixed prefix (<code>'Orbit%'</code>) can use an index on the column. A pattern that starts
+with <code>%</code> must check every row. On Brightcart's tables this does not matter; on a billion-row table it does.
+More in <a href="../13-performance/03-sargable-queries.html">Writing index-friendly queries</a>.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="02-filtering/04-like-patterns#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Gmail customers</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>customer_id</code> and <code>email</code> of every customer whose email address ends in <strong>@gmail.com</strong>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Gmail customers</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id, email
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> email <span class="k">LIKE</span> <span class="s">&#x27;gmail.com&#x27;</span>
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT customer_id, email
+FROM customers
+WHERE email LIKE &#x27;gmail.com&#x27;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Put <code>%</code> before the fixed ending: <code>LIKE '%@gmail.com'</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> customer_id, email
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> email <span class="k">LIKE</span> <span class="s">&#x27;%@gmail.com&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Without <code>%</code>, <code>LIKE</code> behaves like <code>=</code> and matches only the exact text <code>gmail.com</code>. The leading <code>%</code> allows anything
+before the domain.</p></details><template class="sol-src">SELECT customer_id, email
+FROM customers
+WHERE email LIKE &#x27;%@gmail.com&#x27;;</template></section>
+<section class="ex" id="ex-2" data-ex="02-filtering/04-like-patterns#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Analysts below senior level</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>employee_id</code>, <code>first_name</code> and <code>job_title</code> of every employee whose job title contains <strong>Analyst</strong>
+but does <strong>not</strong> start with <strong>Senior</strong>.</p></div><div class="ed "><label class="sr-only" for="ed12">Your answer for: Analysts below senior level</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Combine <code>job_title LIKE '%Analyst%'</code> with <code>job_title NOT LIKE 'Senior%'</code> using <code>AND</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> employee_id, first_name, job_title
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> job_title <span class="k">LIKE</span> <span class="s">&#x27;%Analyst%&#x27;</span>
+  <span class="k">AND</span> job_title <span class="k">NOT</span> <span class="k">LIKE</span> <span class="s">&#x27;Senior%&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The first pattern keeps Data Analyst, Financial Analyst and Senior Data Analyst; the second removes the senior role.</p></details><template class="sol-src">SELECT employee_id, first_name, job_title
+FROM employees
+WHERE job_title LIKE &#x27;%Analyst%&#x27;
+  AND job_title NOT LIKE &#x27;Senior%&#x27;;</template></section>
+<section class="ex" id="ex-3" data-ex="02-filtering/04-like-patterns#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Tea, not Teakwood</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>product_name</code> and <code>unit_price</code> of every product whose name contains <strong>Tea as a whole word</strong>, either
+in the middle of the name or as the last word. Teakwood furniture must not appear.</p></div><div class="ed "><label class="sr-only" for="ed13">Your answer for: Tea, not Teakwood</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> product_name <span class="k">LIKE</span> <span class="s">&#x27;%Tea%&#x27;</span>
+</code></pre><textarea id="ed13" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT product_name, unit_price
+FROM products
+WHERE product_name LIKE &#x27;%Tea%&#x27;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>'%Tea%'</code> also matches "Teakwood". Require a space before "Tea", and either a space after it or the end of the
+value: two patterns joined with <code>OR</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> product_name <span class="k">LIKE</span> <span class="s">&#x27;% Tea %&#x27;</span>
+   <span class="k">OR</span> product_name <span class="k">LIKE</span> <span class="s">&#x27;% Tea&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The surrounding spaces turn a substring match into a word match. Check the result: the two teas remain and both
+Teakwood items are gone.</p></details><template class="sol-src">SELECT product_name, unit_price
+FROM products
+WHERE product_name LIKE &#x27;% Tea %&#x27;
+   OR product_name LIKE &#x27;% Tea&#x27;;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="02-filtering/04-like-patterns#c1" data-a="0"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Which values does <code>LIKE 'B_t%'</code> match?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code>Bat</code>, <code>Bottle</code> and <code>Button</code>, but not <code>Bt</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>Bt</code>, <code>Bat</code> and <code>Batch</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>Only values exactly three characters long</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>Any value that starts with <code>B</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The pattern needs <code>B</code>, then exactly one character (<code>_</code>), then <code>t</code>, then anything or nothing (<code>%</code>). <code>Bottle</code> and <code>Button</code> fit because <code>%</code> absorbs the rest. <code>Bt</code> has no character between <code>B</code> and <code>t</code>, so it fails: <code>_</code> never matches an empty gap.</p></div></div>
+<div class="chk" data-chk="02-filtering/04-like-patterns#c2" data-a="1"><div class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><p>You run <code>WHERE product_name LIKE 'orbit%'</code> and get 4 rows in SQLite. A colleague runs the same query on a
+PostgreSQL copy of the table. What do they get?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>The same 4 rows</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>0 rows, because LIKE is case-sensitive in PostgreSQL</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>An error, because PostgreSQL does not support LIKE</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>All products, because PostgreSQL ignores the pattern</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">PostgreSQL compares case exactly, so <code>orbit</code> does not match <code>Orbit</code>. Use <code>ILIKE</code> there, or <code>LOWER(product_name) LIKE 'orbit%'</code> for a version that works everywhere.</p></div></div>
+<div class="chk" data-chk="02-filtering/04-like-patterns#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Which SQLite filter finds codes that contain a literal underscore, such as <code>SAVE_10</code>?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span><code>WHERE code LIKE '%_%'</code></span></label><label class="opt"><input type="radio" name="chk3" value="1"><span><code>WHERE code LIKE '%[_]%'</code></span></label><label class="opt"><input type="radio" name="chk3" value="2"><span><code>WHERE code LIKE '%!_%' ESCAPE '!'</code></span></label><label class="opt"><input type="radio" name="chk3" value="3"><span><code>WHERE code = '%_%'</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>ESCAPE '!'</code> makes <code>!_</code> mean a literal underscore. Plain <code>_</code> is a wildcard and matches any character. Square brackets work in SQL Server's <code>LIKE</code> but not in SQLite's, and <code>=</code> does not treat <code>%</code> or <code>_</code> specially at all.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>%</code> matches any run of characters (including none); <code>_</code> matches exactly one.</li>
+<li>Placement decides the match: <code>'x%'</code> starts with, <code>'%x'</code> ends with, <code>'%x%'</code> contains (also inside words).</li>
+<li>SQLite's <code>LIKE</code> ignores case for ASCII letters; PostgreSQL's does not (use <code>ILIKE</code> or <code>LOWER()</code>).</li>
+<li>Use <code>ESCAPE</code> to match a literal <code>%</code> or <code>_</code>; <code>GLOB</code> is SQLite's case-sensitive alternative with <code>[...]</code> classes.</li>
+</ul><div class="lesson-done" data-lesson="02-filtering/04-like-patterns" data-review="In LIKE, % matches any run of characters (including none) and _ matches exactly one; LIKE is case-insensitive for ASCII in SQLite but case-sensitive in PostgreSQL, where you use ILIKE or LOWER()."><p class="ld-review"><strong>Key idea:</strong> In LIKE, % matches any run of characters (including none) and _ matches exactly one; LIKE is case-insensitive for ASCII in SQLite but case-sensitive in PostgreSQL, where you use ILIKE or LOWER().</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/02-filtering/03-in-and-between.html"><span>Previous</span>IN and BETWEEN</a><a class="pg-next" href="../../course/02-filtering/05-null-logic.html"><span>Next</span>NULL and three-valued logic</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

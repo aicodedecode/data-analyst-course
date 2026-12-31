@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tables, rows, keys and relationships | SQL for Data Analysts</title>
+<meta name="description" content="Tables, rows, keys and relationships: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Every join you write at work depends on knowing which column identifies a row and which column points to another table.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/00-start-here/03-relational-databases.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tables, rows, keys and relationships | SQL for Data Analysts">
+<meta property="og:description" content="Tables, rows, keys and relationships: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Every join you write at work depends on knowing which column identifies a row and which column points to another table.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/00-start-here/03-relational-databases.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/00-start-here/index.html">00 Start here</a></li><li aria-current="page">Tables, rows, keys and relationships</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 00</span><span class="ln-title">Start here</span></summary><ol><li><a href="../../course/00-start-here/01-how-this-course-works.html" data-lesson="00-start-here/01-how-this-course-works"><span class="ls-n">1</span><span class="ls-t">How this course works</span></a></li><li><a href="../../course/00-start-here/02-sql-in-the-analyst-job.html" data-lesson="00-start-here/02-sql-in-the-analyst-job"><span class="ls-n">2</span><span class="ls-t">SQL in the data analyst job</span></a></li><li><a href="../../course/00-start-here/03-relational-databases.html" aria-current="page" data-lesson="00-start-here/03-relational-databases"><span class="ls-n">3</span><span class="ls-t">Tables, rows, keys and relationships</span></a></li><li><a href="../../course/00-start-here/04-meet-the-data.html" data-lesson="00-start-here/04-meet-the-data"><span class="ls-n">4</span><span class="ls-t">Meet the Brightcart datasets</span></a></li><li><a href="../../course/00-start-here/05-setup-and-dialects.html" data-lesson="00-start-here/05-setup-and-dialects"><span class="ls-n">5</span><span class="ls-t">Set up a real database and know your dialect</span></a></li><li><a href="../../course/00-start-here/quiz.html" class="ls-quiz" data-quiz="00-start-here"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="00-start-here/03-relational-databases"><header class="lesson-head"><p class="kicker">Module 00 · Lesson 3 of 5 · 30 min</p><h1>Tables, rows, keys and relationships</h1><p class="job"><span class="job-label">On the job</span> Every join you write at work depends on knowing which column identifies a row and which column points to another table.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Describe a table in terms of rows, columns and grain</li><li>Identify the primary key of a Brightcart table and explain why it must be unique</li><li>Follow a foreign key from one table to another by hand</li><li>Recognize one-to-many, many-to-many and self-referencing relationships</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>A customer places an order for running shoes. Where does Brightcart store that fact? Not in one giant spreadsheet,
+but across several small tables: one for customers, one for orders, one for the items in each order, one for
+products. This lesson explains how those tables are organized and how they point to each other, which is the idea
+that makes SQL work.</p>
+<h2 id="tables-rows-and-columns">Tables, rows and columns</h2>
+<p>A <strong>relational database</strong> stores data in <strong>tables</strong>. Each table holds one kind of thing.</p>
+<ul>
+<li>A <strong>row</strong> (also called a record) is one instance of that thing: one department, one customer, one order.</li>
+<li>A <strong>column</strong> (also called a field) is one attribute that every row has: a name, a city, a date.</li>
+<li>Every value in a column has the same <strong>data type</strong>, such as integer, decimal number or text.</li>
+</ul>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The departments table</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: The departments table</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> *
+<span class="k">FROM</span> departments;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT *
+FROM departments;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The result has 9 rows, one per department, and 4 columns. The question "one row per what?" is called the table's
+<strong>grain</strong>. The grain of <code>departments</code> is one row per department; the grain of <code>orders</code> is one row per order.
+Knowing the grain of every table you touch is the single best protection against wrong totals.</p>
+<p>Unlike a spreadsheet, rows in a table have <strong>no built-in order</strong>. If you need a particular order, you ask for it in
+the query (you will learn <code>ORDER BY</code> in the next module).</p>
+<h2 id="primary-keys-one-id-per-row">Primary keys: one ID per row</h2>
+<p>How do you tell two customers apart if both are called Priya Sharma? Every well-designed table has a <strong>primary key</strong>:
+a column (or set of columns) whose value is unique for every row and never empty.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">customer_id identifies each customer</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: customer_id identifies each customer</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id, first_name, last_name, city
+<span class="k">FROM</span> customers
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT customer_id, first_name, last_name, city
+FROM customers
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>customer_id</code> is the primary key of <code>customers</code>. Names, cities and even emails can repeat or change; the ID does not.
+The database enforces this: try to add a second department with an ID that already exists and it refuses.</p>
+<figure class="sql-run expect-error" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">This query fails on purpose</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">INSERT</span> <span class="k">INTO</span> departments (department_id, department_name, annual_budget, location)
+<span class="k">VALUES</span> (<span class="m">1</span>, <span class="s">&#x27;Duplicate Team&#x27;</span>, <span class="m">1000000</span>, <span class="s">&#x27;Mumbai&#x27;</span>);
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">INSERT INTO departments (department_id, department_name, annual_budget, location)
+VALUES (1, &#x27;Duplicate Team&#x27;, 1000000, &#x27;Mumbai&#x27;);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The error says the <code>UNIQUE constraint failed</code>, because department 1 (Executive) already exists.</p>
+<p>Some tables need two columns together to identify a row. In <code>salary_history</code>, one employee has many salary rows and
+many employees share the same revision date, but the pair (<code>employee_id</code>, <code>effective_date</code>) is unique. That is a
+<strong>composite primary key</strong>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">One employee&#x27;s salary history</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: One employee&#x27;s salary history</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, effective_date, salary
+<span class="k">FROM</span> salary_history
+<span class="k">WHERE</span> employee_id = <span class="m">1</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT employee_id, effective_date, salary
+FROM salary_history
+WHERE employee_id = 1;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="foreign-keys-pointing-to-another-table">Foreign keys: pointing to another table</h2>
+<p>An order needs to say who placed it. Instead of copying the customer's name and address into every order, the
+<code>orders</code> table stores just the customer's ID in its <code>customer_id</code> column. A column that holds another table's
+primary key is a <strong>foreign key</strong>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Order 1 stores only a customer ID</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Order 1 stores only a customer ID</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, customer_id, order_date, status
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_id = <span class="m">1</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT order_id, customer_id, order_date, status
+FROM orders
+WHERE order_id = 1;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Order 1 has <code>customer_id = 452</code>. To find out who that is, look up 452 in <code>customers</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Following the foreign key by hand</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Following the foreign key by hand</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id, first_name, last_name, city
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> customer_id = <span class="m">452</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT customer_id, first_name, last_name, city
+FROM customers
+WHERE customer_id = 452;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>It is Priya Brown from Ahmedabad. Doing this lookup for many rows at once is exactly what a <strong>join</strong> does, which you
+will learn in module 5. Storing each fact once and linking by ID means that when Priya changes her email, it changes
+in one place, not in 32 orders.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Assuming an ID means the same thing in every table</span></p><p><code>customer_id = 8</code> and <code>order_id = 8</code> are unrelated rows. A number only links two tables when one column is declared
+as a foreign key to the other. Check the schema before matching columns: <code>orders.customer_id</code> points to
+<code>customers.customer_id</code>, never to <code>orders.order_id</code>.</p></aside>
+<h2 id="relationships">Relationships</h2>
+<p>Keys create three kinds of relationships you will meet constantly.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Relationship</th>
+<th>Meaning</th>
+<th>Brightcart example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One-to-many</td>
+<td>One row here, many rows there</td>
+<td>One customer has many orders; one department has many employees</td>
+</tr>
+<tr>
+<td>Many-to-many</td>
+<td>Many on both sides, through a linking table</td>
+<td>An order contains many products, and a product appears in many orders, linked by <code>order_items</code></td>
+</tr>
+<tr>
+<td>Self-referencing</td>
+<td>A table points to itself</td>
+<td><code>employees.manager_id</code> holds another employee's ID; <code>customers.referred_by</code> holds another customer's ID</td>
+</tr>
+</tbody>
+</table></div>
+<p>The many-to-many case is the one beginners find surprising. <code>order_items</code> has one row per product line in an order,
+with a foreign key to each side:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The lines in order 10</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: The lines in order 10</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_item_id, order_id, product_id, quantity, unit_price, discount
+<span class="k">FROM</span> order_items
+<span class="k">WHERE</span> order_id = <span class="m">10</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT order_item_id, order_id, product_id, quantity, unit_price, discount
+FROM order_items
+WHERE order_id = 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Order 10 has four lines, each pointing to a different product. A table like <code>order_items</code> is called a linking,
+bridge or junction table.</p>
+<p>The self-reference in <code>employees</code> builds the company's reporting chain:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Who reports to whom</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: Who reports to whom</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, first_name, job_title, manager_id
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> employee_id <span class="k">IN</span> (<span class="m">1</span>, <span class="m">2</span>, <span class="m">16</span>);
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT employee_id, first_name, job_title, manager_id
+FROM employees
+WHERE employee_id IN (1, 2, 16);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Arjun (16) reports to Sneha (2), who reports to Meera (1). Meera's <code>manager_id</code> is empty (<code>NULL</code>) because, as CEO,
+she reports to no one.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Are foreign keys enforced?</span></p><p>PostgreSQL, SQL Server and MySQL (with the default InnoDB engine) reject a row whose foreign key points to a missing
+parent. SQLite, the engine this site runs, only enforces foreign keys after <code>PRAGMA foreign_keys = ON;</code>, which is off
+by default. Either way, the declared keys tell you how the tables are meant to connect.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="00-start-here/03-relational-databases#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Who placed order 3?</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Order 3 was placed by the customer with <code>customer_id</code> 8. Return that customer's <code>first_name</code>, <code>last_name</code> and <code>city</code>
+(one row).</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Who placed order 3?</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> first_name, last_name, city
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> customer_id = <span class="m">1</span>;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT first_name, last_name, city
+FROM customers
+WHERE customer_id = 1;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Query the <code>customers</code> table and keep the row where <code>customer_id = 8</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> first_name, last_name, city
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> customer_id = <span class="m">8</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>customer_id</code> is the primary key of <code>customers</code>, so this filter returns exactly one row. This is the lookup a join
+automates.</p></details><template class="sol-src">SELECT first_name, last_name, city
+FROM customers
+WHERE customer_id = 8;</template></section>
+<section class="ex" id="ex-2" data-ex="00-start-here/03-relational-databases#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>The other side of one-to-many</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>order_id</code>, <code>order_date</code> and <code>status</code> of every order placed by customer 452 (one row per order).</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: The other side of one-to-many</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>In <code>orders</code>, the foreign key <code>customer_id</code> says who placed each order. Filter on it.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> order_id, order_date, status
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> customer_id = <span class="m">452</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>One customer, many orders: filtering the "many" table on its foreign key returns every matching row.</p></details><template class="sol-src">SELECT order_id, order_date, status
+FROM orders
+WHERE customer_id = 452;</template></section>
+<section class="ex" id="ex-3" data-ex="00-start-here/03-relational-databases#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Which product was in order 1?</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Order 1 has a single line, for the product with <code>product_id</code> 28. Return that product's <code>product_name</code> and <code>category</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Which product was in order 1?</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Look in <code>products</code> and filter on its primary key.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> product_name, category
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> product_id = <span class="m">28</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>order_items.product_id</code> is a foreign key to <code>products.product_id</code>, so the product's details live in <code>products</code>.</p></details><template class="sol-src">SELECT product_name, category
+FROM products
+WHERE product_id = 28;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="00-start-here/03-relational-databases#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Why does <code>orders</code> store <code>customer_id</code> instead of the customer's name and city?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>Because text columns are not allowed in the orders table</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>So each customer's details are stored once and linked by ID, avoiding duplicates that can drift apart</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>Because names are always unique, so an ID is not needed</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>So the orders table can be sorted by customer</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Storing a foreign key keeps each fact in one place. Names repeat and change; the ID is stable and unique.</p></div></div>
+<div class="chk" data-chk="00-start-here/03-relational-databases#c2" data-a="2"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Which column pair is the primary key of <code>salary_history</code>?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>salary</code> alone</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>employee_id</code> alone</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>employee_id</code> and <code>effective_date</code> together</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span><code>effective_date</code> alone</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">One employee has many salary rows and many employees share a revision date, so neither column alone is unique. The combination is.</p></div></div>
+<div class="chk" data-chk="00-start-here/03-relational-databases#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>An order can contain many products, and a product can appear in many orders. How is this modeled?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>A <code>product_id</code> column in <code>orders</code></span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>An <code>order_id</code> column in <code>products</code></span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>A linking table, <code>order_items</code>, with a foreign key to each</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>It cannot be modeled in a relational database</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Many-to-many relationships need a linking table. Each row of <code>order_items</code> connects one order to one product.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>A table holds one kind of thing; its grain is "one row per what".</li>
+<li>A primary key is unique and never empty; it can span more than one column.</li>
+<li>A foreign key stores another table's primary key, which is how tables link.</li>
+<li>Linking tables model many-to-many; self-references model hierarchies like managers and referrals.</li>
+</ul><div class="lesson-done" data-lesson="00-start-here/03-relational-databases" data-review="A primary key uniquely identifies each row; a foreign key stores another table&#x27;s primary key so rows can be linked."><p class="ld-review"><strong>Key idea:</strong> A primary key uniquely identifies each row; a foreign key stores another table's primary key so rows can be linked.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/00-start-here/02-sql-in-the-analyst-job.html"><span>Previous</span>SQL in the data analyst job</a><a class="pg-next" href="../../course/00-start-here/04-meet-the-data.html"><span>Next</span>Meet the Brightcart datasets</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

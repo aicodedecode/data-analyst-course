@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 02: Filtering rows | SQL for Data Analysts</title>
+<meta name="description" content="Keep exactly the rows a business question needs, from a single condition to combined rules, lists, ranges, text patterns and missing values. Most wrong numbers in analytics come from a filter that kept too much or too little, so this module is about precision.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/02-filtering/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Module 02: Filtering rows | SQL for Data Analysts">
+<meta property="og:description" content="Keep exactly the rows a business question needs, from a single condition to combined rules, lists, ranges, text patterns and missing values. Most wrong numbers in analytics come from a filter that kept too much or too little, so this module is about precision.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/02-filtering/">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li aria-current="page">02 Filtering rows</li></ol></nav>
+<div class="wrap narrow"><header class="mod-head"><p class="kicker">Module 02 · 5 lessons · about 3 h</p><h1>Filtering rows</h1><p class="lede">Keep exactly the rows a business question needs, from a single condition to combined rules, lists, ranges, text patterns and missing values. Most wrong numbers in analytics come from a filter that kept too much or too little, so this module is about precision.</p><div class="mod-progress" data-module="02-filtering"></div></header><div class="prose"><p>Every request you get as an analyst starts with "only": only 2025, only the South region, only cancelled
+orders, only customers without an email. This module teaches you to turn those words into a <code>WHERE</code> clause that
+is exactly right, and to check that it is right before you hand over a number.</p>
+<p>You will work mostly with the Brightcart <code>orders</code>, <code>customers</code>, <code>products</code> and <code>employees</code> tables, plus the
+messy <code>raw_leads</code> CRM export when the lesson is about patterns and missing values. Each lesson ends with
+auto-checked exercises, and the module quiz at the end mixes recall with bug-spotting on realistic queries.</p><h2>You will be able to</h2><ul><li>Filter rows with comparisons, AND, OR, NOT and parentheses, and predict which rows survive</li><li>Use IN, BETWEEN and LIKE correctly, including their edge cases with dates, wildcards and case</li><li>Reason about NULL with three-valued logic and write filters that do not silently drop rows</li><li>Spot the classic filter bugs (missing parentheses, BETWEEN on timestamps, NOT IN with NULL) in someone else's query</li></ul></div><h2 class="sec-h">Lessons</h2><ol class="mod-lessons"><li class="mod-lesson"><a href="../../course/02-filtering/01-where.html" data-lesson="02-filtering/01-where"><span class="ml-n">1</span><span class="ml-t">Filtering with WHERE</span><span class="ml-m">25 min</span></a></li><li class="mod-lesson"><a href="../../course/02-filtering/02-and-or-not.html" data-lesson="02-filtering/02-and-or-not"><span class="ml-n">2</span><span class="ml-t">Combining conditions with AND, OR and NOT</span><span class="ml-m">30 min</span></a></li><li class="mod-lesson"><a href="../../course/02-filtering/03-in-and-between.html" data-lesson="02-filtering/03-in-and-between"><span class="ml-n">3</span><span class="ml-t">IN and BETWEEN</span><span class="ml-m">30 min</span></a></li><li class="mod-lesson"><a href="../../course/02-filtering/04-like-patterns.html" data-lesson="02-filtering/04-like-patterns"><span class="ml-n">4</span><span class="ml-t">Pattern matching with LIKE</span><span class="ml-m">30 min</span></a></li><li class="mod-lesson"><a href="../../course/02-filtering/05-null-logic.html" data-lesson="02-filtering/05-null-logic"><span class="ml-n">5</span><span class="ml-t">NULL and three-valued logic</span><span class="ml-m">35 min</span></a></li><li class="mod-lesson is-quiz"><a href="../../course/02-filtering/quiz.html" data-quiz="02-filtering"><span class="ml-n">Q</span><span class="ml-t">Module quiz</span><span class="ml-m">12 questions</span></a></li></ol><p class="next-mod">Next module: <a href="../../course/03-functions/index.html">03 Functions and expressions</a></p></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

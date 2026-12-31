@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaps and islands | SQL for Data Analysts</title>
+<meta name="description" content="Gaps and islands: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Login streaks, consecutive days out of stock, unbroken months of subscription and missing invoice numbers are all gaps-and-islands questions, and they come up in product, operations and audit ">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/14-analytics-patterns/02-gaps-and-islands.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gaps and islands | SQL for Data Analysts">
+<meta property="og:description" content="Gaps and islands: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Login streaks, consecutive days out of stock, unbroken months of subscription and missing invoice numbers are all gaps-and-islands questions, and they come up in product, operations and audit ">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/14-analytics-patterns/02-gaps-and-islands.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/14-analytics-patterns/index.html">14 Analytics patterns</a></li><li aria-current="page">Gaps and islands</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 14</span><span class="ln-title">Analytics patterns</span></summary><ol><li><a href="../../course/14-analytics-patterns/01-top-n-per-group.html" data-lesson="14-analytics-patterns/01-top-n-per-group"><span class="ls-n">1</span><span class="ls-t">Top N per group</span></a></li><li><a href="../../course/14-analytics-patterns/02-gaps-and-islands.html" aria-current="page" data-lesson="14-analytics-patterns/02-gaps-and-islands"><span class="ls-n">2</span><span class="ls-t">Gaps and islands</span></a></li><li><a href="../../course/14-analytics-patterns/03-pivot-unpivot.html" data-lesson="14-analytics-patterns/03-pivot-unpivot"><span class="ls-n">3</span><span class="ls-t">Pivoting and unpivoting</span></a></li><li><a href="../../course/14-analytics-patterns/04-latest-record-dedup.html" data-lesson="14-analytics-patterns/04-latest-record-dedup"><span class="ls-n">4</span><span class="ls-t">Latest record per key</span></a></li><li><a href="../../course/14-analytics-patterns/05-share-and-growth.html" data-lesson="14-analytics-patterns/05-share-and-growth"><span class="ls-n">5</span><span class="ls-t">Market share, YoY and contribution</span></a></li><li><a href="../../course/14-analytics-patterns/06-pareto-and-rfm.html" data-lesson="14-analytics-patterns/06-pareto-and-rfm"><span class="ls-n">6</span><span class="ls-t">Pareto (ABC) and RFM segmentation</span></a></li><li><a href="../../course/14-analytics-patterns/07-medians-and-percentiles.html" data-lesson="14-analytics-patterns/07-medians-and-percentiles"><span class="ls-n">7</span><span class="ls-t">Medians and percentiles without built-ins</span></a></li><li><a href="../../course/14-analytics-patterns/quiz.html" class="ls-quiz" data-quiz="14-analytics-patterns"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="14-analytics-patterns/02-gaps-and-islands"><header class="lesson-head"><p class="kicker">Module 14 · Lesson 2 of 7 · 40 min</p><h1>Gaps and islands</h1><p class="job"><span class="job-label">On the job</span> Login streaks, consecutive days out of stock, unbroken months of subscription and missing invoice numbers are all gaps-and-islands questions, and they come up in product, operations and audit work.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Group consecutive dates into islands with the date-minus-ROW_NUMBER trick</li><li>Report each island's start, end and length, and the longest streak per customer</li><li>Find gaps between rows with LAG or LEAD</li><li>List missing values in a numeric or date sequence</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The mobile team asks: "How long do our customers' login streaks last, and who has the longest one?" The
+<code>app_logins</code> table has one row per customer per day they opened the app, October to December 2025. A streak is a run
+of consecutive days with no day missing. Runs of consecutive rows are called <strong>islands</strong>, and the missing stretches
+between them are <strong>gaps</strong>. SQL has no "consecutive" keyword, but one subtraction does the job.</p>
+<h2 id="the-trick-date-minus-row-number">The trick: date minus row number</h2>
+<p>Number each customer's logins in date order. Inside a streak the date goes up by one day and the row number goes up
+by one, so <strong>date minus row number stays constant</strong>. When a day is skipped, the date jumps by more than one while the
+row number still adds one, so the difference changes. That constant is a label for the island.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Customer 1: the difference is constant inside each streak</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Customer 1: the difference is constant inside each streak</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> login_date,
+       <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> login_date) <span class="k">AS</span> rn,
+       <span class="f">date</span>(<span class="f">julianday</span>(login_date)
+            - <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> login_date)) <span class="k">AS</span> island_key
+<span class="k">FROM</span> app_logins
+<span class="k">WHERE</span> customer_id = <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> login_date
+<span class="k">LIMIT</span> <span class="m">12</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT login_date,
+       ROW_NUMBER() OVER (ORDER BY login_date) AS rn,
+       date(julianday(login_date)
+            - ROW_NUMBER() OVER (ORDER BY login_date)) AS island_key
+FROM app_logins
+WHERE customer_id = 1
+ORDER BY login_date
+LIMIT 12;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>julianday()</code> turns the text date into a day number, so subtracting the row number moves back that many days;
+<code>date()</code> turns it back into text only so you can read it. Logins on 14 and 15 October share the key <code>2025-10-13</code>; the
+run from 21 to 25 October shares <code>2025-10-18</code>. The key itself means nothing; only "same key, same island" matters.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Subtracting a number from a text date</span></p><p>In SQLite, <code>'2025-10-14' - 1</code> does not move back a day. The text is converted to the number at its start, 2025,
+so the result is 2024 for every row in 2025, and every login lands in the same "island". Convert first:
+<code>julianday(login_date) - rn</code>. Other databases need a real <code>DATE</code> and a date function (see the dialect note below).</p></aside>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The bug: text minus a number</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: The bug: text minus a number</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> login_date, login_date - <span class="m">1</span> <span class="k">AS</span> broken, <span class="f">date</span>(<span class="f">julianday</span>(login_date) - <span class="m">1</span>) <span class="k">AS</span> day_before
+<span class="k">FROM</span> app_logins
+<span class="k">WHERE</span> customer_id = <span class="m">1</span>
+<span class="k">LIMIT</span> <span class="m">3</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT login_date, login_date - 1 AS broken, date(julianday(login_date) - 1) AS day_before
+FROM app_logins
+WHERE customer_id = 1
+LIMIT 3;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="from-labels-to-streaks">From labels to streaks</h2>
+<p>Once every row has its island key, an ordinary <code>GROUP BY</code> turns each island into one row. You must partition the row
+number by customer, otherwise one customer's numbering runs into the next.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Every login streak with its start, end and length</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Every login streak with its start, end and length</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> numbered <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, login_date,
+         <span class="f">julianday</span>(login_date)
+           - <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> login_date) <span class="k">AS</span> grp
+  <span class="k">FROM</span> app_logins
+)
+<span class="k">SELECT</span> customer_id,
+       <span class="f">MIN</span>(login_date) <span class="k">AS</span> streak_start,
+       <span class="f">MAX</span>(login_date) <span class="k">AS</span> streak_end,
+       <span class="f">COUNT</span>(*)        <span class="k">AS</span> streak_days
+<span class="k">FROM</span> numbered
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id, grp
+<span class="k">ORDER</span> <span class="k">BY</span> streak_days <span class="k">DESC</span>, customer_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">WITH numbered AS (
+  SELECT customer_id, login_date,
+         julianday(login_date)
+           - ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY login_date) AS grp
+  FROM app_logins
+)
+SELECT customer_id,
+       MIN(login_date) AS streak_start,
+       MAX(login_date) AS streak_end,
+       COUNT(*)        AS streak_days
+FROM numbered
+GROUP BY customer_id, grp
+ORDER BY streak_days DESC, customer_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The 6,456 login rows collapse into 2,018 streaks. The longest is 23 days, by customer 37, from 20 October to
+11 November. <code>COUNT(*)</code> equals the length in days only because the table has <strong>one row per customer per day</strong> (its
+primary key guarantees it).</p>
+<aside class="callout co-warning"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Warning</span><span class="co-title">Duplicate days break the trick</span></p><p>If a customer can appear twice on one day, as in a raw event log, the second row gets a new row number but the same
+date, so the difference shifts and one streak splits in two. De-duplicate first
+(<code>SELECT DISTINCT customer_id, date(event_time) AS d</code>) or number with <code>DENSE_RANK()</code>, which gives both rows of a day
+the same number.</p></aside>
+<h2 id="summarizing-islands">Summarizing islands</h2>
+<p>Streaks are now ordinary rows, so the patterns from earlier modules apply. The distribution of streak lengths tells
+the team how sticky the app is:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">How many streaks of each length</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: How many streaks of each length</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> numbered <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, login_date,
+         <span class="f">julianday</span>(login_date)
+           - <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> login_date) <span class="k">AS</span> grp
+  <span class="k">FROM</span> app_logins
+),
+streaks <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, grp, <span class="f">COUNT</span>(*) <span class="k">AS</span> streak_days
+  <span class="k">FROM</span> numbered
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id, grp
+)
+<span class="k">SELECT</span> streak_days, <span class="f">COUNT</span>(*) <span class="k">AS</span> streaks
+<span class="k">FROM</span> streaks
+<span class="k">GROUP</span> <span class="k">BY</span> streak_days
+<span class="k">ORDER</span> <span class="k">BY</span> streak_days;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="16">WITH numbered AS (
+  SELECT customer_id, login_date,
+         julianday(login_date)
+           - ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY login_date) AS grp
+  FROM app_logins
+),
+streaks AS (
+  SELECT customer_id, grp, COUNT(*) AS streak_days
+  FROM numbered
+  GROUP BY customer_id, grp
+)
+SELECT streak_days, COUNT(*) AS streaks
+FROM streaks
+GROUP BY streak_days
+ORDER BY streak_days;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>632 streaks (31%) are a single day, and fewer than 2% reach 12 days. For the longest streak per customer, group the
+streaks again with <code>MAX(streak_days)</code>; you will do that in the practice.</p>
+<h2 id="finding-gaps-with-lag">Finding gaps with LAG</h2>
+<p>Sometimes the question is about the gaps: "How long do customers stay away between visits?" Compare each row with the
+previous one. A difference of more than one day is a gap, and its length is the difference minus one.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The longest absences between two logins</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: The longest absences between two logins</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> with_prev <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, login_date,
+         <span class="f">LAG</span>(login_date) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> login_date) <span class="k">AS</span> prev_login
+  <span class="k">FROM</span> app_logins
+)
+<span class="k">SELECT</span> customer_id, prev_login, login_date,
+       <span class="f">CAST</span>(<span class="f">julianday</span>(login_date) - <span class="f">julianday</span>(prev_login) - <span class="m">1</span> <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> days_missed
+<span class="k">FROM</span> with_prev
+<span class="k">WHERE</span> <span class="f">julianday</span>(login_date) - <span class="f">julianday</span>(prev_login) &gt; <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> days_missed <span class="k">DESC</span>, customer_id, login_date
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">WITH with_prev AS (
+  SELECT customer_id, login_date,
+         LAG(login_date) OVER (PARTITION BY customer_id ORDER BY login_date) AS prev_login
+  FROM app_logins
+)
+SELECT customer_id, prev_login, login_date,
+       CAST(julianday(login_date) - julianday(prev_login) - 1 AS INTEGER) AS days_missed
+FROM with_prev
+WHERE julianday(login_date) - julianday(prev_login) &gt; 1
+ORDER BY days_missed DESC, customer_id, login_date
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The first login of each customer has no previous row, so <code>prev_login</code> is NULL and the <code>WHERE</code> condition is not true;
+those rows drop out on their own. The longest absence anyone has inside the quarter is 8 days.</p>
+<p>The same approach finds missing days in a business series. Brightcart took orders on 358 days of 2025, so seven days
+had none:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Days in 2025 with no orders at all</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Days in 2025 with no orders at all</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> order_days <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">DISTINCT</span> <span class="f">date</span>(order_date) <span class="k">AS</span> d
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2024-12-31&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+),
+with_next <span class="k">AS</span> (
+  <span class="k">SELECT</span> d, <span class="f">LEAD</span>(d) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> d) <span class="k">AS</span> next_d
+  <span class="k">FROM</span> order_days
+)
+<span class="k">SELECT</span> <span class="f">date</span>(d, <span class="s">&#x27;+1 day&#x27;</span>)     <span class="k">AS</span> gap_start,
+       <span class="f">date</span>(next_d, <span class="s">&#x27;-1 day&#x27;</span>) <span class="k">AS</span> gap_end,
+       <span class="f">CAST</span>(<span class="f">julianday</span>(next_d) - <span class="f">julianday</span>(d) - <span class="m">1</span> <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> missing_days
+<span class="k">FROM</span> with_next
+<span class="k">WHERE</span> <span class="f">julianday</span>(next_d) - <span class="f">julianday</span>(d) &gt; <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> gap_start;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="16">WITH order_days AS (
+  SELECT DISTINCT date(order_date) AS d
+  FROM orders
+  WHERE order_date &gt;= &#x27;2024-12-31&#x27; AND order_date &lt; &#x27;2026-01-01&#x27;
+),
+with_next AS (
+  SELECT d, LEAD(d) OVER (ORDER BY d) AS next_d
+  FROM order_days
+)
+SELECT date(d, &#x27;+1 day&#x27;)     AS gap_start,
+       date(next_d, &#x27;-1 day&#x27;) AS gap_end,
+       CAST(julianday(next_d) - julianday(d) - 1 AS INTEGER) AS missing_days
+FROM with_next
+WHERE julianday(next_d) - julianday(d) &gt; 1
+ORDER BY gap_start;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Each gap is a single day, such as 12 February. Including 31 December 2024 in the input lets the query notice a gap on
+1 January 2025 if there were one. The other approach, a full calendar from a <a href="../10-time-analysis/01-date-spines.html">date spine</a>
+anti-joined to the order days, lists every missing date individually and also catches gaps at the very end of the
+range; you will use it in the practice.</p>
+<h2 id="missing-numbers-in-a-sequence">Missing numbers in a sequence</h2>
+<p>Auditors ask for missing invoice or order numbers, because a skipped number can mean a deleted record. Suppose a
+finance export lost a few order numbers (the CTE removes them to simulate the export):</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Ranges of missing order numbers</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Ranges of missing order numbers</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> invoices <span class="k">AS</span> (
+  <span class="k">SELECT</span> order_id <span class="k">AS</span> invoice_no
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> order_id &lt;= <span class="m">60</span>
+    <span class="k">AND</span> order_id <span class="k">NOT</span> <span class="k">IN</span> (<span class="m">7</span>, <span class="m">8</span>, <span class="m">9</span>, <span class="m">23</span>, <span class="m">41</span>, <span class="m">42</span>)
+),
+with_next <span class="k">AS</span> (
+  <span class="k">SELECT</span> invoice_no, <span class="f">LEAD</span>(invoice_no) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> invoice_no) <span class="k">AS</span> next_no
+  <span class="k">FROM</span> invoices
+)
+<span class="k">SELECT</span> invoice_no + <span class="m">1</span> <span class="k">AS</span> first_missing,
+       next_no - <span class="m">1</span>    <span class="k">AS</span> last_missing,
+       next_no - invoice_no - <span class="m">1</span> <span class="k">AS</span> how_many
+<span class="k">FROM</span> with_next
+<span class="k">WHERE</span> next_no - invoice_no &gt; <span class="m">1</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="16">WITH invoices AS (
+  SELECT order_id AS invoice_no
+  FROM orders
+  WHERE order_id &lt;= 60
+    AND order_id NOT IN (7, 8, 9, 23, 41, 42)
+),
+with_next AS (
+  SELECT invoice_no, LEAD(invoice_no) OVER (ORDER BY invoice_no) AS next_no
+  FROM invoices
+)
+SELECT invoice_no + 1 AS first_missing,
+       next_no - 1    AS last_missing,
+       next_no - invoice_no - 1 AS how_many
+FROM with_next
+WHERE next_no - invoice_no &gt; 1;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Three gaps: 7 to 9, 23, and 41 to 42. Ranges keep the output short when gaps are long. To list each missing number
+individually, generate the full sequence with a recursive CTE and anti-join it:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Every missing number, one per row</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: Every missing number, one per row</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> invoices <span class="k">AS</span> (
+  <span class="k">SELECT</span> order_id <span class="k">AS</span> invoice_no
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> order_id &lt;= <span class="m">60</span>
+    <span class="k">AND</span> order_id <span class="k">NOT</span> <span class="k">IN</span> (<span class="m">7</span>, <span class="m">8</span>, <span class="m">9</span>, <span class="m">23</span>, <span class="m">41</span>, <span class="m">42</span>)
+),
+<span class="f">seq</span>(n) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">MIN</span>(invoice_no) <span class="k">FROM</span> invoices
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> n + <span class="m">1</span> <span class="k">FROM</span> seq <span class="k">WHERE</span> n &lt; (<span class="k">SELECT</span> <span class="f">MAX</span>(invoice_no) <span class="k">FROM</span> invoices)
+)
+<span class="k">SELECT</span> s.n <span class="k">AS</span> missing_no
+<span class="k">FROM</span> seq s
+<span class="k">LEFT</span> <span class="k">JOIN</span> invoices i <span class="k">ON</span> i.invoice_no = s.n
+<span class="k">WHERE</span> i.invoice_no <span class="k">IS</span> <span class="k">NULL</span>;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="16">WITH RECURSIVE invoices AS (
+  SELECT order_id AS invoice_no
+  FROM orders
+  WHERE order_id &lt;= 60
+    AND order_id NOT IN (7, 8, 9, 23, 41, 42)
+),
+seq(n) AS (
+  SELECT MIN(invoice_no) FROM invoices
+  UNION ALL
+  SELECT n + 1 FROM seq WHERE n &lt; (SELECT MAX(invoice_no) FROM invoices)
+)
+SELECT s.n AS missing_no
+FROM seq s
+LEFT JOIN invoices i ON i.invoice_no = s.n
+WHERE i.invoice_no IS NULL;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Islands of consecutive numbers use the same trick as dates: <code>invoice_no - ROW_NUMBER() OVER (ORDER BY invoice_no)</code>
+is constant inside each unbroken run.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Date minus row number in other databases</span></p><p>Compute the row number in a CTE first, then subtract it with the database's date arithmetic. PostgreSQL subtracts
+an integer from a <code>date</code> directly, but <code>ROW_NUMBER()</code> returns <code>bigint</code>, so cast it. SQL Server uses <code>DATEADD</code>, MySQL
+uses <code>DATE_SUB</code>.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">WITH</span> numbered <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, login_date,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> login_date) <span class="k">AS</span> rn
+  <span class="k">FROM</span> app_logins
+)
+<span class="k">SELECT</span> customer_id, <span class="f">MIN</span>(login_date) <span class="k">AS</span> streak_start, <span class="f">MAX</span>(login_date) <span class="k">AS</span> streak_end, <span class="f">COUNT</span>(*) <span class="k">AS</span> streak_days
+<span class="k">FROM</span> numbered
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id, login_date - rn::<span class="k">int</span>;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">WITH</span> numbered <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, login_date,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> login_date) <span class="k">AS</span> rn
+  <span class="k">FROM</span> app_logins
+)
+<span class="k">SELECT</span> customer_id, <span class="f">MIN</span>(login_date) <span class="k">AS</span> streak_start, <span class="f">MAX</span>(login_date) <span class="k">AS</span> streak_end, <span class="f">COUNT</span>(*) <span class="k">AS</span> streak_days
+<span class="k">FROM</span> numbered
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id, <span class="f">DATEADD</span>(day, -<span class="f">CAST</span>(rn <span class="k">AS</span> <span class="k">int</span>), login_date);</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">WITH</span> numbered <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, login_date,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> login_date) <span class="k">AS</span> rn
+  <span class="k">FROM</span> app_logins
+)
+<span class="k">SELECT</span> customer_id, <span class="f">MIN</span>(login_date) <span class="k">AS</span> streak_start, <span class="f">MAX</span>(login_date) <span class="k">AS</span> streak_end, <span class="f">COUNT</span>(*) <span class="k">AS</span> streak_days
+<span class="k">FROM</span> numbered
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id, <span class="f">DATE_SUB</span>(login_date, <span class="k">INTERVAL</span> rn DAY);</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="14-analytics-patterns/02-gaps-and-islands#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Longest streak per customer</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For every customer in <code>app_logins</code>, return their <strong>longest login streak</strong> (the most consecutive days with a login).
+Return <code>customer_id</code> and <code>longest_streak</code> (a number of days), one row per customer.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Longest streak per customer</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> numbered <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, login_date,
+         <span class="f">julianday</span>(login_date)
+           - <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> login_date) <span class="k">AS</span> grp
+  <span class="k">FROM</span> app_logins
+)
+<span class="k">SELECT</span> customer_id, <span class="f">COUNT</span>(*) <span class="k">AS</span> longest_streak
+<span class="k">FROM</span> numbered
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">WITH numbered AS (
+  SELECT customer_id, login_date,
+         julianday(login_date)
+           - ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY login_date) AS grp
+  FROM app_logins
+)
+SELECT customer_id, COUNT(*) AS longest_streak
+FROM numbered
+GROUP BY customer_id</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Build the streaks first (group by <code>customer_id</code> and <code>julianday(login_date) - ROW_NUMBER() ...</code>), then group the streaks
+by <code>customer_id</code> and take <code>MAX</code> of their lengths.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> numbered <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, login_date,
+         <span class="f">julianday</span>(login_date)
+           - <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> login_date) <span class="k">AS</span> grp
+  <span class="k">FROM</span> app_logins
+),
+streaks <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, <span class="f">COUNT</span>(*) <span class="k">AS</span> streak_days
+  <span class="k">FROM</span> numbered
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id, grp
+)
+<span class="k">SELECT</span> customer_id, <span class="f">MAX</span>(streak_days) <span class="k">AS</span> longest_streak
+<span class="k">FROM</span> streaks
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Two levels of grouping: first by customer and island to get each streak's length, then by customer alone to keep the
+longest. The starter counts all of a customer's logins, which is their total active days, not a streak. 180 rows.</p></details><template class="sol-src">WITH numbered AS (
+  SELECT customer_id, login_date,
+         julianday(login_date)
+           - ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY login_date) AS grp
+  FROM app_logins
+),
+streaks AS (
+  SELECT customer_id, COUNT(*) AS streak_days
+  FROM numbered
+  GROUP BY customer_id, grp
+)
+SELECT customer_id, MAX(streak_days) AS longest_streak
+FROM streaks
+GROUP BY customer_id;</template></section>
+<section class="ex" id="ex-2" data-ex="14-analytics-patterns/02-gaps-and-islands#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Week-long streaks</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>List every login streak of <strong>7 or more consecutive days</strong>. Return <code>customer_id</code>, <code>streak_start</code> (first date),
+<code>streak_end</code> (last date) and <code>streak_days</code>. Sort by <code>streak_days</code> from longest to shortest, then by <code>customer_id</code>,
+then by <code>streak_start</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Week-long streaks</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Group the numbered rows by <code>customer_id</code> and the island key, then filter the groups with <code>HAVING COUNT(*) &gt;= 7</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> numbered <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, login_date,
+         <span class="f">julianday</span>(login_date)
+           - <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> login_date) <span class="k">AS</span> grp
+  <span class="k">FROM</span> app_logins
+)
+<span class="k">SELECT</span> customer_id,
+       <span class="f">MIN</span>(login_date) <span class="k">AS</span> streak_start,
+       <span class="f">MAX</span>(login_date) <span class="k">AS</span> streak_end,
+       <span class="f">COUNT</span>(*)        <span class="k">AS</span> streak_days
+<span class="k">FROM</span> numbered
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id, grp
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt;= <span class="m">7</span>
+<span class="k">ORDER</span> <span class="k">BY</span> streak_days <span class="k">DESC</span>, customer_id, streak_start;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>HAVING</code> filters islands after they are formed. Filtering logins with <code>WHERE</code> would remove rows before the islands
+exist and change them. A customer can appear more than once if they had two long streaks. 223 rows.</p></details><template class="sol-src">WITH numbered AS (
+  SELECT customer_id, login_date,
+         julianday(login_date)
+           - ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY login_date) AS grp
+  FROM app_logins
+)
+SELECT customer_id,
+       MIN(login_date) AS streak_start,
+       MAX(login_date) AS streak_end,
+       COUNT(*)        AS streak_days
+FROM numbered
+GROUP BY customer_id, grp
+HAVING COUNT(*) &gt;= 7
+ORDER BY streak_days DESC, customer_id, streak_start;</template></section>
+<section class="ex" id="ex-3" data-ex="14-analytics-patterns/02-gaps-and-islands#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Every day without an order in 2025</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>List <strong>every calendar date in 2025</strong> on which Brightcart received no orders at all (any status counts as an order).
+Return one column, <code>missing_date</code>, as text in <code>YYYY-MM-DD</code> format, sorted from earliest to latest.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Every day without an order in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Generate all 365 dates of 2025 with a recursive CTE starting at <code>'2025-01-01'</code> and adding <code>'+1 day'</code>, then keep the
+dates with no matching <code>date(order_date)</code> using a LEFT JOIN and <code>IS NULL</code> (or <code>NOT EXISTS</code>).</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">days</span>(d) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(d, <span class="s">&#x27;+1 day&#x27;</span>) <span class="k">FROM</span> days <span class="k">WHERE</span> d &lt; <span class="s">&#x27;2025-12-31&#x27;</span>
+),
+order_days <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">DISTINCT</span> <span class="f">date</span>(order_date) <span class="k">AS</span> d
+  <span class="k">FROM</span> orders
+)
+<span class="k">SELECT</span> days.d <span class="k">AS</span> missing_date
+<span class="k">FROM</span> days
+<span class="k">LEFT</span> <span class="k">JOIN</span> order_days od <span class="k">ON</span> od.d = days.d
+<span class="k">WHERE</span> od.d <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">ORDER</span> <span class="k">BY</span> missing_date;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The spine contains every date whether or not anything happened, so the anti join returns exactly the days that had no
+order: seven of them. <code>date(order_date)</code> strips the time part so the comparison is day to day.</p></details><template class="sol-src">WITH RECURSIVE days(d) AS (
+  SELECT &#x27;2025-01-01&#x27;
+  UNION ALL
+  SELECT date(d, &#x27;+1 day&#x27;) FROM days WHERE d &lt; &#x27;2025-12-31&#x27;
+),
+order_days AS (
+  SELECT DISTINCT date(order_date) AS d
+  FROM orders
+)
+SELECT days.d AS missing_date
+FROM days
+LEFT JOIN order_days od ON od.d = days.d
+WHERE od.d IS NULL
+ORDER BY missing_date;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="14-analytics-patterns/02-gaps-and-islands#c1" data-a="1"><div class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span><p>Logins on 3, 4, 5, 8 and 9 March get row numbers 1 to 5. What are the values of <code>day_number - rn</code>, if 3 March is day
+number 100?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>99, 99, 99, 99, 99</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>99, 99, 99, 101, 101</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>99, 100, 101, 104, 105</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>100, 100, 100, 103, 103</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Day numbers are 100, 101, 102, 105, 106. Subtracting 1 to 5 gives 99, 99, 99, 101, 101: two distinct values, so two islands (3 to 5 March and 8 to 9 March). The jump from 99 to 101 equals the two missing days.</p></div></div>
+<div class="chk" data-chk="14-analytics-patterns/02-gaps-and-islands#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>A streak query on raw <code>web_events</code> (several events per customer per day) splits obvious streaks into pieces. Why?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>julianday</code> cannot handle timestamps</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>Repeated days get extra row numbers, so date minus row number shifts within a streak</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>ROW_NUMBER needs a <code>PARTITION BY event_type</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>GROUP BY cannot group on a calculated value</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The trick assumes one row per day. Two events on the same day add two row numbers but only one date step, so the key changes mid-streak. Reduce to distinct customer-days first, or use DENSE_RANK so a day's rows share a number.</p></div></div>
+<div class="chk" data-chk="14-analytics-patterns/02-gaps-and-islands#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Which query finds the start and end of each run of missing invoice numbers most directly?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span><code>GROUP BY invoice_no HAVING COUNT(*) = 0</code></span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Compare each number with <code>LEAD(invoice_no)</code> and keep rows where the difference is more than 1</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span><code>SELECT MAX(invoice_no) - COUNT(*) FROM invoices</code></span></label><label class="opt"><input type="radio" name="chk3" value="3"><span><code>SELECT invoice_no FROM invoices WHERE invoice_no IS NULL</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">A gap sits between two existing neighbors, so LEAD shows it: the range is <code>invoice_no + 1</code> to <code>next_no - 1</code>. GROUP BY cannot produce rows for values that do not exist, and <code>MAX - COUNT</code> only tells you how many are missing, not which ones.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Consecutive dates minus a <code>ROW_NUMBER</code> (partitioned per entity) are constant within a run: group by that difference.</li>
+<li>Make sure there is one row per entity per day before numbering, or use <code>DENSE_RANK</code>.</li>
+<li><code>LAG</code>/<code>LEAD</code> find gaps between neighbors; a spine plus an anti join lists every missing value.</li>
+<li>In SQLite convert dates with <code>julianday()</code> before doing arithmetic on them.</li>
+</ul><div class="lesson-done" data-lesson="14-analytics-patterns/02-gaps-and-islands" data-review="Consecutive dates minus their ROW_NUMBER give the same value, so that difference is a group key for each streak (island); LAG or LEAD between neighbors finds the gaps."><p class="ld-review"><strong>Key idea:</strong> Consecutive dates minus their ROW_NUMBER give the same value, so that difference is a group key for each streak (island); LAG or LEAD between neighbors finds the gaps.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/14-analytics-patterns/01-top-n-per-group.html"><span>Previous</span>Top N per group</a><a class="pg-next" href="../../course/14-analytics-patterns/03-pivot-unpivot.html"><span>Next</span>Pivoting and unpivoting</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

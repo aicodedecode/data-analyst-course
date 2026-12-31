@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving averages and rolling windows | SQL for Data Analysts</title>
+<meta name="description" content="Moving averages and rolling windows: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Daily revenue is too noisy to read, so dashboards show a 7-day moving average, and the analyst who built it has to make sure &quot;7 days&quot; really means seven calendar days.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/08-window-functions/05-moving-averages.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moving averages and rolling windows | SQL for Data Analysts">
+<meta property="og:description" content="Moving averages and rolling windows: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Daily revenue is too noisy to read, so dashboards show a 7-day moving average, and the analyst who built it has to make sure &quot;7 days&quot; really means seven calendar days.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/08-window-functions/05-moving-averages.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/08-window-functions/index.html">08 Window functions</a></li><li aria-current="page">Moving averages and rolling windows</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 08</span><span class="ln-title">Window functions</span></summary><ol><li><a href="../../course/08-window-functions/01-over-and-partition.html" data-lesson="08-window-functions/01-over-and-partition"><span class="ls-n">1</span><span class="ls-t">OVER and PARTITION BY</span></a></li><li><a href="../../course/08-window-functions/02-ranking.html" data-lesson="08-window-functions/02-ranking"><span class="ls-n">2</span><span class="ls-t">ROW_NUMBER, RANK, DENSE_RANK and NTILE</span></a></li><li><a href="../../course/08-window-functions/03-running-totals-and-frames.html" data-lesson="08-window-functions/03-running-totals-and-frames"><span class="ls-n">3</span><span class="ls-t">Running totals and window frames</span></a></li><li><a href="../../course/08-window-functions/04-lag-lead.html" data-lesson="08-window-functions/04-lag-lead"><span class="ls-n">4</span><span class="ls-t">LAG and LEAD</span></a></li><li><a href="../../course/08-window-functions/05-moving-averages.html" aria-current="page" data-lesson="08-window-functions/05-moving-averages"><span class="ls-n">5</span><span class="ls-t">Moving averages and rolling windows</span></a></li><li><a href="../../course/08-window-functions/06-distribution-functions.html" data-lesson="08-window-functions/06-distribution-functions"><span class="ls-n">6</span><span class="ls-t">Percentiles, FIRST_VALUE and distributions</span></a></li><li><a href="../../course/08-window-functions/quiz.html" class="ls-quiz" data-quiz="08-window-functions"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="08-window-functions/05-moving-averages"><header class="lesson-head"><p class="kicker">Module 08 · Lesson 5 of 6 · 35 min</p><h1>Moving averages and rolling windows</h1><p class="job"><span class="job-label">On the job</span> Daily revenue is too noisy to read, so dashboards show a 7-day moving average, and the analyst who built it has to make sure "7 days" really means seven calendar days.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Build a 7-day moving average of daily revenue with a CTE and a ROWS frame</li><li>Detect when missing dates make a 7-row window span more than 7 days</li><li>Build a true calendar window with a date spine or a value-based RANGE frame</li><li>Hide incomplete windows at the start of a series</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Daily revenue jumps around: one big order makes Tuesday look like a record and Wednesday like a collapse. The
+operations head wants a smoothed line, "the average of the last 7 days", so trends show through the noise. A
+moving average is a window frame that slides one row at a time.</p>
+<h2 id="a-7-day-moving-average-in-two-steps">A 7-day moving average in two steps</h2>
+<p>First aggregate to one row per day in a CTE, because the frame must slide over days, not over order lines. Then
+average the current row and the six rows before it.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">7-row moving average of daily revenue, June 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: 7-row moving average of daily revenue, June 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> daily <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">date</span>(o.order_date) <span class="k">AS</span> day,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-06-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2025-07-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">date</span>(o.order_date)
+)
+<span class="k">SELECT</span> day,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> day
+             <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="m">6</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>), <span class="m">2</span>) <span class="k">AS</span> moving_avg_7
+<span class="k">FROM</span> daily
+<span class="k">ORDER</span> <span class="k">BY</span> day;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="17">WITH daily AS (
+  SELECT date(o.order_date) AS day,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-06-01&#x27;
+    AND o.order_date &lt;  &#x27;2025-07-01&#x27;
+  GROUP BY date(o.order_date)
+)
+SELECT day,
+       ROUND(revenue, 2) AS revenue,
+       ROUND(AVG(revenue) OVER (ORDER BY day
+             ROWS BETWEEN 6 PRECEDING AND CURRENT ROW), 2) AS moving_avg_7
+FROM daily
+ORDER BY day;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>6 PRECEDING AND CURRENT ROW</code> is seven rows. The smoothed column moves far less than <code>revenue</code>, which is the point.
+June 2025 has sales every day, so here seven rows really are seven days.</p>
+<h2 id="gaps-seven-rows-are-not-always-seven-days">Gaps: seven rows are not always seven days</h2>
+<p>A day with no sales produces no row in <code>daily</code>. The frame counts rows, so after a gap it reaches further back in
+time. February 2025 has no sales on 12, 13 and 22 February. Add the first day each frame covers to see the problem:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">How many calendar days does each 7-row frame span?</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: How many calendar days does each 7-row frame span?</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> daily <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">date</span>(o.order_date) <span class="k">AS</span> day,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-02-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2025-03-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">date</span>(o.order_date)
+)
+<span class="k">SELECT</span> day,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(revenue) <span class="k">OVER</span> w, <span class="m">2</span>) <span class="k">AS</span> moving_avg_7_rows,
+       <span class="f">MIN</span>(day) <span class="k">OVER</span> w <span class="k">AS</span> frame_starts,
+       <span class="f">CAST</span>(<span class="f">julianday</span>(day) - <span class="f">julianday</span>(<span class="f">MIN</span>(day) <span class="k">OVER</span> w) + <span class="m">1</span> <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> days_spanned
+<span class="k">FROM</span> daily
+<span class="k">WINDOW</span> w <span class="k">AS</span> (<span class="k">ORDER</span> <span class="k">BY</span> day <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="m">6</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>)
+<span class="k">ORDER</span> <span class="k">BY</span> day;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH daily AS (
+  SELECT date(o.order_date) AS day,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-02-01&#x27;
+    AND o.order_date &lt;  &#x27;2025-03-01&#x27;
+  GROUP BY date(o.order_date)
+)
+SELECT day,
+       ROUND(AVG(revenue) OVER w, 2) AS moving_avg_7_rows,
+       MIN(day) OVER w AS frame_starts,
+       CAST(julianday(day) - julianday(MIN(day) OVER w) + 1 AS INTEGER) AS days_spanned
+FROM daily
+WINDOW w AS (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)
+ORDER BY day;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>On 14 February the frame starts on 6 February: nine calendar days. The average is also of "days that had sales",
+so quiet days are ignored instead of counting as zero, which flatters the number. (The <code>WINDOW w AS (...)</code> clause
+names a window so three functions can share it; lesson 6 covers it.)</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Calling a 7-row frame a 7-day average when dates are missing</span></p><p><code>ROWS BETWEEN 6 PRECEDING AND CURRENT ROW</code> means "the last seven rows that exist". If the table skips days with no
+activity, the window silently stretches across more days and skips the zeros. Either fill in every date first or
+use a frame defined on the date value, and check <code>days_spanned</code> (or row counts) before you publish.</p></aside>
+<h2 id="fix-1-a-date-spine-then-rows">Fix 1: a date spine, then ROWS</h2>
+<p>A <strong>date spine</strong> is a table with one row per calendar day. <code>LEFT JOIN</code> the daily totals onto it and turn missing
+days into 0. Now every day has a row, and seven rows are seven days. A recursive CTE builds the spine (see
+<a href="../06-subqueries-ctes/05-recursive-ctes.html">recursive CTEs</a>).</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">True 7-day moving average with a date spine</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: True 7-day moving average with a date spine</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">days</span>(day) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-02-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(day, <span class="s">&#x27;+1 day&#x27;</span>) <span class="k">FROM</span> days <span class="k">WHERE</span> day &lt; <span class="s">&#x27;2025-02-28&#x27;</span>
+),
+daily <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">date</span>(o.order_date) <span class="k">AS</span> day,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-02-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2025-03-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">date</span>(o.order_date)
+),
+filled <span class="k">AS</span> (
+  <span class="k">SELECT</span> d.day, <span class="f">COALESCE</span>(x.revenue, <span class="m">0</span>) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> days d
+  <span class="k">LEFT</span> <span class="k">JOIN</span> daily x <span class="k">ON</span> x.day = d.day
+)
+<span class="k">SELECT</span> day,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> day <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="m">6</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>), <span class="m">2</span>) <span class="k">AS</span> moving_avg_7
+<span class="k">FROM</span> filled
+<span class="k">ORDER</span> <span class="k">BY</span> day;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH RECURSIVE days(day) AS (
+  SELECT &#x27;2025-02-01&#x27;
+  UNION ALL
+  SELECT date(day, &#x27;+1 day&#x27;) FROM days WHERE day &lt; &#x27;2025-02-28&#x27;
+),
+daily AS (
+  SELECT date(o.order_date) AS day,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-02-01&#x27;
+    AND o.order_date &lt;  &#x27;2025-03-01&#x27;
+  GROUP BY date(o.order_date)
+),
+filled AS (
+  SELECT d.day, COALESCE(x.revenue, 0) AS revenue
+  FROM days d
+  LEFT JOIN daily x ON x.day = d.day
+)
+SELECT day,
+       ROUND(revenue, 2) AS revenue,
+       ROUND(AVG(revenue) OVER (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW), 2) AS moving_avg_7
+FROM filled
+ORDER BY day;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>12 and 13 February now appear with revenue 0 and pull the average down, as they should. This approach works in
+every database, including SQL Server.</p>
+<h2 id="fix-2-a-range-frame-on-the-day-number">Fix 2: a RANGE frame on the day number</h2>
+<p>A <code>RANGE</code> frame with an offset selects rows by <strong>value</strong>: <code>RANGE BETWEEN 6 PRECEDING AND CURRENT ROW</code> keeps rows
+whose <code>ORDER BY</code> value is within 6 of the current one. SQLite needs a number to subtract from, so order by
+<code>julianday(day)</code>. Divide the 7-day sum by 7 so empty days count as zero:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">7 calendar days without a spine</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: 7 calendar days without a spine</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> daily <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">date</span>(o.order_date) <span class="k">AS</span> day,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-02-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2025-03-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">date</span>(o.order_date)
+)
+<span class="k">SELECT</span> day,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> <span class="f">julianday</span>(day)
+             <span class="k">RANGE</span> <span class="k">BETWEEN</span> <span class="m">6</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>) / <span class="m">7.0</span>, <span class="m">2</span>) <span class="k">AS</span> avg_daily_last_7_days
+<span class="k">FROM</span> daily
+<span class="k">ORDER</span> <span class="k">BY</span> day;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="16">WITH daily AS (
+  SELECT date(o.order_date) AS day,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-02-01&#x27;
+    AND o.order_date &lt;  &#x27;2025-03-01&#x27;
+  GROUP BY date(o.order_date)
+)
+SELECT day,
+       ROUND(SUM(revenue) OVER (ORDER BY julianday(day)
+             RANGE BETWEEN 6 PRECEDING AND CURRENT ROW) / 7.0, 2) AS avg_daily_last_7_days
+FROM daily
+ORDER BY day;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>From 7 February on, the values match the spine version on every day that has sales. (Before that, this version
+divides a partial week by 7, while the spine version averages only the days that exist.) The remaining difference:
+days with no sales get no output row, so a chart built from this still skips them. Use the spine when every day
+must appear.</p>
+<h2 id="incomplete-windows-at-the-start">Incomplete windows at the start</h2>
+<p>The first six days have fewer than seven days behind them, so their "7-day" average covers 1 to 6 days. Hide them
+by counting the rows in the frame:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Show the average only when the window is full</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Show the average only when the window is full</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> daily <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">date</span>(o.order_date) <span class="k">AS</span> day,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-06-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2025-07-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">date</span>(o.order_date)
+)
+<span class="k">SELECT</span> day,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">COUNT</span>(*) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> day <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="m">6</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>) = <span class="m">7</span>
+            <span class="k">THEN</span> <span class="f">ROUND</span>(<span class="f">AVG</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> day <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="m">6</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>), <span class="m">2</span>)
+       <span class="k">END</span> <span class="k">AS</span> moving_avg_7
+<span class="k">FROM</span> daily
+<span class="k">ORDER</span> <span class="k">BY</span> day;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH daily AS (
+  SELECT date(o.order_date) AS day,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-06-01&#x27;
+    AND o.order_date &lt;  &#x27;2025-07-01&#x27;
+  GROUP BY date(o.order_date)
+)
+SELECT day,
+       ROUND(revenue, 2) AS revenue,
+       CASE WHEN COUNT(*) OVER (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) = 7
+            THEN ROUND(AVG(revenue) OVER (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW), 2)
+       END AS moving_avg_7
+FROM daily
+ORDER BY day;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>A better fix, when the data exists, is to start the CTE six days earlier and filter the output to June in an
+outer query, so 1 June has a real seven-day average. You will do that in the last exercise.</p>
+<p>Other frame shapes follow the same idea: <code>ROWS BETWEEN 2 PRECEDING AND CURRENT ROW</code> on monthly data is a 3-month
+moving average, and <code>ROWS BETWEEN 3 PRECEDING AND 3 FOLLOWING</code> is a centered 7-day average, common in reports
+that look back at history.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Calendar windows in other databases</span></p><p>PostgreSQL 11+ and MySQL 8 accept interval offsets on a date column, so no day number is needed. SQL Server does
+not allow offsets in <code>RANGE</code>; build a date spine (a calendar table) and use <code>ROWS</code>. PostgreSQL builds a spine with
+<code>generate_series</code>.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> day,
+       <span class="f">SUM</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> day
+                          <span class="k">RANGE</span> <span class="k">BETWEEN</span> <span class="k">INTERVAL</span> <span class="s">&#x27;6 days&#x27;</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>) / <span class="m">7.0</span> <span class="k">AS</span> avg_last_7_days
+<span class="k">FROM</span> daily;
+
+<span class="c">-- date spine</span>
+<span class="k">SELECT</span> d::<span class="k">date</span> <span class="k">AS</span> day
+<span class="k">FROM</span> <span class="f">generate_series</span>(<span class="k">DATE</span> <span class="s">&#x27;2025-02-01&#x27;</span>, <span class="k">DATE</span> <span class="s">&#x27;2025-02-28&#x27;</span>, <span class="k">INTERVAL</span> <span class="s">&#x27;1 day&#x27;</span>) <span class="k">AS</span> <span class="f">g</span>(d);</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> day,
+       <span class="f">SUM</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> day
+                          <span class="k">RANGE</span> <span class="k">BETWEEN</span> <span class="k">INTERVAL</span> <span class="m">6</span> DAY <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>) / <span class="m">7.0</span> <span class="k">AS</span> avg_last_7_days
+<span class="k">FROM</span> daily;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="08-window-functions/05-moving-averages#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>3-month moving average</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For 2025, return one row per month with <code>month</code> (<code>YYYY-MM</code>), <code>revenue</code> (excluding cancelled orders) and
+<code>moving_avg_3m</code>, the average revenue of that month and the two months before it within 2025, both rounded to
+2 decimals. Sort by month.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: 3-month moving average</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Monthly CTE, then <code>AVG(revenue) OVER (ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date) <span class="k">AS</span> month,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date)
+)
+<span class="k">SELECT</span> month,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> month <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="m">2</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>), <span class="m">2</span>) <span class="k">AS</span> moving_avg_3m
+<span class="k">FROM</span> monthly
+<span class="k">ORDER</span> <span class="k">BY</span> month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>All 12 months of 2025 have sales, so three rows are three months. January averages one month and February two,
+because the frame never reaches outside the query's rows.</p></details><template class="sol-src">WITH monthly AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, o.order_date) AS month,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY strftime(&#x27;%Y-%m&#x27;, o.order_date)
+)
+SELECT month,
+       ROUND(revenue, 2) AS revenue,
+       ROUND(AVG(revenue) OVER (ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS moving_avg_3m
+FROM monthly
+ORDER BY month;</template></section>
+<section class="ex" id="ex-2" data-ex="08-window-functions/05-moving-averages#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Rolling 7-day purchases on the website</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Using <code>web_events</code> with <code>event_type = 'purchase'</code>, return one row per day that had at least one purchase, with
+<code>day</code> (<code>date(event_time)</code>), <code>purchases</code> (count that day) and <code>purchases_last_7_days</code>: purchases on that day and the
+6 calendar days before it, counting days with no purchases as zero. Sort by day.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Rolling 7-day purchases on the website</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Aggregate per day in a CTE, then <code>SUM(purchases) OVER (ORDER BY julianday(day) RANGE BETWEEN 6 PRECEDING AND CURRENT ROW)</code>.
+A <code>ROWS</code> frame would be wrong if a day is missing.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> daily <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">date</span>(event_time) <span class="k">AS</span> day, <span class="f">COUNT</span>(*) <span class="k">AS</span> purchases
+  <span class="k">FROM</span> web_events
+  <span class="k">WHERE</span> event_type = <span class="s">&#x27;purchase&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">date</span>(event_time)
+)
+<span class="k">SELECT</span> day, purchases,
+       <span class="f">SUM</span>(purchases) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> <span class="f">julianday</span>(day)
+                            <span class="k">RANGE</span> <span class="k">BETWEEN</span> <span class="m">6</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>) <span class="k">AS</span> purchases_last_7_days
+<span class="k">FROM</span> daily
+<span class="k">ORDER</span> <span class="k">BY</span> day;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The clickstream covers 91 days but only 86 have a purchase. The value-based <code>RANGE</code> frame looks at calendar days,
+so a missing day simply contributes nothing, exactly like a zero.</p></details><template class="sol-src">WITH daily AS (
+  SELECT date(event_time) AS day, COUNT(*) AS purchases
+  FROM web_events
+  WHERE event_type = &#x27;purchase&#x27;
+  GROUP BY date(event_time)
+)
+SELECT day, purchases,
+       SUM(purchases) OVER (ORDER BY julianday(day)
+                            RANGE BETWEEN 6 PRECEDING AND CURRENT ROW) AS purchases_last_7_days
+FROM daily
+ORDER BY day;</template></section>
+<section class="ex" id="ex-3" data-ex="08-window-functions/05-moving-averages#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>December 7-day average with a full window</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row for <strong>every calendar day in December 2025</strong> with <code>day</code>, <code>revenue</code> (excluding cancelled orders, 0 on
+days with no sales) and <code>moving_avg_7</code>: the average daily revenue over that day and the 6 calendar days before it,
+counting days without sales as 0. The window for 1 December must include 25 to 30 November. Round both to
+2 decimals and sort by day.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: December 7-day average with a full window</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Build a date spine from <code>'2025-11-25'</code> to <code>'2025-12-31'</code>, LEFT JOIN daily revenue with <code>COALESCE(..., 0)</code>, compute the
+<code>ROWS BETWEEN 6 PRECEDING AND CURRENT ROW</code> average, then keep only December in the outer query.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">days</span>(day) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-11-25&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(day, <span class="s">&#x27;+1 day&#x27;</span>) <span class="k">FROM</span> days <span class="k">WHERE</span> day &lt; <span class="s">&#x27;2025-12-31&#x27;</span>
+),
+daily <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">date</span>(o.order_date) <span class="k">AS</span> day,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-11-25&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">date</span>(o.order_date)
+),
+smoothed <span class="k">AS</span> (
+  <span class="k">SELECT</span> d.day,
+         <span class="f">COALESCE</span>(x.revenue, <span class="m">0</span>) <span class="k">AS</span> revenue,
+         <span class="f">AVG</span>(<span class="f">COALESCE</span>(x.revenue, <span class="m">0</span>)) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> d.day <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="m">6</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>) <span class="k">AS</span> moving_avg_7
+  <span class="k">FROM</span> days d
+  <span class="k">LEFT</span> <span class="k">JOIN</span> daily x <span class="k">ON</span> x.day = d.day
+)
+<span class="k">SELECT</span> day, <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue, <span class="f">ROUND</span>(moving_avg_7, <span class="m">2</span>) <span class="k">AS</span> moving_avg_7
+<span class="k">FROM</span> smoothed
+<span class="k">WHERE</span> day &gt;= <span class="s">&#x27;2025-12-01&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> day;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Starting the spine six days early gives 1 December a complete window. Filtering to December must happen after the
+window is computed, otherwise the November days would be gone before the average runs. The spine also supplies the
+one December day with no sales.</p></details><template class="sol-src">WITH RECURSIVE days(day) AS (
+  SELECT &#x27;2025-11-25&#x27;
+  UNION ALL
+  SELECT date(day, &#x27;+1 day&#x27;) FROM days WHERE day &lt; &#x27;2025-12-31&#x27;
+),
+daily AS (
+  SELECT date(o.order_date) AS day,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-11-25&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY date(o.order_date)
+),
+smoothed AS (
+  SELECT d.day,
+         COALESCE(x.revenue, 0) AS revenue,
+         AVG(COALESCE(x.revenue, 0)) OVER (ORDER BY d.day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS moving_avg_7
+  FROM days d
+  LEFT JOIN daily x ON x.day = d.day
+)
+SELECT day, ROUND(revenue, 2) AS revenue, ROUND(moving_avg_7, 2) AS moving_avg_7
+FROM smoothed
+WHERE day &gt;= &#x27;2025-12-01&#x27;
+ORDER BY day;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="08-window-functions/05-moving-averages#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>A daily table has no row for 3 March. On the 9 March row, which dates does <code>ROWS BETWEEN 6 PRECEDING AND CURRENT ROW</code> cover?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>3 to 9 March</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>2 to 9 March, skipping 3 March</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>4 to 9 March</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>An error, because a date is missing</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The frame takes the current row and the 6 rows before it: 8, 7, 6, 5, 4 and 2 March. Seven rows now span eight calendar days.</p></div></div>
+<div class="chk" data-chk="08-window-functions/05-moving-averages#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Which approach gives a correct 7-calendar-day moving average in <strong>SQL Server</strong> when some days have no sales?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>AVG(revenue) OVER (ORDER BY day RANGE BETWEEN 6 PRECEDING AND CURRENT ROW)</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>Join daily totals to a calendar table with 0 for missing days, then <code>AVG(revenue) OVER (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>AVG(revenue) OVER (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)</code> on the daily totals as they are</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span><code>AVG(revenue) OVER (PARTITION BY day)</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">SQL Server does not support offsets in RANGE frames, and the plain ROWS frame stretches across gaps. A calendar table (date spine) makes every day a row, so seven rows are seven days.</p></div></div>
+<div class="chk" data-chk="08-window-functions/05-moving-averages#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Why does the moving average query aggregate to one row per day in a CTE before applying the window?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>Window functions cannot be used on tables with more than one row per date</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>The frame counts rows, so it must slide over days; on order lines, 7 rows would be 7 order lines</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>AVG does not work on order lines</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>It is only a style preference</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">A ROWS frame has no idea what a day is. Aggregating first makes each row one day, so the frame size matches the time period you mean.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Aggregate to one row per period first, then slide the frame over those rows.</li>
+<li><code>ROWS BETWEEN n-1 PRECEDING AND CURRENT ROW</code> is an n-row average, which is n days only with no gaps.</li>
+<li>Fill gaps with a date spine and <code>COALESCE(..., 0)</code>, or use a value-based <code>RANGE</code> frame where supported.</li>
+<li>Start the data early and filter afterwards so the first periods have a full window.</li>
+</ul><div class="lesson-done" data-lesson="08-window-functions/05-moving-averages" data-review="ROWS BETWEEN 6 PRECEDING AND CURRENT ROW averages the last 7 rows, which equals the last 7 days only when every date is present; fill gaps with a date spine (or use RANGE on a day number) first."><p class="ld-review"><strong>Key idea:</strong> ROWS BETWEEN 6 PRECEDING AND CURRENT ROW averages the last 7 rows, which equals the last 7 days only when every date is present; fill gaps with a date spine (or use RANGE on a day number) first.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/08-window-functions/04-lag-lead.html"><span>Previous</span>LAG and LEAD</a><a class="pg-next" href="../../course/08-window-functions/06-distribution-functions.html"><span>Next</span>Percentiles, FIRST_VALUE and distributions</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CREATE TABLE and data types | SQL for Data Analysts</title>
+<meta name="description" content="CREATE TABLE and data types: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Analysts create tables to load a target sheet from finance, save a cleaned extract, or store a summary that a dashboard reads every morning.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/12-ddl-dml/01-create-table.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CREATE TABLE and data types | SQL for Data Analysts">
+<meta property="og:description" content="CREATE TABLE and data types: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Analysts create tables to load a target sheet from finance, save a cleaned extract, or store a summary that a dashboard reads every morning.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/12-ddl-dml/01-create-table.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/12-ddl-dml/index.html">12 Creating and changing data</a></li><li aria-current="page">CREATE TABLE and data types</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 12</span><span class="ln-title">Creating and changing data</span></summary><ol><li><a href="../../course/12-ddl-dml/01-create-table.html" aria-current="page" data-lesson="12-ddl-dml/01-create-table"><span class="ls-n">1</span><span class="ls-t">CREATE TABLE and data types</span></a></li><li><a href="../../course/12-ddl-dml/02-constraints.html" data-lesson="12-ddl-dml/02-constraints"><span class="ls-n">2</span><span class="ls-t">Constraints</span></a></li><li><a href="../../course/12-ddl-dml/03-insert-update-delete.html" data-lesson="12-ddl-dml/03-insert-update-delete"><span class="ls-n">3</span><span class="ls-t">INSERT, UPDATE, DELETE and UPSERT</span></a></li><li><a href="../../course/12-ddl-dml/04-transactions.html" data-lesson="12-ddl-dml/04-transactions"><span class="ls-n">4</span><span class="ls-t">Transactions</span></a></li><li><a href="../../course/12-ddl-dml/05-views.html" data-lesson="12-ddl-dml/05-views"><span class="ls-n">5</span><span class="ls-t">Views</span></a></li><li><a href="../../course/12-ddl-dml/06-indexes.html" data-lesson="12-ddl-dml/06-indexes"><span class="ls-n">6</span><span class="ls-t">Indexes</span></a></li><li><a href="../../course/12-ddl-dml/quiz.html" class="ls-quiz" data-quiz="12-ddl-dml"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="12-ddl-dml/01-create-table"><header class="lesson-head"><p class="kicker">Module 12 · Lesson 1 of 6 · 35 min</p><h1>CREATE TABLE and data types</h1><p class="job"><span class="job-label">On the job</span> Analysts create tables to load a target sheet from finance, save a cleaned extract, or store a summary that a dashboard reads every morning.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Write a CREATE TABLE statement with sensible column names and types</li><li>Choose the right data type for money, counts, text, dates and flags in SQLite, PostgreSQL, SQL Server and MySQL</li><li>Create a table from a query with CREATE TABLE AS</li><li>Change an existing table with ALTER TABLE and remove it with DROP TABLE</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Finance emails you a spreadsheet of 2026 revenue targets per region and asks for a weekly "actual vs target"
+report. The targets are not in the database, so you need somewhere to put them. Until now you have only read
+tables. This module is about creating tables and changing the data inside them, starting with <code>CREATE TABLE</code>.</p>
+<h2 id="why-an-analyst-creates-tables">Why an analyst creates tables</h2>
+<p>Most analysts do not design the production database, but they create tables all the time:</p>
+<ul>
+<li><strong>Lookup and target tables</strong>: targets, a mapping of old city spellings to new ones, a holiday calendar.</li>
+<li><strong>Scratch and staging tables</strong>: a cleaned copy of a messy extract that several later queries reuse.</li>
+<li><strong>Summary tables</strong>: a pre-aggregated table that a dashboard reads instead of scanning millions of rows.</li>
+</ul>
+<p>At work you usually do this in a schema set aside for analysts (often named <code>analytics</code>, <code>sandbox</code> or
+<code>scratch</code>), not in the production tables.</p>
+<h2 id="the-shape-of-create-table">The shape of CREATE TABLE</h2>
+<p>A <code>CREATE TABLE</code> statement names the table, then lists each column with a data type, separated by commas.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Create, fill and read a targets table</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Create, fill and read a targets table</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> region_targets (
+  region       <span class="k">TEXT</span>    <span class="k">NOT</span> <span class="k">NULL</span>,
+  target_year  <span class="k">INTEGER</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  target_inr   <span class="k">REAL</span>    <span class="k">NOT</span> <span class="k">NULL</span>
+);
+
+<span class="k">INSERT</span> <span class="k">INTO</span> region_targets (region, target_year, target_inr) <span class="k">VALUES</span>
+  (<span class="s">&#x27;North&#x27;</span>, <span class="m">2026</span>, <span class="m">2500000</span>),
+  (<span class="s">&#x27;South&#x27;</span>, <span class="m">2026</span>, <span class="m">4000000</span>),
+  (<span class="s">&#x27;West&#x27;</span>,  <span class="m">2026</span>, <span class="m">4200000</span>),
+  (<span class="s">&#x27;East&#x27;</span>,  <span class="m">2026</span>,  <span class="m">900000</span>);
+
+<span class="k">SELECT</span> region, target_year, target_inr
+<span class="k">FROM</span> region_targets
+<span class="k">ORDER</span> <span class="k">BY</span> target_inr <span class="k">DESC</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="16">CREATE TABLE region_targets (
+  region       TEXT    NOT NULL,
+  target_year  INTEGER NOT NULL,
+  target_inr   REAL    NOT NULL
+);
+
+INSERT INTO region_targets (region, target_year, target_inr) VALUES
+  (&#x27;North&#x27;, 2026, 2500000),
+  (&#x27;South&#x27;, 2026, 4000000),
+  (&#x27;West&#x27;,  2026, 4200000),
+  (&#x27;East&#x27;,  2026,  900000);
+
+SELECT region, target_year, target_inr
+FROM region_targets
+ORDER BY target_inr DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The result has one row per region. In this course every runnable block starts from a fresh copy of the
+database, so the table exists only while this block runs. That is why each block creates, fills and reads its
+table in one go. In a real database the table stays until someone drops it.</p>
+<p><code>NOT NULL</code> is a constraint: it rejects rows with a missing value. The next lesson covers constraints in detail.
+<code>INSERT</code> gets its own lesson too; here it only puts a few rows in so you can see the table.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Name columns for the people who read them</span></p><p>Use lowercase <code>snake_case</code>, no spaces, and put the unit in the name when it is not obvious: <code>target_inr</code>,
+<code>duration_days</code>, <code>discount_pct</code>. Avoid reserved words such as <code>order</code>, <code>date</code>, <code>user</code> and <code>group</code> as column
+names; they force you to quote the name forever.</p></aside>
+<h2 id="data-types-what-each-database-offers">Data types: what each database offers</h2>
+<p>A data type says what kind of value a column holds. It controls which values are allowed, how they sort and
+compare, which functions work on them and how much space they take. The names differ by database:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Kind of value</th>
+<th>SQLite (this course)</th>
+<th>PostgreSQL</th>
+<th>SQL Server</th>
+<th>MySQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whole numbers</td>
+<td><code>INTEGER</code></td>
+<td><code>INTEGER</code>, <code>BIGINT</code></td>
+<td><code>INT</code>, <code>BIGINT</code></td>
+<td><code>INT</code>, <code>BIGINT</code></td>
+</tr>
+<tr>
+<td>Exact decimals (money)</td>
+<td>no exact type; <code>NUMERIC</code> stores REAL or INTEGER</td>
+<td><code>NUMERIC(12,2)</code></td>
+<td><code>DECIMAL(12,2)</code></td>
+<td><code>DECIMAL(12,2)</code></td>
+</tr>
+<tr>
+<td>Approximate decimals</td>
+<td><code>REAL</code></td>
+<td><code>DOUBLE PRECISION</code>, <code>REAL</code></td>
+<td><code>FLOAT</code>, <code>REAL</code></td>
+<td><code>DOUBLE</code>, <code>FLOAT</code></td>
+</tr>
+<tr>
+<td>Text</td>
+<td><code>TEXT</code></td>
+<td><code>TEXT</code>, <code>VARCHAR(n)</code></td>
+<td><code>NVARCHAR(n)</code>, <code>VARCHAR(n)</code></td>
+<td><code>VARCHAR(n)</code>, <code>TEXT</code></td>
+</tr>
+<tr>
+<td>Date</td>
+<td><code>TEXT</code> as <code>'YYYY-MM-DD'</code></td>
+<td><code>DATE</code></td>
+<td><code>DATE</code></td>
+<td><code>DATE</code></td>
+</tr>
+<tr>
+<td>Date and time</td>
+<td><code>TEXT</code> as <code>'YYYY-MM-DD HH:MM:SS'</code></td>
+<td><code>TIMESTAMP</code>, <code>TIMESTAMPTZ</code></td>
+<td><code>DATETIME2</code>, <code>DATETIMEOFFSET</code></td>
+<td><code>DATETIME</code>, <code>TIMESTAMP</code></td>
+</tr>
+<tr>
+<td>True / false</td>
+<td><code>INTEGER</code> 0 or 1</td>
+<td><code>BOOLEAN</code></td>
+<td><code>BIT</code></td>
+<td><code>BOOLEAN</code> (stored as <code>TINYINT(1)</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>NUMERIC(12,2)</code> means up to 12 digits in total, 2 of them after the decimal point, so values up to
+9,999,999,999.99. <code>DECIMAL</code> and <code>NUMERIC</code> are synonyms in PostgreSQL, SQL Server and MySQL.</p>
+<h2 id="sqlite-is-flexible-about-types">SQLite is flexible about types</h2>
+<p>PostgreSQL, SQL Server and MySQL enforce the declared type: putting <code>'abc'</code> into an <code>INTEGER</code> column fails.
+SQLite uses <strong>type affinity</strong> instead. The declared type is a preference: SQLite converts a value when it can
+and otherwise stores it as given. It has five storage classes: <code>NULL</code>, <code>INTEGER</code>, <code>REAL</code>, <code>TEXT</code> and <code>BLOB</code>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">What SQLite actually stored</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: What SQLite actually stored</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> type_demo (
+  qty      <span class="k">INTEGER</span>,
+  price    <span class="k">REAL</span>,
+  code     <span class="k">TEXT</span>,
+  amount   <span class="k">DECIMAL</span>(<span class="m">10</span>,<span class="m">2</span>),
+  city     <span class="k">VARCHAR</span>(<span class="m">5</span>)
+);
+
+<span class="k">INSERT</span> <span class="k">INTO</span> type_demo <span class="k">VALUES</span> (<span class="s">&#x27;12&#x27;</span>, <span class="s">&#x27;3.5&#x27;</span>, <span class="m">42</span>, <span class="s">&#x27;19.90&#x27;</span>, <span class="s">&#x27;Thiruvananthapuram&#x27;</span>);
+
+<span class="k">SELECT</span> <span class="f">typeof</span>(qty)    <span class="k">AS</span> qty_type,
+       <span class="f">typeof</span>(price)  <span class="k">AS</span> price_type,
+       <span class="f">typeof</span>(code)   <span class="k">AS</span> code_type,
+       <span class="f">typeof</span>(amount) <span class="k">AS</span> amount_type,
+       amount,
+       city
+<span class="k">FROM</span> type_demo;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">CREATE TABLE type_demo (
+  qty      INTEGER,
+  price    REAL,
+  code     TEXT,
+  amount   DECIMAL(10,2),
+  city     VARCHAR(5)
+);
+
+INSERT INTO type_demo VALUES (&#x27;12&#x27;, &#x27;3.5&#x27;, 42, &#x27;19.90&#x27;, &#x27;Thiruvananthapuram&#x27;);
+
+SELECT typeof(qty)    AS qty_type,
+       typeof(price)  AS price_type,
+       typeof(code)   AS code_type,
+       typeof(amount) AS amount_type,
+       amount,
+       city
+FROM type_demo;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The text <code>'12'</code> became an integer, <code>42</code> became text, and <code>'19.90'</code> became the floating-point number <code>19.9</code>.
+<code>VARCHAR(5)</code> did not stop an 18-character city. PostgreSQL and SQL Server would reject that value, and MySQL
+rejects it in its default strict mode.</p>
+<p>SQLite does accept <code>DECIMAL(10,2)</code> as a type name, which is why scripts written for other databases often run
+here, but it does not store an exact decimal. SQLite 3.37 and later also offer <code>STRICT</code> tables, which enforce
+types the way other databases do:</p>
+<figure class="sql-run expect-error" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A STRICT table rejects the wrong type</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: A STRICT table rejects the wrong type</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> strict_demo (qty <span class="k">INTEGER</span>) STRICT;
+<span class="k">INSERT</span> <span class="k">INTO</span> strict_demo <span class="k">VALUES</span> (<span class="s">&#x27;twelve&#x27;</span>);
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">CREATE TABLE strict_demo (qty INTEGER) STRICT;
+INSERT INTO strict_demo VALUES (&#x27;twelve&#x27;);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="money-needs-an-exact-type">Money needs an exact type</h2>
+<p><code>REAL</code>, <code>FLOAT</code> and <code>DOUBLE</code> store binary approximations. Most decimal fractions, such as 0.1, cannot be stored
+exactly, so small errors appear and can break equality tests and reconciliations:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Floating-point arithmetic is approximate</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Floating-point arithmetic is approximate</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="m">0.1</span> + <span class="m">0.2</span>        <span class="k">AS</span> sum_of_floats,
+       <span class="m">0.1</span> + <span class="m">0.2</span> = <span class="m">0.3</span>  <span class="k">AS</span> equals_point_three;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT 0.1 + 0.2        AS sum_of_floats,
+       0.1 + 0.2 = 0.3  AS equals_point_three;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>equals_point_three</code> is <code>0</code> (false). In a ledger with millions of rows those tiny errors can add up to a
+visible difference against the finance system. In PostgreSQL, SQL Server and MySQL, store money as
+<code>DECIMAL(p,s)</code> / <code>NUMERIC(p,s)</code>, which store exact decimal digits. In SQLite, the usual choices are storing
+whole paise as <code>INTEGER</code> (₹199.50 becomes 19950) or accepting <code>REAL</code> and rounding when you report, which is
+what the Brightcart database does.</p>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> region_targets (
+  region       <span class="k">VARCHAR</span>(<span class="m">20</span>)   <span class="k">NOT</span> <span class="k">NULL</span>,
+  target_year  SMALLINT      <span class="k">NOT</span> <span class="k">NULL</span>,
+  target_inr   <span class="k">NUMERIC</span>(<span class="m">14</span>,<span class="m">2</span>) <span class="k">NOT</span> <span class="k">NULL</span>,
+  loaded_at    TIMESTAMPTZ   <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">DEFAULT</span> <span class="f">now</span>()
+);</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> dbo.region_targets (
+  region       <span class="f">NVARCHAR</span>(<span class="m">20</span>)  <span class="k">NOT</span> <span class="k">NULL</span>,
+  target_year  SMALLINT      <span class="k">NOT</span> <span class="k">NULL</span>,
+  target_inr   <span class="k">DECIMAL</span>(<span class="m">14</span>,<span class="m">2</span>) <span class="k">NOT</span> <span class="k">NULL</span>,
+  loaded_at    DATETIME2     <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">DEFAULT</span> <span class="f">SYSDATETIME</span>()
+);</code></pre></figure>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Storing money in FLOAT or REAL on a server database</span></p><p><code>FLOAT</code> looks like the natural type for rupees and paise, but it is approximate. Totals drift by fractions of
+a paisa and <code>WHERE amount = 199.90</code> can miss rows. Use <code>DECIMAL(p,s)</code> for currency in PostgreSQL, SQL Server
+and MySQL. Avoid SQL Server's <code>MONEY</code> type too: it has fixed 4-decimal precision and rounding surprises in
+division.</p></aside>
+<h2 id="create-a-table-from-a-query">Create a table from a query</h2>
+<p><code>CREATE TABLE ... AS SELECT</code> (often called CTAS) creates a table and fills it with the result of a query in one
+statement. Analysts use it to save an expensive result so later queries can read it quickly.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Save 2025 revenue by category as a table</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Save 2025 revenue by category as a table</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> category_revenue_2025 <span class="k">AS</span>
+<span class="k">SELECT</span> p.category,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">JOIN</span> products p    <span class="k">ON</span> p.product_id = oi.product_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> p.category;
+
+<span class="k">SELECT</span> category, revenue
+<span class="k">FROM</span> category_revenue_2025
+<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">CREATE TABLE category_revenue_2025 AS
+SELECT p.category,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue
+FROM orders o
+JOIN order_items oi ON oi.order_id = o.order_id
+JOIN products p    ON p.product_id = oi.product_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+  AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY p.category;
+
+SELECT category, revenue
+FROM category_revenue_2025
+ORDER BY revenue DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The new table has one row per category. It is a snapshot: if more 2025 orders arrive tomorrow, the table does
+not change. CTAS copies column names and data, but not primary keys, foreign keys, <code>UNIQUE</code>, <code>CHECK</code> or
+indexes, and in SQLite a calculated column may get no declared type at all. You can see what SQLite created by
+reading the stored definition:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The definition CTAS produced</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: The definition CTAS produced</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> products_copy <span class="k">AS</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> products;
+
+<span class="k">SELECT</span> sql
+<span class="k">FROM</span> sqlite_master
+<span class="k">WHERE</span> name = <span class="s">&#x27;products_copy&#x27;</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">CREATE TABLE products_copy AS
+SELECT * FROM products;
+
+SELECT sql
+FROM sqlite_master
+WHERE name = &#x27;products_copy&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>product_id</code> is now plain <code>INT</code>, no longer the <code>INTEGER PRIMARY KEY</code> of the original, and every <code>NOT NULL</code> is
+gone.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">CTAS and temporary tables in other databases</span></p><p>PostgreSQL and MySQL support <code>CREATE TABLE ... AS SELECT</code>. SQL Server uses <code>SELECT ... INTO</code> instead.
+Temporary tables, dropped automatically when your session ends, are <code>CREATE TEMP TABLE</code> in SQLite and
+PostgreSQL, <code>CREATE TEMPORARY TABLE</code> in MySQL, and a name starting with <code>#</code> in SQL Server.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> category, <span class="f">SUM</span>(revenue) <span class="k">AS</span> revenue
+<span class="k">INTO</span> #category_revenue        <span class="c">-- # = temporary table for this session</span>
+<span class="k">FROM</span> dbo.sales
+<span class="k">GROUP</span> <span class="k">BY</span> category;</code></pre></figure>
+<h2 id="change-a-table-with-alter-table">Change a table with ALTER TABLE</h2>
+<p><code>ALTER TABLE</code> changes a table that already holds data, so you do not need to drop and rebuild it.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Add, rename and drop columns</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Add, rename and drop columns</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> store_list <span class="k">AS</span>
+<span class="k">SELECT</span> store_id, store_name, city, region, opened_date
+<span class="k">FROM</span> stores;
+
+<span class="k">ALTER</span> <span class="k">TABLE</span> store_list <span class="k">ADD</span> <span class="k">COLUMN</span> sq_feet <span class="k">INTEGER</span>;
+<span class="k">ALTER</span> <span class="k">TABLE</span> store_list <span class="k">RENAME</span> <span class="k">COLUMN</span> opened_date <span class="k">TO</span> opened_on;
+<span class="k">ALTER</span> <span class="k">TABLE</span> store_list <span class="k">DROP</span> <span class="k">COLUMN</span> city;
+
+<span class="k">SELECT</span> *
+<span class="k">FROM</span> store_list
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">CREATE TABLE store_list AS
+SELECT store_id, store_name, city, region, opened_date
+FROM stores;
+
+ALTER TABLE store_list ADD COLUMN sq_feet INTEGER;
+ALTER TABLE store_list RENAME COLUMN opened_date TO opened_on;
+ALTER TABLE store_list DROP COLUMN city;
+
+SELECT *
+FROM store_list
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>A new column is <code>NULL</code> in existing rows unless you give it a <code>DEFAULT</code>. SQLite supports adding, renaming and
+dropping columns and renaming the table (<code>ALTER TABLE store_list RENAME TO store_master</code>). It cannot change a
+column's type or add a constraint to an existing column; for that you create a new table, copy the data and
+swap the names. Server databases can change a type in place:</p>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">ALTER</span> <span class="k">TABLE</span> store_list <span class="k">ALTER</span> <span class="k">COLUMN</span> sq_feet TYPE <span class="k">NUMERIC</span>(<span class="m">10</span>,<span class="m">1</span>);</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">ALTER</span> <span class="k">TABLE</span> dbo.store_list <span class="k">ADD</span> sq_feet <span class="k">INT</span>;              <span class="c">-- no COLUMN keyword</span>
+<span class="k">ALTER</span> <span class="k">TABLE</span> dbo.store_list <span class="k">ALTER</span> <span class="k">COLUMN</span> sq_feet <span class="k">DECIMAL</span>(<span class="m">10</span>,<span class="m">1</span>);
+<span class="k">EXEC</span> sp_rename <span class="s">&#x27;dbo.store_list.opened_date&#x27;</span>, <span class="s">&#x27;opened_on&#x27;</span>, <span class="s">&#x27;COLUMN&#x27;</span>;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">ALTER</span> <span class="k">TABLE</span> store_list MODIFY <span class="k">COLUMN</span> sq_feet <span class="k">DECIMAL</span>(<span class="m">10</span>,<span class="m">1</span>);</code></pre></figure>
+<h2 id="remove-a-table-with-drop-table">Remove a table with DROP TABLE</h2>
+<p><code>DROP TABLE store_list;</code> deletes the table and all its rows. There is no undo outside a transaction, so check
+the name twice. <code>DROP TABLE IF EXISTS store_list;</code> does nothing instead of failing when the table is missing,
+which makes rerunnable scripts possible. It works in SQLite, PostgreSQL, MySQL and SQL Server 2016 or later.</p>
+<aside class="callout co-warning"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Warning</span><span class="co-title">DROP is permanent</span></p><p>Never drop or alter a table you did not create unless the owner agrees. Analysts break dashboards most
+often by renaming a column that a report depends on.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="12-ddl-dml/01-create-table#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Store sales targets</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Create a table named <code>store_targets</code> with columns <code>store_id</code> (INTEGER), <code>target_month</code> (TEXT) and
+<code>target_inr</code> (REAL). Insert three rows: store 1, <code>'2026-01'</code>, 450000; store 2, <code>'2026-01'</code>, 380000;
+store 3, <code>'2026-01'</code>, 410000. Then return <code>store_id</code>, <code>target_month</code> and <code>target_inr</code> from your table.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Store sales targets</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> store_targets (
+  store_id     <span class="k">INTEGER</span>,
+  target_month <span class="k">TEXT</span>,
+  target_inr   <span class="k">REAL</span>
+);
+
+<span class="k">SELECT</span> store_id, target_month, target_inr
+<span class="k">FROM</span> store_targets;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">CREATE TABLE store_targets (
+  store_id     INTEGER,
+  target_month TEXT,
+  target_inr   REAL
+);
+
+SELECT store_id, target_month, target_inr
+FROM store_targets;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Write <code>CREATE TABLE store_targets (...)</code>, then one <code>INSERT INTO store_targets (...) VALUES (...), (...), (...);</code>,
+then a <code>SELECT</code> from the new table, all in one editor run.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">CREATE</span> <span class="k">TABLE</span> store_targets (
+  store_id     <span class="k">INTEGER</span>,
+  target_month <span class="k">TEXT</span>,
+  target_inr   <span class="k">REAL</span>
+);
+
+<span class="k">INSERT</span> <span class="k">INTO</span> store_targets (store_id, target_month, target_inr) <span class="k">VALUES</span>
+  (<span class="m">1</span>, <span class="s">&#x27;2026-01&#x27;</span>, <span class="m">450000</span>),
+  (<span class="m">2</span>, <span class="s">&#x27;2026-01&#x27;</span>, <span class="m">380000</span>),
+  (<span class="m">3</span>, <span class="s">&#x27;2026-01&#x27;</span>, <span class="m">410000</span>);
+
+<span class="k">SELECT</span> store_id, target_month, target_inr
+<span class="k">FROM</span> store_targets;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The CREATE statement defines the columns; the INSERT adds three rows in one statement; the final SELECT is the
+result the editor shows.</p></details><template class="sol-src">CREATE TABLE store_targets (
+  store_id     INTEGER,
+  target_month TEXT,
+  target_inr   REAL
+);
+
+INSERT INTO store_targets (store_id, target_month, target_inr) VALUES
+  (1, &#x27;2026-01&#x27;, 450000),
+  (2, &#x27;2026-01&#x27;, 380000),
+  (3, &#x27;2026-01&#x27;, 410000);
+
+SELECT store_id, target_month, target_inr
+FROM store_targets;</template></section>
+<section class="ex" id="ex-2" data-ex="12-ddl-dml/01-create-table#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Snapshot of department budgets</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Use <code>CREATE TABLE ... AS SELECT</code> to create a table named <code>dept_budget_2026</code> from <code>departments</code> with the columns
+<code>department_name</code> and <code>monthly_budget</code>, where <code>monthly_budget</code> is <code>annual_budget / 12</code> rounded to 2 decimals.
+Then return both columns from the new table, largest <code>monthly_budget</code> first, ties broken by <code>department_name</code>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Snapshot of department budgets</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>CREATE TABLE dept_budget_2026 AS SELECT department_name, ROUND(annual_budget / 12, 2) AS monthly_budget FROM departments;</code>
+then select from the new table with <code>ORDER BY monthly_budget DESC, department_name</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">CREATE</span> <span class="k">TABLE</span> dept_budget_2026 <span class="k">AS</span>
+<span class="k">SELECT</span> department_name,
+       <span class="f">ROUND</span>(annual_budget / <span class="m">12</span>, <span class="m">2</span>) <span class="k">AS</span> monthly_budget
+<span class="k">FROM</span> departments;
+
+<span class="k">SELECT</span> department_name, monthly_budget
+<span class="k">FROM</span> dept_budget_2026
+<span class="k">ORDER</span> <span class="k">BY</span> monthly_budget <span class="k">DESC</span>, department_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The alias in the CTAS query becomes the column name in the new table. <code>annual_budget</code> is REAL, so dividing by 12
+keeps the decimals.</p></details><template class="sol-src">CREATE TABLE dept_budget_2026 AS
+SELECT department_name,
+       ROUND(annual_budget / 12, 2) AS monthly_budget
+FROM departments;
+
+SELECT department_name, monthly_budget
+FROM dept_budget_2026
+ORDER BY monthly_budget DESC, department_name;</template></section>
+<section class="ex" id="ex-3" data-ex="12-ddl-dml/01-create-table#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Add a flagship flag</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Create a table <code>store_flags</code> from <code>stores</code> with the columns <code>store_id</code>, <code>store_name</code> and <code>region</code>. Add a column
+<code>is_flagship</code> of type INTEGER that is NOT NULL with a DEFAULT of 0. Then return <code>store_id</code>, <code>store_name</code>,
+<code>region</code> and <code>is_flagship</code> for the stores in the <strong>West</strong> region (one row per store).</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Add a flagship flag</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>ALTER TABLE store_flags ADD COLUMN is_flagship INTEGER NOT NULL DEFAULT 0;</code> fills existing rows with the default.
+SQLite only allows <code>NOT NULL</code> on a new column when it has a non-NULL default.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">CREATE</span> <span class="k">TABLE</span> store_flags <span class="k">AS</span>
+<span class="k">SELECT</span> store_id, store_name, region
+<span class="k">FROM</span> stores;
+
+<span class="k">ALTER</span> <span class="k">TABLE</span> store_flags <span class="k">ADD</span> <span class="k">COLUMN</span> is_flagship <span class="k">INTEGER</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">DEFAULT</span> <span class="m">0</span>;
+
+<span class="k">SELECT</span> store_id, store_name, region, is_flagship
+<span class="k">FROM</span> store_flags
+<span class="k">WHERE</span> region = <span class="s">&#x27;West&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Adding a column with a DEFAULT gives every existing row that value, so all three West stores show 0. Without
+the DEFAULT, a NOT NULL column could not be added to a table that already has rows.</p></details><template class="sol-src">CREATE TABLE store_flags AS
+SELECT store_id, store_name, region
+FROM stores;
+
+ALTER TABLE store_flags ADD COLUMN is_flagship INTEGER NOT NULL DEFAULT 0;
+
+SELECT store_id, store_name, region, is_flagship
+FROM store_flags
+WHERE region = &#x27;West&#x27;;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="12-ddl-dml/01-create-table#c1" data-a="2"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>You need a column for invoice amounts in PostgreSQL. Which type is the best choice?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code>REAL</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>DOUBLE PRECISION</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>NUMERIC(14,2)</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span><code>TEXT</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">NUMERIC stores exact decimal digits, so sums and comparisons of money are exact. REAL and DOUBLE PRECISION are binary approximations that drift, and TEXT cannot be summed without casting.</p></div></div>
+<div class="chk" data-chk="12-ddl-dml/01-create-table#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>You run <code>CREATE TABLE products_copy AS SELECT * FROM products;</code>. What does <code>products_copy</code> have?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>An exact copy, including the primary key and all constraints</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>The same columns and rows, but no primary key, constraints or indexes</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>Only the column definitions, with no rows</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>A live link that shows new products as they are added</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">CTAS copies the data and column names as a snapshot. Keys, constraints and indexes are not copied, and the new table does not change when <code>products</code> changes.</p></div></div>
+<div class="chk" data-chk="12-ddl-dml/01-create-table#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>In a normal (non-STRICT) SQLite table, what happens when you insert <code>'Thiruvananthapuram'</code> into a <code>VARCHAR(5)</code> column?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>An error: value too long</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>It is truncated to <code>'Thiru'</code></span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>It is stored in full, because SQLite does not enforce the length</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>It is stored as NULL</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">SQLite treats VARCHAR(5) as TEXT affinity and ignores the length. PostgreSQL and SQL Server would raise an error, so do not rely on SQLite to catch values that are too long.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>CREATE TABLE name (column type constraints, ...)</code> defines a table; name columns in <code>snake_case</code> with units.</li>
+<li>Type names differ by database; SQLite uses flexible type affinity unless the table is <code>STRICT</code>.</li>
+<li>Use exact <code>DECIMAL</code>/<code>NUMERIC</code> for money on server databases, never <code>FLOAT</code>.</li>
+<li><code>CREATE TABLE ... AS SELECT</code> saves a snapshot of a result, without keys or constraints.</li>
+<li><code>ALTER TABLE</code> adds, renames and drops columns; <code>DROP TABLE</code> is permanent.</li>
+</ul><div class="lesson-done" data-lesson="12-ddl-dml/01-create-table" data-review="CREATE TABLE defines columns and types; use exact DECIMAL types for money in server databases, and remember that CREATE TABLE AS copies data but not keys or constraints."><p class="ld-review"><strong>Key idea:</strong> CREATE TABLE defines columns and types; use exact DECIMAL types for money in server databases, and remember that CREATE TABLE AS copies data but not keys or constraints.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/11-data-modeling/05-slowly-changing-dimensions.html"><span>Previous</span>Slowly changing dimensions</a><a class="pg-next" href="../../course/12-ddl-dml/02-constraints.html"><span>Next</span>Constraints</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

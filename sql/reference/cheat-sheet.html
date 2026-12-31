@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL cheat sheet | SQL for Data Analysts</title>
+<meta name="description" content="The syntax a working analyst reaches for every day, with runnable examples on the Brightcart database and a translation table for SQLite, PostgreSQL, SQL Server and MySQL.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/reference/cheat-sheet.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SQL cheat sheet | SQL for Data Analysts">
+<meta property="og:description" content="The syntax a working analyst reaches for every day, with runnable examples on the Brightcart database and a translation table for SQLite, PostgreSQL, SQL Server and MySQL.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/reference/cheat-sheet.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../index.html">Learning path</a></li><li><a href="../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../powerbi/index.html">Power BI</a></li><li><a href="../../glossary.html">Glossary</a></li><li><a href="../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../index.html">SQL track</a><ul><li><a href="../course/index.html">Course</a></li><li><a href="../projects/index.html">Case studies</a></li><li><a href="../interview/index.html">Interview prep</a></li><li><a href="../reference/index.html" aria-current="page">Reference</a></li><li><a href="../playground.html">Playground</a></li><li><a href="../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../reference/index.html">Reference</a></li><li aria-current="page">SQL cheat sheet</li></ol></nav>
+<div class="wrap narrow"><article class="prose page-reference" data-page="reference/cheat-sheet"><header class="page-head"><h1>SQL cheat sheet</h1><p class="lede">The syntax a working analyst reaches for every day, with runnable examples on the Brightcart database and a translation table for SQLite, PostgreSQL, SQL Server and MySQL.</p><p class="db-note">Queries here run in your browser on the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Every <code>sql</code> block on this page runs in your browser on the Brightcart database (SQLite). Edit and run them freely; each run starts from a fresh copy. Where other databases write something differently, the <a href="#dialect-translation-table">dialect translation table</a> at the end has the equivalent.</p>
+<h2 id="query-order">Query order</h2>
+<p>You write the clauses in this order. The database evaluates them in a different one, which is why a <code>SELECT</code> alias cannot be used in <code>WHERE</code>, but can be used in <code>ORDER BY</code>. See <a href="../course/04-aggregation/06-order-of-execution.html">How a query is evaluated</a>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Written order</th>
+<th>Evaluated</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SELECT</code></td>
+<td>5</td>
+<td>Picks and computes output columns</td>
+</tr>
+<tr>
+<td><code>FROM</code> / <code>JOIN</code></td>
+<td>1</td>
+<td>Reads and combines tables</td>
+</tr>
+<tr>
+<td><code>WHERE</code></td>
+<td>2</td>
+<td>Keeps rows (no aggregates allowed)</td>
+</tr>
+<tr>
+<td><code>GROUP BY</code></td>
+<td>3</td>
+<td>Forms groups</td>
+</tr>
+<tr>
+<td><code>HAVING</code></td>
+<td>4</td>
+<td>Keeps groups (aggregates allowed)</td>
+</tr>
+<tr>
+<td><code>ORDER BY</code></td>
+<td>6</td>
+<td>Sorts the result</td>
+</tr>
+<tr>
+<td><code>LIMIT</code></td>
+<td>7</td>
+<td>Caps the number of rows</td>
+</tr>
+</tbody>
+</table></div>
+<p>Window functions are computed after <code>HAVING</code> and before <code>ORDER BY</code>, so you cannot filter on them in <code>WHERE</code>; wrap them in a CTE first.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">All seven clauses in one query</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: All seven clauses in one query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> region,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders_2025
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">AND</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> region
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt; <span class="m">100</span>
+<span class="k">ORDER</span> <span class="k">BY</span> orders_2025 <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT region,
+       COUNT(*) AS orders_2025
+FROM orders
+WHERE order_date &gt;= &#x27;2025-01-01&#x27; AND order_date &lt; &#x27;2026-01-01&#x27;
+  AND status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY region
+HAVING COUNT(*) &gt; 100
+ORDER BY orders_2025 DESC
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="filtering">Filtering</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compare</td>
+<td><code>=  &lt;&gt;  &lt;  &lt;=  &gt;  &gt;=</code></td>
+</tr>
+<tr>
+<td>Combine</td>
+<td><code>AND</code>, <code>OR</code>, <code>NOT</code> (use parentheses when mixing <code>AND</code> and <code>OR</code>)</td>
+</tr>
+<tr>
+<td>List</td>
+<td><code>region IN ('North', 'South')</code></td>
+</tr>
+<tr>
+<td>Inclusive range</td>
+<td><code>unit_price BETWEEN 500 AND 1000</code></td>
+</tr>
+<tr>
+<td>Half-open date range</td>
+<td><code>order_date &gt;= '2025-01-01' AND order_date &lt; '2025-02-01'</code></td>
+</tr>
+<tr>
+<td>Pattern</td>
+<td><code>email LIKE '%@gmail.com'</code> (<code>%</code> any run, <code>_</code> one character)</td>
+</tr>
+<tr>
+<td>Missing value</td>
+<td><code>email IS NULL</code>, <code>email IS NOT NULL</code> (never <code>= NULL</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Online orders in January 2025 with a discount code</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Online orders in January 2025 with a discount code</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, order_date, discount_code
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> channel = <span class="s">&#x27;Online&#x27;</span>
+  <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2025-02-01&#x27;</span>
+  <span class="k">AND</span> discount_code <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+<span class="k">ORDER</span> <span class="k">BY</span> order_date
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT order_id, order_date, discount_code
+FROM orders
+WHERE channel = &#x27;Online&#x27;
+  AND order_date &gt;= &#x27;2025-01-01&#x27; AND order_date &lt; &#x27;2025-02-01&#x27;
+  AND discount_code IS NOT NULL
+ORDER BY order_date
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-warning"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Warning</span><span class="co-title">NOT IN and NULL</span></p><p><code>x NOT IN (subquery)</code> returns no rows at all if the subquery returns a single NULL. Use <code>NOT EXISTS</code> instead.</p></aside>
+<p><code>LIKE</code> is case-insensitive for ASCII letters in SQLite and case-sensitive in PostgreSQL (which offers <code>ILIKE</code>). Lessons: <a href="../course/02-filtering/01-where.html">WHERE</a>, <a href="../course/02-filtering/05-null-logic.html">NULL logic</a>.</p>
+<h2 id="functions">Functions</h2>
+<h3 id="string">String</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 3"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>SQLite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Change case</td>
+<td><code>UPPER(s)</code>, <code>LOWER(s)</code></td>
+</tr>
+<tr>
+<td>Remove spaces</td>
+<td><code>TRIM(s)</code>, <code>LTRIM(s)</code>, <code>RTRIM(s)</code></td>
+</tr>
+<tr>
+<td>Length</td>
+<td><code>LENGTH(s)</code></td>
+</tr>
+<tr>
+<td>Part of a string</td>
+<td><code>SUBSTR(s, start, length)</code> (first character is 1)</td>
+</tr>
+<tr>
+<td>Find position</td>
+<td><code>INSTR(s, 'x')</code> (0 when not found)</td>
+</tr>
+<tr>
+<td>Replace text</td>
+<td><code>REPLACE(s, 'old', 'new')</code></td>
+</tr>
+<tr>
+<td>Join strings</td>
+<td><code>a || ' ' || b</code></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Clean names and email domains</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Clean names and email domains</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id,
+       <span class="f">UPPER</span>(<span class="f">SUBSTR</span>(first_name, <span class="m">1</span>, <span class="m">1</span>)) || <span class="s">&#x27;. &#x27;</span> || last_name <span class="k">AS</span> short_name,
+       <span class="f">SUBSTR</span>(email, <span class="f">INSTR</span>(email, <span class="s">&#x27;@&#x27;</span>) + <span class="m">1</span>) <span class="k">AS</span> email_domain
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT customer_id,
+       UPPER(SUBSTR(first_name, 1, 1)) || &#x27;. &#x27; || last_name AS short_name,
+       SUBSTR(email, INSTR(email, &#x27;@&#x27;) + 1) AS email_domain
+FROM customers
+WHERE email IS NOT NULL
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h3 id="date">Date</h3>
+<p>Dates are ISO text in SQLite. <code>order_date</code> includes a time, so use <code>date(order_date)</code> for the day.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 4"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>SQLite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Day only</td>
+<td><code>date(order_date)</code></td>
+</tr>
+<tr>
+<td>Year, month</td>
+<td><code>strftime('%Y', d)</code>, <code>strftime('%Y-%m', d)</code></td>
+</tr>
+<tr>
+<td>First of month</td>
+<td><code>date(d, 'start of month')</code></td>
+</tr>
+<tr>
+<td>Add time</td>
+<td><code>date(d, '+7 days')</code>, <code>date(d, '+1 month')</code></td>
+</tr>
+<tr>
+<td>Days between</td>
+<td><code>julianday(b) - julianday(a)</code></td>
+</tr>
+<tr>
+<td>Day of week</td>
+<td><code>strftime('%w', d)</code> (0 = Sunday)</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Days from order to shipment</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Days from order to shipment</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id,
+       <span class="f">date</span>(order_date) <span class="k">AS</span> order_day,
+       ship_date,
+       <span class="f">CAST</span>(<span class="f">julianday</span>(ship_date) - <span class="f">julianday</span>(<span class="f">date</span>(order_date)) <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> days_to_ship
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> ship_date <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT order_id,
+       date(order_date) AS order_day,
+       ship_date,
+       CAST(julianday(ship_date) - julianday(date(order_date)) AS INTEGER) AS days_to_ship
+FROM orders
+WHERE ship_date IS NOT NULL
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h3 id="numeric">Numeric</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 5"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>SQLite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Round</td>
+<td><code>ROUND(x, 2)</code></td>
+</tr>
+<tr>
+<td>Avoid integer division</td>
+<td><code>1.0 * a / b</code> or <code>CAST(a AS REAL) / b</code></td>
+</tr>
+<tr>
+<td>Remainder</td>
+<td><code>a % b</code></td>
+</tr>
+<tr>
+<td>Absolute value</td>
+<td><code>ABS(x)</code></td>
+</tr>
+<tr>
+<td>Floor, ceiling</td>
+<td><code>FLOOR(x)</code>, <code>CEIL(x)</code></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Line revenue and margin</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Line revenue and margin</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> oi.order_item_id,
+       <span class="f">ROUND</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount), <span class="m">2</span>) <span class="k">AS</span> line_revenue,
+       <span class="f">ROUND</span>(oi.quantity * (oi.unit_price * (<span class="m">1</span> - oi.discount) - p.unit_cost), <span class="m">2</span>) <span class="k">AS</span> gross_profit
+<span class="k">FROM</span> order_items <span class="k">AS</span> oi
+<span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.product_id = oi.product_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT oi.order_item_id,
+       ROUND(oi.quantity * oi.unit_price * (1 - oi.discount), 2) AS line_revenue,
+       ROUND(oi.quantity * (oi.unit_price * (1 - oi.discount) - p.unit_cost), 2) AS gross_profit
+FROM order_items AS oi
+JOIN products AS p ON p.product_id = oi.product_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h3 id="null-handling">NULL handling</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 6"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First non-NULL</td>
+<td><code>COALESCE(a, b, 'default')</code></td>
+</tr>
+<tr>
+<td>Turn a value into NULL</td>
+<td><code>NULLIF(x, 0)</code></td>
+</tr>
+<tr>
+<td>Safe division</td>
+<td><code>a / NULLIF(b, 0)</code></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Label missing brands and divide safely</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Label missing brands and divide safely</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name,
+       brand,
+       <span class="f">COALESCE</span>(brand, <span class="s">&#x27;Unbranded&#x27;</span>) <span class="k">AS</span> brand_label,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (unit_price - unit_cost) / <span class="f">NULLIF</span>(unit_price, <span class="m">0</span>), <span class="m">2</span>) <span class="k">AS</span> margin_pct
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Electronics&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> product_id;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT product_name,
+       brand,
+       COALESCE(brand, &#x27;Unbranded&#x27;) AS brand_label,
+       ROUND(100.0 * (unit_price - unit_cost) / NULLIF(unit_price, 0), 2) AS margin_pct
+FROM products
+WHERE category = &#x27;Electronics&#x27;
+ORDER BY product_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h3 id="case">CASE</h3>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Price bands</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Price bands</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name,
+       unit_price,
+       <span class="k">CASE</span>
+         <span class="k">WHEN</span> unit_price &gt;= <span class="m">20000</span> <span class="k">THEN</span> <span class="s">&#x27;Premium&#x27;</span>
+         <span class="k">WHEN</span> unit_price &gt;= <span class="m">5000</span> <span class="k">THEN</span> <span class="s">&#x27;Mid&#x27;</span>
+         <span class="k">ELSE</span> <span class="s">&#x27;Budget&#x27;</span>
+       <span class="k">END</span> <span class="k">AS</span> price_band
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT product_name,
+       unit_price,
+       CASE
+         WHEN unit_price &gt;= 20000 THEN &#x27;Premium&#x27;
+         WHEN unit_price &gt;= 5000 THEN &#x27;Mid&#x27;
+         ELSE &#x27;Budget&#x27;
+       END AS price_band
+FROM products
+ORDER BY unit_price DESC
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>CASE</code> returns the first matching branch, so order the conditions from most to least specific. Without <code>ELSE</code>, unmatched rows get NULL. Lessons: <a href="../course/03-functions/01-string-functions.html">string functions</a>, <a href="../course/03-functions/03-date-functions.html">dates</a>, <a href="../course/03-functions/05-case-expressions.html">CASE</a>.</p>
+<h2 id="aggregation">Aggregation</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 7"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Counts NULLs?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>COUNT(*)</code></td>
+<td>Yes, counts every row</td>
+</tr>
+<tr>
+<td><code>COUNT(col)</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>COUNT(DISTINCT col)</code></td>
+<td>No, counts unique values</td>
+</tr>
+<tr>
+<td><code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code></td>
+<td>No, ignore NULLs</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Revenue and order counts by year</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: Revenue and order counts by year</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) <span class="k">AS</span> order_year,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id) <span class="k">AS</span> orders,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> order_year
+<span class="k">ORDER</span> <span class="k">BY</span> order_year;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT strftime(&#x27;%Y&#x27;, o.order_date) AS order_year,
+       COUNT(DISTINCT o.order_id) AS orders,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue
+FROM orders AS o
+JOIN order_items AS oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY order_year
+ORDER BY order_year;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Conditional aggregation builds several filtered totals in one pass:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Cancellation rate by channel</span></figcaption><div class="ed "><label class="sr-only" for="ed9">SQL editor: Cancellation rate by channel</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> channel,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> status = <span class="s">&#x27;Cancelled&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> cancelled,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> status = <span class="s">&#x27;Cancelled&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) / <span class="f">COUNT</span>(*), <span class="m">2</span>) <span class="k">AS</span> cancel_pct
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> channel
+<span class="k">ORDER</span> <span class="k">BY</span> channel;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT channel,
+       COUNT(*) AS orders,
+       SUM(CASE WHEN status = &#x27;Cancelled&#x27; THEN 1 ELSE 0 END) AS cancelled,
+       ROUND(100.0 * SUM(CASE WHEN status = &#x27;Cancelled&#x27; THEN 1 ELSE 0 END) / COUNT(*), 2) AS cancel_pct
+FROM orders
+GROUP BY channel
+ORDER BY channel;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Every column in <code>SELECT</code> must be in <code>GROUP BY</code> or inside an aggregate. Filter rows with <code>WHERE</code>, groups with <code>HAVING</code>. Lessons: <a href="../course/04-aggregation/02-group-by.html">GROUP BY</a>, <a href="../course/04-aggregation/04-conditional-aggregation.html">conditional aggregation</a>.</p>
+<h2 id="joins">Joins</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 8"><table>
+<thead>
+<tr>
+<th>Join</th>
+<th>Keeps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INNER JOIN</code></td>
+<td>Only matching pairs</td>
+</tr>
+<tr>
+<td><code>LEFT JOIN</code></td>
+<td>Every left row; NULLs where the right has no match</td>
+</tr>
+<tr>
+<td><code>RIGHT JOIN</code></td>
+<td>Every right row</td>
+</tr>
+<tr>
+<td><code>FULL OUTER JOIN</code></td>
+<td>Every row from both sides</td>
+</tr>
+<tr>
+<td><code>CROSS JOIN</code></td>
+<td>Every combination</td>
+</tr>
+<tr>
+<td>Self join</td>
+<td>A table joined to itself under two aliases</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Customers who never ordered (anti join)</span></figcaption><div class="ed "><label class="sr-only" for="ed10">SQL editor: Customers who never ordered (anti join)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> c.customer_id, c.first_name, c.last_name
+<span class="k">FROM</span> customers <span class="k">AS</span> c
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.customer_id = c.customer_id
+<span class="k">WHERE</span> o.order_id <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">ORDER</span> <span class="k">BY</span> c.customer_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT c.customer_id, c.first_name, c.last_name
+FROM customers AS c
+LEFT JOIN orders AS o ON o.customer_id = c.customer_id
+WHERE o.order_id IS NULL
+ORDER BY c.customer_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Employees and their managers (self join)</span></figcaption><div class="ed "><label class="sr-only" for="ed11">SQL editor: Employees and their managers (self join)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> e.first_name || <span class="s">&#x27; &#x27;</span> || e.last_name <span class="k">AS</span> employee,
+       m.first_name || <span class="s">&#x27; &#x27;</span> || m.last_name <span class="k">AS</span> manager
+<span class="k">FROM</span> employees <span class="k">AS</span> e
+<span class="k">LEFT</span> <span class="k">JOIN</span> employees <span class="k">AS</span> m <span class="k">ON</span> m.employee_id = e.manager_id
+<span class="k">ORDER</span> <span class="k">BY</span> e.employee_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT e.first_name || &#x27; &#x27; || e.last_name AS employee,
+       m.first_name || &#x27; &#x27; || m.last_name AS manager
+FROM employees AS e
+LEFT JOIN employees AS m ON m.employee_id = e.manager_id
+ORDER BY e.employee_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Filtering the right table in WHERE</span></p><p><code>LEFT JOIN orders o ... WHERE o.status = 'Delivered'</code> drops customers with no orders, turning the join into an inner join. Put the condition in <code>ON</code> to keep them.</p></aside>
+<p>Before summing after a join, check the grain: joining <code>orders</code> to <code>order_items</code> repeats each order once per line. Lessons: <a href="../course/05-joins/02-outer-joins.html">outer joins</a>, <a href="../course/05-joins/07-join-pitfalls.html">join pitfalls</a>.</p>
+<h2 id="subqueries-and-ctes">Subqueries and CTEs</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 9"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Returns</th>
+<th>Example use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scalar subquery</td>
+<td>One value</td>
+<td>Compare to an overall average</td>
+</tr>
+<tr>
+<td><code>IN (subquery)</code></td>
+<td>A list</td>
+<td>Customers who bought a category</td>
+</tr>
+<tr>
+<td><code>EXISTS (subquery)</code></td>
+<td>True or false</td>
+<td>Semi and anti joins</td>
+</tr>
+<tr>
+<td>Derived table</td>
+<td>A table in <code>FROM</code></td>
+<td>Aggregate, then join</td>
+</tr>
+<tr>
+<td>CTE (<code>WITH</code>)</td>
+<td>A named step</td>
+<td>Multi-step logic</td>
+</tr>
+<tr>
+<td>Recursive CTE</td>
+<td>Rows built in a loop</td>
+<td>Hierarchies, date series</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Products above their category average (correlated)</span></figcaption><div class="ed "><label class="sr-only" for="ed12">SQL editor: Products above their category average (correlated)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> p.product_name, p.category, p.unit_price
+<span class="k">FROM</span> products <span class="k">AS</span> p
+<span class="k">WHERE</span> p.unit_price &gt; (<span class="k">SELECT</span> <span class="f">AVG</span>(p2.unit_price)
+                      <span class="k">FROM</span> products <span class="k">AS</span> p2
+                      <span class="k">WHERE</span> p2.category = p.category)
+<span class="k">ORDER</span> <span class="k">BY</span> p.category, p.unit_price <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT p.product_name, p.category, p.unit_price
+FROM products AS p
+WHERE p.unit_price &gt; (SELECT AVG(p2.unit_price)
+                      FROM products AS p2
+                      WHERE p2.category = p.category)
+ORDER BY p.category, p.unit_price DESC
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">CTE: aggregate first, then filter</span></figcaption><div class="ed "><label class="sr-only" for="ed13">SQL editor: CTE: aggregate first, then filter</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> customer_revenue <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.customer_id,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.customer_id
+)
+<span class="k">SELECT</span> customer_id, <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> customer_revenue
+<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed13" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">WITH customer_revenue AS (
+  SELECT o.customer_id,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.customer_id
+)
+SELECT customer_id, ROUND(revenue, 2) AS revenue
+FROM customer_revenue
+ORDER BY revenue DESC
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Recursive CTE: every month of 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed14">SQL editor: Recursive CTE: every month of 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">FROM</span> months <span class="k">WHERE</span> month_start &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+)
+<span class="k">SELECT</span> month_start <span class="k">FROM</span> months;
+</code></pre><textarea id="ed14" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">WITH RECURSIVE months(month_start) AS (
+  SELECT &#x27;2025-01-01&#x27;
+  UNION ALL
+  SELECT date(month_start, &#x27;+1 month&#x27;) FROM months WHERE month_start &lt; &#x27;2025-12-01&#x27;
+)
+SELECT month_start FROM months;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Lessons: <a href="../course/06-subqueries-ctes/03-correlated-subqueries.html">correlated subqueries</a>, <a href="../course/06-subqueries-ctes/04-ctes.html">CTEs</a>, <a href="../course/06-subqueries-ctes/05-recursive-ctes.html">recursive CTEs</a>.</p>
+<h2 id="set-operations">Set operations</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 10"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UNION</code></td>
+<td>Rows from both queries, duplicates removed</td>
+</tr>
+<tr>
+<td><code>UNION ALL</code></td>
+<td>Rows from both queries, duplicates kept (faster)</td>
+</tr>
+<tr>
+<td><code>INTERSECT</code></td>
+<td>Rows in both</td>
+</tr>
+<tr>
+<td><code>EXCEPT</code></td>
+<td>Rows in the first but not the second (Oracle: <code>MINUS</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both queries need the same number of columns with compatible types; columns match by position and take their names from the first query.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Cities with both customers and stores</span></figcaption><div class="ed "><label class="sr-only" for="ed15">SQL editor: Cities with both customers and stores</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> city <span class="k">FROM</span> customers
+<span class="k">INTERSECT</span>
+<span class="k">SELECT</span> city <span class="k">FROM</span> stores
+<span class="k">ORDER</span> <span class="k">BY</span> city;
+</code></pre><textarea id="ed15" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT city FROM customers
+INTERSECT
+SELECT city FROM stores
+ORDER BY city;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Lessons: <a href="../course/07-set-operations/01-union.html">UNION</a>, <a href="../course/07-set-operations/02-intersect-except.html">INTERSECT and EXCEPT</a>.</p>
+<h2 id="window-functions">Window functions</h2>
+<p><code>function(...) OVER (PARTITION BY ... ORDER BY ... frame)</code> computes a value per row without collapsing rows.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 11"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ROW_NUMBER()</code></td>
+<td>1, 2, 3 with no ties (top N, dedup)</td>
+</tr>
+<tr>
+<td><code>RANK()</code></td>
+<td>Ties share a rank, gaps after: 1, 2, 2, 4</td>
+</tr>
+<tr>
+<td><code>DENSE_RANK()</code></td>
+<td>Ties share a rank, no gaps: 1, 2, 2, 3</td>
+</tr>
+<tr>
+<td><code>NTILE(n)</code></td>
+<td>Bucket number 1 to n</td>
+</tr>
+<tr>
+<td><code>LAG(x, k)</code>, <code>LEAD(x, k)</code></td>
+<td>Value k rows before or after</td>
+</tr>
+<tr>
+<td><code>SUM(x) OVER (ORDER BY ...)</code></td>
+<td>Running total</td>
+</tr>
+<tr>
+<td><code>AVG(x) OVER (... ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)</code></td>
+<td>Moving average</td>
+</tr>
+<tr>
+<td><code>FIRST_VALUE(x)</code>, <code>LAST_VALUE(x)</code></td>
+<td>First or last value in the frame</td>
+</tr>
+<tr>
+<td><code>PERCENT_RANK()</code>, <code>CUME_DIST()</code></td>
+<td>Relative position, 0 to 1</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Monthly revenue with running total and month-over-month change</span></figcaption><div class="ed "><label class="sr-only" for="ed16">SQL editor: Monthly revenue with running total and month-over-month change</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date) <span class="k">AS</span> month,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span> <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> month
+)
+<span class="k">SELECT</span> month,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> month <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>), <span class="m">2</span>) <span class="k">AS</span> running_total,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (revenue - <span class="f">LAG</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> month)) / <span class="f">LAG</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> month), <span class="m">2</span>) <span class="k">AS</span> mom_pct
+<span class="k">FROM</span> monthly
+<span class="k">ORDER</span> <span class="k">BY</span> month;
+</code></pre><textarea id="ed16" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">WITH monthly AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, o.order_date) AS month,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27; AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+  GROUP BY month
+)
+SELECT month,
+       ROUND(revenue, 2) AS revenue,
+       ROUND(SUM(revenue) OVER (ORDER BY month ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW), 2) AS running_total,
+       ROUND(100.0 * (revenue - LAG(revenue) OVER (ORDER BY month)) / LAG(revenue) OVER (ORDER BY month), 2) AS mom_pct
+FROM monthly
+ORDER BY month;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Top 3 salaries per department</span></figcaption><div class="ed "><label class="sr-only" for="ed17">SQL editor: Top 3 salaries per department</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> d.department_name, e.first_name, e.last_name, e.salary,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> e.department_id <span class="k">ORDER</span> <span class="k">BY</span> e.salary <span class="k">DESC</span>, e.employee_id) <span class="k">AS</span> rn
+  <span class="k">FROM</span> employees <span class="k">AS</span> e
+  <span class="k">JOIN</span> departments <span class="k">AS</span> d <span class="k">ON</span> d.department_id = e.department_id
+  <span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+)
+<span class="k">SELECT</span> department_name, first_name, last_name, salary
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn &lt;= <span class="m">3</span>
+<span class="k">ORDER</span> <span class="k">BY</span> department_name, rn;
+</code></pre><textarea id="ed17" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">WITH ranked AS (
+  SELECT d.department_name, e.first_name, e.last_name, e.salary,
+         ROW_NUMBER() OVER (PARTITION BY e.department_id ORDER BY e.salary DESC, e.employee_id) AS rn
+  FROM employees AS e
+  JOIN departments AS d ON d.department_id = e.department_id
+  WHERE e.termination_date IS NULL
+)
+SELECT department_name, first_name, last_name, salary
+FROM ranked
+WHERE rn &lt;= 3
+ORDER BY department_name, rn;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-note"><p class="co-head"><span class="co-icon" aria-hidden="true">i</span><span class="co-kind">Note</span><span class="co-title">The default frame</span></p><p>With <code>ORDER BY</code> and no frame, the frame is <code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>, which includes tied rows. Write <code>ROWS BETWEEN ...</code> explicitly for running totals and moving averages.</p></aside>
+<p>Lessons: <a href="../course/08-window-functions/01-over-and-partition.html">OVER and PARTITION BY</a>, <a href="../course/08-window-functions/02-ranking.html">ranking</a>, <a href="../course/08-window-functions/03-running-totals-and-frames.html">frames</a>, <a href="../course/08-window-functions/04-lag-lead.html">LAG and LEAD</a>.</p>
+<h2 id="ddl-and-dml">DDL and DML</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 12"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CREATE TABLE t (...)</code></td>
+<td>Define a table, columns, types and constraints</td>
+</tr>
+<tr>
+<td><code>ALTER TABLE t ADD COLUMN c TYPE</code></td>
+<td>Add a column</td>
+</tr>
+<tr>
+<td><code>DROP TABLE t</code></td>
+<td>Delete a table and its data</td>
+</tr>
+<tr>
+<td><code>INSERT INTO t (cols) VALUES (...)</code></td>
+<td>Add rows</td>
+</tr>
+<tr>
+<td><code>UPDATE t SET c = v WHERE ...</code></td>
+<td>Change rows</td>
+</tr>
+<tr>
+<td><code>DELETE FROM t WHERE ...</code></td>
+<td>Remove rows</td>
+</tr>
+<tr>
+<td><code>INSERT ... ON CONFLICT (key) DO UPDATE SET ...</code></td>
+<td>Upsert (SQLite, PostgreSQL)</td>
+</tr>
+<tr>
+<td><code>CREATE VIEW v AS SELECT ...</code></td>
+<td>Save a query</td>
+</tr>
+<tr>
+<td><code>CREATE INDEX ix ON t (c)</code></td>
+<td>Speed up lookups on <code>c</code></td>
+</tr>
+<tr>
+<td><code>BEGIN; ... COMMIT;</code> or <code>ROLLBACK;</code></td>
+<td>Group changes into a transaction</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Create, insert, upsert and read back</span></figcaption><div class="ed "><label class="sr-only" for="ed18">SQL editor: Create, insert, upsert and read back</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> price_list (
+  product_id <span class="k">INTEGER</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  list_price <span class="k">REAL</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">CHECK</span> (list_price &gt; <span class="m">0</span>),
+  updated_on <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">DEFAULT</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+);
+
+<span class="k">INSERT</span> <span class="k">INTO</span> price_list (product_id, list_price)
+<span class="k">SELECT</span> product_id, unit_price <span class="k">FROM</span> products <span class="k">WHERE</span> product_id &lt;= <span class="m">3</span>;
+
+<span class="k">INSERT</span> <span class="k">INTO</span> price_list (product_id, list_price, updated_on)
+<span class="k">VALUES</span> (<span class="m">1</span>, <span class="m">12999</span>, <span class="s">&#x27;2025-06-01&#x27;</span>)
+<span class="k">ON</span> <span class="k">CONFLICT</span> (product_id) <span class="k">DO</span> <span class="k">UPDATE</span>
+  <span class="k">SET</span> list_price = excluded.list_price,
+      updated_on = excluded.updated_on;
+
+<span class="k">SELECT</span> * <span class="k">FROM</span> price_list <span class="k">ORDER</span> <span class="k">BY</span> product_id;
+</code></pre><textarea id="ed18" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="17">CREATE TABLE price_list (
+  product_id INTEGER PRIMARY KEY,
+  list_price REAL NOT NULL CHECK (list_price &gt; 0),
+  updated_on TEXT NOT NULL DEFAULT &#x27;2025-01-01&#x27;
+);
+
+INSERT INTO price_list (product_id, list_price)
+SELECT product_id, unit_price FROM products WHERE product_id &lt;= 3;
+
+INSERT INTO price_list (product_id, list_price, updated_on)
+VALUES (1, 12999, &#x27;2025-06-01&#x27;)
+ON CONFLICT (product_id) DO UPDATE
+  SET list_price = excluded.list_price,
+      updated_on = excluded.updated_on;
+
+SELECT * FROM price_list ORDER BY product_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Run the <code>WHERE</code> of an <code>UPDATE</code> or <code>DELETE</code> as a <code>SELECT</code> first, and wrap risky changes in a transaction. Lessons: <a href="../course/12-ddl-dml/02-constraints.html">constraints</a>, <a href="../course/12-ddl-dml/03-insert-update-delete.html">INSERT, UPDATE, DELETE and UPSERT</a>, <a href="../course/12-ddl-dml/04-transactions.html">transactions</a>.</p>
+<h2 id="performance-tips">Performance tips</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 13"><table>
+<thead>
+<tr>
+<th>Do</th>
+<th>Instead of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Select the columns you need</td>
+<td><code>SELECT *</code> in production queries</td>
+</tr>
+<tr>
+<td>Filter on the raw column: <code>order_date &gt;= '2025-01-01'</code></td>
+<td>Wrapping it: <code>strftime('%Y', order_date) = '2025'</code></td>
+</tr>
+<tr>
+<td>Filter early, in <code>WHERE</code> or inside a CTE</td>
+<td>Filtering after large joins</td>
+</tr>
+<tr>
+<td>Aggregate each table to the join grain, then join</td>
+<td>Joining detail tables and using <code>DISTINCT</code> to fix totals</td>
+</tr>
+<tr>
+<td><code>EXISTS</code> for "has at least one"</td>
+<td><code>JOIN</code> plus <code>DISTINCT</code></td>
+</tr>
+<tr>
+<td><code>UNION ALL</code> when parts cannot overlap</td>
+<td><code>UNION</code>, which sorts to remove duplicates</td>
+</tr>
+<tr>
+<td>Index columns used in joins and filters</td>
+<td>Indexing every column</td>
+</tr>
+<tr>
+<td>Read the plan with <code>EXPLAIN</code></td>
+<td>Guessing</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">See whether SQLite uses an index</span></figcaption><div class="ed "><label class="sr-only" for="ed19">SQL editor: See whether SQLite uses an index</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> order_id, order_date
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_id <span class="k">BETWEEN</span> <span class="m">100</span> <span class="k">AND</span> <span class="m">120</span>;
+</code></pre><textarea id="ed19" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">EXPLAIN QUERY PLAN
+SELECT order_id, order_date
+FROM orders
+WHERE order_id BETWEEN 100 AND 120;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>SEARCH</code> in the plan means an index or the primary key is used; <code>SCAN</code> means every row is read. Lessons: <a href="../course/13-performance/02-explain.html">EXPLAIN</a>, <a href="../course/13-performance/03-sargable-queries.html">index-friendly queries</a>.</p>
+<h2 id="analytics-patterns">Analytics patterns</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 14"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Core technique</th>
+<th>Lesson</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top N per group</td>
+<td><code>ROW_NUMBER()</code> in a CTE, filter <code>rn &lt;= N</code></td>
+<td><a href="../course/14-analytics-patterns/01-top-n-per-group.html">Top N per group</a></td>
+</tr>
+<tr>
+<td>Latest record per key</td>
+<td><code>ROW_NUMBER() ... ORDER BY date DESC</code>, keep 1</td>
+<td><a href="../course/14-analytics-patterns/04-latest-record-dedup.html">Latest record</a></td>
+</tr>
+<tr>
+<td>Gaps and islands</td>
+<td><code>date - ROW_NUMBER()</code> as a group key</td>
+<td><a href="../course/14-analytics-patterns/02-gaps-and-islands.html">Gaps and islands</a></td>
+</tr>
+<tr>
+<td>Pivot</td>
+<td><code>SUM(CASE WHEN ... THEN x END)</code> per column</td>
+<td><a href="../course/14-analytics-patterns/03-pivot-unpivot.html">Pivoting</a></td>
+</tr>
+<tr>
+<td>Share of total</td>
+<td><code>x / SUM(x) OVER ()</code></td>
+<td><a href="../course/14-analytics-patterns/05-share-and-growth.html">Share and growth</a></td>
+</tr>
+<tr>
+<td>Year-over-year</td>
+<td><code>LAG(x, 12)</code> on a complete month series, or a self join</td>
+<td><a href="../course/10-time-analysis/02-period-over-period.html">Period over period</a></td>
+</tr>
+<tr>
+<td>Cohorts</td>
+<td>First-order month per customer, then months since</td>
+<td><a href="../course/10-time-analysis/03-cohorts.html">Cohorts</a></td>
+</tr>
+<tr>
+<td>Sessions</td>
+<td>Flag gaps over 30 minutes, running sum of flags</td>
+<td><a href="../course/10-time-analysis/06-sessionization.html">Sessionization</a></td>
+</tr>
+<tr>
+<td>Median</td>
+<td><code>ROW_NUMBER()</code> and <code>COUNT(*)</code>, average the middle rows</td>
+<td><a href="../course/14-analytics-patterns/07-medians-and-percentiles.html">Medians</a></td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Login streaks (gaps and islands)</span></figcaption><div class="ed "><label class="sr-only" for="ed20">SQL editor: Login streaks (gaps and islands)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> numbered <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, login_date,
+         <span class="f">julianday</span>(login_date) - <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> login_date) <span class="k">AS</span> grp
+  <span class="k">FROM</span> app_logins
+)
+<span class="k">SELECT</span> customer_id,
+       <span class="f">MIN</span>(login_date) <span class="k">AS</span> streak_start,
+       <span class="f">MAX</span>(login_date) <span class="k">AS</span> streak_end,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> days
+<span class="k">FROM</span> numbered
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id, grp
+<span class="k">ORDER</span> <span class="k">BY</span> days <span class="k">DESC</span>, customer_id, streak_start
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed20" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14">WITH numbered AS (
+  SELECT customer_id, login_date,
+         julianday(login_date) - ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY login_date) AS grp
+  FROM app_logins
+)
+SELECT customer_id,
+       MIN(login_date) AS streak_start,
+       MAX(login_date) AS streak_end,
+       COUNT(*) AS days
+FROM numbered
+GROUP BY customer_id, grp
+ORDER BY days DESC, customer_id, streak_start
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Channel share of 2025 revenue</span></figcaption><div class="ed "><label class="sr-only" for="ed21">SQL editor: Channel share of 2025 revenue</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> o.channel,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount))
+             / <span class="f">SUM</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount))) <span class="k">OVER</span> (), <span class="m">2</span>) <span class="k">AS</span> share_pct
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> o.channel
+<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>;
+</code></pre><textarea id="ed21" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT o.channel,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue,
+       ROUND(100.0 * SUM(oi.quantity * oi.unit_price * (1 - oi.discount))
+             / SUM(SUM(oi.quantity * oi.unit_price * (1 - oi.discount))) OVER (), 2) AS share_pct
+FROM orders AS o
+JOIN order_items AS oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  AND o.order_date &gt;= &#x27;2025-01-01&#x27; AND o.order_date &lt; &#x27;2026-01-01&#x27;
+GROUP BY o.channel
+ORDER BY revenue DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Median order value</span></figcaption><div class="ed "><label class="sr-only" for="ed22">SQL editor: Median order value</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> order_values <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.order_id,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> order_value
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.order_id
+),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> order_value,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> order_value, order_id) <span class="k">AS</span> rn,
+         <span class="f">COUNT</span>(*) <span class="k">OVER</span> () <span class="k">AS</span> n
+  <span class="k">FROM</span> order_values
+)
+<span class="k">SELECT</span> <span class="f">ROUND</span>(<span class="f">AVG</span>(order_value), <span class="m">2</span>) <span class="k">AS</span> median_order_value
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn <span class="k">IN</span> ((n + <span class="m">1</span>) / <span class="m">2</span>, (n + <span class="m">2</span>) / <span class="m">2</span>);
+</code></pre><textarea id="ed22" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH order_values AS (
+  SELECT o.order_id,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS order_value
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.order_id
+),
+ranked AS (
+  SELECT order_value,
+         ROW_NUMBER() OVER (ORDER BY order_value, order_id) AS rn,
+         COUNT(*) OVER () AS n
+  FROM order_values
+)
+SELECT ROUND(AVG(order_value), 2) AS median_order_value
+FROM ranked
+WHERE rn IN ((n + 1) / 2, (n + 2) / 2);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The <code>WHERE</code> picks the middle row when <code>n</code> is odd and the two middle rows when it is even, relying on integer division.</p>
+<h2 id="dialect-translation-table">Dialect translation table</h2>
+<p>The same task in the four databases you are most likely to meet. SQLite is what this course runs; the other columns follow the current official documentation (<a href="https://www.postgresql.org/docs/current/functions.html">PostgreSQL</a>, <a href="https://learn.microsoft.com/en-us/sql/t-sql/functions/functions">SQL Server</a>, <a href="https://dev.mysql.com/doc/refman/8.4/en/functions.html">MySQL 8.4</a>, <a href="https://www.sqlite.org/lang_corefunc.html">SQLite</a>).</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 15"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>SQLite</th>
+<th>PostgreSQL</th>
+<th>SQL Server</th>
+<th>MySQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First 10 rows</td>
+<td><code>LIMIT 10</code></td>
+<td><code>LIMIT 10</code> or <code>FETCH FIRST 10 ROWS ONLY</code></td>
+<td><code>SELECT TOP (10) ...</code></td>
+<td><code>LIMIT 10</code></td>
+</tr>
+<tr>
+<td>Skip 20, take 10</td>
+<td><code>LIMIT 10 OFFSET 20</code></td>
+<td><code>LIMIT 10 OFFSET 20</code></td>
+<td><code>ORDER BY ... OFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY</code></td>
+<td><code>LIMIT 10 OFFSET 20</code> or <code>LIMIT 20, 10</code></td>
+</tr>
+<tr>
+<td>Concatenate</td>
+<td><code>a || b</code>, <code>concat(a, b)</code></td>
+<td><code>a || b</code>, <code>concat(a, b)</code></td>
+<td><code>a + b</code>, <code>CONCAT(a, b)</code>, <code>a || b</code> (2025+)</td>
+<td><code>CONCAT(a, b)</code></td>
+</tr>
+<tr>
+<td>NULL in concatenation</td>
+<td><code>||</code> gives NULL; <code>concat</code> skips NULLs</td>
+<td><code>||</code> gives NULL; <code>concat</code> skips NULLs</td>
+<td><code>CONCAT</code> treats NULL as empty; <code>||</code> gives NULL</td>
+<td><code>CONCAT</code> gives NULL; <code>CONCAT_WS</code> skips NULLs</td>
+</tr>
+<tr>
+<td>Add 7 days</td>
+<td><code>date(d, '+7 days')</code></td>
+<td><code>d + INTERVAL '7 days'</code></td>
+<td><code>DATEADD(day, 7, d)</code></td>
+<td><code>DATE_ADD(d, INTERVAL 7 DAY)</code></td>
+</tr>
+<tr>
+<td>Days between</td>
+<td><code>julianday(b) - julianday(a)</code></td>
+<td><code>b::date - a::date</code></td>
+<td><code>DATEDIFF(day, a, b)</code></td>
+<td><code>DATEDIFF(b, a)</code></td>
+</tr>
+<tr>
+<td>Current date</td>
+<td><code>date('now')</code> (UTC)</td>
+<td><code>CURRENT_DATE</code></td>
+<td><code>CAST(GETDATE() AS date)</code>, <code>CURRENT_DATE</code> (2025+)</td>
+<td><code>CURDATE()</code></td>
+</tr>
+<tr>
+<td>Truncate to month</td>
+<td><code>date(d, 'start of month')</code></td>
+<td><code>date_trunc('month', d)</code></td>
+<td><code>DATETRUNC(month, d)</code> (2022+)</td>
+<td><code>DATE_FORMAT(d, '%Y-%m-01')</code></td>
+</tr>
+<tr>
+<td>Convert type</td>
+<td><code>CAST(x AS REAL)</code></td>
+<td><code>CAST(x AS numeric)</code> or <code>x::numeric</code></td>
+<td><code>CAST(x AS decimal(12,2))</code>, <code>TRY_CAST(...)</code></td>
+<td><code>CAST(x AS DECIMAL(12,2))</code>, <code>CAST(x AS SIGNED)</code></td>
+</tr>
+<tr>
+<td>Replace NULL</td>
+<td><code>COALESCE(x, 0)</code>, <code>IFNULL(x, 0)</code></td>
+<td><code>COALESCE(x, 0)</code></td>
+<td><code>COALESCE(x, 0)</code>, <code>ISNULL(x, 0)</code></td>
+<td><code>COALESCE(x, 0)</code>, <code>IFNULL(x, 0)</code></td>
+</tr>
+<tr>
+<td>Join values in a group</td>
+<td><code>string_agg(x, ', ')</code>, <code>group_concat(x, ', ')</code></td>
+<td><code>string_agg(x, ', ' ORDER BY x)</code></td>
+<td><code>STRING_AGG(x, ', ') WITHIN GROUP (ORDER BY x)</code></td>
+<td><code>GROUP_CONCAT(x ORDER BY x SEPARATOR ', ')</code></td>
+</tr>
+<tr>
+<td>Boolean</td>
+<td>No type; <code>TRUE</code> and <code>FALSE</code> are 1 and 0</td>
+<td><code>boolean</code> (<code>true</code>, <code>false</code>)</td>
+<td><code>bit</code> (1, 0)</td>
+<td><code>BOOLEAN</code> = <code>TINYINT(1)</code></td>
+</tr>
+<tr>
+<td>Auto-increment key</td>
+<td><code>id INTEGER PRIMARY KEY</code></td>
+<td><code>id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY</code></td>
+<td><code>id int IDENTITY(1,1) PRIMARY KEY</code></td>
+<td><code>id INT AUTO_INCREMENT PRIMARY KEY</code></td>
+</tr>
+<tr>
+<td>Upsert</td>
+<td><code>INSERT ... ON CONFLICT (id) DO UPDATE SET c = excluded.c</code></td>
+<td><code>INSERT ... ON CONFLICT (id) DO UPDATE SET c = EXCLUDED.c</code></td>
+<td><code>MERGE t USING src ON ... WHEN MATCHED THEN UPDATE ... WHEN NOT MATCHED THEN INSERT ...;</code></td>
+<td><code>INSERT ... VALUES (...) AS new ON DUPLICATE KEY UPDATE c = new.c</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Notes on the table:</p>
+<ul>
+<li>SQL Server's <code>DATEDIFF</code> counts date boundaries crossed, so <code>DATEDIFF(year, '2024-12-31', '2025-01-01')</code> is 1.</li>
+<li>PostgreSQL <code>date_trunc</code> returns a timestamp; cast it with <code>::date</code> for a date. MySQL <code>DATE_FORMAT</code> returns text.</li>
+<li>MySQL's <code>CAST</code> cannot target <code>INT</code> or <code>VARCHAR</code>; use <code>SIGNED</code>, <code>UNSIGNED</code>, <code>DECIMAL</code> or <code>CHAR</code>.</li>
+<li>In MySQL, <code>||</code> means logical OR unless the <code>PIPES_AS_CONCAT</code> SQL mode is on. The <code>AS new</code> row alias needs MySQL 8.0.19 or later; the older <code>VALUES(c)</code> form is deprecated.</li>
+<li>SQLite added <code>concat</code> and <code>string_agg</code> in version 3.44. <code>CURRENT_DATE</code> also works in SQLite and returns the UTC date.</li>
+<li><code>SELECT TOP</code> and <code>OFFSET ... FETCH</code> in SQL Server need an <code>ORDER BY</code> to return a defined set of rows; <code>OFFSET</code> requires it.</li>
+</ul></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../assets/js/app.js?v=1" defer></script><script src="../assets/js/sqlcheck.js?v=1" defer></script><script src="../assets/js/sqlrunner.js?v=1" defer></script><script src="../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

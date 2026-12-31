@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorting with ORDER BY | SQL for Data Analysts</title>
+<meta name="description" content="Sorting with ORDER BY: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Stakeholders read results top to bottom, so nearly every list you send, from top products to overdue invoices, needs a deliberate sort order.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/01-select-basics/04-order-by.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sorting with ORDER BY | SQL for Data Analysts">
+<meta property="og:description" content="Sorting with ORDER BY: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Stakeholders read results top to bottom, so nearly every list you send, from top products to overdue invoices, needs a deliberate sort order.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/01-select-basics/04-order-by.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/01-select-basics/index.html">01 Querying with SELECT</a></li><li aria-current="page">Sorting with ORDER BY</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 01</span><span class="ln-title">Querying with SELECT</span></summary><ol><li><a href="../../course/01-select-basics/01-select-from.html" data-lesson="01-select-basics/01-select-from"><span class="ls-n">1</span><span class="ls-t">SELECT and FROM</span></a></li><li><a href="../../course/01-select-basics/02-expressions-and-aliases.html" data-lesson="01-select-basics/02-expressions-and-aliases"><span class="ls-n">2</span><span class="ls-t">Calculated columns and aliases</span></a></li><li><a href="../../course/01-select-basics/03-distinct.html" data-lesson="01-select-basics/03-distinct"><span class="ls-n">3</span><span class="ls-t">Unique values with DISTINCT</span></a></li><li><a href="../../course/01-select-basics/04-order-by.html" aria-current="page" data-lesson="01-select-basics/04-order-by"><span class="ls-n">4</span><span class="ls-t">Sorting with ORDER BY</span></a></li><li><a href="../../course/01-select-basics/05-limit-and-top.html" data-lesson="01-select-basics/05-limit-and-top"><span class="ls-n">5</span><span class="ls-t">LIMIT, OFFSET and TOP</span></a></li><li><a href="../../course/01-select-basics/06-style-and-comments.html" data-lesson="01-select-basics/06-style-and-comments"><span class="ls-n">6</span><span class="ls-t">Readable SQL, comments and style</span></a></li><li><a href="../../course/01-select-basics/quiz.html" class="ls-quiz" data-quiz="01-select-basics"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="01-select-basics/04-order-by"><header class="lesson-head"><p class="kicker">Module 01 · Lesson 4 of 6 · 30 min</p><h1>Sorting with ORDER BY</h1><p class="job"><span class="job-label">On the job</span> Stakeholders read results top to bottom, so nearly every list you send, from top products to overdue invoices, needs a deliberate sort order.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Sort results ascending and descending with ORDER BY</li><li>Sort by several columns and add a tie-breaker so the order is fully determined</li><li>Predict where NULLs appear in a sort in SQLite, PostgreSQL, SQL Server and MySQL</li><li>Control NULL placement with NULLS FIRST and NULLS LAST, or a portable workaround</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The pricing team asks for the product catalog, most expensive first. A table has no built-in order, and a query
+without <code>ORDER BY</code> may return rows in whatever order is fastest for the database, which can change from one run to
+the next. <code>ORDER BY</code> is the only way to guarantee the order of a result.</p>
+<h2 id="ascending-and-descending">Ascending and descending</h2>
+<p><code>ORDER BY</code> goes at the end of the query. <code>ASC</code> (ascending, smallest first) is the default; <code>DESC</code> reverses it.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Most expensive products first</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Most expensive products first</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, category, unit_price
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT product_name, category, unit_price
+FROM products
+ORDER BY unit_price DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The Nimbus Smartphone Pro at 27,209 comes first. Remove <code>DESC</code> and the cheapest products come first instead.</p>
+<p>What "smallest" means depends on the type:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Ascending order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Numbers</td>
+<td>1, 2, 10, 100</td>
+</tr>
+<tr>
+<td>Text</td>
+<td>A to Z, by character code in SQLite (see below)</td>
+</tr>
+<tr>
+<td>ISO dates as text (<code>2025-03-01</code>)</td>
+<td>Oldest to newest, because <code>YYYY-MM-DD</code> sorts like a date</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Newest customers first</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Newest customers first</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id, first_name, signup_date
+<span class="k">FROM</span> customers
+<span class="k">ORDER</span> <span class="k">BY</span> signup_date <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT customer_id, first_name, signup_date
+FROM customers
+ORDER BY signup_date DESC
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="sorting-by-several-columns">Sorting by several columns</h2>
+<p>List several columns separated by commas. The database sorts by the first; only rows that tie on it are sorted by the
+second, and so on. Each column has its own direction.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Each category, priciest product first</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Each category, priciest product first</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> category, product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> category <span class="k">ASC</span>, unit_price <span class="k">DESC</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT category, product_name, unit_price
+FROM products
+ORDER BY category ASC, unit_price DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Categories run A to Z (Books, Electronics, Fashion, Grocery, Home), and within each category prices run from high to
+low. <code>DESC</code> applies only to <code>unit_price</code>; writing <code>ASC</code> after <code>category</code> is optional but makes the intent clear.</p>
+<h2 id="ties-and-tie-breakers">Ties and tie-breakers</h2>
+<p>Two Books products, <em>Inkpot The Monsoon Letters</em> and <em>Pagewise Panchatantra Tales</em>, both cost 349. When rows tie on
+every sort column, their relative order is <strong>not defined</strong>: it may differ between databases, or between today and
+next month in the same database.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A tie at 349</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: A tie at 349</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_id, product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Books&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>, product_id;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT product_id, product_name, unit_price
+FROM products
+WHERE category = &#x27;Books&#x27;
+ORDER BY unit_price DESC, product_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Adding <code>product_id</code>, which is unique, as the last sort column makes the order fully determined. This matters when you
+take the "top 10", page through results, or compare two runs of a report.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Assuming rows come back in the order they were inserted</span></p><p>A query without <code>ORDER BY</code> often <em>seems</em> to return rows in ID order, especially on small tables. That is an
+accident of how the data is stored, not a promise. Joins, filters, indexes, parallel execution or a database upgrade
+can change it. If order matters, write <code>ORDER BY</code>, and end it with a unique column.</p></aside>
+<h2 id="sorting-by-an-alias-an-expression-or-a-hidden-column">Sorting by an alias, an expression or a hidden column</h2>
+<p>You can sort by a calculated column's alias, by an expression, or by a column that is not in the <code>SELECT</code> list:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Biggest margins first, using the alias</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Biggest margins first, using the alias</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name,
+       unit_price - unit_cost <span class="k">AS</span> margin
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> margin <span class="k">DESC</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT product_name,
+       unit_price - unit_cost AS margin
+FROM products
+ORDER BY margin DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Sorted by a column you do not show</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Sorted by a column you do not show</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> first_name, last_name
+<span class="k">FROM</span> employees
+<span class="k">ORDER</span> <span class="k">BY</span> hire_date
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT first_name, last_name
+FROM employees
+ORDER BY hire_date
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The second query lists the ten earliest hires (past or present) without showing their hire dates. One
+exception: with <code>SELECT DISTINCT</code>, PostgreSQL and SQL Server require every <code>ORDER BY</code> expression to appear in the
+select list, because a hidden column could have several values per distinct row.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Avoid ORDER BY 2</span></p><p><code>ORDER BY 2 DESC</code> sorts by the second column in the select list. It works in every major dialect and is handy while
+exploring, but it silently changes meaning when someone adds or moves a column. Use names in saved queries.</p></aside>
+<h2 id="how-text-sorts">How text sorts</h2>
+<p>SQLite compares text by character code by default (the <code>BINARY</code> collation), so all uppercase letters sort before
+lowercase ones, and a leading space sorts before any letter:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Messy city names, sorted</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Messy city names, sorted</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> city
+<span class="k">FROM</span> raw_leads
+<span class="k">ORDER</span> <span class="k">BY</span> city;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT DISTINCT city
+FROM raw_leads
+ORDER BY city;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Values with a leading space come first, <code>BENGALURU</code> sorts before <code>Bengaluru</code>, and all-lowercase names such as
+<code>ahmedabad</code> come after every name that starts with a capital. In SQLite you can sort ignoring case
+with <code>ORDER BY city COLLATE NOCASE</code>. SQL Server and MySQL usually use case-insensitive collations by default, and
+PostgreSQL's order depends on the database's locale, so the same query can sort text differently on different systems.</p>
+<p>Numbers stored as text sort as text, character by character:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Why &#x27;10&#x27; comes before &#x27;9&#x27;</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: Why &#x27;10&#x27; comes before &#x27;9&#x27;</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> column1 <span class="k">AS</span> amount_text
+<span class="k">FROM</span> (<span class="k">VALUES</span> (<span class="s">&#x27;9&#x27;</span>), (<span class="s">&#x27;10&#x27;</span>), (<span class="s">&#x27;100&#x27;</span>), (<span class="s">&#x27;25&#x27;</span>))
+<span class="k">ORDER</span> <span class="k">BY</span> amount_text;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT column1 AS amount_text
+FROM (VALUES (&#x27;9&#x27;), (&#x27;10&#x27;), (&#x27;100&#x27;), (&#x27;25&#x27;))
+ORDER BY amount_text;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The result is <code>10</code>, <code>100</code>, <code>25</code>, <code>9</code>, because <code>'1'</code> sorts before <code>'2'</code> and <code>'9'</code>. Convert to a number before sorting
+(<code>CAST(amount_text AS INTEGER)</code>), which you will learn in module 3.</p>
+<h2 id="where-do-nulls-go">Where do NULLs go?</h2>
+<p><code>performance_rating</code> is <code>NULL</code> for employees hired too recently to be rated. Sort by it and see where they land:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">NULLs in an ascending sort (SQLite)</span></figcaption><div class="ed "><label class="sr-only" for="ed9">SQL editor: NULLs in an ascending sort (SQLite)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, first_name, performance_rating
+<span class="k">FROM</span> employees
+<span class="k">ORDER</span> <span class="k">BY</span> performance_rating, employee_id
+<span class="k">LIMIT</span> <span class="m">20</span>;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT employee_id, first_name, performance_rating
+FROM employees
+ORDER BY performance_rating, employee_id
+LIMIT 20;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>In SQLite, <code>NULL</code> counts as smaller than any value, so NULLs come <strong>first</strong> in ascending order and <strong>last</strong> in
+descending order. Not every database agrees:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Database</th>
+<th><code>ASC</code> default</th>
+<th><code>DESC</code> default</th>
+<th><code>NULLS FIRST</code> / <code>NULLS LAST</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQLite</td>
+<td>NULLs first</td>
+<td>NULLs last</td>
+<td>Supported (version 3.30 and later)</td>
+</tr>
+<tr>
+<td>MySQL</td>
+<td>NULLs first</td>
+<td>NULLs last</td>
+<td>Not supported</td>
+</tr>
+<tr>
+<td>SQL Server</td>
+<td>NULLs first</td>
+<td>NULLs last</td>
+<td>Not supported</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>NULLs last</td>
+<td>NULLs first</td>
+<td>Supported</td>
+</tr>
+<tr>
+<td>Oracle</td>
+<td>NULLs last</td>
+<td>NULLs first</td>
+<td>Supported</td>
+</tr>
+<tr>
+<td>Snowflake</td>
+<td>NULLs last</td>
+<td>NULLs first</td>
+<td>Supported</td>
+</tr>
+<tr>
+<td>BigQuery</td>
+<td>NULLs first</td>
+<td>NULLs last</td>
+<td>Supported</td>
+</tr>
+</tbody>
+</table></div>
+<p>So the same "lowest rating first" query puts unrated employees at the top in SQLite and at the bottom in PostgreSQL.
+Make the choice explicit with <code>NULLS LAST</code> or <code>NULLS FIRST</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Lowest rating first, unrated at the end</span></figcaption><div class="ed "><label class="sr-only" for="ed10">SQL editor: Lowest rating first, unrated at the end</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, first_name, performance_rating
+<span class="k">FROM</span> employees
+<span class="k">ORDER</span> <span class="k">BY</span> performance_rating <span class="k">NULLS</span> LAST, employee_id
+<span class="k">LIMIT</span> <span class="m">20</span>;
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT employee_id, first_name, performance_rating
+FROM employees
+ORDER BY performance_rating NULLS LAST, employee_id
+LIMIT 20;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">NULL placement without NULLS LAST</span></p><p>SQL Server and MySQL do not support <code>NULLS FIRST</code>/<code>NULLS LAST</code>. Sort by a "is it NULL?" expression first:
+it is 0 for real values and 1 for NULLs, so NULLs go last. This also works in SQLite and PostgreSQL.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> employee_id, first_name, performance_rating
+<span class="k">FROM</span> employees
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="k">CASE</span> <span class="k">WHEN</span> performance_rating <span class="k">IS</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>,
+         performance_rating,
+         employee_id;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> employee_id, first_name, performance_rating
+<span class="k">FROM</span> employees
+<span class="k">ORDER</span> <span class="k">BY</span> performance_rating <span class="k">IS</span> <span class="k">NULL</span>, performance_rating, employee_id;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="01-select-basics/04-order-by#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Price list, highest first</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return the <code>product_name</code> and <code>unit_price</code> of every product, sorted by <code>unit_price</code> from highest to lowest. Break ties
+by <code>product_name</code> A to Z.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Price list, highest first</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price;
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT product_name, unit_price
+FROM products
+ORDER BY unit_price;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>ORDER BY unit_price DESC, product_name</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>, product_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>DESC</code> reverses the order for <code>unit_price</code> only. The product name breaks the ties at prices such as 349 and 179.</p></details><template class="sol-src">SELECT product_name, unit_price
+FROM products
+ORDER BY unit_price DESC, product_name;</template></section>
+<section class="ex" id="ex-2" data-ex="01-select-basics/04-order-by#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Salaries within each department</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return the <code>department_id</code>, <code>employee_id</code> and <code>salary</code> of every employee, sorted by <code>department_id</code> ascending, then by
+<code>salary</code> from highest to lowest, then by <code>employee_id</code> ascending.</p></div><div class="ed "><label class="sr-only" for="ed12">Your answer for: Salaries within each department</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Three sort columns, each with its own direction: <code>department_id</code>, <code>salary DESC</code>, <code>employee_id</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> department_id, employee_id, salary
+<span class="k">FROM</span> employees
+<span class="k">ORDER</span> <span class="k">BY</span> department_id, salary <span class="k">DESC</span>, employee_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The second and third columns only decide the order among rows that tie on the earlier ones. <code>employee_id</code> is unique,
+so the order is fully determined even when two people earn the same.</p></details><template class="sol-src">SELECT department_id, employee_id, salary
+FROM employees
+ORDER BY department_id, salary DESC, employee_id;</template></section>
+<section class="ex" id="ex-3" data-ex="01-select-basics/04-order-by#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Unrated employees at the bottom</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return the <code>employee_id</code>, <code>first_name</code> and <code>performance_rating</code> of every employee, sorted by <code>performance_rating</code> from
+lowest to highest with employees who have no rating (<code>NULL</code>) <strong>at the end</strong>. Break ties by <code>employee_id</code> ascending.</p></div><div class="ed "><label class="sr-only" for="ed13">Your answer for: Unrated employees at the bottom</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, first_name, performance_rating
+<span class="k">FROM</span> employees
+<span class="k">ORDER</span> <span class="k">BY</span> performance_rating, employee_id;
+</code></pre><textarea id="ed13" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT employee_id, first_name, performance_rating
+FROM employees
+ORDER BY performance_rating, employee_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>In SQLite, NULLs sort first in ascending order. Add <code>NULLS LAST</code> after the column.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> employee_id, first_name, performance_rating
+<span class="k">FROM</span> employees
+<span class="k">ORDER</span> <span class="k">BY</span> performance_rating <span class="k">NULLS</span> LAST, employee_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>NULLS LAST</code> overrides SQLite's default of putting NULLs first in ascending order. In SQL Server or MySQL you would sort
+by a <code>CASE WHEN performance_rating IS NULL THEN 1 ELSE 0 END</code> expression first.</p></details><template class="sol-src">SELECT employee_id, first_name, performance_rating
+FROM employees
+ORDER BY performance_rating NULLS LAST, employee_id;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="01-select-basics/04-order-by#c1" data-a="2"><div class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span><p>What order does this query guarantee?</p>
+<pre tabindex="0"><code>SELECT product_name, unit_price FROM products;
+</code></pre></div><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>By <code>product_id</code>, because it is the primary key</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>Alphabetical by <code>product_name</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>None: without ORDER BY the order is not defined</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>The order in which products were added</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Only <code>ORDER BY</code> guarantees an order. Any order you happen to see without it can change.</p></div></div>
+<div class="chk" data-chk="01-select-basics/04-order-by#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>In <code>ORDER BY category, unit_price DESC</code>, what does <code>DESC</code> apply to?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>Both columns</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>Only <code>unit_price</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>Only <code>category</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>Nothing, because <code>DESC</code> must come before the column list</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Each sort column has its own direction, defaulting to <code>ASC</code>. Here categories run A to Z and prices high to low within each category.</p></div></div>
+<div class="chk" data-chk="01-select-basics/04-order-by#c3" data-a="0"><div class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span><p>You run <code>SELECT employee_id, performance_rating FROM employees ORDER BY performance_rating DESC;</code> in PostgreSQL. Where
+do employees with a NULL rating appear?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>At the top</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>At the bottom</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>They are excluded</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>In random positions</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">PostgreSQL treats NULL as larger than any value, so NULLs come last in ascending order and first in descending order. SQLite does the opposite. Add <code>NULLS LAST</code> to control it.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Only <code>ORDER BY</code> guarantees row order; <code>ASC</code> is the default, <code>DESC</code> reverses.</li>
+<li>With several columns, later columns only break ties in earlier ones; finish with a unique tie-breaker.</li>
+<li>You can sort by aliases, expressions and columns you do not select.</li>
+<li>NULLs sort first ascending in SQLite, MySQL and SQL Server, last in PostgreSQL, Oracle and Snowflake; use <code>NULLS LAST</code> or a <code>CASE</code> expression to choose.</li>
+</ul><div class="lesson-done" data-lesson="01-select-basics/04-order-by" data-review="Without ORDER BY a database may return rows in any order; sort with ORDER BY col [ASC|DESC], add a unique tie-breaker, and remember NULLs sort first in SQLite but last in PostgreSQL by default."><p class="ld-review"><strong>Key idea:</strong> Without ORDER BY a database may return rows in any order; sort with ORDER BY col [ASC|DESC], add a unique tie-breaker, and remember NULLs sort first in SQLite but last in PostgreSQL by default.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/01-select-basics/03-distinct.html"><span>Previous</span>Unique values with DISTINCT</a><a class="pg-next" href="../../course/01-select-basics/05-limit-and-top.html"><span>Next</span>LIMIT, OFFSET and TOP</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NULL and three-valued logic | SQL for Data Analysts</title>
+<meta name="description" content="NULL and three-valued logic: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Missing values are everywhere in real data (no email, no discount code, no rating yet), and filters that ignore NULL silently drop rows from a report without any error.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/02-filtering/05-null-logic.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NULL and three-valued logic | SQL for Data Analysts">
+<meta property="og:description" content="NULL and three-valued logic: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Missing values are everywhere in real data (no email, no discount code, no rating yet), and filters that ignore NULL silently drop rows from a report without any error.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/02-filtering/05-null-logic.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/02-filtering/index.html">02 Filtering rows</a></li><li aria-current="page">NULL and three-valued logic</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 02</span><span class="ln-title">Filtering rows</span></summary><ol><li><a href="../../course/02-filtering/01-where.html" data-lesson="02-filtering/01-where"><span class="ls-n">1</span><span class="ls-t">Filtering with WHERE</span></a></li><li><a href="../../course/02-filtering/02-and-or-not.html" data-lesson="02-filtering/02-and-or-not"><span class="ls-n">2</span><span class="ls-t">Combining conditions with AND, OR and NOT</span></a></li><li><a href="../../course/02-filtering/03-in-and-between.html" data-lesson="02-filtering/03-in-and-between"><span class="ls-n">3</span><span class="ls-t">IN and BETWEEN</span></a></li><li><a href="../../course/02-filtering/04-like-patterns.html" data-lesson="02-filtering/04-like-patterns"><span class="ls-n">4</span><span class="ls-t">Pattern matching with LIKE</span></a></li><li><a href="../../course/02-filtering/05-null-logic.html" aria-current="page" data-lesson="02-filtering/05-null-logic"><span class="ls-n">5</span><span class="ls-t">NULL and three-valued logic</span></a></li><li><a href="../../course/02-filtering/quiz.html" class="ls-quiz" data-quiz="02-filtering"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="02-filtering/05-null-logic"><header class="lesson-head"><p class="kicker">Module 02 · Lesson 5 of 5 · 35 min</p><h1>NULL and three-valued logic</h1><p class="job"><span class="job-label">On the job</span> Missing values are everywhere in real data (no email, no discount code, no rating yet), and filters that ignore NULL silently drop rows from a report without any error.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Test for missing values with IS NULL and IS NOT NULL instead of = and &lt;&gt;</li><li>Evaluate AND, OR and NOT when one side is unknown, using three-valued logic</li><li>Write NULL-safe "not equal" filters with OR IS NULL, IS NOT (SQLite) or IS DISTINCT FROM</li><li>Predict what NULL does to arithmetic and string concatenation</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Finance asks: "How many orders did <strong>not</strong> use the DIWALI10 code?" There are 2,957 orders and 124 used DIWALI10,
+so the answer should be 2,833. Write the obvious query, <code>WHERE discount_code &lt;&gt; 'DIWALI10'</code>, and you get 374.
+Nothing errors, and the number is off by more than 2,400. The cause is NULL, and this lesson is about thinking
+clearly when values are missing.</p>
+<h2 id="what-null-means">What NULL means</h2>
+<p>NULL is a marker for "no value here": unknown, not applicable or not recorded. It is <strong>not</strong> zero, not an empty
+string and not the text <code>'NULL'</code>. In Brightcart's data:</p>
+<ul>
+<li><code>customers.email</code> is NULL when the customer did not give one.</li>
+<li><code>orders.discount_code</code> is NULL when no code was used.</li>
+<li><code>employees.termination_date</code> is NULL while the person still works here.</li>
+<li><code>employees.performance_rating</code> is NULL for people hired too recently to be rated.</li>
+</ul>
+<h2 id="is-null-and-is-not-null">IS NULL and IS NOT NULL</h2>
+<p>To find missing values, use <code>IS NULL</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Customers without an email address</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Customers without an email address</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id, first_name, phone
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT customer_id, first_name, phone
+FROM customers
+WHERE email IS NULL
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>And <code>IS NOT NULL</code> for rows that have a value:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Employees who have a performance rating</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Employees who have a performance rating</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, first_name, performance_rating
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> performance_rating <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT employee_id, first_name, performance_rating
+FROM employees
+WHERE performance_rating IS NOT NULL
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="why-null-never-matches">Why = NULL never matches</h2>
+<p><code>email = NULL</code> asks "is this email equal to an unknown value?" The honest answer is "unknown", for every row,
+including rows where email is missing. Compare the two counts:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Two ways to count missing emails</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Two ways to count missing emails</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span>
+  (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> customers <span class="k">WHERE</span> email = <span class="k">NULL</span>)  <span class="k">AS</span> using_equals,
+  (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> customers <span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NULL</span>) <span class="k">AS</span> using_is_null;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT
+  (SELECT COUNT(*) FROM customers WHERE email = NULL)  AS using_equals,
+  (SELECT COUNT(*) FROM customers WHERE email IS NULL) AS using_is_null;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>using_equals</code> is 0 and <code>using_is_null</code> is 26. SQLite accepts <code>= NULL</code> without complaint, and so do most
+databases, which is why this bug survives code review.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Writing = NULL or &lt;&gt; NULL</span></p><p><code>WHERE email = NULL</code> and <code>WHERE email &lt;&gt; NULL</code> both return zero rows, always. Use <code>IS NULL</code> and <code>IS NOT NULL</code>.
+The same applies inside <code>CASE</code> and joins: any <code>=</code> against NULL is unknown.</p></aside>
+<h2 id="three-valued-logic">Three-valued logic</h2>
+<p>Because comparisons with NULL produce <strong>unknown</strong>, SQL conditions have three possible results: true, false and
+unknown. <code>WHERE</code> keeps a row only when its condition is <strong>true</strong>; false and unknown are both dropped.</p>
+<p><code>AND</code>, <code>OR</code> and <code>NOT</code> extend to unknown in a way that makes sense if you read unknown as "could be either":</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>A AND B</th>
+<th>A OR B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>true</td>
+<td>unknown</td>
+<td>unknown</td>
+<td>true</td>
+</tr>
+<tr>
+<td>false</td>
+<td>unknown</td>
+<td>false</td>
+<td>unknown</td>
+</tr>
+<tr>
+<td>unknown</td>
+<td>unknown</td>
+<td>unknown</td>
+<td>unknown</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>false AND unknown</code> is false: whatever the unknown is, the <code>AND</code> fails.</li>
+<li><code>true OR unknown</code> is true: whatever the unknown is, the <code>OR</code> succeeds.</li>
+<li><code>NOT unknown</code> is still unknown.</li>
+</ul>
+<p>You can see this directly. SQLite shows true as 1, false as 0 and unknown as NULL:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Three-valued logic in action</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Three-valued logic in action</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span>
+  <span class="k">NULL</span> = <span class="k">NULL</span>  <span class="k">AS</span> null_equals_null,
+  <span class="m">1</span> = <span class="k">NULL</span>     <span class="k">AS</span> one_equals_null,
+  <span class="k">NULL</span> <span class="k">AND</span> <span class="m">0</span>   <span class="k">AS</span> null_and_false,
+  <span class="k">NULL</span> <span class="k">AND</span> <span class="m">1</span>   <span class="k">AS</span> null_and_true,
+  <span class="k">NULL</span> <span class="k">OR</span> <span class="m">1</span>    <span class="k">AS</span> null_or_true,
+  <span class="k">NULL</span> <span class="k">OR</span> <span class="m">0</span>    <span class="k">AS</span> null_or_false,
+  <span class="k">NOT</span> <span class="k">NULL</span>     <span class="k">AS</span> not_null;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT
+  NULL = NULL  AS null_equals_null,
+  1 = NULL     AS one_equals_null,
+  NULL AND 0   AS null_and_false,
+  NULL AND 1   AS null_and_true,
+  NULL OR 1    AS null_or_true,
+  NULL OR 0    AS null_or_false,
+  NOT NULL     AS not_null;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Even <code>NULL = NULL</code> is unknown: two missing values are not known to be equal.</p>
+<h2 id="the-trap">The &lt;&gt; trap</h2>
+<p>Back to the finance question. For an order with no code, <code>discount_code &lt;&gt; 'DIWALI10'</code> becomes
+<code>NULL &lt;&gt; 'DIWALI10'</code>, which is unknown, so the row is dropped. Only the 374 orders that used some <strong>other</strong> code
+survive.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Wrong: drops every order without a code</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Wrong: drops every order without a code</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> discount_code &lt;&gt; <span class="s">&#x27;DIWALI10&#x27;</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT COUNT(*) AS orders
+FROM orders
+WHERE discount_code &lt;&gt; &#x27;DIWALI10&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The fix is to say explicitly that a missing code also counts as "not DIWALI10":</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Right: include the NULLs explicitly</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Right: include the NULLs explicitly</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> discount_code &lt;&gt; <span class="s">&#x27;DIWALI10&#x27;</span>
+   <span class="k">OR</span> discount_code <span class="k">IS</span> <span class="k">NULL</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT COUNT(*) AS orders
+FROM orders
+WHERE discount_code &lt;&gt; &#x27;DIWALI10&#x27;
+   OR discount_code IS NULL;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>2,833, as expected. The same trap hits <code>NOT (col = x)</code>, <code>NOT IN</code> (see <a href="03-in-and-between.html">IN and BETWEEN</a>)
+and <code>NOT LIKE</code>.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Ask "what happens to the NULLs?"</span></p><p>Every time you write <code>&lt;&gt;</code>, <code>NOT</code>, <code>NOT IN</code> or <code>NOT LIKE</code> on a column that allows NULL, decide whether the
+missing rows belong in the answer. Check the schema: in Brightcart, <code>discount_code</code>, <code>email</code>, <code>brand</code>, <code>gender</code>,
+<code>store_id</code> and <code>utm_source</code> all allow NULL.</p></aside>
+<h2 id="null-safe-comparison-is-not-and-is-distinct-from">NULL-safe comparison: IS NOT and IS DISTINCT FROM</h2>
+<p>Writing <code>OR col IS NULL</code> every time is clumsy. The SQL standard has a comparison that treats NULL as an ordinary
+value: <code>IS DISTINCT FROM</code> (not equal, NULL-safe) and <code>IS NOT DISTINCT FROM</code> (equal, NULL-safe). SQLite also has
+the shorter <code>IS</code> and <code>IS NOT</code>, which do the same thing:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">SQLite: IS NOT compares NULL safely</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: SQLite: IS NOT compares NULL safely</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> discount_code <span class="k">IS</span> <span class="k">NOT</span> <span class="s">&#x27;DIWALI10&#x27;</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT COUNT(*) AS orders
+FROM orders
+WHERE discount_code IS NOT &#x27;DIWALI10&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Expression</th>
+<th><code>NULL</code> vs <code>'DIWALI10'</code></th>
+<th><code>NULL</code> vs <code>NULL</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a &lt;&gt; b</code></td>
+<td>unknown</td>
+<td>unknown</td>
+</tr>
+<tr>
+<td><code>a IS NOT b</code> / <code>a IS DISTINCT FROM b</code></td>
+<td>true</td>
+<td>false</td>
+</tr>
+<tr>
+<td><code>a = b</code></td>
+<td>unknown</td>
+<td>unknown</td>
+</tr>
+<tr>
+<td><code>a IS b</code> / <code>a IS NOT DISTINCT FROM b</code></td>
+<td>false</td>
+<td>true</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">NULL-safe comparison by database</span></p><p><code>IS DISTINCT FROM</code> works in PostgreSQL, in SQL Server 2022 and later, and in SQLite 3.39 and later.
+SQLite's <code>IS</code> / <code>IS NOT</code> work with any value, while PostgreSQL's <code>IS</code> only accepts <code>NULL</code>, <code>TRUE</code>, <code>FALSE</code> or
+<code>UNKNOWN</code> on the right. MySQL does not support <code>IS DISTINCT FROM</code>; it has the NULL-safe equality operator
+<code>&lt;=&gt;</code>, so "not equal, NULL-safe" is <code>NOT (a &lt;=&gt; b)</code>. The <code>OR col IS NULL</code> form works everywhere.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> orders <span class="k">WHERE</span> discount_code <span class="k">IS</span> <span class="k">DISTINCT</span> <span class="k">FROM</span> <span class="s">&#x27;DIWALI10&#x27;</span>;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> orders <span class="k">WHERE</span> <span class="k">NOT</span> (discount_code &lt;=&gt; <span class="s">&#x27;DIWALI10&#x27;</span>);</code></pre></figure>
+<h2 id="null-in-arithmetic-and-text">NULL in arithmetic and text</h2>
+<p>Any arithmetic with NULL gives NULL, and so does joining text with <code>||</code>. One missing piece makes the whole result
+missing:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">NULL spreads through expressions</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: NULL spreads through expressions</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span>
+  customer_id,
+  email,
+  first_name || <span class="s">&#x27; &lt;&#x27;</span> || email || <span class="s">&#x27;&gt;&#x27;</span> <span class="k">AS</span> contact_line,
+  referred_by + <span class="m">0</span> <span class="k">AS</span> referred_by_plus_zero
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> customer_id <span class="k">IN</span> (<span class="m">1</span>, <span class="m">2</span>, <span class="m">3</span>)
+<span class="k">ORDER</span> <span class="k">BY</span> customer_id;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT
+  customer_id,
+  email,
+  first_name || &#x27; &lt;&#x27; || email || &#x27;&gt;&#x27; AS contact_line,
+  referred_by + 0 AS referred_by_plus_zero
+FROM customers
+WHERE customer_id IN (1, 2, 3)
+ORDER BY customer_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Customer 2 has no email, so the whole <code>contact_line</code> is NULL, not "Aadhya &lt;&gt;". You will replace NULLs with a
+default value using <code>COALESCE</code> in <a href="../03-functions/04-null-functions.html">COALESCE, NULLIF and friends</a>.</p>
+<h2 id="empty-string-is-not-null">Empty string is not NULL</h2>
+<p>An empty string <code>''</code> is a real value of length zero, and <code>IS NULL</code> does not find it. The <code>raw_leads</code> export has
+no NULL phone numbers, but 32 phones are empty strings:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">NULL and empty strings are different</span></figcaption><div class="ed "><label class="sr-only" for="ed9">SQL editor: NULL and empty strings are different</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span>
+  <span class="f">SUM</span>(phone <span class="k">IS</span> <span class="k">NULL</span>) <span class="k">AS</span> null_phones,
+  <span class="f">SUM</span>(phone = <span class="s">&#x27;&#x27;</span>)    <span class="k">AS</span> empty_phones
+<span class="k">FROM</span> raw_leads;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT
+  SUM(phone IS NULL) AS null_phones,
+  SUM(phone = &#x27;&#x27;)    AS empty_phones
+FROM raw_leads;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>(<code>phone IS NULL</code> evaluates to 1 or 0 per row in SQLite, so <code>SUM</code> counts the true rows; you will learn this
+pattern properly in <a href="../04-aggregation/04-conditional-aggregation.html">Conditional aggregation</a>.) When you mean
+"no phone", test both: <code>WHERE phone IS NULL OR phone = ''</code>.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Oracle treats '' as NULL</span></p><p>PostgreSQL, SQL Server, MySQL and SQLite keep <code>''</code> and NULL distinct. Oracle stores an empty string as NULL, so
+<code>WHERE phone = ''</code> never matches there and <code>IS NULL</code> finds both.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="02-filtering/05-null-logic#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Employees not yet rated</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>employee_id</code>, <code>first_name</code> and <code>hire_date</code> of every employee who has <strong>no</strong> performance rating.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Employees not yet rated</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, first_name, hire_date
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> performance_rating = <span class="k">NULL</span>
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT employee_id, first_name, hire_date
+FROM employees
+WHERE performance_rating = NULL</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Missing values are found with <code>IS NULL</code>, never <code>= NULL</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> employee_id, first_name, hire_date
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> performance_rating <span class="k">IS</span> <span class="k">NULL</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>performance_rating = NULL</code> is unknown for every row, so it returns nothing. <code>IS NULL</code> is the test for missing values.</p></details><template class="sol-src">SELECT employee_id, first_name, hire_date
+FROM employees
+WHERE performance_rating IS NULL;</template></section>
+<section class="ex" id="ex-2" data-ex="02-filtering/05-null-logic#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Orders that did not use WELCOME5</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row with one column, <code>orders</code>: the number of orders that did <strong>not</strong> use the discount code
+<strong>WELCOME5</strong>. Orders with no discount code at all count as not using it.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Orders that did not use WELCOME5</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> discount_code &lt;&gt; <span class="s">&#x27;WELCOME5&#x27;</span>
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT COUNT(*) AS orders
+FROM orders
+WHERE discount_code &lt;&gt; &#x27;WELCOME5&#x27;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>discount_code &lt;&gt; 'WELCOME5'</code> drops the orders whose code is NULL. Add <code>OR discount_code IS NULL</code>, or use
+SQLite's <code>IS NOT</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> discount_code &lt;&gt; <span class="s">&#x27;WELCOME5&#x27;</span>
+   <span class="k">OR</span> discount_code <span class="k">IS</span> <span class="k">NULL</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The starter returns only orders that used some other code (366). Including the orders with no code gives 2,825,
+which is all 2,957 orders minus the 132 that used WELCOME5.</p></details><template class="sol-src">SELECT COUNT(*) AS orders
+FROM orders
+WHERE discount_code &lt;&gt; &#x27;WELCOME5&#x27;
+   OR discount_code IS NULL;</template></section>
+<section class="ex" id="ex-3" data-ex="02-filtering/05-null-logic#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Current employees who are not recorded as male</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>employee_id</code>, <code>first_name</code> and <code>last_name</code> of every <strong>current</strong> employee (no termination date) whose
+<code>gender</code> is <strong>not 'M'</strong>. Employees who did not disclose their gender (NULL) must be included.</p></div><div class="ed "><label class="sr-only" for="ed12">Your answer for: Current employees who are not recorded as male</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Two conditions joined by <code>AND</code>: <code>termination_date IS NULL</code>, and a parenthesized NULL-safe "not M" test such as
+<code>(gender &lt;&gt; 'M' OR gender IS NULL)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> employee_id, first_name, last_name
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+  <span class="k">AND</span> (gender &lt;&gt; <span class="s">&#x27;M&#x27;</span> <span class="k">OR</span> gender <span class="k">IS</span> <span class="k">NULL</span>);</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>gender &lt;&gt; 'M'</code> alone drops the employees with NULL gender. The parentheses matter: without them, <code>AND</code> would bind
+first and former employees with NULL gender would sneak in.</p></details><template class="sol-src">SELECT employee_id, first_name, last_name
+FROM employees
+WHERE termination_date IS NULL
+  AND (gender &lt;&gt; &#x27;M&#x27; OR gender IS NULL);</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="02-filtering/05-null-logic#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>What does <code>WHERE NULL = NULL</code> keep?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>Every row, because NULL equals NULL</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>No rows, because the comparison is unknown</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>Only rows that contain at least one NULL</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>It raises an error</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Comparing two unknowns cannot be proven true, so the result is unknown and <code>WHERE</code> drops every row. Use <code>IS NULL</code> to test for a missing value, or <code>IS NOT DISTINCT FROM</code> (<code>IS</code> in SQLite) to compare two values NULL-safely.</p></div></div>
+<div class="chk" data-chk="02-filtering/05-null-logic#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><code>gender</code> is 'F', 'M' or NULL. What does <code>WHERE NOT (gender = 'M')</code> return?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>Every employee who is not recorded as male, including NULL</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>Only employees with gender 'F'</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>Only employees with gender NULL</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>No rows</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">For a NULL gender, <code>gender = 'M'</code> is unknown and <code>NOT unknown</code> is still unknown, so the row is dropped. Only the 'F' rows make the condition true.</p></div></div>
+<div class="chk" data-chk="02-filtering/05-null-logic#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span><code>a</code> is 5 and <code>b</code> is NULL. Which expression evaluates to <strong>true</strong>?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span><code>a &gt; 1 AND b &gt; 1</code></span></label><label class="opt"><input type="radio" name="chk3" value="1"><span><code>a &gt; 1 OR b &gt; 1</code></span></label><label class="opt"><input type="radio" name="chk3" value="2"><span><code>NOT (b &gt; 1)</code></span></label><label class="opt"><input type="radio" name="chk3" value="3"><span><code>a + b &gt; 1</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>true OR unknown</code> is true. <code>true AND unknown</code> is unknown, <code>NOT unknown</code> is unknown, and <code>5 + NULL</code> is NULL, so <code>NULL &gt; 1</code> is unknown too.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>NULL means "no value"; it is not 0, not <code>''</code> and not equal to anything, including another NULL.</li>
+<li>Use <code>IS NULL</code> / <code>IS NOT NULL</code>; <code>= NULL</code> and <code>&lt;&gt; NULL</code> never match.</li>
+<li><code>WHERE</code> keeps only true rows. <code>&lt;&gt;</code>, <code>NOT</code>, <code>NOT IN</code> and <code>NOT LIKE</code> silently drop NULL rows.</li>
+<li>NULL-safe comparison: <code>OR col IS NULL</code> everywhere, <code>IS DISTINCT FROM</code> in PostgreSQL, SQL Server 2022+ and
+  SQLite, <code>IS NOT</code> in SQLite, <code>NOT (a &lt;=&gt; b)</code> in MySQL.</li>
+<li>Arithmetic and <code>||</code> with NULL produce NULL.</li>
+</ul><div class="lesson-done" data-lesson="02-filtering/05-null-logic" data-review="A comparison with NULL is unknown, not true or false, and WHERE keeps only true rows; test missing values with IS NULL, and remember that &amp;lt;&amp;gt; silently drops NULL rows."><p class="ld-review"><strong>Key idea:</strong> A comparison with NULL is unknown, not true or false, and WHERE keeps only true rows; test missing values with IS NULL, and remember that &lt;&gt; silently drops NULL rows.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/02-filtering/04-like-patterns.html"><span>Previous</span>Pattern matching with LIKE</a><a class="pg-next" href="../../course/02-filtering/quiz.html"><span>Next</span>Module quiz: Filtering rows</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

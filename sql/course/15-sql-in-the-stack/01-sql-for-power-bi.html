@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL for Power BI and BI tools | SQL for Data Analysts</title>
+<meta name="description" content="SQL for Power BI and BI tools: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Most analyst dashboards read from SQL; the views you write decide whether the Power BI report refreshes in two minutes or two hours, and whether its numbers match finance.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/15-sql-in-the-stack/01-sql-for-power-bi.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SQL for Power BI and BI tools | SQL for Data Analysts">
+<meta property="og:description" content="SQL for Power BI and BI tools: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Most analyst dashboards read from SQL; the views you write decide whether the Power BI report refreshes in two minutes or two hours, and whether its numbers match finance.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/15-sql-in-the-stack/01-sql-for-power-bi.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/15-sql-in-the-stack/index.html">15 SQL in the analytics stack</a></li><li aria-current="page">SQL for Power BI and BI tools</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 15</span><span class="ln-title">SQL in the analytics stack</span></summary><ol><li><a href="../../course/15-sql-in-the-stack/01-sql-for-power-bi.html" aria-current="page" data-lesson="15-sql-in-the-stack/01-sql-for-power-bi"><span class="ls-n">1</span><span class="ls-t">SQL for Power BI and BI tools</span></a></li><li><a href="../../course/15-sql-in-the-stack/02-sql-and-python.html" data-lesson="15-sql-in-the-stack/02-sql-and-python"><span class="ls-n">2</span><span class="ls-t">SQL and Python (pandas)</span></a></li><li><a href="../../course/15-sql-in-the-stack/03-documenting-and-version-control.html" data-lesson="15-sql-in-the-stack/03-documenting-and-version-control"><span class="ls-n">3</span><span class="ls-t">Documenting, testing and versioning SQL</span></a></li><li><a href="../../course/15-sql-in-the-stack/04-take-home-and-interviews.html" data-lesson="15-sql-in-the-stack/04-take-home-and-interviews"><span class="ls-n">4</span><span class="ls-t">Take-home tests and live SQL interviews</span></a></li><li><a href="../../course/15-sql-in-the-stack/quiz.html" class="ls-quiz" data-quiz="15-sql-in-the-stack"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="15-sql-in-the-stack/01-sql-for-power-bi"><header class="lesson-head"><p class="kicker">Module 15 · Lesson 1 of 4 · 40 min</p><h1>SQL for Power BI and BI tools</h1><p class="job"><span class="job-label">On the job</span> Most analyst dashboards read from SQL; the views you write decide whether the Power BI report refreshes in two minutes or two hours, and whether its numbers match finance.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Choose between Import and DirectQuery and explain what each means for the SQL the source receives</li><li>Explain query folding and keep Power Query steps foldable</li><li>Build star-schema views (facts and dimensions) that a BI model can load directly</li><li>Filter by date ranges with parameters in a way that folds into the SQL WHERE clause</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The sales director wants a Power BI report of revenue by region, category and month, refreshed every morning.
+You could import the raw <code>orders</code>, <code>order_items</code> and <code>products</code> tables and build everything in Power Query and
+DAX. Or you could give Power BI a small set of well-designed SQL views. The second option is faster to refresh,
+easier to reuse in other reports, and keeps the definition of revenue in one place. This lesson covers what BI
+tools do with your SQL and how to prepare data for them.</p>
+<h2 id="import-or-directquery">Import or DirectQuery</h2>
+<p>Power BI (and most BI tools) can connect to a database in two main ways:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Import</th>
+<th>DirectQuery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where the data lives</td>
+<td>copied into Power BI's in-memory engine at refresh</td>
+<td>stays in the database</td>
+</tr>
+<tr>
+<td>What the database sees</td>
+<td>one big query per table at each refresh</td>
+<td>a SQL query for every visual, every time a user filters</td>
+</tr>
+<tr>
+<td>Speed for users</td>
+<td>very fast</td>
+<td>as fast as the database answers</td>
+</tr>
+<tr>
+<td>Freshness</td>
+<td>as of the last scheduled refresh (8 a day on Pro, 48 on Premium capacity)</td>
+<td>live</td>
+</tr>
+<tr>
+<td>Limits</td>
+<td>model size (1 GB per semantic model on Pro)</td>
+<td>each query may return at most 1 million rows to Power BI; some DAX and Power Query features unavailable</td>
+</tr>
+</tbody>
+</table></div>
+<p>Import is the default and the right choice for most reports. DirectQuery suits very large data, or data that
+must be live; it puts the burden on the database, so the views behind it must be fast, typically backed by
+indexes, summary tables or a warehouse. <strong>Composite models</strong> mix both: big facts in DirectQuery, small dimensions
+in Import or <strong>Dual</strong> mode.</p>
+<aside class="callout co-job"><p class="co-head"><span class="co-icon" aria-hidden="true">◆</span><span class="co-kind">On the job</span><span class="co-title">SQL you write versus SQL Power BI writes</span></p><p>With Import, you control the query: usually <code>SELECT ... FROM</code> your view. With DirectQuery, Power BI generates
+SQL on the fly from each visual, wrapping your view in subqueries. A view that is slow on its own makes every
+click slow, so test DirectQuery views with realistic filters and read their plans.</p></aside>
+<h2 id="query-folding">Query folding</h2>
+<p>Power Query, the data preparation layer in Power BI and Excel, records each step you apply: filter rows, remove
+columns, group, merge. With a database source it tries to translate those steps into one SQL statement that the
+database runs. That translation is <strong>query folding</strong>. A filter on dates folds into a <code>WHERE</code>; removing columns
+folds into the <code>SELECT</code> list; a group-by folds into <code>GROUP BY</code>.</p>
+<p>When a step cannot be translated (many custom M functions, an added index column, merging with an Excel file,
+some type conversions), folding stops: that step and every step after it run inside Power BI, on all the rows the
+database sent. A table of 50 million rows then travels over the network before being filtered.</p>
+<ul>
+<li>Right-click a step and choose <strong>View Native Query</strong>: if it is available, the step folds. If greyed out, it
+  probably does not (some connectors never show it).</li>
+<li>Put foldable steps (filters, column selection) first, and non-foldable ones last.</li>
+<li>Better: do the shaping in a SQL view, so Power Query only selects from it.</li>
+</ul>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Native queries and folding</span></p><p>Pasting SQL into the connector's <strong>SQL statement</strong> box (a native query) sends it as written. Steps you add
+after it generally do not fold. In Power Query M, <code>Value.NativeQuery(source, sql, null, [EnableFolding = true])</code>
+allows later steps to fold on connectors that support it (such as SQL Server and PostgreSQL). Prefer a view in
+the database over long native queries pasted into reports: views are versioned, reusable and visible to DBAs.</p></aside>
+<h2 id="give-the-model-a-star-schema">Give the model a star schema</h2>
+<p>Power BI's engine and DAX work best with a <strong>star schema</strong>: fact tables with numeric columns and keys, joined
+to dimension tables with descriptive columns (see <a href="../11-data-modeling/03-star-schema.html">star schema</a>).
+Each table in the model should come from one view, named for the model: <code>dim_product</code>, <code>dim_customer</code>,
+<code>dim_date</code>, <code>fact_sales</code>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A product dimension view</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: A product dimension view</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">VIEW</span> dim_product <span class="k">AS</span>
+<span class="k">SELECT</span> product_id                         <span class="k">AS</span> product_key,
+       product_name                       <span class="k">AS</span> <span class="q">&quot;Product&quot;</span>,
+       category                           <span class="k">AS</span> <span class="q">&quot;Category&quot;</span>,
+       subcategory                        <span class="k">AS</span> <span class="q">&quot;Subcategory&quot;</span>,
+       <span class="f">COALESCE</span>(brand, <span class="s">&#x27;Unbranded&#x27;</span>)       <span class="k">AS</span> <span class="q">&quot;Brand&quot;</span>,
+       <span class="k">CASE</span> <span class="k">WHEN</span> is_active = <span class="m">1</span> <span class="k">THEN</span> <span class="s">&#x27;Active&#x27;</span> <span class="k">ELSE</span> <span class="s">&#x27;Discontinued&#x27;</span> <span class="k">END</span> <span class="k">AS</span> <span class="q">&quot;Status&quot;</span>
+<span class="k">FROM</span> products;
+
+<span class="k">SELECT</span> * <span class="k">FROM</span> dim_product <span class="k">LIMIT</span> <span class="m">8</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">CREATE VIEW dim_product AS
+SELECT product_id                         AS product_key,
+       product_name                       AS &quot;Product&quot;,
+       category                           AS &quot;Category&quot;,
+       subcategory                        AS &quot;Subcategory&quot;,
+       COALESCE(brand, &#x27;Unbranded&#x27;)       AS &quot;Brand&quot;,
+       CASE WHEN is_active = 1 THEN &#x27;Active&#x27; ELSE &#x27;Discontinued&#x27; END AS &quot;Status&quot;
+FROM products;
+
+SELECT * FROM dim_product LIMIT 8;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Design choices for BI-facing views:</p>
+<ul>
+<li><strong>Business-friendly names</strong> for the columns users see in the field list ("Category", not <code>cat_cd</code>). Keys
+  stay technical; you hide them in the model.</li>
+<li><strong>No NULL in dimension attributes</strong> that people slice by: <code>'Unbranded'</code> is a clearer bar label than "(Blank)".</li>
+<li><strong>Readable flags</strong>: <code>'Active'</code>/<code>'Discontinued'</code> instead of 1/0.</li>
+</ul>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A fact view at order-line grain</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: A fact view at order-line grain</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">VIEW</span> fact_sales <span class="k">AS</span>
+<span class="k">SELECT</span> oi.order_item_id,
+       oi.order_id,
+       <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y%m%d&#x27;</span>, o.order_date) <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> date_key,
+       oi.product_id                                     <span class="k">AS</span> product_key,
+       o.customer_id                                     <span class="k">AS</span> customer_key,
+       <span class="f">COALESCE</span>(o.store_id, <span class="m">0</span>)                           <span class="k">AS</span> store_key,
+       o.channel,
+       oi.quantity,
+       oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)   <span class="k">AS</span> net_revenue,
+       oi.quantity * p.unit_cost                         <span class="k">AS</span> cost
+<span class="k">FROM</span> order_items oi
+<span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+<span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>;
+
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*)                     <span class="k">AS</span> fact_rows,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> order_id)     <span class="k">AS</span> orders,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(net_revenue), <span class="m">2</span>)   <span class="k">AS</span> revenue
+<span class="k">FROM</span> fact_sales;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">CREATE VIEW fact_sales AS
+SELECT oi.order_item_id,
+       oi.order_id,
+       CAST(strftime(&#x27;%Y%m%d&#x27;, o.order_date) AS INTEGER) AS date_key,
+       oi.product_id                                     AS product_key,
+       o.customer_id                                     AS customer_key,
+       COALESCE(o.store_id, 0)                           AS store_key,
+       o.channel,
+       oi.quantity,
+       oi.quantity * oi.unit_price * (1 - oi.discount)   AS net_revenue,
+       oi.quantity * p.unit_cost                         AS cost
+FROM order_items oi
+JOIN orders o   ON o.order_id = oi.order_id
+JOIN products p ON p.product_id = oi.product_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;;
+
+SELECT COUNT(*)                     AS fact_rows,
+       COUNT(DISTINCT order_id)     AS orders,
+       ROUND(SUM(net_revenue), 2)   AS revenue
+FROM fact_sales;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The fact view has <strong>one row per order line</strong>, integer keys to every dimension, and only additive numbers
+(quantity, revenue, cost). Ratios such as margin % are computed as DAX measures from these sums, not stored per
+row, because an average of row-level percentages is wrong at any higher level. <code>COALESCE(o.store_id, 0)</code> points
+online orders to a "No store" dimension row instead of a NULL key, so relationships never lose rows.</p>
+<p>A date dimension is required for time intelligence in DAX (year-to-date, same period last year). Build it once
+in SQL with a recursive CTE, covering every day, including days with no sales:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A date dimension for the model</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: A date dimension for the model</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">VIEW</span> dim_date <span class="k">AS</span>
+<span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">days</span>(d) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2023-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(d, <span class="s">&#x27;+1 day&#x27;</span>) <span class="k">FROM</span> days <span class="k">WHERE</span> d &lt; <span class="s">&#x27;2025-12-31&#x27;</span>
+)
+<span class="k">SELECT</span> <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y%m%d&#x27;</span>, d) <span class="k">AS</span> <span class="k">INTEGER</span>)         <span class="k">AS</span> date_key,
+       d                                              <span class="k">AS</span> <span class="q">&quot;Date&quot;</span>,
+       <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, d) <span class="k">AS</span> <span class="k">INTEGER</span>)             <span class="k">AS</span> <span class="q">&quot;Year&quot;</span>,
+       <span class="s">&#x27;Q&#x27;</span> || ((<span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%m&#x27;</span>, d) <span class="k">AS</span> <span class="k">INTEGER</span>) + <span class="m">2</span>) / <span class="m">3</span>) <span class="k">AS</span> <span class="q">&quot;Quarter&quot;</span>,
+       <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, d)                           <span class="k">AS</span> <span class="q">&quot;Year Month&quot;</span>,
+       <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%m&#x27;</span>, d) <span class="k">AS</span> <span class="k">INTEGER</span>)             <span class="k">AS</span> month_number,
+       <span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">strftime</span>(<span class="s">&#x27;%w&#x27;</span>, d) <span class="k">IN</span> (<span class="s">&#x27;0&#x27;</span>, <span class="s">&#x27;6&#x27;</span>) <span class="k">THEN</span> <span class="s">&#x27;Weekend&#x27;</span> <span class="k">ELSE</span> <span class="s">&#x27;Weekday&#x27;</span> <span class="k">END</span> <span class="k">AS</span> <span class="q">&quot;Day Type&quot;</span>
+<span class="k">FROM</span> days;
+
+<span class="k">SELECT</span> <span class="q">&quot;Year&quot;</span>, <span class="f">COUNT</span>(*) <span class="k">AS</span> days, <span class="f">MIN</span>(<span class="q">&quot;Date&quot;</span>) <span class="k">AS</span> first_day, <span class="f">MAX</span>(<span class="q">&quot;Date&quot;</span>) <span class="k">AS</span> last_day
+<span class="k">FROM</span> dim_date
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="q">&quot;Year&quot;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="q">&quot;Year&quot;</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">CREATE VIEW dim_date AS
+WITH RECURSIVE days(d) AS (
+  SELECT &#x27;2023-01-01&#x27;
+  UNION ALL
+  SELECT date(d, &#x27;+1 day&#x27;) FROM days WHERE d &lt; &#x27;2025-12-31&#x27;
+)
+SELECT CAST(strftime(&#x27;%Y%m%d&#x27;, d) AS INTEGER)         AS date_key,
+       d                                              AS &quot;Date&quot;,
+       CAST(strftime(&#x27;%Y&#x27;, d) AS INTEGER)             AS &quot;Year&quot;,
+       &#x27;Q&#x27; || ((CAST(strftime(&#x27;%m&#x27;, d) AS INTEGER) + 2) / 3) AS &quot;Quarter&quot;,
+       strftime(&#x27;%Y-%m&#x27;, d)                           AS &quot;Year Month&quot;,
+       CAST(strftime(&#x27;%m&#x27;, d) AS INTEGER)             AS month_number,
+       CASE WHEN strftime(&#x27;%w&#x27;, d) IN (&#x27;0&#x27;, &#x27;6&#x27;) THEN &#x27;Weekend&#x27; ELSE &#x27;Weekday&#x27; END AS &quot;Day Type&quot;
+FROM days;
+
+SELECT &quot;Year&quot;, COUNT(*) AS days, MIN(&quot;Date&quot;) AS first_day, MAX(&quot;Date&quot;) AS last_day
+FROM dim_date
+GROUP BY &quot;Year&quot;
+ORDER BY &quot;Year&quot;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>In Power BI you then mark <code>dim_date</code> as the date table and relate <code>fact_sales.date_key</code> to <code>dim_date.date_key</code>.
+<code>month_number</code> is there so "Year Month" or a month name can be sorted correctly ("Sort by column").</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Importing raw tables and fixing everything in Power Query</span></p><p>Twenty applied steps per table, repeated in every report, are slow to refresh, break folding and drift apart
+between reports. Apply the rule "as far upstream as possible, as far downstream as necessary": cleaning,
+joins, business rules and keys belong in SQL views (or the warehouse); only report-specific presentation and
+DAX measures belong in Power BI.</p></aside>
+<h2 id="parameterized-date-filters">Parameterized date filters</h2>
+<p>Large fact tables are rarely imported whole. Power BI's <strong>incremental refresh</strong> reloads only recent partitions,
+using two date/time parameters that must be named <code>RangeStart</code> and <code>RangeEnd</code>. The filter step must fold, and must
+use <code>&gt;=</code> on one side and <code>&lt;</code> on the other so no row lands in two partitions:</p>
+<figure class="code"><figcaption><span class="lang">Power Query M</span><button type="button" class="btn-copy" aria-label="Copy Power Query M code">Copy</button></figcaption><pre tabindex="0"><code>// Power Query (M): the filter step for incremental refresh folds into the SQL WHERE clause
+let
+    Source   = Sql.Database(&quot;brightcart-sql.example.com&quot;, &quot;Brightcart&quot;),
+    Sales    = Source{[Schema = &quot;dbo&quot;, Item = &quot;fact_sales&quot;]}[Data],
+    Filtered = Table.SelectRows(Sales, each [order_datetime] &gt;= RangeStart and [order_datetime] &lt; RangeEnd)
+in
+    Filtered</code></pre></figure>
+<p>For this to work, the fact view needs a real date/time column (here <code>order_datetime</code>) alongside the integer
+<code>date_key</code>. The SQL the database receives is the same half-open range you have written all course:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">What the folded filter amounts to</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: What the folded filter amounts to</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> params <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-10-01&#x27;</span> <span class="k">AS</span> range_start,
+         <span class="s">&#x27;2025-11-01&#x27;</span> <span class="k">AS</span> range_end
+)
+<span class="k">SELECT</span> o.channel,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders o
+<span class="k">CROSS</span> <span class="k">JOIN</span> params p
+<span class="k">WHERE</span> o.order_date &gt;= p.range_start
+  <span class="k">AND</span> o.order_date &lt;  p.range_end
+<span class="k">GROUP</span> <span class="k">BY</span> o.channel
+<span class="k">ORDER</span> <span class="k">BY</span> o.channel;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">WITH params AS (
+  SELECT &#x27;2025-10-01&#x27; AS range_start,
+         &#x27;2025-11-01&#x27; AS range_end
+)
+SELECT o.channel,
+       COUNT(*) AS orders
+FROM orders o
+CROSS JOIN params p
+WHERE o.order_date &gt;= p.range_start
+  AND o.order_date &lt;  p.range_end
+GROUP BY o.channel
+ORDER BY o.channel;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Date parameters in the database</span></p><p>The same pattern appears in stored procedures and parameterized views: <code>WHERE order_date &gt;= @start AND
+order_date &lt; @end</code> in SQL Server, <code>$1</code>/<code>$2</code> placeholders in PostgreSQL client code, and named parameters in
+most BI tools (Tableau, Looker, Metabase). Keep the column bare so the filter can use an index or partition.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">OR</span> <span class="k">ALTER</span> <span class="k">FUNCTION</span> dbo.fn_sales_between (@start DATETIME2, @<span class="k">end</span> DATETIME2)
+<span class="k">RETURNS</span> <span class="k">TABLE</span> <span class="k">AS</span> RETURN
+  <span class="k">SELECT</span> * <span class="k">FROM</span> dbo.fact_sales
+  <span class="k">WHERE</span> order_datetime &gt;= @start <span class="k">AND</span> order_datetime &lt; @<span class="k">end</span>;   <span class="c">-- an inline table-valued function</span></code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="15-sql-in-the-stack/01-sql-for-power-bi#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>A customer dimension view</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Create a view <code>dim_customer</code> with <code>customer_key</code> (the customer id), <code>"Customer"</code> (first name, a space, last
+name), <code>"Segment"</code>, <code>"City"</code> and <code>"State"</code>, where a NULL state becomes <code>'Outside India'</code>. Then return, from the
+view, <code>"State"</code> and the number of customers as <code>customers</code> for the 5 states with the most customers, ties broken
+by state name.</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: A customer dimension view</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>first_name || ' ' || last_name</code> builds the name and <code>COALESCE(state, 'Outside India')</code> fills the state. Group the
+view by <code>"State"</code>, order by <code>customers DESC, "State"</code>, <code>LIMIT 5</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">CREATE</span> <span class="k">VIEW</span> dim_customer <span class="k">AS</span>
+<span class="k">SELECT</span> customer_id                          <span class="k">AS</span> customer_key,
+       first_name || <span class="s">&#x27; &#x27;</span> || last_name       <span class="k">AS</span> <span class="q">&quot;Customer&quot;</span>,
+       segment                              <span class="k">AS</span> <span class="q">&quot;Segment&quot;</span>,
+       city                                 <span class="k">AS</span> <span class="q">&quot;City&quot;</span>,
+       <span class="f">COALESCE</span>(state, <span class="s">&#x27;Outside India&#x27;</span>)     <span class="k">AS</span> <span class="q">&quot;State&quot;</span>
+<span class="k">FROM</span> customers;
+
+<span class="k">SELECT</span> <span class="q">&quot;State&quot;</span>, <span class="f">COUNT</span>(*) <span class="k">AS</span> customers
+<span class="k">FROM</span> dim_customer
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="q">&quot;State&quot;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> customers <span class="k">DESC</span>, <span class="q">&quot;State&quot;</span>
+<span class="k">LIMIT</span> <span class="m">5</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The view replaces NULL states with a label users understand, so the slicer shows "Outside India" instead of
+"(Blank)". Double quotes allow spaces and capitals in column names that appear in the report's field list.</p></details><template class="sol-src">CREATE VIEW dim_customer AS
+SELECT customer_id                          AS customer_key,
+       first_name || &#x27; &#x27; || last_name       AS &quot;Customer&quot;,
+       segment                              AS &quot;Segment&quot;,
+       city                                 AS &quot;City&quot;,
+       COALESCE(state, &#x27;Outside India&#x27;)     AS &quot;State&quot;
+FROM customers;
+
+SELECT &quot;State&quot;, COUNT(*) AS customers
+FROM dim_customer
+GROUP BY &quot;State&quot;
+ORDER BY customers DESC, &quot;State&quot;
+LIMIT 5;</template></section>
+<section class="ex" id="ex-2" data-ex="15-sql-in-the-stack/01-sql-for-power-bi#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Monthly revenue from the fact view</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Create the view <code>fact_sales</code> (one row per non-cancelled order line with <code>date_key</code> as an integer <code>YYYYMMDD</code>,
+<code>product_key</code> and <code>net_revenue</code>), then use it to return monthly revenue for <strong>2025</strong>: <code>year_month</code> as <code>'YYYY-MM'</code>
+and <code>revenue</code> rounded to 2 decimals, one row per month, ordered by <code>year_month</code>.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: Monthly revenue from the fact view</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>CAST(strftime('%Y%m%d', o.order_date) AS INTEGER)</code> builds the key. To get the month back from the key, use
+<code>date_key / 100</code> (integer division gives <code>YYYYMM</code>) or <code>substr(CAST(date_key AS TEXT), 1, 4) || '-' || substr(CAST(date_key AS TEXT), 5, 2)</code>.
+Filter with <code>date_key &gt;= 20250101 AND date_key &lt; 20260101</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">CREATE</span> <span class="k">VIEW</span> fact_sales <span class="k">AS</span>
+<span class="k">SELECT</span> oi.order_item_id,
+       <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y%m%d&#x27;</span>, o.order_date) <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> date_key,
+       oi.product_id                                     <span class="k">AS</span> product_key,
+       oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)   <span class="k">AS</span> net_revenue
+<span class="k">FROM</span> order_items oi
+<span class="k">JOIN</span> orders o <span class="k">ON</span> o.order_id = oi.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>;
+
+<span class="k">SELECT</span> <span class="f">substr</span>(<span class="f">CAST</span>(date_key <span class="k">AS</span> <span class="k">TEXT</span>), <span class="m">1</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(<span class="f">CAST</span>(date_key <span class="k">AS</span> <span class="k">TEXT</span>), <span class="m">5</span>, <span class="m">2</span>) <span class="k">AS</span> year_month,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(net_revenue), <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> fact_sales
+<span class="k">WHERE</span> date_key &gt;= <span class="m">20250101</span> <span class="k">AND</span> date_key &lt; <span class="m">20260101</span>
+<span class="k">GROUP</span> <span class="k">BY</span> year_month
+<span class="k">ORDER</span> <span class="k">BY</span> year_month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Integer date keys compare and range-filter like dates. In the Power BI model the month would come from
+<code>dim_date</code>; here you derive it from the key to check the view's totals against the source.</p></details><template class="sol-src">CREATE VIEW fact_sales AS
+SELECT oi.order_item_id,
+       CAST(strftime(&#x27;%Y%m%d&#x27;, o.order_date) AS INTEGER) AS date_key,
+       oi.product_id                                     AS product_key,
+       oi.quantity * oi.unit_price * (1 - oi.discount)   AS net_revenue
+FROM order_items oi
+JOIN orders o ON o.order_id = oi.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;;
+
+SELECT substr(CAST(date_key AS TEXT), 1, 4) || &#x27;-&#x27; || substr(CAST(date_key AS TEXT), 5, 2) AS year_month,
+       ROUND(SUM(net_revenue), 2) AS revenue
+FROM fact_sales
+WHERE date_key &gt;= 20250101 AND date_key &lt; 20260101
+GROUP BY year_month
+ORDER BY year_month;</template></section>
+<section class="ex" id="ex-3" data-ex="15-sql-in-the-stack/01-sql-for-power-bi#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>A date dimension for Q1 2025</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Using a recursive CTE, generate every day from <code>'2025-01-01'</code> to <code>'2025-03-31'</code> and return <code>date_key</code> (integer
+<code>YYYYMMDD</code>), <code>full_date</code> and <code>day_type</code> (<code>'Weekend'</code> for Saturday and Sunday, otherwise <code>'Weekday'</code>) for the
+<strong>weekend days only</strong>, ordered by <code>full_date</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: A date dimension for Q1 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Start the recursion at <code>'2025-01-01'</code>, add a day with <code>date(d, '+1 day')</code> while <code>d &lt; '2025-03-31'</code>.
+<code>strftime('%w', d)</code> returns <code>'0'</code> for Sunday and <code>'6'</code> for Saturday.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">days</span>(d) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(d, <span class="s">&#x27;+1 day&#x27;</span>) <span class="k">FROM</span> days <span class="k">WHERE</span> d &lt; <span class="s">&#x27;2025-03-31&#x27;</span>
+),
+dim <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y%m%d&#x27;</span>, d) <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> date_key,
+         d                                      <span class="k">AS</span> full_date,
+         <span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">strftime</span>(<span class="s">&#x27;%w&#x27;</span>, d) <span class="k">IN</span> (<span class="s">&#x27;0&#x27;</span>, <span class="s">&#x27;6&#x27;</span>) <span class="k">THEN</span> <span class="s">&#x27;Weekend&#x27;</span> <span class="k">ELSE</span> <span class="s">&#x27;Weekday&#x27;</span> <span class="k">END</span> <span class="k">AS</span> day_type
+  <span class="k">FROM</span> days
+)
+<span class="k">SELECT</span> date_key, full_date, day_type
+<span class="k">FROM</span> dim
+<span class="k">WHERE</span> day_type = <span class="s">&#x27;Weekend&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> full_date;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>A date dimension lists every day whether or not anything happened, which DAX time intelligence requires. The
+first quarter of 2025 has 26 weekend days.</p></details><template class="sol-src">WITH RECURSIVE days(d) AS (
+  SELECT &#x27;2025-01-01&#x27;
+  UNION ALL
+  SELECT date(d, &#x27;+1 day&#x27;) FROM days WHERE d &lt; &#x27;2025-03-31&#x27;
+),
+dim AS (
+  SELECT CAST(strftime(&#x27;%Y%m%d&#x27;, d) AS INTEGER) AS date_key,
+         d                                      AS full_date,
+         CASE WHEN strftime(&#x27;%w&#x27;, d) IN (&#x27;0&#x27;, &#x27;6&#x27;) THEN &#x27;Weekend&#x27; ELSE &#x27;Weekday&#x27; END AS day_type
+  FROM days
+)
+SELECT date_key, full_date, day_type
+FROM dim
+WHERE day_type = &#x27;Weekend&#x27;
+ORDER BY full_date;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="15-sql-in-the-stack/01-sql-for-power-bi#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>A report must show orders placed in the last few minutes, on a 400-million-row table. Which storage mode fits?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>Import with a daily refresh</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>DirectQuery, with the source tuned (indexes or aggregations) for the queries visuals send</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>Import, refreshing every minute</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>Exporting the table to Excel</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Live data needs DirectQuery. Import refreshes on a schedule with daily limits. The cost is that every visual interaction queries the database, so the views must be fast.</p></div></div>
+<div class="chk" data-chk="15-sql-in-the-stack/01-sql-for-power-bi#c2" data-a="1"><div class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><p>In Power Query you filter a SQL Server table to 2025, then add a custom column with a complex M function, then
+filter to the South region. What happens with query folding?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>Every step folds, because the source is SQL Server</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>The 2025 filter folds; folding stops at the custom column, so the region filter runs inside Power BI</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>Nothing folds once a custom column exists anywhere in the query</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>Only the last step folds</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Folding proceeds step by step until a step cannot be translated. Moving the region filter before the custom column, or doing both in a SQL view, lets the database do the filtering.</p></div></div>
+<div class="chk" data-chk="15-sql-in-the-stack/01-sql-for-power-bi#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Where should a "margin %" calculation live for a Power BI report built on <code>fact_sales</code>?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>As a per-row column in the fact view, averaged in visuals</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>As a DAX measure computed from SUM of revenue and SUM of cost</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>In a separate table imported from Excel</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>In the date dimension</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Ratios are not additive: averaging row-level percentages gives wrong totals. Store additive columns in the fact and compute the ratio from sums at whatever level the visual shows.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Import copies data at refresh; DirectQuery sends SQL for every visual, so its views must be fast.</li>
+<li>Keep Power Query steps foldable, filter first, and check with View Native Query.</li>
+<li>Feed the model a star schema of views: integer keys, friendly names, no NULL keys, additive facts, a full date dimension.</li>
+<li>Date-range parameters (<code>RangeStart</code>/<code>RangeEnd</code>) must fold into a half-open <code>&gt;=</code> / <code>&lt;</code> filter on a bare column.</li>
+</ul><div class="lesson-done" data-lesson="15-sql-in-the-stack/01-sql-for-power-bi" data-review="Do heavy shaping in SQL views upstream, give the BI tool a clean star schema, and keep Power Query steps foldable so filters run in the database."><p class="ld-review"><strong>Key idea:</strong> Do heavy shaping in SQL views upstream, give the BI tool a clean star schema, and keep Power Query steps foldable so filters run in the database.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/14-analytics-patterns/07-medians-and-percentiles.html"><span>Previous</span>Medians and percentiles without built-ins</a><a class="pg-next" href="../../course/15-sql-in-the-stack/02-sql-and-python.html"><span>Next</span>SQL and Python (pandas)</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

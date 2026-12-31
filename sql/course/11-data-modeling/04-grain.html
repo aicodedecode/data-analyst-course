@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grain, and why it matters | SQL for Data Analysts</title>
+<meta name="description" content="Grain, and why it matters: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Most wrong numbers in reports come from mixing tables at different levels of detail, so stating and checking the grain of every table you use is a habit that protects your credibility">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/11-data-modeling/04-grain.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Grain, and why it matters | SQL for Data Analysts">
+<meta property="og:description" content="Grain, and why it matters: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Most wrong numbers in reports come from mixing tables at different levels of detail, so stating and checking the grain of every table you use is a habit that protects your credibility">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/11-data-modeling/04-grain.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/11-data-modeling/index.html">11 Data modeling</a></li><li aria-current="page">Grain, and why it matters</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 11</span><span class="ln-title">Data modeling</span></summary><ol><li><a href="../../course/11-data-modeling/01-normalization.html" data-lesson="11-data-modeling/01-normalization"><span class="ls-n">1</span><span class="ls-t">Normalization (1NF to 3NF)</span></a></li><li><a href="../../course/11-data-modeling/02-keys-and-relationships.html" data-lesson="11-data-modeling/02-keys-and-relationships"><span class="ls-n">2</span><span class="ls-t">Keys, relationships and ER diagrams</span></a></li><li><a href="../../course/11-data-modeling/03-star-schema.html" data-lesson="11-data-modeling/03-star-schema"><span class="ls-n">3</span><span class="ls-t">Star schema, facts and dimensions</span></a></li><li><a href="../../course/11-data-modeling/04-grain.html" aria-current="page" data-lesson="11-data-modeling/04-grain"><span class="ls-n">4</span><span class="ls-t">Grain, and why it matters</span></a></li><li><a href="../../course/11-data-modeling/05-slowly-changing-dimensions.html" data-lesson="11-data-modeling/05-slowly-changing-dimensions"><span class="ls-n">5</span><span class="ls-t">Slowly changing dimensions</span></a></li><li><a href="../../course/11-data-modeling/quiz.html" class="ls-quiz" data-quiz="11-data-modeling"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="11-data-modeling/04-grain"><header class="lesson-head"><p class="kicker">Module 11 · Lesson 4 of 5 · 35 min</p><h1>Grain, and why it matters</h1><p class="job"><span class="job-label">On the job</span> Most wrong numbers in reports come from mixing tables at different levels of detail, so stating and checking the grain of every table you use is a habit that protects your credibility.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Declare the grain of a table and verify it with a uniqueness check</li><li>Explain how joining tables at different grains causes double counting, and fix it by aggregating first</li><li>Distinguish transaction, periodic snapshot and accumulating snapshot fact tables</li><li>Identify additive and semi-additive measures</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Finance asks for "budget vs actual product revenue for 2025". You join <code>budgets</code> to <code>gl_transactions</code> on month,
+account and cost center, sum both columns, and report a budget of about 51 crore against actuals of about 15 crore.
+The real 2025 budget is about 15 crore. The data is fine; the query mixed two <strong>grains</strong>. This lesson is about the
+single most important sentence in any data model: what does one row mean?</p>
+<h2 id="declaring-the-grain">Declaring the grain</h2>
+<p>The <strong>grain</strong> of a table is a precise statement of what one row represents:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Grain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>orders</code></td>
+<td>one row per order</td>
+</tr>
+<tr>
+<td><code>order_items</code></td>
+<td>one row per order line (an order and a product)</td>
+</tr>
+<tr>
+<td><code>gl_transactions</code></td>
+<td>one row per general-ledger posting</td>
+</tr>
+<tr>
+<td><code>budgets</code></td>
+<td>one row per month, account and cost center</td>
+</tr>
+<tr>
+<td><code>app_logins</code></td>
+<td>one row per customer per day they opened the app</td>
+</tr>
+<tr>
+<td><code>salary_history</code></td>
+<td>one row per employee per salary change</td>
+</tr>
+</tbody>
+</table></div>
+<p>In dimensional modeling, declaring the grain comes <strong>before</strong> choosing dimensions or measures, because everything
+else follows from it. A grain is verified by checking that the columns that express it are unique:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Verify the grain of budgets</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Verify the grain of budgets</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> total_rows,
+       <span class="f">COUNT</span>(*) - (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> (<span class="k">SELECT</span> <span class="k">DISTINCT</span> budget_month, account_id, cost_center <span class="k">FROM</span> budgets))
+         <span class="k">AS</span> duplicate_rows
+<span class="k">FROM</span> budgets;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT COUNT(*) AS total_rows,
+       COUNT(*) - (SELECT COUNT(*) FROM (SELECT DISTINCT budget_month, account_id, cost_center FROM budgets))
+         AS duplicate_rows
+FROM budgets;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Zero duplicates: the declared grain holds. Run this kind of check on every table you are about to join; it takes
+seconds and catches the most expensive mistakes.</p>
+<h2 id="mixing-grains-double-counts">Mixing grains double counts</h2>
+<p>Here is the budget query from the introduction. <code>budgets</code> has one row per month, account and cost center;
+<code>gl_transactions</code> has many postings for each of those combinations.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Budget vs actual at mixed grains (inflated budget)</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Budget vs actual at mixed grains (inflated budget)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">ROUND</span>(<span class="f">SUM</span>(b.budget_amount), <span class="m">2</span>) <span class="k">AS</span> budget,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(t.amount), <span class="m">2</span>)        <span class="k">AS</span> actual,
+       <span class="f">COUNT</span>(*)                       <span class="k">AS</span> joined_rows
+<span class="k">FROM</span> budgets <span class="k">AS</span> b
+<span class="k">JOIN</span> gl_transactions <span class="k">AS</span> t
+  <span class="k">ON</span> t.account_id  = b.account_id
+ <span class="k">AND</span> t.cost_center = b.cost_center
+ <span class="k">AND</span> <span class="f">substr</span>(t.txn_date, <span class="m">1</span>, <span class="m">7</span>) = b.budget_month
+<span class="k">WHERE</span> b.budget_month <span class="k">LIKE</span> <span class="s">&#x27;2025-%&#x27;</span>
+  <span class="k">AND</span> b.account_id = <span class="m">4000</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT ROUND(SUM(b.budget_amount), 2) AS budget,
+       ROUND(SUM(t.amount), 2)        AS actual,
+       COUNT(*)                       AS joined_rows
+FROM budgets AS b
+JOIN gl_transactions AS t
+  ON t.account_id  = b.account_id
+ AND t.cost_center = b.cost_center
+ AND substr(t.txn_date, 1, 7) = b.budget_month
+WHERE b.budget_month LIKE &#x27;2025-%&#x27;
+  AND b.account_id = 4000;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>There are 48 budget rows (12 months x 4 cost centers) but 161 joined rows: each budget row is repeated once per
+matching transaction, so <code>SUM(b.budget_amount)</code> counts the same budget three or four times. The actuals happen to be
+right only because transactions are the finer grain.</p>
+<p>The fix is to bring the finer table up to the coarser grain <strong>before</strong> the join:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Budget vs actual at the same grain</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Budget vs actual at the same grain</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> actuals <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">substr</span>(txn_date, <span class="m">1</span>, <span class="m">7</span>) <span class="k">AS</span> budget_month,
+         account_id,
+         cost_center,
+         <span class="f">SUM</span>(amount) <span class="k">AS</span> actual
+  <span class="k">FROM</span> gl_transactions
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">substr</span>(txn_date, <span class="m">1</span>, <span class="m">7</span>), account_id, cost_center
+)
+<span class="k">SELECT</span> <span class="f">ROUND</span>(<span class="f">SUM</span>(b.budget_amount), <span class="m">2</span>) <span class="k">AS</span> budget,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(a.actual), <span class="m">2</span>)        <span class="k">AS</span> actual,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (<span class="f">SUM</span>(a.actual) - <span class="f">SUM</span>(b.budget_amount)) / <span class="f">SUM</span>(b.budget_amount), <span class="m">1</span>) <span class="k">AS</span> variance_pct,
+       <span class="f">COUNT</span>(*)                       <span class="k">AS</span> joined_rows
+<span class="k">FROM</span> budgets <span class="k">AS</span> b
+<span class="k">LEFT</span> <span class="k">JOIN</span> actuals <span class="k">AS</span> a
+  <span class="k">ON</span> a.budget_month = b.budget_month
+ <span class="k">AND</span> a.account_id   = b.account_id
+ <span class="k">AND</span> a.cost_center  = b.cost_center
+<span class="k">WHERE</span> b.budget_month <span class="k">LIKE</span> <span class="s">&#x27;2025-%&#x27;</span>
+  <span class="k">AND</span> b.account_id = <span class="m">4000</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH actuals AS (
+  SELECT substr(txn_date, 1, 7) AS budget_month,
+         account_id,
+         cost_center,
+         SUM(amount) AS actual
+  FROM gl_transactions
+  GROUP BY substr(txn_date, 1, 7), account_id, cost_center
+)
+SELECT ROUND(SUM(b.budget_amount), 2) AS budget,
+       ROUND(SUM(a.actual), 2)        AS actual,
+       ROUND(100.0 * (SUM(a.actual) - SUM(b.budget_amount)) / SUM(b.budget_amount), 1) AS variance_pct,
+       COUNT(*)                       AS joined_rows
+FROM budgets AS b
+LEFT JOIN actuals AS a
+  ON a.budget_month = b.budget_month
+ AND a.account_id   = b.account_id
+ AND a.cost_center  = b.cost_center
+WHERE b.budget_month LIKE &#x27;2025-%&#x27;
+  AND b.account_id = 4000;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Now both sides have one row per month, account and cost center, the join is one-to-one, and 48 rows come back. The
+budget is about 14.95 crore and actuals about 15.05 crore, roughly 0.7% above budget.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Summing a coarse-grain column after joining to a finer grain</span></p><p>Any column from the coarser table (a monthly budget, an order total, a customer's credit limit) is repeated once
+per matching row of the finer table. Summing it double counts. Before joining, ask "what is one row on each side?"
+If the grains differ, aggregate the finer side to the coarser grain in a CTE, then join.</p></aside>
+<p>The same trap appears inside one table when someone stores an order-level value on every order line:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">An order-level value stored at line grain</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: An order-level value stored at line grain</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> lines_with_order_total <span class="k">AS</span>
+<span class="k">SELECT</span> oi.order_item_id,
+       oi.order_id,
+       oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">AS</span> line_revenue,
+       <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> oi.order_id) <span class="k">AS</span> order_total
+<span class="k">FROM</span> order_items <span class="k">AS</span> oi;
+
+<span class="k">SELECT</span> <span class="f">ROUND</span>(<span class="f">SUM</span>(line_revenue), <span class="m">2</span>) <span class="k">AS</span> correct_total,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(order_total), <span class="m">2</span>)  <span class="k">AS</span> inflated_total
+<span class="k">FROM</span> lines_with_order_total;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">CREATE TABLE lines_with_order_total AS
+SELECT oi.order_item_id,
+       oi.order_id,
+       oi.quantity * oi.unit_price * (1 - oi.discount) AS line_revenue,
+       SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) OVER (PARTITION BY oi.order_id) AS order_total
+FROM order_items AS oi;
+
+SELECT ROUND(SUM(line_revenue), 2) AS correct_total,
+       ROUND(SUM(order_total), 2)  AS inflated_total
+FROM lines_with_order_total;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>order_total</code> describes the order, not the line, so every multi-line order contributes it two, three or four times.
+A table should hold measures at its own grain only.</p>
+<h2 id="three-types-of-fact-table">Three types of fact table</h2>
+<p>Kimball's dimensional modeling names three common fact table types, distinguished by their grain.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>One row per</th>
+<th>Brightcart example</th>
+<th>Rows change?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transaction</td>
+<td>event</td>
+<td>order line, web event, GL posting</td>
+<td>No, insert only</td>
+</tr>
+<tr>
+<td>Periodic snapshot</td>
+<td>entity per period</td>
+<td>each plan's active members per month</td>
+<td>No, a new set each period</td>
+</tr>
+<tr>
+<td>Accumulating snapshot</td>
+<td>process instance, with milestones</td>
+<td>each order with order, ship and return dates</td>
+<td>Yes, updated as milestones happen</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Transaction facts</strong> record events as they happen, like <code>order_items</code>. They are the most detailed and the most
+common.</p>
+<p>A <strong>periodic snapshot</strong> measures state at regular intervals. Subscriptions are easier to analyze as "active
+members per plan at the start of each month" than as start and end dates:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Build a monthly periodic snapshot of memberships</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Build a monthly periodic snapshot of memberships</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> fact_membership_monthly <span class="k">AS</span>
+<span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">FROM</span> months <span class="k">WHERE</span> month_start &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+)
+<span class="k">SELECT</span> m.month_start,
+       s.<span class="k">plan</span>,
+       <span class="f">COUNT</span>(*)           <span class="k">AS</span> active_members,
+       <span class="f">SUM</span>(s.monthly_fee) <span class="k">AS</span> mrr
+<span class="k">FROM</span> months <span class="k">AS</span> m
+<span class="k">JOIN</span> subscriptions <span class="k">AS</span> s
+  <span class="k">ON</span> s.start_date &lt;= m.month_start
+ <span class="k">AND</span> (s.end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> s.end_date &gt;= m.month_start)
+<span class="k">GROUP</span> <span class="k">BY</span> m.month_start, s.<span class="k">plan</span>;
+
+<span class="k">SELECT</span> month_start, <span class="k">plan</span>, active_members, mrr
+<span class="k">FROM</span> fact_membership_monthly
+<span class="k">WHERE</span> month_start <span class="k">IN</span> (<span class="s">&#x27;2025-01-01&#x27;</span>, <span class="s">&#x27;2025-12-01&#x27;</span>)
+<span class="k">ORDER</span> <span class="k">BY</span> month_start, <span class="k">plan</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">CREATE TABLE fact_membership_monthly AS
+WITH RECURSIVE months(month_start) AS (
+  SELECT &#x27;2025-01-01&#x27;
+  UNION ALL
+  SELECT date(month_start, &#x27;+1 month&#x27;) FROM months WHERE month_start &lt; &#x27;2025-12-01&#x27;
+)
+SELECT m.month_start,
+       s.plan,
+       COUNT(*)           AS active_members,
+       SUM(s.monthly_fee) AS mrr
+FROM months AS m
+JOIN subscriptions AS s
+  ON s.start_date &lt;= m.month_start
+ AND (s.end_date IS NULL OR s.end_date &gt;= m.month_start)
+GROUP BY m.month_start, s.plan;
+
+SELECT month_start, plan, active_members, mrr
+FROM fact_membership_monthly
+WHERE month_start IN (&#x27;2025-01-01&#x27;, &#x27;2025-12-01&#x27;)
+ORDER BY month_start, plan;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The grain is one row per month per plan. An <strong>accumulating snapshot</strong> has one row per process instance (here, per
+order) with a column for each milestone date, filled in as the order moves along:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Build an accumulating snapshot of order fulfillment</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Build an accumulating snapshot of order fulfillment</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> fact_order_fulfillment <span class="k">AS</span>
+<span class="k">SELECT</span> o.order_id,
+       <span class="f">date</span>(o.order_date) <span class="k">AS</span> ordered_on,
+       o.ship_date        <span class="k">AS</span> shipped_on,
+       (<span class="k">SELECT</span> <span class="f">MIN</span>(r.return_date)
+        <span class="k">FROM</span> order_items <span class="k">AS</span> oi
+        <span class="k">JOIN</span> <span class="k">returns</span> <span class="k">AS</span> r <span class="k">ON</span> r.order_item_id = oi.order_item_id
+        <span class="k">WHERE</span> oi.order_id = o.order_id) <span class="k">AS</span> first_return_on,
+       <span class="f">CAST</span>(<span class="f">julianday</span>(o.ship_date) - <span class="f">julianday</span>(<span class="f">date</span>(o.order_date)) <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> days_to_ship,
+       o.status
+<span class="k">FROM</span> orders <span class="k">AS</span> o;
+
+<span class="k">SELECT</span> status,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders,
+       <span class="f">COUNT</span>(shipped_on) <span class="k">AS</span> shipped,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(days_to_ship), <span class="m">1</span>) <span class="k">AS</span> avg_days_to_ship,
+       <span class="f">COUNT</span>(first_return_on) <span class="k">AS</span> with_return
+<span class="k">FROM</span> fact_order_fulfillment
+<span class="k">GROUP</span> <span class="k">BY</span> status
+<span class="k">ORDER</span> <span class="k">BY</span> orders <span class="k">DESC</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">CREATE TABLE fact_order_fulfillment AS
+SELECT o.order_id,
+       date(o.order_date) AS ordered_on,
+       o.ship_date        AS shipped_on,
+       (SELECT MIN(r.return_date)
+        FROM order_items AS oi
+        JOIN returns AS r ON r.order_item_id = oi.order_item_id
+        WHERE oi.order_id = o.order_id) AS first_return_on,
+       CAST(julianday(o.ship_date) - julianday(date(o.order_date)) AS INTEGER) AS days_to_ship,
+       o.status
+FROM orders AS o;
+
+SELECT status,
+       COUNT(*) AS orders,
+       COUNT(shipped_on) AS shipped,
+       ROUND(AVG(days_to_ship), 1) AS avg_days_to_ship,
+       COUNT(first_return_on) AS with_return
+FROM fact_order_fulfillment
+GROUP BY status
+ORDER BY orders DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Cancelled and processing orders have no ship date yet, so their milestone columns are NULL and <code>AVG</code> ignores
+them. In a warehouse this row would be updated when the order ships or a return arrives. 18 of the 106 orders with
+status <code>Returned</code> have no row in <code>returns</code>, a data-quality question worth raising.</p>
+<h2 id="additive-and-semi-additive-measures">Additive and semi-additive measures</h2>
+<p>Grain also decides how a measure may be summed.</p>
+<ul>
+<li><strong>Additive</strong> measures can be summed across every dimension: revenue, quantity, cost. They live in transaction
+  facts.</li>
+<li><strong>Semi-additive</strong> measures can be summed across some dimensions but not across time: active members, account
+  balances, stock on hand. They live in snapshots.</li>
+<li><strong>Non-additive</strong> measures cannot be summed at all: ratios and percentages such as margin %. Recompute them from
+  additive parts (<code>SUM(profit) / SUM(revenue)</code>).</li>
+</ul>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Summing a snapshot across time is meaningless</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Summing a snapshot across time is meaningless</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">FROM</span> months <span class="k">WHERE</span> month_start &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+),
+snap <span class="k">AS</span> (
+  <span class="k">SELECT</span> m.month_start, <span class="f">COUNT</span>(*) <span class="k">AS</span> active_members
+  <span class="k">FROM</span> months <span class="k">AS</span> m
+  <span class="k">JOIN</span> subscriptions <span class="k">AS</span> s
+    <span class="k">ON</span> s.start_date &lt;= m.month_start
+   <span class="k">AND</span> (s.end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> s.end_date &gt;= m.month_start)
+  <span class="k">GROUP</span> <span class="k">BY</span> m.month_start
+)
+<span class="k">SELECT</span> <span class="f">SUM</span>(active_members)            <span class="k">AS</span> summed_over_months,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(active_members), <span class="m">1</span>)  <span class="k">AS</span> average_members,
+       (<span class="k">SELECT</span> active_members <span class="k">FROM</span> snap <span class="k">WHERE</span> month_start = <span class="s">&#x27;2025-12-01&#x27;</span>) <span class="k">AS</span> members_at_last_snapshot
+<span class="k">FROM</span> snap;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH RECURSIVE months(month_start) AS (
+  SELECT &#x27;2025-01-01&#x27;
+  UNION ALL
+  SELECT date(month_start, &#x27;+1 month&#x27;) FROM months WHERE month_start &lt; &#x27;2025-12-01&#x27;
+),
+snap AS (
+  SELECT m.month_start, COUNT(*) AS active_members
+  FROM months AS m
+  JOIN subscriptions AS s
+    ON s.start_date &lt;= m.month_start
+   AND (s.end_date IS NULL OR s.end_date &gt;= m.month_start)
+  GROUP BY m.month_start
+)
+SELECT SUM(active_members)            AS summed_over_months,
+       ROUND(AVG(active_members), 1)  AS average_members,
+       (SELECT active_members FROM snap WHERE month_start = &#x27;2025-12-01&#x27;) AS members_at_last_snapshot
+FROM snap;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Summing twelve monthly counts gives over 1,000 "members", though Brightcart never had more than about 110 at once.
+For a year figure, report the average or the closing value. Across plans within one month, summing is fine.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Semi-additive measures in Power BI</span></p><p>Power BI sums by default. For a snapshot measure, write a DAX measure that takes the last date in the filter
+context, so a yearly total shows the closing value.</p></aside>
+<figure class="code"><figcaption><span class="lang">DAX</span><button type="button" class="btn-copy" aria-label="Copy DAX code">Copy</button></figcaption><pre tabindex="0"><code>Active members :=
+CALCULATE (
+    SUM ( fact_membership_monthly<span class="q">[active_members]</span> ),
+    LASTDATE ( dim_date<span class="q">[full_date]</span> )
+)</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="11-data-modeling/04-grain#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Monthly budget vs actual for one cost center</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For account <strong>4000</strong> (Product Revenue) and cost center <strong>Online</strong>, compare budget with actuals for each month of
+<strong>2025</strong>. Return <code>budget_month</code>, <code>budget</code>, <code>actual</code> (sum of <code>gl_transactions.amount</code>, rounded to 2 decimals) and
+<code>variance</code> (actual minus budget, rounded to 2 decimals). One row per month, sorted by <code>budget_month</code>.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Monthly budget vs actual for one cost center</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> b.budget_month, b.budget_amount <span class="k">AS</span> budget, <span class="f">SUM</span>(t.amount) <span class="k">AS</span> actual
+<span class="k">FROM</span> budgets <span class="k">AS</span> b
+<span class="k">JOIN</span> gl_transactions <span class="k">AS</span> t
+  <span class="k">ON</span> t.account_id = b.account_id <span class="k">AND</span> t.cost_center = b.cost_center
+ <span class="k">AND</span> <span class="f">substr</span>(t.txn_date, <span class="m">1</span>, <span class="m">7</span>) = b.budget_month
+<span class="k">WHERE</span> b.account_id = <span class="m">4000</span> <span class="k">AND</span> b.cost_center = <span class="s">&#x27;Online&#x27;</span> <span class="k">AND</span> b.budget_month <span class="k">LIKE</span> <span class="s">&#x27;2025-%&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> b.budget_month;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT b.budget_month, b.budget_amount AS budget, SUM(t.amount) AS actual
+FROM budgets AS b
+JOIN gl_transactions AS t
+  ON t.account_id = b.account_id AND t.cost_center = b.cost_center
+ AND substr(t.txn_date, 1, 7) = b.budget_month
+WHERE b.account_id = 4000 AND b.cost_center = &#x27;Online&#x27; AND b.budget_month LIKE &#x27;2025-%&#x27;
+GROUP BY b.budget_month;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Aggregate <code>gl_transactions</code> to month, account and cost center in a CTE using <code>substr(txn_date, 1, 7)</code>, then LEFT JOIN
+it to <code>budgets</code> on all three columns.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> actuals <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">substr</span>(txn_date, <span class="m">1</span>, <span class="m">7</span>) <span class="k">AS</span> budget_month, account_id, cost_center,
+         <span class="f">SUM</span>(amount) <span class="k">AS</span> actual
+  <span class="k">FROM</span> gl_transactions
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">substr</span>(txn_date, <span class="m">1</span>, <span class="m">7</span>), account_id, cost_center
+)
+<span class="k">SELECT</span> b.budget_month,
+       b.budget_amount <span class="k">AS</span> budget,
+       <span class="f">ROUND</span>(a.actual, <span class="m">2</span>) <span class="k">AS</span> actual,
+       <span class="f">ROUND</span>(a.actual - b.budget_amount, <span class="m">2</span>) <span class="k">AS</span> variance
+<span class="k">FROM</span> budgets <span class="k">AS</span> b
+<span class="k">LEFT</span> <span class="k">JOIN</span> actuals <span class="k">AS</span> a
+  <span class="k">ON</span> a.budget_month = b.budget_month
+ <span class="k">AND</span> a.account_id   = b.account_id
+ <span class="k">AND</span> a.cost_center  = b.cost_center
+<span class="k">WHERE</span> b.account_id = <span class="m">4000</span>
+  <span class="k">AND</span> b.cost_center = <span class="s">&#x27;Online&#x27;</span>
+  <span class="k">AND</span> b.budget_month <span class="k">LIKE</span> <span class="s">&#x27;2025-%&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> b.budget_month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The starter joins at mixed grains. It shows the right budget only because it never sums the budget column, its
+actuals are unrounded and it has no variance. Aggregating the postings to the budget's grain first makes every
+later SUM safe.</p></details><template class="sol-src">WITH actuals AS (
+  SELECT substr(txn_date, 1, 7) AS budget_month, account_id, cost_center,
+         SUM(amount) AS actual
+  FROM gl_transactions
+  GROUP BY substr(txn_date, 1, 7), account_id, cost_center
+)
+SELECT b.budget_month,
+       b.budget_amount AS budget,
+       ROUND(a.actual, 2) AS actual,
+       ROUND(a.actual - b.budget_amount, 2) AS variance
+FROM budgets AS b
+LEFT JOIN actuals AS a
+  ON a.budget_month = b.budget_month
+ AND a.account_id   = b.account_id
+ AND a.cost_center  = b.cost_center
+WHERE b.account_id = 4000
+  AND b.cost_center = &#x27;Online&#x27;
+  AND b.budget_month LIKE &#x27;2025-%&#x27;
+ORDER BY b.budget_month;</template></section>
+<section class="ex" id="ex-2" data-ex="11-data-modeling/04-grain#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Orders and revenue without an order-level trap</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each <code>channel</code>, return <code>orders</code> (distinct non-cancelled orders), <code>revenue</code> (sum of line revenue
+<code>quantity * unit_price * (1 - discount)</code>, rounded to 2 decimals) and <code>avg_order_value</code> (revenue divided by orders,
+rounded to 2 decimals). One row per channel, sorted by <code>channel</code>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Orders and revenue without an order-level trap</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> o.channel,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> avg_order_value
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> o.channel
+<span class="k">ORDER</span> <span class="k">BY</span> o.channel;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT o.channel,
+       COUNT(*) AS orders,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue,
+       ROUND(AVG(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS avg_order_value
+FROM orders AS o
+JOIN order_items AS oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY o.channel
+ORDER BY o.channel;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>After joining <code>orders</code> to <code>order_items</code>, the grain is the order line, so count orders with <code>COUNT(DISTINCT
+o.order_id)</code> and compute the average from the two totals rather than with AVG over lines.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> o.channel,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id) <span class="k">AS</span> orders,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) / <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id), <span class="m">2</span>) <span class="k">AS</span> avg_order_value
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> o.channel
+<span class="k">ORDER</span> <span class="k">BY</span> o.channel;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The starter counts lines as orders and averages line values, which is average line value, not average order value.
+Knowing the grain after a join (order line) tells you which counts need DISTINCT.</p></details><template class="sol-src">SELECT o.channel,
+       COUNT(DISTINCT o.order_id) AS orders,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) / COUNT(DISTINCT o.order_id), 2) AS avg_order_value
+FROM orders AS o
+JOIN order_items AS oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY o.channel
+ORDER BY o.channel;</template></section>
+<section class="ex" id="ex-3" data-ex="11-data-modeling/04-grain#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Closing and average membership by plan</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Build a monthly snapshot of active subscriptions per plan for 2025 (active on the first day of each month:
+<code>start_date</code> on or before the month start and <code>end_date</code> NULL or on or after it). For each plan, return <code>plan</code>,
+<code>avg_active_members</code> (average of the 12 monthly counts, rounded to 1 decimal) and <code>closing_members</code> (the count on
+1 December 2025). One row per plan, sorted by <code>plan</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Closing and average membership by plan</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Create the snapshot in a CTE grouped by month and plan, then aggregate it by plan with <code>AVG(active_members)</code> and
+<code>SUM(CASE WHEN month_start = '2025-12-01' THEN active_members END)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">FROM</span> months <span class="k">WHERE</span> month_start &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+),
+snap <span class="k">AS</span> (
+  <span class="k">SELECT</span> m.month_start, s.<span class="k">plan</span>, <span class="f">COUNT</span>(*) <span class="k">AS</span> active_members
+  <span class="k">FROM</span> months <span class="k">AS</span> m
+  <span class="k">JOIN</span> subscriptions <span class="k">AS</span> s
+    <span class="k">ON</span> s.start_date &lt;= m.month_start
+   <span class="k">AND</span> (s.end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> s.end_date &gt;= m.month_start)
+  <span class="k">GROUP</span> <span class="k">BY</span> m.month_start, s.<span class="k">plan</span>
+)
+<span class="k">SELECT</span> <span class="k">plan</span>,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(active_members), <span class="m">1</span>) <span class="k">AS</span> avg_active_members,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> month_start = <span class="s">&#x27;2025-12-01&#x27;</span> <span class="k">THEN</span> active_members <span class="k">END</span>) <span class="k">AS</span> closing_members
+<span class="k">FROM</span> snap
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="k">plan</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="k">plan</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Active members is semi-additive: summing it over months is meaningless, but the average and the closing value are
+both valid yearly figures. Each plan has members in every month here, so AVG divides by 12; with gaps you would
+build a full month x plan grid first.</p></details><template class="sol-src">WITH RECURSIVE months(month_start) AS (
+  SELECT &#x27;2025-01-01&#x27;
+  UNION ALL
+  SELECT date(month_start, &#x27;+1 month&#x27;) FROM months WHERE month_start &lt; &#x27;2025-12-01&#x27;
+),
+snap AS (
+  SELECT m.month_start, s.plan, COUNT(*) AS active_members
+  FROM months AS m
+  JOIN subscriptions AS s
+    ON s.start_date &lt;= m.month_start
+   AND (s.end_date IS NULL OR s.end_date &gt;= m.month_start)
+  GROUP BY m.month_start, s.plan
+)
+SELECT plan,
+       ROUND(AVG(active_members), 1) AS avg_active_members,
+       SUM(CASE WHEN month_start = &#x27;2025-12-01&#x27; THEN active_members END) AS closing_members
+FROM snap
+GROUP BY plan
+ORDER BY plan;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="11-data-modeling/04-grain#c1" data-a="2"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>What is the grain of a table?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>The number of rows it has</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>Its primary key data type</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>A precise statement of what one row represents, such as "one row per order line"</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>The most detailed date column it contains</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Grain is the meaning of a row. It decides which joins are safe, which counts need DISTINCT, and which measures can be summed.</p></div></div>
+<div class="chk" data-chk="11-data-modeling/04-grain#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><code>budgets</code> is one row per month, account and cost center; <code>gl_transactions</code> is one row per posting. You join them and <code>SUM(budget_amount)</code>. What happens?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>The budget is correct because the join keys match</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>Each budget row repeats once per matching posting, so the budget is overstated</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>The actuals are overstated, but the budget is correct</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>The database rejects joins between tables at different grains</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The coarser table's values are duplicated by the finer table's rows. Aggregate the postings to month, account and cost center first, then join one-to-one.</p></div></div>
+<div class="chk" data-chk="11-data-modeling/04-grain#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Which measure is semi-additive?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>Revenue from order lines</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Quantity sold</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Active subscriptions at the start of each month</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>Refund amount on returns</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Snapshot counts and balances add up across plans or regions within one period, but not across periods. Revenue, quantity and refunds are fully additive.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Declare the grain of every table and verify it with a uniqueness check.</li>
+<li>Never sum a coarser table's column after joining it to a finer table; aggregate to a common grain first.</li>
+<li>Transaction facts record events, periodic snapshots record state each period, accumulating snapshots track one
+  process through its milestones.</li>
+<li>Additive measures sum everywhere, semi-additive ones not across time, non-additive ones never.</li>
+</ul><div class="lesson-done" data-lesson="11-data-modeling/04-grain" data-review="The grain is what one row represents; before joining or summing, bring every table to the same grain (aggregate the finer one first), and never sum a snapshot measure across time."><p class="ld-review"><strong>Key idea:</strong> The grain is what one row represents; before joining or summing, bring every table to the same grain (aggregate the finer one first), and never sum a snapshot measure across time.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/11-data-modeling/03-star-schema.html"><span>Previous</span>Star schema, facts and dimensions</a><a class="pg-next" href="../../course/11-data-modeling/05-slowly-changing-dimensions.html"><span>Next</span>Slowly changing dimensions</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

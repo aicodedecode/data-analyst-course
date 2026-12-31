@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Common table expressions (WITH) | SQL for Data Analysts</title>
+<meta name="description" content="Common table expressions (WITH): a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Most production analytics SQL, from dbt models to dashboard queries, is written as a chain of named CTEs, because each step can be read, checked and reused on its own.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/06-subqueries-ctes/04-ctes.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Common table expressions (WITH) | SQL for Data Analysts">
+<meta property="og:description" content="Common table expressions (WITH): a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Most production analytics SQL, from dbt models to dashboard queries, is written as a chain of named CTEs, because each step can be read, checked and reused on its own.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/06-subqueries-ctes/04-ctes.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/06-subqueries-ctes/index.html">06 Subqueries and CTEs</a></li><li aria-current="page">Common table expressions (WITH)</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 06</span><span class="ln-title">Subqueries and CTEs</span></summary><ol><li><a href="../../course/06-subqueries-ctes/01-scalar-subqueries.html" data-lesson="06-subqueries-ctes/01-scalar-subqueries"><span class="ls-n">1</span><span class="ls-t">Scalar subqueries</span></a></li><li><a href="../../course/06-subqueries-ctes/02-subqueries-in-from-and-in.html" data-lesson="06-subqueries-ctes/02-subqueries-in-from-and-in"><span class="ls-n">2</span><span class="ls-t">Subqueries in FROM and IN</span></a></li><li><a href="../../course/06-subqueries-ctes/03-correlated-subqueries.html" data-lesson="06-subqueries-ctes/03-correlated-subqueries"><span class="ls-n">3</span><span class="ls-t">Correlated subqueries</span></a></li><li><a href="../../course/06-subqueries-ctes/04-ctes.html" aria-current="page" data-lesson="06-subqueries-ctes/04-ctes"><span class="ls-n">4</span><span class="ls-t">Common table expressions (WITH)</span></a></li><li><a href="../../course/06-subqueries-ctes/05-recursive-ctes.html" data-lesson="06-subqueries-ctes/05-recursive-ctes"><span class="ls-n">5</span><span class="ls-t">Recursive CTEs</span></a></li><li><a href="../../course/06-subqueries-ctes/quiz.html" class="ls-quiz" data-quiz="06-subqueries-ctes"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="06-subqueries-ctes/04-ctes"><header class="lesson-head"><p class="kicker">Module 06 · Lesson 4 of 5 · 35 min</p><h1>Common table expressions (WITH)</h1><p class="job"><span class="job-label">On the job</span> Most production analytics SQL, from dbt models to dashboard queries, is written as a chain of named CTEs, because each step can be read, checked and reused on its own.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Write a query with one or more named CTEs using WITH</li><li>Chain CTEs so that each step builds on the previous one</li><li>Reuse one CTE several times in the same query</li><li>Explain how CTE materialization differs between SQLite, PostgreSQL, SQL Server and MySQL</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The head of growth asks for a summary: "For each customer segment, how many customers bought, how many orders did
+they place on average, and what is their average lifetime revenue?" That needs three steps: order totals, then
+customer totals, then segment averages. As nested derived tables, it becomes a query you read from the inside out,
+three levels deep. A <strong>common table expression</strong> (CTE) lets you write the same steps top to bottom, each with a name.</p>
+<h2 id="the-with-clause">The WITH clause</h2>
+<p>A CTE is a named subquery defined <strong>before</strong> the main query with <code>WITH name AS ( ... )</code>. The main query then uses
+the name like a table.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Average order value with a CTE</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Average order value with a CTE</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> order_totals <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.order_id,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> order_value
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.order_id
+)
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> orders,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(order_value), <span class="m">2</span>) <span class="k">AS</span> avg_order_value
+<span class="k">FROM</span> order_totals;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">WITH order_totals AS (
+  SELECT o.order_id,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS order_value
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.order_id
+)
+SELECT COUNT(*) AS orders,
+       ROUND(AVG(order_value), 2) AS avg_order_value
+FROM order_totals;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>This is the derived-table query from <a href="02-subqueries-in-from-and-in.html">Subqueries in FROM and IN</a>, with the
+inner query lifted to the top and given a name. The result is identical: 2,746 orders, average 6,382.76. The
+difference is readability: you read the steps in the order they happen.</p>
+<p>A CTE exists only for the single statement it belongs to. After the final <code>SELECT</code>, <code>order_totals</code> is gone; it is
+not saved in the database like a table or a view.</p>
+<h2 id="chaining-ctes">Chaining CTEs</h2>
+<p>Separate several CTEs with commas, writing <code>WITH</code> only once. Each CTE can use the ones defined above it.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Segment summary in three named steps</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Segment summary in three named steps</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> order_totals <span class="k">AS</span> (          <span class="c">-- step 1: one row per order</span>
+  <span class="k">SELECT</span> o.order_id,
+         o.customer_id,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> order_value
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.order_id, o.customer_id
+),
+customer_totals <span class="k">AS</span> (            <span class="c">-- step 2: one row per customer</span>
+  <span class="k">SELECT</span> customer_id,
+         <span class="f">COUNT</span>(*)         <span class="k">AS</span> orders,
+         <span class="f">SUM</span>(order_value) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> order_totals
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+)
+<span class="k">SELECT</span> c.segment,                <span class="c">-- step 3: one row per segment</span>
+       <span class="f">COUNT</span>(*)                    <span class="k">AS</span> customers,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(ct.orders), <span class="m">2</span>)    <span class="k">AS</span> avg_orders,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(ct.revenue), <span class="m">2</span>)   <span class="k">AS</span> avg_revenue
+<span class="k">FROM</span> customer_totals ct
+<span class="k">JOIN</span> customers c <span class="k">ON</span> c.customer_id = ct.customer_id
+<span class="k">GROUP</span> <span class="k">BY</span> c.segment
+<span class="k">ORDER</span> <span class="k">BY</span> avg_revenue <span class="k">DESC</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH order_totals AS (          -- step 1: one row per order
+  SELECT o.order_id,
+         o.customer_id,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS order_value
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.order_id, o.customer_id
+),
+customer_totals AS (            -- step 2: one row per customer
+  SELECT customer_id,
+         COUNT(*)         AS orders,
+         SUM(order_value) AS revenue
+  FROM order_totals
+  GROUP BY customer_id
+)
+SELECT c.segment,                -- step 3: one row per segment
+       COUNT(*)                    AS customers,
+       ROUND(AVG(ct.orders), 2)    AS avg_orders,
+       ROUND(AVG(ct.revenue), 2)   AS avg_revenue
+FROM customer_totals ct
+JOIN customers c ON c.customer_id = ct.customer_id
+GROUP BY c.segment
+ORDER BY avg_revenue DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Each step has one clear grain, written in its comment. Consumer customers average 35,588.90 in lifetime revenue
+across 5.58 orders. Because the joins happen at the right grain, there is no fan-out to worry about.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Build and check one step at a time</span></p><p>Write the first CTE, then end the query with <code>SELECT * FROM order_totals LIMIT 10</code> and check it: right grain,
+plausible values, expected row count. Then add the next CTE and point the final <code>SELECT</code> at it. When a number looks
+wrong later, you can inspect any step the same way.</p></aside>
+<h2 id="reusing-a-cte">Reusing a CTE</h2>
+<p>A CTE can be referenced several times, which avoids copying the same subquery. Here the monthly revenue for 2025 is
+compared with the average month, computed from the same CTE:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">2025 months against the average month</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: 2025 months against the average month</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date) <span class="k">AS</span> month,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> month
+)
+<span class="k">SELECT</span> month,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(revenue - (<span class="k">SELECT</span> <span class="f">AVG</span>(revenue) <span class="k">FROM</span> monthly), <span class="m">2</span>) <span class="k">AS</span> vs_avg_month
+<span class="k">FROM</span> monthly
+<span class="k">ORDER</span> <span class="k">BY</span> month;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="16">WITH monthly AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, o.order_date) AS month,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY month
+)
+SELECT month,
+       ROUND(revenue, 2) AS revenue,
+       ROUND(revenue - (SELECT AVG(revenue) FROM monthly), 2) AS vs_avg_month
+FROM monthly
+ORDER BY month;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>12 rows. Only October, November and December beat the average month, the festive-season peak. With derived tables,
+you would have to write the monthly aggregation twice and keep both copies identical.</p>
+<h2 id="naming-columns-in-the-cte-header">Naming columns in the CTE header</h2>
+<p>You can list the column names after the CTE name. This is handy when the inner query's expressions are long, and it
+is required in recursive CTEs in some databases:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Column names in the CTE header</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Column names in the CTE header</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> store_orders (store_id, orders_2025) <span class="k">AS</span> (
+  <span class="k">SELECT</span> store_id, <span class="f">COUNT</span>(*)
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> store_id <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+    <span class="k">AND</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> store_id
+)
+<span class="k">SELECT</span> s.store_name, so.orders_2025
+<span class="k">FROM</span> store_orders so
+<span class="k">JOIN</span> stores s <span class="k">ON</span> s.store_id = so.store_id
+<span class="k">ORDER</span> <span class="k">BY</span> so.orders_2025 <span class="k">DESC</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14">WITH store_orders (store_id, orders_2025) AS (
+  SELECT store_id, COUNT(*)
+  FROM orders
+  WHERE store_id IS NOT NULL
+    AND status &lt;&gt; &#x27;Cancelled&#x27;
+    AND order_date &gt;= &#x27;2025-01-01&#x27;
+    AND order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY store_id
+)
+SELECT s.store_name, so.orders_2025
+FROM store_orders so
+JOIN stores s ON s.store_id = so.store_id
+ORDER BY so.orders_2025 DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Ending the statement after the CTE</span></p><p>A semicolon after the closing parenthesis (<code>WITH t AS (...);</code>) ends the statement before the main query, which
+is a syntax error. The same goes for running the CTE in one statement and the <code>SELECT</code> in the next: the CTE is
+already gone. The <code>WITH</code> block and the query that uses it are one statement.</p></aside>
+<h2 id="cte-derived-table-view-or-temp-table">CTE, derived table, view or temp table?</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Lives for</th>
+<th>Use it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Derived table</td>
+<td>one place in one query</td>
+<td>a small, one-off step</td>
+</tr>
+<tr>
+<td>CTE</td>
+<td>one statement</td>
+<td>several steps, or a step used more than once</td>
+</tr>
+<tr>
+<td>View</td>
+<td>until dropped</td>
+<td>many queries and people need the same logic (<a href="../12-ddl-dml/05-views.html">Views</a>)</td>
+</tr>
+<tr>
+<td>Temporary table</td>
+<td>the session</td>
+<td>a costly intermediate result reused across several statements</td>
+</tr>
+</tbody>
+</table></div>
+<p>Most analytics teams write everything as CTEs for readability, and promote a CTE to a view or a dbt model when other
+queries need it.</p>
+<h2 id="is-a-cte-computed-once">Is a CTE computed once?</h2>
+<p>Not necessarily. A database can either <strong>inline</strong> a CTE (substitute its text wherever it is referenced, like a
+derived table, and optimize the whole query together) or <strong>materialize</strong> it (compute it once into a temporary result
+and read that). Inlining lets filters from the outer query reach inside the CTE; materializing avoids recomputing a
+CTE that is referenced several times.</p>
+<p>SQLite (3.35 and later) and PostgreSQL (12 and later) let you choose:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Asking SQLite to materialize a CTE</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Asking SQLite to materialize a CTE</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> monthly <span class="k">AS</span> <span class="k">MATERIALIZED</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, order_date) <span class="k">AS</span> month, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> month
+)
+<span class="k">SELECT</span> month, orders
+<span class="k">FROM</span> monthly
+<span class="k">WHERE</span> orders &gt; (<span class="k">SELECT</span> <span class="f">AVG</span>(orders) <span class="k">FROM</span> monthly)
+<span class="k">ORDER</span> <span class="k">BY</span> month;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">WITH monthly AS MATERIALIZED (
+  SELECT strftime(&#x27;%Y-%m&#x27;, order_date) AS month, COUNT(*) AS orders
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY month
+)
+SELECT month, orders
+FROM monthly
+WHERE orders &gt; (SELECT AVG(orders) FROM monthly)
+ORDER BY month;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>AS NOT MATERIALIZED</code> asks for inlining instead. Without either keyword, the database decides.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Materialization differs by database</span></p><p><strong>PostgreSQL 12+</strong> inlines a CTE that is referenced once and has no side effects, and materializes one referenced
+two or more times; <code>MATERIALIZED</code> / <code>NOT MATERIALIZED</code> override this. Before version 12, every CTE was
+materialized, which made CTEs an "optimization fence" and is why older advice says CTEs are slow. <strong>SQL Server</strong>
+has no materialize option: each reference is expanded into the plan, so a CTE used three times may be computed three times; use a
+temp table (<code>#name</code>) to compute once. <strong>MySQL 8</strong> decides automatically between merging and materializing and has
+no <code>MATERIALIZED</code> keyword. <strong>SQLite</strong> materializes a CTE that is used more than once unless you say otherwise.
+All of them return the same <strong>result</strong>; only the speed differs.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="c">-- SQL Server: the statement before WITH must end with a semicolon</span>
+<span class="k">SELECT</span> <span class="m">1</span> <span class="k">AS</span> warm_up;
+<span class="k">WITH</span> order_totals <span class="k">AS</span> (
+  <span class="k">SELECT</span> order_id, <span class="f">SUM</span>(quantity * unit_price * (<span class="m">1</span> - discount)) <span class="k">AS</span> order_value
+  <span class="k">FROM</span> order_items
+  <span class="k">GROUP</span> <span class="k">BY</span> order_id
+)
+<span class="k">SELECT</span> <span class="f">AVG</span>(order_value) <span class="k">AS</span> avg_order_value
+<span class="k">FROM</span> order_totals;</code></pre></figure>
+<p>That is why you often see <code>;WITH</code> in T-SQL code: the leading semicolon terminates whatever came before.</p>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="06-subqueries-ctes/04-ctes#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Busy months of 2025</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Using a CTE that counts <strong>non-cancelled</strong> orders per month of <strong>2025</strong> (<code>month</code> as text <code>YYYY-MM</code>), return <code>month</code>
+and <code>orders</code> for the months whose order count is <strong>greater than the average monthly count</strong> of 2025. Sort by
+<code>month</code> ascending.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: Busy months of 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, order_date) <span class="k">AS</span> month, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> month
+)
+<span class="k">SELECT</span> month, orders
+<span class="k">FROM</span> monthly
+<span class="k">ORDER</span> <span class="k">BY</span> month
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">WITH monthly AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, order_date) AS month, COUNT(*) AS orders
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+    AND order_date &gt;= &#x27;2025-01-01&#x27;
+    AND order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY month
+)
+SELECT month, orders
+FROM monthly
+ORDER BY month</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>WITH monthly AS (SELECT strftime('%Y-%m', order_date) AS month, COUNT(*) AS orders ... GROUP BY month)</code>, then
+compare <code>orders</code> with <code>(SELECT AVG(orders) FROM monthly)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, order_date) <span class="k">AS</span> month, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> month
+)
+<span class="k">SELECT</span> month, orders
+<span class="k">FROM</span> monthly
+<span class="k">WHERE</span> orders &gt; (<span class="k">SELECT</span> <span class="f">AVG</span>(orders) <span class="k">FROM</span> monthly)
+<span class="k">ORDER</span> <span class="k">BY</span> month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The CTE is used twice: once as the rows to filter and once to compute the benchmark. Only October to December are
+above the 2025 average.</p></details><template class="sol-src">WITH monthly AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, order_date) AS month, COUNT(*) AS orders
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+    AND order_date &gt;= &#x27;2025-01-01&#x27;
+    AND order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY month
+)
+SELECT month, orders
+FROM monthly
+WHERE orders &gt; (SELECT AVG(orders) FROM monthly)
+ORDER BY month;</template></section>
+<section class="ex" id="ex-2" data-ex="06-subqueries-ctes/04-ctes#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>High-value customers</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return <code>customer_id</code>, <code>first_name</code> and <code>revenue</code> (lifetime line revenue from <strong>non-cancelled</strong> orders, rounded to 2
+decimals) for customers whose revenue is <strong>at least twice</strong> the average lifetime revenue of all customers who have
+non-cancelled orders. Sort by <code>revenue</code> highest first, then <code>customer_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: High-value customers</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>CTE <code>customer_revenue</code> with <code>customer_id, SUM(...) AS revenue</code>. Then join to <code>customers</code> and filter
+<code>revenue &gt;= 2 * (SELECT AVG(revenue) FROM customer_revenue)</code>. Round only in the final SELECT.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> customer_revenue <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.customer_id,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.customer_id
+)
+<span class="k">SELECT</span> c.customer_id,
+       c.first_name,
+       <span class="f">ROUND</span>(cr.revenue, <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> customer_revenue cr
+<span class="k">JOIN</span> customers c <span class="k">ON</span> c.customer_id = cr.customer_id
+<span class="k">WHERE</span> cr.revenue &gt;= <span class="m">2</span> * (<span class="k">SELECT</span> <span class="f">AVG</span>(revenue) <span class="k">FROM</span> customer_revenue)
+<span class="k">ORDER</span> <span class="k">BY</span> cr.revenue <span class="k">DESC</span>, c.customer_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The benchmark and the rows come from the same CTE, so they are guaranteed to use the same definition of revenue.</p></details><template class="sol-src">WITH customer_revenue AS (
+  SELECT o.customer_id,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.customer_id
+)
+SELECT c.customer_id,
+       c.first_name,
+       ROUND(cr.revenue, 2) AS revenue
+FROM customer_revenue cr
+JOIN customers c ON c.customer_id = cr.customer_id
+WHERE cr.revenue &gt;= 2 * (SELECT AVG(revenue) FROM customer_revenue)
+ORDER BY cr.revenue DESC, c.customer_id;</template></section>
+<section class="ex" id="ex-3" data-ex="06-subqueries-ctes/04-ctes#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Segment summary</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For customers with at least one <strong>non-cancelled</strong> order, return per <code>segment</code>: <code>customers</code> (how many such
+customers), <code>avg_orders</code> (average non-cancelled orders per customer, rounded to 2 decimals) and <code>avg_order_value</code>
+(average value of their non-cancelled orders, where an order's value is its summed line revenue, rounded to 2
+decimals). One row per segment, sorted by <code>segment</code> A to Z.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Segment summary</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Chain two CTEs: <code>order_totals</code> (one row per order with <code>customer_id</code> and <code>order_value</code>), then <code>customer_totals</code>
+(one row per customer with order count). Average order value comes from <code>order_totals</code>, not from customers.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> order_totals <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.order_id,
+         o.customer_id,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> order_value
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.order_id, o.customer_id
+),
+customer_totals <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+  <span class="k">FROM</span> order_totals
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+),
+segment_orders <span class="k">AS</span> (
+  <span class="k">SELECT</span> c.segment, <span class="f">AVG</span>(ot.order_value) <span class="k">AS</span> avg_order_value
+  <span class="k">FROM</span> order_totals ot
+  <span class="k">JOIN</span> customers c <span class="k">ON</span> c.customer_id = ot.customer_id
+  <span class="k">GROUP</span> <span class="k">BY</span> c.segment
+)
+<span class="k">SELECT</span> c.segment,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> customers,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(ct.orders), <span class="m">2</span>) <span class="k">AS</span> avg_orders,
+       <span class="f">ROUND</span>(so.avg_order_value, <span class="m">2</span>) <span class="k">AS</span> avg_order_value
+<span class="k">FROM</span> customer_totals ct
+<span class="k">JOIN</span> customers c       <span class="k">ON</span> c.customer_id = ct.customer_id
+<span class="k">JOIN</span> segment_orders so <span class="k">ON</span> so.segment    = c.segment
+<span class="k">GROUP</span> <span class="k">BY</span> c.segment, so.avg_order_value
+<span class="k">ORDER</span> <span class="k">BY</span> c.segment;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Average orders per customer is computed at customer grain; average order value at order grain. Mixing them in one
+step would weight orders and customers incorrectly, so each gets its own CTE.</p></details><template class="sol-src">WITH order_totals AS (
+  SELECT o.order_id,
+         o.customer_id,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS order_value
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.order_id, o.customer_id
+),
+customer_totals AS (
+  SELECT customer_id, COUNT(*) AS orders
+  FROM order_totals
+  GROUP BY customer_id
+),
+segment_orders AS (
+  SELECT c.segment, AVG(ot.order_value) AS avg_order_value
+  FROM order_totals ot
+  JOIN customers c ON c.customer_id = ot.customer_id
+  GROUP BY c.segment
+)
+SELECT c.segment,
+       COUNT(*) AS customers,
+       ROUND(AVG(ct.orders), 2) AS avg_orders,
+       ROUND(so.avg_order_value, 2) AS avg_order_value
+FROM customer_totals ct
+JOIN customers c       ON c.customer_id = ct.customer_id
+JOIN segment_orders so ON so.segment    = c.segment
+GROUP BY c.segment, so.avg_order_value
+ORDER BY c.segment;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="06-subqueries-ctes/04-ctes#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>How do you define two CTEs in one statement?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code>WITH a AS (...) WITH b AS (...) SELECT ...</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>WITH a AS (...), b AS (...) SELECT ...</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>WITH a AS (...); WITH b AS (...); SELECT ...</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span><code>WITH (a, b) AS (...) SELECT ...</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>WITH</code> appears once, CTEs are separated by commas, and the main query follows the last one. A semicolon would end the statement.</p></div></div>
+<div class="chk" data-chk="06-subqueries-ctes/04-ctes#c2" data-a="2"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Which statement about CTEs is true?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>A CTE is stored in the database and can be queried tomorrow</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>A CTE can only be referenced once</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>A CTE can refer to CTEs defined before it in the same WITH clause</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>A CTE always runs faster than the equivalent derived table</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">CTEs can be chained and reused within their statement, then disappear. Speed depends on the database's choice to inline or materialize, not on the syntax.</p></div></div>
+<div class="chk" data-chk="06-subqueries-ctes/04-ctes#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>A SQL Server query references the same expensive CTE three times and is slow. What is the likely reason?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>SQL Server does not support CTEs</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>SQL Server does not materialize CTEs, so each reference may recompute it</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>The CTE needs <code>AS MATERIALIZED</code></span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>CTEs cannot contain GROUP BY in SQL Server</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">SQL Server inlines every reference. Compute the result once into a temp table if it is reused and costly. <code>MATERIALIZED</code> is PostgreSQL and SQLite syntax.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>WITH name AS (...)</code> names a step; the main query uses it like a table, and it lasts one statement.</li>
+<li>Chain CTEs with commas, one grain per step, and check each step before adding the next.</li>
+<li>A CTE can be referenced several times, so benchmarks and rows share one definition.</li>
+<li>Inline or materialize is the database's choice; SQLite and PostgreSQL accept <code>MATERIALIZED</code> hints, SQL Server always inlines.</li>
+</ul><div class="lesson-done" data-lesson="06-subqueries-ctes/04-ctes" data-review="A CTE (WITH name AS (...)) names a subquery at the top of a statement; chain CTEs to build a result step by step, and check each step on its own before adding the next."><p class="ld-review"><strong>Key idea:</strong> A CTE (WITH name AS (...)) names a subquery at the top of a statement; chain CTEs to build a result step by step, and check each step on its own before adding the next.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/06-subqueries-ctes/03-correlated-subqueries.html"><span>Previous</span>Correlated subqueries</a><a class="pg-next" href="../../course/06-subqueries-ctes/05-recursive-ctes.html"><span>Next</span>Recursive CTEs</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

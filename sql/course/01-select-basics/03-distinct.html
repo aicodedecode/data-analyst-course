@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unique values with DISTINCT | SQL for Data Analysts</title>
+<meta name="description" content="Unique values with DISTINCT: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. When you meet a new column, listing its distinct values is the fastest way to learn what it contains and to spot typos before they break a report.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/01-select-basics/03-distinct.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unique values with DISTINCT | SQL for Data Analysts">
+<meta property="og:description" content="Unique values with DISTINCT: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. When you meet a new column, listing its distinct values is the fastest way to learn what it contains and to spot typos before they break a report.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/01-select-basics/03-distinct.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/01-select-basics/index.html">01 Querying with SELECT</a></li><li aria-current="page">Unique values with DISTINCT</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 01</span><span class="ln-title">Querying with SELECT</span></summary><ol><li><a href="../../course/01-select-basics/01-select-from.html" data-lesson="01-select-basics/01-select-from"><span class="ls-n">1</span><span class="ls-t">SELECT and FROM</span></a></li><li><a href="../../course/01-select-basics/02-expressions-and-aliases.html" data-lesson="01-select-basics/02-expressions-and-aliases"><span class="ls-n">2</span><span class="ls-t">Calculated columns and aliases</span></a></li><li><a href="../../course/01-select-basics/03-distinct.html" aria-current="page" data-lesson="01-select-basics/03-distinct"><span class="ls-n">3</span><span class="ls-t">Unique values with DISTINCT</span></a></li><li><a href="../../course/01-select-basics/04-order-by.html" data-lesson="01-select-basics/04-order-by"><span class="ls-n">4</span><span class="ls-t">Sorting with ORDER BY</span></a></li><li><a href="../../course/01-select-basics/05-limit-and-top.html" data-lesson="01-select-basics/05-limit-and-top"><span class="ls-n">5</span><span class="ls-t">LIMIT, OFFSET and TOP</span></a></li><li><a href="../../course/01-select-basics/06-style-and-comments.html" data-lesson="01-select-basics/06-style-and-comments"><span class="ls-n">6</span><span class="ls-t">Readable SQL, comments and style</span></a></li><li><a href="../../course/01-select-basics/quiz.html" class="ls-quiz" data-quiz="01-select-basics"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="01-select-basics/03-distinct"><header class="lesson-head"><p class="kicker">Module 01 · Lesson 3 of 6 · 25 min</p><h1>Unique values with DISTINCT</h1><p class="job"><span class="job-label">On the job</span> When you meet a new column, listing its distinct values is the fastest way to learn what it contains and to spot typos before they break a report.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>List the unique values of a column with SELECT DISTINCT</li><li>Explain that DISTINCT applies to the whole row, not to one column</li><li>Predict how DISTINCT treats NULL</li><li>Use DISTINCT to profile a column for inconsistent labels</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>A new stakeholder asks: "Which regions do we sell to?" The <code>orders</code> table has almost 3,000 rows, and <code>region</code> repeats
+on every one of them. You do not want 3,000 rows; you want each region once. <code>SELECT DISTINCT</code> returns each unique
+row only once.</p>
+<h2 id="one-column-each-value-once">One column, each value once</h2>
+<p>Put <code>DISTINCT</code> straight after <code>SELECT</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Every region we sell to</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Every region we sell to</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> region
+<span class="k">FROM</span> orders;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT DISTINCT region
+FROM orders;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Five rows: East, International, North, South and West. Compare it with the same query without <code>DISTINCT</code>, which
+returns one row per order:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Without DISTINCT: one row per order</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Without DISTINCT: one row per order</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> region
+<span class="k">FROM</span> orders
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT region
+FROM orders
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>DISTINCT</code> does not change the table. It removes duplicate rows from the result after the columns are chosen.
+The order of the distinct values is not guaranteed; add <code>ORDER BY</code> (next lesson) when you need them sorted:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Categories, alphabetically</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Categories, alphabetically</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> category
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> category;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT DISTINCT category
+FROM products
+ORDER BY category;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="several-columns-unique-combinations">Several columns: unique combinations</h2>
+<p>With more than one column, <code>DISTINCT</code> keeps each unique <strong>combination</strong> of values:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Every category and subcategory pair</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Every category and subcategory pair</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> category, subcategory
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> category, subcategory;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT DISTINCT category, subcategory
+FROM products
+ORDER BY category, subcategory;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The result has 15 rows. <code>Books</code> appears three times, once for each of its subcategories, because each
+(category, subcategory) pair is different. This is the catalog's structure at a glance.</p>
+<p>Unique combinations answer real questions. Which channels use a store, and which stores?</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Channel and store combinations</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Channel and store combinations</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> channel, store_id
+<span class="k">FROM</span> orders
+<span class="k">ORDER</span> <span class="k">BY</span> channel, store_id;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT DISTINCT channel, store_id
+FROM orders
+ORDER BY channel, store_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Marketplace and Online appear once each with an empty <code>store_id</code>, and Store appears ten times, once per store. In
+one small result you have confirmed a rule from the schema: only Store orders have a store.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Expecting DISTINCT to apply to one column</span></p><p><code>SELECT DISTINCT city, first_name FROM customers</code> does <strong>not</strong> give one row per city. It gives one row per unique
+(city, first_name) pair, 387 rows. <code>DISTINCT</code> always looks at every selected column together, and writing
+<code>DISTINCT(city), first_name</code> changes nothing: the parentheses just wrap <code>city</code> as an ordinary expression. If you want
+one row per city with some value from each, you need <code>GROUP BY</code> (module 4).</p></aside>
+<h2 id="distinct-and-null">DISTINCT and NULL</h2>
+<p>Normally <code>NULL</code> is not equal to anything, not even another <code>NULL</code>. <code>DISTINCT</code> is an exception: it treats all <code>NULL</code>s
+as the same value and keeps one of them.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Traffic sources, including unknown</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Traffic sources, including unknown</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> utm_source
+<span class="k">FROM</span> web_events
+<span class="k">ORDER</span> <span class="k">BY</span> utm_source;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT DISTINCT utm_source
+FROM web_events
+ORDER BY utm_source;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Six rows: five named sources plus one <code>NULL</code> row for visits with an unknown source. In SQLite the <code>NULL</code> sorts first.
+When you report "the sources we see", decide whether the unknown row belongs in the list.</p>
+<h2 id="expressions-work-too">Expressions work too</h2>
+<p><code>DISTINCT</code> applies to whatever the <code>SELECT</code> list produces, including calculations:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Discount rates in use, as percentages</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Discount rates in use, as percentages</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> discount * <span class="m">100</span> <span class="k">AS</span> discount_pct
+<span class="k">FROM</span> order_items
+<span class="k">ORDER</span> <span class="k">BY</span> discount_pct;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT DISTINCT discount * 100 AS discount_pct
+FROM order_items
+ORDER BY discount_pct;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Brightcart uses only five discount levels: 0, 5, 10, 15 and 20 percent.</p>
+<h2 id="profiling-a-messy-column">Profiling a messy column</h2>
+<p>At work, <code>DISTINCT</code> is often the first query you run on a column you do not trust. The <code>raw_leads</code> table comes from a
+CRM export:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">How many ways can one label be written?</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: How many ways can one label be written?</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> source
+<span class="k">FROM</span> raw_leads
+<span class="k">ORDER</span> <span class="k">BY</span> source;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT DISTINCT source
+FROM raw_leads
+ORDER BY source;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>You will see <code>LinkedIn</code> and <code>linkedin</code> (lowercase, with a trailing space), and <code>Website</code> and <code>website</code>. To the
+database these are different values, so a report grouped by <code>source</code> would split LinkedIn leads into two rows. You
+will clean labels like this in module 9; spotting them is the first step.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Counting distinct values</span></p><p>To know <em>how many</em> unique values a column has without listing them, use <code>COUNT(DISTINCT column)</code>:
+<code>SELECT COUNT(DISTINCT city) FROM customers;</code> returns 17. Note that <code>COUNT(DISTINCT ...)</code> ignores <code>NULL</code>, unlike
+<code>SELECT DISTINCT</code>. Module 4 covers this properly.</p></aside>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">How many cities and segments?</span></figcaption><div class="ed "><label class="sr-only" for="ed9">SQL editor: How many cities and segments?</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(<span class="k">DISTINCT</span> city)    <span class="k">AS</span> cities,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> segment) <span class="k">AS</span> segments
+<span class="k">FROM</span> customers;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT COUNT(DISTINCT city)    AS cities,
+       COUNT(DISTINCT segment) AS segments
+FROM customers;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-warning"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Warning</span><span class="co-title">DISTINCT is not a fix for duplicates you do not understand</span></p><p>If a query returns the same row twice when it should not, adding <code>DISTINCT</code> hides the symptom but not the cause,
+which is often a join that matched more rows than expected (module 5). Find out why the duplicates appear before
+you remove them, or your totals may still be wrong.</p>
+<p>[!dialect] DISTINCT ON in PostgreSQL
+PostgreSQL also has <code>DISTINCT ON (column)</code>, which keeps the first row for each value of that column according to
+<code>ORDER BY</code>. It is handy for "latest order per customer", but it is not available in SQL Server, MySQL or SQLite.
+You will learn the portable way, with <code>ROW_NUMBER()</code>, in module 8.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> <span class="k">ON</span> (customer_id) customer_id, order_id, order_date
+<span class="k">FROM</span> orders
+<span class="k">ORDER</span> <span class="k">BY</span> customer_id, order_date <span class="k">DESC</span>;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="01-select-basics/03-distinct#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Customer segments</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return each customer <code>segment</code> once (one row per segment).</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Customer segments</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> segment
+<span class="k">FROM</span> customers;
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT segment
+FROM customers;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Put <code>DISTINCT</code> right after <code>SELECT</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="k">DISTINCT</span> segment
+<span class="k">FROM</span> customers;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Without <code>DISTINCT</code>, the segment repeats once per customer (600 rows). With it, each of the three segments appears once.</p></details><template class="sol-src">SELECT DISTINCT segment
+FROM customers;</template></section>
+<section class="ex" id="ex-2" data-ex="01-select-basics/03-distinct#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Countries and cities</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return every unique combination of <code>country</code> and <code>city</code> from <code>customers</code>, one row per combination, sorted by
+<code>country</code> and then <code>city</code>, both A to Z.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Countries and cities</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>SELECT DISTINCT country, city</code>, then <code>ORDER BY country, city</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="k">DISTINCT</span> country, city
+<span class="k">FROM</span> customers
+<span class="k">ORDER</span> <span class="k">BY</span> country, city;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>DISTINCT</code> keeps each (country, city) pair once. Sorting by both columns makes the order fully determined because the
+pairs are unique.</p></details><template class="sol-src">SELECT DISTINCT country, city
+FROM customers
+ORDER BY country, city;</template></section>
+<section class="ex" id="ex-3" data-ex="01-select-basics/03-distinct#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Job titles in each department</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>HR wants to know which job titles exist in each department. Return every unique combination of <code>department_id</code> and
+<code>job_title</code> from <code>employees</code> (one row per combination).</p></div><div class="ed "><label class="sr-only" for="ed12">Your answer for: Job titles in each department</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>List both columns after <code>SELECT DISTINCT</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="k">DISTINCT</span> department_id, job_title
+<span class="k">FROM</span> employees;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Most titles belong to one department, but "Store Manager" appears in two, so it shows up twice. With 220 employees,
+the result shrinks to 29 combinations.</p></details><template class="sol-src">SELECT DISTINCT department_id, job_title
+FROM employees;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="01-select-basics/03-distinct#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span><code>products</code> has 46 rows in 5 categories. How many rows does <code>SELECT DISTINCT category, product_name FROM products;</code> return?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>5</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>46</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>51</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>230</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Every product name is unique, so every (category, product_name) pair is unique. <code>DISTINCT</code> judges the whole row.</p></div></div>
+<div class="chk" data-chk="01-select-basics/03-distinct#c2" data-a="2"><div class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><p>The <code>state</code> column contains several Indian states and some NULLs. How does <code>SELECT DISTINCT state FROM customers;</code>
+treat the NULLs?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>It drops them</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>It returns one NULL row for each customer with no state</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>It returns a single NULL row</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>It raises an error</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>DISTINCT</code> treats all NULLs as one value, so they collapse into a single row. <code>COUNT(DISTINCT state)</code>, by contrast, ignores NULLs.</p></div></div>
+<div class="chk" data-chk="01-select-basics/03-distinct#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span><code>SELECT DISTINCT source FROM raw_leads;</code> returns both <code>LinkedIn</code> and <code>linkedin</code>. What does this tell you?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>DISTINCT is case-insensitive and failed</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>The values differ in case and spacing, so the column needs cleaning before you group by it</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>The table has duplicate rows that should be deleted</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>There are two different lead sources called LinkedIn</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">To the database, different case or a trailing space makes a different value. DISTINCT reveals the variants; cleaning them is a separate step.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>SELECT DISTINCT</code> returns each unique row once; with several columns, each unique combination.</li>
+<li>It applies to all selected columns together, never to just the first one.</li>
+<li>All NULLs count as one value in <code>DISTINCT</code>.</li>
+<li>Use it to learn and profile columns, not to hide duplicates you cannot explain.</li>
+</ul><div class="lesson-done" data-lesson="01-select-basics/03-distinct" data-review="SELECT DISTINCT removes duplicate rows from the result, judging the combination of all selected columns; NULLs count as one value."><p class="ld-review"><strong>Key idea:</strong> SELECT DISTINCT removes duplicate rows from the result, judging the combination of all selected columns; NULLs count as one value.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/01-select-basics/02-expressions-and-aliases.html"><span>Previous</span>Calculated columns and aliases</a><a class="pg-next" href="../../course/01-select-basics/04-order-by.html"><span>Next</span>Sorting with ORDER BY</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

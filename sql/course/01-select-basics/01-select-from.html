@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SELECT and FROM | SQL for Data Analysts</title>
+<meta name="description" content="SELECT and FROM: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Every query you write at work, from a quick check to the SQL behind a dashboard, starts by choosing columns from a table.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/01-select-basics/01-select-from.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SELECT and FROM | SQL for Data Analysts">
+<meta property="og:description" content="SELECT and FROM: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Every query you write at work, from a quick check to the SQL behind a dashboard, starts by choosing columns from a table.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/01-select-basics/01-select-from.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/01-select-basics/index.html">01 Querying with SELECT</a></li><li aria-current="page">SELECT and FROM</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 01</span><span class="ln-title">Querying with SELECT</span></summary><ol><li><a href="../../course/01-select-basics/01-select-from.html" aria-current="page" data-lesson="01-select-basics/01-select-from"><span class="ls-n">1</span><span class="ls-t">SELECT and FROM</span></a></li><li><a href="../../course/01-select-basics/02-expressions-and-aliases.html" data-lesson="01-select-basics/02-expressions-and-aliases"><span class="ls-n">2</span><span class="ls-t">Calculated columns and aliases</span></a></li><li><a href="../../course/01-select-basics/03-distinct.html" data-lesson="01-select-basics/03-distinct"><span class="ls-n">3</span><span class="ls-t">Unique values with DISTINCT</span></a></li><li><a href="../../course/01-select-basics/04-order-by.html" data-lesson="01-select-basics/04-order-by"><span class="ls-n">4</span><span class="ls-t">Sorting with ORDER BY</span></a></li><li><a href="../../course/01-select-basics/05-limit-and-top.html" data-lesson="01-select-basics/05-limit-and-top"><span class="ls-n">5</span><span class="ls-t">LIMIT, OFFSET and TOP</span></a></li><li><a href="../../course/01-select-basics/06-style-and-comments.html" data-lesson="01-select-basics/06-style-and-comments"><span class="ls-n">6</span><span class="ls-t">Readable SQL, comments and style</span></a></li><li><a href="../../course/01-select-basics/quiz.html" class="ls-quiz" data-quiz="01-select-basics"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="01-select-basics/01-select-from"><header class="lesson-head"><p class="kicker">Module 01 · Lesson 1 of 6 · 25 min</p><h1>SELECT and FROM</h1><p class="job"><span class="job-label">On the job</span> Every query you write at work, from a quick check to the SQL behind a dashboard, starts by choosing columns from a table.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Write a query that returns chosen columns from one table</li><li>Explain when SELECT * is useful and when to avoid it</li><li>Read and fix the errors caused by a misspelled column or a misplaced comma</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The customer support team asks for a list of customers with their email and phone number. The <code>customers</code> table has
+11 columns, but they need only a few. The most basic SQL statement, <code>SELECT ... FROM ...</code>, returns exactly the
+columns you ask for from one table.</p>
+<h2 id="the-shape-of-a-query">The shape of a query</h2>
+<p>A query has two required parts for now:</p>
+<ul>
+<li><code>SELECT</code> followed by the columns you want, separated by commas.</li>
+<li><code>FROM</code> followed by the table that holds them.</li>
+</ul>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Contact details for support</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Contact details for support</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> first_name, last_name, email, phone
+<span class="k">FROM</span> customers
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT first_name, last_name, email, phone
+FROM customers
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The result has one row per customer and the four columns you listed, in the order you listed them. (<code>LIMIT 10</code>
+shows only the first 10 rows; you will learn it in lesson 5 of this module.)</p>
+<p>A query <strong>reads</strong> data. It never changes the table: run it a hundred times and <code>customers</code> stays the same.</p>
+<h2 id="choosing-and-ordering-columns">Choosing and ordering columns</h2>
+<p>You can list columns in any order, and the result follows your order, not the table's:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Columns in the order you choose</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Columns in the order you choose</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> city, segment, first_name
+<span class="k">FROM</span> customers
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT city, segment, first_name
+FROM customers
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>You can even list the same column twice, which is occasionally useful when you will transform one copy later.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The product catalog, key columns only</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: The product catalog, key columns only</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, category, unit_price
+<span class="k">FROM</span> products;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT product_name, category, unit_price
+FROM products;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>This returns all 46 products, one row each, with three of the nine columns.</p>
+<h2 id="select-returns-every-column">SELECT * returns every column</h2>
+<p><code>*</code> means "every column, in table order". It is the quickest way to see what a table holds:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Every column of every store</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Every column of every store</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> *
+<span class="k">FROM</span> stores;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT *
+FROM stores;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Use <code>*</code> for exploring. In queries you save, share or put behind a dashboard, list the columns by name instead:</p>
+<ul>
+<li>The reader can see exactly what the query returns.</li>
+<li>If someone adds a column to the table later, your result does not silently change shape.</li>
+<li>On large tables, fetching only the columns you need is faster, especially in column-oriented warehouses such as
+  BigQuery and Snowflake, which charge or slow down by the columns they scan.</li>
+</ul>
+<h2 id="keywords-case-and-semicolons">Keywords, case and semicolons</h2>
+<p>SQL keywords are not case-sensitive: <code>SELECT</code>, <code>select</code> and <code>Select</code> all work. The convention, which this course
+follows, is uppercase keywords and lowercase table and column names.</p>
+<p>A semicolon ends a statement. With a single statement it is often optional, but it is required to separate two
+statements in one script, so make it a habit.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Two statements in one block</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Two statements in one block</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> department_name <span class="k">FROM</span> departments;
+<span class="k">SELECT</span> store_name <span class="k">FROM</span> stores;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT department_name FROM departments;
+SELECT store_name FROM stores;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The editor shows the result of the last statement, the store names.</p>
+<p>Line breaks and extra spaces do not matter to the database. <code>SELECT first_name FROM customers</code> on one line is the
+same query as the formatted version; you format for people, not for the engine.</p>
+<h2 id="select-without-a-table">SELECT without a table</h2>
+<p><code>SELECT</code> can also evaluate expressions without reading any table. This is handy for testing a calculation or a
+function before you use it on real columns:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A quick calculator</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: A quick calculator</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="m">1250</span> * <span class="m">3</span> <span class="k">AS</span> three_units, <span class="s">&#x27;Brightcart&#x27;</span> <span class="k">AS</span> company;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT 1250 * 3 AS three_units, &#x27;Brightcart&#x27; AS company;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Selecting without FROM</span></p><p>PostgreSQL, SQL Server, MySQL, SQLite, BigQuery and Snowflake all accept <code>SELECT</code> without <code>FROM</code>. Oracle requires
+a table, so it provides a one-row dummy table called <code>DUAL</code>.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">Oracle</span><button type="button" class="btn-copy" aria-label="Copy Oracle code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="m">1250</span> * <span class="m">3</span> <span class="k">AS</span> three_units <span class="k">FROM</span> dual;</code></pre></figure>
+<h2 id="when-a-query-goes-wrong">When a query goes wrong</h2>
+<p>A misspelled column name stops the query with an error that names the problem:</p>
+<figure class="sql-run expect-error" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">This query fails on purpose</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> first_name, emial
+<span class="k">FROM</span> customers;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT first_name, emial
+FROM customers;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>SQLite reports <code>no such column: emial</code>. PostgreSQL says <code>column "emial" does not exist</code>, SQL Server says
+<code>Invalid column name 'emial'</code>. Read the message: it nearly always tells you which word is wrong.</p>
+<p>A comma right before <code>FROM</code> is also an error, because the database expects another column after it:</p>
+<figure class="sql-run expect-error" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">This query fails on purpose</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> first_name, last_name,
+<span class="k">FROM</span> customers;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT first_name, last_name,
+FROM customers;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">A missing comma does not cause an error</span></p><p>Forget the comma between two columns and the query still runs, but wrongly. In <code>SELECT first_name last_name</code>, the
+database treats <code>last_name</code> as a new name (an alias) for <code>first_name</code>. You get one column, labeled <code>last_name</code>,
+full of first names. Run the block below and look at the header.</p></aside>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The missing-comma trap</span></figcaption><div class="ed "><label class="sr-only" for="ed9">SQL editor: The missing-comma trap</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> first_name last_name, city
+<span class="k">FROM</span> customers
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT first_name last_name, city
+FROM customers
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Two columns came back, not three, and the one labeled <code>last_name</code> holds first names. When a result has fewer columns
+than you expected, look for a missing comma.</p>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="01-select-basics/01-select-from#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Product list for the website team</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>product_name</code>, <code>brand</code> and <code>unit_price</code> of every product (one row per product).</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Product list for the website team</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name
+<span class="k">FROM</span> products;
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT product_name
+FROM products;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>List the three columns after <code>SELECT</code>, separated by commas, then <code>FROM products</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> product_name, brand, unit_price
+<span class="k">FROM</span> products;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>SELECT</code> returns only the columns you name. Every product appears because there is no filter.</p></details><template class="sol-src">SELECT product_name, brand, unit_price
+FROM products;</template></section>
+<section class="ex" id="ex-2" data-ex="01-select-basics/01-select-from#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Employee directory</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>HR needs a directory. Return the <code>first_name</code>, <code>last_name</code>, <code>job_title</code> and <code>email</code> of every employee (one row per
+employee, current and former).</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Employee directory</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>All four columns are in the <code>employees</code> table. Check each comma.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> first_name, last_name, job_title, email
+<span class="k">FROM</span> employees;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The table also contains salaries and ratings. Selecting only the columns the request needs avoids sharing sensitive
+data by accident, which matters at work.</p></details><template class="sol-src">SELECT first_name, last_name, job_title, email
+FROM employees;</template></section>
+<section class="ex" id="ex-3" data-ex="01-select-basics/01-select-from#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Fix the broken query</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>The starter query was meant to return each store's <code>store_id</code>, <code>store_name</code> and <code>city</code> (one row per store), but it
+returns only two columns. Fix it.</p></div><div class="ed "><label class="sr-only" for="ed12">Your answer for: Fix the broken query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> store_id, store_name city
+<span class="k">FROM</span> stores;
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT store_id, store_name city
+FROM stores;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Look at the header of the result. One column is missing because a comma is missing.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> store_id, store_name, city
+<span class="k">FROM</span> stores;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Without the comma, <code>city</code> became an alias for <code>store_name</code>. Adding the comma makes it a column again.</p></details><template class="sol-src">SELECT store_id, store_name, city
+FROM stores;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="01-select-basics/01-select-from#c1" data-a="1"><div class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span><p>What does this query return?</p>
+<pre tabindex="0"><code>SELECT city, first_name FROM customers;
+</code></pre></div><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>Every column of <code>customers</code>, sorted by city</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>Two columns, <code>city</code> then <code>first_name</code>, with one row per customer</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>One row per city</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>An error, because <code>city</code> comes after <code>first_name</code> in the table</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The result follows the column order in your SELECT list. There is no filter or grouping, so every customer appears once.</p></div></div>
+<div class="chk" data-chk="01-select-basics/01-select-from#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><code>SELECT first_name last_name FROM customers;</code> runs without an error. What does it return?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>Two columns, first name and last name</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>One column labeled <code>last_name</code> that contains first names</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>One column with first and last names joined</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>No rows</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Without a comma, <code>last_name</code> is read as an alias for <code>first_name</code>. This silent mistake is easy to miss in a long query.</p></div></div>
+<div class="chk" data-chk="01-select-basics/01-select-from#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Why should a query behind a dashboard list column names instead of using <code>SELECT *</code>?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span><code>SELECT *</code> is not standard SQL</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span><code>SELECT *</code> returns the rows in random order</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>The output stays the same shape if columns are added to the table, and readers can see what it returns</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span><code>SELECT *</code> only works on small tables</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>*</code> is fine for exploring, but named columns make a query predictable, readable and cheaper to run on wide tables.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>SELECT</code> lists columns, separated by commas; <code>FROM</code> names the table.</li>
+<li>The result follows the column order you write; a query never changes the data.</li>
+<li>Use <code>*</code> to explore, named columns for anything you save or share.</li>
+<li>Fewer columns than expected usually means a missing comma.</li>
+</ul><div class="lesson-done" data-lesson="01-select-basics/01-select-from" data-review="SELECT lists the columns you want, separated by commas, and FROM names the table they come from; name columns explicitly instead of using * in work you share."><p class="ld-review"><strong>Key idea:</strong> SELECT lists the columns you want, separated by commas, and FROM names the table they come from; name columns explicitly instead of using * in work you share.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/00-start-here/05-setup-and-dialects.html"><span>Previous</span>Set up a real database and know your dialect</a><a class="pg-next" href="../../course/01-select-basics/02-expressions-and-aliases.html"><span>Next</span>Calculated columns and aliases</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

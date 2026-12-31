@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CROSS JOIN and generating combinations | SQL for Data Analysts</title>
+<meta name="description" content="CROSS JOIN and generating combinations: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Dashboards need a row for every store and every month, even months with no sales, and building that complete grid before joining the facts is what CROSS JOIN is for.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/05-joins/06-cross-joins.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CROSS JOIN and generating combinations | SQL for Data Analysts">
+<meta property="og:description" content="CROSS JOIN and generating combinations: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Dashboards need a row for every store and every month, even months with no sales, and building that complete grid before joining the facts is what CROSS JOIN is for.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/05-joins/06-cross-joins.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/05-joins/index.html">05 Joining tables</a></li><li aria-current="page">CROSS JOIN and generating combinations</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 05</span><span class="ln-title">Joining tables</span></summary><ol><li><a href="../../course/05-joins/01-inner-join.html" data-lesson="05-joins/01-inner-join"><span class="ls-n">1</span><span class="ls-t">INNER JOIN</span></a></li><li><a href="../../course/05-joins/02-outer-joins.html" data-lesson="05-joins/02-outer-joins"><span class="ls-n">2</span><span class="ls-t">LEFT, RIGHT and FULL OUTER JOIN</span></a></li><li><a href="../../course/05-joins/03-multi-table-joins.html" data-lesson="05-joins/03-multi-table-joins"><span class="ls-n">3</span><span class="ls-t">Joining three or more tables</span></a></li><li><a href="../../course/05-joins/04-self-joins.html" data-lesson="05-joins/04-self-joins"><span class="ls-n">4</span><span class="ls-t">Self joins and hierarchies</span></a></li><li><a href="../../course/05-joins/05-semi-and-anti-joins.html" data-lesson="05-joins/05-semi-and-anti-joins"><span class="ls-n">5</span><span class="ls-t">Semi joins and anti joins</span></a></li><li><a href="../../course/05-joins/06-cross-joins.html" aria-current="page" data-lesson="05-joins/06-cross-joins"><span class="ls-n">6</span><span class="ls-t">CROSS JOIN and generating combinations</span></a></li><li><a href="../../course/05-joins/07-join-pitfalls.html" data-lesson="05-joins/07-join-pitfalls"><span class="ls-n">7</span><span class="ls-t">Join pitfalls, fan-out and double counting</span></a></li><li><a href="../../course/05-joins/quiz.html" class="ls-quiz" data-quiz="05-joins"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="05-joins/06-cross-joins"><header class="lesson-head"><p class="kicker">Module 05 · Lesson 6 of 7 · 30 min</p><h1>CROSS JOIN and generating combinations</h1><p class="job"><span class="job-label">On the job</span> Dashboards need a row for every store and every month, even months with no sales, and building that complete grid before joining the facts is what CROSS JOIN is for.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Produce every combination of two sets with CROSS JOIN and predict the row count</li><li>Build a complete dimension grid (month x store, month x category) and left join facts onto it</li><li>Zero-fill missing combinations with COUNT and COALESCE</li><li>Recognize an accidental cross join from a missing join condition</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The retail director looks at a chart of monthly orders per store and asks why Ahmedabad has no bar for March.
+Did the store sell nothing, or is the data missing? A <code>GROUP BY</code> over <code>orders</code> cannot tell you, because a month
+with zero orders produces <strong>no row</strong> at all. To show zeros, you first need a row for every store and every month,
+and only then count the orders that fall into each. Building that grid is the job of <code>CROSS JOIN</code>.</p>
+<h2 id="every-combination">Every combination</h2>
+<p><code>CROSS JOIN</code> has no <code>ON</code> clause. It pairs every row of the left table with every row of the right table, a
+<strong>Cartesian product</strong>. If one side has <em>m</em> rows and the other <em>n</em>, the result has <em>m x n</em> rows.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Every store paired with every sales channel</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Every store paired with every sales channel</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> s.store_name,
+       ch.channel
+<span class="k">FROM</span> stores s
+<span class="k">CROSS</span> <span class="k">JOIN</span> (<span class="k">SELECT</span> <span class="k">DISTINCT</span> channel <span class="k">FROM</span> orders) ch
+<span class="k">ORDER</span> <span class="k">BY</span> s.store_id, ch.channel;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT s.store_name,
+       ch.channel
+FROM stores s
+CROSS JOIN (SELECT DISTINCT channel FROM orders) ch
+ORDER BY s.store_id, ch.channel;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>10 stores x 3 channels = 30 rows. The parenthesized <code>SELECT DISTINCT</code> builds a one-column list of channels and is
+used like a table (a derived table; see
+<a href="../06-subqueries-ctes/02-subqueries-in-from-and-in.html">Subqueries in FROM and IN</a>).</p>
+<p>Always predict the size before running a cross join. 10 x 3 is harmless; <code>orders</code> x <code>order_items</code> would be
+2,957 x 5,167, more than 15 million rows.</p>
+<h2 id="building-a-month-list">Building a month list</h2>
+<p>The grid needs a list of months. Brightcart's <code>budgets</code> table happens to have exactly one entry per month for
+2024 and 2025 in <code>budget_month</code>, so its distinct values make a reliable calendar:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The 12 months of 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: The 12 months of 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> budget_month <span class="k">AS</span> month
+<span class="k">FROM</span> budgets
+<span class="k">WHERE</span> budget_month <span class="k">LIKE</span> <span class="s">&#x27;2025-%&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> month;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT DISTINCT budget_month AS month
+FROM budgets
+WHERE budget_month LIKE &#x27;2025-%&#x27;
+ORDER BY month;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Do <strong>not</strong> build the calendar from the fact table itself (<code>SELECT DISTINCT strftime('%Y-%m', order_date) FROM orders</code>):
+a month with no orders anywhere would be missing from the calendar too, which is the very gap you are trying to
+expose. Real warehouses keep a calendar (date dimension) table for this purpose, and you can generate one with a
+recursive query, covered in <a href="../06-subqueries-ctes/05-recursive-ctes.html">Recursive CTEs</a>.</p>
+<h2 id="grid-first-then-facts-zero-filling">Grid first, then facts: zero-filling</h2>
+<p>The pattern has two steps:</p>
+<ol>
+<li><code>CROSS JOIN</code> the dimensions to get every combination (store x month).</li>
+<li><code>LEFT JOIN</code> the facts onto the grid, so combinations without facts survive with NULLs, and count the fact key.</li>
+</ol>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Non-cancelled orders per store per month in 2025, zeros included</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Non-cancelled orders per store per month in 2025, zeros included</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> s.store_name,
+       m.month,
+       <span class="f">COUNT</span>(o.order_id) <span class="k">AS</span> orders
+<span class="k">FROM</span> stores s
+<span class="k">CROSS</span> <span class="k">JOIN</span> (<span class="k">SELECT</span> <span class="k">DISTINCT</span> budget_month <span class="k">AS</span> month
+            <span class="k">FROM</span> budgets
+            <span class="k">WHERE</span> budget_month <span class="k">LIKE</span> <span class="s">&#x27;2025-%&#x27;</span>) m
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders o
+  <span class="k">ON</span> o.store_id = s.store_id
+ <span class="k">AND</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date) = m.month
+ <span class="k">AND</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> s.store_id, s.store_name, m.month
+<span class="k">ORDER</span> <span class="k">BY</span> orders, s.store_id, m.month
+<span class="k">LIMIT</span> <span class="m">12</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">SELECT s.store_name,
+       m.month,
+       COUNT(o.order_id) AS orders
+FROM stores s
+CROSS JOIN (SELECT DISTINCT budget_month AS month
+            FROM budgets
+            WHERE budget_month LIKE &#x27;2025-%&#x27;) m
+LEFT JOIN orders o
+  ON o.store_id = s.store_id
+ AND strftime(&#x27;%Y-%m&#x27;, o.order_date) = m.month
+ AND o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY s.store_id, s.store_name, m.month
+ORDER BY orders, s.store_id, m.month
+LIMIT 12;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The full result has 120 rows (10 stores x 12 months), and 9 of them are 0. Ahmedabad had no non-cancelled
+orders in March, April, May or July 2025, which is now a fact on the chart rather than a missing bar. Everything
+you learned about outer joins applies: the order conditions sit in <code>ON</code>, and you count <code>o.order_id</code>, not <code>*</code>.</p>
+<p>For sums, wrap the aggregate in <code>COALESCE</code> so an empty cell shows 0 instead of NULL:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Revenue per category per month, East region, 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Revenue per category per month, East region, 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> m.month,
+       p.category,
+       <span class="f">ROUND</span>(<span class="f">COALESCE</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">0</span>), <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> (<span class="k">SELECT</span> <span class="k">DISTINCT</span> budget_month <span class="k">AS</span> month
+      <span class="k">FROM</span> budgets
+      <span class="k">WHERE</span> budget_month <span class="k">LIKE</span> <span class="s">&#x27;2025-%&#x27;</span>) m
+<span class="k">CROSS</span> <span class="k">JOIN</span> (<span class="k">SELECT</span> <span class="k">DISTINCT</span> category <span class="k">FROM</span> products) p
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders o
+  <span class="k">ON</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date) = m.month
+ <span class="k">AND</span> o.region = <span class="s">&#x27;East&#x27;</span>
+ <span class="k">AND</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">LEFT</span> <span class="k">JOIN</span> order_items oi
+  <span class="k">ON</span> oi.order_id = o.order_id
+ <span class="k">AND</span> oi.product_id <span class="k">IN</span> (<span class="k">SELECT</span> product_id <span class="k">FROM</span> products <span class="k">WHERE</span> category = p.category)
+<span class="k">GROUP</span> <span class="k">BY</span> m.month, p.category
+<span class="k">ORDER</span> <span class="k">BY</span> revenue, m.month, p.category
+<span class="k">LIMIT</span> <span class="m">8</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">SELECT m.month,
+       p.category,
+       ROUND(COALESCE(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 0), 2) AS revenue
+FROM (SELECT DISTINCT budget_month AS month
+      FROM budgets
+      WHERE budget_month LIKE &#x27;2025-%&#x27;) m
+CROSS JOIN (SELECT DISTINCT category FROM products) p
+LEFT JOIN orders o
+  ON strftime(&#x27;%Y-%m&#x27;, o.order_date) = m.month
+ AND o.region = &#x27;East&#x27;
+ AND o.status &lt;&gt; &#x27;Cancelled&#x27;
+LEFT JOIN order_items oi
+  ON oi.order_id = o.order_id
+ AND oi.product_id IN (SELECT product_id FROM products WHERE category = p.category)
+GROUP BY m.month, p.category
+ORDER BY revenue, m.month, p.category
+LIMIT 8;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>60 rows, four of them 0. This version works but is awkward: every East order is joined to every category, and the
+<code>IN</code> filter throws most lines away. In the next module you will pre-aggregate the facts in a subquery or CTE and
+join the small summary onto the grid, which is the cleaner habit.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Zero-fill in the database, not the chart</span></p><p>BI tools can sometimes "show items with no data", but only for values they already know. A grid built in SQL
+makes zeros explicit, keeps averages honest (a month with 0 orders lowers the average; a missing month does not)
+and lets the next step, such as month-over-month change, compare the right months.</p></aside>
+<h2 id="when-a-cross-join-is-an-accident">When a cross join is an accident</h2>
+<p>A join with a missing or always-true condition behaves like a cross join. The old comma syntax makes this easy to
+do by mistake:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A forgotten join condition multiplies rows</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: A forgotten join condition multiplies rows</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> row_count
+<span class="k">FROM</span> stores s, departments d;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT COUNT(*) AS row_count
+FROM stores s, departments d;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>90 rows: 10 stores x 9 departments, with no relationship between them. On large tables this is how a query
+"hangs" or a total comes out thousands of times too big.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Reading a huge row count as real data</span></p><p>If a join's row count is close to the product of the two table sizes, you almost certainly lost or mistyped a
+join condition. Compare <code>COUNT(*)</code> after the join with the row count of the table at your intended grain.</p>
+<p>[!dialect] CROSS JOIN syntax
+<code>CROSS JOIN</code> and the comma form <code>FROM a, b</code> are standard and work in PostgreSQL, SQL Server, MySQL, Oracle and
+SQLite. MySQL and SQLite also accept <code>CROSS JOIN ... ON</code> and treat it as an inner join; PostgreSQL, SQL Server
+and Oracle reject <code>ON</code> after <code>CROSS JOIN</code>. Do not rely on it. SQLite treats <code>CROSS JOIN</code> as a hint and never reorders its tables, which you can use to steer the
+query planner. SQL Server's <code>CROSS APPLY</code> is a different feature (a lateral join), not a Cartesian product.
+PostgreSQL can generate a calendar directly with <code>generate_series</code>:</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> m::<span class="k">date</span> <span class="k">AS</span> month, s.store_name
+<span class="k">FROM</span> <span class="f">generate_series</span>(<span class="k">DATE</span> <span class="s">&#x27;2025-01-01&#x27;</span>, <span class="k">DATE</span> <span class="s">&#x27;2025-12-01&#x27;</span>, <span class="k">INTERVAL</span> <span class="s">&#x27;1 month&#x27;</span>) <span class="k">AS</span> m
+<span class="k">CROSS</span> <span class="k">JOIN</span> stores <span class="k">AS</span> s;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="05-joins/06-cross-joins#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Region and category grid</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return every combination of the distinct store <code>region</code> values (from <code>stores</code>) and the distinct product
+<code>category</code> values (from <code>products</code>). Return <code>region</code> and <code>category</code>, one row per combination.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: Region and category grid</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> region
+<span class="k">FROM</span> stores
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT DISTINCT region
+FROM stores</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Cross join two <code>SELECT DISTINCT</code> derived tables. Expect 4 regions x 5 categories = 20 rows.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> r.region, c.category
+<span class="k">FROM</span> (<span class="k">SELECT</span> <span class="k">DISTINCT</span> region <span class="k">FROM</span> stores) r
+<span class="k">CROSS</span> <span class="k">JOIN</span> (<span class="k">SELECT</span> <span class="k">DISTINCT</span> category <span class="k">FROM</span> products) c;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Cross joining the full tables (10 stores x 46 products) and then using DISTINCT would also work, but reducing each
+side to its distinct values first keeps the intermediate result small.</p></details><template class="sol-src">SELECT r.region, c.category
+FROM (SELECT DISTINCT region FROM stores) r
+CROSS JOIN (SELECT DISTINCT category FROM products) c;</template></section>
+<section class="ex" id="ex-2" data-ex="05-joins/06-cross-joins#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Store orders per month with zeros</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For each store and each month of <strong>2025</strong>, count the store's <strong>non-cancelled</strong> orders. Return <code>store_name</code>,
+<code>month</code> (text <code>YYYY-MM</code>) and <code>orders</code>, one row per store and month (120 rows), with 0 where a store had no such
+order. Use <code>SELECT DISTINCT budget_month FROM budgets</code> for the list of months.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Store orders per month with zeros</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> s.store_name, <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date) <span class="k">AS</span> month, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> stores s <span class="k">ON</span> o.store_id = s.store_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> s.store_name, month
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT s.store_name, strftime(&#x27;%Y-%m&#x27;, o.order_date) AS month, COUNT(*) AS orders
+FROM orders o
+JOIN stores s ON o.store_id = s.store_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+GROUP BY s.store_name, month</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>stores CROSS JOIN</code> the 2025 months, then <code>LEFT JOIN orders</code> with the store, month and status conditions in <code>ON</code>.
+Count <code>o.order_id</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> s.store_name,
+       m.month,
+       <span class="f">COUNT</span>(o.order_id) <span class="k">AS</span> orders
+<span class="k">FROM</span> stores s
+<span class="k">CROSS</span> <span class="k">JOIN</span> (<span class="k">SELECT</span> <span class="k">DISTINCT</span> budget_month <span class="k">AS</span> month
+            <span class="k">FROM</span> budgets
+            <span class="k">WHERE</span> budget_month <span class="k">LIKE</span> <span class="s">&#x27;2025-%&#x27;</span>) m
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders o
+  <span class="k">ON</span> o.store_id = s.store_id
+ <span class="k">AND</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date) = m.month
+ <span class="k">AND</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> s.store_id, s.store_name, m.month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The starter only returns store-months that had orders (111 rows). The grid guarantees all 120, and the LEFT JOIN
+with <code>COUNT(o.order_id)</code> turns empty cells into 0.</p></details><template class="sol-src">SELECT s.store_name,
+       m.month,
+       COUNT(o.order_id) AS orders
+FROM stores s
+CROSS JOIN (SELECT DISTINCT budget_month AS month
+            FROM budgets
+            WHERE budget_month LIKE &#x27;2025-%&#x27;) m
+LEFT JOIN orders o
+  ON o.store_id = s.store_id
+ AND strftime(&#x27;%Y-%m&#x27;, o.order_date) = m.month
+ AND o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY s.store_id, s.store_name, m.month;</template></section>
+<section class="ex" id="ex-3" data-ex="05-joins/06-cross-joins#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Signups by month and segment</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For every month of <strong>2025</strong> and every customer <code>segment</code>, count the customers whose <code>signup_date</code> falls in that
+month. Return <code>month</code> (text <code>YYYY-MM</code>), <code>segment</code> and <code>signups</code>, with 0 for empty combinations. Use the 2025
+values of <code>budgets.budget_month</code> for months and the distinct <code>customers.segment</code> values for segments. Sort by
+<code>month</code>, then <code>segment</code>, both ascending.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Signups by month and segment</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Cross join the months with the distinct segments, then <code>LEFT JOIN customers</code> on the segment and
+<code>strftime('%Y-%m', signup_date) = month</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> m.month,
+       sg.segment,
+       <span class="f">COUNT</span>(c.customer_id) <span class="k">AS</span> signups
+<span class="k">FROM</span> (<span class="k">SELECT</span> <span class="k">DISTINCT</span> budget_month <span class="k">AS</span> month
+      <span class="k">FROM</span> budgets
+      <span class="k">WHERE</span> budget_month <span class="k">LIKE</span> <span class="s">&#x27;2025-%&#x27;</span>) m
+<span class="k">CROSS</span> <span class="k">JOIN</span> (<span class="k">SELECT</span> <span class="k">DISTINCT</span> segment <span class="k">FROM</span> customers) sg
+<span class="k">LEFT</span> <span class="k">JOIN</span> customers c
+  <span class="k">ON</span> c.segment = sg.segment
+ <span class="k">AND</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, c.signup_date) = m.month
+<span class="k">GROUP</span> <span class="k">BY</span> m.month, sg.segment
+<span class="k">ORDER</span> <span class="k">BY</span> m.month, sg.segment;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>12 months x 3 segments gives 36 rows. Month and segment together are unique in the grid, so the sort is fully
+determined.</p></details><template class="sol-src">SELECT m.month,
+       sg.segment,
+       COUNT(c.customer_id) AS signups
+FROM (SELECT DISTINCT budget_month AS month
+      FROM budgets
+      WHERE budget_month LIKE &#x27;2025-%&#x27;) m
+CROSS JOIN (SELECT DISTINCT segment FROM customers) sg
+LEFT JOIN customers c
+  ON c.segment = sg.segment
+ AND strftime(&#x27;%Y-%m&#x27;, c.signup_date) = m.month
+GROUP BY m.month, sg.segment
+ORDER BY m.month, sg.segment;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="05-joins/06-cross-joins#c1" data-a="2"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span><code>products</code> has 46 rows and <code>stores</code> has 10. How many rows does <code>SELECT * FROM products CROSS JOIN stores</code> return?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>56</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>46</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>460</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>10</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">A cross join returns every pairing: 46 x 10 = 460.</p></div></div>
+<div class="chk" data-chk="05-joins/06-cross-joins#c2" data-a="2"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>You cross join stores with months and then write <code>JOIN orders o ON ...</code> (an inner join) to count orders. What happens to store-months with no orders?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>They show 0</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>They show NULL</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>They disappear, so the grid no longer guarantees every combination</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>The query fails</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">An inner join needs a matching order, so empty cells are dropped. The facts must be LEFT JOINed onto the grid.</p></div></div>
+<div class="chk" data-chk="05-joins/06-cross-joins#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Why is <code>SELECT DISTINCT strftime('%Y-%m', order_date) FROM orders</code> a poor calendar for zero-filling monthly order counts?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span><code>strftime</code> cannot produce months</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>A month with no orders at all would be missing from the calendar itself</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>DISTINCT is not allowed inside a cross join</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>It returns dates in the wrong order</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The calendar must come from an independent source (a date table, a generated series or another complete list), or the gaps you want to show are already gone.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>CROSS JOIN</code> returns every combination: rows = m x n. Predict the size first.</li>
+<li>Zero-fill in two steps: cross join the dimensions into a grid, then left join the facts and count the fact key.</li>
+<li>Build calendars from an independent list, never from the fact table you are measuring.</li>
+<li>A row count near the product of two table sizes means a missing join condition.</li>
+</ul><div class="lesson-done" data-lesson="05-joins/06-cross-joins" data-review="CROSS JOIN pairs every row of one table with every row of another (rows = m x n); use it to build a complete grid, then LEFT JOIN the facts so missing combinations show as zero."><p class="ld-review"><strong>Key idea:</strong> CROSS JOIN pairs every row of one table with every row of another (rows = m x n); use it to build a complete grid, then LEFT JOIN the facts so missing combinations show as zero.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/05-joins/05-semi-and-anti-joins.html"><span>Previous</span>Semi joins and anti joins</a><a class="pg-next" href="../../course/05-joins/07-join-pitfalls.html"><span>Next</span>Join pitfalls, fan-out and double counting</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

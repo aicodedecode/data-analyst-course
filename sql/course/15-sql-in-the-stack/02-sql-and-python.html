@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL and Python (pandas) | SQL for Data Analysts</title>
+<meta name="description" content="SQL and Python (pandas): a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Analysts pull data from a database into pandas for statistics, charts and automation every week; doing the filtering and aggregation in SQL first, with parameterized queries, keeps that">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/15-sql-in-the-stack/02-sql-and-python.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SQL and Python (pandas) | SQL for Data Analysts">
+<meta property="og:description" content="SQL and Python (pandas): a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Analysts pull data from a database into pandas for statistics, charts and automation every week; doing the filtering and aggregation in SQL first, with parameterized queries, keeps that">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/15-sql-in-the-stack/02-sql-and-python.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/15-sql-in-the-stack/index.html">15 SQL in the analytics stack</a></li><li aria-current="page">SQL and Python (pandas)</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 15</span><span class="ln-title">SQL in the analytics stack</span></summary><ol><li><a href="../../course/15-sql-in-the-stack/01-sql-for-power-bi.html" data-lesson="15-sql-in-the-stack/01-sql-for-power-bi"><span class="ls-n">1</span><span class="ls-t">SQL for Power BI and BI tools</span></a></li><li><a href="../../course/15-sql-in-the-stack/02-sql-and-python.html" aria-current="page" data-lesson="15-sql-in-the-stack/02-sql-and-python"><span class="ls-n">2</span><span class="ls-t">SQL and Python (pandas)</span></a></li><li><a href="../../course/15-sql-in-the-stack/03-documenting-and-version-control.html" data-lesson="15-sql-in-the-stack/03-documenting-and-version-control"><span class="ls-n">3</span><span class="ls-t">Documenting, testing and versioning SQL</span></a></li><li><a href="../../course/15-sql-in-the-stack/04-take-home-and-interviews.html" data-lesson="15-sql-in-the-stack/04-take-home-and-interviews"><span class="ls-n">4</span><span class="ls-t">Take-home tests and live SQL interviews</span></a></li><li><a href="../../course/15-sql-in-the-stack/quiz.html" class="ls-quiz" data-quiz="15-sql-in-the-stack"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="15-sql-in-the-stack/02-sql-and-python"><header class="lesson-head"><p class="kicker">Module 15 · Lesson 2 of 4 · 40 min</p><h1>SQL and Python (pandas)</h1><p class="job"><span class="job-label">On the job</span> Analysts pull data from a database into pandas for statistics, charts and automation every week; doing the filtering and aggregation in SQL first, with parameterized queries, keeps that code fast and safe.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Run SQL from Python with sqlite3 and pandas.read_sql, and with SQLAlchemy for PostgreSQL</li><li>Pass values with query parameters instead of string formatting, and explain SQL injection</li><li>Decide which work belongs in SQL and which in pandas</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Every Monday you copy a query result into Excel, add a pivot, make a chart and email it. Python can do all of
+that on a schedule. The pattern is always the same: connect to the database, send a SQL query, receive a pandas
+DataFrame, analyze it. This lesson shows the connection code, the one security rule that matters most, and how
+to split the work between SQL and pandas.</p>
+<h2 id="from-sqlite-to-a-dataframe">From SQLite to a DataFrame</h2>
+<p>Python's standard library includes the <code>sqlite3</code> module, so the Brightcart database file can be queried with no
+installation beyond pandas. <code>pandas.read_sql_query</code> runs a query and returns a DataFrame.</p>
+<figure class="code"><figcaption><span class="lang">Python</span><button type="button" class="btn-copy" aria-label="Copy Python code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">import</span> sqlite3
+<span class="k">import</span> pandas <span class="k">as</span> pd
+
+con = sqlite3.<span class="f">connect</span>(<span class="s">&quot;course.sqlite&quot;</span>)
+
+sql = <span class="s">&quot;&quot;&quot;
+SELECT strftime(&#x27;%Y-%m&#x27;, o.order_date) AS month,
+       o.channel,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue
+FROM orders o
+JOIN order_items oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  AND o.order_date &gt;= &#x27;2025-01-01&#x27; AND o.order_date &lt; &#x27;2026-01-01&#x27;
+GROUP BY month, o.channel
+ORDER BY month, o.channel
+&quot;&quot;&quot;</span>
+
+monthly = pd.<span class="f">read_sql_query</span>(sql, con)
+<span class="f">print</span>(monthly.<span class="f">head</span>())
+<span class="f">print</span>(monthly.dtypes)   <span class="c"># month is object (text): SQLite returns dates as strings</span>
+
+<span class="c"># Reshape for a chart: one column per channel</span>
+wide = monthly.<span class="f">pivot</span>(index=<span class="s">&quot;month&quot;</span>, columns=<span class="s">&quot;channel&quot;</span>, values=<span class="s">&quot;revenue&quot;</span>)
+wide.<span class="f">plot</span>(title=<span class="s">&quot;2025 revenue by channel&quot;</span>)
+con.<span class="f">close</span>()</code></pre></figure>
+<p>The SQL part is the same query you would run in the editor. Run it here first to see exactly what the
+DataFrame will contain: one row per month and channel.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The query behind the DataFrame</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: The query behind the DataFrame</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date) <span class="k">AS</span> month,
+       o.channel,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> month, o.channel
+<span class="k">ORDER</span> <span class="k">BY</span> month, o.channel
+<span class="k">LIMIT</span> <span class="m">12</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT strftime(&#x27;%Y-%m&#x27;, o.order_date) AS month,
+       o.channel,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue
+FROM orders o
+JOIN order_items oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  AND o.order_date &gt;= &#x27;2025-01-01&#x27; AND o.order_date &lt; &#x27;2026-01-01&#x27;
+GROUP BY month, o.channel
+ORDER BY month, o.channel
+LIMIT 12;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>SQLite has no date type, so dates arrive as text. Convert them with <code>parse_dates=["month"]</code> in <code>read_sql_query</code>
+or <code>pd.to_datetime(...)</code> afterwards. PostgreSQL and SQL Server drivers return real date and timestamp objects.</p>
+<h2 id="sqlalchemy-for-server-databases">SQLAlchemy for server databases</h2>
+<p>For PostgreSQL, SQL Server, MySQL and warehouses, the usual approach is a SQLAlchemy <strong>engine</strong>, which pandas
+accepts in place of a connection. The URL names the dialect and driver; credentials come from environment
+variables, never from the script.</p>
+<figure class="code"><figcaption><span class="lang">Python</span><button type="button" class="btn-copy" aria-label="Copy Python code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">import</span> os
+<span class="k">import</span> pandas <span class="k">as</span> pd
+<span class="k">from</span> sqlalchemy <span class="k">import</span> create_engine, text
+
+engine = <span class="f">create_engine</span>(
+    <span class="s">f&quot;postgresql+psycopg://{os.environ[&#x27;PGUSER&#x27;]}:{os.environ[&#x27;PGPASSWORD&#x27;]}&quot;</span>
+    <span class="s">f&quot;@{os.environ[&#x27;PGHOST&#x27;]}:5432/brightcart&quot;</span>
+)
+<span class="c"># SQL Server: &quot;mssql+pyodbc://@server/db?driver=ODBC+Driver+18+for+SQL+Server&amp;trusted_connection=yes&quot;</span>
+<span class="c"># MySQL:      &quot;mysql+pymysql://user:password@host:3306/db&quot;</span>
+
+query = <span class="f">text</span>(<span class="s">&quot;&quot;&quot;
+    SELECT region, COUNT(*) AS orders
+    FROM orders
+    WHERE order_date &gt;= :start AND order_date &lt; :end
+    GROUP BY region
+&quot;&quot;&quot;</span>)
+
+<span class="k">with</span> engine.<span class="f">connect</span>() <span class="k">as</span> conn:
+    by_region = pd.<span class="f">read_sql</span>(query, conn, params={<span class="s">&quot;start&quot;</span>: <span class="s">&quot;2025-10-01&quot;</span>, <span class="s">&quot;end&quot;</span>: <span class="s">&quot;2025-11-01&quot;</span>})</code></pre></figure>
+<p><code>text()</code> lets you write SQL with named placeholders (<code>:start</code>, <code>:end</code>) that work the same on every database
+SQLAlchemy supports.</p>
+<h2 id="parameters-not-string-formatting">Parameters, not string formatting</h2>
+<p>A script often needs a value from outside: a date, a region, a customer id typed by a user. The tempting way is
+to paste it into the SQL string with an f-string. Do not:</p>
+<figure class="code"><figcaption><span class="lang">Python</span><button type="button" class="btn-copy" aria-label="Copy Python code">Copy</button></figcaption><pre tabindex="0"><code>region = <span class="f">input</span>(<span class="s">&quot;Region: &quot;</span>)
+sql = <span class="s">f&quot;SELECT * FROM orders WHERE region = &#x27;{region}&#x27;&quot;</span>   <span class="c"># never do this</span></code></pre></figure>
+<p>If someone types <code>x' OR '1'='1</code>, the database receives a different query. You can run exactly what it would
+receive:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">What the f-string produces for a malicious input</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: What the f-string produces for a malicious input</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, region, status
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> region = <span class="s">&#x27;x&#x27;</span> <span class="k">OR</span> <span class="s">&#x27;1&#x27;</span>=<span class="s">&#x27;1&#x27;</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT order_id, region, status
+FROM orders
+WHERE region = &#x27;x&#x27; OR &#x27;1&#x27;=&#x27;1&#x27;
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The <code>OR '1'='1'</code> is always true, so every order comes back instead of none. This is <strong>SQL injection</strong>. With
+input like <code>x'; DROP TABLE orders; --</code> against a driver that allows several statements, it can destroy data.
+Even without an attacker, string formatting breaks on names like <code>D'Souza</code> and on dates in the wrong format.</p>
+<p>The fix is a <strong>parameterized query</strong>: the SQL contains a placeholder, and the value is sent separately. The
+database treats it purely as a value, never as SQL.</p>
+<figure class="code"><figcaption><span class="lang">Python</span><button type="button" class="btn-copy" aria-label="Copy Python code">Copy</button></figcaption><pre tabindex="0"><code><span class="c"># sqlite3: ? placeholders (or :name with a dict)</span>
+orders = pd.<span class="f">read_sql_query</span>(
+    <span class="s">&quot;SELECT order_id, region, status FROM orders WHERE region = ? AND order_date &gt;= ?&quot;</span>,
+    con,
+    params=(<span class="s">&quot;South&quot;</span>, <span class="s">&quot;2025-10-01&quot;</span>),
+)
+
+<span class="c"># A list of values for IN: one placeholder per value</span>
+regions = [<span class="s">&quot;North&quot;</span>, <span class="s">&quot;East&quot;</span>]
+placeholders = <span class="s">&quot;, &quot;</span>.<span class="f">join</span>(<span class="s">&quot;?&quot;</span> <span class="k">for</span> _ <span class="k">in</span> regions)          <span class="c"># &quot;?, ?&quot;</span>
+sql = <span class="s">f&quot;SELECT region, COUNT(*) AS orders FROM orders WHERE region IN ({placeholders}) GROUP BY region&quot;</span>
+counts = pd.<span class="f">read_sql_query</span>(sql, con, params=regions)</code></pre></figure>
+<p>Building the placeholder list with an f-string is safe, because only <code>?</code> characters are inserted; the values
+still travel as parameters.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Placeholder styles by driver</span></p><p><code>sqlite3</code> uses <code>?</code> or <code>:name</code>; <code>psycopg</code> (PostgreSQL) uses <code>%s</code> or <code>%(name)s</code>; <code>pyodbc</code> (SQL Server) uses <code>?</code>;
+SQLAlchemy <code>text()</code> uses <code>:name</code> for all of them. Placeholders stand for <strong>values</strong> only: table and column names
+cannot be parameters, so if those come from users, check them against an allowed list.</p>
+<p>[!mistake] Building SQL with f-strings or +
+It works in testing and fails on the first apostrophe, or the first attacker. Every value that comes from a
+user, a file or another system goes in <code>params=</code>. The same rule applies in every language: prepared statements
+in Java and C#, parameterized queries in R's DBI, query parameters in BI tools.</p></aside>
+<h2 id="which-work-belongs-where">Which work belongs where</h2>
+<p>Moving data is the slow part. A database can aggregate 50 million order lines in seconds and send back 60 rows;
+pulling 50 million rows into pandas first takes minutes and gigabytes of memory.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Do it in SQL</th>
+<th>Do it in pandas (or Python)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>filtering rows and choosing columns</td>
+<td>statistics: regressions, tests, distributions</td>
+</tr>
+<tr>
+<td>joins between tables in the same database</td>
+<td>charts and notebooks</td>
+</tr>
+<tr>
+<td>aggregation to the grain you need</td>
+<td>machine learning, forecasting</td>
+</tr>
+<tr>
+<td>window functions: ranks, running totals</td>
+<td>reshaping for presentation, complex string or row-by-row logic</td>
+</tr>
+<tr>
+<td>deduplication and data-quality checks shared with others</td>
+<td>combining a query result with a CSV, an API or a spreadsheet</td>
+</tr>
+</tbody>
+</table></div>
+<p>A good rule: let SQL return the smallest result that still answers the question, at the grain your analysis
+needs. If you need the top 3 products per category, rank them in SQL rather than downloading every order line:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Top 3 products per category, ranked in the database</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Top 3 products per category, ranked in the database</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> product_revenue <span class="k">AS</span> (
+  <span class="k">SELECT</span> p.category,
+         p.product_name,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> order_items oi
+  <span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> p.category, p.product_name
+),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> category, product_name, revenue,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> category <span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>) <span class="k">AS</span> rnk
+  <span class="k">FROM</span> product_revenue
+)
+<span class="k">SELECT</span> category, product_name, <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue, rnk
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rnk &lt;= <span class="m">3</span>
+<span class="k">ORDER</span> <span class="k">BY</span> category, rnk;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH product_revenue AS (
+  SELECT p.category,
+         p.product_name,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM order_items oi
+  JOIN orders o   ON o.order_id = oi.order_id
+  JOIN products p ON p.product_id = oi.product_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY p.category, p.product_name
+),
+ranked AS (
+  SELECT category, product_name, revenue,
+         ROW_NUMBER() OVER (PARTITION BY category ORDER BY revenue DESC) AS rnk
+  FROM product_revenue
+)
+SELECT category, product_name, ROUND(revenue, 2) AS revenue, rnk
+FROM ranked
+WHERE rnk &lt;= 3
+ORDER BY category, rnk;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Fifteen rows reach Python instead of 5,167. Pandas can do the same with <code>groupby</code> and <code>nlargest</code>, and for data
+that already sits in a DataFrame that is fine; the point is not to download detail just to throw most of it away.</p>
+<h2 id="writing-results-back">Writing results back</h2>
+<p><code>DataFrame.to_sql</code> writes a DataFrame to a table, for example a forecast that a dashboard reads.</p>
+<figure class="code"><figcaption><span class="lang">Python</span><button type="button" class="btn-copy" aria-label="Copy Python code">Copy</button></figcaption><pre tabindex="0"><code>forecast.<span class="f">to_sql</span>(<span class="s">&quot;revenue_forecast&quot;</span>, engine, schema=<span class="s">&quot;analytics&quot;</span>,
+                if_exists=<span class="s">&quot;replace&quot;</span>,   <span class="c"># or &quot;append&quot;; &quot;fail&quot; is the default</span>
+                index=<span class="k">False</span>, chunksize=10_000)</code></pre></figure>
+<p><code>if_exists="replace"</code> drops and recreates the table with types pandas guesses, losing keys and constraints. For a
+table others depend on, create it once with proper DDL and use <code>"append"</code>, or delete the period being reloaded
+first inside a transaction.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Notebooks are for exploring, scripts are for schedules</span></p><p>Keep the SQL in <code>.sql</code> files or clearly named strings, not scattered across notebook cells, so the same query
+can be reviewed, versioned and reused by the next lesson's practices.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="15-sql-in-the-stack/02-sql-and-python#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>The query for a weekly report</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>A Python report needs <strong>2025 revenue by region and channel</strong>, excluding cancelled orders. Write the query it will
+send: return <code>region</code>, <code>channel</code> and <code>revenue</code> (line revenue rounded to 2 decimals), one row per region and
+channel, ordered by <code>region</code>, then <code>channel</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: The query for a weekly report</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join <code>orders</code> to <code>order_items</code>, filter status and a half-open 2025 range, and <code>GROUP BY o.region, o.channel</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> o.region,
+       o.channel,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> o.region, o.channel
+<span class="k">ORDER</span> <span class="k">BY</span> o.region, o.channel;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The database returns about 15 rows instead of thousands of order lines; pandas then only pivots and plots.</p></details><template class="sol-src">SELECT o.region,
+       o.channel,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue
+FROM orders o
+JOIN order_items oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+  AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY o.region, o.channel
+ORDER BY o.region, o.channel;</template></section>
+<section class="ex" id="ex-2" data-ex="15-sql-in-the-stack/02-sql-and-python#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Fill in the parameters</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>A Python function runs this parameterized query:
+<code>SELECT p.product_name, SUM(oi.quantity) AS units FROM order_items oi JOIN orders o ON o.order_id = oi.order_id JOIN products p ON p.product_id = oi.product_id WHERE p.category = ? AND o.order_date &gt;= ? AND o.order_date &lt; ? AND o.status &lt;&gt; 'Cancelled' GROUP BY p.product_name</code>
+with the parameters <code>('Home', '2025-10-01', '2026-01-01')</code>. Write the query with those values in place and
+return <code>product_name</code> and <code>units</code>, one row per product, most units first, ties broken by <code>product_name</code>.</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: Fill in the parameters</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Replace each <code>?</code> in order: the category, the start date, the end date. Add <code>ORDER BY units DESC, p.product_name</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> p.product_name,
+       <span class="f">SUM</span>(oi.quantity) <span class="k">AS</span> units
+<span class="k">FROM</span> order_items oi
+<span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+<span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+<span class="k">WHERE</span> p.category = <span class="s">&#x27;Home&#x27;</span>
+  <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-10-01&#x27;</span>
+  <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">AND</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> p.product_name
+<span class="k">ORDER</span> <span class="k">BY</span> units <span class="k">DESC</span>, p.product_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Placeholders are filled in order. Testing the query with literal values in a SQL editor is a good way to check
+it before wiring up the parameters; in the Python code the values stay in <code>params=</code>.</p></details><template class="sol-src">SELECT p.product_name,
+       SUM(oi.quantity) AS units
+FROM order_items oi
+JOIN orders o   ON o.order_id = oi.order_id
+JOIN products p ON p.product_id = oi.product_id
+WHERE p.category = &#x27;Home&#x27;
+  AND o.order_date &gt;= &#x27;2025-10-01&#x27;
+  AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  AND o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY p.product_name
+ORDER BY units DESC, p.product_name;</template></section>
+<section class="ex" id="ex-3" data-ex="15-sql-in-the-stack/02-sql-and-python#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Rank in SQL, not in pandas</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Instead of downloading every subscription, return the <strong>two most recent subscriptions per plan</strong> (by
+<code>start_date</code>, ties broken by <code>subscription_id</code> descending): <code>plan</code>, <code>subscription_id</code>, <code>customer_id</code> and
+<code>start_date</code>, ordered by <code>plan</code>, then <code>start_date</code> descending, then <code>subscription_id</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: Rank in SQL, not in pandas</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>ROW_NUMBER() OVER (PARTITION BY plan ORDER BY start_date DESC, subscription_id DESC)</code> in a CTE, then keep
+row numbers 1 and 2.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">plan</span>, subscription_id, customer_id, start_date,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> <span class="k">plan</span>
+                            <span class="k">ORDER</span> <span class="k">BY</span> start_date <span class="k">DESC</span>, subscription_id <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> subscriptions
+)
+<span class="k">SELECT</span> <span class="k">plan</span>, subscription_id, customer_id, start_date
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn &lt;= <span class="m">2</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="k">plan</span>, start_date <span class="k">DESC</span>, subscription_id <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Six rows travel to Python instead of 302. The tie-breaker in the window makes the choice deterministic, which
+matters when a report must give the same answer every run.</p></details><template class="sol-src">WITH ranked AS (
+  SELECT plan, subscription_id, customer_id, start_date,
+         ROW_NUMBER() OVER (PARTITION BY plan
+                            ORDER BY start_date DESC, subscription_id DESC) AS rn
+  FROM subscriptions
+)
+SELECT plan, subscription_id, customer_id, start_date
+FROM ranked
+WHERE rn &lt;= 2
+ORDER BY plan, start_date DESC, subscription_id DESC;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="15-sql-in-the-stack/02-sql-and-python#c1" data-a="2"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Which line is safe against SQL injection when <code>city</code> comes from a web form?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code>pd.read_sql_query(f"SELECT * FROM customers WHERE city = '{city}'", con)</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>pd.read_sql_query("SELECT * FROM customers WHERE city = '" + city + "'", con)</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>pd.read_sql_query("SELECT * FROM customers WHERE city = ?", con, params=(city,))</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span><code>pd.read_sql_query("SELECT * FROM customers WHERE city = '%s'" % city, con)</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Only the parameterized version sends the value separately from the SQL. The other three build the SQL text from the input, so a quote in it changes the query.</p></div></div>
+<div class="chk" data-chk="15-sql-in-the-stack/02-sql-and-python#c2" data-a="1"><div class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><p>You need average revenue per customer segment from 40 million order lines in PostgreSQL, then a bar chart. What
+is the best split?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>Load all 40 million lines into pandas, then groupby and plot</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>Aggregate by segment in SQL, load the few result rows, and plot in Python</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>Export the table to CSV and open it in Excel</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>Compute the averages row by row in a Python loop over a cursor</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Aggregating in the database moves a handful of rows instead of 40 million. Pandas and matplotlib are then used for what they do best: presentation.</p></div></div>
+<div class="chk" data-chk="15-sql-in-the-stack/02-sql-and-python#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Why can a table name not be passed as a query parameter (for example <code>SELECT * FROM ?</code>)?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>It can; all drivers support it</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Parameters stand for values only; identifiers must be fixed in the SQL, so validate them against an allowed list</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Because table names are case-sensitive</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>Because SQLite has no tables</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The database plans the statement before values arrive, so the tables and columns must be known. If a user picks a table, map their choice to a known name in code rather than pasting their text.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>sqlite3</code> or a SQLAlchemy engine plus <code>pandas.read_sql</code> turn a query into a DataFrame.</li>
+<li>Always pass values through <code>params=</code>; f-strings and concatenation invite SQL injection and break on quotes.</li>
+<li>Filter, join and aggregate in SQL; analyze, model and visualize in pandas.</li>
+<li><code>to_sql</code> writes results back; prefer <code>append</code> into a properly defined table over <code>replace</code>.</li>
+</ul><div class="lesson-done" data-lesson="15-sql-in-the-stack/02-sql-and-python" data-review="Let SQL filter and aggregate, let pandas analyze and visualize, and always pass values as query parameters, never by pasting them into the SQL string."><p class="ld-review"><strong>Key idea:</strong> Let SQL filter and aggregate, let pandas analyze and visualize, and always pass values as query parameters, never by pasting them into the SQL string.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/15-sql-in-the-stack/01-sql-for-power-bi.html"><span>Previous</span>SQL for Power BI and BI tools</a><a class="pg-next" href="../../course/15-sql-in-the-stack/03-documenting-and-version-control.html"><span>Next</span>Documenting, testing and versioning SQL</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

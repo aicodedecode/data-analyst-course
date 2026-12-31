@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleaning and standardizing text | SQL for Data Analysts</title>
+<meta name="description" content="Cleaning and standardizing text: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Before any count by city, source or name is trustworthy, you trim, recase and map the text values so one real-world thing has exactly one spelling.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/09-data-cleaning/02-cleaning-text.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cleaning and standardizing text | SQL for Data Analysts">
+<meta property="og:description" content="Cleaning and standardizing text: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Before any count by city, source or name is trustworthy, you trim, recase and map the text values so one real-world thing has exactly one spelling.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/09-data-cleaning/02-cleaning-text.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/09-data-cleaning/index.html">09 Data cleaning</a></li><li aria-current="page">Cleaning and standardizing text</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 09</span><span class="ln-title">Data cleaning</span></summary><ol><li><a href="../../course/09-data-cleaning/01-profiling.html" data-lesson="09-data-cleaning/01-profiling"><span class="ls-n">1</span><span class="ls-t">Profiling a new dataset</span></a></li><li><a href="../../course/09-data-cleaning/02-cleaning-text.html" aria-current="page" data-lesson="09-data-cleaning/02-cleaning-text"><span class="ls-n">2</span><span class="ls-t">Cleaning and standardizing text</span></a></li><li><a href="../../course/09-data-cleaning/03-parsing-dates.html" data-lesson="09-data-cleaning/03-parsing-dates"><span class="ls-n">3</span><span class="ls-t">Parsing messy dates</span></a></li><li><a href="../../course/09-data-cleaning/04-numbers-from-text.html" data-lesson="09-data-cleaning/04-numbers-from-text"><span class="ls-n">4</span><span class="ls-t">Numbers stored as text</span></a></li><li><a href="../../course/09-data-cleaning/05-deduplication.html" data-lesson="09-data-cleaning/05-deduplication"><span class="ls-n">5</span><span class="ls-t">Finding and removing duplicates</span></a></li><li><a href="../../course/09-data-cleaning/06-data-quality-checks.html" data-lesson="09-data-cleaning/06-data-quality-checks"><span class="ls-n">6</span><span class="ls-t">Data quality checks</span></a></li><li><a href="../../course/09-data-cleaning/quiz.html" class="ls-quiz" data-quiz="09-data-cleaning"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="09-data-cleaning/02-cleaning-text"><header class="lesson-head"><p class="kicker">Module 09 · Lesson 2 of 6 · 35 min</p><h1>Cleaning and standardizing text</h1><p class="job"><span class="job-label">On the job</span> Before any count by city, source or name is trustworthy, you trim, recase and map the text values so one real-world thing has exactly one spelling.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Remove stray spaces and normalize case with TRIM, LOWER and UPPER</li><li>Strip formatting characters with nested REPLACE and keep a fixed-length tail with substr</li><li>Map synonyms and inconsistent labels to one standard value with CASE or a mapping table</li><li>Explain how case sensitivity of = and LIKE differs between databases</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Profiling showed that <code>raw_leads</code> spells Bengaluru five ways, splits LinkedIn into <code>'LinkedIn'</code> and
+<code>'linkedin '</code>, and stores phone numbers in five formats. Sales operations wants leads per city and per source.
+Grouping the raw columns would give 52 cities and 7 sources. This lesson turns each messy column into one clean
+column you can group and join on.</p>
+<h2 id="trim-remove-surrounding-spaces">TRIM: remove surrounding spaces</h2>
+<p><code>TRIM(text)</code> removes spaces from both ends; <code>LTRIM</code> and <code>RTRIM</code> remove them from the left or right only. Spaces
+inside the value are kept.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Names before and after TRIM</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Names before and after TRIM</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> lead_id,
+       <span class="s">&#x27;[&#x27;</span> || full_name || <span class="s">&#x27;]&#x27;</span>       <span class="k">AS</span> raw_name,
+       <span class="s">&#x27;[&#x27;</span> || <span class="f">TRIM</span>(full_name) || <span class="s">&#x27;]&#x27;</span> <span class="k">AS</span> trimmed_name
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> full_name &lt;&gt; <span class="f">TRIM</span>(full_name)
+<span class="k">LIMIT</span> <span class="m">8</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT lead_id,
+       &#x27;[&#x27; || full_name || &#x27;]&#x27;       AS raw_name,
+       &#x27;[&#x27; || TRIM(full_name) || &#x27;]&#x27; AS trimmed_name
+FROM raw_leads
+WHERE full_name &lt;&gt; TRIM(full_name)
+LIMIT 8;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The brackets make the invisible spaces visible, a useful trick while cleaning. <code>WHERE full_name &lt;&gt; TRIM(full_name)</code>
+finds every value that needs trimming: 64 names here.</p>
+<p><code>TRIM</code> removes only the space character by default. Tabs, line breaks and non-breaking spaces from copy-pasted data
+survive it. SQLite and PostgreSQL accept a second argument listing the characters to strip, such as
+<code>TRIM(x, ' ' || char(9))</code> for spaces and tabs in SQLite.</p>
+<h2 id="lower-and-upper-one-case">LOWER and UPPER: one case</h2>
+<p>Comparisons with <code>=</code> in SQLite are case-sensitive: <code>'Pune' = 'pune'</code> is false. Converting to one case makes
+values comparable. Use <code>LOWER</code> for keys you group or join on, and produce a display label afterwards.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Raw sources versus normalized sources</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Raw sources versus normalized sources</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> source,
+       <span class="f">LOWER</span>(<span class="f">TRIM</span>(source)) <span class="k">AS</span> source_key,
+       <span class="f">COUNT</span>(*)            <span class="k">AS</span> leads
+<span class="k">FROM</span> raw_leads
+<span class="k">GROUP</span> <span class="k">BY</span> source
+<span class="k">ORDER</span> <span class="k">BY</span> source_key, source;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT source,
+       LOWER(TRIM(source)) AS source_key,
+       COUNT(*)            AS leads
+FROM raw_leads
+GROUP BY source
+ORDER BY source_key, source;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Seven raw values become four keys plus NULL. The order matters: <code>TRIM</code> first, then <code>LOWER</code>, then any mapping, so
+that <code>'linkedin '</code> and <code>'LinkedIn'</code> both arrive at <code>'linkedin'</code> before the mapping looks at them.</p>
+<h2 id="case-map-synonyms-to-one-standard">CASE: map synonyms to one standard</h2>
+<p>Trimming and recasing cannot know that Bangalore and Bengaluru, or Bombay and Mumbai, are the same city. A <code>CASE</code>
+expression on the normalized key maps synonyms, and a final step produces a tidy label.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Standard city names</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Standard city names</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> keyed <span class="k">AS</span> (
+  <span class="k">SELECT</span> lead_id,
+         <span class="k">CASE</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(city))
+           <span class="k">WHEN</span> <span class="s">&#x27;bangalore&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;bengaluru&#x27;</span>
+           <span class="k">WHEN</span> <span class="s">&#x27;bombay&#x27;</span>    <span class="k">THEN</span> <span class="s">&#x27;mumbai&#x27;</span>
+           <span class="k">ELSE</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(city))
+         <span class="k">END</span> <span class="k">AS</span> city_key
+  <span class="k">FROM</span> raw_leads
+)
+<span class="k">SELECT</span> <span class="f">UPPER</span>(<span class="f">substr</span>(city_key, <span class="m">1</span>, <span class="m">1</span>)) || <span class="f">substr</span>(city_key, <span class="m">2</span>) <span class="k">AS</span> city,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> leads
+<span class="k">FROM</span> keyed
+<span class="k">GROUP</span> <span class="k">BY</span> city_key
+<span class="k">ORDER</span> <span class="k">BY</span> leads <span class="k">DESC</span>, city;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">WITH keyed AS (
+  SELECT lead_id,
+         CASE LOWER(TRIM(city))
+           WHEN &#x27;bangalore&#x27; THEN &#x27;bengaluru&#x27;
+           WHEN &#x27;bombay&#x27;    THEN &#x27;mumbai&#x27;
+           ELSE LOWER(TRIM(city))
+         END AS city_key
+  FROM raw_leads
+)
+SELECT UPPER(substr(city_key, 1, 1)) || substr(city_key, 2) AS city,
+       COUNT(*) AS leads
+FROM keyed
+GROUP BY city_key
+ORDER BY leads DESC, city;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>52 spellings become 16 cities. <code>UPPER(substr(x, 1, 1)) || substr(x, 2)</code> capitalizes the first letter, which is
+enough for single-word city names. Note that the <code>ELSE</code> branch keeps every value the <code>CASE</code> does not mention;
+without it, every other city would become NULL.</p>
+<p>The same pattern standardizes the lead source, with NULL turned into an explicit label so it shows up in reports:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Standard source labels</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Standard source labels</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">CASE</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(source))
+         <span class="k">WHEN</span> <span class="s">&#x27;linkedin&#x27;</span>   <span class="k">THEN</span> <span class="s">&#x27;LinkedIn&#x27;</span>
+         <span class="k">WHEN</span> <span class="s">&#x27;website&#x27;</span>    <span class="k">THEN</span> <span class="s">&#x27;Website&#x27;</span>
+         <span class="k">WHEN</span> <span class="s">&#x27;referral&#x27;</span>   <span class="k">THEN</span> <span class="s">&#x27;Referral&#x27;</span>
+         <span class="k">WHEN</span> <span class="s">&#x27;trade show&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Trade Show&#x27;</span>
+         <span class="k">ELSE</span> <span class="s">&#x27;Unknown&#x27;</span>
+       <span class="k">END</span> <span class="k">AS</span> source_clean,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> leads
+<span class="k">FROM</span> raw_leads
+<span class="k">GROUP</span> <span class="k">BY</span> source_clean
+<span class="k">ORDER</span> <span class="k">BY</span> leads <span class="k">DESC</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">SELECT CASE LOWER(TRIM(source))
+         WHEN &#x27;linkedin&#x27;   THEN &#x27;LinkedIn&#x27;
+         WHEN &#x27;website&#x27;    THEN &#x27;Website&#x27;
+         WHEN &#x27;referral&#x27;   THEN &#x27;Referral&#x27;
+         WHEN &#x27;trade show&#x27; THEN &#x27;Trade Show&#x27;
+         ELSE &#x27;Unknown&#x27;
+       END AS source_clean,
+       COUNT(*) AS leads
+FROM raw_leads
+GROUP BY source_clean
+ORDER BY leads DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>CASE x WHEN NULL</code> never matches (NULL is not equal to anything), so NULL sources fall through to <code>ELSE 'Unknown'</code>.
+Here every non-NULL key is listed; if a new label appeared in next month's export it would also become <code>'Unknown'</code>,
+so rerun the profile from the last lesson before reusing the query.</p>
+<h2 id="a-mapping-table-instead-of-a-long-case">A mapping table instead of a long CASE</h2>
+<p>When the list of synonyms grows, or several queries need it, keep the mapping as data. A CTE with <code>VALUES</code> works in
+one query; in a warehouse it would be a small permanent table that the business can maintain.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">City mapping as data</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: City mapping as data</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="f">city_map</span>(raw_key, city) <span class="k">AS</span> (
+  <span class="k">VALUES</span> (<span class="s">&#x27;bangalore&#x27;</span>, <span class="s">&#x27;Bengaluru&#x27;</span>),
+         (<span class="s">&#x27;bengaluru&#x27;</span>, <span class="s">&#x27;Bengaluru&#x27;</span>),
+         (<span class="s">&#x27;bombay&#x27;</span>,    <span class="s">&#x27;Mumbai&#x27;</span>),
+         (<span class="s">&#x27;mumbai&#x27;</span>,    <span class="s">&#x27;Mumbai&#x27;</span>)
+)
+<span class="k">SELECT</span> <span class="f">COALESCE</span>(m.city, <span class="f">TRIM</span>(r.city)) <span class="k">AS</span> city,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> leads
+<span class="k">FROM</span> raw_leads r
+<span class="k">LEFT</span> <span class="k">JOIN</span> city_map m <span class="k">ON</span> m.raw_key = <span class="f">LOWER</span>(<span class="f">TRIM</span>(r.city))
+<span class="k">WHERE</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(r.city)) <span class="k">IN</span> (<span class="s">&#x27;bangalore&#x27;</span>, <span class="s">&#x27;bengaluru&#x27;</span>, <span class="s">&#x27;bombay&#x27;</span>, <span class="s">&#x27;mumbai&#x27;</span>)
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">COALESCE</span>(m.city, <span class="f">TRIM</span>(r.city))
+<span class="k">ORDER</span> <span class="k">BY</span> city;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14">WITH city_map(raw_key, city) AS (
+  VALUES (&#x27;bangalore&#x27;, &#x27;Bengaluru&#x27;),
+         (&#x27;bengaluru&#x27;, &#x27;Bengaluru&#x27;),
+         (&#x27;bombay&#x27;,    &#x27;Mumbai&#x27;),
+         (&#x27;mumbai&#x27;,    &#x27;Mumbai&#x27;)
+)
+SELECT COALESCE(m.city, TRIM(r.city)) AS city,
+       COUNT(*) AS leads
+FROM raw_leads r
+LEFT JOIN city_map m ON m.raw_key = LOWER(TRIM(r.city))
+WHERE LOWER(TRIM(r.city)) IN (&#x27;bangalore&#x27;, &#x27;bengaluru&#x27;, &#x27;bombay&#x27;, &#x27;mumbai&#x27;)
+GROUP BY COALESCE(m.city, TRIM(r.city))
+ORDER BY city;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The <code>LEFT JOIN</code> keeps unmapped values, and <code>COALESCE</code> falls back to the trimmed original. (The <code>WHERE</code> only narrows
+the demo to the mapped cities.)</p>
+<h2 id="replace-strip-formatting-characters">REPLACE: strip formatting characters</h2>
+<p><code>REPLACE(text, find, replacement)</code> replaces every occurrence. Nest it to remove several characters, then keep the
+last 10 characters with <code>substr(x, -10)</code> (a negative start counts from the end). That turns all five phone formats
+into a bare 10-digit number:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">One phone format</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: One phone format</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> phone,
+       <span class="f">NULLIF</span>(<span class="f">substr</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(phone,
+              <span class="s">&#x27; &#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;-&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;(&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;)&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;+&#x27;</span>, <span class="s">&#x27;&#x27;</span>), -<span class="m">10</span>), <span class="s">&#x27;&#x27;</span>) <span class="k">AS</span> phone_clean
+<span class="k">FROM</span> raw_leads
+<span class="k">LIMIT</span> <span class="m">12</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT phone,
+       NULLIF(substr(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(phone,
+              &#x27; &#x27;, &#x27;&#x27;), &#x27;-&#x27;, &#x27;&#x27;), &#x27;(&#x27;, &#x27;&#x27;), &#x27;)&#x27;, &#x27;&#x27;), &#x27;+&#x27;, &#x27;&#x27;), -10), &#x27;&#x27;) AS phone_clean
+FROM raw_leads
+LIMIT 12;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>(+91) 98451 49479</code> becomes <code>919845149479</code> after the replacements and <code>9845149479</code> after <code>substr</code>. <code>NULLIF(..., '')</code>
+turns empty phones into NULL, so "missing" has a single spelling. Check the result: every non-NULL <code>phone_clean</code>
+should be exactly 10 digits (<code>GLOB '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'</code>).</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Comparing or joining text before normalizing it</span></p><p><code>WHERE city = 'Bengaluru'</code> finds 15 of the 33 Bengaluru leads; the rest are <code>' Bengaluru'</code>, <code>'BENGALURU'</code>,
+<code>'bengaluru'</code> or <code>'Bangalore'</code>. The same silent loss happens in joins. Normalize both sides first:
+<code>WHERE LOWER(TRIM(city)) IN ('bengaluru', 'bangalore')</code>, or join on the cleaned key. Note that SQLite's <code>LIKE</code> is
+case-insensitive for ASCII, which can hide the problem in one query and expose it in the next.</p>
+<p>[!dialect] Case sensitivity and text functions elsewhere
+PostgreSQL compares case-sensitively like SQLite (<code>ILIKE</code> is its case-insensitive <code>LIKE</code>). SQL Server and MySQL
+usually install with a case-insensitive collation, so <code>'Pune' = 'pune'</code> is true there and the spelling problem
+stays hidden until the data moves to another system. PostgreSQL, Oracle and Snowflake have <code>INITCAP</code> for proper
+case. SQL Server added <code>TRIM</code> in 2017 (use <code>LTRIM(RTRIM(x))</code> before that). PostgreSQL, MySQL 8 and Snowflake have
+<code>REGEXP_REPLACE</code>, which strips every non-digit in one call.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">INITCAP</span>(<span class="f">TRIM</span>(full_name))                <span class="k">AS</span> full_name_clean,
+       <span class="f">REGEXP_REPLACE</span>(phone, <span class="s">&#x27;[^0-9]&#x27;</span>, <span class="s">&#x27;&#x27;</span>, <span class="s">&#x27;g&#x27;</span>) <span class="k">AS</span> phone_digits
+<span class="k">FROM</span> raw_leads;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">LTRIM</span>(<span class="f">RTRIM</span>(full_name)) <span class="k">AS</span> full_name_clean,
+       city
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> city COLLATE Latin1_General_CS_AS = <span class="s">&#x27;Bengaluru&#x27;</span>;  <span class="c">-- force a case-sensitive comparison</span></code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="09-data-cleaning/02-cleaning-text#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Leads per standard source</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return <code>source_clean</code> and <code>leads</code> for <code>raw_leads</code>, where <code>source_clean</code> is the source trimmed and lowercased, with
+NULL shown as <code>'unknown'</code>. One row per cleaned source, sorted by <code>leads</code> descending, then <code>source_clean</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Leads per standard source</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> source, <span class="f">COUNT</span>(*) <span class="k">AS</span> leads
+<span class="k">FROM</span> raw_leads
+<span class="k">GROUP</span> <span class="k">BY</span> source;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT source, COUNT(*) AS leads
+FROM raw_leads
+GROUP BY source;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>COALESCE(LOWER(TRIM(source)), 'unknown')</code>. TRIM and LOWER of NULL are NULL, so COALESCE catches it.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">COALESCE</span>(<span class="f">LOWER</span>(<span class="f">TRIM</span>(source)), <span class="s">&#x27;unknown&#x27;</span>) <span class="k">AS</span> source_clean,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> leads
+<span class="k">FROM</span> raw_leads
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">COALESCE</span>(<span class="f">LOWER</span>(<span class="f">TRIM</span>(source)), <span class="s">&#x27;unknown&#x27;</span>)
+<span class="k">ORDER</span> <span class="k">BY</span> leads <span class="k">DESC</span>, source_clean;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Trimming and lowercasing merge 'LinkedIn' with 'linkedin ' and 'Website' with 'website'. Any function applied to
+NULL returns NULL, so COALESCE supplies the label at the end.</p></details><template class="sol-src">SELECT COALESCE(LOWER(TRIM(source)), &#x27;unknown&#x27;) AS source_clean,
+       COUNT(*) AS leads
+FROM raw_leads
+GROUP BY COALESCE(LOWER(TRIM(source)), &#x27;unknown&#x27;)
+ORDER BY leads DESC, source_clean;</template></section>
+<section class="ex" id="ex-2" data-ex="09-data-cleaning/02-cleaning-text#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Leads per standard city</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return <code>city</code> and <code>leads</code>, where <code>city</code> is the trimmed, lowercased city with <code>'bangalore'</code> mapped to <code>'bengaluru'</code>
+and <code>'bombay'</code> mapped to <code>'mumbai'</code> (keep the result lowercase). One row per city, sorted by <code>leads</code> descending,
+then <code>city</code>.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Leads per standard city</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>CASE LOWER(TRIM(city)) WHEN 'bangalore' THEN 'bengaluru' WHEN 'bombay' THEN 'mumbai' ELSE LOWER(TRIM(city)) END</code>,
+then group by it.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="k">CASE</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(city))
+         <span class="k">WHEN</span> <span class="s">&#x27;bangalore&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;bengaluru&#x27;</span>
+         <span class="k">WHEN</span> <span class="s">&#x27;bombay&#x27;</span>    <span class="k">THEN</span> <span class="s">&#x27;mumbai&#x27;</span>
+         <span class="k">ELSE</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(city))
+       <span class="k">END</span> <span class="k">AS</span> city,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> leads
+<span class="k">FROM</span> raw_leads
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> leads <span class="k">DESC</span>, city;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Delhi (44), Mumbai (41) and Bengaluru (33) lead. Without the mapping, Mumbai would show 28 and Bengaluru 20, and
+Bombay and Bangalore would appear as extra cities.</p></details><template class="sol-src">SELECT CASE LOWER(TRIM(city))
+         WHEN &#x27;bangalore&#x27; THEN &#x27;bengaluru&#x27;
+         WHEN &#x27;bombay&#x27;    THEN &#x27;mumbai&#x27;
+         ELSE LOWER(TRIM(city))
+       END AS city,
+       COUNT(*) AS leads
+FROM raw_leads
+GROUP BY 1
+ORDER BY leads DESC, city;</template></section>
+<section class="ex" id="ex-3" data-ex="09-data-cleaning/02-cleaning-text#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Clean contact list</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For every lead, return <code>lead_id</code>, <code>full_name</code> trimmed, <code>email</code> trimmed and lowercased, and <code>phone</code> as the last 10
+digits after removing spaces, hyphens, parentheses and <code>+</code>, with empty results returned as NULL. One row per lead.
+Name the columns <code>lead_id</code>, <code>full_name</code>, <code>email</code> and <code>phone</code>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Clean contact list</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>TRIM(full_name)</code>, <code>LOWER(TRIM(email))</code>, and
+<code>NULLIF(substr(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(phone, ' ', ''), '-', ''), '(', ''), ')', ''), '+', ''), -10), '')</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> lead_id,
+       <span class="f">TRIM</span>(full_name)    <span class="k">AS</span> full_name,
+       <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)) <span class="k">AS</span> email,
+       <span class="f">NULLIF</span>(<span class="f">substr</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(phone,
+              <span class="s">&#x27; &#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;-&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;(&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;)&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;+&#x27;</span>, <span class="s">&#x27;&#x27;</span>), -<span class="m">10</span>), <span class="s">&#x27;&#x27;</span>) <span class="k">AS</span> phone
+<span class="k">FROM</span> raw_leads;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Each column gets the rule its profile called for. Removing <code>+</code> and the brackets leaves the 91 country code in front,
+and keeping the last 10 characters drops it. Empty phones become NULL so missing values have one spelling.</p></details><template class="sol-src">SELECT lead_id,
+       TRIM(full_name)    AS full_name,
+       LOWER(TRIM(email)) AS email,
+       NULLIF(substr(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(phone,
+              &#x27; &#x27;, &#x27;&#x27;), &#x27;-&#x27;, &#x27;&#x27;), &#x27;(&#x27;, &#x27;&#x27;), &#x27;)&#x27;, &#x27;&#x27;), &#x27;+&#x27;, &#x27;&#x27;), -10), &#x27;&#x27;) AS phone
+FROM raw_leads;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="09-data-cleaning/02-cleaning-text#c1" data-a="2"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>In SQLite, which condition matches <code>'  Pune '</code>, <code>'PUNE'</code> and <code>'pune'</code>?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code>city = 'Pune'</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>TRIM(city) = 'Pune'</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>LOWER(TRIM(city)) = 'pune'</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span><code>LOWER(city) = 'pune'</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>=</code> is case-sensitive in SQLite, so both trimming and lowercasing are needed. LOWER alone leaves the spaces in '  pune '.</p></div></div>
+<div class="chk" data-chk="09-data-cleaning/02-cleaning-text#c2" data-a="2"><div class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><p>What does this return for a NULL source?</p>
+<pre tabindex="0"><code>CASE LOWER(TRIM(source)) WHEN 'linkedin' THEN 'LinkedIn' END
+</code></pre></div><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>'LinkedIn'</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>''</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>NULL</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>An error</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">LOWER and TRIM of NULL are NULL, nothing matches, and a CASE without ELSE returns NULL. The same CASE also turns every other non-matching source into NULL, which is why you need an ELSE.</p></div></div>
+<div class="chk" data-chk="09-data-cleaning/02-cleaning-text#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>A query written for SQL Server, <code>WHERE city = 'Bengaluru'</code>, returned all 'BENGALURU' rows. After moving to PostgreSQL it misses them. Why?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>PostgreSQL does not support the = operator on text</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>SQL Server's default collation is usually case-insensitive, while PostgreSQL compares case-sensitively</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>PostgreSQL trims values automatically</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>The data must have changed during the move</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Collation decides how text compares. Normalizing with LOWER(TRIM(...)) makes the query behave the same in every database.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Order of operations: <code>TRIM</code>, then <code>LOWER</code>, then map synonyms, then group or join.</li>
+<li><code>CASE</code> maps known variants; always include an <code>ELSE</code>. Move long mappings into a table.</li>
+<li>Nested <code>REPLACE</code> plus <code>substr(x, -n)</code> standardizes codes and phone numbers; <code>NULLIF(x, '')</code> unifies missing values.</li>
+<li>Case sensitivity depends on the database and collation, so normalize explicitly.</li>
+</ul><div class="lesson-done" data-lesson="09-data-cleaning/02-cleaning-text" data-review="Standardize text in a fixed order, TRIM then LOWER then map synonyms with CASE (or a mapping table), and only then group or join; = is case-sensitive in SQLite and PostgreSQL but usually not in SQL Server or MySQL."><p class="ld-review"><strong>Key idea:</strong> Standardize text in a fixed order, TRIM then LOWER then map synonyms with CASE (or a mapping table), and only then group or join; = is case-sensitive in SQLite and PostgreSQL but usually not in SQL Server or MySQL.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/09-data-cleaning/01-profiling.html"><span>Previous</span>Profiling a new dataset</a><a class="pg-next" href="../../course/09-data-cleaning/03-parsing-dates.html"><span>Next</span>Parsing messy dates</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

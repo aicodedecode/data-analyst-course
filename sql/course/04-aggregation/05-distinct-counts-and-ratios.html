@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distinct counts, ratios and percentages | SQL for Data Analysts</title>
+<meta name="description" content="Distinct counts, ratios and percentages: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Conversion rates, cancellation rates, share of revenue and &quot;unique customers&quot; are the numbers stakeholders quote in meetings, so getting their denominators and division ">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/04-aggregation/05-distinct-counts-and-ratios.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Distinct counts, ratios and percentages | SQL for Data Analysts">
+<meta property="og:description" content="Distinct counts, ratios and percentages: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Conversion rates, cancellation rates, share of revenue and &quot;unique customers&quot; are the numbers stakeholders quote in meetings, so getting their denominators and division ">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/04-aggregation/05-distinct-counts-and-ratios.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/04-aggregation/index.html">04 Aggregation and grouping</a></li><li aria-current="page">Distinct counts, ratios and percentages</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 04</span><span class="ln-title">Aggregation and grouping</span></summary><ol><li><a href="../../course/04-aggregation/01-aggregate-functions.html" data-lesson="04-aggregation/01-aggregate-functions"><span class="ls-n">1</span><span class="ls-t">COUNT, SUM, AVG, MIN and MAX</span></a></li><li><a href="../../course/04-aggregation/02-group-by.html" data-lesson="04-aggregation/02-group-by"><span class="ls-n">2</span><span class="ls-t">Grouping with GROUP BY</span></a></li><li><a href="../../course/04-aggregation/03-having.html" data-lesson="04-aggregation/03-having"><span class="ls-n">3</span><span class="ls-t">Filtering groups with HAVING</span></a></li><li><a href="../../course/04-aggregation/04-conditional-aggregation.html" data-lesson="04-aggregation/04-conditional-aggregation"><span class="ls-n">4</span><span class="ls-t">Conditional aggregation</span></a></li><li><a href="../../course/04-aggregation/05-distinct-counts-and-ratios.html" aria-current="page" data-lesson="04-aggregation/05-distinct-counts-and-ratios"><span class="ls-n">5</span><span class="ls-t">Distinct counts, ratios and percentages</span></a></li><li><a href="../../course/04-aggregation/06-order-of-execution.html" data-lesson="04-aggregation/06-order-of-execution"><span class="ls-n">6</span><span class="ls-t">How a query is evaluated</span></a></li><li><a href="../../course/04-aggregation/quiz.html" class="ls-quiz" data-quiz="04-aggregation"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="04-aggregation/05-distinct-counts-and-ratios"><header class="lesson-head"><p class="kicker">Module 04 · Lesson 5 of 6 · 35 min</p><h1>Distinct counts, ratios and percentages</h1><p class="job"><span class="job-label">On the job</span> Conversion rates, cancellation rates, share of revenue and "unique customers" are the numbers stakeholders quote in meetings, so getting their denominators and division right is part of being trusted.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Count unique entities per group, including conditional distinct counts</li><li>Explain why distinct counts per group cannot be added up</li><li>Compute rates and percentages without integer division or divide-by-zero errors</li><li>Calculate each group's share of the total with a subquery or a window function</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The growth team asks: "What share of website visitors made a purchase, by device?" That question has three parts:
+count <strong>unique</strong> visitors (not events), count unique visitors who purchased, and divide one by the other without
+SQL quietly rounding the answer to zero. This lesson covers all three, and then the related question every
+report needs: "What share of the total does each group make up?"</p>
+<h2 id="countdistinct-per-group">COUNT(DISTINCT ...) per group</h2>
+<p><code>COUNT(DISTINCT col)</code> counts different values inside each group. Orders and customers per year are different
+measures:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Orders and unique customers per year</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Orders and unique customers per year</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, order_date)  <span class="k">AS</span> order_year,
+       <span class="f">COUNT</span>(*)                    <span class="k">AS</span> orders,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id) <span class="k">AS</span> customers
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, order_date)
+<span class="k">ORDER</span> <span class="k">BY</span> order_year;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT strftime(&#x27;%Y&#x27;, order_date)  AS order_year,
+       COUNT(*)                    AS orders,
+       COUNT(DISTINCT customer_id) AS customers
+FROM orders
+GROUP BY strftime(&#x27;%Y&#x27;, order_date)
+ORDER BY order_year;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>In 2025, 471 customers placed 1,692 orders. Which one you report depends on the question: "how busy were we" is
+orders; "how many people bought" is customers.</p>
+<h2 id="distinct-counts-do-not-add-up">Distinct counts do not add up</h2>
+<p>The three yearly customer counts sum to 148 + 297 + 471 = 916. But Brightcart has only 534 different customers
+who ever ordered:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Unique customers over all years</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Unique customers over all years</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id) <span class="k">AS</span> customers_all_time
+<span class="k">FROM</span> orders;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT COUNT(DISTINCT customer_id) AS customers_all_time
+FROM orders;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>A customer who ordered in 2023, 2024 and 2025 is counted once in each year, so three times in the sum. The same
+applies to any grouping: unique visitors per device add up to more than total unique visitors, because some people
+use both a phone and a laptop.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Summing distinct counts</span></p><p>Never get "total unique customers" by adding the per-month or per-region unique counts, in SQL or in a BI tool's
+total row. Compute the distinct count over the whole set in its own query. Plain counts and sums can be added
+across groups; distinct counts cannot.</p></aside>
+<h2 id="conditional-distinct-counts">Conditional distinct counts</h2>
+<p>Combine <code>COUNT(DISTINCT ...)</code> with a <code>CASE</code> that returns the id only for matching rows. Other rows become NULL,
+which <code>COUNT</code> ignores:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Visitors and purchasers per device</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Visitors and purchasers per device</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> device,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> anonymous_id) <span class="k">AS</span> visitors,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> event_type = <span class="s">&#x27;purchase&#x27;</span> <span class="k">THEN</span> anonymous_id <span class="k">END</span>) <span class="k">AS</span> purchasers
+<span class="k">FROM</span> web_events
+<span class="k">GROUP</span> <span class="k">BY</span> device;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT device,
+       COUNT(DISTINCT anonymous_id) AS visitors,
+       COUNT(DISTINCT CASE WHEN event_type = &#x27;purchase&#x27; THEN anonymous_id END) AS purchasers
+FROM web_events
+GROUP BY device;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>purchasers</code> counts each visitor once even if they bought twice. Writing <code>SUM(CASE WHEN event_type = 'purchase'
+THEN 1 ELSE 0 END)</code> would count purchase <strong>events</strong> instead, which is a different metric. Know which one the
+stakeholder asked for.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Distinct over several columns</span></p><p>MySQL accepts <code>COUNT(DISTINCT customer_id, channel)</code>. SQLite, PostgreSQL and SQL Server do not. PostgreSQL
+accepts a row value, <code>COUNT(DISTINCT (customer_id, channel))</code>. The portable approach is to count the rows of a
+<code>SELECT DISTINCT customer_id, channel</code> subquery, which you will learn in the subqueries module.</p></aside>
+<h2 id="ratios-watch-the-integer-division">Ratios: watch the integer division</h2>
+<p>A rate is one count divided by another. Both counts are integers, and in SQLite, PostgreSQL and SQL Server an
+integer divided by an integer is an integer, truncated toward zero:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A rate that comes out as 0</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: A rate that comes out as 0</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> channel,
+       <span class="f">COUNT</span>(*)                                     <span class="k">AS</span> orders,
+       <span class="f">COUNT</span>(discount_code)                         <span class="k">AS</span> with_code,
+       <span class="f">COUNT</span>(discount_code) / <span class="f">COUNT</span>(*)              <span class="k">AS</span> rate_wrong,
+       <span class="m">1.0</span> * <span class="f">COUNT</span>(discount_code) / <span class="f">COUNT</span>(*)        <span class="k">AS</span> rate_right,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(discount_code) / <span class="f">COUNT</span>(*), <span class="m">1</span>) <span class="k">AS</span> pct_with_code
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> channel;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT channel,
+       COUNT(*)                                     AS orders,
+       COUNT(discount_code)                         AS with_code,
+       COUNT(discount_code) / COUNT(*)              AS rate_wrong,
+       1.0 * COUNT(discount_code) / COUNT(*)        AS rate_right,
+       ROUND(100.0 * COUNT(discount_code) / COUNT(*), 1) AS pct_with_code
+FROM orders
+GROUP BY channel;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>rate_wrong</code> is 0 in every row: 80 / 456 truncates to 0. Multiplying by <code>1.0</code> (or <code>100.0</code> for a percentage)
+<strong>before</strong> dividing turns the arithmetic decimal. Order matters: <code>100.0 * a / b</code> is decimal, but <code>100 * (a / b)</code>
+divides integers first and returns 0.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Division in other databases</span></p><p>PostgreSQL and SQL Server truncate <code>integer / integer</code> like SQLite, so <code>1.0 *</code> or a cast is needed
+(<code>CAST(a AS DECIMAL(12, 4)) / b</code>, or <code>a::numeric / b</code> in PostgreSQL). MySQL's <code>/</code> always returns a decimal
+(<code>80 / 456</code> is <code>0.1754</code>), and its <code>DIV</code> operator does integer division. Write <code>1.0 *</code> anyway: it is harmless in
+MySQL and makes the query portable.</p></aside>
+<p>A neat shortcut for rates: the average of a 1/0 flag is the share of 1s.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Cancellation rate per region</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Cancellation rate per region</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> region,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">AVG</span>(<span class="k">CASE</span> <span class="k">WHEN</span> status = <span class="s">&#x27;Cancelled&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> cancel_pct
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> region
+<span class="k">ORDER</span> <span class="k">BY</span> cancel_pct <span class="k">DESC</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT region,
+       COUNT(*) AS orders,
+       ROUND(100.0 * AVG(CASE WHEN status = &#x27;Cancelled&#x27; THEN 1 ELSE 0 END), 2) AS cancel_pct
+FROM orders
+GROUP BY region
+ORDER BY cancel_pct DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>AVG</code> returns a decimal in SQLite, so this form avoids integer division (in SQL Server, write <code>THEN 1.0 ELSE 0</code>,
+because there <code>AVG</code> of integers is an integer).</p>
+<h2 id="dividing-by-zero">Dividing by zero</h2>
+<p>If the denominator can be zero, the query needs a guard. SQLite returns NULL for <code>x / 0</code>; PostgreSQL and SQL Server
+stop with a "division by zero" error, which can break a scheduled report at 6 a.m. <code>NULLIF(denominator, 0)</code> returns
+NULL when the denominator is 0, and anything divided by NULL is NULL:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Safe division</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Safe division</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="m">10</span> / <span class="m">0</span>                <span class="k">AS</span> sqlite_returns_null,
+       <span class="m">1.0</span> * <span class="m">10</span> / <span class="f">NULLIF</span>(<span class="m">0</span>, <span class="m">0</span>) <span class="k">AS</span> guarded,
+       <span class="m">1.0</span> * <span class="m">10</span> / <span class="f">NULLIF</span>(<span class="m">4</span>, <span class="m">0</span>) <span class="k">AS</span> normal_case;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT 10 / 0                AS sqlite_returns_null,
+       1.0 * 10 / NULLIF(0, 0) AS guarded,
+       1.0 * 10 / NULLIF(4, 0) AS normal_case;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Use <code>1.0 * numerator / NULLIF(denominator, 0)</code> as your default pattern for every rate. Wrap it in
+<code>COALESCE(..., 0)</code> only if the business agrees that "no visitors" should display as a 0% rate rather than blank.</p>
+<h2 id="average-of-ratios-vs-ratio-of-totals">Average of ratios vs ratio of totals</h2>
+<p>Per-device conversion rates are about 18.3%, 10.0% and 12.6%. Their simple average is 13.7%, but the overall rate
+is 300 purchasers / 2,320 visitors = 12.9%. Mobile has the most visitors and the lowest rate, and a simple average
+ignores that weight. For an overall rate, divide the totals; do not average the group rates.</p>
+<h2 id="share-of-total">Share of total</h2>
+<p>"What share of customers is in each segment?" needs each group's count divided by the overall count. Inside a
+<code>GROUP BY</code> query, <code>COUNT(*)</code> only sees its own group, so the total must come from somewhere else.</p>
+<p><strong>Option 1: a scalar subquery.</strong> A query in parentheses that returns one value can be used like a number:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Share of customers per segment, with a subquery</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Share of customers per segment, with a subquery</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> segment,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> customers,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(*) / (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> customers), <span class="m">2</span>) <span class="k">AS</span> pct_of_customers
+<span class="k">FROM</span> customers
+<span class="k">GROUP</span> <span class="k">BY</span> segment;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT segment,
+       COUNT(*) AS customers,
+       ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) FROM customers), 2) AS pct_of_customers
+FROM customers
+GROUP BY segment;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The subquery counts all 600 customers once. Its <code>WHERE</code> must match the outer query's <code>WHERE</code>, or the shares will not
+add up to 100. You will learn subqueries properly in module 6.</p>
+<p><strong>Option 2: a window function (preview).</strong> <code>SUM(COUNT(*)) OVER ()</code> adds up the group counts across all result rows,
+so the total always matches the outer filter automatically:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Share of refunds per reason, with a window total</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: Share of refunds per reason, with a window total</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> reason,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(refund_amount), <span class="m">2</span>) <span class="k">AS</span> refunds,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(refund_amount) / <span class="f">SUM</span>(<span class="f">SUM</span>(refund_amount)) <span class="k">OVER</span> (), <span class="m">1</span>) <span class="k">AS</span> pct_of_refunds
+<span class="k">FROM</span> <span class="k">returns</span>
+<span class="k">GROUP</span> <span class="k">BY</span> reason
+<span class="k">ORDER</span> <span class="k">BY</span> refunds <span class="k">DESC</span>;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT reason,
+       ROUND(SUM(refund_amount), 2) AS refunds,
+       ROUND(100.0 * SUM(refund_amount) / SUM(SUM(refund_amount)) OVER (), 1) AS pct_of_refunds
+FROM returns
+GROUP BY reason
+ORDER BY refunds DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The inner <code>SUM</code> is the group total; the outer <code>SUM(...) OVER ()</code> sums those group totals over the whole result.
+Window functions get a full module later. For now, recognize the pattern: aggregate first, then <code>OVER ()</code> for the
+grand total.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Check that shares add up</span></p><p>Percentages rounded to one decimal can add up to 99.9 or 100.1. That is rounding, not a bug. A total of 80 or
+120 is a bug, usually a subquery with a different filter from the main query.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="04-aggregation/05-distinct-counts-and-ratios#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Discount code usage by channel</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per <code>channel</code> with: <code>channel</code>, <code>orders</code> (all orders), <code>orders_with_code</code> (orders whose
+<code>discount_code</code> is not NULL) and <code>pct_with_code</code> (orders_with_code as a percentage of orders, rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Discount code usage by channel</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> channel,
+       <span class="f">COUNT</span>(*)             <span class="k">AS</span> orders,
+       <span class="f">COUNT</span>(discount_code) <span class="k">AS</span> orders_with_code
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> channel
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT channel,
+       COUNT(*)             AS orders,
+       COUNT(discount_code) AS orders_with_code
+FROM orders
+GROUP BY channel</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>COUNT(discount_code) counts non-NULL codes. Multiply by 100.0 before dividing by COUNT(*).</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> channel,
+       <span class="f">COUNT</span>(*)             <span class="k">AS</span> orders,
+       <span class="f">COUNT</span>(discount_code) <span class="k">AS</span> orders_with_code,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(discount_code) / <span class="f">COUNT</span>(*), <span class="m">1</span>) <span class="k">AS</span> pct_with_code
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> channel;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Putting 100.0 first makes the division decimal; without it the integer division returns 0 for every channel.</p></details><template class="sol-src">SELECT channel,
+       COUNT(*)             AS orders,
+       COUNT(discount_code) AS orders_with_code,
+       ROUND(100.0 * COUNT(discount_code) / COUNT(*), 1) AS pct_with_code
+FROM orders
+GROUP BY channel;</template></section>
+<section class="ex" id="ex-2" data-ex="04-aggregation/05-distinct-counts-and-ratios#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Visitor conversion by device</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Using <code>web_events</code>, return one row per <code>device</code> with: <code>device</code>, <code>visitors</code> (distinct <code>anonymous_id</code>),
+<code>purchasers</code> (distinct <code>anonymous_id</code> with at least one <code>purchase</code> event) and <code>conversion_pct</code> (purchasers as a
+percentage of visitors, rounded to 2 decimals). Sort by <code>conversion_pct</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Visitor conversion by device</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use COUNT(DISTINCT CASE WHEN event_type = 'purchase' THEN anonymous_id END) for purchasers, and 100.0 * ... / ... for the percentage.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> device,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> anonymous_id) <span class="k">AS</span> visitors,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> event_type = <span class="s">&#x27;purchase&#x27;</span> <span class="k">THEN</span> anonymous_id <span class="k">END</span>) <span class="k">AS</span> purchasers,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> event_type = <span class="s">&#x27;purchase&#x27;</span> <span class="k">THEN</span> anonymous_id <span class="k">END</span>)
+             / <span class="f">COUNT</span>(<span class="k">DISTINCT</span> anonymous_id), <span class="m">2</span>) <span class="k">AS</span> conversion_pct
+<span class="k">FROM</span> web_events
+<span class="k">GROUP</span> <span class="k">BY</span> device
+<span class="k">ORDER</span> <span class="k">BY</span> conversion_pct <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Both counts are distinct visitors, so the rate is "share of visitors who bought". Desktop converts best, mobile worst.</p></details><template class="sol-src">SELECT device,
+       COUNT(DISTINCT anonymous_id) AS visitors,
+       COUNT(DISTINCT CASE WHEN event_type = &#x27;purchase&#x27; THEN anonymous_id END) AS purchasers,
+       ROUND(100.0 * COUNT(DISTINCT CASE WHEN event_type = &#x27;purchase&#x27; THEN anonymous_id END)
+             / COUNT(DISTINCT anonymous_id), 2) AS conversion_pct
+FROM web_events
+GROUP BY device
+ORDER BY conversion_pct DESC;</template></section>
+<section class="ex" id="ex-3" data-ex="04-aggregation/05-distinct-counts-and-ratios#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Each department's share of active payroll</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For active employees only (<code>termination_date IS NULL</code>), return one row per <code>department_id</code> with:
+<code>department_id</code>, <code>payroll</code> (sum of <code>salary</code>) and <code>pct_of_payroll</code> (that department's payroll as a percentage of
+the total active payroll, rounded to 2 decimals). Sort by <code>payroll</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Each department&#x27;s share of active payroll</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Either divide by a subquery that sums salary for active employees, or use SUM(SUM(salary)) OVER (). The subquery needs the same WHERE.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> department_id,
+       <span class="f">SUM</span>(salary) <span class="k">AS</span> payroll,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(salary) / <span class="f">SUM</span>(<span class="f">SUM</span>(salary)) <span class="k">OVER</span> (), <span class="m">2</span>) <span class="k">AS</span> pct_of_payroll
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> department_id
+<span class="k">ORDER</span> <span class="k">BY</span> payroll <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The window total only sees rows that survived WHERE, so it is the active payroll. A subquery works too, as long as it repeats <code>WHERE termination_date IS NULL</code>.</p></details><template class="sol-src">SELECT department_id,
+       SUM(salary) AS payroll,
+       ROUND(100.0 * SUM(salary) / SUM(SUM(salary)) OVER (), 2) AS pct_of_payroll
+FROM employees
+WHERE termination_date IS NULL
+GROUP BY department_id
+ORDER BY payroll DESC;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="04-aggregation/05-distinct-counts-and-ratios#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Monthly unique customers for January, February and March are 120, 130 and 110. What can you say about unique customers for the quarter?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>It is exactly 360</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>It is between 130 and 360, and needs its own COUNT(DISTINCT) over the quarter</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>It is the average, 120</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>It is at least 360</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Customers who bought in more than one month are counted in each month. The quarter's unique count is at least the largest month (130) and at most the sum (360). Only a distinct count over the whole quarter gives the exact number.</p></div></div>
+<div class="chk" data-chk="04-aggregation/05-distinct-counts-and-ratios#c2" data-a="2"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><code>cancelled</code> and <code>orders</code> are integer counts, 211 and 2957. Which expression returns about 7.14 in SQLite, PostgreSQL and SQL Server?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>100 * (cancelled / orders)</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>cancelled / orders * 100</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>100.0 * cancelled / orders</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span><code>ROUND(cancelled / orders, 4) * 100</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Only the third makes the arithmetic decimal before dividing. In the others, <code>cancelled / orders</code> is integer division and gives 0 first.</p></div></div>
+<div class="chk" data-chk="04-aggregation/05-distinct-counts-and-ratios#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Why use <code>NULLIF(visitors, 0)</code> in <code>1.0 * purchasers / NULLIF(visitors, 0)</code>?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>It turns NULL visitors into 0</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>It returns NULL instead of dividing by zero, which errors in PostgreSQL and SQL Server</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>It rounds the result</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>It removes groups with zero visitors from the result</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">NULLIF(x, 0) is NULL when x is 0, and division by NULL gives NULL instead of an error. The row stays in the result with a NULL rate.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>COUNT(DISTINCT ...)</code> counts entities; add a <code>CASE</code> to count entities that did something.</li>
+<li>Distinct counts per group never add up to the overall distinct count.</li>
+<li>Write rates as <code>1.0 * numerator / NULLIF(denominator, 0)</code>; put <code>100.0</code> first for percentages.</li>
+<li>For share of total, divide by a scalar subquery with the same filter, or by <code>SUM(...) OVER ()</code>.</li>
+</ul><div class="lesson-done" data-lesson="04-aggregation/05-distinct-counts-and-ratios" data-review="Multiply by 1.0 before dividing, guard denominators with NULLIF, and never add up distinct counts across groups."><p class="ld-review"><strong>Key idea:</strong> Multiply by 1.0 before dividing, guard denominators with NULLIF, and never add up distinct counts across groups.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/04-aggregation/04-conditional-aggregation.html"><span>Previous</span>Conditional aggregation</a><a class="pg-next" href="../../course/04-aggregation/06-order-of-execution.html"><span>Next</span>How a query is evaluated</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

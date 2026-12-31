@@ -1,0 +1,297 @@
+lead_id,full_name,email,phone,city,created_at,source,deal_value
+1,Maria Shah,maria.shah@example.com,(+91) 98451 49479,dubai,2025-12-20,Referral,"₹203,000"
+2,  Gaurav Wang ,gaurav.wang@example.com,9536075103, Bengaluru,2025-05-18,LinkedIn,355000
+3,sai desai,SAI.DESAI@EXAMPLE.COM,(+91) 96601 07418,Delhi,2025-07-24,,14000
+4,Pooja Ali,pooja.ali@example.com,(+91) 93597 40108,Bhubaneswar,02-May-2025,,
+5,Sneha Iyer,sneha.iyer@example.com,9208430327,Bangalore,2025-12-05,website,150k
+6,Harsh Smith,harsh.smith@example.com,92795-85841,Bengaluru,16-Jun-2025,LinkedIn,120000
+7,Harsh Tanaka,,9559250939,BENGALURU,2025-12-17,Referral,
+8,  Tanvi Wang ,tanvi.wang@example.com,9729736121,Bangalore,2025/03/22,Trade Show,
+9,harsh ali,harsh.ali@example.com,,BENGALURU,01/08/2025,linkedin ,252000
+10,omar wilson,omar.wilson@example.com,+91 9998337444,Delhi,2025-06-04,Trade Show,435000
+11,Kabir Sen,kabir.sen@example.com,+91 9460967996,Bengaluru,11-Apr-2025,Referral,N/A
+12,Ananya Patel,ANANYA.PATEL@EXAMPLE.COM,9462223703,Lucknow,24/11/2025,LinkedIn,73000
+13,Ira Fernandes,ira.fernandes@example.com,(+91) 95018 70588,Dubai,2025-08-05,Website,"₹264,000"
+14,  ira fernandes ,ira.fernandes@example.com,99632-97571,DUBAI,2025-04-13,website,
+15,Wei Das,wei.das@example.com,+91 9196828780,Bangalore,2025-08-22,LinkedIn,144000
+16,aarav das,aarav.das@example.com,+91 9282224125,KOCHI,2025/10/02,website,N/A
+17,Joseph Fernandes,joseph.fernandes@example.com,9617295093,Lucknow,2025/06/07,,
+18,Liam Singh,liam.singh@example.com,(+91) 92027 59227,Chandigarh,2025-04-04,,N/A
+19,Ayaan Banerjee,ayaan.banerjee@example.com,(+91) 97723 18617,Kochi,2025-07-11,LinkedIn,
+20,Leila Pillai,leila.pillai@example.com,(+91) 99916 19155, Chennai,2025-03-04,,"₹171,000"
+21,OMAR TANAKA,,99805-07335,Dubai,01-Mar-2025,Referral,"₹285,000"
+22,  Krishna Pillai ,krishna.pillai@example.com,(+91) 99504 40055,Pune,2025-07-07,LinkedIn,"₹27,000"
+23,Aarav Ali,aarav.ali@example.com,+91 9135654309,Pune,2025/01/29,,
+24,  Neha Sharma ,NEHA.SHARMA@EXAMPLE.COM,(+91) 97218 83554,Kolkata,06-Jan-2025,LinkedIn,N/A
+25,Pari Das,pari.das@example.com,96144-78410,Delhi,2025-11-11,linkedin ,475k
+26,  Karan Taylor ,KARAN.TAYLOR@EXAMPLE.COM,9365414308,Hyderabad,08-Jan-2025,Referral,351k
+27,  KABIR AGARWAL ,KABIR.AGARWAL@EXAMPLE.COM,+91 9132386944,Bangalore,2025-09-15,Website,
+28,neha bose,NEHA.BOSE@EXAMPLE.COM,(+91) 92689 86896,Mumbai,2025/05/30,Referral,N/A
+29,NOAH KHAN,noah.khan@example.com,97779-86611,delhi,2025-05-25,website,374k
+30,Zoya Verma,zoya.verma@example.com,+91 9226171130, Chandigarh,15-Feb-2025,Referral,"₹92,000"
+31,  ARJUN MEHTA ,arjun.mehta@example.com,(+91) 94230 51186,Delhi,22/05/2025,Trade Show,
+32,  Vihaan Khan ,,(+91) 92531 98007,Bangalore,2025-05-16,LinkedIn,67000
+33,Maria Shah,maria.shah@example.com,98751-10463,Dubai,01/06/2025,LinkedIn,
+34,Meera Desai,meera.desai@example.com,98389-01837,Bengaluru,16/06/2025,Referral,483k
+35,Leila Menon,LEILA.MENON@EXAMPLE.COM,9283281272,Lucknow,12-Jan-2025,Website,
+36,  chen ali ,,96842-11426,Mumbai,05-Jan-2025,linkedin ,
+37,karan sen,karan.sen@example.com,93268-63152,Mumbai,2025/09/04,Referral,
+38,Leila Taylor,leila.taylor@example.com,(+91) 97333 35922,Mumbai,22/09/2025,website,339k
+39,myra joshi,myra.joshi@example.com,+91 9333822981, Delhi,31/10/2025,Trade Show,
+40,Neha Hassan,,(+91) 92587 35780,BHUBANESWAR,24/02/2025,website,N/A
+41,ISHAAN D'SOUZA,ishaan.dsouza@example.com,+91 9704651495,Bengaluru,19-May-2025,Website,
+42,Imran Patel,IMRAN.PATEL@EXAMPLE.COM,+91 9392768945,Delhi,2025-09-09,linkedin ,"₹35,000"
+43,  Hana Ghosh ,hana.ghosh@example.com,+91 9102343554,Mumbai,2025/12/05,linkedin ,
+44,Krishna Patel,krishna.patel@example.com,92333-64237,Chandigarh,05/08/2025,Trade Show,"₹476,000"
+45,Krishna Banerjee,krishna.banerjee@example.com,,Hyderabad,10-Sep-2025,,
+46,imran kapoor,imran.kapoor@example.com,95487-19258,singapore,18-Oct-2025,Website,12k
+47,Rohan Iyer,rohan.iyer@example.com,9638167671,Lucknow,2025-11-25,,255k
+48,  Reyansh Agarwal ,reyansh.agarwal@example.com,,Bombay,2025/01/31,,"₹489,000"
+49,Gaurav Mukherjee,GAURAV.MUKHERJEE@EXAMPLE.COM,+91 9457609890,Mumbai,09-May-2025,website,N/A
+50,  Sneha Ali ,SNEHA.ALI@EXAMPLE.COM,(+91) 92731 17246, Pune,2025-06-27,Trade Show,395000
+51,joseph malhotra,joseph.malhotra@example.com,+91 9323678530,Delhi,19-Aug-2025,,"₹91,000"
+52,Riya Mehta,riya.mehta@example.com,(+91) 94658 46124, Chennai,2025-09-20,Website,
+53,LIAM KAUR,LIAM.KAUR@EXAMPLE.COM,9511292228,Jaipur,08/01/2025,LinkedIn,199k
+54,NAVYA MUKHERJEE,navya.mukherjee@example.com,9116293665,Ahmedabad,19-Jun-2025,,N/A
+55,Sai Sharma,sai.sharma@example.com,,Guwahati,2025/02/09,,"₹35,000"
+56,Emma Iyer,emma.iyer@example.com,+91 9810269393,Mumbai,2025/01/27,Trade Show,359k
+57,rohan iyer,rohan.iyer@example.com,+91 9287409645,lucknow,2025/04/09,Website,N/A
+58,Aarav Lee,aarav.lee@example.com,96874-83249,Bangalore,06-May-2025,LinkedIn,
+59,Sara Nair,sara.nair@example.com,+91 9298163156,Hyderabad,2025-03-06,,
+60,leila ghosh,leila.ghosh@example.com,98420-77519,Pune,11/03/2025,Referral,319k
+61,Joseph Malhotra,joseph.malhotra@example.com,91976-93025,Delhi,2025/11/03,LinkedIn,445k
+62,Pooja Lee,pooja.lee@example.com,9860710912,Chennai,15-Jul-2025,website,"₹435,000"
+63,rohan desai,rohan.desai@example.com,(+91) 91695 12582, Singapore,24-Jan-2025,linkedin ,258000
+64,Sai Fernandes,sai.fernandes@example.com,96281-90253,Kochi,2025/08/20,linkedin ,N/A
+65,Chen Patel,chen.patel@example.com,93700-62645,Delhi,2025-05-01,linkedin ,
+66,chen ali,chen.ali@example.com,9102733766,Mumbai,2025/08/12,,N/A
+67,Reyansh Hassan,reyansh.hassan@example.com,+91 9241608301,guwahati,12-Jun-2025,Website,24k
+68,  Harsh Sen ,harsh.sen@example.com,(+91) 98533 08090,Chennai,09-Dec-2025,website,
+69,Sara Iyer,sara.iyer@example.com,96317-06016,Delhi,2025-06-28,website,206000
+70,Arjun Reddy,arjun.reddy@example.com,, Chandigarh,07/07/2025,linkedin ,"₹450,000"
+71,ARJUN REDDY,,(+91) 97567 51911,Chandigarh,2025-02-09,Referral,
+72,  Gaurav Sen ,gaurav.sen@example.com,,Ahmedabad,2025-08-16,linkedin ,N/A
+73,Ayaan Bhat,ayaan.bhat@example.com,9767016202,bengaluru,2025/03/04,LinkedIn,"₹381,000"
+74,  Chen Kapoor ,chen.kapoor@example.com,9636895208,Jaipur,2025-10-01,website,257k
+75,Yuki Singh,,(+91) 95114 26624,Mumbai,08-Oct-2025,linkedin ,397k
+76,  Sara Iyer ,sara.iyer@example.com,9879288427,guwahati,09/07/2025,linkedin ,280k
+77,Harsh D'Souza,harsh.dsouza@example.com,+91 9753171671,Kolkata,2025/04/12,Trade Show,
+78,Pooja Menon,pooja.menon@example.com,+91 9191717302,Mumbai,2025-12-19,Website,
+79,  ishaan brown ,ISHAAN.BROWN@EXAMPLE.COM,,Jaipur,2025/06/05,Trade Show,
+80,AYAAN ALI,ayaan.ali@example.com,(+91) 98300 57383,Bhubaneswar,2025-06-25,website,98000
+81,Ishaan Brown,ishaan.brown@example.com,9428127124,Jaipur,01-Sep-2025,LinkedIn,N/A
+82,Gaurav Kaur,gaurav.kaur@example.com,,Kolkata,2025/11/27,,
+83,Imran Kaur,imran.kaur@example.com,99564-42399,Hyderabad,18-Dec-2025,Referral,"₹258,000"
+84,tanvi verma,TANVI.VERMA@EXAMPLE.COM,+91 9394087012,Mumbai,10/09/2025,website,N/A
+85,sara iyer,sara.iyer@example.com,+91 9782608762,Guwahati,05/06/2025,LinkedIn,
+86,  Meera Rao ,,9678811460,Hyderabad,17/07/2025,,
+87,  VIKRAM VERMA ,vikram.verma@example.com,9219415770,Jaipur,2025-10-05,,47k
+88,emma taylor,emma.taylor@example.com,+91 9596548625,Mumbai,2025-09-20,,
+89,  Farah Menon ,FARAH.MENON@EXAMPLE.COM,9284826467,jaipur,2025/04/11,Website,N/A
+90,Karan Gupta,karan.gupta@example.com,9379486007,Hyderabad,2025/06/10,Website,N/A
+91,Rohan Das,rohan.das@example.com,,Kolkata,2025/09/16,Website,N/A
+92,  Rohan Wang ,rohan.wang@example.com,91939-42494,Bombay,23/02/2025,linkedin ,
+93,Saanvi Menon,saanvi.menon@example.com,+91 9132635973,CHENNAI,05-Feb-2025,,"₹323,000"
+94,Vikram Rao,vikram.rao@example.com,+91 9800371003,Ahmedabad,2025-08-29,website,"₹395,000"
+95,Aditya Khan,aditya.khan@example.com,9379107937,Chennai,02-Mar-2025,linkedin ,67k
+96,Reyansh Das,REYANSH.DAS@EXAMPLE.COM,9551850204,Delhi,21-Oct-2025,LinkedIn,N/A
+97,  yuki taylor ,yuki.taylor@example.com,(+91) 97008 13208,Mumbai,2025-04-03,LinkedIn,
+98,Wei Sharma,wei.sharma@example.com,,pune,2025-05-06,LinkedIn,
+99,Chen Hassan,CHEN.HASSAN@EXAMPLE.COM,+91 9496643328,Kochi,31-Jan-2025,Trade Show,125000
+100,Gaurav Agarwal,GAURAV.AGARWAL@EXAMPLE.COM,+91 9735124176,Jaipur,2025-06-28,,
+101,Sneha Nair,sneha.nair@example.com,9378267375,Kochi,2025-02-15,Referral,"₹234,000"
+102,  Omar Iyer ,omar.iyer@example.com,(+91) 98121 85531,Pune,21-Oct-2025,Website,267k
+103,  Liam Menon ,liam.menon@example.com,9989125998,Mumbai,13-Dec-2025,website,
+104,SAI BHAT,sai.bhat@example.com,(+91) 92207 96870,Singapore,2025/07/08,Referral,N/A
+105,  arjun ali ,arjun.ali@example.com,98384-03345,Delhi,2025-05-25,Website,"₹474,000"
+106,Emma Kapoor,emma.kapoor@example.com,,Delhi,26-Sep-2025,Trade Show,
+107,Pooja Rao,pooja.rao@example.com,92949-65850,PUNE,2025-09-25,,
+108,Farah Menon,farah.menon@example.com,+91 9120388143,Delhi,05-Mar-2025,Referral,
+109,maria ali,maria.ali@example.com,+91 9543306784,Hyderabad,06-Sep-2025,Referral,
+110,  Harsh Lee ,harsh.lee@example.com,92917-85656,mumbai,31/05/2025,linkedin ,"₹233,000"
+111,  Nikhil Agarwal ,nikhil.agarwal@example.com,+91 9291712384,Mumbai,01-Sep-2025,Website,N/A
+112,  Hana Kaur ,hana.kaur@example.com,9271819182,Kolkata,2025-12-18,Trade Show,199000
+113,  ishaan taylor ,ishaan.taylor@example.com,9167455348,Chennai,2025/06/21,Trade Show,N/A
+114,Vihaan Wang,vihaan.wang@example.com,96655-01867,Hyderabad,08/01/2025,Website,
+115,Olivia Bhat,olivia.bhat@example.com,+91 9484510416,chennai,07/04/2025,Trade Show,
+116,Harsh Iyer,harsh.iyer@example.com,93529-79716,Chennai,15-Jul-2025,,89000
+117,Gaurav Das,gaurav.das@example.com,9726826391,Hyderabad,16-Jul-2025,LinkedIn,358000
+118,Rahul Kapoor,rahul.kapoor@example.com,98589-15319,Hyderabad,2025/04/06,linkedin ,201000
+119,Saanvi Das,saanvi.das@example.com,(+91) 98211 00842,dubai,17/09/2025,Trade Show,"₹139,000"
+120,Harsh Kapoor,harsh.kapoor@example.com,92579-26814,Ahmedabad,2025-12-18,,"₹179,000"
+121,Myra Agarwal,myra.agarwal@example.com,,kolkata,2025/12/16,LinkedIn,
+122,imran desai,imran.desai@example.com,9985898248,kolkata,10/05/2025,,
+123,Neha Das,neha.das@example.com,95743-06867, Pune,2025-07-28,website,
+124,  Krishna Rao ,krishna.rao@example.com,95172-74413,Delhi,23/07/2025,Trade Show,
+125,Reyansh Lee,reyansh.lee@example.com,97604-35911,Mumbai,15/04/2025,Trade Show,
+126,Priya Wang,priya.wang@example.com,9169143826,Delhi,07-Feb-2025,Website,47k
+127,Gaurav Mukherjee,GAURAV.MUKHERJEE@EXAMPLE.COM,+91 9187869685,Bombay,2025/05/16,Trade Show,267000
+128,Pari Das,pari.das@example.com,93951-37610,delhi,21/06/2025,Referral,413000
+129,  diya pillai ,,9145067774,Chennai,06/02/2025,Website,"₹188,000"
+130,  Harsh Ali ,harsh.ali@example.com,+91 9486395217,Bengaluru,05-Mar-2025,Trade Show,N/A
+131,EMMA IYER,,9117173366,Bombay,27-Oct-2025,Website,
+132,  Aadhya Bhat ,aadhya.bhat@example.com,+91 9355666862,Ahmedabad,2025-07-07,,372000
+133,  Sara Kulkarni ,sara.kulkarni@example.com,95248-26940,Delhi,2025/11/21,linkedin ,
+134,Wei Khan,wei.khan@example.com,9922557038,Bombay,2025/09/01,website,273000
+135,noah kapoor,noah.kapoor@example.com,9548546917,Singapore,2025-12-14,,N/A
+136,Olivia Lee,olivia.lee@example.com,98400-29593,Bengaluru,16-Jun-2025,linkedin ,
+137,KRISHNA KAUR,krishna.kaur@example.com,,Mumbai,27-Sep-2025,Trade Show,273k
+138,Hana Khan,HANA.KHAN@EXAMPLE.COM,9711368184,Mumbai,27/11/2025,Referral,
+139,Krishna Banerjee,krishna.banerjee@example.com,+91 9839624601,Hyderabad,2025-08-04,,
+140,Krishna Hassan,krishna.hassan@example.com,+91 9187420838,Chandigarh,2025-12-12,Website,
+141,Tanvi Wilson,tanvi.wilson@example.com,9797591929,CHENNAI,28/04/2025,,"₹160,000"
+142,Tanvi Mukherjee,tanvi.mukherjee@example.com,97378-90795,Jaipur,2025-02-07,Referral,"₹224,000"
+143,Emma Ghosh,emma.ghosh@example.com,+91 9366971084,pune,27/04/2025,linkedin ,
+144,Nikhil Tanaka,nikhil.tanaka@example.com,9254215473,Pune,2025-09-10,LinkedIn,"₹165,000"
+145,Emma Gupta,emma.gupta@example.com,+91 9906564903,Mumbai,2025/01/03,Website,
+146,olivia lee,olivia.lee@example.com,(+91) 92126 46108,Bengaluru,2025-04-03,,32000
+147,Liam Taylor,liam.taylor@example.com,93778-99099,guwahati,19-Jan-2025,Referral,413k
+148,Pari Brown,pari.brown@example.com,(+91) 98254 51835, Mumbai,02/04/2025,,
+149,ZOYA BROWN,,,Bangalore,01-May-2025,Referral,N/A
+150,Aditya Iyer,aditya.iyer@example.com,94783-25089,hyderabad,09/08/2025,linkedin ,N/A
+151,ISHAAN VERMA,ishaan.verma@example.com,9565750336,JAIPUR,28-Apr-2025,Website,391k
+152,  harsh ali ,harsh.ali@example.com,92004-35149,Bangalore,2025-04-06,Referral,"₹210,000"
+153,Ira Agarwal,,,Delhi,07-Apr-2025,,157k
+154,  Nikhil Wang ,NIKHIL.WANG@EXAMPLE.COM,(+91) 91762 56063,Pune,2025/03/19,website,269000
+155,Tanvi Hassan,tanvi.hassan@example.com,9845211593,Pune,12-Aug-2025,LinkedIn,
+156,  ayaan singh ,ayaan.singh@example.com,(+91) 94822 68686,Bengaluru,05-Oct-2025,,
+157,  WEI SHARMA ,wei.sharma@example.com,+91 9718153151,Pune,13-Mar-2025,Website,N/A
+158,  Neha Bose ,neha.bose@example.com,92328-69914,Mumbai,2025/08/28,website,
+159,  Wei Tanaka ,wei.tanaka@example.com,9284785655,Bengaluru,05/12/2025,Referral,341k
+160,Myra Sen,myra.sen@example.com,98124-51647,Chandigarh,01-Jan-2025,website,362k
+161,Kabir Reddy,KABIR.REDDY@EXAMPLE.COM,(+91) 91721 92457,kolkata,2025-11-09,,N/A
+162,  Ananya Mukherjee ,ananya.mukherjee@example.com,(+91) 95812 84392,Pune,13/11/2025,Website,
+163,Neha Fernandes,neha.fernandes@example.com,9311790772,Kochi,09/03/2025,Website,178k
+164,Vikram Wilson,vikram.wilson@example.com,(+91) 94924 08299,DELHI,11/09/2025,website,
+165,Myra Joshi,myra.joshi@example.com,92810-34854,Delhi,24/01/2025,Website,N/A
+166,Zoya Brown,zoya.brown@example.com,93730-92717,Bengaluru,2025-11-14,LinkedIn,N/A
+167,Harsh Iyer,harsh.iyer@example.com,+91 9666346583,Chennai,01-Apr-2025,website,178k
+168,Emma Kapoor,emma.kapoor@example.com,+91 9429528323,Pune,27-Jul-2025,,N/A
+169,Aadhya Malhotra,aadhya.malhotra@example.com,+91 9970594609,Jaipur,2025-09-09,Trade Show,N/A
+170,Ayaan Wang,ayaan.wang@example.com,93309-78379,singapore,2025-04-15,Website,N/A
+171,RIYA DESAI,riya.desai@example.com,9805250856,Bombay,2025-03-07,Website,N/A
+172,Ayaan Malhotra,ayaan.malhotra@example.com,+91 9577353174,Delhi,28-May-2025,Referral,"₹364,000"
+173,ira taylor,ira.taylor@example.com,+91 9784614659,Delhi,2025-11-22,linkedin ,
+174,  Diya Chopra ,DIYA.CHOPRA@EXAMPLE.COM,+91 9361807966,Bhubaneswar,02/05/2025,LinkedIn,149000
+175,  hana joshi ,HANA.JOSHI@EXAMPLE.COM,(+91) 95633 78358,Delhi,2025-12-11,Website,61000
+176,Krishna Malhotra,krishna.malhotra@example.com,9801354434,Bombay,23/01/2025,LinkedIn,
+177,VIKRAM RAO,vikram.rao@example.com,+91 9736989684,Ahmedabad,12-Feb-2025,Trade Show,456000
+178,Gaurav Mukherjee,,,Mumbai,2025-10-23,LinkedIn,81000
+179,  Chen Hassan ,,,Singapore,2025-09-21,Trade Show,
+180,Vihaan Nair,VIHAAN.NAIR@EXAMPLE.COM,9343286986,Hyderabad,28/08/2025,Website,N/A
+181,Sai Kaur,sai.kaur@example.com,(+91) 95753 01162,Hyderabad,2025/05/26,Website,
+182,Harsh Mehta,HARSH.MEHTA@EXAMPLE.COM,(+91) 92422 91804,Singapore,20-Apr-2025,Website,
+183,Saanvi Smith,SAANVI.SMITH@EXAMPLE.COM,(+91) 91487 84658,Lucknow,2025/09/03,Website,191000
+184,neha verma,neha.verma@example.com,+91 9283678488,Ahmedabad,07-Jul-2025,Website,
+185,  Harsh Das ,harsh.das@example.com,91396-19310,Jaipur,2025/08/07,LinkedIn,157000
+186,Riya Joshi,riya.joshi@example.com,9111831168,GUWAHATI,31/01/2025,Trade Show,26k
+187,Vikram Fernandes,vikram.fernandes@example.com,9512228915,Delhi,2025/03/31,,N/A
+188,Kabir Agarwal,kabir.agarwal@example.com,93173-17494,Bengaluru,2025/01/20,Website,"₹191,000"
+189,Omar Kulkarni,OMAR.KULKARNI@EXAMPLE.COM,92436-84235,Ahmedabad,2025-08-06,linkedin ,
+190,IMRAN KAPOOR,imran.kapoor@example.com,+91 9909988694,Singapore,18/03/2025,linkedin ,N/A
+191,KABIR AGARWAL,kabir.agarwal@example.com,9730027284,Bengaluru,2025/08/22,website,65000
+192,Imran Brown,imran.brown@example.com,, Delhi,2025-04-18,website,123000
+193,  chen singh ,chen.singh@example.com,+91 9422494392,Ahmedabad,01/09/2025,Referral,"₹413,000"
+194,Aarav Rao,aarav.rao@example.com,+91 9219688306,Chennai,03-Apr-2025,,"₹53,000"
+195,HARSH TAYLOR,harsh.taylor@example.com,+91 9296755276,Mumbai,2025-08-11,Trade Show,"₹157,000"
+196,AARAV LEE,AARAV.LEE@EXAMPLE.COM,(+91) 96608 42797,Bangalore,2025-03-07,,
+197,PRIYA KULKARNI,priya.kulkarni@example.com,91682-05391,Jaipur,2025-04-09,,461k
+198,Karan Bhat,karan.bhat@example.com,94620-48285,Pune,07/07/2025,,80000
+199,  Wei Kaur ,wei.kaur@example.com,+91 9757849206,Delhi,18/01/2025,LinkedIn,"₹277,000"
+200,Riya Joshi,riya.joshi@example.com,9847319742,Guwahati,06-Jan-2025,LinkedIn,
+201,Maria Banerjee,MARIA.BANERJEE@EXAMPLE.COM,+91 9415125578,Kolkata,28-Feb-2025,Referral,
+202,sara kulkarni,sara.kulkarni@example.com,,Delhi,2025/08/12,Trade Show,
+203,Harsh Tanaka,HARSH.TANAKA@EXAMPLE.COM,92262-74619,Bangalore,2025/11/17,Trade Show,N/A
+204,anika nair,anika.nair@example.com,9918789241,Bombay,2025/11/25,website,
+205,Neha Khan,NEHA.KHAN@EXAMPLE.COM,+91 9710847664,kochi,2025-07-31,Referral,N/A
+206,Riya Sharma,riya.sharma@example.com,,Delhi,2025-06-24,Referral,"₹180,000"
+207,PRIYA DESAI,priya.desai@example.com,+91 9608197323,Pune,22-Feb-2025,website,
+208,Pooja Rao,pooja.rao@example.com,+91 9294467862,Pune,2025-05-11,LinkedIn,324k
+209,  Sara Iyer ,SARA.IYER@EXAMPLE.COM,+91 9351761080,Guwahati,14-Nov-2025,,N/A
+210,Hana Brown,hana.brown@example.com,9867014729,Delhi,2025/12/18,,127000
+211,  Yuki Fernandes ,YUKI.FERNANDES@EXAMPLE.COM,94891-04652,Kolkata,2025-10-25,Website,N/A
+212,Karan Khan,karan.khan@example.com,+91 9604918318,Hyderabad,13/07/2025,website,"₹160,000"
+213,Gaurav Patel,,9170217116,Kochi,03-Dec-2025,LinkedIn,122000
+214,Diya Kaur,diya.kaur@example.com,98524-98180,Bengaluru,2025/11/01,linkedin ,
+215,  Pooja Lee ,pooja.lee@example.com,9751697866,Chennai,2025-06-10,website,"₹429,000"
+216,  Kabir Sen ,kabir.sen@example.com,(+91) 93187 27953,Lucknow,2025-06-27,,120000
+217,Noah Kaur,noah.kaur@example.com,9139211203,Delhi,2025/11/09,Trade Show,301k
+218,Imran Bhat,imran.bhat@example.com,+91 9345462157,Mumbai,01/06/2025,LinkedIn,190000
+219,Imran Kapoor,imran.kapoor@example.com,,Singapore,01/08/2025,Referral,371k
+220,Olivia Tanaka,olivia.tanaka@example.com,+91 9489750254,Chandigarh,2025-08-13,,
+221,Vikram Rao,vikram.rao@example.com,95887-71606,Ahmedabad,2025-05-19,website,181k
+222,  Ananya Bhat ,ananya.bhat@example.com,9378392055,Mumbai,11-Feb-2025,LinkedIn,"₹265,000"
+223,rahul kapoor,rahul.kapoor@example.com,98071-07497,Hyderabad,2025-06-28,LinkedIn,"₹285,000"
+224,ira hassan,IRA.HASSAN@EXAMPLE.COM,(+91) 98497 19542,Bengaluru,25/07/2025,Referral,"₹59,000"
+225,Imran Singh,imran.singh@example.com,(+91) 93201 53460,Bangalore,06/11/2025,LinkedIn,309k
+226,Neha Tanaka,neha.tanaka@example.com,97027-42027,Delhi,03-Oct-2025,linkedin ,139k
+227,ARJUN KHAN,,9420461052,BHUBANESWAR,2025-12-13,linkedin ,N/A
+228,Ananya Pillai,ananya.pillai@example.com,(+91) 99013 72320,Bhubaneswar,23-Aug-2025,website,N/A
+229,Ishaan Bhat,ishaan.bhat@example.com,,Bombay,2025-09-07,,"₹144,000"
+230,SAI REDDY,sai.reddy@example.com,97112-31262,Chennai,2025-02-23,Website,
+231,  Gaurav Desai ,gaurav.desai@example.com,+91 9645178008,Delhi,2025/09/01,,
+232,Anika D'Souza,anika.dsouza@example.com,(+91) 98542 23318,hyderabad,2025/02/18,LinkedIn,
+233,Wei Sharma,WEI.SHARMA@EXAMPLE.COM,+91 9271192145,Pune,2025-08-02,Referral,
+234,  Imran Mehta ,,(+91) 95345 79418,Delhi,2025/12/01,Referral,
+235,  Ira Fernandes ,ira.fernandes@example.com,97210-30212,Mumbai,26-May-2025,Website,
+236,emma mehta,emma.mehta@example.com,(+91) 93457 31310,Kolkata,22-May-2025,,60000
+237,Vivaan Verma,vivaan.verma@example.com,+91 9132081418,PUNE,2025/07/22,Website,
+238,Sneha Tanaka,SNEHA.TANAKA@EXAMPLE.COM,,Mumbai,2025-01-06,website,N/A
+239,LIAM DESAI,liam.desai@example.com,+91 9103915740,Chennai,2025/05/09,,90000
+240,aarav banerjee,aarav.banerjee@example.com,9766592033, Bengaluru,11/06/2025,linkedin ,"₹74,000"
+241,WEI TANAKA,WEI.TANAKA@EXAMPLE.COM,92633-94899,Bangalore,30-Jan-2025,LinkedIn,
+242,Hana Rao,hana.rao@example.com,,Jaipur,05-Apr-2025,Trade Show,58000
+243,Reyansh Lee,reyansh.lee@example.com,,Bombay,2025/03/22,LinkedIn,"₹293,000"
+244,Tanvi Sharma,tanvi.sharma@example.com,+91 9818948009, Delhi,2025/03/20,linkedin ,
+245,Gaurav Malhotra,gaurav.malhotra@example.com,(+91) 99680 13463,Kolkata,2025/09/25,Website,
+246,HARSH SHAH,,,PUNE,04/11/2025,linkedin ,N/A
+247,Leila Khan,,(+91) 96895 48752,delhi,2025/08/20,linkedin ,
+248,Meera Ali,meera.ali@example.com,(+91) 94677 67709,Delhi,14-Apr-2025,Referral,
+249,Ishaan Chopra,ISHAAN.CHOPRA@EXAMPLE.COM,9346292759,Bombay,06-Jun-2025,Referral,
+250,  Sara Iyer ,sara.iyer@example.com,9140613630, Delhi,21-Feb-2025,linkedin ,132000
+251,Neha Hassan,neha.hassan@example.com,+91 9518942202, Bhubaneswar,13/07/2025,LinkedIn,
+252,YUKI MEHTA,yuki.mehta@example.com,(+91) 91308 07012,Ahmedabad,2025/04/06,Referral,
+253,Noah Desai,noah.desai@example.com,+91 9449376518,Hyderabad,23-Sep-2025,Website,251000
+254,Sneha Iyer,sneha.iyer@example.com,,Bengaluru,17-Dec-2025,Referral,
+255,Sneha Sen,SNEHA.SEN@EXAMPLE.COM,(+91) 99841 32857,Singapore,2025/03/24,website,
+256,Emma Kapoor,emma.kapoor@example.com,+91 9266007552,Delhi,2025/11/09,LinkedIn,132k
+257,Kabir Rao,,97640-50229,Lucknow,06/07/2025,Referral,
+258,Maria Ali,maria.ali@example.com,,Hyderabad,27-Apr-2025,website,285000
+259,Nikhil D'Souza,NIKHIL.DSOUZA@EXAMPLE.COM,9929429650, Kochi,30-Aug-2025,LinkedIn,37000
+260,Vikram Verma,,(+91) 93456 97555, Jaipur,08/02/2025,LinkedIn,
+261,Aadhya Smith,aadhya.smith@example.com,9409338998,Kochi,25/01/2025,,
+262,sai shah,SAI.SHAH@EXAMPLE.COM,(+91) 99450 21536,PUNE,19-Jul-2025,,N/A
+263,Gaurav Shah,gaurav.shah@example.com,9184075330,Bhubaneswar,20-Aug-2025,Referral,"₹275,000"
+264,Navya Wilson,navya.wilson@example.com,9482348213,Delhi,2025-11-03,Website,142k
+265,Vivaan Verma,vivaan.verma@example.com,9511386533,Pune,2025/09/17,linkedin ,403k
+266,Vikram Ali,vikram.ali@example.com,9469575630,DELHI,12-Mar-2025,,34000
+267,Leila Pillai,leila.pillai@example.com,+91 9967693983,Chennai,03-Jun-2025,Referral,"₹323,000"
+268,KRISHNA PATEL,KRISHNA.PATEL@EXAMPLE.COM,+91 9542583594,Chandigarh,22/08/2025,Trade Show,"₹104,000"
+269,Chen Singh,,(+91) 93927 00300,Ahmedabad,01/04/2025,Website,95k
+270,Olivia Bhat,olivia.bhat@example.com,+91 9850251740,KOCHI,2025/05/13,website,"₹135,000"
+271,harsh mehta,harsh.mehta@example.com,,singapore,08/10/2025,Website,N/A
+272,  KRISHNA SEN ,,9470005251,ahmedabad,18-May-2025,linkedin ,99k
+273,pari pillai,,(+91) 92093 96928,Chennai,2025-10-17,linkedin ,"₹216,000"
+274,Tanvi Patel,tanvi.patel@example.com,(+91) 96303 93322,Chennai,08-Jan-2025,linkedin ,310k
+275,  leila taylor ,leila.taylor@example.com,(+91) 99333 85835,Hyderabad,27-Apr-2025,LinkedIn,
+276,Farah Khan,FARAH.KHAN@EXAMPLE.COM,+91 9698249699,Bangalore,2025-12-03,,N/A
+277,Pari Das,pari.das@example.com,(+91) 99068 71805,Delhi,11/06/2025,,"₹32,000"
+278,Sai Sen,sai.sen@example.com,9817410945,Chennai,2025/03/02,Referral,N/A
+279,Aarav Smith,aarav.smith@example.com,(+91) 99389 21760,Pune,25/09/2025,linkedin ,211k
+280,Priya Brown,priya.brown@example.com,9222120255,Chennai,2025/04/02,LinkedIn,
+281,Ayaan Ali,,9988492231,Bhubaneswar,26-Aug-2025,Website,N/A
+282,Sai Fernandes,sai.fernandes@example.com,, Kochi,08-Jan-2025,LinkedIn,N/A
+283,Rohan Bose,ROHAN.BOSE@EXAMPLE.COM,(+91) 91248 19222,Kolkata,2025-08-29,LinkedIn,
+284,Hana Hassan,,+91 9989239283,Hyderabad,2025/07/07,,
+285,  Rohan Das ,,(+91) 94825 79280,Kolkata,2025/12/15,linkedin ,N/A
+286,Wei Fernandes,WEI.FERNANDES@EXAMPLE.COM,, Kolkata,2025-06-17,website,193k
+287,  Sara Nair ,sara.nair@example.com,9765928028,Hyderabad,2025-08-15,,
+288,imran joshi,imran.joshi@example.com,(+91) 92066 72574,JAIPUR,2025-09-05,LinkedIn,"₹222,000"
+289,  Karan Menon ,karan.menon@example.com,(+91) 97014 09296,Dubai,22-Nov-2025,Website,133000
+290,Riya Sharma,RIYA.SHARMA@EXAMPLE.COM,(+91) 95726 46614,Delhi,2025/09/10,website,356k
+291,Vihaan Rao,,9105759793,Lucknow,06/09/2025,website,
+292,Gaurav Patel,GAURAV.PATEL@EXAMPLE.COM,98722-42471,Kochi,07/12/2025,Website,"₹389,000"
+293,  Aadhya Hassan ,aadhya.hassan@example.com,99174-01546,Jaipur,2025-03-31,linkedin ,241000
+294,riya menon,riya.menon@example.com,,Bombay,23-Feb-2025,,
+295,Neha Bose,neha.bose@example.com,(+91) 97373 91466,Bombay,12/12/2025,,197k
+296,  Sai Ali ,sai.ali@example.com,(+91) 99507 22680,chennai,24-Jun-2025,Referral,

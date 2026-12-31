@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combining conditions with AND, OR and NOT | SQL for Data Analysts</title>
+<meta name="description" content="Combining conditions with AND, OR and NOT: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Real requests rarely have one condition (&quot;cancelled or returned orders from the South in 2025&quot;), and a missing pair of parentheses is one of the most common reasons an">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/02-filtering/02-and-or-not.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Combining conditions with AND, OR and NOT | SQL for Data Analysts">
+<meta property="og:description" content="Combining conditions with AND, OR and NOT: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Real requests rarely have one condition (&quot;cancelled or returned orders from the South in 2025&quot;), and a missing pair of parentheses is one of the most common reasons an">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/02-filtering/02-and-or-not.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/02-filtering/index.html">02 Filtering rows</a></li><li aria-current="page">Combining conditions with AND, OR and NOT</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 02</span><span class="ln-title">Filtering rows</span></summary><ol><li><a href="../../course/02-filtering/01-where.html" data-lesson="02-filtering/01-where"><span class="ls-n">1</span><span class="ls-t">Filtering with WHERE</span></a></li><li><a href="../../course/02-filtering/02-and-or-not.html" aria-current="page" data-lesson="02-filtering/02-and-or-not"><span class="ls-n">2</span><span class="ls-t">Combining conditions with AND, OR and NOT</span></a></li><li><a href="../../course/02-filtering/03-in-and-between.html" data-lesson="02-filtering/03-in-and-between"><span class="ls-n">3</span><span class="ls-t">IN and BETWEEN</span></a></li><li><a href="../../course/02-filtering/04-like-patterns.html" data-lesson="02-filtering/04-like-patterns"><span class="ls-n">4</span><span class="ls-t">Pattern matching with LIKE</span></a></li><li><a href="../../course/02-filtering/05-null-logic.html" data-lesson="02-filtering/05-null-logic"><span class="ls-n">5</span><span class="ls-t">NULL and three-valued logic</span></a></li><li><a href="../../course/02-filtering/quiz.html" class="ls-quiz" data-quiz="02-filtering"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="02-filtering/02-and-or-not"><header class="lesson-head"><p class="kicker">Module 02 · Lesson 2 of 5 · 30 min</p><h1>Combining conditions with AND, OR and NOT</h1><p class="job"><span class="job-label">On the job</span> Real requests rarely have one condition ("cancelled or returned orders from the South in 2025"), and a missing pair of parentheses is one of the most common reasons an analyst's number is wrong.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Combine conditions with AND, OR and NOT and predict which rows they keep</li><li>Explain operator precedence (NOT, then AND, then OR) and use parentheses to control it</li><li>Rewrite a negated condition with De Morgan's laws</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The returns team asks: "How many orders from the South region were cancelled or returned?" That question has
+three conditions: one about region and two about status. <code>WHERE</code> takes a single condition, so you need a way to
+join several into one. SQL gives you three logical operators: <code>AND</code>, <code>OR</code> and <code>NOT</code>.</p>
+<h2 id="and-every-condition-must-be-true">AND: every condition must be true</h2>
+<p><code>AND</code> keeps a row only when the conditions on <strong>both</strong> sides are true. Each extra <code>AND</code> narrows the result.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Corporate customers in Mumbai</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Corporate customers in Mumbai</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id, first_name, last_name, city, segment
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> segment = <span class="s">&#x27;Corporate&#x27;</span>
+  <span class="k">AND</span> city = <span class="s">&#x27;Mumbai&#x27;</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT customer_id, first_name, last_name, city, segment
+FROM customers
+WHERE segment = &#x27;Corporate&#x27;
+  AND city = &#x27;Mumbai&#x27;
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Every row is both Corporate <strong>and</strong> in Mumbai. A Corporate customer in Pune fails the second condition and is
+dropped.</p>
+<p>You can chain as many as you need. This finds active Electronics products under ₹5,000:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, unit_price, is_active
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Electronics&#x27;</span>
+  <span class="k">AND</span> unit_price &lt; <span class="m">5000</span>
+  <span class="k">AND</span> is_active = <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT product_name, unit_price, is_active
+FROM products
+WHERE category = &#x27;Electronics&#x27;
+  AND unit_price &lt; 5000
+  AND is_active = 1
+ORDER BY unit_price;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="or-at-least-one-condition-must-be-true">OR: at least one condition must be true</h2>
+<p><code>OR</code> keeps a row when <strong>either</strong> side is true (or both). Each extra <code>OR</code> widens the result.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Orders that were cancelled or returned</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Orders that were cancelled or returned</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, status, region
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status = <span class="s">&#x27;Cancelled&#x27;</span>
+   <span class="k">OR</span> status = <span class="s">&#x27;Returned&#x27;</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT order_id, status, region
+FROM orders
+WHERE status = &#x27;Cancelled&#x27;
+   OR status = &#x27;Returned&#x27;
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>A common slip is to read the business sentence literally: "cancelled and returned orders" means orders that are
+cancelled <strong>or</strong> returned, because no single order can have both statuses. <code>WHERE status = 'Cancelled' AND
+status = 'Returned'</code> returns zero rows.</p>
+<h2 id="truth-tables">Truth tables</h2>
+<p>Each condition evaluates to true or false for a row (the third value, unknown, arrives with NULL in
+<a href="05-null-logic.html">NULL and three-valued logic</a>).</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>A AND B</th>
+<th>A OR B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>true</td>
+<td>true</td>
+<td>true</td>
+<td>true</td>
+</tr>
+<tr>
+<td>true</td>
+<td>false</td>
+<td>false</td>
+<td>true</td>
+</tr>
+<tr>
+<td>false</td>
+<td>true</td>
+<td>false</td>
+<td>true</td>
+</tr>
+<tr>
+<td>false</td>
+<td>false</td>
+<td>false</td>
+<td>false</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>NOT</code> flips a single condition: <code>NOT true</code> is false, <code>NOT false</code> is true.</p>
+<h2 id="precedence-and-is-evaluated-before-or">Precedence: AND is evaluated before OR</h2>
+<p>When a condition mixes <code>AND</code> and <code>OR</code>, SQL does not read it left to right. Like multiplication before addition in
+arithmetic, the order is:</p>
+<ol>
+<li><code>NOT</code></li>
+<li><code>AND</code></li>
+<li><code>OR</code></li>
+</ol>
+<p>So <code>A AND B OR C</code> means <code>(A AND B) OR C</code>, not <code>A AND (B OR C)</code>. Here is the returns team's question written
+without parentheses:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Wrong: missing parentheses</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Wrong: missing parentheses</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> region = <span class="s">&#x27;South&#x27;</span>
+  <span class="k">AND</span> status = <span class="s">&#x27;Cancelled&#x27;</span>
+   <span class="k">OR</span> status = <span class="s">&#x27;Returned&#x27;</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT COUNT(*) AS orders
+FROM orders
+WHERE region = &#x27;South&#x27;
+  AND status = &#x27;Cancelled&#x27;
+   OR status = &#x27;Returned&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>This returns 178. SQL read it as "(South <strong>and</strong> cancelled) <strong>or</strong> returned", so it counts South cancellations
+plus every returned order in <strong>every</strong> region. Group the two statuses with parentheses:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Right: the OR is grouped</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Right: the OR is grouped</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> region = <span class="s">&#x27;South&#x27;</span>
+  <span class="k">AND</span> (status = <span class="s">&#x27;Cancelled&#x27;</span> <span class="k">OR</span> status = <span class="s">&#x27;Returned&#x27;</span>);
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT COUNT(*) AS orders
+FROM orders
+WHERE region = &#x27;South&#x27;
+  AND (status = &#x27;Cancelled&#x27; OR status = &#x27;Returned&#x27;);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The answer is 109. Same words, two different numbers, and nothing in the first result looks wrong at a glance.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Mixing AND and OR without parentheses</span></p><p><code>WHERE region = 'South' AND status = 'Cancelled' OR status = 'Returned'</code> silently includes returned orders from
+every region. Whenever a <code>WHERE</code> clause contains both <code>AND</code> and <code>OR</code>, put parentheses around each <code>OR</code> group,
+even when you believe the default order happens to be what you want. The next reader should not need to know
+the precedence rules to trust your query.</p>
+<p>[!tip] Lay out OR groups on their own lines
+Put each <code>AND</code> at the start of a line and keep a parenthesized <code>OR</code> group together. A reviewer can then see the
+structure of the filter without reading every word.</p></aside>
+<h2 id="not-negate-a-condition">NOT: negate a condition</h2>
+<p><code>NOT</code> reverses the condition that follows it. These two filters keep the same rows:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Orders not placed online</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Orders not placed online</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, channel
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> <span class="k">NOT</span> channel = <span class="s">&#x27;Online&#x27;</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT order_id, channel
+FROM orders
+WHERE NOT channel = &#x27;Online&#x27;
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>For a single comparison, <code>channel &lt;&gt; 'Online'</code> is easier to read. <code>NOT</code> earns its place in front of a
+parenthesized group, where it negates the whole thing:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Products outside Books and Grocery</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Products outside Books and Grocery</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, category
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> <span class="k">NOT</span> (category = <span class="s">&#x27;Books&#x27;</span> <span class="k">OR</span> category = <span class="s">&#x27;Grocery&#x27;</span>)
+<span class="k">ORDER</span> <span class="k">BY</span> category, product_name;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT product_name, category
+FROM products
+WHERE NOT (category = &#x27;Books&#x27; OR category = &#x27;Grocery&#x27;)
+ORDER BY category, product_name;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="de-morgans-laws">De Morgan's laws</h2>
+<p>Negating a group flips every <code>AND</code> to <code>OR</code> (and back) and negates each part:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>This</th>
+<th>Means the same as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NOT (A OR B)</code></td>
+<td><code>NOT A AND NOT B</code></td>
+</tr>
+<tr>
+<td><code>NOT (A AND B)</code></td>
+<td><code>NOT A OR NOT B</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>So the previous query can also be written as <code>category &lt;&gt; 'Books' AND category &lt;&gt; 'Grocery'</code>. The tempting
+version <code>category &lt;&gt; 'Books' OR category &lt;&gt; 'Grocery'</code> keeps <strong>every</strong> product: a Book is not Grocery, so it
+passes the second test.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Same rows as NOT (... OR ...)</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: Same rows as NOT (... OR ...)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, category
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category &lt;&gt; <span class="s">&#x27;Books&#x27;</span>
+  <span class="k">AND</span> category &lt;&gt; <span class="s">&#x27;Grocery&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> category, product_name;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT product_name, category
+FROM products
+WHERE category &lt;&gt; &#x27;Books&#x27;
+  AND category &lt;&gt; &#x27;Grocery&#x27;
+ORDER BY category, product_name;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-note"><p class="co-head"><span class="co-icon" aria-hidden="true">i</span><span class="co-kind">Note</span><span class="co-title">NOT and missing values</span></p><p><code>NOT (discount_code = 'DIWALI10')</code> does not return orders that have no discount code at all, because a
+comparison with NULL is neither true nor false. You will see why, and how to fix it, in
+<a href="05-null-logic.html">NULL and three-valued logic</a>.</p></aside>
+<h2 id="boolean-columns-and-flags">Boolean columns and flags</h2>
+<p><code>products.is_active</code> stores 1 for true and 0 for false. In SQLite and MySQL you can write <code>WHERE is_active</code>
+as a shortcut, but <code>is_active = 1</code> is clearer and works everywhere.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Flags in other databases</span></p><p>PostgreSQL has a real <code>BOOLEAN</code> type, so <code>WHERE is_active</code> and <code>WHERE NOT is_active</code> are idiomatic there.
+SQL Server has no boolean column type (flags are usually <code>BIT</code>), and its <code>WHERE</code> needs a comparison such as
+<code>is_active = 1</code>. MySQL accepts <code>&amp;&amp;</code> and <code>||</code> as logical operators, but both are non-standard and deprecated,
+and <code>||</code> means string concatenation in most other databases. Use <code>AND</code> and <code>OR</code> everywhere.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> product_name
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> is_active <span class="k">AND</span> category = <span class="s">&#x27;Electronics&#x27;</span>;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> product_name
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> is_active = <span class="m">1</span> <span class="k">AND</span> category = <span class="s">&#x27;Electronics&#x27;</span>;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="02-filtering/02-and-or-not#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Affordable active Home products</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>product_name</code> and <code>unit_price</code> of every product in the <strong>Home</strong> category that is still active
+(<code>is_active = 1</code>) and costs <strong>less than ₹2,000</strong> (2000).</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Affordable active Home products</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Home&#x27;</span>
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT product_name, unit_price
+FROM products
+WHERE category = &#x27;Home&#x27;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>You need three conditions, all joined with <code>AND</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Home&#x27;</span>
+  <span class="k">AND</span> is_active = <span class="m">1</span>
+  <span class="k">AND</span> unit_price &lt; <span class="m">2000</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Every condition must hold, so each one is joined with <code>AND</code>. Discontinued items and items at ₹2,000 or more drop out.</p></details><template class="sol-src">SELECT product_name, unit_price
+FROM products
+WHERE category = &#x27;Home&#x27;
+  AND is_active = 1
+  AND unit_price &lt; 2000;</template></section>
+<section class="ex" id="ex-2" data-ex="02-filtering/02-and-or-not#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Cancellations in the North and East, 2025</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>order_id</code>, <code>region</code> and <code>order_date</code> of every <strong>Cancelled</strong> order from the <strong>North or East</strong> region
+placed in <strong>2025</strong>. Remember that <code>order_date</code> includes a time of day.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Cancellations in the North and East, 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, region, order_date
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> region = <span class="s">&#x27;North&#x27;</span> <span class="k">OR</span> region = <span class="s">&#x27;East&#x27;</span>
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT order_id, region, order_date
+FROM orders
+WHERE region = &#x27;North&#x27; OR region = &#x27;East&#x27;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Group the two regions in parentheses with <code>OR</code>, then add the status and a half-open date range with <code>AND</code>:
+<code>order_date &gt;= '2025-01-01' AND order_date &lt; '2026-01-01'</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> order_id, region, order_date
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> (region = <span class="s">&#x27;North&#x27;</span> <span class="k">OR</span> region = <span class="s">&#x27;East&#x27;</span>)
+  <span class="k">AND</span> status = <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Without the parentheses, <code>AND</code> would bind to <code>region = 'East'</code> only, and every North order from any year and
+any status would be included.</p></details><template class="sol-src">SELECT order_id, region, order_date
+FROM orders
+WHERE (region = &#x27;North&#x27; OR region = &#x27;East&#x27;)
+  AND status = &#x27;Cancelled&#x27;
+  AND order_date &gt;= &#x27;2025-01-01&#x27;
+  AND order_date &lt;  &#x27;2026-01-01&#x27;;</template></section>
+<section class="ex" id="ex-3" data-ex="02-filtering/02-and-or-not#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>International business customers who joined in 2024</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>customer_id</code>, <code>first_name</code>, <code>country</code> and <code>segment</code> of customers whose segment is <strong>Corporate or
+Small Business</strong>, who live <strong>outside India</strong>, and who signed up during <strong>2024</strong> (<code>signup_date</code> has no time part).</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: International business customers who joined in 2024</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Three groups joined by <code>AND</code>: a parenthesized <code>OR</code> for the segment, <code>country &lt;&gt; 'India'</code>, and a date range.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> customer_id, first_name, country, segment
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> (segment = <span class="s">&#x27;Corporate&#x27;</span> <span class="k">OR</span> segment = <span class="s">&#x27;Small Business&#x27;</span>)
+  <span class="k">AND</span> country &lt;&gt; <span class="s">&#x27;India&#x27;</span>
+  <span class="k">AND</span> signup_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span>
+  <span class="k">AND</span> signup_date &lt;  <span class="s">&#x27;2025-01-01&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Only the segment test needs <code>OR</code>, so only it needs parentheses. Writing it without them would let in every
+Small Business customer regardless of country or signup year.</p></details><template class="sol-src">SELECT customer_id, first_name, country, segment
+FROM customers
+WHERE (segment = &#x27;Corporate&#x27; OR segment = &#x27;Small Business&#x27;)
+  AND country &lt;&gt; &#x27;India&#x27;
+  AND signup_date &gt;= &#x27;2024-01-01&#x27;
+  AND signup_date &lt;  &#x27;2025-01-01&#x27;;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="02-filtering/02-and-or-not#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>How does SQL read <code>WHERE a = 1 OR b = 2 AND c = 3</code>?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code>(a = 1 OR b = 2) AND c = 3</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>a = 1 OR (b = 2 AND c = 3)</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>Left to right, one condition at a time</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>It raises an error until you add parentheses</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>AND</code> has higher precedence than <code>OR</code>, so <code>b = 2 AND c = 3</code> is grouped first. SQL accepts the query without parentheses, which is exactly why the bug goes unnoticed.</p></div></div>
+<div class="chk" data-chk="02-filtering/02-and-or-not#c2" data-a="2"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>You want products that are neither Books nor Grocery. Which filter is <strong>wrong</strong>?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>WHERE NOT (category = 'Books' OR category = 'Grocery')</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>WHERE category &lt;&gt; 'Books' AND category &lt;&gt; 'Grocery'</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>WHERE category &lt;&gt; 'Books' OR category &lt;&gt; 'Grocery'</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span><code>WHERE NOT category = 'Books' AND NOT category = 'Grocery'</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Every category differs from at least one of the two values, so the <code>OR</code> version keeps all products. By De Morgan's laws, <code>NOT (A OR B)</code> equals <code>NOT A AND NOT B</code>.</p></div></div>
+<div class="chk" data-chk="02-filtering/02-and-or-not#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>A stakeholder asks for "orders that are Shipped and Processing". What should you write?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span><code>WHERE status = 'Shipped' AND status = 'Processing'</code></span></label><label class="opt"><input type="radio" name="chk3" value="1"><span><code>WHERE status = 'Shipped' OR status = 'Processing'</code></span></label><label class="opt"><input type="radio" name="chk3" value="2"><span><code>WHERE NOT status = 'Delivered'</code></span></label><label class="opt"><input type="radio" name="chk3" value="3"><span><code>WHERE status = 'Shipped' AND NOT status = 'Processing'</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">One row has one status, so the <code>AND</code> version returns nothing. In business English "X and Y orders" usually means the set of both kinds, which is <code>OR</code> (or <code>IN</code>, next lesson). <code>NOT status = 'Delivered'</code> also includes Cancelled and Returned orders.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>AND</code> narrows (all conditions true); <code>OR</code> widens (any condition true); <code>NOT</code> flips a condition.</li>
+<li>Precedence is <code>NOT</code>, then <code>AND</code>, then <code>OR</code>. Parenthesize every <code>OR</code> group in a mixed clause.</li>
+<li><code>NOT (A OR B)</code> is <code>NOT A AND NOT B</code>; <code>NOT (A AND B)</code> is <code>NOT A OR NOT B</code>.</li>
+<li>Translate business English carefully: "cancelled and returned orders" is an <code>OR</code>.</li>
+</ul><div class="lesson-done" data-lesson="02-filtering/02-and-or-not" data-review="AND binds tighter than OR, so whenever a WHERE clause mixes them, wrap each OR group in parentheses."><p class="ld-review"><strong>Key idea:</strong> AND binds tighter than OR, so whenever a WHERE clause mixes them, wrap each OR group in parentheses.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/02-filtering/01-where.html"><span>Previous</span>Filtering with WHERE</a><a class="pg-next" href="../../course/02-filtering/03-in-and-between.html"><span>Next</span>IN and BETWEEN</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

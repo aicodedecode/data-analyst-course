@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retention and churn | SQL for Data Analysts</title>
+<meta name="description" content="Retention and churn: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Subscription and app teams track churn rate and day-N retention every month, and they will ask you to explain why this month&#x27;s number moved.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/10-time-analysis/04-retention-and-churn.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Retention and churn | SQL for Data Analysts">
+<meta property="og:description" content="Retention and churn: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Subscription and app teams track churn rate and day-N retention every month, and they will ask you to explain why this month&#x27;s number moved.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/10-time-analysis/04-retention-and-churn.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/10-time-analysis/index.html">10 Time-based analysis</a></li><li aria-current="page">Retention and churn</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 10</span><span class="ln-title">Time-based analysis</span></summary><ol><li><a href="../../course/10-time-analysis/01-date-spines.html" data-lesson="10-time-analysis/01-date-spines"><span class="ls-n">1</span><span class="ls-t">Date spines and filling gaps</span></a></li><li><a href="../../course/10-time-analysis/02-period-over-period.html" data-lesson="10-time-analysis/02-period-over-period"><span class="ls-n">2</span><span class="ls-t">Month-over-month and year-over-year</span></a></li><li><a href="../../course/10-time-analysis/03-cohorts.html" data-lesson="10-time-analysis/03-cohorts"><span class="ls-n">3</span><span class="ls-t">Cohort analysis</span></a></li><li><a href="../../course/10-time-analysis/04-retention-and-churn.html" aria-current="page" data-lesson="10-time-analysis/04-retention-and-churn"><span class="ls-n">4</span><span class="ls-t">Retention and churn</span></a></li><li><a href="../../course/10-time-analysis/05-funnels.html" data-lesson="10-time-analysis/05-funnels"><span class="ls-n">5</span><span class="ls-t">Conversion funnels</span></a></li><li><a href="../../course/10-time-analysis/06-sessionization.html" data-lesson="10-time-analysis/06-sessionization"><span class="ls-n">6</span><span class="ls-t">Sessionization</span></a></li><li><a href="../../course/10-time-analysis/quiz.html" class="ls-quiz" data-quiz="10-time-analysis"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="10-time-analysis/04-retention-and-churn"><header class="lesson-head"><p class="kicker">Module 10 · Lesson 4 of 6 · 40 min</p><h1>Retention and churn</h1><p class="job"><span class="job-label">On the job</span> Subscription and app teams track churn rate and day-N retention every month, and they will ask you to explain why this month's number moved.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Count subscriptions active at a point in time and per month from start and end dates</li><li>Calculate monthly churn rate with the correct starting-base denominator</li><li>Distinguish logo churn from revenue churn</li><li>Calculate day-N retention from daily activity, excluding users who cannot be measured yet</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Brightcart Plus is a paid membership. The membership manager asks: "What share of our members cancel each month,
+and are we losing our cheap Basic members or our expensive Family members?" Separately, the app team wants to know
+how many people come back to the app a week after first opening it. Both are questions about who stays and who
+leaves, and both have precise definitions that trip people up.</p>
+<h2 id="active-at-a-point-in-time">Active at a point in time</h2>
+<p>A subscription with <code>start_date</code> and <code>end_date</code> (NULL while active) is active on day D when it started on or before
+D and has not ended before D:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Subscriptions active on 1 July 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Subscriptions active on 1 July 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> active_subscriptions,
+       <span class="f">SUM</span>(monthly_fee) <span class="k">AS</span> mrr
+<span class="k">FROM</span> subscriptions
+<span class="k">WHERE</span> start_date &lt;= <span class="s">&#x27;2025-07-01&#x27;</span>
+  <span class="k">AND</span> (end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> end_date &gt;= <span class="s">&#x27;2025-07-01&#x27;</span>);
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT COUNT(*) AS active_subscriptions,
+       SUM(monthly_fee) AS mrr
+FROM subscriptions
+WHERE start_date &lt;= &#x27;2025-07-01&#x27;
+  AND (end_date IS NULL OR end_date &gt;= &#x27;2025-07-01&#x27;);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>mrr</code> is monthly recurring revenue: the sum of fees of everything active. The parentheses around the <code>OR</code> matter:
+without them, <code>AND</code> binds first and every subscription with a NULL <code>end_date</code> is counted, whatever its start date.</p>
+<h2 id="active-subscriptions-per-month">Active subscriptions per month</h2>
+<p>To get a series, CROSS JOIN a monthly <a href="01-date-spines.html">date spine</a> to the subscriptions and count, per month,
+those active on the first day. This is a <strong>periodic snapshot</strong>: the same measurement taken at regular intervals.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Active subscriptions at the start of each month, 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Active subscriptions at the start of each month, 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">FROM</span> months <span class="k">WHERE</span> month_start &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+)
+<span class="k">SELECT</span> m.month_start,
+       <span class="f">COUNT</span>(s.subscription_id) <span class="k">AS</span> active_at_start,
+       <span class="f">SUM</span>(s.monthly_fee)       <span class="k">AS</span> mrr_at_start
+<span class="k">FROM</span> months <span class="k">AS</span> m
+<span class="k">LEFT</span> <span class="k">JOIN</span> subscriptions <span class="k">AS</span> s
+       <span class="k">ON</span> s.start_date &lt;= m.month_start
+      <span class="k">AND</span> (s.end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> s.end_date &gt;= m.month_start)
+<span class="k">GROUP</span> <span class="k">BY</span> m.month_start
+<span class="k">ORDER</span> <span class="k">BY</span> m.month_start;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">WITH RECURSIVE months(month_start) AS (
+  SELECT &#x27;2025-01-01&#x27;
+  UNION ALL
+  SELECT date(month_start, &#x27;+1 month&#x27;) FROM months WHERE month_start &lt; &#x27;2025-12-01&#x27;
+)
+SELECT m.month_start,
+       COUNT(s.subscription_id) AS active_at_start,
+       SUM(s.monthly_fee)       AS mrr_at_start
+FROM months AS m
+LEFT JOIN subscriptions AS s
+       ON s.start_date &lt;= m.month_start
+      AND (s.end_date IS NULL OR s.end_date &gt;= m.month_start)
+GROUP BY m.month_start
+ORDER BY m.month_start;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The join condition is a range, not an equality: each subscription matches every month it spans. It is the
+point-in-time test from the previous query with D set to each month start, so a subscription that starts on
+1 March counts in March's starting base and one that starts on 2 March counts from April. The churn queries below
+use exactly the same starting base.</p>
+<h2 id="monthly-churn-rate">Monthly churn rate</h2>
+<p>Churn rate answers: "Of the members we had at the start of the month, what share left during it?"</p>
+<ul>
+<li><strong>Denominator</strong>: active at the start of the month.</li>
+<li><strong>Numerator</strong>: those same subscriptions whose <code>end_date</code> falls inside the month.</li>
+</ul>
+<p>A subscription that starts after the first day of the month is not in that month's starting base, so if it also
+ends within the month it is not in the numerator either.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Monthly churn rate, 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Monthly churn rate, 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">FROM</span> months <span class="k">WHERE</span> month_start &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+),
+base <span class="k">AS</span> (
+  <span class="k">SELECT</span> m.month_start,
+         s.subscription_id,
+         s.monthly_fee,
+         <span class="k">CASE</span> <span class="k">WHEN</span> s.end_date &lt; <span class="f">date</span>(m.month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> churned
+  <span class="k">FROM</span> months <span class="k">AS</span> m
+  <span class="k">JOIN</span> subscriptions <span class="k">AS</span> s
+    <span class="k">ON</span> s.start_date &lt;= m.month_start
+   <span class="k">AND</span> (s.end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> s.end_date &gt;= m.month_start)
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, month_start) <span class="k">AS</span> month,
+       <span class="f">COUNT</span>(*)     <span class="k">AS</span> active_at_start,
+       <span class="f">SUM</span>(churned) <span class="k">AS</span> churned,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(churned) / <span class="f">COUNT</span>(*), <span class="m">1</span>) <span class="k">AS</span> churn_rate_pct
+<span class="k">FROM</span> base
+<span class="k">GROUP</span> <span class="k">BY</span> month_start
+<span class="k">ORDER</span> <span class="k">BY</span> month_start;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH RECURSIVE months(month_start) AS (
+  SELECT &#x27;2025-01-01&#x27;
+  UNION ALL
+  SELECT date(month_start, &#x27;+1 month&#x27;) FROM months WHERE month_start &lt; &#x27;2025-12-01&#x27;
+),
+base AS (
+  SELECT m.month_start,
+         s.subscription_id,
+         s.monthly_fee,
+         CASE WHEN s.end_date &lt; date(m.month_start, &#x27;+1 month&#x27;) THEN 1 ELSE 0 END AS churned
+  FROM months AS m
+  JOIN subscriptions AS s
+    ON s.start_date &lt;= m.month_start
+   AND (s.end_date IS NULL OR s.end_date &gt;= m.month_start)
+)
+SELECT strftime(&#x27;%Y-%m&#x27;, month_start) AS month,
+       COUNT(*)     AS active_at_start,
+       SUM(churned) AS churned,
+       ROUND(100.0 * SUM(churned) / COUNT(*), 1) AS churn_rate_pct
+FROM base
+GROUP BY month_start
+ORDER BY month_start;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The <code>base</code> CTE has one row per subscription per month it was active at the start of. <code>churned</code> is 1 when the
+subscription ends before the next month begins. A NULL <code>end_date</code> makes the comparison NULL, and the CASE falls
+through to 0. Churn runs between about 5% and 16% a month, highest in September and October.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Using the wrong denominator</span></p><p>Dividing churned subscriptions by "everyone active at any time during the month" (start base plus new sign-ups)
+or by the end-of-month count makes churn look lower in months with many sign-ups and higher in months with few.
+The standard monthly churn rate divides by the base at the <strong>start</strong> of the month. Whatever you choose, write the
+definition next to the number.</p></aside>
+<h2 id="logo-churn-vs-revenue-churn">Logo churn vs revenue churn</h2>
+<p><strong>Logo churn</strong> counts subscriptions (or customers) lost. <strong>Revenue churn</strong> measures the recurring revenue lost:
+fees of churned subscriptions divided by MRR at the start. When expensive plans churn faster than cheap ones,
+revenue churn is higher than logo churn, and that difference is often the headline.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Logo churn vs revenue churn, 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Logo churn vs revenue churn, 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">FROM</span> months <span class="k">WHERE</span> month_start &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+),
+base <span class="k">AS</span> (
+  <span class="k">SELECT</span> m.month_start,
+         s.monthly_fee,
+         <span class="k">CASE</span> <span class="k">WHEN</span> s.end_date &lt; <span class="f">date</span>(m.month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> churned
+  <span class="k">FROM</span> months <span class="k">AS</span> m
+  <span class="k">JOIN</span> subscriptions <span class="k">AS</span> s
+    <span class="k">ON</span> s.start_date &lt;= m.month_start
+   <span class="k">AND</span> (s.end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> s.end_date &gt;= m.month_start)
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, month_start) <span class="k">AS</span> month,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(churned) / <span class="f">COUNT</span>(*), <span class="m">1</span>) <span class="k">AS</span> logo_churn_pct,
+       <span class="f">SUM</span>(monthly_fee) <span class="k">AS</span> mrr_at_start,
+       <span class="f">SUM</span>(churned * monthly_fee) <span class="k">AS</span> mrr_lost,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(churned * monthly_fee) / <span class="f">SUM</span>(monthly_fee), <span class="m">1</span>) <span class="k">AS</span> revenue_churn_pct
+<span class="k">FROM</span> base
+<span class="k">GROUP</span> <span class="k">BY</span> month_start
+<span class="k">ORDER</span> <span class="k">BY</span> month_start;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH RECURSIVE months(month_start) AS (
+  SELECT &#x27;2025-01-01&#x27;
+  UNION ALL
+  SELECT date(month_start, &#x27;+1 month&#x27;) FROM months WHERE month_start &lt; &#x27;2025-12-01&#x27;
+),
+base AS (
+  SELECT m.month_start,
+         s.monthly_fee,
+         CASE WHEN s.end_date &lt; date(m.month_start, &#x27;+1 month&#x27;) THEN 1 ELSE 0 END AS churned
+  FROM months AS m
+  JOIN subscriptions AS s
+    ON s.start_date &lt;= m.month_start
+   AND (s.end_date IS NULL OR s.end_date &gt;= m.month_start)
+)
+SELECT strftime(&#x27;%Y-%m&#x27;, month_start) AS month,
+       ROUND(100.0 * SUM(churned) / COUNT(*), 1) AS logo_churn_pct,
+       SUM(monthly_fee) AS mrr_at_start,
+       SUM(churned * monthly_fee) AS mrr_lost,
+       ROUND(100.0 * SUM(churned * monthly_fee) / SUM(monthly_fee), 1) AS revenue_churn_pct
+FROM base
+GROUP BY month_start
+ORDER BY month_start;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>In October 2025, logo churn is about 15.5% but revenue churn is about 20.8%: the members who left paid more than
+average. <code>churned * monthly_fee</code> is the fee when the subscription churned and 0 otherwise, a compact form of
+conditional aggregation.</p>
+<aside class="callout co-note"><p class="co-head"><span class="co-icon" aria-hidden="true">i</span><span class="co-kind">Note</span><span class="co-title">Subscriptions vs customers</span></p><p>A Brightcart customer can cancel and later re-subscribe, which creates a new row. These queries measure
+subscription churn. For customer churn, first collapse to one row per customer per month (active if any of their
+subscriptions is active), then apply the same logic. Real subscription data also has upgrades and downgrades;
+revenue lost through downgrades ("contraction") is part of gross revenue churn.</p></aside>
+<h2 id="day-n-retention-from-app-activity">Day-N retention from app activity</h2>
+<p>Apps measure retention in days since a user's first visit. <code>app_logins</code> has one row per customer per day they
+opened the app. Day-N retention is the share of users who were active exactly N days after their first day.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Day 1, day 7 and day 30 retention</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Day 1, day 7 and day 30 retention</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> first_login <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, <span class="f">MIN</span>(login_date) <span class="k">AS</span> first_day
+  <span class="k">FROM</span> app_logins
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+),
+flags <span class="k">AS</span> (
+  <span class="k">SELECT</span> f.customer_id,
+         f.first_day,
+         <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> a.login_date = <span class="f">date</span>(f.first_day, <span class="s">&#x27;+1 day&#x27;</span>)   <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> d1,
+         <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> a.login_date = <span class="f">date</span>(f.first_day, <span class="s">&#x27;+7 days&#x27;</span>)  <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> d7,
+         <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> a.login_date = <span class="f">date</span>(f.first_day, <span class="s">&#x27;+30 days&#x27;</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> d30
+  <span class="k">FROM</span> first_login <span class="k">AS</span> f
+  <span class="k">JOIN</span> app_logins <span class="k">AS</span> a <span class="k">ON</span> a.customer_id = f.customer_id
+  <span class="k">GROUP</span> <span class="k">BY</span> f.customer_id, f.first_day
+)
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> users,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">AVG</span>(d1), <span class="m">1</span>)  <span class="k">AS</span> d1_retention_pct,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">AVG</span>(d7), <span class="m">1</span>)  <span class="k">AS</span> d7_retention_pct,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">AVG</span>(d30), <span class="m">1</span>) <span class="k">AS</span> d30_retention_pct
+<span class="k">FROM</span> flags;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH first_login AS (
+  SELECT customer_id, MIN(login_date) AS first_day
+  FROM app_logins
+  GROUP BY customer_id
+),
+flags AS (
+  SELECT f.customer_id,
+         f.first_day,
+         MAX(CASE WHEN a.login_date = date(f.first_day, &#x27;+1 day&#x27;)   THEN 1 ELSE 0 END) AS d1,
+         MAX(CASE WHEN a.login_date = date(f.first_day, &#x27;+7 days&#x27;)  THEN 1 ELSE 0 END) AS d7,
+         MAX(CASE WHEN a.login_date = date(f.first_day, &#x27;+30 days&#x27;) THEN 1 ELSE 0 END) AS d30
+  FROM first_login AS f
+  JOIN app_logins AS a ON a.customer_id = f.customer_id
+  GROUP BY f.customer_id, f.first_day
+)
+SELECT COUNT(*) AS users,
+       ROUND(100.0 * AVG(d1), 1)  AS d1_retention_pct,
+       ROUND(100.0 * AVG(d7), 1)  AS d7_retention_pct,
+       ROUND(100.0 * AVG(d30), 1) AS d30_retention_pct
+FROM flags;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>flags</code> has one row per user with a 1/0 flag per day. The average of a 1/0 column is the share of 1s, so
+<code>100.0 * AVG(d7)</code> is the percentage retained on day 7.</p>
+<p>Two definitions are common, and they give very different numbers:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Definition</th>
+<th>Condition</th>
+<th>Answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exact (classic) day-N</td>
+<td>active on day N</td>
+<td>"Is the app part of their routine?"</td>
+</tr>
+<tr>
+<td>Within N days ("bracket")</td>
+<td>active on any day from 1 to N</td>
+<td>"Did they come back at all in the first week?"</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Exact day-7 vs returned within 7 days</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Exact day-7 vs returned within 7 days</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> first_login <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, <span class="f">MIN</span>(login_date) <span class="k">AS</span> first_day
+  <span class="k">FROM</span> app_logins
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+),
+flags <span class="k">AS</span> (
+  <span class="k">SELECT</span> f.customer_id,
+         <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> a.login_date = <span class="f">date</span>(f.first_day, <span class="s">&#x27;+7 days&#x27;</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> d7_exact,
+         <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> a.login_date &gt;  f.first_day
+                   <span class="k">AND</span> a.login_date &lt;= <span class="f">date</span>(f.first_day, <span class="s">&#x27;+7 days&#x27;</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> within_7
+  <span class="k">FROM</span> first_login <span class="k">AS</span> f
+  <span class="k">JOIN</span> app_logins <span class="k">AS</span> a <span class="k">ON</span> a.customer_id = f.customer_id
+  <span class="k">WHERE</span> f.first_day &lt;= <span class="s">&#x27;2025-12-24&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> f.customer_id
+)
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> users,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">AVG</span>(d7_exact), <span class="m">1</span>) <span class="k">AS</span> d7_exact_pct,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">AVG</span>(within_7), <span class="m">1</span>) <span class="k">AS</span> returned_within_7_pct
+<span class="k">FROM</span> flags;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH first_login AS (
+  SELECT customer_id, MIN(login_date) AS first_day
+  FROM app_logins
+  GROUP BY customer_id
+),
+flags AS (
+  SELECT f.customer_id,
+         MAX(CASE WHEN a.login_date = date(f.first_day, &#x27;+7 days&#x27;) THEN 1 ELSE 0 END) AS d7_exact,
+         MAX(CASE WHEN a.login_date &gt;  f.first_day
+                   AND a.login_date &lt;= date(f.first_day, &#x27;+7 days&#x27;) THEN 1 ELSE 0 END) AS within_7
+  FROM first_login AS f
+  JOIN app_logins AS a ON a.customer_id = f.customer_id
+  WHERE f.first_day &lt;= &#x27;2025-12-24&#x27;
+  GROUP BY f.customer_id
+)
+SELECT COUNT(*) AS users,
+       ROUND(100.0 * AVG(d7_exact), 1) AS d7_exact_pct,
+       ROUND(100.0 * AVG(within_7), 1) AS returned_within_7_pct
+FROM flags;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Exact day-7 retention is about 33%, while about 89% came back at least once within a week. Always say which one
+you report.</p>
+<aside class="callout co-warning"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Warning</span><span class="co-title">Users who cannot be measured yet</span></p><p>The data ends on 31 December 2025. A user whose first day is 28 December cannot have a day-7 login in the data,
+so counting them as "not retained" pushes the rate down. Keep only users whose day N is on or before the last
+date: <code>first_day &lt;= date('2025-12-31', '-7 days')</code>, which is the <code>'2025-12-24'</code> filter above. In this dataset
+every first login falls in October, so the filter changes nothing here, but in a live table it always matters.
+The table also starts on 1 October 2025, so "first login" means first login <strong>in the data</strong>: a user who used the
+app before October looks new.</p>
+<p>[!dialect] Date arithmetic for retention
+The logic is identical in other databases; only "add N days" changes.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="c">-- login_date and first_day are DATE columns</span>
+<span class="k">WHERE</span> a.login_date = f.first_day + <span class="m">7</span></code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">WHERE</span> a.login_date = <span class="f">DATEADD</span>(day, <span class="m">7</span>, f.first_day)</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">WHERE</span> a.login_date = f.first_day + <span class="k">INTERVAL</span> <span class="m">7</span> DAY</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="10-time-analysis/04-retention-and-churn#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Members on the first of December</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Count the subscriptions active on <strong>1 December 2025</strong> for each plan. A subscription is active on a day if it
+started on or before that day and its <code>end_date</code> is NULL or on or after that day. Return <code>plan</code>,
+<code>active_subscriptions</code> and <code>mrr</code> (sum of <code>monthly_fee</code>). One row per plan, sorted by <code>mrr</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Members on the first of December</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">plan</span>, <span class="f">COUNT</span>(*) <span class="k">AS</span> active_subscriptions, <span class="f">SUM</span>(monthly_fee) <span class="k">AS</span> mrr
+<span class="k">FROM</span> subscriptions
+<span class="k">WHERE</span> end_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="k">plan</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT plan, COUNT(*) AS active_subscriptions, SUM(monthly_fee) AS mrr
+FROM subscriptions
+WHERE end_date IS NULL
+GROUP BY plan;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>WHERE start_date &lt;= '2025-12-01' AND (end_date IS NULL OR end_date &gt;= '2025-12-01')</code>, then group by plan. Keep the
+parentheses.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="k">plan</span>,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> active_subscriptions,
+       <span class="f">SUM</span>(monthly_fee) <span class="k">AS</span> mrr
+<span class="k">FROM</span> subscriptions
+<span class="k">WHERE</span> start_date &lt;= <span class="s">&#x27;2025-12-01&#x27;</span>
+  <span class="k">AND</span> (end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> end_date &gt;= <span class="s">&#x27;2025-12-01&#x27;</span>)
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="k">plan</span>
+<span class="k">ORDER</span> <span class="k">BY</span> mrr <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The starter counts subscriptions active today, which excludes members who were active on 1 December and cancelled
+later in the month. Point-in-time questions need both the start and end conditions.</p></details><template class="sol-src">SELECT plan,
+       COUNT(*) AS active_subscriptions,
+       SUM(monthly_fee) AS mrr
+FROM subscriptions
+WHERE start_date &lt;= &#x27;2025-12-01&#x27;
+  AND (end_date IS NULL OR end_date &gt;= &#x27;2025-12-01&#x27;)
+GROUP BY plan
+ORDER BY mrr DESC;</template></section>
+<section class="ex" id="ex-2" data-ex="10-time-analysis/04-retention-and-churn#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Churn by plan in 2025</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each plan, calculate churn across all twelve months of <strong>2025</strong> combined. For every month, the base is
+subscriptions active on the first day of the month (<code>start_date</code> on or before the month start and <code>end_date</code> NULL
+or on or after it), and a churn is a base subscription whose <code>end_date</code> falls inside that month. Return <code>plan</code>,
+<code>subscription_months</code> (total base rows across the 12 months), <code>churned</code> and <code>churn_rate_pct</code> (churned divided by
+subscription_months, in percent, rounded to 2 decimals). One row per plan, sorted by <code>plan</code>.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Churn by plan in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Reuse the monthly spine and the <code>base</code> CTE from the lesson, add <code>s.plan</code> to it, then group by plan instead of month.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">FROM</span> months <span class="k">WHERE</span> month_start &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+),
+base <span class="k">AS</span> (
+  <span class="k">SELECT</span> s.<span class="k">plan</span>,
+         <span class="k">CASE</span> <span class="k">WHEN</span> s.end_date &lt; <span class="f">date</span>(m.month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> churned
+  <span class="k">FROM</span> months <span class="k">AS</span> m
+  <span class="k">JOIN</span> subscriptions <span class="k">AS</span> s
+    <span class="k">ON</span> s.start_date &lt;= m.month_start
+   <span class="k">AND</span> (s.end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> s.end_date &gt;= m.month_start)
+)
+<span class="k">SELECT</span> <span class="k">plan</span>,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> subscription_months,
+       <span class="f">SUM</span>(churned) <span class="k">AS</span> churned,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(churned) / <span class="f">COUNT</span>(*), <span class="m">2</span>) <span class="k">AS</span> churn_rate_pct
+<span class="k">FROM</span> base
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="k">plan</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="k">plan</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Pooling the monthly bases gives an average monthly churn rate per plan, weighted by how many members each month
+had. It is the right way to compare plans whose sizes differ.</p></details><template class="sol-src">WITH RECURSIVE months(month_start) AS (
+  SELECT &#x27;2025-01-01&#x27;
+  UNION ALL
+  SELECT date(month_start, &#x27;+1 month&#x27;) FROM months WHERE month_start &lt; &#x27;2025-12-01&#x27;
+),
+base AS (
+  SELECT s.plan,
+         CASE WHEN s.end_date &lt; date(m.month_start, &#x27;+1 month&#x27;) THEN 1 ELSE 0 END AS churned
+  FROM months AS m
+  JOIN subscriptions AS s
+    ON s.start_date &lt;= m.month_start
+   AND (s.end_date IS NULL OR s.end_date &gt;= m.month_start)
+)
+SELECT plan,
+       COUNT(*) AS subscription_months,
+       SUM(churned) AS churned,
+       ROUND(100.0 * SUM(churned) / COUNT(*), 2) AS churn_rate_pct
+FROM base
+GROUP BY plan
+ORDER BY plan;</template></section>
+<section class="ex" id="ex-3" data-ex="10-time-analysis/04-retention-and-churn#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Day-3 retention by first-login week</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Group app users by the week of their first login, using <code>strftime('%W', first_day)</code> as <code>first_week</code> (week number
+as text). For each week, return <code>first_week</code>, <code>users</code> and <code>d3_retention_pct</code>: the percentage of those users who
+logged in exactly <strong>3 days</strong> after their first day, rounded to 1 decimal. One row per week, sorted by <code>first_week</code>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Day-3 retention by first-login week</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Build <code>first_login</code>, then a per-user flag <code>MAX(CASE WHEN a.login_date = date(f.first_day, '+3 days') THEN 1 ELSE 0
+END)</code>, then group the flags by week and take <code>100.0 * AVG(flag)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> first_login <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, <span class="f">MIN</span>(login_date) <span class="k">AS</span> first_day
+  <span class="k">FROM</span> app_logins
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+),
+flags <span class="k">AS</span> (
+  <span class="k">SELECT</span> f.customer_id,
+         <span class="f">strftime</span>(<span class="s">&#x27;%W&#x27;</span>, f.first_day) <span class="k">AS</span> first_week,
+         <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> a.login_date = <span class="f">date</span>(f.first_day, <span class="s">&#x27;+3 days&#x27;</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> d3
+  <span class="k">FROM</span> first_login <span class="k">AS</span> f
+  <span class="k">JOIN</span> app_logins <span class="k">AS</span> a <span class="k">ON</span> a.customer_id = f.customer_id
+  <span class="k">GROUP</span> <span class="k">BY</span> f.customer_id, f.first_day
+)
+<span class="k">SELECT</span> first_week,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> users,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">AVG</span>(d3), <span class="m">1</span>) <span class="k">AS</span> d3_retention_pct
+<span class="k">FROM</span> flags
+<span class="k">GROUP</span> <span class="k">BY</span> first_week
+<span class="k">ORDER</span> <span class="k">BY</span> first_week;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>This is a cohort table in miniature: the cohort is the first-login week and the measure is day-3 retention. All
+first logins fall in October, so every user's day 3 is inside the data.</p></details><template class="sol-src">WITH first_login AS (
+  SELECT customer_id, MIN(login_date) AS first_day
+  FROM app_logins
+  GROUP BY customer_id
+),
+flags AS (
+  SELECT f.customer_id,
+         strftime(&#x27;%W&#x27;, f.first_day) AS first_week,
+         MAX(CASE WHEN a.login_date = date(f.first_day, &#x27;+3 days&#x27;) THEN 1 ELSE 0 END) AS d3
+  FROM first_login AS f
+  JOIN app_logins AS a ON a.customer_id = f.customer_id
+  GROUP BY f.customer_id, f.first_day
+)
+SELECT first_week,
+       COUNT(*) AS users,
+       ROUND(100.0 * AVG(d3), 1) AS d3_retention_pct
+FROM flags
+GROUP BY first_week
+ORDER BY first_week;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="10-time-analysis/04-retention-and-churn#c1" data-a="0"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>At the start of May there were 95 active subscriptions. During May, 16 new ones started, 9 of the starting 95 ended, and 2 of the new ones also ended in May. What is May's churn rate under the standard definition?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>9 / 95</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>11 / 95</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>11 / 111</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>9 / 111</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The standard monthly churn rate uses the base at the start of the month as the denominator and counts only those subscriptions in the numerator. New subscriptions that ended within the month were never in the base.</p></div></div>
+<div class="chk" data-chk="10-time-analysis/04-retention-and-churn#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Logo churn is 6% and revenue churn is 9% for the same month. What does that tell you?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>The calculation must be wrong, since both should be equal</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>The subscriptions that churned paid above-average fees</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>More cheap plans than expensive plans were cancelled, by revenue</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>New subscriptions brought in more revenue than was lost</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Revenue churn weights each lost subscription by its fee. When it exceeds logo churn, higher-priced subscriptions are leaving faster than the average.</p></div></div>
+<div class="chk" data-chk="10-time-analysis/04-retention-and-churn#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>The data ends on 31 December. Why exclude users whose first login is after 24 December from day-7 retention?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>They are duplicates</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Day-7 retention only applies to users who joined in October</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Their day 7 is after the last date in the data, so they would be counted as not retained even if they come back</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>Users who join in the holidays behave differently</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">You can only judge retention on a day that has happened. Including unmeasurable users biases the rate downward.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Active on day D: <code>start_date &lt;= D AND (end_date IS NULL OR end_date &gt;= D)</code>.</li>
+<li>Churn rate = churned from the starting base / starting base; state the definition with the number.</li>
+<li>Logo churn counts subscriptions; revenue churn weights them by fee.</li>
+<li>Day-N retention: exact day N or within N days, only for users whose day N is in the data.</li>
+</ul><div class="lesson-done" data-lesson="10-time-analysis/04-retention-and-churn" data-review="Churn rate = subscriptions active at the start of the period that ended during it, divided by subscriptions active at the start; day-N retention only counts users whose day N has already happened."><p class="ld-review"><strong>Key idea:</strong> Churn rate = subscriptions active at the start of the period that ended during it, divided by subscriptions active at the start; day-N retention only counts users whose day N has already happened.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/10-time-analysis/03-cohorts.html"><span>Previous</span>Cohort analysis</a><a class="pg-next" href="../../course/10-time-analysis/05-funnels.html"><span>Next</span>Conversion funnels</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

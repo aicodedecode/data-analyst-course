@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Readable SQL, comments and style | SQL for Data Analysts</title>
+<meta name="description" content="Readable SQL, comments and style: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Your queries will be reviewed by teammates, reused in dashboards and reopened months later, so readable formatting and good comments save hours and prevent wrong numbers.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/01-select-basics/06-style-and-comments.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Readable SQL, comments and style | SQL for Data Analysts">
+<meta property="og:description" content="Readable SQL, comments and style: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Your queries will be reviewed by teammates, reused in dashboards and reopened months later, so readable formatting and good comments save hours and prevent wrong numbers.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/01-select-basics/06-style-and-comments.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/01-select-basics/index.html">01 Querying with SELECT</a></li><li aria-current="page">Readable SQL, comments and style</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 01</span><span class="ln-title">Querying with SELECT</span></summary><ol><li><a href="../../course/01-select-basics/01-select-from.html" data-lesson="01-select-basics/01-select-from"><span class="ls-n">1</span><span class="ls-t">SELECT and FROM</span></a></li><li><a href="../../course/01-select-basics/02-expressions-and-aliases.html" data-lesson="01-select-basics/02-expressions-and-aliases"><span class="ls-n">2</span><span class="ls-t">Calculated columns and aliases</span></a></li><li><a href="../../course/01-select-basics/03-distinct.html" data-lesson="01-select-basics/03-distinct"><span class="ls-n">3</span><span class="ls-t">Unique values with DISTINCT</span></a></li><li><a href="../../course/01-select-basics/04-order-by.html" data-lesson="01-select-basics/04-order-by"><span class="ls-n">4</span><span class="ls-t">Sorting with ORDER BY</span></a></li><li><a href="../../course/01-select-basics/05-limit-and-top.html" data-lesson="01-select-basics/05-limit-and-top"><span class="ls-n">5</span><span class="ls-t">LIMIT, OFFSET and TOP</span></a></li><li><a href="../../course/01-select-basics/06-style-and-comments.html" aria-current="page" data-lesson="01-select-basics/06-style-and-comments"><span class="ls-n">6</span><span class="ls-t">Readable SQL, comments and style</span></a></li><li><a href="../../course/01-select-basics/quiz.html" class="ls-quiz" data-quiz="01-select-basics"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="01-select-basics/06-style-and-comments"><header class="lesson-head"><p class="kicker">Module 01 · Lesson 6 of 6 · 25 min</p><h1>Readable SQL, comments and style</h1><p class="job"><span class="job-label">On the job</span> Your queries will be reviewed by teammates, reused in dashboards and reopened months later, so readable formatting and good comments save hours and prevent wrong numbers.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Format a query with one clause per line, consistent case and indentation</li><li>Write single-line and block comments, and use them to explain business rules</li><li>Choose clear names for aliases and avoid reserved words</li><li>Use single quotes for text and double quotes only for identifiers</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>A colleague sends you this and asks why the margin numbers look off:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">One line, hard to review</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: One line, hard to review</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">select</span> product_name,category,unit_price-unit_cost margin,<span class="f">round</span>((unit_price-unit_cost)*<span class="m">100.0</span>/unit_price,<span class="m">1</span>) pct <span class="k">from</span> products <span class="k">where</span> is_active=<span class="m">1</span> <span class="k">order</span> <span class="k">by</span> <span class="m">4</span> <span class="k">desc</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">select product_name,category,unit_price-unit_cost margin,round((unit_price-unit_cost)*100.0/unit_price,1) pct from products where is_active=1 order by 4 desc;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>It runs, but you have to read it twice to see what it returns, and a bug would hide easily. The database ignores
+spacing and case; people do not. This lesson covers the formatting, naming and commenting habits analyst teams expect.</p>
+<h2 id="formatting-conventions">Formatting conventions</h2>
+<p>Here is the same query formatted the way most style guides recommend:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The same query, readable</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: The same query, readable</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span>
+    product_name,
+    category,
+    unit_price - unit_cost                               <span class="k">AS</span> margin,
+    <span class="f">ROUND</span>((unit_price - unit_cost) * <span class="m">100.0</span> / unit_price, <span class="m">1</span>) <span class="k">AS</span> margin_pct
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> is_active = <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> margin_pct <span class="k">DESC</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT
+    product_name,
+    category,
+    unit_price - unit_cost                               AS margin,
+    ROUND((unit_price - unit_cost) * 100.0 / unit_price, 1) AS margin_pct
+FROM products
+WHERE is_active = 1
+ORDER BY margin_pct DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The conventions it follows:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Convention</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keywords in UPPERCASE (<code>SELECT</code>, <code>FROM</code>, <code>AS</code>)</td>
+<td>Separates SQL structure from your table and column names</td>
+</tr>
+<tr>
+<td>Names in lowercase <code>snake_case</code></td>
+<td>Matches how tables are usually named; avoids quoting problems across dialects</td>
+</tr>
+<tr>
+<td>Each clause starts a new line</td>
+<td>You can see <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>ORDER BY</code> at a glance</td>
+</tr>
+<tr>
+<td>One column per line once there are more than three or four</td>
+<td>Easy to add, remove or comment out one column</td>
+</tr>
+<tr>
+<td>Indent continuation lines consistently (4 spaces is common)</td>
+<td>Shows what belongs to which clause</td>
+</tr>
+<tr>
+<td>Spaces around operators (<code>unit_price - unit_cost</code>)</td>
+<td>Expressions read like arithmetic</td>
+</tr>
+<tr>
+<td>Every calculated column gets an <code>AS</code> alias</td>
+<td>The result has meaningful headers</td>
+</tr>
+<tr>
+<td>Sort by name, not position (<code>ORDER BY margin_pct</code>, not <code>ORDER BY 4</code>)</td>
+<td>Still correct if someone adds a column</td>
+</tr>
+<tr>
+<td>End with a semicolon</td>
+<td>Required between statements; a clear end marker</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lowercase keywords are also common, especially in teams using tools like dbt. What matters most is that one query, and
+ideally one team, is consistent. Automatic formatters and linters such as
+<a href="https://docs.sqlfluff.com/">SQLFluff</a> can enforce a style for you.</p>
+<h2 id="comments">Comments</h2>
+<p>A comment is text the database ignores. SQL has two kinds:</p>
+<ul>
+<li><code>--</code> starts a comment that runs to the end of the line.</li>
+<li><code>/* ... */</code> wraps a block comment that can span several lines.</li>
+</ul>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Comments in a query</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Comments in a query</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">/*
+  Purpose : Gross margin by product, for the pricing review
+  Source  : products (current list price and cost)
+  Note    : Discontinued products are excluded on purpose
+*/</span>
+<span class="k">SELECT</span>
+    product_name,
+    unit_price - unit_cost <span class="k">AS</span> margin   <span class="c">-- per unit, INR, before discounts</span>
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> is_active = <span class="m">1</span>                    <span class="c">-- 1 = still sold</span>
+<span class="k">ORDER</span> <span class="k">BY</span> margin <span class="k">DESC</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">/*
+  Purpose : Gross margin by product, for the pricing review
+  Source  : products (current list price and cost)
+  Note    : Discontinued products are excluded on purpose
+*/
+SELECT
+    product_name,
+    unit_price - unit_cost AS margin   -- per unit, INR, before discounts
+FROM products
+WHERE is_active = 1                    -- 1 = still sold
+ORDER BY margin DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Good comments explain <strong>why</strong> and <strong>business rules</strong>, things the code cannot say on its own: "excludes cancelled
+orders, per finance's definition of revenue", "store 7 opened in December 2022, so earlier months are empty".
+A comment that repeats the code (<code>-- select the product name</code>) adds noise.</p>
+<p>A header block on any query you save or share should say what it answers, which tables it uses and any definitions
+or caveats. When someone reopens it in six months, that someone is often you.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Comments in MySQL</span></p><p>MySQL requires a space (or other whitespace) after <code>--</code>: <code>--comment</code> with no space is not treated as a comment.
+MySQL also accepts <code>#</code> for single-line comments, which other databases do not. Writing <code>--</code> with a space works
+everywhere.</p></aside>
+<h2 id="commenting-out-code-while-you-debug">Commenting out code while you debug</h2>
+<p>Comments are also a debugging tool: put <code>--</code> in front of a line to switch it off without deleting it.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Temporarily removing a filter</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Temporarily removing a filter</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span>
+    customer_id,
+    first_name,
+    segment
+<span class="k">FROM</span> customers
+<span class="c">-- WHERE segment = &#x27;Corporate&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> customer_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT
+    customer_id,
+    first_name,
+    segment
+FROM customers
+-- WHERE segment = &#x27;Corporate&#x27;
+ORDER BY customer_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>With the filter commented out, you see all segments; remove the <code>--</code> to bring it back.</p>
+<h2 id="leading-or-trailing-commas">Leading or trailing commas</h2>
+<p>Most people put commas at the end of each line (trailing commas). Some teams put them at the start (leading commas):</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Leading commas</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Leading commas</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span>
+      customer_id
+    , first_name
+    , city
+    <span class="c">-- , email</span>
+<span class="k">FROM</span> customers
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT
+      customer_id
+    , first_name
+    , city
+    -- , email
+FROM customers
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>With leading commas you can comment out any column except the first without breaking the query, and a missing comma
+stands out because the column of commas has a gap. With trailing commas, commenting out the <em>last</em> column leaves a
+comma before <code>FROM</code> and causes a syntax error. Both styles are fine; follow your team's choice and be consistent.</p>
+<h2 id="naming-aliases">Naming aliases</h2>
+<p>Aliases end up as column headers in spreadsheets and dashboards, so name them for the reader:</p>
+<ul>
+<li>Describe the content and, where useful, the unit: <code>revenue_inr</code>, <code>margin_pct</code>, <code>order_count</code>, <code>days_to_ship</code>.</li>
+<li>Avoid vague names such as <code>value</code>, <code>total</code>, <code>x</code> or <code>col1</code>.</li>
+<li>Avoid SQL reserved words such as <code>order</code>, <code>group</code>, <code>select</code>, <code>user</code> or <code>table</code>. They need quoting and break in some
+  dialects.</li>
+</ul>
+<figure class="sql-run expect-error" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">This query fails on purpose</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id <span class="k">AS</span> <span class="k">order</span>
+<span class="k">FROM</span> orders;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT order_id AS order
+FROM orders;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>order</code> is a reserved word (as in <code>ORDER BY</code>), so the query fails. Call it <code>order_number</code> instead, or quote it
+(<code>AS "order"</code>), which every later query then has to repeat.</p>
+<h2 id="single-quotes-for-text-double-quotes-for-names">Single quotes for text, double quotes for names</h2>
+<p>In standard SQL, single quotes mark <strong>text values</strong> and double quotes mark <strong>identifiers</strong> (table and column names):
+<code>WHERE "city" = 'Pune'</code>.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Using double quotes for text values</span></p><p>SQLite is forgiving: if <code>"Corporate"</code> does not match any column, it quietly treats it as the text <code>'Corporate'</code>,
+so <code>WHERE segment = "Corporate"</code> appears to work. PostgreSQL rejects it (<code>column "Corporate" does not exist</code>),
+Snowflake reports an invalid identifier, and SQL Server does too under its default settings. MySQL accepts it
+unless the <code>ANSI_QUOTES</code> mode is on. Worse, in SQLite, if a column with that name exists, the comparison
+silently uses the column instead. Always write text in single quotes.</p></aside>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Text in single quotes works everywhere</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Text in single quotes works everywhere</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> corporate_customers
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> segment = <span class="s">&#x27;Corporate&#x27;</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT COUNT(*) AS corporate_customers
+FROM customers
+WHERE segment = &#x27;Corporate&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>If a value contains an apostrophe, double it inside the quotes: <code>'Women''s Wear'</code> is the text <code>Women's Wear</code>.</p>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="01-select-basics/06-style-and-comments#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Reformat and fix</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>The starter query is written on one line and has a bug: it returns discontinued products instead of active ones.
+Rewrite it in readable form and fix it so it returns the <code>product_name</code>, <code>category</code> and <code>unit_price</code> of every
+<strong>active</strong> product (<code>is_active = 1</code>), sorted by <code>unit_price</code> from highest to lowest, ties broken by <code>product_name</code> A to Z.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Reformat and fix</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">select</span> product_name,category,unit_price <span class="k">from</span> products <span class="k">where</span> is_active=<span class="m">0</span> <span class="k">order</span> <span class="k">by</span> unit_price <span class="k">desc</span>,product_name;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">select product_name,category,unit_price from products where is_active=0 order by unit_price desc,product_name;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Put each clause on its own line, then check the value in the <code>WHERE</code> clause.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span>
+    product_name,
+    category,
+    unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> is_active = <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>, product_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Formatting does not change the result, but it makes the filter easy to spot. <code>is_active = 1</code> keeps products still on sale.</p></details><template class="sol-src">SELECT
+    product_name,
+    category,
+    unit_price
+FROM products
+WHERE is_active = 1
+ORDER BY unit_price DESC, product_name;</template></section>
+<section class="ex" id="ex-2" data-ex="01-select-basics/06-style-and-comments#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Comment out the broken column</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>first_name</code>, <code>last_name</code> and <code>city</code> of every <strong>Corporate</strong> customer (one row per customer). The starter
+fails because it asks for a column, <code>loyalty_tier</code>, that does not exist. Comment out or remove that line.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Comment out the broken column</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span>
+      first_name
+    , last_name
+    , city
+    , loyalty_tier
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> segment = <span class="s">&#x27;Corporate&#x27;</span>;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT
+      first_name
+    , last_name
+    , city
+    , loyalty_tier
+FROM customers
+WHERE segment = &#x27;Corporate&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Put <code>--</code> at the start of the <code>, loyalty_tier</code> line. With leading commas, the rest of the query stays valid.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span>
+      first_name
+    , last_name
+    , city
+    <span class="c">-- , loyalty_tier</span>
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> segment = <span class="s">&#x27;Corporate&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The database ignores everything after <code>--</code> on that line. Because the comma sits at the start of the commented line,
+no stray comma is left behind.</p></details><template class="sol-src">SELECT
+      first_name
+    , last_name
+    , city
+    -- , loyalty_tier
+FROM customers
+WHERE segment = &#x27;Corporate&#x27;;</template></section>
+<section class="ex" id="ex-3" data-ex="01-select-basics/06-style-and-comments#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>A readable margin report</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Write a readable query that returns, for every product in the <strong>Home</strong> category, the <code>product_name</code>, the <code>unit_price</code>
+and a column <code>margin_pct</code> equal to <code>(unit_price - unit_cost) * 100.0 / unit_price</code> rounded to 1 decimal. Sort by
+<code>margin_pct</code> from highest to lowest, ties broken by <code>product_name</code> A to Z.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: A readable margin report</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use <code>ROUND(..., 1) AS margin_pct</code>, filter with <code>WHERE category = 'Home'</code> (single quotes), and sort by the alias.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span>
+    product_name,
+    unit_price,
+    <span class="f">ROUND</span>((unit_price - unit_cost) * <span class="m">100.0</span> / unit_price, <span class="m">1</span>) <span class="k">AS</span> margin_pct
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Home&#x27;</span>            <span class="c">-- Home category only</span>
+<span class="k">ORDER</span> <span class="k">BY</span> margin_pct <span class="k">DESC</span>, product_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>ORDER BY</code> can use the alias <code>margin_pct</code>. The <code>100.0</code> keeps the division decimal, and the comment documents the filter.</p></details><template class="sol-src">SELECT
+    product_name,
+    unit_price,
+    ROUND((unit_price - unit_cost) * 100.0 / unit_price, 1) AS margin_pct
+FROM products
+WHERE category = &#x27;Home&#x27;            -- Home category only
+ORDER BY margin_pct DESC, product_name;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="01-select-basics/06-style-and-comments#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Which line is a valid single-line comment in SQLite, PostgreSQL, SQL Server <strong>and</strong> MySQL?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code># exclude cancelled orders</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>-- exclude cancelled orders</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>// exclude cancelled orders</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span><code>--exclude cancelled orders</code> (no space)</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>--</code> followed by a space works everywhere. <code>#</code> is MySQL only, <code>//</code> is not SQL, and MySQL does not treat <code>--</code> without a following space as a comment.</p></div></div>
+<div class="chk" data-chk="01-select-basics/06-style-and-comments#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><code>WHERE segment = "Corporate"</code> returns rows in SQLite. What happens in PostgreSQL?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>The same rows come back</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>An error, because double quotes mark a column name and there is no column called Corporate</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>No rows, but no error</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>PostgreSQL converts it to single quotes automatically</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">In standard SQL, double quotes are for identifiers. SQLite falls back to treating an unknown identifier as text, which hides the mistake until the query moves to another database.</p></div></div>
+<div class="chk" data-chk="01-select-basics/06-style-and-comments#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Which comment is most useful in a saved query?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span><code>-- select columns from orders</code></span></label><label class="opt"><input type="radio" name="chk3" value="1"><span><code>-- this is the WHERE clause</code></span></label><label class="opt"><input type="radio" name="chk3" value="2"><span><code>-- revenue excludes cancelled orders, per finance's definition</code></span></label><label class="opt"><input type="radio" name="chk3" value="3"><span><code>-- query</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Comments should explain what the code cannot: business rules, definitions and reasons. Restating the syntax adds noise.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>The database ignores layout; format for people with uppercase keywords, one clause per line and consistent indentation.</li>
+<li>Use <code>--</code> for line comments and <code>/* */</code> for blocks; comment business rules and reasons, and add a header to saved queries.</li>
+<li>Name aliases descriptively, with units where helpful, and avoid reserved words like <code>order</code>.</li>
+<li>Single quotes for text, double quotes only for identifiers.</li>
+</ul><div class="lesson-done" data-lesson="01-select-basics/06-style-and-comments" data-review="Format SQL for people - uppercase keywords, one clause per line, lowercase snake_case names - and comment the why (business rules), not the what; text values always take single quotes."><p class="ld-review"><strong>Key idea:</strong> Format SQL for people - uppercase keywords, one clause per line, lowercase snake_case names - and comment the why (business rules), not the what; text values always take single quotes.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/01-select-basics/05-limit-and-top.html"><span>Previous</span>LIMIT, OFFSET and TOP</a><a class="pg-next" href="../../course/01-select-basics/quiz.html"><span>Next</span>Module quiz: Querying with SELECT</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

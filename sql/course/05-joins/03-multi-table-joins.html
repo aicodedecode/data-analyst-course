@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joining three or more tables | SQL for Data Analysts</title>
+<meta name="description" content="Joining three or more tables: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Real questions cross several tables at once (&quot;revenue by store region and product category for corporate customers&quot;), so you chain joins along the keys of the data model.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/05-joins/03-multi-table-joins.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Joining three or more tables | SQL for Data Analysts">
+<meta property="og:description" content="Joining three or more tables: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Real questions cross several tables at once (&quot;revenue by store region and product category for corporate customers&quot;), so you chain joins along the keys of the data model.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/05-joins/03-multi-table-joins.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/05-joins/index.html">05 Joining tables</a></li><li aria-current="page">Joining three or more tables</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 05</span><span class="ln-title">Joining tables</span></summary><ol><li><a href="../../course/05-joins/01-inner-join.html" data-lesson="05-joins/01-inner-join"><span class="ls-n">1</span><span class="ls-t">INNER JOIN</span></a></li><li><a href="../../course/05-joins/02-outer-joins.html" data-lesson="05-joins/02-outer-joins"><span class="ls-n">2</span><span class="ls-t">LEFT, RIGHT and FULL OUTER JOIN</span></a></li><li><a href="../../course/05-joins/03-multi-table-joins.html" aria-current="page" data-lesson="05-joins/03-multi-table-joins"><span class="ls-n">3</span><span class="ls-t">Joining three or more tables</span></a></li><li><a href="../../course/05-joins/04-self-joins.html" data-lesson="05-joins/04-self-joins"><span class="ls-n">4</span><span class="ls-t">Self joins and hierarchies</span></a></li><li><a href="../../course/05-joins/05-semi-and-anti-joins.html" data-lesson="05-joins/05-semi-and-anti-joins"><span class="ls-n">5</span><span class="ls-t">Semi joins and anti joins</span></a></li><li><a href="../../course/05-joins/06-cross-joins.html" data-lesson="05-joins/06-cross-joins"><span class="ls-n">6</span><span class="ls-t">CROSS JOIN and generating combinations</span></a></li><li><a href="../../course/05-joins/07-join-pitfalls.html" data-lesson="05-joins/07-join-pitfalls"><span class="ls-n">7</span><span class="ls-t">Join pitfalls, fan-out and double counting</span></a></li><li><a href="../../course/05-joins/quiz.html" class="ls-quiz" data-quiz="05-joins"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="05-joins/03-multi-table-joins"><header class="lesson-head"><p class="kicker">Module 05 · Lesson 3 of 7 · 35 min</p><h1>Joining three or more tables</h1><p class="job"><span class="job-label">On the job</span> Real questions cross several tables at once ("revenue by store region and product category for corporate customers"), so you chain joins along the keys of the data model.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Chain several joins by following foreign keys from table to table</li><li>Read a data model to find the path between two tables</li><li>Explain when join order changes the result and when it does not</li><li>Keep outer joins intact through a chain of joins</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The head of retail asks: "In 2025, how much revenue did each store region make from each product category?"
+Revenue lives on <code>order_items</code>, category on <code>products</code>, the order date and status on <code>orders</code>, and the store's
+region on <code>stores</code>. No single pair of tables holds the answer. You need four tables in one query.</p>
+<h2 id="map-the-path-first">Map the path first</h2>
+<p>Before writing SQL, trace the keys between the tables you need:</p>
+<figure class="code"><figcaption><span class="lang">Text</span><button type="button" class="btn-copy" aria-label="Copy Text code">Copy</button></figcaption><pre tabindex="0"><code>customers   1 ──&lt; many  orders        (orders.customer_id)
+stores      1 ──&lt; many  orders        (orders.store_id, NULL for online orders)
+orders      1 ──&lt; many  order_items   (order_items.order_id)
+products    1 ──&lt; many  order_items   (order_items.product_id)
+order_items 1 ──&lt; many  returns       (returns.order_item_id)</code></pre></figure>
+<p>Read <code>1 ──&lt; many</code> as "one row on the left relates to many rows on the right". Each <code>order_items</code> row points to
+one order and one product. Each order points to one customer and at most one store. Each return points to one
+order line.</p>
+<p>To get from <code>order_items</code> to <code>stores</code>, you must go <strong>through</strong> <code>orders</code>: there is no direct key. The path is
+<code>order_items -&gt; orders -&gt; stores</code>, plus <code>order_items -&gt; products</code> for the category.</p>
+<h2 id="chaining-joins">Chaining joins</h2>
+<p>Each <code>JOIN</code> adds one table and needs its own <code>ON</code> condition linking it to a table already in the query.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Order lines with order, product and store details</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Order lines with order, product and store details</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> o.order_id,
+       <span class="f">date</span>(o.order_date) <span class="k">AS</span> order_day,
+       s.store_name,
+       p.product_name,
+       oi.quantity,
+       oi.unit_price
+<span class="k">FROM</span> order_items oi
+<span class="k">JOIN</span> orders   o <span class="k">ON</span> oi.order_id   = o.order_id
+<span class="k">JOIN</span> products p <span class="k">ON</span> oi.product_id = p.product_id
+<span class="k">JOIN</span> stores   s <span class="k">ON</span> o.store_id    = s.store_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">SELECT o.order_id,
+       date(o.order_date) AS order_day,
+       s.store_name,
+       p.product_name,
+       oi.quantity,
+       oi.unit_price
+FROM order_items oi
+JOIN orders   o ON oi.order_id   = o.order_id
+JOIN products p ON oi.product_id = p.product_id
+JOIN stores   s ON o.store_id    = s.store_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The result has one row per order line, because every join here goes from the "many" side to the "one" side:
+each line has one order, one product, and (for in-store orders) one store. Such joins add columns without adding
+rows. Start from the table at the grain you want, here order lines, and join outward to its lookups.</p>
+<p>Now aggregate to answer the question:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">2025 revenue by store region and category</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: 2025 revenue by store region and category</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> s.region,
+       p.category,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> order_items oi
+<span class="k">JOIN</span> orders   o <span class="k">ON</span> oi.order_id   = o.order_id
+<span class="k">JOIN</span> products p <span class="k">ON</span> oi.product_id = p.product_id
+<span class="k">JOIN</span> stores   s <span class="k">ON</span> o.store_id    = s.store_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> s.region, p.category
+<span class="k">ORDER</span> <span class="k">BY</span> s.region, revenue <span class="k">DESC</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">SELECT s.region,
+       p.category,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue
+FROM order_items oi
+JOIN orders   o ON oi.order_id   = o.order_id
+JOIN products p ON oi.product_id = p.product_id
+JOIN stores   s ON o.store_id    = s.store_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+  AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY s.region, p.category
+ORDER BY s.region, revenue DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>One row per region and category, 20 rows. Electronics leads in every region. Remember what the join to
+<code>stores</code> removed: online and marketplace orders, which have no store. For "revenue by the customer's region",
+you would group by <code>o.region</code> and skip <code>stores</code> entirely.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Lay joins out the same way every time</span></p><p>One <code>JOIN</code> per line, aliases aligned, and the <code>ON</code> condition written as <code>new_table.key = existing_table.key</code>
+or the reverse, consistently. When a five-table query returns odd numbers, a tidy layout lets you check
+each link in seconds.</p></aside>
+<h2 id="a-five-table-example">A five-table example</h2>
+<p>Adding <code>customers</code> follows the same pattern. Which customer segments buy the most in each category?</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Revenue by customer segment and category, all years</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Revenue by customer segment and category, all years</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> c.segment,
+       p.category,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id) <span class="k">AS</span> orders,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> order_items oi
+<span class="k">JOIN</span> orders    o <span class="k">ON</span> oi.order_id    = o.order_id
+<span class="k">JOIN</span> customers c <span class="k">ON</span> o.customer_id  = c.customer_id
+<span class="k">JOIN</span> products  p <span class="k">ON</span> oi.product_id  = p.product_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> c.segment, p.category
+<span class="k">ORDER</span> <span class="k">BY</span> c.segment, revenue <span class="k">DESC</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">SELECT c.segment,
+       p.category,
+       COUNT(DISTINCT o.order_id) AS orders,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue
+FROM order_items oi
+JOIN orders    o ON oi.order_id    = o.order_id
+JOIN customers c ON o.customer_id  = c.customer_id
+JOIN products  p ON oi.product_id  = p.product_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY c.segment, p.category
+ORDER BY c.segment, revenue DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>COUNT(DISTINCT o.order_id)</code> matters here: the rows are order lines, so <code>COUNT(*)</code> would count lines, and an
+order with three Electronics lines would count three times.</p>
+<h2 id="does-join-order-matter">Does join order matter?</h2>
+<p>For <strong>inner joins</strong>, no. <code>A JOIN B JOIN C</code> returns the same rows as <code>C JOIN B JOIN A</code> with the same conditions.
+The database's optimizer picks the physical order it thinks is fastest regardless of how you wrote it. Write the
+joins in the order that reads best, usually starting from the table at your result's grain.</p>
+<p>For <strong>outer joins</strong>, yes. A <code>LEFT JOIN</code> keeps rows with NULLs on the right; a later <strong>inner</strong> join on that right
+table needs a real match and throws those rows away.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A later INNER JOIN undoes the LEFT JOIN</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: A later INNER JOIN undoes the LEFT JOIN</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(<span class="k">DISTINCT</span> c.customer_id) <span class="k">AS</span> customers_kept
+<span class="k">FROM</span> customers c
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders o       <span class="k">ON</span> o.customer_id = c.customer_id
+<span class="k">JOIN</span>      order_items oi <span class="k">ON</span> oi.order_id   = o.order_id;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT COUNT(DISTINCT c.customer_id) AS customers_kept
+FROM customers c
+LEFT JOIN orders o       ON o.customer_id = c.customer_id
+JOIN      order_items oi ON oi.order_id   = o.order_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>534 customers, not 600. The 66 customers without orders have <code>o.order_id</code> NULL, so <code>oi.order_id = o.order_id</code>
+can never be true for them, and the inner join drops them. Once you go left, keep going left for every table that
+hangs off the optional side:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Keep LEFT JOIN down the optional chain</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Keep LEFT JOIN down the optional chain</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(<span class="k">DISTINCT</span> c.customer_id) <span class="k">AS</span> customers_kept
+<span class="k">FROM</span> customers c
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders o       <span class="k">ON</span> o.customer_id = c.customer_id
+<span class="k">LEFT</span> <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id   = o.order_id;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT COUNT(DISTINCT c.customer_id) AS customers_kept
+FROM customers c
+LEFT JOIN orders o       ON o.customer_id = c.customer_id
+LEFT JOIN order_items oi ON oi.order_id   = o.order_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>All 600 customers survive.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Mixing LEFT and INNER joins without checking</span></p><p>Adding one more <code>JOIN</code> to a working left-join query is the most common way analysts lose rows without noticing.
+Every time you add a table, rerun <code>COUNT(*)</code> and <code>COUNT(DISTINCT key)</code> for your grain and compare with the
+previous step.</p>
+<p>[!note] Joining to a lookup that applies to everyone
+An inner join to a table that hangs off the <strong>preserved</strong> side is safe. In
+<code>customers c LEFT JOIN orders o ... JOIN ...</code>, joining a table on <code>c.customer_id</code> would not drop customers
+who lack orders, as long as every customer has a match in that table. The danger is only for tables linked to
+the optional side.</p></aside>
+<h2 id="following-a-chain-of-lookups">Following a chain of lookups</h2>
+<p>A join path does not have to pass through order lines. <code>stores</code> has a manager (an employee), and every employee
+belongs to a department. To show each store with its manager's name and the manager's department, join <code>employees</code>
+and then <code>departments</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Store managers and their departments</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Store managers and their departments</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> s.store_name,
+       e.first_name || <span class="s">&#x27; &#x27;</span> || e.last_name <span class="k">AS</span> manager,
+       d.department_name
+<span class="k">FROM</span> stores s
+<span class="k">JOIN</span> employees   e <span class="k">ON</span> s.manager_employee_id = e.employee_id
+<span class="k">JOIN</span> departments d <span class="k">ON</span> e.department_id       = d.department_id
+<span class="k">ORDER</span> <span class="k">BY</span> s.store_id;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT s.store_name,
+       e.first_name || &#x27; &#x27; || e.last_name AS manager,
+       d.department_name
+FROM stores s
+JOIN employees   e ON s.manager_employee_id = e.employee_id
+JOIN departments d ON e.department_id       = d.department_id
+ORDER BY s.store_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>If a table appears twice in a query (for example, employees as staff and as managers), each copy needs its own
+alias. That is the subject of the next lesson, <a href="04-self-joins.html">Self joins and hierarchies</a>.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Join syntax is the same everywhere</span></p><p>Chained <code>JOIN ... ON</code> works identically in PostgreSQL, SQL Server, MySQL and SQLite. Only string concatenation
+differs in the last example: <code>||</code> in PostgreSQL, SQLite and Oracle; <code>+</code> or <code>CONCAT()</code> in SQL Server (SQL Server
+2025 and Azure SQL Database also accept <code>||</code>); <code>CONCAT()</code> in MySQL (where <code>||</code> means logical OR by default).</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> s.store_name,
+       <span class="f">CONCAT</span>(e.first_name, <span class="s">&#x27; &#x27;</span>, e.last_name) <span class="k">AS</span> manager,
+       d.department_name
+<span class="k">FROM</span> stores <span class="k">AS</span> s
+<span class="k">JOIN</span> employees <span class="k">AS</span> e   <span class="k">ON</span> s.manager_employee_id = e.employee_id
+<span class="k">JOIN</span> departments <span class="k">AS</span> d <span class="k">ON</span> e.department_id = d.department_id;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="05-joins/03-multi-table-joins#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>2025 revenue per store</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For <strong>non-cancelled</strong> orders placed in <strong>2025</strong>, return each store's <code>store_name</code> and its line <code>revenue</code>
+(<code>quantity * unit_price * (1 - discount)</code> from <code>order_items</code>), rounded to 2 decimals. One row per store,
+highest revenue first.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: 2025 revenue per store</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> s.store_name
+<span class="k">FROM</span> order_items oi
+<span class="k">JOIN</span> orders o <span class="k">ON</span> oi.order_id = o.order_id
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT s.store_name
+FROM order_items oi
+JOIN orders o ON oi.order_id = o.order_id</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join <code>order_items</code> to <code>orders</code> on <code>order_id</code>, then <code>orders</code> to <code>stores</code> on <code>store_id</code>. Filter the status and a
+half-open 2025 date range.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> s.store_name,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> order_items oi
+<span class="k">JOIN</span> orders o <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">JOIN</span> stores s <span class="k">ON</span> o.store_id  = s.store_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> s.store_id, s.store_name
+<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>order_items</code> has no <code>store_id</code>, so the path runs through <code>orders</code>. Grouping by <code>s.store_id</code> as well as the name
+protects you if two stores ever share a name.</p></details><template class="sol-src">SELECT s.store_name,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue
+FROM order_items oi
+JOIN orders o ON oi.order_id = o.order_id
+JOIN stores s ON o.store_id  = s.store_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+  AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY s.store_id, s.store_name
+ORDER BY revenue DESC;</template></section>
+<section class="ex" id="ex-2" data-ex="05-joins/03-multi-table-joins#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Refunds by product category</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return each product <code>category</code> with <code>returns</code> (the number of return records) and <code>total_refund</code> (sum of
+<code>refund_amount</code>, rounded to 2 decimals). One row per category that has at least one return, highest
+<code>total_refund</code> first.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Refunds by product category</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>returns</code> links to <code>order_items</code> through <code>order_item_id</code>, and <code>order_items</code> links to <code>products</code> through <code>product_id</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> p.category,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> <span class="k">returns</span>,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(r.refund_amount), <span class="m">2</span>) <span class="k">AS</span> total_refund
+<span class="k">FROM</span> <span class="k">returns</span> r
+<span class="k">JOIN</span> order_items oi <span class="k">ON</span> r.order_item_id = oi.order_item_id
+<span class="k">JOIN</span> products    p  <span class="k">ON</span> oi.product_id   = p.product_id
+<span class="k">GROUP</span> <span class="k">BY</span> p.category
+<span class="k">ORDER</span> <span class="k">BY</span> total_refund <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Each return points at exactly one order line and each line at one product, so the joins add columns without
+adding rows and <code>COUNT(*)</code> still counts returns.</p></details><template class="sol-src">SELECT p.category,
+       COUNT(*) AS returns,
+       ROUND(SUM(r.refund_amount), 2) AS total_refund
+FROM returns r
+JOIN order_items oi ON r.order_item_id = oi.order_item_id
+JOIN products    p  ON oi.product_id   = p.product_id
+GROUP BY p.category
+ORDER BY total_refund DESC;</template></section>
+<section class="ex" id="ex-3" data-ex="05-joins/03-multi-table-joins#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Corporate revenue by category and channel</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For <strong>non-cancelled</strong> orders from customers in the <strong>Corporate</strong> segment, return <code>category</code>, <code>channel</code> and
+<code>revenue</code> (line revenue rounded to 2 decimals), one row per category and channel. Sort by <code>category</code> A to Z,
+then <code>revenue</code> highest first.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Corporate revenue by category and channel</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>You need four tables: <code>order_items</code>, <code>orders</code> (status, channel), <code>customers</code> (segment) and <code>products</code> (category).</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> p.category,
+       o.channel,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> order_items oi
+<span class="k">JOIN</span> orders    o <span class="k">ON</span> oi.order_id   = o.order_id
+<span class="k">JOIN</span> customers c <span class="k">ON</span> o.customer_id = c.customer_id
+<span class="k">JOIN</span> products  p <span class="k">ON</span> oi.product_id = p.product_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> c.segment = <span class="s">&#x27;Corporate&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> p.category, o.channel
+<span class="k">ORDER</span> <span class="k">BY</span> p.category, revenue <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Every join goes from a line to its single order, customer or product, so the grain stays one row per order line
+until <code>GROUP BY</code> collapses it. Within a category the three channel totals differ, so the sort is fully determined.</p></details><template class="sol-src">SELECT p.category,
+       o.channel,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue
+FROM order_items oi
+JOIN orders    o ON oi.order_id   = o.order_id
+JOIN customers c ON o.customer_id = c.customer_id
+JOIN products  p ON oi.product_id = p.product_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  AND c.segment = &#x27;Corporate&#x27;
+GROUP BY p.category, o.channel
+ORDER BY p.category, revenue DESC;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="05-joins/03-multi-table-joins#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>You need product categories next to store names. Which join path is correct?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code>products JOIN stores ON products.product_id = stores.store_id</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>order_items -&gt; products</code> on <code>product_id</code>, and <code>order_items -&gt; orders -&gt; stores</code> on <code>order_id</code> and <code>store_id</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>products JOIN orders ON products.product_id = orders.order_id</code>, then <code>stores</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span><code>stores JOIN order_items ON stores.store_id = order_items.order_id</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Products and stores are only connected through the order lines and their orders. Joining unrelated id columns runs without error and returns nonsense.</p></div></div>
+<div class="chk" data-chk="05-joins/03-multi-table-joins#c2" data-a="1"><div class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><p>What does this return?</p>
+<pre tabindex="0"><code>SELECT COUNT(DISTINCT c.customer_id)
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.customer_id
+JOIN order_items oi ON oi.order_id = o.order_id;
+</code></pre></div><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>All 600 customers, because of the LEFT JOIN</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>Only customers with at least one order line, because the inner join drops rows where <code>o.order_id</code> is NULL</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>An error, because LEFT and INNER joins cannot be mixed</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>Only customers with no orders</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The inner join needs <code>oi.order_id = o.order_id</code> to be true. For customers without orders, <code>o.order_id</code> is NULL, so those rows are removed. Use <code>LEFT JOIN order_items</code> to keep them.</p></div></div>
+<div class="chk" data-chk="05-joins/03-multi-table-joins#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>You rewrite <code>orders JOIN customers ... JOIN products ...</code> with the inner joins in a different order but the same <code>ON</code> conditions. What changes?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>The number of rows</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Which rows are returned</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Nothing in the result; the optimizer chooses its own execution order</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>The query fails unless the largest table comes first</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Inner joins can be reordered freely without changing the result. Order matters only once outer joins are involved.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Trace the key path through the data model before writing a multi-table join.</li>
+<li>Start from the table at your result's grain and join outward to lookups; many-to-one joins add columns, not rows.</li>
+<li>Inner join order does not change results. An inner join hanging off a left-joined table drops the unmatched rows.</li>
+<li>After each added join, check the row count and distinct keys at your grain.</li>
+</ul><div class="lesson-done" data-lesson="05-joins/03-multi-table-joins" data-review="Chain joins one key at a time along the data model; inner join order does not change the result, but an inner join after a left join can silently drop the rows the left join kept."><p class="ld-review"><strong>Key idea:</strong> Chain joins one key at a time along the data model; inner join order does not change the result, but an inner join after a left join can silently drop the rows the left join kept.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/05-joins/02-outer-joins.html"><span>Previous</span>LEFT, RIGHT and FULL OUTER JOIN</a><a class="pg-next" href="../../course/05-joins/04-self-joins.html"><span>Next</span>Self joins and hierarchies</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

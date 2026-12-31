@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build your first report page | Power BI Analyst Course</title>
+<meta name="description" content="Step by step: KPI cards, a bar chart, a line chart, a matrix and slicers, then format it into something presentable.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/powerbi/course/02-powerbi-basics/first-report.html">
+<meta name="theme-color" content="#11161c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Power BI Analyst Course">
+<meta property="og:title" content="Build your first report page | Power BI Analyst Course">
+<meta property="og:description" content="Step by step: KPI cards, a bar chart, a line chart, a matrix and slicers, then format it into something presentable.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/powerbi/course/02-powerbi-basics/first-report.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/powerbi/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("dac-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}d.setAttribute("data-theme",t);}catch(e){d.setAttribute("data-theme","dark");}var r=false;try{var p=JSON.parse(localStorage.getItem("pbi-course-v1")||"{}"),l=JSON.parse(localStorage.getItem("pbi-learn-v1")||"{}");r=!!((p.done&&Object.keys(p.done).length)||(p.quiz&&Object.keys(p.quiz).length)||l.plan||(l.review&&Object.keys(l.review).length));}catch(e){}d.setAttribute("data-learner",r?"returning":"new");})();</script>
+</head>
+<body data-lesson-id="02-powerbi-basics/first-report" data-path="course/02-powerbi-basics/first-report.html" data-title="Build your first report page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2" y="11" width="4" height="7" rx="1" fill="#e8e3d7"/><rect x="8" y="7" width="4" height="11" rx="1" fill="#e8e3d7"/><rect x="14" y="2" width="4" height="16" rx="1" fill="#f2c811"/></svg></span><span class="brand-name">Data Analyst Course</span></a>
+<nav class="main-nav" aria-label="Main"><ul><li><a href="../../../">Learning path</a></li><li><a href="../../../sql/">SQL</a></li><li><a href="../../../powerbi/" aria-current="true">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/">Certificate</a></li></ul></nav>
+<div class="header-tools">
+<form class="search-form" role="search" aria-label="Site search" action="../../../search.html" method="get">
+<label class="sr-only" for="site-search">Search the course</label>
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="site-search" type="search" name="q" placeholder="Search…" autocomplete="off" spellcheck="false">
+</form>
+<a class="icon-btn search-link" href="../../../search.html" aria-label="Search the course"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+<button type="button" class="icon-btn theme-toggle" aria-label="Dark theme" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+<button type="button" class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+</header>
+<nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+<form class="mobile-search" role="search" aria-label="Mobile site search" action="../../../search.html" method="get">
+<label class="sr-only" for="mobile-search-input">Search the course</label>
+<input id="mobile-search-input" type="search" name="q" placeholder="Search lessons…" autocomplete="off" spellcheck="false">
+<button class="btn btn-primary" type="submit">Search</button>
+</form>
+<ul><li><a href="../../../">Learning path</a></li><li><a href="../../../sql/">SQL</a></li><li><a href="../../../powerbi/">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/">Certificate</a></li></ul>
+</nav>
+<nav class="track-bar" aria-label="Power BI track"><div class="tb-in"><a class="tb-name" href="../../">Power BI track</a><ul><li><a href="../../course/" aria-current="true">Course</a></li><li><a href="../../projects/">Projects</a></li><li><a href="../../exam/">Mock exam</a></li><li><a href="../../course/11-job-readiness/">Career</a></li><li><a href="../../reference/">Reference</a></li></ul></div></nav>
+<div class="shell">
+<aside class="sidebar" aria-label="Course contents"><div class="side-inner">
+<div class="side-current">
+<p class="ln-kicker">Module 2</p>
+<a class="ln-title" href="../../course/02-powerbi-basics/">Power BI basics: interface, Get Data and your first report</a>
+<p class="ln-prog"><span data-module-pct="02-powerbi-basics">0%</span> of this module done</p>
+<ol class="side-lessons side-cur"><li><a href="../../course/02-powerbi-basics/interface-tour.html" data-lesson-id="02-powerbi-basics/interface-tour"><span class="ls-n" aria-hidden="true">1</span><span>A tour of Power BI Desktop</span></a></li><li><a href="../../course/02-powerbi-basics/get-data.html" data-lesson-id="02-powerbi-basics/get-data"><span class="ls-n" aria-hidden="true">2</span><span>Get Data: connecting to files and databases</span></a></li><li><a href="../../course/02-powerbi-basics/first-report.html" data-lesson-id="02-powerbi-basics/first-report" aria-current="page"><span class="ls-n" aria-hidden="true">3</span><span>Build your first report page</span></a></li><li><a href="../../course/02-powerbi-basics/filters-interactions.html" data-lesson-id="02-powerbi-basics/filters-interactions"><span class="ls-n" aria-hidden="true">4</span><span>Filters, slicers and visual interactions</span></a></li><li><a href="../../course/02-powerbi-basics/quiz.html" class="is-quiz"><span class="ls-n" aria-hidden="true">Q</span><span>Module quiz</span></a></li></ol>
+</div>
+<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li><a href="#step-1-your-first-measure">Step 1: your first measure</a></li><li><a href="#step-2-kpi-cards">Step 2: KPI cards</a></li><li><a href="#step-3-sales-by-category">Step 3: sales by category</a></li><li><a href="#step-4-trend-over-time">Step 4: trend over time</a></li><li><a href="#step-5-a-matrix">Step 5: a matrix</a></li><li><a href="#step-6-slicers">Step 6: slicers</a></li><li><a href="#step-7-make-it-presentable">Step 7: make it presentable</a></li><li><a href="#your-turn-finish-it">Your turn: finish it</a></li><li><a href="#check-yourself">Check yourself</a></li><li><a href="#stuck">Stuck?</a></li></ul></nav>
+<details class="side-all">
+<summary class="side-title">All modules<span class="side-overall"><span data-overall-pct>0%</span> done</span></summary>
+<div class="bar side-bar" aria-hidden="true"><span data-overall-bar></span></div>
+<ul class="side-modules"><li class="side-module"><details><summary><span class="m-num">0</span><span>Orientation</span><span class="m-pct" data-module-pct="00-orientation">0%</span></summary><ol class="side-lessons"><li><a href="../../course/00-orientation/what-analysts-do.html" data-lesson-id="00-orientation/what-analysts-do"><span class="ls-n" aria-hidden="true">1</span><span>What a data analyst actually does</span></a></li><li><a href="../../course/00-orientation/career-roadmap.html" data-lesson-id="00-orientation/career-roadmap"><span class="ls-n" aria-hidden="true">2</span><span>The roadmap from beginner to hired</span></a></li><li><a href="../../course/00-orientation/how-to-use.html" data-lesson-id="00-orientation/how-to-use"><span class="ls-n" aria-hidden="true">3</span><span>How to use this course</span></a></li><li><a href="../../course/00-orientation/setup.html" data-lesson-id="00-orientation/setup"><span class="ls-n" aria-hidden="true">4</span><span>Set up Power BI on Windows or a Mac</span></a></li><li><a href="../../course/00-orientation/sample-datasets.html" data-lesson-id="00-orientation/sample-datasets"><span class="ls-n" aria-hidden="true">5</span><span>The sample datasets</span></a></li><li><a href="../../course/00-orientation/quiz.html" class="is-quiz"><span class="ls-n" aria-hidden="true">Q</span><span>Module quiz</span></a></li></ol></details></li><li class="side-module"><details><summary><span class="m-num">1</span><span>Data foundations</span><span class="m-pct" data-module-pct="01-data-foundations">0%</span></summary><ol class="side-lessons"><li><a href="../../course/01-data-foundations/data-types.html" data-lesson-id="01-data-foundations/data-types"><span class="ls-n" aria-hidden="true">1</span><span>Data types and why they matter</span></a></li><li><a href="../../course/01-data-foundations/tidy-data.html" data-lesson-id="01-data-foundations/tidy-data"><span class="ls-n" aria-hidden="true">2</span><span>Tidy data: the shape analysis tools expect</span></a></li><li><a href="../../course/01-data-foundations/star-schema-intuition.html" data-lesson-id="01-data-foundations/star-schema-intuition"><span class="ls-n" aria-hidden="true">3</span><span>Facts, dimensions and the star schema</span></a></li><li><a href="../../course/01-data-foundations/basic-stats.html" data-lesson-id="01-data-foundations/basic-stats"><span class="ls-n" aria-hidden="true">4</span><span>The statistics every analyst uses</span></a></li><li><a href="../../course/01-data-foundations/excel-skills.html" data-lesson-id="01-data-foundations/excel-skills"><span class="ls-n" aria-hidden="true">5</span><span>Excel skills that carry into Power BI</span></a></li><li><a href="../../course/01-data-foundations/quiz.html" class="is-quiz"><span class="ls-n" aria-hidden="true">Q</span><span>Module quiz</span></a></li></ol></details></li><li class="side-module is-current"><a class="side-mod-link" href="../../course/02-powerbi-basics/" aria-current="true"><span class="m-num">2</span><span>Power BI basics</span><span class="m-here">You are here</span></a></li><li class="side-module"><details><summary><span class="m-num">3</span><span>Power Query (M)</span><span class="m-pct" data-module-pct="03-power-query">0%</span></summary><ol class="side-lessons"><li><a href="../../course/03-power-query/editor-basics.html" data-lesson-id="03-power-query/editor-basics"><span class="ls-n" aria-hidden="true">1</span><span>The Power Query editor and data profiling</span></a></li><li><a href="../../course/03-power-query/cleaning.html" data-lesson-id="03-power-query/cleaning"><span class="ls-n" aria-hidden="true">2</span><span>Cleaning data: types, text, nulls and errors</span></a></li><li><a href="../../course/03-power-query/shaping.html" data-lesson-id="03-power-query/shaping"><span class="ls-n" aria-hidden="true">3</span><span>Shaping data: unpivot, pivot, group by and transpose</span></a></li><li><a href="../../course/03-power-query/merge-append.html" data-lesson-id="03-power-query/merge-append"><span class="ls-n" aria-hidden="true">4</span><span>Combining data: merge and append</span></a></li><li><a href="../../course/03-power-query/custom-columns.html" data-lesson-id="03-power-query/custom-columns"><span class="ls-n" aria-hidden="true">5</span><span>Custom columns, conditional columns and column from examples</span></a></li><li><a href="../../course/03-power-query/parameters-functions.html" data-lesson-id="03-power-query/parameters-functions"><span class="ls-n" aria-hidden="true">6</span><span>Parameters, custom functions and combining files</span></a></li><li><a href="../../course/03-power-query/query-folding.html" data-lesson-id="03-power-query/query-folding"><span class="ls-n" aria-hidden="true">7</span><span>Query folding, load settings and performance</span></a></li><li><a href="../../course/03-power-query/m-language.html" data-lesson-id="03-power-query/m-language"><span class="ls-n" aria-hidden="true">8</span><span>M language essentials and error handling</span></a></li><li><a href="../../course/03-power-query/quiz.html" class="is-quiz"><span class="ls-n" aria-hidden="true">Q</span><span>Module quiz</span></a></li></ol></details></li><li class="side-module"><details><summary><span class="m-num">4</span><span>Data modeling</span><span class="m-pct" data-module-pct="04-data-modeling">0%</span></summary><ol class="side-lessons"><li><a href="../../course/04-data-modeling/star-schema-design.html" data-lesson-id="04-data-modeling/star-schema-design"><span class="ls-n" aria-hidden="true">1</span><span>Designing a star schema in Power BI</span></a></li><li><a href="../../course/04-data-modeling/relationships.html" data-lesson-id="04-data-modeling/relationships"><span class="ls-n" aria-hidden="true">2</span><span>Relationships: cardinality, direction and activity</span></a></li><li><a href="../../course/04-data-modeling/model-properties.html" data-lesson-id="04-data-modeling/model-properties"><span class="ls-n" aria-hidden="true">3</span><span>Table and column properties that make a model usable</span></a></li><li><a href="../../course/04-data-modeling/date-table.html" data-lesson-id="04-data-modeling/date-table"><span class="ls-n" aria-hidden="true">4</span><span>Building a proper date table</span></a></li><li><a href="../../course/04-data-modeling/role-playing.html" data-lesson-id="04-data-modeling/role-playing"><span class="ls-n" aria-hidden="true">5</span><span>Role-playing dimensions</span></a></li><li><a href="../../course/04-data-modeling/many-to-many.html" data-lesson-id="04-data-modeling/many-to-many"><span class="ls-n" aria-hidden="true">6</span><span>Many-to-many relationships and bridge tables</span></a></li><li><a href="../../course/04-data-modeling/model-performance.html" data-lesson-id="04-data-modeling/model-performance"><span class="ls-n" aria-hidden="true">7</span><span>Model size and performance</span></a></li><li><a href="../../course/04-data-modeling/quiz.html" class="is-quiz"><span class="ls-n" aria-hidden="true">Q</span><span>Module quiz</span></a></li></ol></details></li><li class="side-module"><details><summary><span class="m-num">5</span><span>DAX fundamentals</span><span class="m-pct" data-module-pct="05-dax-fundamentals">0%</span></summary><ol class="side-lessons"><li><a href="../../course/05-dax-fundamentals/dax-intro.html" data-lesson-id="05-dax-fundamentals/dax-intro"><span class="ls-n" aria-hidden="true">1</span><span>DAX syntax, measures and calculated columns</span></a></li><li><a href="../../course/05-dax-fundamentals/evaluation-contexts.html" data-lesson-id="05-dax-fundamentals/evaluation-contexts"><span class="ls-n" aria-hidden="true">2</span><span>Row context and filter context</span></a></li><li><a href="../../course/05-dax-fundamentals/calculate.html" data-lesson-id="05-dax-fundamentals/calculate"><span class="ls-n" aria-hidden="true">3</span><span>CALCULATE: the most important function</span></a></li><li><a href="../../course/05-dax-fundamentals/iterators.html" data-lesson-id="05-dax-fundamentals/iterators"><span class="ls-n" aria-hidden="true">4</span><span>Iterators and context transition</span></a></li><li><a href="../../course/05-dax-fundamentals/filter-functions.html" data-lesson-id="05-dax-fundamentals/filter-functions"><span class="ls-n" aria-hidden="true">5</span><span>FILTER, ALL, ALLEXCEPT, ALLSELECTED and REMOVEFILTERS</span></a></li><li><a href="../../course/05-dax-fundamentals/variables-divide-switch.html" data-lesson-id="05-dax-fundamentals/variables-divide-switch"><span class="ls-n" aria-hidden="true">6</span><span>Variables, DIVIDE, RELATED, SWITCH and readable DAX</span></a></li><li><a href="../../course/05-dax-fundamentals/quiz.html" class="is-quiz"><span class="ls-n" aria-hidden="true">Q</span><span>Module quiz</span></a></li></ol></details></li><li class="side-module"><details><summary><span class="m-num">6</span><span>Advanced DAX</span><span class="m-pct" data-module-pct="06-advanced-dax">0%</span></summary><ol class="side-lessons"><li><a href="../../course/06-advanced-dax/time-intelligence.html" data-lesson-id="06-advanced-dax/time-intelligence"><span class="ls-n" aria-hidden="true">1</span><span>Time intelligence: YTD, prior year and growth</span></a></li><li><a href="../../course/06-advanced-dax/rolling-periods.html" data-lesson-id="06-advanced-dax/rolling-periods"><span class="ls-n" aria-hidden="true">2</span><span>Rolling averages and custom periods</span></a></li><li><a href="../../course/06-advanced-dax/semi-additive.html" data-lesson-id="06-advanced-dax/semi-additive"><span class="ls-n" aria-hidden="true">3</span><span>Semi-additive measures: balances and inventory</span></a></li><li><a href="../../course/06-advanced-dax/ranking-topn.html" data-lesson-id="06-advanced-dax/ranking-topn"><span class="ls-n" aria-hidden="true">4</span><span>Ranking and Top N</span></a></li><li><a href="../../course/06-advanced-dax/calculation-groups.html" data-lesson-id="06-advanced-dax/calculation-groups"><span class="ls-n" aria-hidden="true">5</span><span>Calculation groups</span></a></li><li><a href="../../course/06-advanced-dax/field-parameters.html" data-lesson-id="06-advanced-dax/field-parameters"><span class="ls-n" aria-hidden="true">6</span><span>Field parameters and dynamic measures</span></a></li><li><a href="../../course/06-advanced-dax/window-functions.html" data-lesson-id="06-advanced-dax/window-functions"><span class="ls-n" aria-hidden="true">7</span><span>Window functions and visual calculations</span></a></li><li><a href="../../course/06-advanced-dax/virtual-tables.html" data-lesson-id="06-advanced-dax/virtual-tables"><span class="ls-n" aria-hidden="true">8</span><span>Virtual tables and table functions</span></a></li><li><a href="../../course/06-advanced-dax/dax-query-view.html" data-lesson-id="06-advanced-dax/dax-query-view"><span class="ls-n" aria-hidden="true">9</span><span>The DAX query view</span></a></li><li><a href="../../course/06-advanced-dax/performance-tuning.html" data-lesson-id="06-advanced-dax/performance-tuning"><span class="ls-n" aria-hidden="true">10</span><span>Performance tuning with Performance Analyzer, DAX Studio and VertiPaq Analyzer</span></a></li><li><a href="../../course/06-advanced-dax/quiz.html" class="is-quiz"><span class="ls-n" aria-hidden="true">Q</span><span>Module quiz</span></a></li></ol></details></li><li class="side-module"><details><summary><span class="m-num">7</span><span>Visualization</span><span class="m-pct" data-module-pct="07-visualization">0%</span></summary><ol class="side-lessons"><li><a href="../../course/07-visualization/choosing-visuals.html" data-lesson-id="07-visualization/choosing-visuals"><span class="ls-n" aria-hidden="true">1</span><span>Choosing the right visual</span></a></li><li><a href="../../course/07-visualization/design-principles.html" data-lesson-id="07-visualization/design-principles"><span class="ls-n" aria-hidden="true">2</span><span>Designing report pages people understand</span></a></li><li><a href="../../course/07-visualization/themes.html" data-lesson-id="07-visualization/themes"><span class="ls-n" aria-hidden="true">3</span><span>Report themes and theme JSON</span></a></li><li><a href="../../course/07-visualization/interactivity.html" data-lesson-id="07-visualization/interactivity"><span class="ls-n" aria-hidden="true">4</span><span>Bookmarks, drill-through, tooltips and navigation</span></a></li><li><a href="../../course/07-visualization/conditional-formatting.html" data-lesson-id="07-visualization/conditional-formatting"><span class="ls-n" aria-hidden="true">5</span><span>Conditional formatting</span></a></li><li><a href="../../course/07-visualization/analytics-features.html" data-lesson-id="07-visualization/analytics-features"><span class="ls-n" aria-hidden="true">6</span><span>Analytics features: trends, forecasts, outliers and AI visuals</span></a></li><li><a href="../../course/07-visualization/mobile-accessibility.html" data-lesson-id="07-visualization/mobile-accessibility"><span class="ls-n" aria-hidden="true">7</span><span>Mobile layouts, accessibility and report settings</span></a></li><li><a href="../../course/07-visualization/quiz.html" class="is-quiz"><span class="ls-n" aria-hidden="true">Q</span><span>Module quiz</span></a></li></ol></details></li><li class="side-module"><details><summary><span class="m-num">8</span><span>Service and Fabric</span><span class="m-pct" data-module-pct="08-service-fabric">0%</span></summary><ol class="side-lessons"><li><a href="../../course/08-service-fabric/service-tour.html" data-lesson-id="08-service-fabric/service-tour"><span class="ls-n" aria-hidden="true">1</span><span>The Power BI Service: workspaces, items and roles</span></a></li><li><a href="../../course/08-service-fabric/sharing-apps.html" data-lesson-id="08-service-fabric/sharing-apps"><span class="ls-n" aria-hidden="true">2</span><span>Distributing content: apps, sharing, subscriptions and alerts</span></a></li><li><a href="../../course/08-service-fabric/gateways-refresh.html" data-lesson-id="08-service-fabric/gateways-refresh"><span class="ls-n" aria-hidden="true">3</span><span>Gateways and scheduled refresh</span></a></li><li><a href="../../course/08-service-fabric/incremental-refresh.html" data-lesson-id="08-service-fabric/incremental-refresh"><span class="ls-n" aria-hidden="true">4</span><span>Incremental refresh</span></a></li><li><a href="../../course/08-service-fabric/rls-ols.html" data-lesson-id="08-service-fabric/rls-ols"><span class="ls-n" aria-hidden="true">5</span><span>Row-level and object-level security</span></a></li><li><a href="../../course/08-service-fabric/deployment-git.html" data-lesson-id="08-service-fabric/deployment-git"><span class="ls-n" aria-hidden="true">6</span><span>Deployment pipelines, PBIP and Git integration</span></a></li><li><a href="../../course/08-service-fabric/governance.html" data-lesson-id="08-service-fabric/governance"><span class="ls-n" aria-hidden="true">7</span><span>Governance, sensitivity labels and access to semantic models</span></a></li><li><a href="../../course/08-service-fabric/fabric-overview.html" data-lesson-id="08-service-fabric/fabric-overview"><span class="ls-n" aria-hidden="true">8</span><span>Microsoft Fabric for Power BI analysts</span></a></li><li><a href="../../course/08-service-fabric/quiz.html" class="is-quiz"><span class="ls-n" aria-hidden="true">Q</span><span>Module quiz</span></a></li></ol></details></li><li class="side-module"><details><summary><span class="m-num">9</span><span>Advanced topics</span><span class="m-pct" data-module-pct="09-advanced-topics">0%</span></summary><ol class="side-lessons"><li><a href="../../course/09-advanced-topics/copilot.html" data-lesson-id="09-advanced-topics/copilot"><span class="ls-n" aria-hidden="true">1</span><span>Copilot in Power BI</span></a></li><li><a href="../../course/09-advanced-topics/paginated-reports.html" data-lesson-id="09-advanced-topics/paginated-reports"><span class="ls-n" aria-hidden="true">2</span><span>Paginated reports</span></a></li><li><a href="../../course/09-advanced-topics/python-r.html" data-lesson-id="09-advanced-topics/python-r"><span class="ls-n" aria-hidden="true">3</span><span>Python and R in Power BI</span></a></li><li><a href="../../course/09-advanced-topics/power-automate.html" data-lesson-id="09-advanced-topics/power-automate"><span class="ls-n" aria-hidden="true">4</span><span>Power Automate and Power Apps integration</span></a></li><li><a href="../../course/09-advanced-topics/storage-modes.html" data-lesson-id="09-advanced-topics/storage-modes"><span class="ls-n" aria-hidden="true">5</span><span>Import, DirectQuery, Direct Lake and composite models</span></a></li><li><a href="../../course/09-advanced-topics/aggregations.html" data-lesson-id="09-advanced-topics/aggregations"><span class="ls-n" aria-hidden="true">6</span><span>Aggregations and large-model techniques</span></a></li><li><a href="../../course/09-advanced-topics/quiz.html" class="is-quiz"><span class="ls-n" aria-hidden="true">Q</span><span>Module quiz</span></a></li></ol></details></li><li class="side-module"><details><summary><span class="m-num">10</span><span>PL-300 prep</span><span class="m-pct" data-module-pct="10-pl300-exam-prep">0%</span></summary><ol class="side-lessons"><li><a href="../../course/10-pl300-exam-prep/skills-measured.html" data-lesson-id="10-pl300-exam-prep/skills-measured"><span class="ls-n" aria-hidden="true">1</span><span>What PL-300 measures</span></a></li><li><a href="../../course/10-pl300-exam-prep/study-plan-exam.html" data-lesson-id="10-pl300-exam-prep/study-plan-exam"><span class="ls-n" aria-hidden="true">2</span><span>A two-week revision plan</span></a></li><li><a href="../../course/10-pl300-exam-prep/exam-day.html" data-lesson-id="10-pl300-exam-prep/exam-day"><span class="ls-n" aria-hidden="true">3</span><span>Booking the exam and exam-day strategy</span></a></li><li><a href="../../course/10-pl300-exam-prep/practice-scenarios.html" data-lesson-id="10-pl300-exam-prep/practice-scenarios"><span class="ls-n" aria-hidden="true">4</span><span>Worked scenario questions</span></a></li><li><a href="../../course/10-pl300-exam-prep/quiz.html" class="is-quiz"><span class="ls-n" aria-hidden="true">Q</span><span>Module quiz</span></a></li></ol></details></li><li class="side-module"><details><summary><span class="m-num">11</span><span>Job readiness</span><span class="m-pct" data-module-pct="11-job-readiness">0%</span></summary><ol class="side-lessons"><li><a href="../../course/11-job-readiness/resume.html" data-lesson-id="11-job-readiness/resume"><span class="ls-n" aria-hidden="true">1</span><span>Resume templates for freshers and experienced analysts</span></a></li><li><a href="../../course/11-job-readiness/linkedin.html" data-lesson-id="11-job-readiness/linkedin"><span class="ls-n" aria-hidden="true">2</span><span>LinkedIn profile optimisation</span></a></li><li><a href="../../course/11-job-readiness/github-portfolio.html" data-lesson-id="11-job-readiness/github-portfolio"><span class="ls-n" aria-hidden="true">3</span><span>Building your portfolio on GitHub</span></a></li><li><a href="../../course/11-job-readiness/interview-questions.html" data-lesson-id="11-job-readiness/interview-questions"><span class="ls-n" aria-hidden="true">4</span><span>Interview questions with answers</span></a></li><li><a href="../../course/11-job-readiness/case-study-interview.html" data-lesson-id="11-job-readiness/case-study-interview"><span class="ls-n" aria-hidden="true">5</span><span>Case-study interview walkthrough</span></a></li><li><a href="../../course/11-job-readiness/salary-guide.html" data-lesson-id="11-job-readiness/salary-guide"><span class="ls-n" aria-hidden="true">6</span><span>Salary ranges and negotiation</span></a></li><li><a href="../../course/11-job-readiness/where-to-apply.html" data-lesson-id="11-job-readiness/where-to-apply"><span class="ls-n" aria-hidden="true">7</span><span>Where and how to apply</span></a></li><li><a href="../../course/11-job-readiness/first-90-days.html" data-lesson-id="11-job-readiness/first-90-days"><span class="ls-n" aria-hidden="true">8</span><span>Your first 90 days in a new analyst job</span></a></li><li><a href="../../course/11-job-readiness/quiz.html" class="is-quiz"><span class="ls-n" aria-hidden="true">Q</span><span>Module quiz</span></a></li></ol></details></li></ul>
+<ul class="side-extra">
+<li><a href="../../course/">Curriculum overview</a></li>
+<li><a href="../../projects/">Portfolio projects</a></li>
+<li><a href="../../exam/">PL-300 mock exam</a></li>
+<li><a href="../../certificate/">Certificate</a></li>
+<li><a href="../../reference/">Reference and cheat sheets</a></li>
+</ul>
+</details>
+</div></aside>
+<main id="main" tabindex="-1">
+<button type="button" class="course-menu-btn" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="ln-kicker">Module 2</span><span class="ln-title">Power BI basics</span></button>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/">Course</a></li><li><a href="../../course/02-powerbi-basics/">Module 2: Power BI basics</a></li><li><span aria-current="page">Build your first report page</span></li></ol></nav>
+<div class="lesson-head">
+<p class="lesson-meta kicker"><span>Module 2</span><span>Lesson 3 of 4</span><span>22 min</span><span class="done-badge" hidden>Completed</span></p>
+<h1>Build your first report page</h1>
+<p class="lede">Step by step: KPI cards, a bar chart, a line chart, a matrix and slicers, then format it into something presentable.</p>
+</div>
+<section class="brief" aria-label="Lesson overview">
+<div class="brief-why job"><h2 class="brief-h job-label">On the job</h2><p>A first report page with KPI cards, a trend and a breakdown is exactly what an interviewer asks for in a take-home task. Doing it end to end once makes the rest of the course concrete.</p></div>
+<div class="brief-goals objectives"><h2 class="brief-h obj-h">By the end you can</h2><ul><li>Create explicit measures and format them</li><li>Build KPI cards, a bar chart, a line chart and a matrix</li><li>Add slicers and tidy the page so it is readable</li></ul></div>
+</section>
+<article class="prose">
+<p>With Sales, Product, Customer and Store loaded, go to <strong>Model view</strong>. Power BI has probably detected relationships automatically (lines between tables) because the key columns share names. Check that <code>Sales[ProductKey]</code> connects to <code>Product[ProductKey]</code>, <code>Sales[CustomerKey]</code> to <code>Customer[CustomerKey]</code> and <code>Sales[StoreKey]</code> to <code>Store[StoreKey]</code>. If one is missing, drag the key from Sales onto the matching key in the dimension.</p>
+<figure class="diagram" tabindex="0">
+<svg viewBox="0 0 720 430" role="img" aria-labelledby="pbi-shell-t pbi-shell-d" xmlns="http://www.w3.org/2000/svg">
+<title id="pbi-shell-t">The Power BI Desktop window in Report view</title>
+<desc id="pbi-shell-d">A recreation of the Power BI Desktop window: ribbon on top, formula bar below it, a canvas with a KPI card and a column chart, the Visualizations pane with build wells, the Data pane, the view switcher and the page tabs, each marked with a numbered callout.</desc>
+<rect x="10" y="8" width="700" height="408" rx="8" fill="#ffffff" stroke="#c8c6c4" stroke-width="1.5"/>
+<rect x="10" y="8" width="700" height="30" rx="8" fill="#f3f2f1"/><rect x="10" y="26" width="700" height="12" fill="#f3f2f1"/>
+<line x1="10" y1="38" x2="710" y2="38" stroke="#d2d0ce"/>
+<rect x="22" y="15" width="4" height="14" rx="1" fill="#c9a600"/><rect x="28" y="11" width="4" height="18" rx="1" fill="#f2c811"/><rect x="34" y="19" width="4" height="10" rx="1" fill="#c9a600"/>
+<text x="46" y="27" font-size="10" style="font-weight:700;fill:#323130" font-family="Segoe UI, Arial, sans-serif">Power BI Desktop</text>
+<text x="152" y="27" font-size="9" style="fill:#605e5c" font-family="Segoe UI, Arial, sans-serif">Sales overview.pbix</text>
+<text x="664" y="26" font-size="9" style="fill:#605e5c" font-family="Segoe UI, Arial, sans-serif">_ □ ✕</text>
+<text x="24" y="53" font-size="9.5" style=";fill:#323130" font-family="Segoe UI, Arial, sans-serif">File</text>
+<text x="56" y="53" font-size="9.5" style="font-weight:700;fill:#323130" font-family="Segoe UI, Arial, sans-serif">Home</text>
+<text x="100" y="53" font-size="9.5" style=";fill:#323130" font-family="Segoe UI, Arial, sans-serif">View</text>
+<text x="134" y="53" font-size="9.5" style=";fill:#323130" font-family="Segoe UI, Arial, sans-serif">Modeling</text>
+<text x="194" y="53" font-size="9.5" style=";fill:#323130" font-family="Segoe UI, Arial, sans-serif">Insert</text>
+<text x="240" y="53" font-size="9.5" style=";fill:#323130" font-family="Segoe UI, Arial, sans-serif">Optimise</text>
+<text x="300" y="53" font-size="9.5" style=";fill:#323130" font-family="Segoe UI, Arial, sans-serif">Help</text>
+<rect x="53" y="56" width="32" height="3" fill="#f2c811"/>
+<line x1="10" y1="58" x2="710" y2="58" stroke="#d2d0ce"/>
+<rect x="10" y="58" width="700" height="44" fill="#faf9f8"/>
+<line x1="232" y1="64" x2="232" y2="96" stroke="#e1dfdd"/><line x1="392" y1="64" x2="392" y2="96" stroke="#e1dfdd"/><line x1="500" y1="64" x2="500" y2="96" stroke="#e1dfdd"/>
+<ellipse cx="58" cy="68" rx="9" ry="3.2" fill="#f2c811" stroke="#c9a600"/><path d="M49 68 v10 c0 1.8 4 3.2 9 3.2 s9-1.4 9-3.2 v-10" fill="none" stroke="#c9a600" stroke-width="1.2"/><path d="M63 79 l4 4 l4-4 M67 79 v7" stroke="#c9a600" stroke-width="1.2" fill="none"/><text x="58" y="96" font-size="7.5" text-anchor="middle" style="fill:#323130" font-family="Segoe UI, Arial, sans-serif">Get data</text>
+<rect x="96" y="66" width="16" height="14" fill="none" stroke="#8a8886" stroke-width="1.2"/><line x1="104" y1="66" x2="104" y2="80" stroke="#8a8886"/><line x1="96" y1="73" x2="112" y2="73" stroke="#8a8886"/><text x="104" y="96" font-size="7.5" text-anchor="middle" style="fill:#323130" font-family="Segoe UI, Arial, sans-serif">Enter data</text>
+<path d="M148 80 l10-10 M154 68 h6 v6" stroke="#8a8886" stroke-width="1.2" fill="none"/><rect x="160" y="76" width="8" height="5" fill="#8a8886"/><text x="160" y="96" font-size="7.5" text-anchor="middle" style="fill:#323130" font-family="Segoe UI, Arial, sans-serif">Transform data</text>
+<path d="M200 74 a8 8 0 1 1 3 6.5 M203 66 v8 h-8" stroke="#8a8886" stroke-width="1.2" fill="none"/><text x="208" y="96" font-size="7.5" text-anchor="middle" style="fill:#323130" font-family="Segoe UI, Arial, sans-serif">Refresh</text>
+<rect x="240" y="66" width="16" height="14" fill="none" stroke="#8a8886" stroke-width="1.2"/><rect x="243" y="73" width="3" height="5" fill="#118dff"/><rect x="248" y="70" width="3" height="8" fill="#118dff"/><rect x="253" y="75" width="3" height="3" fill="#118dff"/><text x="248" y="96" font-size="7.5" text-anchor="middle" style="fill:#323130" font-family="Segoe UI, Arial, sans-serif">New visual</text>
+<rect x="296" y="66" width="20" height="14" rx="2" fill="none" stroke="#8a8886" stroke-width="1.2"/><text x="306" y="77" font-size="9" text-anchor="middle" style="font-weight:700;fill:#8a8886" font-family="Segoe UI, Arial, sans-serif">fx</text><text x="306" y="96" font-size="7.5" text-anchor="middle" style="fill:#323130" font-family="Segoe UI, Arial, sans-serif">New measure</text>
+<rect x="348" y="66" width="18" height="14" fill="none" stroke="#8a8886" stroke-width="1.2"/><line x1="351" y1="71" x2="363" y2="71" stroke="#8a8886"/><line x1="351" y1="75" x2="363" y2="75" stroke="#8a8886"/><text x="358" y="96" font-size="7.5" text-anchor="middle" style="fill:#323130" font-family="Segoe UI, Arial, sans-serif">Text box</text>
+<path d="M412 66 h16 l-6 8 v7 l-4 -3 v-4 z" fill="none" stroke="#8a8886" stroke-width="1.2"/><text x="420" y="96" font-size="7.5" text-anchor="middle" style="fill:#323130" font-family="Segoe UI, Arial, sans-serif">Slicer</text>
+<rect x="468" y="66" width="16" height="14" rx="2" fill="none" stroke="#8a8886" stroke-width="1.2"/><text x="476" y="77" font-size="8" text-anchor="middle" style="font-weight:700;fill:#118dff" font-family="Segoe UI, Arial, sans-serif">42</text><text x="476" y="96" font-size="7.5" text-anchor="middle" style="fill:#323130" font-family="Segoe UI, Arial, sans-serif">New card</text>
+<rect x="604" y="64" width="76" height="18" rx="3" fill="#f2c811"/>
+<text x="642" y="77" font-size="9" text-anchor="middle" style="font-weight:700;fill:#201f1e" font-family="Segoe UI, Arial, sans-serif">Publish</text>
+<rect x="10" y="102" width="700" height="24" fill="#faf9f8"/><line x1="10" y1="126" x2="710" y2="126" stroke="#d2d0ce"/>
+<rect x="16" y="107" width="24" height="14" rx="2" fill="none" stroke="#8a8886"/><text x="28" y="117" font-size="8" text-anchor="middle" style="font-weight:700;fill:#605e5c" font-family="Segoe UI, Arial, sans-serif">fx</text>
+<text x="48" y="117" font-size="9" style="fill:#323130" font-family="Segoe UI, Arial, sans-serif">Total Sales = SUMX(Sales[Quantity] * Sales[Unit Price])</text>
+<rect x="10" y="126" width="460" height="226" fill="#f5f4f2"/>
+<rect x="26" y="140" width="424" height="198" fill="#ffffff" stroke="#d2d0ce"/>
+<rect x="40" y="154" width="112" height="56" fill="#ffffff" stroke="#e1dfdd"/>
+<text x="50" y="172" font-size="7.5" style="fill:#605e5c" font-family="Segoe UI, Arial, sans-serif">Total Sales</text>
+<text x="50" y="194" font-size="13" style="font-weight:700;fill:#323130" font-family="Segoe UI, Arial, sans-serif">₹2.41 Cr</text>
+<rect x="164" y="154" width="272" height="168" fill="#ffffff" stroke="#e1dfdd"/>
+<text x="174" y="168" font-size="8.5" style="font-weight:700;fill:#323130" font-family="Segoe UI, Arial, sans-serif">Sales by category</text>
+<rect x="186" y="204" width="24" height="96" fill="#118dff"/>
+<text x="198" y="312" font-size="6.5" text-anchor="middle" style="fill:#605e5c" font-family="Segoe UI, Arial, sans-serif">Phones</text>
+<rect x="226" y="180" width="24" height="120" fill="#118dff"/>
+<text x="238" y="312" font-size="6.5" text-anchor="middle" style="fill:#605e5c" font-family="Segoe UI, Arial, sans-serif">TVs</text>
+<rect x="266" y="236" width="24" height="64" fill="#118dff"/>
+<text x="278" y="312" font-size="6.5" text-anchor="middle" style="fill:#605e5c" font-family="Segoe UI, Arial, sans-serif">Audio</text>
+<rect x="306" y="168" width="24" height="132" fill="#118dff"/>
+<text x="318" y="312" font-size="6.5" text-anchor="middle" style="fill:#605e5c" font-family="Segoe UI, Arial, sans-serif">Games</text>
+<rect x="346" y="256" width="24" height="44" fill="#118dff"/>
+<text x="358" y="312" font-size="6.5" text-anchor="middle" style="fill:#605e5c" font-family="Segoe UI, Arial, sans-serif">Cameras</text>
+<rect x="386" y="224" width="24" height="76" fill="#118dff"/>
+<text x="398" y="312" font-size="6.5" text-anchor="middle" style="fill:#605e5c" font-family="Segoe UI, Arial, sans-serif">Misc</text>
+<line x1="176" y1="300" x2="424" y2="300" stroke="#8a8886"/>
+<line x1="470" y1="126" x2="470" y2="352" stroke="#d2d0ce"/>
+<line x1="578" y1="126" x2="578" y2="352" stroke="#d2d0ce"/>
+<line x1="676" y1="126" x2="676" y2="352" stroke="#d2d0ce"/>
+<text x="476" y="141" font-size="9" style="font-weight:700;fill:#323130" font-family="Segoe UI, Arial, sans-serif">Visualizations</text>
+<rect x="476" y="148" width="14" height="14" fill="#fff" stroke="#f2c811" stroke-width="2"/>
+<rect x="479" y="156" width="2.5" height="4" fill="#323130"/><rect x="483" y="153" width="2.5" height="7" fill="#323130"/><rect x="486.5" y="158" width="2.5" height="2.5" fill="#323130"/>
+<rect x="493" y="148" width="14" height="14" fill="#fff" stroke="#8a8886"/>
+<rect x="496" y="153" width="8" height="6" fill="none" stroke="#8a8886" stroke-width="1"/>
+<rect x="510" y="148" width="14" height="14" fill="#fff" stroke="#8a8886"/>
+<rect x="513" y="153" width="8" height="6" fill="none" stroke="#8a8886" stroke-width="1"/>
+<rect x="527" y="148" width="14" height="14" fill="#fff" stroke="#8a8886"/>
+<rect x="530" y="153" width="8" height="6" fill="none" stroke="#8a8886" stroke-width="1"/>
+<rect x="544" y="148" width="14" height="14" fill="#fff" stroke="#8a8886"/>
+<rect x="547" y="153" width="8" height="6" fill="none" stroke="#8a8886" stroke-width="1"/>
+<rect x="561" y="148" width="14" height="14" fill="#fff" stroke="#8a8886"/>
+<rect x="564" y="153" width="8" height="6" fill="none" stroke="#8a8886" stroke-width="1"/>
+<text x="476" y="176" font-size="8" style="font-weight:700;fill:#323130" font-family="Segoe UI, Arial, sans-serif">Build</text>
+<text x="506" y="176" font-size="8" style="fill:#605e5c" font-family="Segoe UI, Arial, sans-serif">Format</text>
+<text x="540" y="176" font-size="8" style="fill:#605e5c" font-family="Segoe UI, Arial, sans-serif">Analytics</text>
+<rect x="474" y="179" width="26" height="2" fill="#f2c811"/>
+<text x="476" y="194" font-size="7" style="fill:#605e5c" font-family="Segoe UI, Arial, sans-serif">Y-axis</text>
+<rect x="474" y="198" width="98" height="16" rx="3" fill="#fff" stroke="#8a8886"/>
+<text x="480" y="209" font-size="7.5" style="fill:#323130" font-family="Segoe UI, Arial, sans-serif">Sales Amount</text>
+<text x="476" y="228" font-size="7" style="fill:#605e5c" font-family="Segoe UI, Arial, sans-serif">X-axis</text>
+<rect x="474" y="232" width="98" height="16" rx="3" fill="#fff" stroke="#8a8886"/>
+<text x="480" y="243" font-size="7.5" style="fill:#323130" font-family="Segoe UI, Arial, sans-serif">Category</text>
+<text x="584" y="141" font-size="9" style="font-weight:700;fill:#323130" font-family="Segoe UI, Arial, sans-serif">Data</text>
+<text x="584" y="158" font-size="8" style="font-weight:700;fill:#323130" font-family="Segoe UI, Arial, sans-serif">Sales</text>
+<rect x="587" y="165" width="6" height="6" fill="none" stroke="#8a8886"/>
+<text x="598" y="171" font-size="8" style=";fill:#323130" font-family="Segoe UI, Arial, sans-serif">SalesAmount</text>
+<text x="664" y="171" font-size="8" style="fill:#8a8886" font-family="Segoe UI, Arial, sans-serif">∑</text>
+<rect x="587" y="178" width="6" height="6" fill="none" stroke="#8a8886"/>
+<text x="598" y="184" font-size="8" style=";fill:#323130" font-family="Segoe UI, Arial, sans-serif">Quantity</text>
+<text x="664" y="184" font-size="8" style="fill:#8a8886" font-family="Segoe UI, Arial, sans-serif">∑</text>
+<rect x="587" y="191" width="6" height="6" fill="none" stroke="#8a8886"/>
+<text x="598" y="197" font-size="8" style=";fill:#323130" font-family="Segoe UI, Arial, sans-serif">UnitPrice</text>
+<text x="664" y="197" font-size="8" style="fill:#8a8886" font-family="Segoe UI, Arial, sans-serif">∑</text>
+<rect x="587" y="204" width="6" height="6" fill="none" stroke="#8a8886"/>
+<text x="598" y="210" font-size="8" style=";fill:#323130" font-family="Segoe UI, Arial, sans-serif">Date</text>
+<text x="584" y="223" font-size="8" style="font-weight:700;fill:#323130" font-family="Segoe UI, Arial, sans-serif">Product</text>
+<text x="584" y="236" font-size="8" style="font-weight:700;fill:#323130" font-family="Segoe UI, Arial, sans-serif">Store</text>
+<text x="584" y="249" font-size="8" style="font-weight:700;fill:#323130" font-family="Segoe UI, Arial, sans-serif">Calendar</text>
+<text x="680" y="141" font-size="7" style="font-weight:700;fill:#323130" font-family="Segoe UI, Arial, sans-serif">Filters</text>
+<rect x="680" y="148" width="26" height="12" fill="#fff" stroke="#8a8886"/><rect x="680" y="166" width="26" height="12" fill="#fff" stroke="#8a8886"/>
+<rect x="10" y="352" width="700" height="64" fill="#faf9f8"/><line x1="10" y1="352" x2="710" y2="352" stroke="#d2d0ce"/>
+<rect x="20" y="360" width="26" height="26" fill="#e1dfdd"/>
+<rect x="25" y="370" width="3" height="10" fill="#323130"/><rect x="30" y="365" width="3" height="15" fill="#323130"/><rect x="35" y="367" width="3" height="13" fill="#323130"/>
+<text x="33" y="398" font-size="6" text-anchor="middle" style="fill:#605e5c" font-family="Segoe UI, Arial, sans-serif">Report</text>
+<rect x="52" y="360" width="26" height="26" fill="none" stroke="#d2d0ce"/>
+<rect x="57" y="365" width="16" height="16" fill="none" stroke="#605e5c"/><line x1="57" y1="370" x2="73" y2="370" stroke="#605e5c"/><line x1="57" y1="375" x2="73" y2="375" stroke="#605e5c"/>
+<text x="65" y="398" font-size="6" text-anchor="middle" style="fill:#605e5c" font-family="Segoe UI, Arial, sans-serif">Table</text>
+<rect x="84" y="360" width="26" height="26" fill="none" stroke="#d2d0ce"/>
+<rect x="89" y="365" width="8" height="6" fill="none" stroke="#605e5c"/><rect x="99" y="373" width="8" height="6" fill="none" stroke="#605e5c"/><line x1="97" y1="368" x2="99" y2="376" stroke="#605e5c"/>
+<text x="97" y="398" font-size="6" text-anchor="middle" style="fill:#605e5c" font-family="Segoe UI, Arial, sans-serif">Model</text>
+<rect x="300" y="358" width="54" height="22" fill="#ffffff" stroke="#d2d0ce"/>
+<rect x="300" y="377" width="54" height="3" fill="#f2c811"/>
+<text x="327" y="372" font-size="8" text-anchor="middle" style="fill:#323130" font-family="Segoe UI, Arial, sans-serif">Page 1</text>
+<text x="378" y="372" font-size="8" style="fill:#605e5c" font-family="Segoe UI, Arial, sans-serif">Page 2</text>
+<text x="416" y="373" font-size="10" style="fill:#605e5c" font-family="Segoe UI, Arial, sans-serif">+</text>
+<circle cx="596" cy="48" r="8.5" fill="#f2c811"/><line x1="588" y1="53" x2="560" y2="70" stroke="#a19f9d" stroke-width="1.4"/><text x="596" y="51" text-anchor="middle" style="font-weight:700;fill:#201f1e" font-size="9" font-family="Segoe UI, Arial, sans-serif">1</text>
+<circle cx="392" cy="114" r="8.5" fill="#f2c811"/><line x1="383" y1="114" x2="346" y2="114" stroke="#a19f9d" stroke-width="1.4"/><text x="392" y="117" text-anchor="middle" style="font-weight:700;fill:#201f1e" font-size="9" font-family="Segoe UI, Arial, sans-serif">2</text>
+<circle cx="40" cy="322" r="8.5" fill="#f2c811"/><text x="40" y="325" text-anchor="middle" style="font-weight:700;fill:#201f1e" font-size="9" font-family="Segoe UI, Arial, sans-serif">3</text>
+<circle cx="526" cy="120" r="8.5" fill="#f2c811"/><line x1="526" y1="128" x2="508" y2="136" stroke="#a19f9d" stroke-width="1.4"/><text x="526" y="123" text-anchor="middle" style="font-weight:700;fill:#201f1e" font-size="9" font-family="Segoe UI, Arial, sans-serif">4</text>
+<circle cx="546" cy="254" r="8.5" fill="#f2c811"/><line x1="540" y1="246" x2="524" y2="241" stroke="#a19f9d" stroke-width="1.4"/><text x="546" y="257" text-anchor="middle" style="font-weight:700;fill:#201f1e" font-size="9" font-family="Segoe UI, Arial, sans-serif">5</text>
+<circle cx="664" cy="120" r="8.5" fill="#f2c811"/><line x1="660" y1="128" x2="646" y2="136" stroke="#a19f9d" stroke-width="1.4"/><text x="664" y="123" text-anchor="middle" style="font-weight:700;fill:#201f1e" font-size="9" font-family="Segoe UI, Arial, sans-serif">6</text>
+<circle cx="18" cy="348" r="8.5" fill="#f2c811"/><line x1="24" y1="354" x2="32" y2="360" stroke="#a19f9d" stroke-width="1.4"/><text x="18" y="351" text-anchor="middle" style="font-weight:700;fill:#201f1e" font-size="9" font-family="Segoe UI, Arial, sans-serif">7</text>
+<circle cx="292" cy="346" r="8.5" fill="#f2c811"/><line x1="298" y1="352" x2="306" y2="364" stroke="#a19f9d" stroke-width="1.4"/><text x="292" y="349" text-anchor="middle" style="font-weight:700;fill:#201f1e" font-size="9" font-family="Segoe UI, Arial, sans-serif">8</text>
+</svg>
+<figcaption>The window every step below happens in: the build wells (5) take the fields, the canvas (3) takes the visual.</figcaption>
+</figure>
+<h2 id="step-1-your-first-measure">Step 1: your first measure</h2>
+<p>Rather than dragging the raw <code>SalesAmount</code> column into visuals (an <em>implicit</em> measure), create an explicit measure:</p>
+<ol>
+<li>In the Data pane, right-click the <strong>Sales</strong> table and choose <strong>New measure</strong>.</li>
+<li>Type the formula below and press <kbd>Enter</kbd>.</li>
+</ol>
+<div class="code-block"><span class="code-lang" aria-hidden="true">DAX</span><pre tabindex="0"><code class="language-dax" translate="no">Total Sales = <span class="tok-fn">SUM</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[SalesAmount]</span> )</code></pre></div>
+<ol start="3">
+<li>With the measure selected, use <strong>Measure tools</strong> on the ribbon to set the format to currency with no decimals.</li>
+</ol>
+<p>Add two more the same way:</p>
+<div class="code-block"><span class="code-lang" aria-hidden="true">DAX</span><pre tabindex="0"><code class="language-dax" translate="no">Total Quantity = <span class="tok-fn">SUM</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[Quantity]</span> )
+
+<span class="tok-kw">Order</span> Count = <span class="tok-fn">DISTINCTCOUNT</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[OrderID]</span> )</code></pre></div>
+<div class="callout callout-tip">
+<p class="callout-title co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Why explicit measures?</span></p>
+<p>Explicit measures have a name, a format and one definition reused everywhere. They are required for features such as calculation groups, and they make your model clear for anyone connecting to it. Many teams hide raw numeric columns so only measures are used.</p>
+</div>
+<h2 id="step-2-kpi-cards">Step 2: KPI cards</h2>
+<ol>
+<li>Select an empty part of the canvas, then select the <strong>Card</strong> visual in the Visualizations pane. (Recent releases also offer a new <em>Card</em> visual with multiple values; either works.)</li>
+<li>Drag <strong>Total Sales</strong> into the card&rsquo;s field well.</li>
+<li>Repeat for <strong>Order Count</strong> and <strong>Total Quantity</strong>. Arrange the three cards across the top.</li>
+</ol>
+<h2 id="step-3-sales-by-category">Step 3: sales by category</h2>
+<ol>
+<li>Add a <strong>Clustered bar chart</strong>.</li>
+<li>Drag <code>Product[Category]</code> to the Y-axis and <strong>Total Sales</strong> to the X-axis.</li>
+<li>Sort by Total Sales descending (the <strong>…</strong> menu on the visual &gt; <strong>Sort axis</strong>).</li>
+</ol>
+<h2 id="step-4-trend-over-time">Step 4: trend over time</h2>
+<ol>
+<li>Add a <strong>Line chart</strong>.</li>
+<li>Drag <code>Sales[OrderDate]</code> to the X-axis. If Auto date/time is on, Power BI shows a Year &gt; Quarter &gt; Month &gt; Day hierarchy; otherwise it plots individual dates. For now, use the hierarchy and drill down to month.</li>
+<li>Drag <strong>Total Sales</strong> to the Y-axis.</li>
+</ol>
+<p>You will replace this with a proper date table in module 4.</p>
+<h2 id="step-5-a-matrix">Step 5: a matrix</h2>
+<ol>
+<li>Add a <strong>Matrix</strong>.</li>
+<li>Rows: <code>Store[Region]</code>, then <code>Store[City]</code> below it.</li>
+<li>Columns: <code>Product[Category]</code>.</li>
+<li>Values: <strong>Total Sales</strong>.</li>
+<li>Use the drill-down icons at the top of the matrix to expand regions into cities.</li>
+</ol>
+<h2 id="step-6-slicers">Step 6: slicers</h2>
+<ol>
+<li>Add a <strong>Slicer</strong> with <code>Sales[Channel]</code>. In Format, set the style to <strong>Tile</strong> buttons.</li>
+<li>Add another slicer with <code>Customer[Segment]</code>, set to <strong>Dropdown</strong>.</li>
+<li>Click <em>Online</em> and watch every visual on the page update.</li>
+</ol>
+<h2 id="step-7-make-it-presentable">Step 7: make it presentable</h2>
+<ul>
+<li>Add a title with <strong>Insert &gt; Text box</strong>: “Sales overview”.</li>
+<li>Apply a theme from <strong>View &gt; Themes</strong>.</li>
+<li>Align visuals with <strong>Format &gt; Align</strong> and leave consistent gaps.</li>
+<li>Give each visual a clear title, for example “Sales by category” rather than “Total Sales by Category”.</li>
+</ul>
+<p>Save the file as <code>Sales Overview.pbix</code>.</p>
+<figure class="diagram" tabindex="0">
+<svg viewBox="0 0 720 360" role="img" aria-labelledby="wf-t wf-d">
+<title id="wf-t">Wireframe of the first report page</title>
+<desc id="wf-d">Title and slicers at the top, three KPI cards, a bar chart of sales by category, a line chart of the monthly trend and a matrix by region and category.</desc>
+<rect class="d-box" x="20" y="16" width="420" height="34" rx="4"/><text x="34" y="38" class="d-title">Sales overview</text>
+<rect class="d-box" x="460" y="16" width="110" height="34" rx="4"/><text x="472" y="38" class="d-small">Channel slicer</text>
+<rect class="d-box" x="585" y="16" width="115" height="34" rx="4"/><text x="597" y="38" class="d-small">Segment slicer</text>
+<rect class="d-fact" x="20" y="66" width="220" height="64" rx="4"/><text x="34" y="92" class="d-small">Total Sales</text><text x="34" y="118" class="d-title">₹2.41 Cr</text>
+<rect class="d-fact" x="250" y="66" width="220" height="64" rx="4"/><text x="264" y="92" class="d-small">Order Count</text><text x="264" y="118" class="d-title">4,035</text>
+<rect class="d-fact" x="480" y="66" width="220" height="64" rx="4"/><text x="494" y="92" class="d-small">Total Quantity</text><text x="494" y="118" class="d-title">11,141</text>
+<rect class="d-box" x="20" y="146" width="300" height="200" rx="4"/><text x="34" y="168" class="d-small">Sales by category</text>
+<rect class="d-accent" x="34" y="184" width="240" height="22" rx="2"/><rect class="d-accent" x="34" y="214" width="190" height="22" rx="2"/><rect class="d-accent" x="34" y="244" width="120" height="22" rx="2"/><rect class="d-accent" x="34" y="274" width="40" height="22" rx="2"/>
+<rect class="d-box" x="336" y="146" width="364" height="96" rx="4"/><text x="350" y="168" class="d-small">Monthly trend</text>
+<polyline class="d-line" points="352,226 400,214 448,220 496,200 544,206 592,184 640,190 684,176" style="stroke:var(--accent-strong);stroke-width:3"/>
+<rect class="d-box" x="336" y="250" width="364" height="96" rx="4"/><text x="350" y="272" class="d-small">Matrix: region × category</text>
+</svg>
+<figcaption>A simple, common layout: filters on top, KPIs, then the breakdown and the trend.</figcaption>
+</figure>
+
+<div class="callout callout-mistake">
+<p class="callout-title co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Dragging a numeric column into a visual instead of using a measure</span></p>
+<p>An implicit sum works at first, but you cannot reuse it, format it once, or build on it in other measures. Create an explicit measure like Total Sales and use it everywhere.</p>
+</div>
+<h2 id="your-turn-finish-it">Your turn: finish it</h2>
+<p>Finish the measure that counts distinct orders. One order can have several lines, so a plain row count would be wrong. Replace each <code>___</code>, then compare with the completed version.</p>
+<div class="code-block"><span class="code-lang" aria-hidden="true">DAX</span><pre tabindex="0"><code class="language-dax" translate="no"><span class="tok-kw">Order</span> Count = <span class="tok-fn">___</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[OrderID]</span> )</code></pre></div>
+<details>
+<summary>Show the completed version</summary>
+<p><code>DISTINCTCOUNT</code> counts each order ID once, however many lines it has. <code>COUNTROWS ( Sales )</code> would count order lines instead.</p>
+<div class="code-block"><span class="code-lang" aria-hidden="true">DAX</span><pre tabindex="0"><code class="language-dax" translate="no"><span class="tok-kw">Order</span> Count = <span class="tok-fn">DISTINCTCOUNT</span> ( <span class="tok-tbl">Sales</span><span class="tok-col">[OrderID]</span> )</code></pre></div>
+</details>
+</article>
+<div class="lesson-after">
+<section class="checks" id="check-yourself" aria-labelledby="checks-title" data-checks="02-powerbi-basics/first-report">
+<h2 id="checks-title">Check yourself</h2>
+<p class="checks-intro">Answer from memory, without scrolling up. Each answer is checked straight away. These questions come back in your <a href="../../#review">Review today</a> list after 1, 3, 7 and 14 days.</p>
+<noscript><p>The quick checks need JavaScript.</p></noscript>
+<div class="q-card check" data-q="0"><fieldset><legend><span class="q-num">1.</span>Why create an explicit measure such as <code>Total Sales = SUM ( Sales[SalesAmount] )</code> instead of dragging the column into each visual?</legend><label class="opt" for="ck-0-0"><input type="radio" id="ck-0-0" name="ck-0" value="0"><span class="opt-text">Explicit measures load faster from the CSV</span><span class="opt-flag" aria-hidden="true"></span></label><label class="opt" for="ck-0-1"><input type="radio" id="ck-0-1" name="ck-0" value="1"><span class="opt-text">You define and format it once, reuse it everywhere and build other measures on it</span><span class="opt-flag" aria-hidden="true"></span></label><label class="opt" for="ck-0-2"><input type="radio" id="ck-0-2" name="ck-0" value="2"><span class="opt-text">Visuals cannot show columns</span><span class="opt-flag" aria-hidden="true"></span></label><label class="opt" for="ck-0-3"><input type="radio" id="ck-0-3" name="ck-0" value="3"><span class="opt-text">Implicit sums are not allowed in cards</span><span class="opt-flag" aria-hidden="true"></span></label></fieldset><div class="q-explain" hidden></div></div><div class="q-card check" data-q="1"><fieldset><legend><span class="q-num">2.</span>Which visual is the best default for showing sales over 24 months?</legend><label class="opt" for="ck-1-0"><input type="radio" id="ck-1-0" name="ck-1" value="0"><span class="opt-text">Pie chart</span><span class="opt-flag" aria-hidden="true"></span></label><label class="opt" for="ck-1-1"><input type="radio" id="ck-1-1" name="ck-1" value="1"><span class="opt-text">Line chart</span><span class="opt-flag" aria-hidden="true"></span></label><label class="opt" for="ck-1-2"><input type="radio" id="ck-1-2" name="ck-1" value="2"><span class="opt-text">Table</span><span class="opt-flag" aria-hidden="true"></span></label><label class="opt" for="ck-1-3"><input type="radio" id="ck-1-3" name="ck-1" value="3"><span class="opt-text">Gauge</span><span class="opt-flag" aria-hidden="true"></span></label></fieldset><div class="q-explain" hidden></div></div>
+<div class="checks-foot"><p class="checks-summary" role="status" aria-live="polite"></p><button type="button" class="btn btn-ghost checks-reset" hidden>Try these again</button></div>
+<script type="application/json" class="checks-data">[{"a": 1, "e": "Explicit measures are reusable building blocks. Measures such as Margin % and growth are built on top of them."}, {"a": 1, "e": "A line chart shows change over time clearly. Pie charts are for a few parts of a whole, not for trends."}]</script>
+</section>
+<details class="stuck" id="stuck">
+<summary>Stuck? How to get moving again</summary>
+<div class="stuck-body">
+<p><strong>Hint for this lesson:</strong> If a visual shows one big number on every row, check that the field on the axis comes from a dimension related to Sales.</p>
+<ol>
+<li>Go back to the worked example, open the course sample files and type it yourself in Power BI Desktop. Copying by hand shows you exactly where you get lost.</li>
+<li>Look up any word you are unsure of in the <a href="../../reference/glossary.html">glossary</a>, or a function in the <a href="../../reference/dax-cheatsheet.html">DAX</a> and <a href="../../reference/m-cheatsheet.html">M</a> cheat sheets.</li>
+<li>Take a ten-minute break, then try once more. Most people need two or three attempts at a new idea in DAX or Power Query; the attempt that fails is part of how it sticks.</li>
+</ol>
+<p><strong>Still stuck? Ask people who use Power BI every day:</strong></p>
+<ul>
+<li><a href="https://community.fabric.microsoft.com/t5/Power-BI-forums/ct-p/powerbi">Microsoft Fabric Community, Power BI forums</a>: the official forum, answered by experienced users and Microsoft staff.</li>
+<li><a href="https://www.reddit.com/r/PowerBI/">r/PowerBI on Reddit</a>: friendly for beginner questions.</li>
+</ul>
+<p class="muted">To get a fast answer, say what you want to show, paste the DAX or M you tried, and describe what you expected and what you got. Share a few rows of made-up data, never real company data.</p>
+</div>
+</details>
+</div>
+<div class="lesson-foot">
+<div class="complete-box"><p class="complete-msg">Done with the lesson and the checks? Mark it complete to update your progress.</p><button type="button" class="btn btn-primary complete-btn" data-id="02-powerbi-basics/first-report" aria-pressed="false">Mark lesson complete</button></div>
+<nav class="pager" aria-label="Lesson navigation"><a class="prev" href="../../course/02-powerbi-basics/get-data.html" rel="prev"><span class="pg-dir">Previous lesson</span><span class="pg-title">Get Data: connecting to files and databases</span></a><a class="next" href="../../course/02-powerbi-basics/filters-interactions.html" rel="next"><span class="pg-dir">Next lesson</span><span class="pg-title">Filters, slicers and visual interactions</span></a></nav>
+</div>
+</main>
+</div>
+<footer class="site-footer">
+<div class="footer-inner">
+<div class="foot-about"><p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. This is the Power BI Analyst Course track. Code under the MIT License, lessons under CC BY 4.0.</p>
+<p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a></p><p>Not affiliated with or endorsed by Microsoft; Power BI and Microsoft Fabric are Microsoft trademarks. Your progress is stored only in this browser.</p></div>
+<nav aria-label="Footer"><ul>
+<li><a href="../../course/">Curriculum</a></li><li><a href="../../projects/">Portfolio projects</a></li><li><a href="../../exam/">PL-300 mock exam</a></li>
+<li><a href="../../certificate/">Certificate</a></li><li><a href="../../reference/study-plan.html">Study plan</a></li><li><a href="../../reference/glossary.html">Glossary</a></li>
+<li><a href="../../reference/dax-cheatsheet.html">DAX cheat sheet</a></li><li><a href="../../reference/resources.html">Resources</a></li>
+<li><a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></li>
+</ul></nav>
+</div>
+</footer>
+<div id="live-region" class="sr-only" aria-live="polite"></div>
+<script src="../../assets/js/course-data.js"></script>
+<script src="../../assets/js/charts.js"></script>
+<script src="../../assets/js/app.js"></script>
+<script src="../../assets/js/learn.js"></script>
+</body>
+</html>

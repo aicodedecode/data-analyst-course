@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INTERSECT and EXCEPT | SQL for Data Analysts</title>
+<meta name="description" content="INTERSECT and EXCEPT: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Retention questions (&quot;who bought last year and again this year?&quot;), gap checks (&quot;which cities have customers but no store?&quot;) and data comparisons all reduce to &quot;in both lists&quot; or &quot;in one li">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/07-set-operations/02-intersect-except.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="INTERSECT and EXCEPT | SQL for Data Analysts">
+<meta property="og:description" content="INTERSECT and EXCEPT: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Retention questions (&quot;who bought last year and again this year?&quot;), gap checks (&quot;which cities have customers but no store?&quot;) and data comparisons all reduce to &quot;in both lists&quot; or &quot;in one li">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/07-set-operations/02-intersect-except.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/07-set-operations/index.html">07 Set operations</a></li><li aria-current="page">INTERSECT and EXCEPT</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 07</span><span class="ln-title">Set operations</span></summary><ol><li><a href="../../course/07-set-operations/01-union.html" data-lesson="07-set-operations/01-union"><span class="ls-n">1</span><span class="ls-t">UNION and UNION ALL</span></a></li><li><a href="../../course/07-set-operations/02-intersect-except.html" aria-current="page" data-lesson="07-set-operations/02-intersect-except"><span class="ls-n">2</span><span class="ls-t">INTERSECT and EXCEPT</span></a></li><li><a href="../../course/07-set-operations/03-reporting-with-sets.html" data-lesson="07-set-operations/03-reporting-with-sets"><span class="ls-n">3</span><span class="ls-t">Building reports with set operations</span></a></li><li><a href="../../course/07-set-operations/quiz.html" class="ls-quiz" data-quiz="07-set-operations"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="07-set-operations/02-intersect-except"><header class="lesson-head"><p class="kicker">Module 07 · Lesson 2 of 3 · 30 min</p><h1>INTERSECT and EXCEPT</h1><p class="job"><span class="job-label">On the job</span> Retention questions ("who bought last year and again this year?"), gap checks ("which cities have customers but no store?") and data comparisons all reduce to "in both lists" or "in one list but not the other", which INTERSECT and EXCEPT answer directly.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Find rows common to two queries with INTERSECT</li><li>Find rows in one query but not another with EXCEPT, in the right direction</li><li>Explain how set operations treat NULLs and duplicates, and when to prefer joins or IN</li><li>Write INTERSECT and EXCEPT in PostgreSQL, SQL Server, MySQL and Oracle (MINUS)</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The retention team asks two questions about customers who ordered in 2024: "How many came back and ordered again
+in 2025?" and "Who did not?" Each is a comparison of two lists of customer ids: the 2024 buyers and the 2025 buyers.
+"In both lists" is <code>INTERSECT</code>. "In the first list but not the second" is <code>EXCEPT</code>.</p>
+<h2 id="intersect-rows-in-both">INTERSECT: rows in both</h2>
+<p><code>INTERSECT</code> returns the distinct rows that appear in the results of both queries.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Customers who ordered in 2024 and in 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Customers who ordered in 2024 and in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2025-01-01&#x27;</span>
+<span class="k">INTERSECT</span>
+<span class="k">SELECT</span> customer_id
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> customer_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT customer_id
+FROM orders
+WHERE order_date &gt;= &#x27;2024-01-01&#x27; AND order_date &lt; &#x27;2025-01-01&#x27;
+INTERSECT
+SELECT customer_id
+FROM orders
+WHERE order_date &gt;= &#x27;2025-01-01&#x27; AND order_date &lt; &#x27;2026-01-01&#x27;
+ORDER BY customer_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Each customer appears once, even though most of them have many orders in each year: <code>INTERSECT</code>, like <code>UNION</code>,
+removes duplicates. To count them, wrap the set operation in a subquery:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">How many 2024 customers came back in 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: How many 2024 customers came back in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> returning_customers
+<span class="k">FROM</span> (
+    <span class="k">SELECT</span> customer_id <span class="k">FROM</span> orders
+    <span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">INTERSECT</span>
+    <span class="k">SELECT</span> customer_id <span class="k">FROM</span> orders
+    <span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+) <span class="k">AS</span> both_years;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT COUNT(*) AS returning_customers
+FROM (
+    SELECT customer_id FROM orders
+    WHERE order_date &gt;= &#x27;2024-01-01&#x27; AND order_date &lt; &#x27;2025-01-01&#x27;
+    INTERSECT
+    SELECT customer_id FROM orders
+    WHERE order_date &gt;= &#x27;2025-01-01&#x27; AND order_date &lt; &#x27;2026-01-01&#x27;
+) AS both_years;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>239 of the 297 customers who ordered in 2024 ordered again in 2025.</p>
+<h2 id="except-rows-in-the-first-but-not-the-second">EXCEPT: rows in the first but not the second</h2>
+<p><code>EXCEPT</code> returns the distinct rows of the first query that do not appear in the second.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">2024 customers who did not order in 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: 2024 customers who did not order in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> lapsed_customers
+<span class="k">FROM</span> (
+    <span class="k">SELECT</span> customer_id <span class="k">FROM</span> orders
+    <span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">EXCEPT</span>
+    <span class="k">SELECT</span> customer_id <span class="k">FROM</span> orders
+    <span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+) <span class="k">AS</span> lapsed;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT COUNT(*) AS lapsed_customers
+FROM (
+    SELECT customer_id FROM orders
+    WHERE order_date &gt;= &#x27;2024-01-01&#x27; AND order_date &lt; &#x27;2025-01-01&#x27;
+    EXCEPT
+    SELECT customer_id FROM orders
+    WHERE order_date &gt;= &#x27;2025-01-01&#x27; AND order_date &lt; &#x27;2026-01-01&#x27;
+) AS lapsed;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>58 lapsed customers, and 239 + 58 = 297, which confirms the two answers fit together. Checks like this cost one
+line of arithmetic and catch many mistakes.</p>
+<p><strong>Order matters.</strong> <code>A EXCEPT B</code> and <code>B EXCEPT A</code> are different questions. Swapping the two queries above gives the
+2025 customers who had <strong>not</strong> ordered in 2024: new and reactivated customers.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Running EXCEPT in the wrong direction</span></p><p>"Customers with a membership who never ordered" is <code>subscribers EXCEPT buyers</code> (27 customers). Written the
+other way, <code>buyers EXCEPT subscribers</code>, it returns buyers without a membership, a much larger and different
+list. Before running an <code>EXCEPT</code>, say it as "rows of the <strong>first</strong> list that are missing from the second" and
+check that the first list is the population you are asking about.</p></aside>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Members who never placed an order</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Members who never placed an order</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id <span class="k">FROM</span> subscriptions
+<span class="k">EXCEPT</span>
+<span class="k">SELECT</span> customer_id <span class="k">FROM</span> orders;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT customer_id FROM subscriptions
+EXCEPT
+SELECT customer_id FROM orders;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="comparing-several-columns">Comparing several columns</h2>
+<p>Set operations compare entire rows, column by column, in position. With two columns, a row matches only if both
+values match. This compares product lines (category and brand) between active and discontinued products:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Brand-category pairs that exist only among discontinued products</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Brand-category pairs that exist only among discontinued products</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> category, brand <span class="k">FROM</span> products <span class="k">WHERE</span> is_active = <span class="m">0</span>
+<span class="k">EXCEPT</span>
+<span class="k">SELECT</span> category, brand <span class="k">FROM</span> products <span class="k">WHERE</span> is_active = <span class="m">1</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT category, brand FROM products WHERE is_active = 0
+EXCEPT
+SELECT category, brand FROM products WHERE is_active = 1;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The same column-count and type rules as <code>UNION</code> apply: same number of columns, matched by position, compatible types.</p>
+<h2 id="nulls-are-treated-as-equal">NULLs are treated as equal</h2>
+<p>In a <code>WHERE</code> or a join condition, <code>NULL = NULL</code> is unknown, so rows with NULLs never match. Set operations treat two
+NULLs as the same value:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A row with a NULL still matches</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: A row with a NULL still matches</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> city, state <span class="k">FROM</span> customers <span class="k">WHERE</span> country &lt;&gt; <span class="s">&#x27;India&#x27;</span>
+<span class="k">INTERSECT</span>
+<span class="k">SELECT</span> <span class="s">&#x27;Dubai&#x27;</span>, <span class="k">NULL</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT city, state FROM customers WHERE country &lt;&gt; &#x27;India&#x27;
+INTERSECT
+SELECT &#x27;Dubai&#x27;, NULL;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Dubai customers have <code>state</code> NULL, and the row still matches <code>('Dubai', NULL)</code>. This is why <code>EXCEPT</code> is a favorite
+tool for comparing two versions of a table: a row whose optional columns are NULL in both versions counts as
+unchanged, without writing <code>IS NULL</code> logic for every column. The next lesson uses this for reconciliation.</p>
+<h2 id="getting-more-than-the-compared-columns">Getting more than the compared columns</h2>
+<p><code>INTERSECT</code> and <code>EXCEPT</code> return only the columns you compared. To show names next to the lapsed customer ids, use
+the set operation as a list inside <code>IN</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Names of lapsed 2024 customers</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Names of lapsed 2024 customers</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id, first_name, last_name, city
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> customer_id <span class="k">IN</span> (
+    <span class="k">SELECT</span> customer_id <span class="k">FROM</span> orders
+    <span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">EXCEPT</span>
+    <span class="k">SELECT</span> customer_id <span class="k">FROM</span> orders
+    <span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+)
+<span class="k">ORDER</span> <span class="k">BY</span> customer_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">SELECT customer_id, first_name, last_name, city
+FROM customers
+WHERE customer_id IN (
+    SELECT customer_id FROM orders
+    WHERE order_date &gt;= &#x27;2024-01-01&#x27; AND order_date &lt; &#x27;2025-01-01&#x27;
+    EXCEPT
+    SELECT customer_id FROM orders
+    WHERE order_date &gt;= &#x27;2025-01-01&#x27; AND order_date &lt; &#x27;2026-01-01&#x27;
+)
+ORDER BY customer_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="set-operations-vs-joins-and-in">Set operations vs joins and IN</h2>
+<p>The same questions can be answered with <code>IN</code>/<code>NOT IN</code>, <code>EXISTS</code>/<code>NOT EXISTS</code> or joins (semi and anti joins).
+Choose by what you need:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Good tool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compare whole rows, possibly with NULLs, and get distinct results</td>
+<td><code>INTERSECT</code> / <code>EXCEPT</code></td>
+</tr>
+<tr>
+<td>Return other columns of the rows that match</td>
+<td><code>EXISTS</code>, <code>IN</code>, or a join</td>
+</tr>
+<tr>
+<td>Keep duplicates (every order, not every customer)</td>
+<td><code>EXISTS</code> or a join</td>
+</tr>
+<tr>
+<td>"Not in" when the other list may contain NULLs</td>
+<td><code>NOT EXISTS</code> (<code>NOT IN</code> returns no rows if the list holds a NULL)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Many analysts reach for joins out of habit. When the question is literally "which values are in list A but not in
+list B", <code>EXCEPT</code> states it most directly and handles NULLs correctly.</p>
+<h2 id="precedence-use-subqueries-to-make-the-order-explicit">Precedence: use subqueries to make the order explicit</h2>
+<p>In standard SQL, PostgreSQL, SQL Server and MySQL, <code>INTERSECT</code> binds more tightly than <code>UNION</code> and <code>EXCEPT</code>, the way
+multiplication binds more tightly than addition. <strong>SQLite evaluates all set operators left to right with equal
+precedence</strong>, and so does Oracle. The same text can give different answers:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">SQLite reads this as (1 UNION 2) INTERSECT 3</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: SQLite reads this as (1 UNION 2) INTERSECT 3</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="m">1</span> <span class="k">AS</span> x
+<span class="k">UNION</span>
+<span class="k">SELECT</span> <span class="m">2</span>
+<span class="k">INTERSECT</span>
+<span class="k">SELECT</span> <span class="m">3</span>;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT 1 AS x
+UNION
+SELECT 2
+INTERSECT
+SELECT 3;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>SQLite returns no rows. PostgreSQL reads it as <code>1 UNION (2 INTERSECT 3)</code> and returns 1. When you mix operators,
+make the grouping explicit. Other databases accept parentheses around branches; SQLite does not, so use aliased
+subqueries, which also work in PostgreSQL, SQL Server and MySQL (Oracle additionally needs <code>FROM dual</code> on constant
+SELECTs before version 23ai and no <code>AS</code> before a table alias):</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Explicit grouping with subqueries</span></figcaption><div class="ed "><label class="sr-only" for="ed9">SQL editor: Explicit grouping with subqueries</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> x <span class="k">FROM</span> (<span class="k">SELECT</span> <span class="m">1</span> <span class="k">AS</span> x) <span class="k">AS</span> a
+<span class="k">UNION</span>
+<span class="k">SELECT</span> x <span class="k">FROM</span> (<span class="k">SELECT</span> <span class="m">2</span> <span class="k">AS</span> x <span class="k">INTERSECT</span> <span class="k">SELECT</span> <span class="m">3</span>) <span class="k">AS</span> b;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT x FROM (SELECT 1 AS x) AS a
+UNION
+SELECT x FROM (SELECT 2 AS x INTERSECT SELECT 3) AS b;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="dialect-notes">Dialect notes</h2>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">EXCEPT, MINUS and the ALL variants</span></p><p><strong>PostgreSQL</strong> supports <code>INTERSECT</code>, <code>EXCEPT</code> and the duplicate-keeping <code>INTERSECT ALL</code> and <code>EXCEPT ALL</code>.
+<strong>SQL Server</strong> supports <code>INTERSECT</code> and <code>EXCEPT</code>, without <code>ALL</code>. <strong>MySQL</strong> added <code>INTERSECT</code> and <code>EXCEPT</code> (with
+<code>ALL</code>) in 8.0.31; on older versions you must use <code>IN</code>/<code>NOT EXISTS</code> or joins. <strong>Oracle</strong> calls <code>EXCEPT</code> <strong><code>MINUS</code></strong>;
+Oracle 21c and later also accept <code>EXCEPT</code>. <strong>SQLite</strong> supports <code>INTERSECT</code> and <code>EXCEPT</code> but not the <code>ALL</code> variants.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">Oracle</span><button type="button" class="btn-copy" aria-label="Copy Oracle code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> customer_id <span class="k">FROM</span> subscriptions
+<span class="k">MINUS</span>
+<span class="k">SELECT</span> customer_id <span class="k">FROM</span> orders;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="c">-- Keeps duplicates: an id that appears m times in subscriptions and n times</span>
+<span class="c">-- in orders comes back max(m - n, 0) times</span>
+<span class="k">SELECT</span> customer_id <span class="k">FROM</span> subscriptions
+<span class="k">EXCEPT</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> customer_id <span class="k">FROM</span> orders;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="07-set-operations/02-intersect-except#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Members who also buy</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>customer_id</code> of every customer who has at least one row in <code>subscriptions</code> <strong>and</strong> at least one row in
+<code>orders</code>. One row per customer.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Members who also buy</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id <span class="k">FROM</span> subscriptions
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT customer_id FROM subscriptions</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>INTERSECT two single-column queries of customer_id.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> customer_id <span class="k">FROM</span> subscriptions
+<span class="k">INTERSECT</span>
+<span class="k">SELECT</span> customer_id <span class="k">FROM</span> orders;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>INTERSECT keeps ids present in both results and removes duplicates, so each customer appears once.</p></details><template class="sol-src">SELECT customer_id FROM subscriptions
+INTERSECT
+SELECT customer_id FROM orders;</template></section>
+<section class="ex" id="ex-2" data-ex="07-set-operations/02-intersect-except#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Customer cities without a store</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return the cities that appear in <code>customers.city</code> but not in <code>stores.city</code>, as one column named <code>city</code>, sorted
+alphabetically. These are candidate locations for new stores.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Customer cities without a store</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>customers first, stores second, with EXCEPT. One ORDER BY at the end.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> city <span class="k">FROM</span> customers
+<span class="k">EXCEPT</span>
+<span class="k">SELECT</span> city <span class="k">FROM</span> stores
+<span class="k">ORDER</span> <span class="k">BY</span> city;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The direction matters: customer cities minus store cities. The reverse would list store cities with no customers, which here is empty.</p></details><template class="sol-src">SELECT city FROM customers
+EXCEPT
+SELECT city FROM stores
+ORDER BY city;</template></section>
+<section class="ex" id="ex-3" data-ex="07-set-operations/02-intersect-except#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Lapsed 2024 customers, by name</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>customer_id</code>, <code>first_name</code> and <code>last_name</code> of every customer who placed at least one order in <strong>2024</strong>
+but <strong>no</strong> order in <strong>2025</strong>. One row per customer.</p></div><div class="ed "><label class="sr-only" for="ed12">Your answer for: Lapsed 2024 customers, by name</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Build the lapsed ids with EXCEPT (2024 buyers minus 2025 buyers), then use that query inside <code>WHERE customer_id IN (...)</code> on <code>customers</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> customer_id, first_name, last_name
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> customer_id <span class="k">IN</span> (
+    <span class="k">SELECT</span> customer_id <span class="k">FROM</span> orders
+    <span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">EXCEPT</span>
+    <span class="k">SELECT</span> customer_id <span class="k">FROM</span> orders
+    <span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+);</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>EXCEPT produces the 58 lapsed ids; IN looks up their names. Half-open date ranges keep the whole of 31 December in each year.</p></details><template class="sol-src">SELECT customer_id, first_name, last_name
+FROM customers
+WHERE customer_id IN (
+    SELECT customer_id FROM orders
+    WHERE order_date &gt;= &#x27;2024-01-01&#x27; AND order_date &lt; &#x27;2025-01-01&#x27;
+    EXCEPT
+    SELECT customer_id FROM orders
+    WHERE order_date &gt;= &#x27;2025-01-01&#x27; AND order_date &lt; &#x27;2026-01-01&#x27;
+);</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="07-set-operations/02-intersect-except#c1" data-a="0"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>List A is {1, 2, 2, 3} and list B is {2, 3, 4}. What does <code>A EXCEPT B</code> return?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>{1}</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>{1, 2}</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>{4}</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>{1, 4}</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">EXCEPT keeps distinct rows of A that are not in B. 2 and 3 are in B, so only 1 remains. {4} would be <code>B EXCEPT A</code>.</p></div></div>
+<div class="chk" data-chk="07-set-operations/02-intersect-except#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Two queries each return a row <code>('Dubai', NULL)</code>. What does INTERSECT do with them?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>Drops the row, because NULL is never equal to NULL</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>Returns <code>('Dubai', NULL)</code>, because set operations treat NULLs as equal</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>Returns an error</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>Returns the row twice</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Unlike WHERE and join conditions, set operations consider two NULLs to be the same value, so the rows match and one copy is returned.</p></div></div>
+<div class="chk" data-chk="07-set-operations/02-intersect-except#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Your company uses Oracle 19c. How do you write "customers in A but not in B"?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span><code>A EXCEPT B</code></span></label><label class="opt"><input type="radio" name="chk3" value="1"><span><code>A MINUS B</code></span></label><label class="opt"><input type="radio" name="chk3" value="2"><span><code>A EXCEPT ALL B</code></span></label><label class="opt"><input type="radio" name="chk3" value="3"><span><code>A DIFFERENCE B</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Oracle's keyword is MINUS. EXCEPT is accepted only from Oracle 21c onward.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>INTERSECT</code> keeps distinct rows found in both queries; <code>EXCEPT</code> keeps distinct rows of the first missing from the second.</li>
+<li><code>EXCEPT</code> is directional: name the population first.</li>
+<li>Set operations compare whole rows and treat NULLs as equal, which makes them ideal for comparisons.</li>
+<li>Mix operators only with explicit grouping; SQLite gives every operator the same precedence. Oracle uses <code>MINUS</code>.</li>
+</ul><div class="lesson-done" data-lesson="07-set-operations/02-intersect-except" data-review="INTERSECT keeps distinct rows found in both queries, EXCEPT keeps distinct rows of the first query missing from the second; both compare whole rows and treat NULLs as equal."><p class="ld-review"><strong>Key idea:</strong> INTERSECT keeps distinct rows found in both queries, EXCEPT keeps distinct rows of the first query missing from the second; both compare whole rows and treat NULLs as equal.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/07-set-operations/01-union.html"><span>Previous</span>UNION and UNION ALL</a><a class="pg-next" href="../../course/07-set-operations/03-reporting-with-sets.html"><span>Next</span>Building reports with set operations</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers stored as text | SQL for Data Analysts</title>
+<meta name="description" content="Numbers stored as text: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Deal sizes typed by sales reps, prices scraped from websites and amounts in spreadsheet exports arrive as text with currency symbols, commas and shorthand, and you turn them into numbers">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/09-data-cleaning/04-numbers-from-text.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Numbers stored as text | SQL for Data Analysts">
+<meta property="og:description" content="Numbers stored as text: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Deal sizes typed by sales reps, prices scraped from websites and amounts in spreadsheet exports arrive as text with currency symbols, commas and shorthand, and you turn them into numbers">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/09-data-cleaning/04-numbers-from-text.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/09-data-cleaning/index.html">09 Data cleaning</a></li><li aria-current="page">Numbers stored as text</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 09</span><span class="ln-title">Data cleaning</span></summary><ol><li><a href="../../course/09-data-cleaning/01-profiling.html" data-lesson="09-data-cleaning/01-profiling"><span class="ls-n">1</span><span class="ls-t">Profiling a new dataset</span></a></li><li><a href="../../course/09-data-cleaning/02-cleaning-text.html" data-lesson="09-data-cleaning/02-cleaning-text"><span class="ls-n">2</span><span class="ls-t">Cleaning and standardizing text</span></a></li><li><a href="../../course/09-data-cleaning/03-parsing-dates.html" data-lesson="09-data-cleaning/03-parsing-dates"><span class="ls-n">3</span><span class="ls-t">Parsing messy dates</span></a></li><li><a href="../../course/09-data-cleaning/04-numbers-from-text.html" aria-current="page" data-lesson="09-data-cleaning/04-numbers-from-text"><span class="ls-n">4</span><span class="ls-t">Numbers stored as text</span></a></li><li><a href="../../course/09-data-cleaning/05-deduplication.html" data-lesson="09-data-cleaning/05-deduplication"><span class="ls-n">5</span><span class="ls-t">Finding and removing duplicates</span></a></li><li><a href="../../course/09-data-cleaning/06-data-quality-checks.html" data-lesson="09-data-cleaning/06-data-quality-checks"><span class="ls-n">6</span><span class="ls-t">Data quality checks</span></a></li><li><a href="../../course/09-data-cleaning/quiz.html" class="ls-quiz" data-quiz="09-data-cleaning"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="09-data-cleaning/04-numbers-from-text"><header class="lesson-head"><p class="kicker">Module 09 · Lesson 4 of 6 · 35 min</p><h1>Numbers stored as text</h1><p class="job"><span class="job-label">On the job</span> Deal sizes typed by sales reps, prices scraped from websites and amounts in spreadsheet exports arrive as text with currency symbols, commas and shorthand, and you turn them into numbers before anyone sums them.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Explain why SUM, AVG, MAX and sorting give wrong answers on numbers stored as text</li><li>Describe how SQLite's lenient CAST differs from the strict casts of PostgreSQL and SQL Server</li><li>Convert currency text with symbols, thousands separators, a 'k' suffix and placeholders into numbers</li><li>Cast only values that pass a pattern check, and count what is left unparsed</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The head of sales asks: "What is the total value of the open pipeline in <code>raw_leads</code>?" The column <code>deal_value</code> holds
+text such as <code>'355000'</code>, <code>'₹203,000'</code>, <code>'150k'</code>, <code>'N/A'</code> and <code>''</code>. SQLite will happily run <code>SUM(deal_value)</code> and
+give you a number. It is wrong by a factor of almost four. This lesson shows why and how to get the real figure.</p>
+<h2 id="what-goes-wrong-on-raw-text">What goes wrong on raw text</h2>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Aggregates on the raw text column</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Aggregates on the raw text column</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">SUM</span>(deal_value) <span class="k">AS</span> naive_sum,
+       <span class="f">AVG</span>(deal_value) <span class="k">AS</span> naive_avg,
+       <span class="f">MAX</span>(deal_value) <span class="k">AS</span> naive_max
+<span class="k">FROM</span> raw_leads;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT SUM(deal_value) AS naive_sum,
+       AVG(deal_value) AS naive_avg,
+       MAX(deal_value) AS naive_max
+FROM raw_leads;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Three wrong answers, three different causes:</p>
+<ul>
+<li><code>SUM</code> and <code>AVG</code> convert each text value to a number using only its <strong>leading numeric part</strong>. <code>'150k'</code> becomes 150,
+  <code>'₹203,000'</code> becomes 0 (it starts with <code>₹</code>), <code>'203,000'</code> would become 203, and <code>''</code> and <code>'N/A'</code> become 0. The sum is
+  about 8.27 million.</li>
+<li><code>AVG</code> divides by every non-NULL value, including the empty strings and <code>'N/A'</code>s that turned into zeros.</li>
+<li><code>MAX</code> on text compares alphabetically, so <code>'₹92,000'</code> "beats" <code>'483k'</code> because <code>₹</code> sorts after the digits.</li>
+</ul>
+<h2 id="sqlites-cast-is-lenient-others-are-strict">SQLite's CAST is lenient; others are strict</h2>
+<p><code>CAST(text AS INTEGER)</code> in SQLite never fails. It reads as many leading characters as form a number and ignores the
+rest; if there are none, the result is 0.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">How SQLite casts messy text</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: How SQLite casts messy text</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">CAST</span>(<span class="s">&#x27;355000&#x27;</span>   <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> plain,
+       <span class="f">CAST</span>(<span class="s">&#x27;150k&#x27;</span>     <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> with_k,
+       <span class="f">CAST</span>(<span class="s">&#x27;₹203,000&#x27;</span> <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> with_symbol,
+       <span class="f">CAST</span>(<span class="s">&#x27;203,000&#x27;</span>  <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> with_comma,
+       <span class="f">CAST</span>(<span class="s">&#x27;N/A&#x27;</span>      <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> placeholder,
+       <span class="f">CAST</span>(<span class="s">&#x27;&#x27;</span>         <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> empty_text,
+       <span class="f">CAST</span>(<span class="k">NULL</span>       <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> null_value;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT CAST(&#x27;355000&#x27;   AS INTEGER) AS plain,
+       CAST(&#x27;150k&#x27;     AS INTEGER) AS with_k,
+       CAST(&#x27;₹203,000&#x27; AS INTEGER) AS with_symbol,
+       CAST(&#x27;203,000&#x27;  AS INTEGER) AS with_comma,
+       CAST(&#x27;N/A&#x27;      AS INTEGER) AS placeholder,
+       CAST(&#x27;&#x27;         AS INTEGER) AS empty_text,
+       CAST(NULL       AS INTEGER) AS null_value;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Only <code>'355000'</code> and NULL come through correctly. The others turn into a wrong number or a fake zero, and nothing
+warns you. MySQL behaves similarly (with a warning). PostgreSQL and SQL Server raise an error on
+<code>CAST('150k' AS INTEGER)</code>, which stops the query but at least tells you something is wrong.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Casting before cleaning</span></p><p><code>SUM(CAST(deal_value AS INTEGER))</code> looks responsible, but in SQLite it is the same wrong 8.27 million: the cast
+silently turns <code>'₹203,000'</code> into 0 and <code>'150k'</code> into 150. Treating a placeholder like <code>'N/A'</code> as 0 also drags
+every average down; "unknown" must become NULL, not zero. Clean first, check the pattern, then cast.</p></aside>
+<h2 id="step-1-normalize-the-text-and-remove-placeholders">Step 1: normalize the text and remove placeholders</h2>
+<p>Remove what is formatting, not value: surrounding spaces, the currency symbol, thousands separators. Lowercase so
+<code>'K'</code> and <code>'k'</code> match. Then map every placeholder to NULL.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Stripped values next to the originals</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Stripped values next to the originals</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> deal_value,
+       <span class="k">CASE</span>
+         <span class="k">WHEN</span> <span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">LOWER</span>(<span class="f">TRIM</span>(deal_value)), <span class="s">&#x27;₹&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;,&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27; &#x27;</span>, <span class="s">&#x27;&#x27;</span>) <span class="k">IN</span> (<span class="s">&#x27;&#x27;</span>, <span class="s">&#x27;n/a&#x27;</span>) <span class="k">THEN</span> <span class="k">NULL</span>
+         <span class="k">ELSE</span> <span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">LOWER</span>(<span class="f">TRIM</span>(deal_value)), <span class="s">&#x27;₹&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;,&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27; &#x27;</span>, <span class="s">&#x27;&#x27;</span>)
+       <span class="k">END</span> <span class="k">AS</span> stripped
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> lead_id <span class="k">IN</span> (<span class="m">1</span>, <span class="m">2</span>, <span class="m">5</span>, <span class="m">8</span>, <span class="m">11</span>, <span class="m">4</span>);
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT deal_value,
+       CASE
+         WHEN REPLACE(REPLACE(REPLACE(LOWER(TRIM(deal_value)), &#x27;₹&#x27;, &#x27;&#x27;), &#x27;,&#x27;, &#x27;&#x27;), &#x27; &#x27;, &#x27;&#x27;) IN (&#x27;&#x27;, &#x27;n/a&#x27;) THEN NULL
+         ELSE REPLACE(REPLACE(REPLACE(LOWER(TRIM(deal_value)), &#x27;₹&#x27;, &#x27;&#x27;), &#x27;,&#x27;, &#x27;&#x27;), &#x27; &#x27;, &#x27;&#x27;)
+       END AS stripped
+FROM raw_leads
+WHERE lead_id IN (1, 2, 5, 8, 11, 4);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="step-2-cast-only-what-you-have-verified">Step 2: cast only what you have verified</h2>
+<p>Now each remaining value should be either all digits or digits followed by <code>k</code>. Test the pattern before casting,
+so anything unexpected becomes NULL instead of a silent wrong number. In <code>GLOB</code>, <code>[^0-9]</code> means "any character that
+is not a digit", so <code>x NOT GLOB '*[^0-9]*'</code> is true when <code>x</code> contains only digits.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Pipeline value, cleaned and checked</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Pipeline value, cleaned and checked</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> stripped <span class="k">AS</span> (
+  <span class="k">SELECT</span> lead_id, deal_value,
+         <span class="k">CASE</span>
+           <span class="k">WHEN</span> <span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">LOWER</span>(<span class="f">TRIM</span>(deal_value)), <span class="s">&#x27;₹&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;,&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27; &#x27;</span>, <span class="s">&#x27;&#x27;</span>) <span class="k">IN</span> (<span class="s">&#x27;&#x27;</span>, <span class="s">&#x27;n/a&#x27;</span>) <span class="k">THEN</span> <span class="k">NULL</span>
+           <span class="k">ELSE</span> <span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">LOWER</span>(<span class="f">TRIM</span>(deal_value)), <span class="s">&#x27;₹&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;,&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27; &#x27;</span>, <span class="s">&#x27;&#x27;</span>)
+         <span class="k">END</span> <span class="k">AS</span> s
+  <span class="k">FROM</span> raw_leads
+),
+converted <span class="k">AS</span> (
+  <span class="k">SELECT</span> lead_id, deal_value, s,
+         <span class="k">CASE</span>
+           <span class="k">WHEN</span> s <span class="k">NOT</span> <span class="k">GLOB</span> <span class="s">&#x27;*[^0-9]*&#x27;</span> <span class="k">THEN</span> <span class="f">CAST</span>(s <span class="k">AS</span> <span class="k">INTEGER</span>)
+           <span class="k">WHEN</span> s <span class="k">GLOB</span> <span class="s">&#x27;[0-9]*k&#x27;</span> <span class="k">AND</span> <span class="f">substr</span>(s, <span class="m">1</span>, <span class="f">length</span>(s) - <span class="m">1</span>) <span class="k">NOT</span> <span class="k">GLOB</span> <span class="s">&#x27;*[^0-9]*&#x27;</span>
+             <span class="k">THEN</span> <span class="f">CAST</span>(<span class="f">substr</span>(s, <span class="m">1</span>, <span class="f">length</span>(s) - <span class="m">1</span>) <span class="k">AS</span> <span class="k">INTEGER</span>) * <span class="m">1000</span>
+         <span class="k">END</span> <span class="k">AS</span> deal_value_inr
+  <span class="k">FROM</span> stripped
+)
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*)                                   <span class="k">AS</span> total_leads,
+       <span class="f">COUNT</span>(deal_value_inr)                      <span class="k">AS</span> leads_with_value,
+       <span class="f">SUM</span>(deal_value_inr)                        <span class="k">AS</span> pipeline_inr,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(deal_value_inr), <span class="m">2</span>)              <span class="k">AS</span> avg_deal_inr,
+       <span class="f">MAX</span>(deal_value_inr)                        <span class="k">AS</span> max_deal_inr,
+       <span class="f">SUM</span>(s <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">AND</span> deal_value_inr <span class="k">IS</span> <span class="k">NULL</span>) <span class="k">AS</span> unparsed
+<span class="k">FROM</span> converted;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH stripped AS (
+  SELECT lead_id, deal_value,
+         CASE
+           WHEN REPLACE(REPLACE(REPLACE(LOWER(TRIM(deal_value)), &#x27;₹&#x27;, &#x27;&#x27;), &#x27;,&#x27;, &#x27;&#x27;), &#x27; &#x27;, &#x27;&#x27;) IN (&#x27;&#x27;, &#x27;n/a&#x27;) THEN NULL
+           ELSE REPLACE(REPLACE(REPLACE(LOWER(TRIM(deal_value)), &#x27;₹&#x27;, &#x27;&#x27;), &#x27;,&#x27;, &#x27;&#x27;), &#x27; &#x27;, &#x27;&#x27;)
+         END AS s
+  FROM raw_leads
+),
+converted AS (
+  SELECT lead_id, deal_value, s,
+         CASE
+           WHEN s NOT GLOB &#x27;*[^0-9]*&#x27; THEN CAST(s AS INTEGER)
+           WHEN s GLOB &#x27;[0-9]*k&#x27; AND substr(s, 1, length(s) - 1) NOT GLOB &#x27;*[^0-9]*&#x27;
+             THEN CAST(substr(s, 1, length(s) - 1) AS INTEGER) * 1000
+         END AS deal_value_inr
+  FROM stripped
+)
+SELECT COUNT(*)                                   AS total_leads,
+       COUNT(deal_value_inr)                      AS leads_with_value,
+       SUM(deal_value_inr)                        AS pipeline_inr,
+       ROUND(AVG(deal_value_inr), 2)              AS avg_deal_inr,
+       MAX(deal_value_inr)                        AS max_deal_inr,
+       SUM(s IS NOT NULL AND deal_value_inr IS NULL) AS unparsed
+FROM converted;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The real pipeline is ₹3,16,04,000 across 142 leads with a value, an average deal of about ₹2.2 lakh, and the
+largest deal is 489,000. <code>unparsed</code> is 0: every non-missing value matched one of the two patterns. If next month's
+export contains <code>'1.5L'</code> or <code>'25,000.50'</code>, it shows up there instead of disappearing into a total.</p>
+<p>A few details in that query matter:</p>
+<ul>
+<li>The empty-string test happens <strong>before</strong> the pattern test, because <code>'' NOT GLOB '*[^0-9]*'</code> is true (an empty
+  string contains no non-digits) and <code>CAST('' AS INTEGER)</code> is 0.</li>
+<li><code>length(s) - 1</code> drops the final <code>k</code>; multiplying by 1000 applies it.</li>
+<li><code>AVG</code> now divides by 142 real values, not by 245 non-NULL strings.</li>
+</ul>
+<h2 id="keep-the-original-next-to-the-clean-value">Keep the original next to the clean value</h2>
+<p>In a cleaning query or view, output both columns. Reviewers can spot-check conversions, and you can list exactly
+which raw values were rejected.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Spot-check conversions</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Spot-check conversions</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> stripped <span class="k">AS</span> (
+  <span class="k">SELECT</span> lead_id, deal_value,
+         <span class="k">CASE</span>
+           <span class="k">WHEN</span> <span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">LOWER</span>(<span class="f">TRIM</span>(deal_value)), <span class="s">&#x27;₹&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;,&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27; &#x27;</span>, <span class="s">&#x27;&#x27;</span>) <span class="k">IN</span> (<span class="s">&#x27;&#x27;</span>, <span class="s">&#x27;n/a&#x27;</span>) <span class="k">THEN</span> <span class="k">NULL</span>
+           <span class="k">ELSE</span> <span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">LOWER</span>(<span class="f">TRIM</span>(deal_value)), <span class="s">&#x27;₹&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;,&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27; &#x27;</span>, <span class="s">&#x27;&#x27;</span>)
+         <span class="k">END</span> <span class="k">AS</span> s
+  <span class="k">FROM</span> raw_leads
+)
+<span class="k">SELECT</span> lead_id, deal_value,
+       <span class="k">CASE</span>
+         <span class="k">WHEN</span> s <span class="k">NOT</span> <span class="k">GLOB</span> <span class="s">&#x27;*[^0-9]*&#x27;</span> <span class="k">THEN</span> <span class="f">CAST</span>(s <span class="k">AS</span> <span class="k">INTEGER</span>)
+         <span class="k">WHEN</span> s <span class="k">GLOB</span> <span class="s">&#x27;[0-9]*k&#x27;</span> <span class="k">AND</span> <span class="f">substr</span>(s, <span class="m">1</span>, <span class="f">length</span>(s) - <span class="m">1</span>) <span class="k">NOT</span> <span class="k">GLOB</span> <span class="s">&#x27;*[^0-9]*&#x27;</span>
+           <span class="k">THEN</span> <span class="f">CAST</span>(<span class="f">substr</span>(s, <span class="m">1</span>, <span class="f">length</span>(s) - <span class="m">1</span>) <span class="k">AS</span> <span class="k">INTEGER</span>) * <span class="m">1000</span>
+       <span class="k">END</span> <span class="k">AS</span> deal_value_inr
+<span class="k">FROM</span> stripped
+<span class="k">ORDER</span> <span class="k">BY</span> lead_id
+<span class="k">LIMIT</span> <span class="m">12</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH stripped AS (
+  SELECT lead_id, deal_value,
+         CASE
+           WHEN REPLACE(REPLACE(REPLACE(LOWER(TRIM(deal_value)), &#x27;₹&#x27;, &#x27;&#x27;), &#x27;,&#x27;, &#x27;&#x27;), &#x27; &#x27;, &#x27;&#x27;) IN (&#x27;&#x27;, &#x27;n/a&#x27;) THEN NULL
+           ELSE REPLACE(REPLACE(REPLACE(LOWER(TRIM(deal_value)), &#x27;₹&#x27;, &#x27;&#x27;), &#x27;,&#x27;, &#x27;&#x27;), &#x27; &#x27;, &#x27;&#x27;)
+         END AS s
+  FROM raw_leads
+)
+SELECT lead_id, deal_value,
+       CASE
+         WHEN s NOT GLOB &#x27;*[^0-9]*&#x27; THEN CAST(s AS INTEGER)
+         WHEN s GLOB &#x27;[0-9]*k&#x27; AND substr(s, 1, length(s) - 1) NOT GLOB &#x27;*[^0-9]*&#x27;
+           THEN CAST(substr(s, 1, length(s) - 1) AS INTEGER) * 1000
+       END AS deal_value_inr
+FROM stripped
+ORDER BY lead_id
+LIMIT 12;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Safe conversion functions</span></p><p>Other databases offer casts that return NULL instead of failing, which pair well with the strip-then-cast steps
+above: <code>TRY_CAST</code> / <code>TRY_CONVERT</code> in SQL Server, <code>TRY_TO_NUMBER</code> in Snowflake and <code>SAFE_CAST</code> in BigQuery.
+PostgreSQL has no try-cast built in, so test the pattern with a regular expression first. In all of them, strip
+symbols and separators yourself: a try-cast turns <code>'₹203,000'</code> into NULL, not 203000.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> deal_value,
+       <span class="k">CASE</span>
+         <span class="k">WHEN</span> <span class="f">LOWER</span>(deal_value) <span class="k">LIKE</span> <span class="s">&#x27;%k&#x27;</span>
+           <span class="k">THEN</span> <span class="f">TRY_CAST</span>(<span class="f">REPLACE</span>(<span class="f">LOWER</span>(deal_value), <span class="s">&#x27;k&#x27;</span>, <span class="s">&#x27;&#x27;</span>) <span class="k">AS</span> <span class="k">int</span>) * <span class="m">1000</span>
+         <span class="k">ELSE</span> <span class="f">TRY_CAST</span>(<span class="f">NULLIF</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">TRIM</span>(deal_value), N<span class="s">&#x27;₹&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;,&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;&#x27;</span>) <span class="k">AS</span> <span class="k">int</span>)
+       <span class="k">END</span> <span class="k">AS</span> deal_value_inr  <span class="c">-- NULLIF matters: SQL Server casts &#x27;&#x27; to 0</span>
+<span class="k">FROM</span> raw_leads;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> deal_value,
+       <span class="k">CASE</span>
+         <span class="k">WHEN</span> s ~ <span class="s">&#x27;^[0-9]+$&#x27;</span>  <span class="k">THEN</span> s::<span class="k">integer</span>
+         <span class="k">WHEN</span> s ~ <span class="s">&#x27;^[0-9]+k$&#x27;</span> <span class="k">THEN</span> <span class="f">left</span>(s, -<span class="m">1</span>)::<span class="k">integer</span> * <span class="m">1000</span>
+       <span class="k">END</span> <span class="k">AS</span> deal_value_inr
+<span class="k">FROM</span> (
+  <span class="k">SELECT</span> deal_value,
+         <span class="f">replace</span>(<span class="f">replace</span>(<span class="f">lower</span>(<span class="f">trim</span>(deal_value)), <span class="s">&#x27;₹&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;,&#x27;</span>, <span class="s">&#x27;&#x27;</span>) <span class="k">AS</span> s
+  <span class="k">FROM</span> raw_leads
+) <span class="k">AS</span> t;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="09-data-cleaning/04-numbers-from-text#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Values in rupee format</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For leads whose <code>deal_value</code> starts with <code>₹</code>, return <code>lead_id</code>, <code>deal_value</code> and <code>deal_value_inr</code>: the number
+after removing the <code>₹</code> sign and the commas, as an integer.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: Values in rupee format</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> lead_id, deal_value, <span class="f">CAST</span>(deal_value <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> deal_value_inr
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> deal_value <span class="k">LIKE</span> <span class="s">&#x27;₹%&#x27;</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT lead_id, deal_value, CAST(deal_value AS INTEGER) AS deal_value_inr
+FROM raw_leads
+WHERE deal_value LIKE &#x27;₹%&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Filter with <code>LIKE '₹%'</code>, then <code>CAST(REPLACE(REPLACE(deal_value, '₹', ''), ',', '') AS INTEGER)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> lead_id, deal_value,
+       <span class="f">CAST</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(deal_value, <span class="s">&#x27;₹&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;,&#x27;</span>, <span class="s">&#x27;&#x27;</span>) <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> deal_value_inr
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> deal_value <span class="k">LIKE</span> <span class="s">&#x27;₹%&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The starter's plain CAST returns 0 for every row because the text starts with a symbol. Removing the symbol and
+the thousands separators leaves pure digits, which cast correctly.</p></details><template class="sol-src">SELECT lead_id, deal_value,
+       CAST(REPLACE(REPLACE(deal_value, &#x27;₹&#x27;, &#x27;&#x27;), &#x27;,&#x27;, &#x27;&#x27;) AS INTEGER) AS deal_value_inr
+FROM raw_leads
+WHERE deal_value LIKE &#x27;₹%&#x27;;</template></section>
+<section class="ex" id="ex-2" data-ex="09-data-cleaning/04-numbers-from-text#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Values with a k suffix</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For leads whose <code>deal_value</code> ends with <code>k</code>, return <code>lead_id</code>, <code>deal_value</code> and <code>deal_value_inr</code>: the digits before
+the <code>k</code> multiplied by 1000, as an integer.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Values with a k suffix</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>substr(deal_value, 1, length(deal_value) - 1)</code> removes the last character. Cast it and multiply by 1000.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> lead_id, deal_value,
+       <span class="f">CAST</span>(<span class="f">substr</span>(deal_value, <span class="m">1</span>, <span class="f">length</span>(deal_value) - <span class="m">1</span>) <span class="k">AS</span> <span class="k">INTEGER</span>) * <span class="m">1000</span> <span class="k">AS</span> deal_value_inr
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> deal_value <span class="k">LIKE</span> <span class="s">&#x27;%k&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>'150k'</code> becomes <code>'150'</code>, then 150000. Using <code>REPLACE(deal_value, 'k', '')</code> works here too, but cutting the last
+character expresses exactly "remove the suffix".</p></details><template class="sol-src">SELECT lead_id, deal_value,
+       CAST(substr(deal_value, 1, length(deal_value) - 1) AS INTEGER) * 1000 AS deal_value_inr
+FROM raw_leads
+WHERE deal_value LIKE &#x27;%k&#x27;;</template></section>
+<section class="ex" id="ex-3" data-ex="09-data-cleaning/04-numbers-from-text#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Pipeline by source</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Convert every <code>deal_value</code> to rupees (digits as they are, <code>₹</code> and commas removed, <code>k</code> meaning thousands; NULL, <code>''</code>
+and <code>'N/A'</code> meaning no value). Then return one row per cleaned source, <code>COALESCE(LOWER(TRIM(source)), 'unknown')</code>
+as <code>source_clean</code>, with <code>leads</code> (all leads), <code>leads_with_value</code> and <code>pipeline_inr</code> (sum of converted values). Sort by
+<code>pipeline_inr</code> descending, then <code>source_clean</code>.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Pipeline by source</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Reuse the <code>stripped</code> and <code>converted</code> CTEs from the lesson, carrying <code>source</code> through, then group by the cleaned
+source. <code>COUNT(deal_value_inr)</code> counts only leads with a value.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> stripped <span class="k">AS</span> (
+  <span class="k">SELECT</span> source,
+         <span class="k">CASE</span>
+           <span class="k">WHEN</span> <span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">LOWER</span>(<span class="f">TRIM</span>(deal_value)), <span class="s">&#x27;₹&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;,&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27; &#x27;</span>, <span class="s">&#x27;&#x27;</span>) <span class="k">IN</span> (<span class="s">&#x27;&#x27;</span>, <span class="s">&#x27;n/a&#x27;</span>) <span class="k">THEN</span> <span class="k">NULL</span>
+           <span class="k">ELSE</span> <span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">LOWER</span>(<span class="f">TRIM</span>(deal_value)), <span class="s">&#x27;₹&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;,&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27; &#x27;</span>, <span class="s">&#x27;&#x27;</span>)
+         <span class="k">END</span> <span class="k">AS</span> s
+  <span class="k">FROM</span> raw_leads
+),
+converted <span class="k">AS</span> (
+  <span class="k">SELECT</span> source,
+         <span class="k">CASE</span>
+           <span class="k">WHEN</span> s <span class="k">NOT</span> <span class="k">GLOB</span> <span class="s">&#x27;*[^0-9]*&#x27;</span> <span class="k">THEN</span> <span class="f">CAST</span>(s <span class="k">AS</span> <span class="k">INTEGER</span>)
+           <span class="k">WHEN</span> s <span class="k">GLOB</span> <span class="s">&#x27;[0-9]*k&#x27;</span> <span class="k">AND</span> <span class="f">substr</span>(s, <span class="m">1</span>, <span class="f">length</span>(s) - <span class="m">1</span>) <span class="k">NOT</span> <span class="k">GLOB</span> <span class="s">&#x27;*[^0-9]*&#x27;</span>
+             <span class="k">THEN</span> <span class="f">CAST</span>(<span class="f">substr</span>(s, <span class="m">1</span>, <span class="f">length</span>(s) - <span class="m">1</span>) <span class="k">AS</span> <span class="k">INTEGER</span>) * <span class="m">1000</span>
+         <span class="k">END</span> <span class="k">AS</span> deal_value_inr
+  <span class="k">FROM</span> stripped
+)
+<span class="k">SELECT</span> <span class="f">COALESCE</span>(<span class="f">LOWER</span>(<span class="f">TRIM</span>(source)), <span class="s">&#x27;unknown&#x27;</span>) <span class="k">AS</span> source_clean,
+       <span class="f">COUNT</span>(*)              <span class="k">AS</span> leads,
+       <span class="f">COUNT</span>(deal_value_inr) <span class="k">AS</span> leads_with_value,
+       <span class="f">SUM</span>(deal_value_inr)   <span class="k">AS</span> pipeline_inr
+<span class="k">FROM</span> converted
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">COALESCE</span>(<span class="f">LOWER</span>(<span class="f">TRIM</span>(source)), <span class="s">&#x27;unknown&#x27;</span>)
+<span class="k">ORDER</span> <span class="k">BY</span> pipeline_inr <span class="k">DESC</span>, source_clean;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Cleaning the number and the label in one pipeline gives a report sales can trust. The four source totals plus
+'unknown' add up to the ₹3,16,04,000 found in the lesson.</p></details><template class="sol-src">WITH stripped AS (
+  SELECT source,
+         CASE
+           WHEN REPLACE(REPLACE(REPLACE(LOWER(TRIM(deal_value)), &#x27;₹&#x27;, &#x27;&#x27;), &#x27;,&#x27;, &#x27;&#x27;), &#x27; &#x27;, &#x27;&#x27;) IN (&#x27;&#x27;, &#x27;n/a&#x27;) THEN NULL
+           ELSE REPLACE(REPLACE(REPLACE(LOWER(TRIM(deal_value)), &#x27;₹&#x27;, &#x27;&#x27;), &#x27;,&#x27;, &#x27;&#x27;), &#x27; &#x27;, &#x27;&#x27;)
+         END AS s
+  FROM raw_leads
+),
+converted AS (
+  SELECT source,
+         CASE
+           WHEN s NOT GLOB &#x27;*[^0-9]*&#x27; THEN CAST(s AS INTEGER)
+           WHEN s GLOB &#x27;[0-9]*k&#x27; AND substr(s, 1, length(s) - 1) NOT GLOB &#x27;*[^0-9]*&#x27;
+             THEN CAST(substr(s, 1, length(s) - 1) AS INTEGER) * 1000
+         END AS deal_value_inr
+  FROM stripped
+)
+SELECT COALESCE(LOWER(TRIM(source)), &#x27;unknown&#x27;) AS source_clean,
+       COUNT(*)              AS leads,
+       COUNT(deal_value_inr) AS leads_with_value,
+       SUM(deal_value_inr)   AS pipeline_inr
+FROM converted
+GROUP BY COALESCE(LOWER(TRIM(source)), &#x27;unknown&#x27;)
+ORDER BY pipeline_inr DESC, source_clean;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="09-data-cleaning/04-numbers-from-text#c1" data-a="2"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>In SQLite, what does <code>CAST('₹25,000' AS INTEGER)</code> return?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>25000</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>25</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>0</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>An error</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">SQLite reads the leading numeric part. The text starts with ₹, so there is none, and the result is 0 with no warning. PostgreSQL and SQL Server would raise an error instead.</p></div></div>
+<div class="chk" data-chk="09-data-cleaning/04-numbers-from-text#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>A column uses <code>'N/A'</code> for unknown deal values. Why should the cleaning map it to NULL rather than 0?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>NULL takes less storage</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>AVG and other aggregates skip NULL, while a 0 would be averaged in and make deals look smaller</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>SUM fails on zeros</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>0 cannot be stored in an INTEGER column</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Unknown is not zero. Zeros lower averages and minimums and inflate the count of "deals with a value". NULL keeps unknowns out of the calculation.</p></div></div>
+<div class="chk" data-chk="09-data-cleaning/04-numbers-from-text#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Why does the cleaning query test <code>s NOT GLOB '*[^0-9]*'</code> before casting?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>GLOB is faster than CAST</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>So only values made entirely of digits are cast; anything unexpected becomes NULL and is counted as unparsed instead of turning into a wrong number</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>CAST does not work without GLOB</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>To remove the commas</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">SQLite's CAST never fails, so you need your own gate. The pattern check makes surprises visible in the <code>unparsed</code> count rather than hiding them in a total.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Aggregates on text numbers are silently wrong in SQLite: leading-digit conversion, zeros for junk, text sorting.</li>
+<li>Strip symbols, separators and spaces; map placeholders to NULL; handle suffixes like <code>k</code> explicitly.</li>
+<li>Cast only values that pass a pattern check, and count what is left unparsed.</li>
+<li>Elsewhere, use <code>TRY_CAST</code>, <code>TRY_TO_NUMBER</code>, <code>SAFE_CAST</code> or a regex test, still after stripping.</li>
+</ul><div class="lesson-done" data-lesson="09-data-cleaning/04-numbers-from-text" data-review="Strip symbols and separators, turn placeholders (&#x27;&#x27;, &#x27;N/A&#x27;) into NULL, handle suffixes like &#x27;k&#x27; explicitly, cast only values whose pattern you have verified, and count anything left unparsed."><p class="ld-review"><strong>Key idea:</strong> Strip symbols and separators, turn placeholders ('', 'N/A') into NULL, handle suffixes like 'k' explicitly, cast only values whose pattern you have verified, and count anything left unparsed.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/09-data-cleaning/03-parsing-dates.html"><span>Previous</span>Parsing messy dates</a><a class="pg-next" href="../../course/09-data-cleaning/05-deduplication.html"><span>Next</span>Finding and removing duplicates</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

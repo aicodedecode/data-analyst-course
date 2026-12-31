@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /data-analyst-course/tools/
+Disallow: /data-analyst-course/tests/
+
+Sitemap: https://aicodedecode.github.io/data-analyst-course/sitemap.xml

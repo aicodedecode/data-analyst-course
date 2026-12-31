@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance budget variance review | SQL for Data Analysts</title>
+<meta name="description" content="Brightcart&#x27;s finance controller is closing the 2025 books and has to explain to the leadership team why the year ended where it did against budget. Working from the general ledger and the monthly budget, you will build a profit and loss statement by year and month, track gross margin, compare actual">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/projects/05-finance-budget-variance.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Finance budget variance review | SQL for Data Analysts">
+<meta property="og:description" content="Brightcart&#x27;s finance controller is closing the 2025 books and has to explain to the leadership team why the year ended where it did against budget. Working from the general ledger and the monthly budget, you will build a profit and loss statement by year and month, track gross margin, compare actual">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/projects/05-finance-budget-variance.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../index.html">Learning path</a></li><li><a href="../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../powerbi/index.html">Power BI</a></li><li><a href="../../glossary.html">Glossary</a></li><li><a href="../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../index.html">SQL track</a><ul><li><a href="../course/index.html">Course</a></li><li><a href="../projects/index.html" aria-current="page">Case studies</a></li><li><a href="../interview/index.html">Interview prep</a></li><li><a href="../reference/index.html">Reference</a></li><li><a href="../playground.html">Playground</a></li><li><a href="../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../projects/index.html">Case studies</a></li><li aria-current="page">Finance budget variance review</li></ol></nav>
+<div class="wrap narrow"><article class="prose page-project" data-page="projects/05-finance-budget-variance"><header class="page-head"><h1>Finance budget variance review</h1><p class="lede">Brightcart's finance controller is closing the 2025 books and has to explain to the leadership team why the year ended where it did against budget. Working from the general ledger and the monthly budget, you will build a profit and loss statement by year and month, track gross margin, compare actuals to budget by account, month and cost center, follow the cumulative year-to-date gap, flag every line that overran its budget by more than 10%, and reconcile the whole result into a budget-to-actual bridge.</p><dl class="facts"><div><dt>Level</dt><dd>Intermediate</dd></div><div><dt>Tables</dt><dd>gl_accounts, gl_transactions, budgets</dd></div><div><dt>Skills</dt><dd>conditional aggregation, CTEs, joins at a common grain, window functions, variance analysis</dd></div></dl><p class="db-note">Queries here run in your browser on the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><h2 id="the-brief">The brief</h2>
+<p><strong>Stakeholder:</strong> Rahul Iyer, Financial Controller, preparing the year-end pack for the CFO.</p>
+<p><strong>The question:</strong> "We budgeted a 2025 operating loss of about 21 million and the ledger says we did better. I need
+to explain why: which lines beat budget, which overran, when in the year the gap opened, and whether there is
+anything the CFO should act on before we lock the 2026 budget."</p>
+<p><strong>Deadline:</strong> variance commentary for the year-end pack, due at the close meeting on Thursday.</p>
+<p><strong>Definitions agreed with Finance</strong> (use them in every task):</p>
+<ul>
+<li>In <code>gl_transactions</code>, revenue postings are positive and cost postings (COGS and expenses) are negative. So
+  <code>SUM(amount)</code> over every account is operating profit, with no sign juggling.</li>
+<li>In <code>budgets</code>, <code>budget_amount</code> is <strong>positive for every account type</strong>. To compare a cost line with its budget,
+  turn the actual into a positive spend: <code>-amount</code> for COGS and Expense accounts, <code>amount</code> for Revenue.</li>
+<li>Gross profit = revenue minus COGS. Gross margin % = gross profit / revenue * 100.</li>
+<li>Operating expenses (opex) = all <code>Expense</code> accounts. Operating profit = gross profit minus opex.</li>
+<li>Variance = actual minus budget, both as positive amounts. Variance % = variance / budget * 100.</li>
+<li>A variance is <strong>favorable</strong> when it helps profit: revenue above budget, or a cost below budget. Otherwise it is
+  <strong>unfavorable</strong>.</li>
+<li>The ledger is posted by day (<code>txn_date</code> is <code>YYYY-MM-DD</code>); the budget is set by month (<code>budget_month</code> is <code>YYYY-MM</code>).</li>
+</ul>
+<h2 id="the-data">The data</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Grain</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../data/gl_accounts.csv">gl_accounts.csv</a></td>
+<td>one row per general-ledger account</td>
+<td>account name and type (Revenue, COGS, Expense)</td>
+</tr>
+<tr>
+<td><a href="../data/gl_transactions.csv">gl_transactions.csv</a></td>
+<td>one row per ledger posting</td>
+<td>date, account, cost center, signed amount</td>
+</tr>
+<tr>
+<td><a href="../data/budgets.csv">budgets.csv</a></td>
+<td>one row per month, account and cost center</td>
+<td>the approved budget</td>
+</tr>
+</tbody>
+</table></div>
+<p>The whole database is also available as one SQLite file: <a href="../assets/db/course.sqlite">course.sqlite</a>.</p>
+<p>There are ten accounts: two revenue accounts (4000 Product Revenue, 4100 Membership Revenue), one COGS account
+(5000) and seven expense accounts (6000 to 6600). Every posting belongs to one of four cost centers: HQ, Retail,
+Online and Warehouse. The ledger covers 2024 and 2025. It is Finance's view of the whole company, so it will not tie
+to the order tables used in other case studies; do not try to reconcile the two.</p>
+<p>The most important idea in this project is <strong>grain</strong>. The ledger has many postings per account per month; the
+budget has exactly one row per month, account and cost center. If you join raw postings to budget rows, every budget
+amount is repeated once per posting and the budget total explodes. Always aggregate the ledger to the budget's grain
+first, then join.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Actuals and budget at the same grain: one row per month, account and cost center</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Actuals and budget at the same grain: one row per month, account and cost center</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> actual <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, t.txn_date) <span class="k">AS</span> month,
+         t.account_id,
+         t.cost_center,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> a.account_type = <span class="s">&#x27;Revenue&#x27;</span> <span class="k">THEN</span> t.amount <span class="k">ELSE</span> -t.amount <span class="k">END</span>) <span class="k">AS</span> actual
+  <span class="k">FROM</span> gl_transactions <span class="k">AS</span> t
+  <span class="k">JOIN</span> gl_accounts <span class="k">AS</span> a <span class="k">ON</span> a.account_id = t.account_id
+  <span class="k">GROUP</span> <span class="k">BY</span> month, t.account_id, t.cost_center
+)
+<span class="k">SELECT</span> b.budget_month, a.account_name, b.cost_center,
+       b.budget_amount,
+       <span class="f">ROUND</span>(<span class="f">COALESCE</span>(x.actual, <span class="m">0</span>), <span class="m">2</span>) <span class="k">AS</span> actual
+<span class="k">FROM</span> budgets <span class="k">AS</span> b
+<span class="k">JOIN</span> gl_accounts <span class="k">AS</span> a <span class="k">ON</span> a.account_id = b.account_id
+<span class="k">LEFT</span> <span class="k">JOIN</span> actual <span class="k">AS</span> x
+  <span class="k">ON</span> x.month = b.budget_month
+ <span class="k">AND</span> x.account_id = b.account_id
+ <span class="k">AND</span> x.cost_center = b.cost_center
+<span class="k">WHERE</span> b.budget_month = <span class="s">&#x27;2025-11&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> a.account_id, b.cost_center
+<span class="k">LIMIT</span> <span class="m">12</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH actual AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, t.txn_date) AS month,
+         t.account_id,
+         t.cost_center,
+         SUM(CASE WHEN a.account_type = &#x27;Revenue&#x27; THEN t.amount ELSE -t.amount END) AS actual
+  FROM gl_transactions AS t
+  JOIN gl_accounts AS a ON a.account_id = t.account_id
+  GROUP BY month, t.account_id, t.cost_center
+)
+SELECT b.budget_month, a.account_name, b.cost_center,
+       b.budget_amount,
+       ROUND(COALESCE(x.actual, 0), 2) AS actual
+FROM budgets AS b
+JOIN gl_accounts AS a ON a.account_id = b.account_id
+LEFT JOIN actual AS x
+  ON x.month = b.budget_month
+ AND x.account_id = b.account_id
+ AND x.cost_center = b.cost_center
+WHERE b.budget_month = &#x27;2025-11&#x27;
+ORDER BY a.account_id, b.cost_center
+LIMIT 12;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The LEFT JOIN from <code>budgets</code> keeps a budget line even in a month with no postings (its actual becomes 0 through
+<code>COALESCE</code>). In this data every budget line has postings, but a real ledger often has quiet months, and an INNER
+JOIN would silently drop those lines from the variance report.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Joining postings straight to the budget</span></p><p><code>SELECT SUM(b.budget_amount) FROM gl_transactions t JOIN budgets b ON ...</code> adds each budget row once for every
+posting it matches, so a line with 30 postings counts its budget 30 times. Aggregate the ledger in a CTE to
+month, account and cost center (or coarser) before you join, and compare totals on both sides as a check.</p></aside>
+<h2 id="tasks">Tasks</h2>
+<p>Work through the tasks in order. Each one adds a section to the variance commentary.</p>
+<section class="ex" id="ex-1" data-ex="projects/05-finance-budget-variance#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol>
+<li>Confirm the sign convention</li>
+</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Before you rely on <code>SUM(amount)</code> as operating profit, prove the signs. Return one row per <code>account_type</code> with
+<code>postings</code> (number of ledger rows), <code>positive_postings</code> (rows with <code>amount &gt; 0</code>) and <code>negative_postings</code> (rows with
+<code>amount &lt; 0</code>).</p></div><div class="ed "><label class="sr-only" for="ed2">Your answer for: 1. Confirm the sign convention</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> a.account_type, <span class="f">COUNT</span>(*) <span class="k">AS</span> postings
+<span class="k">FROM</span> gl_transactions <span class="k">AS</span> t
+<span class="k">JOIN</span> gl_accounts <span class="k">AS</span> a <span class="k">ON</span> a.account_id = t.account_id
+<span class="k">GROUP</span> <span class="k">BY</span> a.account_type;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT a.account_type, COUNT(*) AS postings
+FROM gl_transactions AS t
+JOIN gl_accounts AS a ON a.account_id = t.account_id
+GROUP BY a.account_type;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join <code>gl_transactions</code> to <code>gl_accounts</code> and group by <code>account_type</code>. Count conditionally with
+<code>SUM(CASE WHEN t.amount &gt; 0 THEN 1 ELSE 0 END)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> a.account_type,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> postings,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> t.amount &gt; <span class="m">0</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> positive_postings,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> t.amount &lt; <span class="m">0</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> negative_postings
+<span class="k">FROM</span> gl_transactions <span class="k">AS</span> t
+<span class="k">JOIN</span> gl_accounts <span class="k">AS</span> a <span class="k">ON</span> a.account_id = t.account_id
+<span class="k">GROUP</span> <span class="k">BY</span> a.account_type;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>All 665 revenue postings are positive and all 348 COGS and 2,354 expense postings are negative, with no zeros. The
+convention holds without exceptions, so you can sum amounts directly for profit. In a real ledger, reversals and
+credit notes break this pattern; this check is how you find them before they distort a report.</p></details><template class="sol-src">SELECT a.account_type,
+       COUNT(*) AS postings,
+       SUM(CASE WHEN t.amount &gt; 0 THEN 1 ELSE 0 END) AS positive_postings,
+       SUM(CASE WHEN t.amount &lt; 0 THEN 1 ELSE 0 END) AS negative_postings
+FROM gl_transactions AS t
+JOIN gl_accounts AS a ON a.account_id = t.account_id
+GROUP BY a.account_type;</template></section>
+<section class="ex" id="ex-2" data-ex="projects/05-finance-budget-variance#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="2">
+<li>Annual profit and loss</li>
+</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per calendar <code>year</code> (text such as <code>'2025'</code>) with <code>revenue</code>, <code>cogs</code> and <code>opex</code> (each as a positive
+amount), <code>gross_profit</code>, <code>operating_profit</code> (negative means a loss), all rounded to 2 decimals, and
+<code>gross_margin_pct</code> (rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed3">Your answer for: 2. Annual profit and loss</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use conditional aggregation on <code>account_type</code>: <code>SUM(CASE WHEN a.account_type = 'COGS' THEN -t.amount ELSE 0 END)</code>
+turns COGS into a positive cost. Compute the totals in a CTE, then derive gross profit, margin and operating profit
+in the outer query.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> pnl <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, t.txn_date) <span class="k">AS</span> year,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> a.account_type = <span class="s">&#x27;Revenue&#x27;</span> <span class="k">THEN</span> t.amount <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> revenue,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> a.account_type = <span class="s">&#x27;COGS&#x27;</span> <span class="k">THEN</span> -t.amount <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> cogs,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> a.account_type = <span class="s">&#x27;Expense&#x27;</span> <span class="k">THEN</span> -t.amount <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> opex
+  <span class="k">FROM</span> gl_transactions <span class="k">AS</span> t
+  <span class="k">JOIN</span> gl_accounts <span class="k">AS</span> a <span class="k">ON</span> a.account_id = t.account_id
+  <span class="k">GROUP</span> <span class="k">BY</span> year
+)
+<span class="k">SELECT</span> year,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(cogs, <span class="m">2</span>) <span class="k">AS</span> cogs,
+       <span class="f">ROUND</span>(revenue - cogs, <span class="m">2</span>) <span class="k">AS</span> gross_profit,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (revenue - cogs) / revenue, <span class="m">1</span>) <span class="k">AS</span> gross_margin_pct,
+       <span class="f">ROUND</span>(opex, <span class="m">2</span>) <span class="k">AS</span> opex,
+       <span class="f">ROUND</span>(revenue - cogs - opex, <span class="m">2</span>) <span class="k">AS</span> operating_profit
+<span class="k">FROM</span> pnl;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Revenue grew from 137.0M to 157.4M (+14.9%) and gross margin improved from 37.2% to 39.6%. Opex grew almost as fast
+as revenue (+14.5%), so the business still made an operating loss both years: 20.68M in 2024 and 19.61M in 2025.
+Computing margin from the summed totals, not by averaging monthly margins, weights each month by its revenue.</p></details><template class="sol-src">WITH pnl AS (
+  SELECT strftime(&#x27;%Y&#x27;, t.txn_date) AS year,
+         SUM(CASE WHEN a.account_type = &#x27;Revenue&#x27; THEN t.amount ELSE 0 END) AS revenue,
+         SUM(CASE WHEN a.account_type = &#x27;COGS&#x27; THEN -t.amount ELSE 0 END) AS cogs,
+         SUM(CASE WHEN a.account_type = &#x27;Expense&#x27; THEN -t.amount ELSE 0 END) AS opex
+  FROM gl_transactions AS t
+  JOIN gl_accounts AS a ON a.account_id = t.account_id
+  GROUP BY year
+)
+SELECT year,
+       ROUND(revenue, 2) AS revenue,
+       ROUND(cogs, 2) AS cogs,
+       ROUND(revenue - cogs, 2) AS gross_profit,
+       ROUND(100.0 * (revenue - cogs) / revenue, 1) AS gross_margin_pct,
+       ROUND(opex, 2) AS opex,
+       ROUND(revenue - cogs - opex, 2) AS operating_profit
+FROM pnl;</template></section>
+<section class="ex" id="ex-3" data-ex="projects/05-finance-budget-variance#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="3">
+<li>Monthly P&amp;L for 2025</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per month of 2025 with <code>month</code> (<code>'YYYY-MM'</code>), <code>revenue</code> (rounded to 2 decimals), <code>gross_margin_pct</code>
+(rounded to 1 decimal), <code>opex</code> (positive, rounded to 2 decimals) and <code>operating_profit</code> (rounded to 2 decimals).
+Sort by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: 3. Monthly P&amp;L for 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Same conditional aggregation as task 2, grouped by <code>strftime('%Y-%m', t.txn_date)</code>. Filter with a half-open range:
+<code>t.txn_date &gt;= '2025-01-01' AND t.txn_date &lt; '2026-01-01'</code>. Operating profit is simply <code>SUM(t.amount)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> m <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, t.txn_date) <span class="k">AS</span> month,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> a.account_type = <span class="s">&#x27;Revenue&#x27;</span> <span class="k">THEN</span> t.amount <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> revenue,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> a.account_type = <span class="s">&#x27;COGS&#x27;</span> <span class="k">THEN</span> -t.amount <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> cogs,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> a.account_type = <span class="s">&#x27;Expense&#x27;</span> <span class="k">THEN</span> -t.amount <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> opex,
+         <span class="f">SUM</span>(t.amount) <span class="k">AS</span> operating_profit
+  <span class="k">FROM</span> gl_transactions <span class="k">AS</span> t
+  <span class="k">JOIN</span> gl_accounts <span class="k">AS</span> a <span class="k">ON</span> a.account_id = t.account_id
+  <span class="k">WHERE</span> t.txn_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> t.txn_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> month
+)
+<span class="k">SELECT</span> month,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (revenue - cogs) / revenue, <span class="m">1</span>) <span class="k">AS</span> gross_margin_pct,
+       <span class="f">ROUND</span>(opex, <span class="m">2</span>) <span class="k">AS</span> opex,
+       <span class="f">ROUND</span>(operating_profit, <span class="m">2</span>) <span class="k">AS</span> operating_profit
+<span class="k">FROM</span> m
+<span class="k">ORDER</span> <span class="k">BY</span> month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>November is the only profitable month (+1.01M) and October is close to break-even, because festive-season revenue
+(18.75M and 21.55M) is far above the 10.4M to 12.4M of a normal month while opex rises much less. Monthly gross margin
+swings from 32.5% (May) to 45.0% (February) because cost of goods is not always posted in the same month as the
+sale; read margin over the year, not month by month.</p></details><template class="sol-src">WITH m AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, t.txn_date) AS month,
+         SUM(CASE WHEN a.account_type = &#x27;Revenue&#x27; THEN t.amount ELSE 0 END) AS revenue,
+         SUM(CASE WHEN a.account_type = &#x27;COGS&#x27; THEN -t.amount ELSE 0 END) AS cogs,
+         SUM(CASE WHEN a.account_type = &#x27;Expense&#x27; THEN -t.amount ELSE 0 END) AS opex,
+         SUM(t.amount) AS operating_profit
+  FROM gl_transactions AS t
+  JOIN gl_accounts AS a ON a.account_id = t.account_id
+  WHERE t.txn_date &gt;= &#x27;2025-01-01&#x27;
+    AND t.txn_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY month
+)
+SELECT month,
+       ROUND(revenue, 2) AS revenue,
+       ROUND(100.0 * (revenue - cogs) / revenue, 1) AS gross_margin_pct,
+       ROUND(opex, 2) AS opex,
+       ROUND(operating_profit, 2) AS operating_profit
+FROM m
+ORDER BY month;</template></section>
+<section class="ex" id="ex-4" data-ex="projects/05-finance-budget-variance#e4" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="4">
+<li>Cost growth by account, 2024 to 2025</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Compare each cost line's growth with revenue growth (+14.9%). For every COGS and Expense account, return
+<code>account_name</code>, <code>spend_2024</code> and <code>spend_2025</code> (positive amounts, rounded to 2 decimals) and <code>growth_pct</code> (rounded to
+1 decimal). Sort by <code>growth_pct</code> descending, then <code>account_name</code>.</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: 4. Cost growth by account, 2024 to 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use conditional aggregation on the year: <code>SUM(CASE WHEN t.txn_date &lt; '2025-01-01' THEN -t.amount END)</code>. Exclude
+revenue accounts with <code>WHERE a.account_type &lt;&gt; 'Revenue'</code> and group by account.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> spend <span class="k">AS</span> (
+  <span class="k">SELECT</span> a.account_name,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> t.txn_date &lt;  <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">THEN</span> -t.amount <span class="k">END</span>) <span class="k">AS</span> spend_2024,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> t.txn_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">THEN</span> -t.amount <span class="k">END</span>) <span class="k">AS</span> spend_2025
+  <span class="k">FROM</span> gl_transactions <span class="k">AS</span> t
+  <span class="k">JOIN</span> gl_accounts <span class="k">AS</span> a <span class="k">ON</span> a.account_id = t.account_id
+  <span class="k">WHERE</span> a.account_type &lt;&gt; <span class="s">&#x27;Revenue&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> a.account_id, a.account_name
+)
+<span class="k">SELECT</span> account_name,
+       <span class="f">ROUND</span>(spend_2024, <span class="m">2</span>) <span class="k">AS</span> spend_2024,
+       <span class="f">ROUND</span>(spend_2025, <span class="m">2</span>) <span class="k">AS</span> spend_2025,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (spend_2025 - spend_2024) / spend_2024, <span class="m">1</span>) <span class="k">AS</span> growth_pct
+<span class="k">FROM</span> spend
+<span class="k">ORDER</span> <span class="k">BY</span> growth_pct <span class="k">DESC</span>, account_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Marketing grew fastest (+19.8%, to 14.81M), ahead of revenue. COGS grew only +10.4%, which is where the margin
+improvement in task 2 came from. Only Salaries (+12.8%) and Utilities (+6.5%) grew noticeably slower than revenue.</p></details><template class="sol-src">WITH spend AS (
+  SELECT a.account_name,
+         SUM(CASE WHEN t.txn_date &lt;  &#x27;2025-01-01&#x27; THEN -t.amount END) AS spend_2024,
+         SUM(CASE WHEN t.txn_date &gt;= &#x27;2025-01-01&#x27; THEN -t.amount END) AS spend_2025
+  FROM gl_transactions AS t
+  JOIN gl_accounts AS a ON a.account_id = t.account_id
+  WHERE a.account_type &lt;&gt; &#x27;Revenue&#x27;
+  GROUP BY a.account_id, a.account_name
+)
+SELECT account_name,
+       ROUND(spend_2024, 2) AS spend_2024,
+       ROUND(spend_2025, 2) AS spend_2025,
+       ROUND(100.0 * (spend_2025 - spend_2024) / spend_2024, 1) AS growth_pct
+FROM spend
+ORDER BY growth_pct DESC, account_name;</template></section>
+<section class="ex" id="ex-5" data-ex="projects/05-finance-budget-variance#e5" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="5">
+<li>Full-year 2025 actual against budget by account</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per account for 2025 with <code>account_id</code>, <code>account_name</code>, <code>account_type</code>, <code>budget</code> and <code>actual</code> (both
+positive amounts, rounded to 2 decimals), <code>variance</code> (actual minus budget, rounded to 2 decimals), <code>variance_pct</code>
+(variance / budget * 100, rounded to 1 decimal) and <code>status</code> (<code>'Favorable'</code> or <code>'Unfavorable'</code> as defined in the
+brief). Sort by <code>account_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: 5. Full-year 2025 actual against budget by account</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Build two CTEs, one for 2025 actuals per account and one for 2025 budget per account (<code>budget_month &gt;= '2025-01' AND
+budget_month &lt;= '2025-12'</code>), and join them on <code>account_id</code>. For status, revenue is favorable when actual &gt;= budget
+and costs are favorable when actual &lt;= budget.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> actual <span class="k">AS</span> (
+  <span class="k">SELECT</span> t.account_id,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> a.account_type = <span class="s">&#x27;Revenue&#x27;</span> <span class="k">THEN</span> t.amount <span class="k">ELSE</span> -t.amount <span class="k">END</span>) <span class="k">AS</span> actual
+  <span class="k">FROM</span> gl_transactions <span class="k">AS</span> t
+  <span class="k">JOIN</span> gl_accounts <span class="k">AS</span> a <span class="k">ON</span> a.account_id = t.account_id
+  <span class="k">WHERE</span> t.txn_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> t.txn_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> t.account_id
+),
+budget <span class="k">AS</span> (
+  <span class="k">SELECT</span> account_id, <span class="f">SUM</span>(budget_amount) <span class="k">AS</span> budget
+  <span class="k">FROM</span> budgets
+  <span class="k">WHERE</span> budget_month &gt;= <span class="s">&#x27;2025-01&#x27;</span>
+    <span class="k">AND</span> budget_month &lt;= <span class="s">&#x27;2025-12&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> account_id
+)
+<span class="k">SELECT</span> a.account_id,
+       a.account_name,
+       a.account_type,
+       <span class="f">ROUND</span>(b.budget, <span class="m">2</span>) <span class="k">AS</span> budget,
+       <span class="f">ROUND</span>(x.actual, <span class="m">2</span>) <span class="k">AS</span> actual,
+       <span class="f">ROUND</span>(x.actual - b.budget, <span class="m">2</span>) <span class="k">AS</span> variance,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (x.actual - b.budget) / b.budget, <span class="m">1</span>) <span class="k">AS</span> variance_pct,
+       <span class="k">CASE</span>
+         <span class="k">WHEN</span> a.account_type = <span class="s">&#x27;Revenue&#x27;</span> <span class="k">AND</span> x.actual &gt;= b.budget <span class="k">THEN</span> <span class="s">&#x27;Favorable&#x27;</span>
+         <span class="k">WHEN</span> a.account_type &lt;&gt; <span class="s">&#x27;Revenue&#x27;</span> <span class="k">AND</span> x.actual &lt;= b.budget <span class="k">THEN</span> <span class="s">&#x27;Favorable&#x27;</span>
+         <span class="k">ELSE</span> <span class="s">&#x27;Unfavorable&#x27;</span>
+       <span class="k">END</span> <span class="k">AS</span> status
+<span class="k">FROM</span> gl_accounts <span class="k">AS</span> a
+<span class="k">JOIN</span> budget <span class="k">AS</span> b <span class="k">ON</span> b.account_id = a.account_id
+<span class="k">JOIN</span> actual <span class="k">AS</span> x <span class="k">ON</span> x.account_id = a.account_id
+<span class="k">ORDER</span> <span class="k">BY</span> a.account_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Each side is aggregated to one row per account before the join, so nothing is double counted. Product Revenue beat
+budget by 1.01M (+0.7%) and COGS came in 0.95M under budget (-1.0%). The largest unfavorable line is Marketing,
+0.65M (+4.6%) over budget. A single "variance" column means opposite things for revenue and costs, which is why the
+status column matters in a report for non-finance readers.</p></details><template class="sol-src">WITH actual AS (
+  SELECT t.account_id,
+         SUM(CASE WHEN a.account_type = &#x27;Revenue&#x27; THEN t.amount ELSE -t.amount END) AS actual
+  FROM gl_transactions AS t
+  JOIN gl_accounts AS a ON a.account_id = t.account_id
+  WHERE t.txn_date &gt;= &#x27;2025-01-01&#x27;
+    AND t.txn_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY t.account_id
+),
+budget AS (
+  SELECT account_id, SUM(budget_amount) AS budget
+  FROM budgets
+  WHERE budget_month &gt;= &#x27;2025-01&#x27;
+    AND budget_month &lt;= &#x27;2025-12&#x27;
+  GROUP BY account_id
+)
+SELECT a.account_id,
+       a.account_name,
+       a.account_type,
+       ROUND(b.budget, 2) AS budget,
+       ROUND(x.actual, 2) AS actual,
+       ROUND(x.actual - b.budget, 2) AS variance,
+       ROUND(100.0 * (x.actual - b.budget) / b.budget, 1) AS variance_pct,
+       CASE
+         WHEN a.account_type = &#x27;Revenue&#x27; AND x.actual &gt;= b.budget THEN &#x27;Favorable&#x27;
+         WHEN a.account_type &lt;&gt; &#x27;Revenue&#x27; AND x.actual &lt;= b.budget THEN &#x27;Favorable&#x27;
+         ELSE &#x27;Unfavorable&#x27;
+       END AS status
+FROM gl_accounts AS a
+JOIN budget AS b ON b.account_id = a.account_id
+JOIN actual AS x ON x.account_id = a.account_id
+ORDER BY a.account_id;</template></section>
+<section class="ex" id="ex-6" data-ex="projects/05-finance-budget-variance#e6" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="6">
+<li>Flag account-months more than 10% over budget</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Finance's rule is to explain any cost line that overruns its budget by more than 10% in a month. For 2025, return
+one row per month and COGS or Expense account where actual spend is more than 10% above budget: <code>month</code>
+(<code>'YYYY-MM'</code>), <code>account_name</code>, <code>budget</code> and <code>actual</code> (positive, rounded to 2 decimals) and <code>over_pct</code> ((actual -
+budget) / budget * 100, rounded to 1 decimal). Aggregate across cost centers. Sort by <code>month</code>, then <code>account_name</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: 6. Flag account-months more than 10% over budget</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Aggregate actuals to month and account, aggregate budgets to month and account, LEFT JOIN actuals onto the budget,
+then keep rows where <code>account_type &lt;&gt; 'Revenue'</code> and <code>actual &gt; 1.1 * budget</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> actual <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, t.txn_date) <span class="k">AS</span> month,
+         t.account_id,
+         -<span class="f">SUM</span>(t.amount) <span class="k">AS</span> actual
+  <span class="k">FROM</span> gl_transactions <span class="k">AS</span> t
+  <span class="k">WHERE</span> t.txn_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> t.txn_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> month, t.account_id
+),
+budget <span class="k">AS</span> (
+  <span class="k">SELECT</span> budget_month <span class="k">AS</span> month, account_id, <span class="f">SUM</span>(budget_amount) <span class="k">AS</span> budget
+  <span class="k">FROM</span> budgets
+  <span class="k">WHERE</span> budget_month &gt;= <span class="s">&#x27;2025-01&#x27;</span>
+    <span class="k">AND</span> budget_month &lt;= <span class="s">&#x27;2025-12&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> budget_month, account_id
+)
+<span class="k">SELECT</span> b.month,
+       a.account_name,
+       <span class="f">ROUND</span>(b.budget, <span class="m">2</span>) <span class="k">AS</span> budget,
+       <span class="f">ROUND</span>(<span class="f">COALESCE</span>(x.actual, <span class="m">0</span>), <span class="m">2</span>) <span class="k">AS</span> actual,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (<span class="f">COALESCE</span>(x.actual, <span class="m">0</span>) - b.budget) / b.budget, <span class="m">1</span>) <span class="k">AS</span> over_pct
+<span class="k">FROM</span> budget <span class="k">AS</span> b
+<span class="k">JOIN</span> gl_accounts <span class="k">AS</span> a <span class="k">ON</span> a.account_id = b.account_id
+<span class="k">LEFT</span> <span class="k">JOIN</span> actual <span class="k">AS</span> x <span class="k">ON</span> x.month = b.month <span class="k">AND</span> x.account_id = b.account_id
+<span class="k">WHERE</span> a.account_type &lt;&gt; <span class="s">&#x27;Revenue&#x27;</span>
+  <span class="k">AND</span> <span class="f">COALESCE</span>(x.actual, <span class="m">0</span>) &gt; <span class="m">1.1</span> * b.budget
+<span class="k">ORDER</span> <span class="k">BY</span> b.month, a.account_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>-SUM(t.amount)</code> is safe here only because the final filter keeps cost accounts, whose postings are negative. Four
+of the 96 cost account-months break the rule: Software &amp; Cloud in March (+11.2%), Salaries in August (+10.9%), and
+Marketing in October (+33.4%) and November (+29.0%). The two marketing months are far larger than the others and are
+the real story.</p></details><template class="sol-src">WITH actual AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, t.txn_date) AS month,
+         t.account_id,
+         -SUM(t.amount) AS actual
+  FROM gl_transactions AS t
+  WHERE t.txn_date &gt;= &#x27;2025-01-01&#x27;
+    AND t.txn_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY month, t.account_id
+),
+budget AS (
+  SELECT budget_month AS month, account_id, SUM(budget_amount) AS budget
+  FROM budgets
+  WHERE budget_month &gt;= &#x27;2025-01&#x27;
+    AND budget_month &lt;= &#x27;2025-12&#x27;
+  GROUP BY budget_month, account_id
+)
+SELECT b.month,
+       a.account_name,
+       ROUND(b.budget, 2) AS budget,
+       ROUND(COALESCE(x.actual, 0), 2) AS actual,
+       ROUND(100.0 * (COALESCE(x.actual, 0) - b.budget) / b.budget, 1) AS over_pct
+FROM budget AS b
+JOIN gl_accounts AS a ON a.account_id = b.account_id
+LEFT JOIN actual AS x ON x.month = b.month AND x.account_id = b.account_id
+WHERE a.account_type &lt;&gt; &#x27;Revenue&#x27;
+  AND COALESCE(x.actual, 0) &gt; 1.1 * b.budget
+ORDER BY b.month, a.account_name;</template></section>
+<section class="ex" id="ex-7" data-ex="projects/05-finance-budget-variance#e7" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="7">
+<li>Drill into festive-season marketing by cost center</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Explain the marketing overrun. For account 6200 (Marketing) in October and November 2025 combined, return one row per
+<code>cost_center</code> with <code>budget</code> and <code>actual</code> (positive, rounded to 2 decimals), <code>variance</code> (actual minus budget, rounded
+to 2 decimals) and <code>over_pct</code> (rounded to 1 decimal). Sort by <code>variance</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: 7. Drill into festive-season marketing by cost center</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Filter postings with <code>t.txn_date &gt;= '2025-10-01' AND t.txn_date &lt; '2025-12-01'</code> and budgets with
+<code>budget_month IN ('2025-10', '2025-11')</code>. Aggregate each side by cost center, then join on <code>cost_center</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> actual <span class="k">AS</span> (
+  <span class="k">SELECT</span> cost_center, -<span class="f">SUM</span>(amount) <span class="k">AS</span> actual
+  <span class="k">FROM</span> gl_transactions
+  <span class="k">WHERE</span> account_id = <span class="m">6200</span>
+    <span class="k">AND</span> txn_date &gt;= <span class="s">&#x27;2025-10-01&#x27;</span>
+    <span class="k">AND</span> txn_date &lt;  <span class="s">&#x27;2025-12-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> cost_center
+),
+budget <span class="k">AS</span> (
+  <span class="k">SELECT</span> cost_center, <span class="f">SUM</span>(budget_amount) <span class="k">AS</span> budget
+  <span class="k">FROM</span> budgets
+  <span class="k">WHERE</span> account_id = <span class="m">6200</span>
+    <span class="k">AND</span> budget_month <span class="k">IN</span> (<span class="s">&#x27;2025-10&#x27;</span>, <span class="s">&#x27;2025-11&#x27;</span>)
+  <span class="k">GROUP</span> <span class="k">BY</span> cost_center
+)
+<span class="k">SELECT</span> b.cost_center,
+       <span class="f">ROUND</span>(b.budget, <span class="m">2</span>) <span class="k">AS</span> budget,
+       <span class="f">ROUND</span>(x.actual, <span class="m">2</span>) <span class="k">AS</span> actual,
+       <span class="f">ROUND</span>(x.actual - b.budget, <span class="m">2</span>) <span class="k">AS</span> variance,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (x.actual - b.budget) / b.budget, <span class="m">1</span>) <span class="k">AS</span> over_pct
+<span class="k">FROM</span> budget <span class="k">AS</span> b
+<span class="k">JOIN</span> actual <span class="k">AS</span> x <span class="k">ON</span> x.cost_center = b.cost_center
+<span class="k">ORDER</span> <span class="k">BY</span> variance <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Over the two months marketing spent 4.49M against a 3.43M budget (+31.1%). Online overspent most in money (+453.6K)
+and every cost center was at least 23.9% over budget, so this was a company-wide decision to push the festive campaign, not
+one team losing control. Note the timing: the festive revenue it supported arrived in the same two months.</p></details><template class="sol-src">WITH actual AS (
+  SELECT cost_center, -SUM(amount) AS actual
+  FROM gl_transactions
+  WHERE account_id = 6200
+    AND txn_date &gt;= &#x27;2025-10-01&#x27;
+    AND txn_date &lt;  &#x27;2025-12-01&#x27;
+  GROUP BY cost_center
+),
+budget AS (
+  SELECT cost_center, SUM(budget_amount) AS budget
+  FROM budgets
+  WHERE account_id = 6200
+    AND budget_month IN (&#x27;2025-10&#x27;, &#x27;2025-11&#x27;)
+  GROUP BY cost_center
+)
+SELECT b.cost_center,
+       ROUND(b.budget, 2) AS budget,
+       ROUND(x.actual, 2) AS actual,
+       ROUND(x.actual - b.budget, 2) AS variance,
+       ROUND(100.0 * (x.actual - b.budget) / b.budget, 1) AS over_pct
+FROM budget AS b
+JOIN actual AS x ON x.cost_center = b.cost_center
+ORDER BY variance DESC;</template></section>
+<section class="ex" id="ex-8" data-ex="projects/05-finance-budget-variance#e8" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="8">
+<li>Operating expenses by cost center, 2025</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per <code>cost_center</code> for 2025 Expense accounts only (exclude COGS) with <code>budget</code> and <code>actual</code> (positive,
+rounded to 2 decimals), <code>variance</code> (actual minus budget, rounded to 2 decimals) and <code>variance_pct</code> (rounded to 1
+decimal). Sort by <code>variance</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: 8. Operating expenses by cost center, 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Same two-CTE pattern as task 5, but group by <code>cost_center</code> and keep only <code>account_type = 'Expense'</code> on both sides
+(the budget side needs a join to <code>gl_accounts</code> too).</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> actual <span class="k">AS</span> (
+  <span class="k">SELECT</span> t.cost_center, -<span class="f">SUM</span>(t.amount) <span class="k">AS</span> actual
+  <span class="k">FROM</span> gl_transactions <span class="k">AS</span> t
+  <span class="k">JOIN</span> gl_accounts <span class="k">AS</span> a <span class="k">ON</span> a.account_id = t.account_id
+  <span class="k">WHERE</span> a.account_type = <span class="s">&#x27;Expense&#x27;</span>
+    <span class="k">AND</span> t.txn_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> t.txn_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> t.cost_center
+),
+budget <span class="k">AS</span> (
+  <span class="k">SELECT</span> b.cost_center, <span class="f">SUM</span>(b.budget_amount) <span class="k">AS</span> budget
+  <span class="k">FROM</span> budgets <span class="k">AS</span> b
+  <span class="k">JOIN</span> gl_accounts <span class="k">AS</span> a <span class="k">ON</span> a.account_id = b.account_id
+  <span class="k">WHERE</span> a.account_type = <span class="s">&#x27;Expense&#x27;</span>
+    <span class="k">AND</span> b.budget_month &gt;= <span class="s">&#x27;2025-01&#x27;</span>
+    <span class="k">AND</span> b.budget_month &lt;= <span class="s">&#x27;2025-12&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> b.cost_center
+)
+<span class="k">SELECT</span> b.cost_center,
+       <span class="f">ROUND</span>(b.budget, <span class="m">2</span>) <span class="k">AS</span> budget,
+       <span class="f">ROUND</span>(x.actual, <span class="m">2</span>) <span class="k">AS</span> actual,
+       <span class="f">ROUND</span>(x.actual - b.budget, <span class="m">2</span>) <span class="k">AS</span> variance,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (x.actual - b.budget) / b.budget, <span class="m">1</span>) <span class="k">AS</span> variance_pct
+<span class="k">FROM</span> budget <span class="k">AS</span> b
+<span class="k">JOIN</span> actual <span class="k">AS</span> x <span class="k">ON</span> x.cost_center = b.cost_center
+<span class="k">ORDER</span> <span class="k">BY</span> variance <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Online is the only cost center over its opex budget (+958.8K, +2.9%); HQ, Retail and Warehouse all came in under.
+That fits task 7: Online carried the largest share of the festive marketing push.</p></details><template class="sol-src">WITH actual AS (
+  SELECT t.cost_center, -SUM(t.amount) AS actual
+  FROM gl_transactions AS t
+  JOIN gl_accounts AS a ON a.account_id = t.account_id
+  WHERE a.account_type = &#x27;Expense&#x27;
+    AND t.txn_date &gt;= &#x27;2025-01-01&#x27;
+    AND t.txn_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY t.cost_center
+),
+budget AS (
+  SELECT b.cost_center, SUM(b.budget_amount) AS budget
+  FROM budgets AS b
+  JOIN gl_accounts AS a ON a.account_id = b.account_id
+  WHERE a.account_type = &#x27;Expense&#x27;
+    AND b.budget_month &gt;= &#x27;2025-01&#x27;
+    AND b.budget_month &lt;= &#x27;2025-12&#x27;
+  GROUP BY b.cost_center
+)
+SELECT b.cost_center,
+       ROUND(b.budget, 2) AS budget,
+       ROUND(x.actual, 2) AS actual,
+       ROUND(x.actual - b.budget, 2) AS variance,
+       ROUND(100.0 * (x.actual - b.budget) / b.budget, 1) AS variance_pct
+FROM budget AS b
+JOIN actual AS x ON x.cost_center = b.cost_center
+ORDER BY variance DESC;</template></section>
+<section class="ex" id="ex-9" data-ex="projects/05-finance-budget-variance#e9" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="9">
+<li>Cumulative year-to-date operating profit against budget</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>The CFO wants to see when in 2025 the company got ahead of or behind budget. Return one row per month of 2025 with
+<code>month</code>, <code>actual_op</code> and <code>budget_op</code> (that month's operating profit, actual and budgeted), <code>ytd_actual</code> and
+<code>ytd_budget</code> (running totals from January), and <code>ytd_variance</code> (ytd_actual minus ytd_budget), all rounded to 2
+decimals. Budgeted operating profit is revenue budget minus all cost budgets. Sort by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: 9. Cumulative year-to-date operating profit against budget</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Monthly actual operating profit is <code>SUM(amount)</code>. Monthly budget operating profit is
+<code>SUM(CASE WHEN account_type = 'Revenue' THEN budget_amount ELSE -budget_amount END)</code>. Join the two monthly CTEs on
+month, then use <code>SUM(...) OVER (ORDER BY month)</code> for the running totals.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> actual <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, txn_date) <span class="k">AS</span> month, <span class="f">SUM</span>(amount) <span class="k">AS</span> op
+  <span class="k">FROM</span> gl_transactions
+  <span class="k">WHERE</span> txn_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> txn_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> month
+),
+budget <span class="k">AS</span> (
+  <span class="k">SELECT</span> b.budget_month <span class="k">AS</span> month,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> a.account_type = <span class="s">&#x27;Revenue&#x27;</span> <span class="k">THEN</span> b.budget_amount <span class="k">ELSE</span> -b.budget_amount <span class="k">END</span>) <span class="k">AS</span> op
+  <span class="k">FROM</span> budgets <span class="k">AS</span> b
+  <span class="k">JOIN</span> gl_accounts <span class="k">AS</span> a <span class="k">ON</span> a.account_id = b.account_id
+  <span class="k">WHERE</span> b.budget_month &gt;= <span class="s">&#x27;2025-01&#x27;</span>
+    <span class="k">AND</span> b.budget_month &lt;= <span class="s">&#x27;2025-12&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> b.budget_month
+)
+<span class="k">SELECT</span> b.month,
+       <span class="f">ROUND</span>(x.op, <span class="m">2</span>) <span class="k">AS</span> actual_op,
+       <span class="f">ROUND</span>(b.op, <span class="m">2</span>) <span class="k">AS</span> budget_op,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(x.op) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> b.month), <span class="m">2</span>) <span class="k">AS</span> ytd_actual,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(b.op) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> b.month), <span class="m">2</span>) <span class="k">AS</span> ytd_budget,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(x.op - b.op) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> b.month), <span class="m">2</span>) <span class="k">AS</span> ytd_variance
+<span class="k">FROM</span> budget <span class="k">AS</span> b
+<span class="k">JOIN</span> actual <span class="k">AS</span> x <span class="k">ON</span> x.month = b.month
+<span class="k">ORDER</span> <span class="k">BY</span> b.month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>With only ORDER BY in the window, the frame runs from the first row to the current row, which is exactly a running
+total (months are unique, so ties are not an issue). The company was 2.13M ahead of budget after February, gave
+almost all of it back by September (85.0K behind, the only month behind), then recovered to 1.42M ahead after a
+profitable November and ended the year 1.36M ahead.</p></details><template class="sol-src">WITH actual AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, txn_date) AS month, SUM(amount) AS op
+  FROM gl_transactions
+  WHERE txn_date &gt;= &#x27;2025-01-01&#x27;
+    AND txn_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY month
+),
+budget AS (
+  SELECT b.budget_month AS month,
+         SUM(CASE WHEN a.account_type = &#x27;Revenue&#x27; THEN b.budget_amount ELSE -b.budget_amount END) AS op
+  FROM budgets AS b
+  JOIN gl_accounts AS a ON a.account_id = b.account_id
+  WHERE b.budget_month &gt;= &#x27;2025-01&#x27;
+    AND b.budget_month &lt;= &#x27;2025-12&#x27;
+  GROUP BY b.budget_month
+)
+SELECT b.month,
+       ROUND(x.op, 2) AS actual_op,
+       ROUND(b.op, 2) AS budget_op,
+       ROUND(SUM(x.op) OVER (ORDER BY b.month), 2) AS ytd_actual,
+       ROUND(SUM(b.op) OVER (ORDER BY b.month), 2) AS ytd_budget,
+       ROUND(SUM(x.op - b.op) OVER (ORDER BY b.month), 2) AS ytd_variance
+FROM budget AS b
+JOIN actual AS x ON x.month = b.month
+ORDER BY b.month;</template></section>
+<section class="ex" id="ex-10" data-ex="projects/05-finance-budget-variance#e10" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="10">
+<li>Budget-to-actual bridge</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Close the commentary with a bridge from budgeted to actual 2025 operating profit. Return one row per <code>account_type</code>
+with <code>budget_impact</code> (budgeted contribution to operating profit: positive for revenue, negative for costs),
+<code>actual_impact</code> (actual contribution, which is <code>SUM(amount)</code>) and <code>profit_effect</code> (actual_impact minus
+budget_impact, so a positive number helped profit), all rounded to 2 decimals. Sort by <code>account_type</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: 10. Budget-to-actual bridge</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Give budget amounts the ledger's sign with <code>CASE WHEN account_type = 'Revenue' THEN budget_amount ELSE
+-budget_amount END</code>. Aggregate budget and actual to <code>account_type</code> separately, then join.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> budget <span class="k">AS</span> (
+  <span class="k">SELECT</span> a.account_type,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> a.account_type = <span class="s">&#x27;Revenue&#x27;</span> <span class="k">THEN</span> b.budget_amount <span class="k">ELSE</span> -b.budget_amount <span class="k">END</span>) <span class="k">AS</span> budget_impact
+  <span class="k">FROM</span> budgets <span class="k">AS</span> b
+  <span class="k">JOIN</span> gl_accounts <span class="k">AS</span> a <span class="k">ON</span> a.account_id = b.account_id
+  <span class="k">WHERE</span> b.budget_month &gt;= <span class="s">&#x27;2025-01&#x27;</span>
+    <span class="k">AND</span> b.budget_month &lt;= <span class="s">&#x27;2025-12&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> a.account_type
+),
+actual <span class="k">AS</span> (
+  <span class="k">SELECT</span> a.account_type, <span class="f">SUM</span>(t.amount) <span class="k">AS</span> actual_impact
+  <span class="k">FROM</span> gl_transactions <span class="k">AS</span> t
+  <span class="k">JOIN</span> gl_accounts <span class="k">AS</span> a <span class="k">ON</span> a.account_id = t.account_id
+  <span class="k">WHERE</span> t.txn_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> t.txn_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> a.account_type
+)
+<span class="k">SELECT</span> b.account_type,
+       <span class="f">ROUND</span>(b.budget_impact, <span class="m">2</span>) <span class="k">AS</span> budget_impact,
+       <span class="f">ROUND</span>(x.actual_impact, <span class="m">2</span>) <span class="k">AS</span> actual_impact,
+       <span class="f">ROUND</span>(x.actual_impact - b.budget_impact, <span class="m">2</span>) <span class="k">AS</span> profit_effect
+<span class="k">FROM</span> budget <span class="k">AS</span> b
+<span class="k">JOIN</span> actual <span class="k">AS</span> x <span class="k">ON</span> x.account_type = b.account_type
+<span class="k">ORDER</span> <span class="k">BY</span> b.account_type;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Putting budget in the ledger's sign makes every effect read the same way: positive helps profit. Revenue added
+838.7K and COGS savings added 945.7K, while opex overspend took away 427.8K. The three effects sum to +1,356,511.42,
+exactly the gap between the actual loss (19.61M) and the budgeted loss (20.97M). A bridge that does not sum to the
+headline gap means a filter or sign is wrong somewhere.</p></details><template class="sol-src">WITH budget AS (
+  SELECT a.account_type,
+         SUM(CASE WHEN a.account_type = &#x27;Revenue&#x27; THEN b.budget_amount ELSE -b.budget_amount END) AS budget_impact
+  FROM budgets AS b
+  JOIN gl_accounts AS a ON a.account_id = b.account_id
+  WHERE b.budget_month &gt;= &#x27;2025-01&#x27;
+    AND b.budget_month &lt;= &#x27;2025-12&#x27;
+  GROUP BY a.account_type
+),
+actual AS (
+  SELECT a.account_type, SUM(t.amount) AS actual_impact
+  FROM gl_transactions AS t
+  JOIN gl_accounts AS a ON a.account_id = t.account_id
+  WHERE t.txn_date &gt;= &#x27;2025-01-01&#x27;
+    AND t.txn_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY a.account_type
+)
+SELECT b.account_type,
+       ROUND(b.budget_impact, 2) AS budget_impact,
+       ROUND(x.actual_impact, 2) AS actual_impact,
+       ROUND(x.actual_impact - b.budget_impact, 2) AS profit_effect
+FROM budget AS b
+JOIN actual AS x ON x.account_type = b.account_type
+ORDER BY b.account_type;</template></section>
+<h2 id="findings-to-write-up">Findings to write up</h2>
+<p>These are the numbers the queries above return. Write each finding as one sentence with its number, then say what
+Finance should do about it.</p>
+<ol>
+<li><strong>2025 beat budget by 1.36M, but it is still a loss.</strong> The operating loss was 19,609,888.58 against a budgeted
+   loss of 20,966,400.00, a favorable gap of 1,356,511.42. The 2024 loss was 20,680,808.37. Revenue grew 14.9% (to
+   157,411,865.39) while opex grew 14.5% (to 81,977,848.03), so costs are still growing almost as fast as sales.</li>
+<li><strong>Margin is the main reason for the beat.</strong> Gross margin rose from 37.2% in 2024 to 39.6% in 2025, because COGS
+   grew only 10.4%. Against budget, COGS was 945,694.06 under (-1.0%) and Product Revenue 1,013,206.21 over (+0.7%).
+   Membership Revenue missed by 174,540.82 (-2.5%).</li>
+<li><strong>Marketing is the one line to discuss with the CFO.</strong> Full-year marketing was 14,808,826.46 against
+   14,162,400.00 (+4.6%, 646,426.46 over), and it grew 19.8% on 2024, faster than any other line. The overrun sits
+   in two months: October and November spent 4,493,167.74 against 3,427,200.00 (+31.1%), with every cost center at
+   least 23.9% over and Online the largest in money. Outside those months marketing was about 419.5K under budget.</li>
+<li><strong>Only four cost account-months broke the 10% rule in 2025.</strong> Marketing in October (+33.4%) and November
+   (+29.0%), Software &amp; Cloud in March (+11.2%) and Salaries in August (+10.9%). The last two are small and worth a
+   one-line explanation each from the budget owners.</li>
+<li><strong>Online is the only cost center over its opex budget.</strong> It spent 33,579,262.47 against 32,620,500.00 (+2.9%);
+   HQ (-2.1%), Retail (-0.5%) and Warehouse (-1.6%) were under.</li>
+<li><strong>The year-to-date gap moved a lot.</strong> Brightcart was 2,127,890.65 ahead of budget after February, slipped to
+   85,002.21 behind after September, and finished 1,356,511.42 ahead thanks to the festive quarter: November was the
+   only profitable month of the year (+1,006,443.11).</li>
+</ol>
+<p>Recommendations: budget the festive marketing push explicitly in 2026 instead of absorbing it as an overrun, and
+ask whether the 31% overspend paid back in October and November revenue (the order data in the other case studies
+can answer that); keep the margin gains by protecting the COGS terms that produced them; review Membership Revenue,
+the only revenue line below budget.</p>
+<h2 id="portfolio-readme-template">Portfolio README template</h2>
+<figure class="code"><figcaption><span class="lang">Text</span><button type="button" class="btn-copy" aria-label="Copy Text code">Copy</button></figcaption><pre tabindex="0"><code># Budget variance review for a retailer (SQL)
+
+## Business question
+Brightcart&#x27;s Financial Controller needed the 2025 year-end variance commentary:
+why the operating result beat budget, which lines overran, when in the year the
+gap opened, and what to change before the 2026 budget.
+
+## Data
+Brightcart sample finance data (SQLite): gl_accounts (10 accounts), gl_transactions
+(3,367 postings, 2024-2025, revenue positive and costs negative) and budgets
+(monthly budget per account and cost center).
+
+## Approach
+- Verified the ledger sign convention before summing amounts
+- Built annual and monthly P&amp;L with conditional aggregation
+- Aggregated actuals to the budget grain before joining, to avoid fan-out
+- Actual vs budget by account, month and cost center, with favorable/unfavorable status
+- Flagged account-months more than 10% over budget
+- Cumulative year-to-date variance with window functions
+- Reconciled a budget-to-actual bridge that sums to the headline gap
+
+## Key findings
+- Operating loss of 19.61M vs a budgeted 20.97M: 1.36M favorable
+- Gross margin rose from 37.2% to 39.6%; COGS 1.0% under budget
+- Marketing 4.6% over budget for the year, 31.1% over in October-November
+- Only four cost account-months broke the 10% overrun rule
+
+## Recommendations
+1. Budget the festive marketing campaign explicitly in 2026
+2. Measure whether the October-November marketing overspend paid back in revenue
+3. Review Membership Revenue, the only revenue line below budget
+
+## Files
+- queries.sql: all queries, one section per task
+- variance_commentary.md: the written commentary for the year-end pack</code></pre></figure></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../assets/js/app.js?v=1" defer></script><script src="../assets/js/sqlcheck.js?v=1" defer></script><script src="../assets/js/sqlrunner.js?v=1" defer></script><script src="../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

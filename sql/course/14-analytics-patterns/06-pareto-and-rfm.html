@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pareto (ABC) and RFM segmentation | SQL for Data Analysts</title>
+<meta name="description" content="Pareto (ABC) and RFM segmentation: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Inventory planners ask which products matter most (ABC analysis) and CRM teams ask which customers to reward or win back (RFM); both are standard deliverables built from a run">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/14-analytics-patterns/06-pareto-and-rfm.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pareto (ABC) and RFM segmentation | SQL for Data Analysts">
+<meta property="og:description" content="Pareto (ABC) and RFM segmentation: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Inventory planners ask which products matter most (ABC analysis) and CRM teams ask which customers to reward or win back (RFM); both are standard deliverables built from a run">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/14-analytics-patterns/06-pareto-and-rfm.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/14-analytics-patterns/index.html">14 Analytics patterns</a></li><li aria-current="page">Pareto (ABC) and RFM segmentation</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 14</span><span class="ln-title">Analytics patterns</span></summary><ol><li><a href="../../course/14-analytics-patterns/01-top-n-per-group.html" data-lesson="14-analytics-patterns/01-top-n-per-group"><span class="ls-n">1</span><span class="ls-t">Top N per group</span></a></li><li><a href="../../course/14-analytics-patterns/02-gaps-and-islands.html" data-lesson="14-analytics-patterns/02-gaps-and-islands"><span class="ls-n">2</span><span class="ls-t">Gaps and islands</span></a></li><li><a href="../../course/14-analytics-patterns/03-pivot-unpivot.html" data-lesson="14-analytics-patterns/03-pivot-unpivot"><span class="ls-n">3</span><span class="ls-t">Pivoting and unpivoting</span></a></li><li><a href="../../course/14-analytics-patterns/04-latest-record-dedup.html" data-lesson="14-analytics-patterns/04-latest-record-dedup"><span class="ls-n">4</span><span class="ls-t">Latest record per key</span></a></li><li><a href="../../course/14-analytics-patterns/05-share-and-growth.html" data-lesson="14-analytics-patterns/05-share-and-growth"><span class="ls-n">5</span><span class="ls-t">Market share, YoY and contribution</span></a></li><li><a href="../../course/14-analytics-patterns/06-pareto-and-rfm.html" aria-current="page" data-lesson="14-analytics-patterns/06-pareto-and-rfm"><span class="ls-n">6</span><span class="ls-t">Pareto (ABC) and RFM segmentation</span></a></li><li><a href="../../course/14-analytics-patterns/07-medians-and-percentiles.html" data-lesson="14-analytics-patterns/07-medians-and-percentiles"><span class="ls-n">7</span><span class="ls-t">Medians and percentiles without built-ins</span></a></li><li><a href="../../course/14-analytics-patterns/quiz.html" class="ls-quiz" data-quiz="14-analytics-patterns"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="14-analytics-patterns/06-pareto-and-rfm"><header class="lesson-head"><p class="kicker">Module 14 · Lesson 6 of 7 · 40 min</p><h1>Pareto (ABC) and RFM segmentation</h1><p class="job"><span class="job-label">On the job</span> Inventory planners ask which products matter most (ABC analysis) and CRM teams ask which customers to reward or win back (RFM); both are standard deliverables built from a running total or NTILE.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Build a Pareto table with a cumulative share of revenue using a running SUM with an explicit ROWS frame</li><li>Classify products into A, B and C classes at 80% and 95% of cumulative revenue</li><li>Score customers on recency, frequency and monetary value with NTILE(5) and label segments with CASE</li><li>Explain the tie and threshold choices behind both methods</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Two requests land in the same week. The supply chain lead asks: "Which products deserve the tightest stock control?"
+The CRM manager asks: "Who are our best customers, and who are we about to lose?" Both are segmentation questions, and
+both have a standard answer that the business already knows by name: <strong>ABC analysis</strong>, based on the Pareto principle,
+and <strong>RFM</strong> scoring. You will build each from window functions you already know.</p>
+<h2 id="the-pareto-table-cumulative-share-of-revenue">The Pareto table: cumulative share of revenue</h2>
+<p>The Pareto principle says a small share of items usually produces most of the value ("80/20"). To test it, sort
+products from highest to lowest revenue and add a running share: how much of total revenue the products up to this
+one bring in.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">2025 revenue by product with its cumulative share</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: 2025 revenue by product with its cumulative share</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> product_rev <span class="k">AS</span> (
+  <span class="k">SELECT</span> p.product_id, p.product_name,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> order_items oi
+  <span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> p.product_id, p.product_name
+)
+<span class="k">SELECT</span> product_name,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * revenue / <span class="f">SUM</span>(revenue) <span class="k">OVER</span> (), <span class="m">1</span>) <span class="k">AS</span> share_pct,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>, product_id
+                                        <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>)
+             / <span class="f">SUM</span>(revenue) <span class="k">OVER</span> (), <span class="m">1</span>) <span class="k">AS</span> cumulative_pct
+<span class="k">FROM</span> product_rev
+<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>, product_id
+<span class="k">LIMIT</span> <span class="m">15</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH product_rev AS (
+  SELECT p.product_id, p.product_name,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM order_items oi
+  JOIN orders o   ON o.order_id = oi.order_id
+  JOIN products p ON p.product_id = oi.product_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY p.product_id, p.product_name
+)
+SELECT product_name,
+       ROUND(revenue, 2) AS revenue,
+       ROUND(100.0 * revenue / SUM(revenue) OVER (), 1) AS share_pct,
+       ROUND(100.0 * SUM(revenue) OVER (ORDER BY revenue DESC, product_id
+                                        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+             / SUM(revenue) OVER (), 1) AS cumulative_pct
+FROM product_rev
+ORDER BY revenue DESC, product_id
+LIMIT 15;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The first product alone is 16.8% of revenue, and the cumulative share passes 80% at the 13th product of 46. That curve
+is the Pareto chart: bars for each product's revenue, a line for the cumulative percentage.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Running total with the default frame</span></p><p>With <code>ORDER BY</code> and no frame, the window defaults to <code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>, which
+treats rows with the same value as one step: two products with equal revenue get the <strong>same</strong> cumulative share,
+already including each other. With a unique tie-breaker and <code>ROWS</code>, each product adds exactly its own revenue. Write
+both: <code>ORDER BY revenue DESC, product_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>.</p></aside>
+<h2 id="abc-classes-at-80-and-95">ABC classes at 80% and 95%</h2>
+<p>The usual rule: <strong>A</strong> items make up the first 80% of revenue, <strong>B</strong> items the next 15% (up to 95%), and <strong>C</strong> items
+the last 5%. One detail needs a decision: the product that crosses 80%. A common convention, used here, looks at the
+cumulative share <strong>before</strong> the product: if less than 80% was covered before it, it is still an A item. That way the
+A class always reaches at least 80%.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">ABC class for every product</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: ABC class for every product</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> product_rev <span class="k">AS</span> (
+  <span class="k">SELECT</span> p.product_id, p.product_name,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> order_items oi
+  <span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> p.product_id, p.product_name
+),
+running <span class="k">AS</span> (
+  <span class="k">SELECT</span> product_id, product_name, revenue,
+         <span class="f">SUM</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>, product_id
+                            <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>) <span class="k">AS</span> running_rev,
+         <span class="f">SUM</span>(revenue) <span class="k">OVER</span> () <span class="k">AS</span> total_rev
+  <span class="k">FROM</span> product_rev
+),
+classified <span class="k">AS</span> (
+  <span class="k">SELECT</span> product_id, product_name, revenue,
+         (running_rev - revenue) / total_rev <span class="k">AS</span> share_before,
+         <span class="k">CASE</span> <span class="k">WHEN</span> (running_rev - revenue) / total_rev &lt; <span class="m">0.80</span> <span class="k">THEN</span> <span class="s">&#x27;A&#x27;</span>
+              <span class="k">WHEN</span> (running_rev - revenue) / total_rev &lt; <span class="m">0.95</span> <span class="k">THEN</span> <span class="s">&#x27;B&#x27;</span>
+              <span class="k">ELSE</span> <span class="s">&#x27;C&#x27;</span> <span class="k">END</span> <span class="k">AS</span> abc_class
+  <span class="k">FROM</span> running
+)
+<span class="k">SELECT</span> abc_class,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> products,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(revenue) / (<span class="k">SELECT</span> <span class="f">SUM</span>(revenue) <span class="k">FROM</span> product_rev), <span class="m">1</span>) <span class="k">AS</span> revenue_pct
+<span class="k">FROM</span> classified
+<span class="k">GROUP</span> <span class="k">BY</span> abc_class
+<span class="k">ORDER</span> <span class="k">BY</span> abc_class;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH product_rev AS (
+  SELECT p.product_id, p.product_name,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM order_items oi
+  JOIN orders o   ON o.order_id = oi.order_id
+  JOIN products p ON p.product_id = oi.product_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY p.product_id, p.product_name
+),
+running AS (
+  SELECT product_id, product_name, revenue,
+         SUM(revenue) OVER (ORDER BY revenue DESC, product_id
+                            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_rev,
+         SUM(revenue) OVER () AS total_rev
+  FROM product_rev
+),
+classified AS (
+  SELECT product_id, product_name, revenue,
+         (running_rev - revenue) / total_rev AS share_before,
+         CASE WHEN (running_rev - revenue) / total_rev &lt; 0.80 THEN &#x27;A&#x27;
+              WHEN (running_rev - revenue) / total_rev &lt; 0.95 THEN &#x27;B&#x27;
+              ELSE &#x27;C&#x27; END AS abc_class
+  FROM running
+)
+SELECT abc_class,
+       COUNT(*) AS products,
+       ROUND(100.0 * SUM(revenue) / (SELECT SUM(revenue) FROM product_rev), 1) AS revenue_pct
+FROM classified
+GROUP BY abc_class
+ORDER BY abc_class;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>13 A products (28% of the range) bring in 81.5% of revenue, 15 B products 13.6%, and 18 C products 4.9%. That is the
+finding the supply chain lead needs: count A items weekly and never let them run out; review C items for
+discontinuation. <code>running_rev - revenue</code> is the running total up to the previous product; <code>SUM(...) ROWS BETWEEN
+UNBOUNDED PRECEDING AND 1 PRECEDING</code> gives the same value (NULL for the first row instead of 0).</p>
+<aside class="callout co-note"><p class="co-head"><span class="co-icon" aria-hidden="true">i</span><span class="co-kind">Note</span><span class="co-title">Thresholds are a business choice</span></p><p>80/95 is a convention, not a law; some companies use 70/90 or classify by units or margin instead of revenue.
+Classifying by "cumulative share including the product is at most 80%" moves the crossing product into B (12 A
+products here). State the rule you used in the output's notes, and products that never sold need a decision too:
+they are absent from <code>order_items</code>, so they appear only if you start from <code>products</code> with a LEFT JOIN.</p></aside>
+<h2 id="rfm-three-scores-per-customer">RFM: three scores per customer</h2>
+<p>RFM describes each customer with three numbers:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>Measure</th>
+<th>Better when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>R</strong>ecency</td>
+<td>days since the last order</td>
+<td>smaller</td>
+</tr>
+<tr>
+<td><strong>F</strong>requency</td>
+<td>number of orders</td>
+<td>larger</td>
+</tr>
+<tr>
+<td><strong>M</strong>onetary</td>
+<td>total revenue</td>
+<td>larger</td>
+</tr>
+</tbody>
+</table></div>
+<p>First build one row per customer. Recency needs a fixed analysis date; using 1 January 2026, the day after the data
+ends, keeps results reproducible (<code>date('now')</code> would change every day).</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The RFM inputs per customer</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: The RFM inputs per customer</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> o.customer_id,
+       <span class="f">CAST</span>(<span class="f">julianday</span>(<span class="s">&#x27;2026-01-01&#x27;</span>) - <span class="f">julianday</span>(<span class="f">date</span>(<span class="f">MAX</span>(o.order_date))) <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> recency_days,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id) <span class="k">AS</span> frequency,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> monetary
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> o.customer_id
+<span class="k">ORDER</span> <span class="k">BY</span> monetary <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT o.customer_id,
+       CAST(julianday(&#x27;2026-01-01&#x27;) - julianday(date(MAX(o.order_date))) AS INTEGER) AS recency_days,
+       COUNT(DISTINCT o.order_id) AS frequency,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS monetary
+FROM orders o
+JOIN order_items oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY o.customer_id
+ORDER BY monetary DESC
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Frequency uses <code>COUNT(DISTINCT o.order_id)</code> because the join to <code>order_items</code> repeats each order once per line; plain
+<code>COUNT(*)</code> would count lines.</p>
+<h2 id="scoring-with-ntile5">Scoring with NTILE(5)</h2>
+<p><code>NTILE(5)</code> splits the customers into five equal groups. Order each window so that <strong>5 is best</strong>: recency descending
+(the longest-ago customers land in group 1), frequency and monetary ascending (the biggest values land in group 5).</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">R, F and M scores from 1 to 5</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: R, F and M scores from 1 to 5</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> rfm <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.customer_id,
+         <span class="f">julianday</span>(<span class="s">&#x27;2026-01-01&#x27;</span>) - <span class="f">julianday</span>(<span class="f">date</span>(<span class="f">MAX</span>(o.order_date))) <span class="k">AS</span> recency_days,
+         <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id) <span class="k">AS</span> frequency,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> monetary
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.customer_id
+)
+<span class="k">SELECT</span> customer_id,
+       <span class="f">CAST</span>(recency_days <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> recency_days, frequency, <span class="f">ROUND</span>(monetary, <span class="m">2</span>) <span class="k">AS</span> monetary,
+       <span class="f">NTILE</span>(<span class="m">5</span>) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> recency_days <span class="k">DESC</span>, customer_id) <span class="k">AS</span> r_score,
+       <span class="f">NTILE</span>(<span class="m">5</span>) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> frequency,         customer_id) <span class="k">AS</span> f_score,
+       <span class="f">NTILE</span>(<span class="m">5</span>) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> monetary,          customer_id) <span class="k">AS</span> m_score
+<span class="k">FROM</span> rfm
+<span class="k">ORDER</span> <span class="k">BY</span> customer_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH rfm AS (
+  SELECT o.customer_id,
+         julianday(&#x27;2026-01-01&#x27;) - julianday(date(MAX(o.order_date))) AS recency_days,
+         COUNT(DISTINCT o.order_id) AS frequency,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS monetary
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.customer_id
+)
+SELECT customer_id,
+       CAST(recency_days AS INTEGER) AS recency_days, frequency, ROUND(monetary, 2) AS monetary,
+       NTILE(5) OVER (ORDER BY recency_days DESC, customer_id) AS r_score,
+       NTILE(5) OVER (ORDER BY frequency,         customer_id) AS f_score,
+       NTILE(5) OVER (ORDER BY monetary,          customer_id) AS m_score
+FROM rfm
+ORDER BY customer_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>530 customers split into five groups of exactly 106. The <code>customer_id</code> tie-breaker makes the split repeatable, but it
+cannot make it fair: 118 customers have exactly one order, so 106 of them get F = 1 and the other 12 get F = 2 for
+identical behavior. When a measure has few distinct values, many teams score it with fixed thresholds instead
+(<code>CASE WHEN frequency &gt;= 6 THEN 5 ...</code>) or with <code>PERCENT_RANK</code>, which gives tied values the same score.</p>
+<h2 id="from-scores-to-segments">From scores to segments</h2>
+<p>Scores become useful when they map to actions. A <code>CASE</code> evaluates its branches from top to bottom and stops at the
+first match, so put the most specific segments first:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">RFM segments and what they are worth</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: RFM segments and what they are worth</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> rfm <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.customer_id,
+         <span class="f">julianday</span>(<span class="s">&#x27;2026-01-01&#x27;</span>) - <span class="f">julianday</span>(<span class="f">date</span>(<span class="f">MAX</span>(o.order_date))) <span class="k">AS</span> recency_days,
+         <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id) <span class="k">AS</span> frequency,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> monetary
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.customer_id
+),
+scored <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, monetary,
+         <span class="f">NTILE</span>(<span class="m">5</span>) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> recency_days <span class="k">DESC</span>, customer_id) <span class="k">AS</span> r,
+         <span class="f">NTILE</span>(<span class="m">5</span>) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> frequency,         customer_id) <span class="k">AS</span> f,
+         <span class="f">NTILE</span>(<span class="m">5</span>) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> monetary,          customer_id) <span class="k">AS</span> m
+  <span class="k">FROM</span> rfm
+),
+segmented <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, monetary,
+         <span class="k">CASE</span> <span class="k">WHEN</span> r &gt;= <span class="m">4</span> <span class="k">AND</span> f &gt;= <span class="m">4</span> <span class="k">AND</span> m &gt;= <span class="m">4</span> <span class="k">THEN</span> <span class="s">&#x27;Champions&#x27;</span>
+              <span class="k">WHEN</span> r &gt;= <span class="m">3</span> <span class="k">AND</span> f &gt;= <span class="m">3</span>             <span class="k">THEN</span> <span class="s">&#x27;Loyal&#x27;</span>
+              <span class="k">WHEN</span> r &gt;= <span class="m">4</span> <span class="k">AND</span> f &lt;= <span class="m">2</span>             <span class="k">THEN</span> <span class="s">&#x27;New or promising&#x27;</span>
+              <span class="k">WHEN</span> r &lt;= <span class="m">2</span> <span class="k">AND</span> f &gt;= <span class="m">3</span>             <span class="k">THEN</span> <span class="s">&#x27;At risk&#x27;</span>
+              <span class="k">ELSE</span> <span class="s">&#x27;Hibernating&#x27;</span> <span class="k">END</span> <span class="k">AS</span> segment
+  <span class="k">FROM</span> scored
+)
+<span class="k">SELECT</span> segment,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> customers,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(monetary), <span class="m">2</span>) <span class="k">AS</span> avg_revenue,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(monetary) / <span class="f">SUM</span>(<span class="f">SUM</span>(monetary)) <span class="k">OVER</span> (), <span class="m">1</span>) <span class="k">AS</span> revenue_pct
+<span class="k">FROM</span> segmented
+<span class="k">GROUP</span> <span class="k">BY</span> segment
+<span class="k">ORDER</span> <span class="k">BY</span> revenue_pct <span class="k">DESC</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH rfm AS (
+  SELECT o.customer_id,
+         julianday(&#x27;2026-01-01&#x27;) - julianday(date(MAX(o.order_date))) AS recency_days,
+         COUNT(DISTINCT o.order_id) AS frequency,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS monetary
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.customer_id
+),
+scored AS (
+  SELECT customer_id, monetary,
+         NTILE(5) OVER (ORDER BY recency_days DESC, customer_id) AS r,
+         NTILE(5) OVER (ORDER BY frequency,         customer_id) AS f,
+         NTILE(5) OVER (ORDER BY monetary,          customer_id) AS m
+  FROM rfm
+),
+segmented AS (
+  SELECT customer_id, monetary,
+         CASE WHEN r &gt;= 4 AND f &gt;= 4 AND m &gt;= 4 THEN &#x27;Champions&#x27;
+              WHEN r &gt;= 3 AND f &gt;= 3             THEN &#x27;Loyal&#x27;
+              WHEN r &gt;= 4 AND f &lt;= 2             THEN &#x27;New or promising&#x27;
+              WHEN r &lt;= 2 AND f &gt;= 3             THEN &#x27;At risk&#x27;
+              ELSE &#x27;Hibernating&#x27; END AS segment
+  FROM scored
+)
+SELECT segment,
+       COUNT(*) AS customers,
+       ROUND(AVG(monetary), 2) AS avg_revenue,
+       ROUND(100.0 * SUM(monetary) / SUM(SUM(monetary)) OVER (), 1) AS revenue_pct
+FROM segmented
+GROUP BY segment
+ORDER BY revenue_pct DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Champions are under a fifth of the customers but bring in more than half of all revenue. "At risk" customers used to
+buy often but have not ordered for months: that is the win-back list for the CRM manager. The segment names and rules
+vary between companies; what matters is that they are written down and applied the same way every month.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Recency in other databases</span></p><p>Date subtraction differs. PostgreSQL: <code>DATE '2026-01-01' - MAX(order_date)::date</code> returns an integer number of
+days. SQL Server: <code>DATEDIFF(day, MAX(order_date), '2026-01-01')</code>. MySQL: <code>DATEDIFF('2026-01-01', MAX(order_date))</code>
+(note the reversed argument order). <code>NTILE</code>, <code>PERCENT_RANK</code> and running sums work the same in all of them.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> customer_id,
+       <span class="f">DATEDIFF</span>(day, <span class="f">MAX</span>(order_date), <span class="s">&#x27;2026-01-01&#x27;</span>) <span class="k">AS</span> recency_days,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> order_id) <span class="k">AS</span> frequency
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="14-analytics-patterns/06-pareto-and-rfm#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>How many customers make 80% of revenue?</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Using <strong>2025 revenue</strong> per customer (line revenue <code>quantity * unit_price * (1 - discount)</code>, cancelled orders excluded,
+orders placed in 2025), sort customers from highest to lowest revenue (ties broken by lower <code>customer_id</code>). Count the
+customers needed to reach 80% of 2025 revenue: a customer counts if the cumulative share <strong>before</strong> them is less than
+80%. Return one row with <code>customers_for_80pct</code> and <code>total_customers</code> (customers with any 2025 revenue).</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: How many customers make 80% of revenue?</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Compute each customer's running revenue with <code>SUM(revenue) OVER (ORDER BY revenue DESC, customer_id ROWS BETWEEN
+UNBOUNDED PRECEDING AND CURRENT ROW)</code>, subtract their own revenue to get the share before them, then count with a
+conditional aggregate.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> cust <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.customer_id,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.customer_id
+),
+running <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, revenue,
+         <span class="f">SUM</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>, customer_id
+                            <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>) <span class="k">AS</span> running_rev,
+         <span class="f">SUM</span>(revenue) <span class="k">OVER</span> () <span class="k">AS</span> total_rev
+  <span class="k">FROM</span> cust
+)
+<span class="k">SELECT</span> <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> (running_rev - revenue) / total_rev &lt; <span class="m">0.80</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> customers_for_80pct,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> total_customers
+<span class="k">FROM</span> running;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Comparing the two numbers tells you how concentrated revenue is: here well under half of the customers bring in 80%
+of revenue, so losing a few large customers would hurt.</p></details><template class="sol-src">WITH cust AS (
+  SELECT o.customer_id,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY o.customer_id
+),
+running AS (
+  SELECT customer_id, revenue,
+         SUM(revenue) OVER (ORDER BY revenue DESC, customer_id
+                            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_rev,
+         SUM(revenue) OVER () AS total_rev
+  FROM cust
+)
+SELECT SUM(CASE WHEN (running_rev - revenue) / total_rev &lt; 0.80 THEN 1 ELSE 0 END) AS customers_for_80pct,
+       COUNT(*) AS total_customers
+FROM running;</template></section>
+<section class="ex" id="ex-2" data-ex="14-analytics-patterns/06-pareto-and-rfm#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>ABC class for every product, all years</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Classify every product that has sold by its <strong>all-time revenue</strong> (line revenue, cancelled orders excluded, all years).
+Sort products by revenue from highest to lowest (ties broken by lower <code>product_id</code>) and compute the cumulative share
+of revenue <strong>before</strong> each product. Class <code>'A'</code> if that share is below 0.80, <code>'B'</code> if below 0.95, otherwise <code>'C'</code>.
+Return <code>product_id</code>, <code>product_name</code> and <code>abc_class</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: ABC class for every product, all years</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Same structure as the lesson: product revenue, then a running SUM with <code>ROWS</code> and the tie-breaker, then a CASE on
+<code>(running_rev - revenue) / total_rev</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> product_rev <span class="k">AS</span> (
+  <span class="k">SELECT</span> p.product_id, p.product_name,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> order_items oi
+  <span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> p.product_id, p.product_name
+),
+running <span class="k">AS</span> (
+  <span class="k">SELECT</span> product_id, product_name, revenue,
+         <span class="f">SUM</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>, product_id
+                            <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>) <span class="k">AS</span> running_rev,
+         <span class="f">SUM</span>(revenue) <span class="k">OVER</span> () <span class="k">AS</span> total_rev
+  <span class="k">FROM</span> product_rev
+)
+<span class="k">SELECT</span> product_id, product_name,
+       <span class="k">CASE</span> <span class="k">WHEN</span> (running_rev - revenue) / total_rev &lt; <span class="m">0.80</span> <span class="k">THEN</span> <span class="s">&#x27;A&#x27;</span>
+            <span class="k">WHEN</span> (running_rev - revenue) / total_rev &lt; <span class="m">0.95</span> <span class="k">THEN</span> <span class="s">&#x27;B&#x27;</span>
+            <span class="k">ELSE</span> <span class="s">&#x27;C&#x27;</span> <span class="k">END</span> <span class="k">AS</span> abc_class
+<span class="k">FROM</span> running;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The share before a product is the running total minus its own revenue, divided by the total. Writing the thresholds
+as fractions (0.80) or percentages (80 after multiplying by 100) both work, as long as both sides use the same scale.</p></details><template class="sol-src">WITH product_rev AS (
+  SELECT p.product_id, p.product_name,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM order_items oi
+  JOIN orders o   ON o.order_id = oi.order_id
+  JOIN products p ON p.product_id = oi.product_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY p.product_id, p.product_name
+),
+running AS (
+  SELECT product_id, product_name, revenue,
+         SUM(revenue) OVER (ORDER BY revenue DESC, product_id
+                            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_rev,
+         SUM(revenue) OVER () AS total_rev
+  FROM product_rev
+)
+SELECT product_id, product_name,
+       CASE WHEN (running_rev - revenue) / total_rev &lt; 0.80 THEN &#x27;A&#x27;
+            WHEN (running_rev - revenue) / total_rev &lt; 0.95 THEN &#x27;B&#x27;
+            ELSE &#x27;C&#x27; END AS abc_class
+FROM running;</template></section>
+<section class="ex" id="ex-3" data-ex="14-analytics-patterns/06-pareto-and-rfm#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>RFM scores</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Score every customer with at least one non-cancelled order. Recency is the number of days from the date of their last
+non-cancelled order to <code>'2026-01-01'</code> (use <code>julianday('2026-01-01') - julianday(date(MAX(order_date)))</code>), frequency is
+their number of distinct non-cancelled orders, and monetary is their total line revenue on those orders. Then:
+<code>r_score = NTILE(5) OVER (ORDER BY recency_days DESC, customer_id)</code>,
+<code>f_score = NTILE(5) OVER (ORDER BY frequency, customer_id)</code> and
+<code>m_score = NTILE(5) OVER (ORDER BY monetary, customer_id)</code>.
+Return <code>customer_id</code>, <code>r_score</code>, <code>f_score</code>, <code>m_score</code> and <code>segment</code>, where segment is <code>'Champions'</code> if all three scores
+are at least 4, <code>'At risk'</code> if <code>r_score</code> is at most 2 and <code>f_score</code> is at least 3, and <code>'Other'</code> otherwise.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: RFM scores</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Aggregate per customer in one CTE (count <code>DISTINCT order_id</code>, because the join to <code>order_items</code> repeats orders), add
+the three NTILEs in a second CTE, then build the CASE in the final SELECT.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> rfm <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.customer_id,
+         <span class="f">julianday</span>(<span class="s">&#x27;2026-01-01&#x27;</span>) - <span class="f">julianday</span>(<span class="f">date</span>(<span class="f">MAX</span>(o.order_date))) <span class="k">AS</span> recency_days,
+         <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id) <span class="k">AS</span> frequency,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> monetary
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.customer_id
+),
+scored <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id,
+         <span class="f">NTILE</span>(<span class="m">5</span>) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> recency_days <span class="k">DESC</span>, customer_id) <span class="k">AS</span> r_score,
+         <span class="f">NTILE</span>(<span class="m">5</span>) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> frequency,         customer_id) <span class="k">AS</span> f_score,
+         <span class="f">NTILE</span>(<span class="m">5</span>) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> monetary,          customer_id) <span class="k">AS</span> m_score
+  <span class="k">FROM</span> rfm
+)
+<span class="k">SELECT</span> customer_id, r_score, f_score, m_score,
+       <span class="k">CASE</span> <span class="k">WHEN</span> r_score &gt;= <span class="m">4</span> <span class="k">AND</span> f_score &gt;= <span class="m">4</span> <span class="k">AND</span> m_score &gt;= <span class="m">4</span> <span class="k">THEN</span> <span class="s">&#x27;Champions&#x27;</span>
+            <span class="k">WHEN</span> r_score &lt;= <span class="m">2</span> <span class="k">AND</span> f_score &gt;= <span class="m">3</span> <span class="k">THEN</span> <span class="s">&#x27;At risk&#x27;</span>
+            <span class="k">ELSE</span> <span class="s">&#x27;Other&#x27;</span> <span class="k">END</span> <span class="k">AS</span> segment
+<span class="k">FROM</span> scored;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>530 rows. Because NTILE depends on the exact order, the tie-breakers are part of the definition: without
+<code>customer_id</code>, customers with equal frequency could swap scores between runs.</p></details><template class="sol-src">WITH rfm AS (
+  SELECT o.customer_id,
+         julianday(&#x27;2026-01-01&#x27;) - julianday(date(MAX(o.order_date))) AS recency_days,
+         COUNT(DISTINCT o.order_id) AS frequency,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS monetary
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.customer_id
+),
+scored AS (
+  SELECT customer_id,
+         NTILE(5) OVER (ORDER BY recency_days DESC, customer_id) AS r_score,
+         NTILE(5) OVER (ORDER BY frequency,         customer_id) AS f_score,
+         NTILE(5) OVER (ORDER BY monetary,          customer_id) AS m_score
+  FROM rfm
+)
+SELECT customer_id, r_score, f_score, m_score,
+       CASE WHEN r_score &gt;= 4 AND f_score &gt;= 4 AND m_score &gt;= 4 THEN &#x27;Champions&#x27;
+            WHEN r_score &lt;= 2 AND f_score &gt;= 3 THEN &#x27;At risk&#x27;
+            ELSE &#x27;Other&#x27; END AS segment
+FROM scored;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="14-analytics-patterns/06-pareto-and-rfm#c1" data-a="1"><div class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span><p>Two products have exactly the same revenue. You compute <code>SUM(revenue) OVER (ORDER BY revenue DESC)</code> with no frame
+clause. What happens?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>An error, because the ordering is not unique</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>Both get the same running total, which already includes both of them</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>The first gets the running total including only itself, the second including both</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>Both get NULL</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The default frame is RANGE ... CURRENT ROW, which includes all rows tied with the current one (its peers). Use ROWS with a unique tie-breaker so each row adds only its own value.</p></div></div>
+<div class="chk" data-chk="14-analytics-patterns/06-pareto-and-rfm#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>In an RFM model where 5 is best, which window gives the most recent customers a recency score of 5?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>NTILE(5) OVER (ORDER BY recency_days, customer_id)</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>NTILE(5) OVER (ORDER BY recency_days DESC, customer_id)</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>NTILE(5) OVER (ORDER BY last_order_date DESC, customer_id)</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span><code>NTILE(5) OVER (PARTITION BY recency_days ORDER BY customer_id)</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">NTILE gives bucket 1 to the first rows in the window order. Sorting days-since-last-order descending puts the longest-absent customers first (score 1) and the most recent last (score 5). Sorting by the last order date descending does the opposite. Partitioning by recency would restart the buckets for every value.</p></div></div>
+<div class="chk" data-chk="14-analytics-patterns/06-pareto-and-rfm#c3" data-a="1"><div class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span><p>13 of 46 products produce 81.5% of revenue. Under the "share before the product is below 80%" rule, why can the A
+class hold more than 80%?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>Because of rounding errors in the running sum</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>The product that crosses the 80% line is included in A, carrying the class past 80%</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Because C products are counted twice</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>It cannot; the class must hold exactly 80%</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Products are indivisible, so the class boundary rarely lands exactly on 80%. Counting the crossing product as A guarantees A reaches at least 80%; the alternative rule (share including the product at most 80%) keeps A at or below 80%.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Pareto table: running <code>SUM</code> ordered by value descending with a unique tie-breaker and <code>ROWS</code>, divided by the total.</li>
+<li>ABC classes by cumulative share (commonly 80% and 95%); document how the crossing item is classified.</li>
+<li>RFM: one row per customer, <code>NTILE(5)</code> per measure ordered so 5 is best, then a top-down <code>CASE</code> for segments.</li>
+<li><code>NTILE</code> splits tied values across buckets; use fixed thresholds or <code>PERCENT_RANK</code> when that matters.</li>
+</ul><div class="lesson-done" data-lesson="14-analytics-patterns/06-pareto-and-rfm" data-review="Pareto/ABC sorts items by value and classifies them by cumulative share (running SUM with ROWS and a tie-breaker, divided by the total); RFM scores each customer 1 to 5 on recency, frequency and money with NTILE(5) and maps score combinations to segments."><p class="ld-review"><strong>Key idea:</strong> Pareto/ABC sorts items by value and classifies them by cumulative share (running SUM with ROWS and a tie-breaker, divided by the total); RFM scores each customer 1 to 5 on recency, frequency and money with NTILE(5) and maps score combinations to segments.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/14-analytics-patterns/05-share-and-growth.html"><span>Previous</span>Market share, YoY and contribution</a><a class="pg-next" href="../../course/14-analytics-patterns/07-medians-and-percentiles.html"><span>Next</span>Medians and percentiles without built-ins</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

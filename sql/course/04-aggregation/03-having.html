@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filtering groups with HAVING | SQL for Data Analysts</title>
+<meta name="description" content="Filtering groups with HAVING: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Requests like &quot;customers with 20 or more orders&quot;, &quot;products that sold at least 150 units&quot; or &quot;departments averaging over ₹15 lakh&quot; filter on an aggregate, which is what HAVING is f">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/04-aggregation/03-having.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Filtering groups with HAVING | SQL for Data Analysts">
+<meta property="og:description" content="Filtering groups with HAVING: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Requests like &quot;customers with 20 or more orders&quot;, &quot;products that sold at least 150 units&quot; or &quot;departments averaging over ₹15 lakh&quot; filter on an aggregate, which is what HAVING is f">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/04-aggregation/03-having.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/04-aggregation/index.html">04 Aggregation and grouping</a></li><li aria-current="page">Filtering groups with HAVING</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 04</span><span class="ln-title">Aggregation and grouping</span></summary><ol><li><a href="../../course/04-aggregation/01-aggregate-functions.html" data-lesson="04-aggregation/01-aggregate-functions"><span class="ls-n">1</span><span class="ls-t">COUNT, SUM, AVG, MIN and MAX</span></a></li><li><a href="../../course/04-aggregation/02-group-by.html" data-lesson="04-aggregation/02-group-by"><span class="ls-n">2</span><span class="ls-t">Grouping with GROUP BY</span></a></li><li><a href="../../course/04-aggregation/03-having.html" aria-current="page" data-lesson="04-aggregation/03-having"><span class="ls-n">3</span><span class="ls-t">Filtering groups with HAVING</span></a></li><li><a href="../../course/04-aggregation/04-conditional-aggregation.html" data-lesson="04-aggregation/04-conditional-aggregation"><span class="ls-n">4</span><span class="ls-t">Conditional aggregation</span></a></li><li><a href="../../course/04-aggregation/05-distinct-counts-and-ratios.html" data-lesson="04-aggregation/05-distinct-counts-and-ratios"><span class="ls-n">5</span><span class="ls-t">Distinct counts, ratios and percentages</span></a></li><li><a href="../../course/04-aggregation/06-order-of-execution.html" data-lesson="04-aggregation/06-order-of-execution"><span class="ls-n">6</span><span class="ls-t">How a query is evaluated</span></a></li><li><a href="../../course/04-aggregation/quiz.html" class="ls-quiz" data-quiz="04-aggregation"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="04-aggregation/03-having"><header class="lesson-head"><p class="kicker">Module 04 · Lesson 3 of 6 · 25 min</p><h1>Filtering groups with HAVING</h1><p class="job"><span class="job-label">On the job</span> Requests like "customers with 20 or more orders", "products that sold at least 150 units" or "departments averaging over ₹15 lakh" filter on an aggregate, which is what HAVING is for.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Filter groups on an aggregate condition with HAVING</li><li>Decide whether a condition belongs in WHERE or in HAVING</li><li>Combine WHERE, GROUP BY and HAVING in one query</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The loyalty team asks: "Which customers placed at least 20 non-cancelled orders in 2025?" Counting orders per
+customer is a <code>GROUP BY</code>. But the condition "at least 20" applies to the <strong>count</strong>, which only exists after the
+groups are formed. <code>WHERE</code> cannot see it. <code>HAVING</code> can.</p>
+<h2 id="having-filters-groups">HAVING filters groups</h2>
+<p><code>HAVING</code> comes after <code>GROUP BY</code> and keeps only the groups for which its condition is true.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Customers with 20 or more orders (all time)</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Customers with 20 or more orders (all time)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt;= <span class="m">20</span>
+<span class="k">ORDER</span> <span class="k">BY</span> orders <span class="k">DESC</span>, customer_id;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT customer_id,
+       COUNT(*) AS orders
+FROM orders
+GROUP BY customer_id
+HAVING COUNT(*) &gt;= 20
+ORDER BY orders DESC, customer_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Each customer's orders were counted first; then every group with fewer than 20 orders was discarded. The result
+shape is still "one row per customer", just fewer customers.</p>
+<h2 id="why-where-cannot-do-it">Why WHERE cannot do it</h2>
+<p><code>WHERE</code> looks at one row at a time, before any group exists. A single order row has no "count of orders", so an
+aggregate in <code>WHERE</code> is an error in every database:</p>
+<figure class="sql-run expect-error" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">This query fails on purpose</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> <span class="f">COUNT</span>(*) &gt;= <span class="m">20</span>
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT customer_id, COUNT(*) AS orders
+FROM orders
+WHERE COUNT(*) &gt;= 20
+GROUP BY customer_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>SQLite says <code>misuse of aggregate: COUNT()</code>. PostgreSQL says <code>aggregate functions are not allowed in WHERE</code>, and
+SQL Server says an aggregate <code>may not appear in the WHERE clause unless it is in a subquery contained in a HAVING
+clause or a select list</code>.</p>
+<h2 id="where-and-having-together">WHERE and HAVING together</h2>
+<p>Most real questions need both: row conditions in <code>WHERE</code>, group conditions in <code>HAVING</code>. Here is the loyalty
+team's full question:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Non-cancelled 2025 orders, 20 or more per customer</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Non-cancelled 2025 orders, 20 or more per customer</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>           <span class="c">-- row filter: before grouping</span>
+  <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt;= <span class="m">20</span>                 <span class="c">-- group filter: after grouping</span>
+<span class="k">ORDER</span> <span class="k">BY</span> orders <span class="k">DESC</span>, customer_id;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT customer_id,
+       COUNT(*) AS orders
+FROM orders
+WHERE status &lt;&gt; &#x27;Cancelled&#x27;           -- row filter: before grouping
+  AND order_date &gt;= &#x27;2025-01-01&#x27;
+  AND order_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY customer_id
+HAVING COUNT(*) &gt;= 20                 -- group filter: after grouping
+ORDER BY orders DESC, customer_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Read it in execution order: take orders, keep 2025 non-cancelled rows, group by customer, keep groups with 20 or
+more rows, sort. Moving the status condition into <code>HAVING</code> would not even be valid here, because <code>status</code> is
+neither grouped nor aggregated.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Clause</th>
+<th>Runs</th>
+<th>Sees</th>
+<th>Typical condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WHERE</code></td>
+<td>before <code>GROUP BY</code></td>
+<td>individual rows</td>
+<td><code>status &lt;&gt; 'Cancelled'</code>, date ranges</td>
+</tr>
+<tr>
+<td><code>HAVING</code></td>
+<td>after <code>GROUP BY</code></td>
+<td>groups and their aggregates</td>
+<td><code>COUNT(*) &gt;= 20</code>, <code>SUM(amount) &gt; 100000</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="having-can-use-aggregates-you-do-not-display">HAVING can use aggregates you do not display</h2>
+<p>The aggregate in <code>HAVING</code> does not have to appear in <code>SELECT</code>. This lists the departments whose active employees
+average more than ₹15,00,000, showing headcount and average:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">High-paying departments</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: High-paying departments</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> department_id,
+       <span class="f">COUNT</span>(*)              <span class="k">AS</span> headcount,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(salary), <span class="m">0</span>) <span class="k">AS</span> avg_salary
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> department_id
+<span class="k">HAVING</span> <span class="f">AVG</span>(salary) &gt; <span class="m">1500000</span>
+<span class="k">ORDER</span> <span class="k">BY</span> avg_salary <span class="k">DESC</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT department_id,
+       COUNT(*)              AS headcount,
+       ROUND(AVG(salary), 0) AS avg_salary
+FROM employees
+WHERE termination_date IS NULL
+GROUP BY department_id
+HAVING AVG(salary) &gt; 1500000
+ORDER BY avg_salary DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>And this one filters on <code>MAX</code>, which is not shown at all: regions whose most recent order was before 31 December 2025.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Regions with no order on the last day of 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Regions with no order on the last day of 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> region,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> region
+<span class="k">HAVING</span> <span class="f">MAX</span>(order_date) &lt; <span class="s">&#x27;2025-12-31&#x27;</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT region,
+       COUNT(*) AS orders
+FROM orders
+GROUP BY region
+HAVING MAX(order_date) &lt; &#x27;2025-12-31&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>HAVING</code> can also combine conditions with <code>AND</code> and <code>OR</code>, exactly like <code>WHERE</code>:
+<code>HAVING COUNT(*) &gt;= 10 AND SUM(refund_amount) &gt; 50000</code>.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Putting row conditions in HAVING</span></p><p><code>HAVING region = 'West'</code> works when <code>region</code> is a grouping column, and returns the right answer. But it groups
+every region first and throws most groups away afterwards. Put conditions on plain columns in <code>WHERE</code>, so fewer
+rows are grouped and readers can see at a glance which filter applies to rows and which to groups. Keep <code>HAVING</code>
+for conditions on aggregates.</p></aside>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Prefer this: filter rows before grouping</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Prefer this: filter rows before grouping</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> region, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> region = <span class="s">&#x27;West&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> region;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT region, COUNT(*) AS orders
+FROM orders
+WHERE region = &#x27;West&#x27;
+GROUP BY region;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="a-subtle-difference-filtering-before-vs-after-changes-the-numbers">A subtle difference: filtering before vs after changes the numbers</h2>
+<p><code>WHERE</code> and <code>HAVING</code> are not interchangeable even when both are valid. Compare two questions about refunds:</p>
+<ul>
+<li>"For each reason, total refunds on refunds above ₹5,000" filters <strong>rows</strong> (<code>WHERE refund_amount &gt; 5000</code>), then sums.</li>
+<li>"Reasons whose total refunds exceed ₹1,00,000" sums <strong>all</strong> refunds, then filters groups
+  (<code>HAVING SUM(refund_amount) &gt; 100000</code>).</li>
+</ul>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Reasons whose total refunds exceed 1,00,000</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Reasons whose total refunds exceed 1,00,000</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> reason,
+       <span class="f">COUNT</span>(*)                      <span class="k">AS</span> <span class="k">returns</span>,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(refund_amount), <span class="m">2</span>) <span class="k">AS</span> total_refund
+<span class="k">FROM</span> <span class="k">returns</span>
+<span class="k">GROUP</span> <span class="k">BY</span> reason
+<span class="k">HAVING</span> <span class="f">SUM</span>(refund_amount) &gt; <span class="m">100000</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT reason,
+       COUNT(*)                      AS returns,
+       ROUND(SUM(refund_amount), 2) AS total_refund
+FROM returns
+GROUP BY reason
+HAVING SUM(refund_amount) &gt; 100000;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Before you write the filter, say the question out loud and ask: is the condition about each row, or about the group?</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Aliases in HAVING</span></p><p>SQLite and MySQL let you write <code>HAVING order_count &gt;= 20</code> using the <code>SELECT</code> alias. PostgreSQL and SQL Server do not,
+because <code>HAVING</code> is evaluated before <code>SELECT</code> (see <a href="06-order-of-execution.html">How a query is evaluated</a>).
+Repeat the aggregate, <code>HAVING COUNT(*) &gt;= 20</code>, and your query runs everywhere.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="c">-- ERROR: column &quot;order_count&quot; does not exist</span>
+<span class="k">SELECT</span> customer_id, <span class="f">COUNT</span>(*) <span class="k">AS</span> order_count
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id
+<span class="k">HAVING</span> order_count &gt;= <span class="m">20</span>;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="04-aggregation/03-having#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Common job titles</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the job titles held by <strong>at least 10</strong> employees (current and former). Return two columns: <code>job_title</code> and
+<code>headcount</code>, one row per qualifying title.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Common job titles</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> job_title, <span class="f">COUNT</span>(*) <span class="k">AS</span> headcount
+<span class="k">FROM</span> employees
+<span class="k">GROUP</span> <span class="k">BY</span> job_title
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT job_title, COUNT(*) AS headcount
+FROM employees
+GROUP BY job_title</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>GROUP BY job_title, then HAVING COUNT(*) &gt;= 10.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> job_title,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> headcount
+<span class="k">FROM</span> employees
+<span class="k">GROUP</span> <span class="k">BY</span> job_title
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt;= <span class="m">10</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The count only exists per group, so the condition goes in HAVING.</p></details><template class="sol-src">SELECT job_title,
+       COUNT(*) AS headcount
+FROM employees
+GROUP BY job_title
+HAVING COUNT(*) &gt;= 10;</template></section>
+<section class="ex" id="ex-2" data-ex="04-aggregation/03-having#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Best-selling products by units</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Using <code>order_items</code>, return each <code>product_id</code> whose total <code>quantity</code> sold is <strong>at least 150</strong> units. Return
+<code>product_id</code> and <code>units</code> (the total quantity), sorted by <code>units</code> descending, then <code>product_id</code> ascending.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Best-selling products by units</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>SUM(quantity) per product_id, filter with HAVING SUM(quantity) &gt;= 150, then ORDER BY units DESC, product_id.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> product_id,
+       <span class="f">SUM</span>(quantity) <span class="k">AS</span> units
+<span class="k">FROM</span> order_items
+<span class="k">GROUP</span> <span class="k">BY</span> product_id
+<span class="k">HAVING</span> <span class="f">SUM</span>(quantity) &gt;= <span class="m">150</span>
+<span class="k">ORDER</span> <span class="k">BY</span> units <span class="k">DESC</span>, product_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Several products tie on units (three sell exactly 167), so <code>product_id</code> is needed as a tie-breaker to make the order fully defined.</p></details><template class="sol-src">SELECT product_id,
+       SUM(quantity) AS units
+FROM order_items
+GROUP BY product_id
+HAVING SUM(quantity) &gt;= 150
+ORDER BY units DESC, product_id;</template></section>
+<section class="ex" id="ex-3" data-ex="04-aggregation/03-having#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Months with many cancellations</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Find the months in which <strong>10 or more</strong> orders were cancelled (<code>status = 'Cancelled'</code>). Return <code>order_month</code>
+(format <code>YYYY-MM</code>) and <code>cancelled_orders</code>, sorted by <code>order_month</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Months with many cancellations</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>The status condition is about rows, so it goes in WHERE. The "10 or more" condition is about groups, so it goes in HAVING.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, order_date) <span class="k">AS</span> order_month,
+       <span class="f">COUNT</span>(*)                      <span class="k">AS</span> cancelled_orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status = <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, order_date)
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt;= <span class="m">10</span>
+<span class="k">ORDER</span> <span class="k">BY</span> order_month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>WHERE keeps only cancelled orders, GROUP BY makes one row per month, and HAVING drops months with fewer than 10.</p></details><template class="sol-src">SELECT strftime(&#x27;%Y-%m&#x27;, order_date) AS order_month,
+       COUNT(*)                      AS cancelled_orders
+FROM orders
+WHERE status = &#x27;Cancelled&#x27;
+GROUP BY strftime(&#x27;%Y-%m&#x27;, order_date)
+HAVING COUNT(*) &gt;= 10
+ORDER BY order_month;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="04-aggregation/03-having#c1" data-a="0"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>You want customers who placed at least 5 orders through the Store channel. Where does <code>channel = 'Store'</code> go?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>In WHERE, because it is a condition on each order row</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>In HAVING, because the query has a GROUP BY</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>In GROUP BY, next to <code>customer_id</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>In ORDER BY</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>channel = 'Store'</code> tests each row, so it belongs in WHERE. <code>COUNT(*) &gt;= 5</code> tests each group, so it belongs in HAVING.</p></div></div>
+<div class="chk" data-chk="04-aggregation/03-having#c2" data-a="1"><div class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><p>What does this query return?</p>
+<pre tabindex="0"><code>SELECT region, COUNT(*) FROM orders
+GROUP BY region
+HAVING COUNT(*) &gt; 700;
+</code></pre></div><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>Orders with more than 700 items</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>Regions that have more than 700 orders, with their counts</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>The first 700 orders of each region</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>An error, because the aggregate is not aliased</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">HAVING keeps the groups (regions) whose row count exceeds 700. In this data that is South (997) and West (1,000).</p></div></div>
+<div class="chk" data-chk="04-aggregation/03-having#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Which statement about <code>HAVING</code> is true?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>It can only use aggregates that also appear in SELECT</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>It runs before WHERE</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>It can test an aggregate that is not in SELECT, such as <code>MAX(order_date)</code></span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>It replaces WHERE whenever GROUP BY is present</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">HAVING may use any aggregate of the group. It runs after WHERE and GROUP BY, and WHERE is still the place for row conditions.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>HAVING</code> filters groups after <code>GROUP BY</code>; <code>WHERE</code> filters rows before it.</li>
+<li>Aggregates are not allowed in <code>WHERE</code>; conditions on plain columns belong there, not in <code>HAVING</code>.</li>
+<li>Repeat the aggregate in <code>HAVING</code> instead of using its alias, so the query runs in PostgreSQL and SQL Server.</li>
+</ul><div class="lesson-done" data-lesson="04-aggregation/03-having" data-review="WHERE filters rows before grouping and cannot use aggregates; HAVING filters groups after grouping and usually tests an aggregate."><p class="ld-review"><strong>Key idea:</strong> WHERE filters rows before grouping and cannot use aggregates; HAVING filters groups after grouping and usually tests an aggregate.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/04-aggregation/02-group-by.html"><span>Previous</span>Grouping with GROUP BY</a><a class="pg-next" href="../../course/04-aggregation/04-conditional-aggregation.html"><span>Next</span>Conditional aggregation</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

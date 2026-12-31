@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEFT, RIGHT and FULL OUTER JOIN | SQL for Data Analysts</title>
+<meta name="description" content="LEFT, RIGHT and FULL OUTER JOIN: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Reports that must list every customer, product or department, including the ones with zero activity, and checks for records with no match (&quot;customers who never ordered&quot;) are out">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/05-joins/02-outer-joins.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LEFT, RIGHT and FULL OUTER JOIN | SQL for Data Analysts">
+<meta property="og:description" content="LEFT, RIGHT and FULL OUTER JOIN: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Reports that must list every customer, product or department, including the ones with zero activity, and checks for records with no match (&quot;customers who never ordered&quot;) are out">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/05-joins/02-outer-joins.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/05-joins/index.html">05 Joining tables</a></li><li aria-current="page">LEFT, RIGHT and FULL OUTER JOIN</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 05</span><span class="ln-title">Joining tables</span></summary><ol><li><a href="../../course/05-joins/01-inner-join.html" data-lesson="05-joins/01-inner-join"><span class="ls-n">1</span><span class="ls-t">INNER JOIN</span></a></li><li><a href="../../course/05-joins/02-outer-joins.html" aria-current="page" data-lesson="05-joins/02-outer-joins"><span class="ls-n">2</span><span class="ls-t">LEFT, RIGHT and FULL OUTER JOIN</span></a></li><li><a href="../../course/05-joins/03-multi-table-joins.html" data-lesson="05-joins/03-multi-table-joins"><span class="ls-n">3</span><span class="ls-t">Joining three or more tables</span></a></li><li><a href="../../course/05-joins/04-self-joins.html" data-lesson="05-joins/04-self-joins"><span class="ls-n">4</span><span class="ls-t">Self joins and hierarchies</span></a></li><li><a href="../../course/05-joins/05-semi-and-anti-joins.html" data-lesson="05-joins/05-semi-and-anti-joins"><span class="ls-n">5</span><span class="ls-t">Semi joins and anti joins</span></a></li><li><a href="../../course/05-joins/06-cross-joins.html" data-lesson="05-joins/06-cross-joins"><span class="ls-n">6</span><span class="ls-t">CROSS JOIN and generating combinations</span></a></li><li><a href="../../course/05-joins/07-join-pitfalls.html" data-lesson="05-joins/07-join-pitfalls"><span class="ls-n">7</span><span class="ls-t">Join pitfalls, fan-out and double counting</span></a></li><li><a href="../../course/05-joins/quiz.html" class="ls-quiz" data-quiz="05-joins"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="05-joins/02-outer-joins"><header class="lesson-head"><p class="kicker">Module 05 · Lesson 2 of 7 · 35 min</p><h1>LEFT, RIGHT and FULL OUTER JOIN</h1><p class="job"><span class="job-label">On the job</span> Reports that must list every customer, product or department, including the ones with zero activity, and checks for records with no match ("customers who never ordered") are outer joins.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Keep unmatched rows with LEFT, RIGHT and FULL OUTER JOIN and explain where the NULLs come from</li><li>Find unmatched rows with LEFT JOIN ... WHERE key IS NULL</li><li>Decide whether a condition belongs in ON or in WHERE for an outer join</li><li>Write a FULL OUTER JOIN workaround for MySQL</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Marketing asks: "Give me a list of every customer and how many orders each placed, including people who signed
+up and never bought." An inner join cannot answer that. A customer with no orders has no partner row in <code>orders</code>,
+so an inner join drops them, and the people marketing cares about most disappear from the list.</p>
+<h2 id="left-join-keeps-every-row-from-the-left-table">LEFT JOIN keeps every row from the left table</h2>
+<p><code>LEFT JOIN</code> (also written <code>LEFT OUTER JOIN</code>; <code>OUTER</code> is optional) keeps every row from the table written first,
+the <strong>left</strong> table. Where a row finds a partner, you get the pair, exactly as in an inner join. Where it finds
+none, you still get the left row once, with NULL in every column from the right table.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Every customer with their orders, if any</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Every customer with their orders, if any</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> c.customer_id,
+       c.first_name,
+       c.signup_date,
+       o.order_id,
+       o.order_date
+<span class="k">FROM</span> customers c
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders o
+  <span class="k">ON</span> o.customer_id = c.customer_id
+<span class="k">ORDER</span> <span class="k">BY</span> o.order_id <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>, c.signup_date <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT c.customer_id,
+       c.first_name,
+       c.signup_date,
+       o.order_id,
+       o.order_date
+FROM customers c
+LEFT JOIN orders o
+  ON o.customer_id = c.customer_id
+ORDER BY o.order_id IS NOT NULL, c.signup_date DESC
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The <code>ORDER BY</code> puts customers without orders first (<code>o.order_id IS NOT NULL</code> is 0 for them). Their <code>order_id</code>
+and <code>order_date</code> are NULL: not stored as NULL anywhere, just "no partner found". The full result has 3,023 rows:
+2,957 customer-order pairs plus 66 customers with no order.</p>
+<h2 id="counting-with-a-left-join">Counting with a LEFT JOIN</h2>
+<p>To count orders per customer including zeros, count a column from the <strong>right</strong> table, never <code>*</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Orders per customer, zeros included</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Orders per customer, zeros included</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> c.customer_id,
+       c.first_name,
+       c.last_name,
+       <span class="f">COUNT</span>(o.order_id) <span class="k">AS</span> orders
+<span class="k">FROM</span> customers c
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders o
+  <span class="k">ON</span> o.customer_id = c.customer_id
+<span class="k">GROUP</span> <span class="k">BY</span> c.customer_id, c.first_name, c.last_name
+<span class="k">ORDER</span> <span class="k">BY</span> orders, c.customer_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT c.customer_id,
+       c.first_name,
+       c.last_name,
+       COUNT(o.order_id) AS orders
+FROM customers c
+LEFT JOIN orders o
+  ON o.customer_id = c.customer_id
+GROUP BY c.customer_id, c.first_name, c.last_name
+ORDER BY orders, c.customer_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>One row per customer, 600 rows in total. <code>COUNT(o.order_id)</code> skips NULLs, so a customer with no orders gets 0.
+<code>COUNT(*)</code> counts rows, and the unmatched customer still has one row, so it would wrongly report 1.</p>
+<h2 id="finding-unmatched-rows">Finding unmatched rows</h2>
+<p>The NULLs are useful on their own. Keep only the rows where the right side is NULL, and you have the left rows
+that have <strong>no</strong> match. This is the standard "who never did X" query.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Customers who have never placed an order</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Customers who have never placed an order</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> c.customer_id,
+       c.first_name,
+       c.last_name,
+       c.signup_date
+<span class="k">FROM</span> customers c
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders o
+  <span class="k">ON</span> o.customer_id = c.customer_id
+<span class="k">WHERE</span> o.order_id <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">ORDER</span> <span class="k">BY</span> c.signup_date <span class="k">DESC</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT c.customer_id,
+       c.first_name,
+       c.last_name,
+       c.signup_date
+FROM customers c
+LEFT JOIN orders o
+  ON o.customer_id = c.customer_id
+WHERE o.order_id IS NULL
+ORDER BY c.signup_date DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>66 customers, 49 of whom signed up in 2025. Test a column that can never be NULL in a real match, such as the
+right table's primary key. If you tested a nullable column like <code>o.discount_code</code>, every order without a code
+would look unmatched too. You will see other ways to write this in
+<a href="05-semi-and-anti-joins.html">Semi joins and anti joins</a>.</p>
+<h2 id="on-versus-where-the-classic-outer-join-trap">ON versus WHERE: the classic outer join trap</h2>
+<p>Question: "For every customer, how many orders did they place <strong>in 2025</strong>?" The date condition can go in two
+places, and they give different answers.</p>
+<p>Condition in <code>ON</code>: the filter decides which orders count as a match. Customers without a 2025 order keep their
+row, with NULLs.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Correct: filter the optional table in ON</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Correct: filter the optional table in ON</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(<span class="k">DISTINCT</span> c.customer_id) <span class="k">AS</span> customers_listed
+<span class="k">FROM</span> customers c
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders o
+  <span class="k">ON</span> o.customer_id = c.customer_id
+ <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+ <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT COUNT(DISTINCT c.customer_id) AS customers_listed
+FROM customers c
+LEFT JOIN orders o
+  ON o.customer_id = c.customer_id
+ AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+ AND o.order_date &lt;  &#x27;2026-01-01&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>All 600 customers are listed. Now move the date into <code>WHERE</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Wrong: the WHERE clause undoes the LEFT JOIN</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Wrong: the WHERE clause undoes the LEFT JOIN</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(<span class="k">DISTINCT</span> c.customer_id) <span class="k">AS</span> customers_listed
+<span class="k">FROM</span> customers c
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders o
+  <span class="k">ON</span> o.customer_id = c.customer_id
+<span class="k">WHERE</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT COUNT(DISTINCT c.customer_id) AS customers_listed
+FROM customers c
+LEFT JOIN orders o
+  ON o.customer_id = c.customer_id
+WHERE o.order_date &gt;= &#x27;2025-01-01&#x27;
+  AND o.order_date &lt;  &#x27;2026-01-01&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Only 471 customers. <code>WHERE</code> runs after the join. For the 129 customers with no 2025 order, <code>o.order_date</code> is
+NULL, <code>NULL &gt;= '2025-01-01'</code> is not true, and <code>WHERE</code> throws the row away. The query is now an inner join wearing
+a <code>LEFT JOIN</code> label.</p>
+<p>The rule:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Condition is on...</th>
+<th>Put it in</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the optional (right) table, to decide what counts as a match</td>
+<td><code>ON</code></td>
+<td>unmatched left rows survive with NULLs</td>
+</tr>
+<tr>
+<td>the preserved (left) table, to decide which rows to report</td>
+<td><code>WHERE</code></td>
+<td>removes left rows, as you intended</td>
+</tr>
+<tr>
+<td>the right table, testing <code>IS NULL</code></td>
+<td><code>WHERE</code></td>
+<td>keeps only unmatched rows (anti join)</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Counting</span></p><p><code>*</code> and filtering in WHERE together
+"Leavers per department, including departments with none" fails twice if you write
+<code>COUNT(*) ... WHERE e.termination_date IS NOT NULL</code>: the <code>WHERE</code> drops departments with no leavers, and even
+with the filter moved to <code>ON</code>, <code>COUNT(*)</code> reports 1 instead of 0 for them. Put the filter in <code>ON</code> and count
+the right table's key.</p></aside>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Leavers per department, zeros kept</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Leavers per department, zeros kept</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> d.department_name,
+       <span class="f">COUNT</span>(e.employee_id) <span class="k">AS</span> leavers
+<span class="k">FROM</span> departments d
+<span class="k">LEFT</span> <span class="k">JOIN</span> employees e
+  <span class="k">ON</span> e.department_id = d.department_id
+ <span class="k">AND</span> e.termination_date <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> d.department_name
+<span class="k">ORDER</span> <span class="k">BY</span> leavers <span class="k">DESC</span>, d.department_name;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT d.department_name,
+       COUNT(e.employee_id) AS leavers
+FROM departments d
+LEFT JOIN employees e
+  ON e.department_id = d.department_id
+ AND e.termination_date IS NOT NULL
+GROUP BY d.department_name
+ORDER BY leavers DESC, d.department_name;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Nine rows, one per department; Executive shows 0.</p>
+<h2 id="right-join">RIGHT JOIN</h2>
+<p><code>RIGHT JOIN</code> is the mirror image: it keeps every row from the table written <strong>second</strong>. These two queries return
+the same rows:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">RIGHT JOIN, written for comparison</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: RIGHT JOIN, written for comparison</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> c.customer_id, c.first_name, o.order_id
+<span class="k">FROM</span> orders o
+<span class="k">RIGHT</span> <span class="k">JOIN</span> customers c
+  <span class="k">ON</span> o.customer_id = c.customer_id
+<span class="k">WHERE</span> o.order_id <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT c.customer_id, c.first_name, o.order_id
+FROM orders o
+RIGHT JOIN customers c
+  ON o.customer_id = c.customer_id
+WHERE o.order_id IS NULL
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>It is the same as <code>FROM customers c LEFT JOIN orders o</code>. Most analysts write only <code>LEFT JOIN</code> and order the tables
+so the one they want to keep comes first; a query that mixes left and right joins is hard to read. Know
+<code>RIGHT JOIN</code> so you can read other people's SQL.</p>
+<h2 id="full-outer-join">FULL OUTER JOIN</h2>
+<p><code>FULL OUTER JOIN</code> (or <code>FULL JOIN</code>) keeps unmatched rows from <strong>both</strong> sides. It is the reconciliation join:
+"what is in A but not B, in B but not A, and in both?"</p>
+<p>Example: compare customers who used the website while logged in (Sep to Nov 2025) with customers who ordered in
+the same months. Each side is first reduced to one row per customer. The parenthesized <code>SELECT DISTINCT</code>
+queries act as temporary tables, called derived tables; you will study them in
+<a href="../06-subqueries-ctes/02-subqueries-in-from-and-in.html">Subqueries in FROM and IN</a>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Web visitors versus buyers, Sep to Nov 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: Web visitors versus buyers, Sep to Nov 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">CASE</span>
+         <span class="k">WHEN</span> w.customer_id <span class="k">IS</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="s">&#x27;Bought, no logged-in visit&#x27;</span>
+         <span class="k">WHEN</span> b.customer_id <span class="k">IS</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="s">&#x27;Visited, did not buy&#x27;</span>
+         <span class="k">ELSE</span> <span class="s">&#x27;Visited and bought&#x27;</span>
+       <span class="k">END</span> <span class="k">AS</span> bucket,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> customers
+<span class="k">FROM</span> (<span class="k">SELECT</span> <span class="k">DISTINCT</span> customer_id
+      <span class="k">FROM</span> web_events
+      <span class="k">WHERE</span> customer_id <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>) w
+<span class="k">FULL</span> <span class="k">OUTER</span> <span class="k">JOIN</span>
+     (<span class="k">SELECT</span> <span class="k">DISTINCT</span> customer_id
+      <span class="k">FROM</span> orders
+      <span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-09-01&#x27;</span>
+        <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2025-12-01&#x27;</span>) b
+  <span class="k">ON</span> w.customer_id = b.customer_id
+<span class="k">GROUP</span> <span class="k">BY</span> bucket
+<span class="k">ORDER</span> <span class="k">BY</span> customers <span class="k">DESC</span>;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">SELECT CASE
+         WHEN w.customer_id IS NULL THEN &#x27;Bought, no logged-in visit&#x27;
+         WHEN b.customer_id IS NULL THEN &#x27;Visited, did not buy&#x27;
+         ELSE &#x27;Visited and bought&#x27;
+       END AS bucket,
+       COUNT(*) AS customers
+FROM (SELECT DISTINCT customer_id
+      FROM web_events
+      WHERE customer_id IS NOT NULL) w
+FULL OUTER JOIN
+     (SELECT DISTINCT customer_id
+      FROM orders
+      WHERE order_date &gt;= &#x27;2025-09-01&#x27;
+        AND order_date &lt;  &#x27;2025-12-01&#x27;) b
+  ON w.customer_id = b.customer_id
+GROUP BY bucket
+ORDER BY customers DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>288 customers visited without buying, 267 did both, and 22 bought without a logged-in visit (for example in a
+store, on a marketplace, or while logged out). Neither a left nor a right join alone shows all three groups. To get the customer id
+whichever side it came from, use <code>COALESCE(w.customer_id, b.customer_id)</code>.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">RIGHT and FULL OUTER JOIN support</span></p><p>PostgreSQL, SQL Server, Oracle, BigQuery and Snowflake support both. SQLite added <code>RIGHT</code> and <code>FULL OUTER JOIN</code>
+in version 3.39.0 (2022), so older SQLite tools reject them. MySQL supports <code>RIGHT JOIN</code> but has <strong>no</strong>
+<code>FULL OUTER JOIN</code>; emulate it by combining a left join with the unmatched rows of a right join.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="c">-- Every row of a, every row of b, matched where possible</span>
+<span class="k">SELECT</span> a.id <span class="k">AS</span> a_id, b.id <span class="k">AS</span> b_id
+<span class="k">FROM</span> a
+<span class="k">LEFT</span> <span class="k">JOIN</span> b <span class="k">ON</span> a.id = b.id
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> a.id, b.id
+<span class="k">FROM</span> a
+<span class="k">RIGHT</span> <span class="k">JOIN</span> b <span class="k">ON</span> a.id = b.id
+<span class="k">WHERE</span> a.id <span class="k">IS</span> <span class="k">NULL</span>;   <span class="c">-- only the b rows the first half missed</span></code></pre></figure>
+<p>You will often see the shorter version, <code>LEFT JOIN ... UNION ... RIGHT JOIN</code> with no <code>WHERE</code>. Plain <code>UNION</code>
+removes the matched rows that appear in both halves, but it also removes rows that are genuinely duplicated in
+the data, so the <code>UNION ALL</code> plus <code>WHERE a.id IS NULL</code> form above is the exact one.</p>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="05-joins/02-outer-joins#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Customers who never ordered</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>customer_id</code>, <code>first_name</code>, <code>last_name</code> and <code>segment</code> of every customer who has <strong>never placed an
+order</strong> of any status. One row per customer.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Customers who never ordered</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> c.customer_id, c.first_name, c.last_name, c.segment
+<span class="k">FROM</span> customers c
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT c.customer_id, c.first_name, c.last_name, c.segment
+FROM customers c</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>LEFT JOIN orders</code> and keep rows where <code>o.order_id IS NULL</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> c.customer_id, c.first_name, c.last_name, c.segment
+<span class="k">FROM</span> customers c
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders o <span class="k">ON</span> o.customer_id = c.customer_id
+<span class="k">WHERE</span> o.order_id <span class="k">IS</span> <span class="k">NULL</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Unmatched customers get NULL in every <code>orders</code> column. Testing the primary key <code>o.order_id</code> is safe because a
+real order never has a NULL id.</p></details><template class="sol-src">SELECT c.customer_id, c.first_name, c.last_name, c.segment
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.customer_id
+WHERE o.order_id IS NULL;</template></section>
+<section class="ex" id="ex-2" data-ex="05-joins/02-outer-joins#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Corporate customers' 2025 orders, zeros included</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For every customer in the <strong>Corporate</strong> segment, count their <strong>non-cancelled</strong> orders placed in <strong>2025</strong>.
+Return <code>customer_id</code>, <code>first_name</code> and <code>orders_2025</code>, one row per Corporate customer (113 rows), with 0 for
+customers who had no such order.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Corporate customers&#x27; 2025 orders, zeros included</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> c.customer_id, c.first_name, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders_2025
+<span class="k">FROM</span> customers c
+<span class="k">JOIN</span> orders o <span class="k">ON</span> o.customer_id = c.customer_id
+<span class="k">WHERE</span> c.segment = <span class="s">&#x27;Corporate&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> c.customer_id, c.first_name
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT c.customer_id, c.first_name, COUNT(*) AS orders_2025
+FROM customers c
+JOIN orders o ON o.customer_id = c.customer_id
+WHERE c.segment = &#x27;Corporate&#x27;
+GROUP BY c.customer_id, c.first_name</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>The segment filter is on the preserved table, so it goes in <code>WHERE</code>. The date and status filters are on the
+optional table, so they go in <code>ON</code>. Count <code>o.order_id</code>, not <code>*</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> c.customer_id,
+       c.first_name,
+       <span class="f">COUNT</span>(o.order_id) <span class="k">AS</span> orders_2025
+<span class="k">FROM</span> customers c
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders o
+  <span class="k">ON</span> o.customer_id = c.customer_id
+ <span class="k">AND</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+ <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+ <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">WHERE</span> c.segment = <span class="s">&#x27;Corporate&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> c.customer_id, c.first_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>34 Corporate customers had no qualifying order and show 0. Putting the order filters in <code>WHERE</code> would drop
+them, and <code>COUNT(*)</code> would show 1 for them.</p></details><template class="sol-src">SELECT c.customer_id,
+       c.first_name,
+       COUNT(o.order_id) AS orders_2025
+FROM customers c
+LEFT JOIN orders o
+  ON o.customer_id = c.customer_id
+ AND o.status &lt;&gt; &#x27;Cancelled&#x27;
+ AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+ AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+WHERE c.segment = &#x27;Corporate&#x27;
+GROUP BY c.customer_id, c.first_name;</template></section>
+<section class="ex" id="ex-3" data-ex="05-joins/02-outer-joins#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Departments with active headcount</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For every department, return <code>department_name</code> and <code>active_staff</code>, the number of employees with
+<code>termination_date IS NULL</code>. Include departments with no active staff (they would show 0). One row per
+department, most active staff first, ties broken by <code>department_name</code> A to Z.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Departments with active headcount</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>departments LEFT JOIN employees</code>, with <code>e.termination_date IS NULL</code> inside <code>ON</code>, and <code>COUNT(e.employee_id)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> d.department_name,
+       <span class="f">COUNT</span>(e.employee_id) <span class="k">AS</span> active_staff
+<span class="k">FROM</span> departments d
+<span class="k">LEFT</span> <span class="k">JOIN</span> employees e
+  <span class="k">ON</span> e.department_id = d.department_id
+ <span class="k">AND</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> d.department_name
+<span class="k">ORDER</span> <span class="k">BY</span> active_staff <span class="k">DESC</span>, d.department_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Here <code>e.termination_date IS NULL</code> describes which employees count, so it belongs in <code>ON</code>. In <code>WHERE</code> it would
+make a department whose staff have all left disappear: the join matches its former employees, and <code>WHERE</code> then
+removes every one of those rows. With the test in <code>ON</code>, that department survives with 0.</p></details><template class="sol-src">SELECT d.department_name,
+       COUNT(e.employee_id) AS active_staff
+FROM departments d
+LEFT JOIN employees e
+  ON e.department_id = d.department_id
+ AND e.termination_date IS NULL
+GROUP BY d.department_name
+ORDER BY active_staff DESC, d.department_name;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="05-joins/02-outer-joins#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span><code>customers</code> has 600 rows. What does <code>SELECT COUNT(*) FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id WHERE o.status = 'Cancelled'</code> count?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>All 600 customers, with cancelled orders where they exist</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>Only customer-order pairs where the order was cancelled</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>Customers with no cancelled orders</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>It fails, because WHERE cannot follow a LEFT JOIN</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Unmatched customers have <code>o.status</code> NULL, and <code>NULL = 'Cancelled'</code> is not true, so WHERE removes them. The result is the same as an inner join. To keep every customer, move the status test into <code>ON</code>.</p></div></div>
+<div class="chk" data-chk="05-joins/02-outer-joins#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>You need the employees who manage <strong>no</strong> store. Which query is correct?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>SELECT e.employee_id FROM employees e JOIN stores s ON s.manager_employee_id = e.employee_id WHERE s.store_id IS NULL</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>SELECT e.employee_id FROM employees e LEFT JOIN stores s ON s.manager_employee_id = e.employee_id WHERE s.store_id IS NULL</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>SELECT e.employee_id FROM employees e LEFT JOIN stores s ON s.manager_employee_id = e.employee_id AND s.store_id IS NULL</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span><code>SELECT e.employee_id FROM stores s LEFT JOIN employees e ON s.manager_employee_id = e.employee_id WHERE e.employee_id IS NULL</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The anti-join pattern keeps every employee, then keeps only those whose store side is NULL. The inner join can never produce a NULL <code>store_id</code>. Putting <code>IS NULL</code> in <code>ON</code> keeps every employee. The last query keeps stores, not employees.</p></div></div>
+<div class="chk" data-chk="05-joins/02-outer-joins#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Your team runs MySQL and needs all rows from two tables, matched where possible. What do you write?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span><code>FULL OUTER JOIN</code>, which MySQL supports</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span><code>CROSS JOIN</code></span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>A <code>LEFT JOIN</code>, then <code>UNION ALL</code> the <code>RIGHT JOIN</code> rows where the left key <code>IS NULL</code></span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>Two <code>INNER JOIN</code>s combined with <code>UNION</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">MySQL has no <code>FULL OUTER JOIN</code>. The left join gives all left rows; the right join filtered to unmatched rows adds the right rows the left join missed, without duplicating the matches.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>LEFT JOIN</code> keeps every left row; unmatched rows get NULL in the right table's columns.</li>
+<li>Count the right table's key, not <code>*</code>, to get true zeros.</li>
+<li><code>LEFT JOIN ... WHERE right_key IS NULL</code> finds rows with no match.</li>
+<li>Conditions on the optional table go in <code>ON</code>; in <code>WHERE</code> they turn the outer join back into an inner join.</li>
+<li>MySQL lacks <code>FULL OUTER JOIN</code>; SQLite needs 3.39 or later for <code>RIGHT</code> and <code>FULL</code>.</li>
+</ul><div class="lesson-done" data-lesson="05-joins/02-outer-joins" data-review="An outer join keeps unmatched rows and fills the other side with NULL; a condition on the optional table belongs in ON, because in WHERE it removes those NULL rows again."><p class="ld-review"><strong>Key idea:</strong> An outer join keeps unmatched rows and fills the other side with NULL; a condition on the optional table belongs in ON, because in WHERE it removes those NULL rows again.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/05-joins/01-inner-join.html"><span>Previous</span>INNER JOIN</a><a class="pg-next" href="../../course/05-joins/03-multi-table-joins.html"><span>Next</span>Joining three or more tables</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

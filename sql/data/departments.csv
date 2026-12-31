@@ -1,0 +1,10 @@
+department_id,department_name,annual_budget,location
+1,Executive,9000000,Mumbai
+2,Sales,42000000,Mumbai
+3,Operations,38000000,Pune
+4,Marketing,21000000,Bengaluru
+5,Finance,16000000,Mumbai
+6,Technology,55000000,Bengaluru
+7,Human Resources,9500000,Pune
+8,Customer Support,18000000,Hyderabad
+9,Data & Analytics,14000000,Bengaluru

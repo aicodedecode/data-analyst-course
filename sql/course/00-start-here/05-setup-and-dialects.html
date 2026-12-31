@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up a real database and know your dialect | SQL for Data Analysts</title>
+<meta name="description" content="Set up a real database and know your dialect: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. On day one of an analyst job you get access to a database and a SQL client, and you need to know which dialect it speaks before you copy any query from the internet">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/00-start-here/05-setup-and-dialects.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Set up a real database and know your dialect | SQL for Data Analysts">
+<meta property="og:description" content="Set up a real database and know your dialect: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. On day one of an analyst job you get access to a database and a SQL client, and you need to know which dialect it speaks before you copy any query from the internet">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/00-start-here/05-setup-and-dialects.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/00-start-here/index.html">00 Start here</a></li><li aria-current="page">Set up a real database and know your dialect</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 00</span><span class="ln-title">Start here</span></summary><ol><li><a href="../../course/00-start-here/01-how-this-course-works.html" data-lesson="00-start-here/01-how-this-course-works"><span class="ls-n">1</span><span class="ls-t">How this course works</span></a></li><li><a href="../../course/00-start-here/02-sql-in-the-analyst-job.html" data-lesson="00-start-here/02-sql-in-the-analyst-job"><span class="ls-n">2</span><span class="ls-t">SQL in the data analyst job</span></a></li><li><a href="../../course/00-start-here/03-relational-databases.html" data-lesson="00-start-here/03-relational-databases"><span class="ls-n">3</span><span class="ls-t">Tables, rows, keys and relationships</span></a></li><li><a href="../../course/00-start-here/04-meet-the-data.html" data-lesson="00-start-here/04-meet-the-data"><span class="ls-n">4</span><span class="ls-t">Meet the Brightcart datasets</span></a></li><li><a href="../../course/00-start-here/05-setup-and-dialects.html" aria-current="page" data-lesson="00-start-here/05-setup-and-dialects"><span class="ls-n">5</span><span class="ls-t">Set up a real database and know your dialect</span></a></li><li><a href="../../course/00-start-here/quiz.html" class="ls-quiz" data-quiz="00-start-here"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="00-start-here/05-setup-and-dialects"><header class="lesson-head"><p class="kicker">Module 00 · Lesson 5 of 5 · 45 min</p><h1>Set up a real database and know your dialect</h1><p class="job"><span class="job-label">On the job</span> On day one of an analyst job you get access to a database and a SQL client, and you need to know which dialect it speaks before you copy any query from the internet.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Load the Brightcart CSV files into SQLite or PostgreSQL on your own computer</li><li>Check that an import worked by counting rows and spotting empty strings that should be NULL</li><li>Name the main SQL dialects and the most common syntax differences between them</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Everything in this course runs in your browser, so you never have to install anything. But at work you will use a
+real database server and a desktop SQL client, and a portfolio project is more convincing when it runs on PostgreSQL.
+This lesson shows you how to load the Brightcart data on your own computer, and how the SQL dialects you will meet at
+work differ from the SQLite this site runs.</p>
+<h2 id="what-runs-on-this-site">What runs on this site</h2>
+<p>The editor on every page runs <strong>SQLite</strong>, a small, fast database engine compiled to run inside your browser. You can
+ask it which version it is:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Which engine am I using?</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Which engine am I using?</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">sqlite_version</span>() <span class="k">AS</span> sqlite_version;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT sqlite_version() AS sqlite_version;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>SQLite follows standard SQL closely, so almost everything you learn here works unchanged in PostgreSQL, SQL Server
+and MySQL. Where a dialect differs, lessons show the alternative in a labeled block like the ones below.</p>
+<p>Every database also keeps a catalog of its own tables. In SQLite it is a table called <code>sqlite_master</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">List the tables in the database</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: List the tables in the database</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> name
+<span class="k">FROM</span> sqlite_master
+<span class="k">WHERE</span> type = <span class="s">&#x27;table&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> name;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT name
+FROM sqlite_master
+WHERE type = &#x27;table&#x27;
+ORDER BY name;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>PostgreSQL, SQL Server, MySQL and Snowflake expose the same information through the standard <code>information_schema</code>
+views, for example <code>SELECT table_name FROM information_schema.tables;</code>.</p>
+<h2 id="the-data-files">The data files</h2>
+<p>Every Brightcart table is available as a CSV file with a header row. Download the ones you need:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Sales</th>
+<th>People</th>
+<th>Digital</th>
+<th>Finance and raw</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../data/customers.csv">customers.csv</a></td>
+<td><a href="../../data/departments.csv">departments.csv</a></td>
+<td><a href="../../data/web_events.csv">web_events.csv</a></td>
+<td><a href="../../data/gl_accounts.csv">gl_accounts.csv</a></td>
+</tr>
+<tr>
+<td><a href="../../data/orders.csv">orders.csv</a></td>
+<td><a href="../../data/employees.csv">employees.csv</a></td>
+<td><a href="../../data/app_logins.csv">app_logins.csv</a></td>
+<td><a href="../../data/gl_transactions.csv">gl_transactions.csv</a></td>
+</tr>
+<tr>
+<td><a href="../../data/order_items.csv">order_items.csv</a></td>
+<td><a href="../../data/salary_history.csv">salary_history.csv</a></td>
+<td><a href="../../data/subscriptions.csv">subscriptions.csv</a></td>
+<td><a href="../../data/budgets.csv">budgets.csv</a></td>
+</tr>
+<tr>
+<td><a href="../../data/products.csv">products.csv</a></td>
+<td></td>
+<td></td>
+<td><a href="../../data/raw_leads.csv">raw_leads.csv</a></td>
+</tr>
+<tr>
+<td><a href="../../data/stores.csv">stores.csv</a></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../../data/returns.csv">returns.csv</a></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>In these files an empty value (for example a customer with no email) is an empty field between two commas.</p>
+<h2 id="option-a-sqlite-with-a-desktop-client-easiest">Option A: SQLite with a desktop client (easiest)</h2>
+<p>SQLite needs no server: a whole database is one file on your disk. Pick one client:</p>
+<ul>
+<li><strong>DB Browser for SQLite</strong> (<a href="https://sqlitebrowser.org/">sqlitebrowser.org</a>): free, simple, made only for SQLite.</li>
+<li><strong>DBeaver Community</strong> (<a href="https://dbeaver.io/">dbeaver.io</a>): free, works with SQLite, PostgreSQL, SQL Server, MySQL
+  and more, so it is worth learning if you will use several databases.</li>
+</ul>
+<p>In DB Browser, choose <strong>New Database</strong>, save it as <code>brightcart.db</code>, then for each file use
+<strong>File &gt; Import &gt; Table from CSV file</strong>, tick <strong>Column names in first line</strong>, and keep the file name as the table name.
+If the table does not exist yet, the importer creates it and may store numbers as text; running the <code>CREATE TABLE</code>
+statements from the course's schema first, then importing into those tables, keeps the right types.
+In DBeaver, create a new SQLite connection to a new file, then right-click the connection and choose <strong>Import Data</strong>.</p>
+<p>If you prefer the command line, the <code>sqlite3</code> program from <a href="https://sqlite.org/download.html">sqlite.org</a> does the
+same. Create each table first (copy the <code>CREATE TABLE</code> statements from the course's schema), then import, skipping the
+header row:</p>
+<figure class="code"><figcaption><span class="lang">Shell</span><button type="button" class="btn-copy" aria-label="Copy Shell code">Copy</button></figcaption><pre tabindex="0"><code>sqlite3 brightcart.db
+# then, at the sqlite&gt; prompt, after running the CREATE TABLE statements:
+.import --csv --skip 1 data/customers.csv customers
+.import --csv --skip 1 data/orders.csv orders
+SELECT COUNT(*) FROM customers;   -- expect 600</code></pre></figure>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Empty strings that should be NULL</span></p><p>SQLite's importers store an empty CSV field as an empty string <code>''</code>, not as <code>NULL</code> (missing). Then
+<code>WHERE email IS NULL</code> finds nothing, and counts of "customers without an email" come out as zero. After importing,
+convert empty strings back with <code>NULLIF</code>, as in the example below, for every column that can be empty.</p></aside>
+<p>You can see the difference, and the fix, right here. This block builds a tiny table the way a careless import would:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Empty string versus NULL after an import</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Empty string versus NULL after an import</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TEMP</span> <span class="k">TABLE</span> imported_customers (customer_id <span class="k">INTEGER</span>, email <span class="k">TEXT</span>);  <span class="c">-- TEMP: a scratch table that disappears when the connection closes</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> imported_customers <span class="k">VALUES</span> (<span class="m">1</span>, <span class="s">&#x27;a@example.com&#x27;</span>), (<span class="m">2</span>, <span class="s">&#x27;&#x27;</span>), (<span class="m">3</span>, <span class="s">&#x27;&#x27;</span>);
+
+<span class="k">UPDATE</span> imported_customers
+<span class="k">SET</span> email = <span class="f">NULLIF</span>(email, <span class="s">&#x27;&#x27;</span>);   <span class="c">-- &#x27;&#x27; becomes NULL, real emails stay</span>
+
+<span class="k">SELECT</span> customer_id, email, email <span class="k">IS</span> <span class="k">NULL</span> <span class="k">AS</span> is_missing
+<span class="k">FROM</span> imported_customers;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">CREATE TEMP TABLE imported_customers (customer_id INTEGER, email TEXT);  -- TEMP: a scratch table that disappears when the connection closes
+INSERT INTO imported_customers VALUES (1, &#x27;a@example.com&#x27;), (2, &#x27;&#x27;), (3, &#x27;&#x27;);
+
+UPDATE imported_customers
+SET email = NULLIF(email, &#x27;&#x27;);   -- &#x27;&#x27; becomes NULL, real emails stay
+
+SELECT customer_id, email, email IS NULL AS is_missing
+FROM imported_customers;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Customers 2 and 3 now have a real <code>NULL</code> email, so <code>IS NULL</code> works as expected. You will meet <code>NULLIF</code> properly in
+module 3.</p>
+<h2 id="option-b-postgresql-best-for-a-portfolio">Option B: PostgreSQL (best for a portfolio)</h2>
+<p>PostgreSQL is free, open source and widely used by analytics teams. Install it from
+<a href="https://www.postgresql.org/download/">postgresql.org/download</a>; the installer includes <strong>psql</strong> (command line) and
+usually <strong>pgAdmin</strong> (a graphical client). DBeaver also connects to it.</p>
+<p>PostgreSQL has real date and time types, so declare them when you create the tables:</p>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> customers (
+  customer_id <span class="k">INTEGER</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  first_name  <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  last_name   <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  email       <span class="k">TEXT</span>,
+  phone       <span class="k">TEXT</span>,
+  city        <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  state       <span class="k">TEXT</span>,
+  country     <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  signup_date <span class="k">DATE</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  segment     <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  referred_by <span class="k">INTEGER</span> <span class="k">REFERENCES</span> customers (customer_id)
+);
+
+<span class="k">CREATE</span> <span class="k">TABLE</span> orders (
+  order_id      <span class="k">INTEGER</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  customer_id   <span class="k">INTEGER</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">REFERENCES</span> customers (customer_id),
+  order_date    <span class="k">TIMESTAMP</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  ship_date     <span class="k">DATE</span>,
+  status        <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  channel       <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  store_id      <span class="k">INTEGER</span>,          <span class="c">-- add REFERENCES stores (store_id) once stores exists</span>
+  region        <span class="k">TEXT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  discount_code <span class="k">TEXT</span>
+);</code></pre></figure>
+<p>Use <code>NUMERIC(12, 2)</code> for money columns such as <code>unit_price</code> and <code>amount</code>. Then load each file from psql with
+<code>\copy</code>, which reads the file from your computer:</p>
+<figure class="code"><figcaption><span class="lang">Shell</span><button type="button" class="btn-copy" aria-label="Copy Shell code">Copy</button></figcaption><pre tabindex="0"><code>psql -d brightcart
+# at the brightcart=# prompt:
+\copy customers FROM &#x27;data/customers.csv&#x27; WITH (FORMAT csv, HEADER true)
+\copy orders FROM &#x27;data/orders.csv&#x27; WITH (FORMAT csv, HEADER true)</code></pre></figure>
+<p>In CSV format PostgreSQL reads an unquoted empty field as <code>NULL</code>, so the empty-string problem does not arise.
+Because foreign keys are enforced, load parent tables before the tables that point to them: <code>departments</code>, then
+<code>employees</code>, <code>stores</code>, <code>customers</code> and <code>products</code>, then <code>orders</code>, <code>order_items</code> and <code>returns</code>, and the rest after.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Check every import</span></p><p>After loading, run <code>SELECT COUNT(*)</code> on each table and compare with the row counts in the previous lesson. Then
+count <code>NULL</code>s in a column you know has gaps, such as <code>customers.email</code> (26 of 600 are missing). A mismatch means
+the import went wrong.</p></aside>
+<h2 id="sql-dialects-at-a-glance">SQL dialects at a glance</h2>
+<p>SQL is an ISO standard, and the core you will spend most of your time on (<code>SELECT</code>, <code>WHERE</code>, <code>GROUP BY</code>, joins,
+window functions) is the same everywhere. Each product, or <strong>dialect</strong>, adds its own functions and differs in a
+few common places:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>PostgreSQL</th>
+<th>SQL Server (T-SQL)</th>
+<th>MySQL</th>
+<th>SQLite (this site)</th>
+<th>BigQuery</th>
+<th>Snowflake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Typical use</td>
+<td>Product and analytics databases</td>
+<td>Corporate, Microsoft stack, Power BI</td>
+<td>Web applications</td>
+<td>Embedded apps, local files</td>
+<td>Google Cloud data warehouse</td>
+<td>Cloud data warehouse</td>
+</tr>
+<tr>
+<td>First N rows</td>
+<td><code>LIMIT n</code> or <code>FETCH FIRST n ROWS ONLY</code></td>
+<td><code>TOP (n)</code> or <code>OFFSET ... FETCH</code></td>
+<td><code>LIMIT n</code></td>
+<td><code>LIMIT n</code></td>
+<td><code>LIMIT n</code></td>
+<td><code>LIMIT n</code>, <code>TOP n</code> or <code>FETCH</code></td>
+</tr>
+<tr>
+<td>Join text</td>
+<td>double pipe</td>
+<td><code>+</code> or <code>CONCAT(a, b)</code></td>
+<td><code>CONCAT(a, b)</code></td>
+<td>double pipe</td>
+<td>double pipe or <code>CONCAT</code></td>
+<td>double pipe or <code>CONCAT</code></td>
+</tr>
+<tr>
+<td>Quote a column name</td>
+<td><code>"order date"</code></td>
+<td><code>[order date]</code> or <code>"order date"</code></td>
+<td><code>`order date`</code></td>
+<td><code>"order date"</code></td>
+<td><code>`order date`</code></td>
+<td><code>"order date"</code></td>
+</tr>
+<tr>
+<td>Today's date</td>
+<td><code>CURRENT_DATE</code></td>
+<td><code>CAST(GETDATE() AS date)</code></td>
+<td><code>CURDATE()</code></td>
+<td><code>date('now')</code> (UTC)</td>
+<td><code>CURRENT_DATE()</code></td>
+<td><code>CURRENT_DATE()</code></td>
+</tr>
+<tr>
+<td>Date types</td>
+<td><code>DATE</code>, <code>TIMESTAMP</code></td>
+<td><code>date</code>, <code>datetime2</code></td>
+<td><code>DATE</code>, <code>DATETIME</code></td>
+<td>stored as <code>TEXT</code> here</td>
+<td><code>DATE</code>, <code>DATETIME</code>, <code>TIMESTAMP</code></td>
+<td><code>DATE</code>, <code>TIMESTAMP_NTZ</code></td>
+</tr>
+<tr>
+<td>Free way to try it</td>
+<td>Open source</td>
+<td>Developer and Express editions</td>
+<td>Community Server</td>
+<td>Built in everywhere</td>
+<td>Free sandbox</td>
+<td>30-day trial</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Double pipe" is the standard concatenation operator, written <code>first_name || ' ' || last_name</code>. In MySQL <code>||</code> means
+logical OR unless the server is configured otherwise, so use <code>CONCAT()</code> there.</p>
+<p>Here is the same request, "the five most expensive products", in four dialects. In SQLite:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Five most expensive products (SQLite)</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Five most expensive products (SQLite)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT product_name, unit_price
+FROM products
+ORDER BY unit_price DESC
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">5</span>;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="k">TOP</span> (<span class="m">5</span>) product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">5</span>;</code></pre></figure>
+<p>In BigQuery a table is named <code>project.dataset.table</code>; <code>my_project</code> below stands for your own project ID.</p>
+<figure class="code dialect"><figcaption><span class="lang">BigQuery</span><button type="button" class="btn-copy" aria-label="Copy BigQuery code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> <span class="q">`my_project.brightcart.products`</span>
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">5</span>;</code></pre></figure>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Things that surprise people moving between dialects</span></p><p>- <strong>Text comparison:</strong> <code>LIKE</code> is case-insensitive for English letters in SQLite and, with default settings, in
+  SQL Server and MySQL, but case-sensitive in PostgreSQL.
+- <strong>Division:</strong> <code>7 / 2</code> is <code>3</code> in SQLite, PostgreSQL and SQL Server (integer division) but <code>3.5000</code> in MySQL.
+- <strong>Unquoted names:</strong> PostgreSQL folds them to lowercase, Snowflake and Oracle to uppercase. Use lowercase names
+  with underscores and you will rarely notice.
+- <strong>Dates:</strong> SQLite stores dates as text and uses <code>strftime()</code> and <code>date()</code>; the others have date types and
+  functions such as <code>DATE_TRUNC</code> (PostgreSQL, Snowflake, BigQuery) or <code>DATEADD</code> (SQL Server, Snowflake).</p></aside>
+<p>When you start a job, find out the dialect first, and when you search for help online, include its name:
+"PostgreSQL first day of month", not just "SQL first day of month".</p>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="00-start-here/05-setup-and-dialects#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Ask the engine its version</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row with one column: the SQLite version this site runs, using the function <code>sqlite_version()</code>.</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: Ask the engine its version</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>A <code>SELECT</code> does not need a table: <code>SELECT some_function();</code> is a complete query.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">sqlite_version</span>();</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Functions such as <code>sqlite_version()</code> are dialect-specific. In PostgreSQL the equivalent is <code>SELECT version();</code>,
+and in SQL Server it is <code>SELECT @@VERSION;</code>.</p></details><template class="sol-src">SELECT sqlite_version();</template></section>
+<section class="ex" id="ex-2" data-ex="00-start-here/05-setup-and-dialects#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Verify an import</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>You have just loaded <code>order_items</code> into a new database and want to compare its size with the source. Return one row
+with one column: the number of rows in <code>order_items</code>.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: Verify an import</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> row_count
+<span class="k">FROM</span> orders;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT COUNT(*) AS row_count
+FROM orders;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>COUNT(*)</code> counts rows. Look back at the "How big is each table?" query in the previous lesson.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> row_count
+<span class="k">FROM</span> order_items;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Counting rows after every import is the quickest check that nothing was lost or duplicated. <code>order_items</code> should
+have 5,167 rows.</p></details><template class="sol-src">SELECT COUNT(*) AS row_count
+FROM order_items;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="00-start-here/05-setup-and-dialects#c1" data-a="1"><div class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span><p>You imported <code>customers.csv</code> into SQLite with DB Browser, and <code>SELECT COUNT(*) FROM customers WHERE email IS NULL</code>
+returns 0, although some customers have no email. What is the most likely cause?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>SQLite does not support NULL</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>The importer stored the missing emails as empty strings <code>''</code> instead of NULL</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>The CSV file has no header row</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span><code>IS NULL</code> only works in PostgreSQL</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">SQLite's importers turn empty CSV fields into empty strings. Convert them with <code>UPDATE customers SET email = NULLIF(email, '')</code>.</p></div></div>
+<div class="chk" data-chk="00-start-here/05-setup-and-dialects#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Which query returns the five most expensive products in SQL Server?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>SELECT product_name FROM products ORDER BY unit_price DESC LIMIT 5;</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>SELECT TOP (5) product_name FROM products ORDER BY unit_price DESC;</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>SELECT product_name FROM products ORDER BY unit_price DESC FETCH 5;</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span><code>SELECT FIRST 5 product_name FROM products ORDER BY unit_price DESC;</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">SQL Server does not support <code>LIMIT</code>. It uses <code>TOP (n)</code> after <code>SELECT</code>, or <code>OFFSET 0 ROWS FETCH NEXT 5 ROWS ONLY</code> after an <code>ORDER BY</code>.</p></div></div>
+<div class="chk" data-chk="00-start-here/05-setup-and-dialects#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>In SQLite and PostgreSQL, what does <code>SELECT 7 / 2;</code> return?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>3.5</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>3</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>4</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>An error</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Both values are integers, so the division is integer division and the fraction is dropped. MySQL returns 3.5000. Write <code>7.0 / 2</code> or <code>CAST(7 AS REAL) / 2</code> to keep the decimals.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>This site runs SQLite in the browser; nothing to install, and every run starts from fresh data.</li>
+<li>To practice locally, load the CSVs into SQLite (DB Browser or DBeaver) or PostgreSQL (psql <code>\copy</code>).</li>
+<li>After any import, count rows and check that missing values are <code>NULL</code>, not empty strings.</li>
+<li>The core of SQL is shared; dialects differ in row limits, text concatenation, quoting, dates and division.</li>
+</ul><div class="lesson-done" data-lesson="00-start-here/05-setup-and-dialects" data-review="Standard SQL is shared by every database, but each dialect differs in details like row limits, string concatenation and date functions; this site runs SQLite."><p class="ld-review"><strong>Key idea:</strong> Standard SQL is shared by every database, but each dialect differs in details like row limits, string concatenation and date functions; this site runs SQLite.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/00-start-here/04-meet-the-data.html"><span>Previous</span>Meet the Brightcart datasets</a><a class="pg-next" href="../../course/00-start-here/quiz.html"><span>Next</span>Module quiz: Start here</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

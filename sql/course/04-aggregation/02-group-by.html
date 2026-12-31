@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grouping with GROUP BY | SQL for Data Analysts</title>
+<meta name="description" content="Grouping with GROUP BY: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Breakdowns such as &quot;orders by channel&quot;, &quot;revenue by month&quot; or &quot;headcount by department&quot; are GROUP BY queries, and they make up a large share of analyst requests.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/04-aggregation/02-group-by.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Grouping with GROUP BY | SQL for Data Analysts">
+<meta property="og:description" content="Grouping with GROUP BY: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Breakdowns such as &quot;orders by channel&quot;, &quot;revenue by month&quot; or &quot;headcount by department&quot; are GROUP BY queries, and they make up a large share of analyst requests.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/04-aggregation/02-group-by.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/04-aggregation/index.html">04 Aggregation and grouping</a></li><li aria-current="page">Grouping with GROUP BY</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 04</span><span class="ln-title">Aggregation and grouping</span></summary><ol><li><a href="../../course/04-aggregation/01-aggregate-functions.html" data-lesson="04-aggregation/01-aggregate-functions"><span class="ls-n">1</span><span class="ls-t">COUNT, SUM, AVG, MIN and MAX</span></a></li><li><a href="../../course/04-aggregation/02-group-by.html" aria-current="page" data-lesson="04-aggregation/02-group-by"><span class="ls-n">2</span><span class="ls-t">Grouping with GROUP BY</span></a></li><li><a href="../../course/04-aggregation/03-having.html" data-lesson="04-aggregation/03-having"><span class="ls-n">3</span><span class="ls-t">Filtering groups with HAVING</span></a></li><li><a href="../../course/04-aggregation/04-conditional-aggregation.html" data-lesson="04-aggregation/04-conditional-aggregation"><span class="ls-n">4</span><span class="ls-t">Conditional aggregation</span></a></li><li><a href="../../course/04-aggregation/05-distinct-counts-and-ratios.html" data-lesson="04-aggregation/05-distinct-counts-and-ratios"><span class="ls-n">5</span><span class="ls-t">Distinct counts, ratios and percentages</span></a></li><li><a href="../../course/04-aggregation/06-order-of-execution.html" data-lesson="04-aggregation/06-order-of-execution"><span class="ls-n">6</span><span class="ls-t">How a query is evaluated</span></a></li><li><a href="../../course/04-aggregation/quiz.html" class="ls-quiz" data-quiz="04-aggregation"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="04-aggregation/02-group-by"><header class="lesson-head"><p class="kicker">Module 04 · Lesson 2 of 6 · 35 min</p><h1>Grouping with GROUP BY</h1><p class="job"><span class="job-label">On the job</span> Breakdowns such as "orders by channel", "revenue by month" or "headcount by department" are GROUP BY queries, and they make up a large share of analyst requests.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Group rows by one or more columns and aggregate each group</li><li>Apply the rule that every non-aggregated SELECT column must appear in GROUP BY</li><li>Group by an expression such as the order month</li><li>Recognize SQLite's bare-column leniency as a trap that other databases reject</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The previous lesson gave you one number for the whole table. Your manager now wants a breakdown: "How many orders
+came through each channel?" You need one number <strong>per channel</strong>, not one number overall. <code>GROUP BY</code> splits the rows
+into groups and runs the aggregates once per group.</p>
+<h2 id="one-row-per-group">One row per group</h2>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Orders per channel</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Orders per channel</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> channel,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> channel;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT channel,
+       COUNT(*) AS orders
+FROM orders
+GROUP BY channel;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The result has one row per channel: Marketplace, Online and Store. Think of it in three steps: the database sorts
+the 2,957 orders into piles by <code>channel</code>, counts each pile, and returns one row per pile with the pile's label
+and its count.</p>
+<p>Any aggregate works per group:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Salary profile of each department</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Salary profile of each department</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> department_id,
+       <span class="f">COUNT</span>(*)              <span class="k">AS</span> headcount,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(salary), <span class="m">0</span>) <span class="k">AS</span> avg_salary,
+       <span class="f">MAX</span>(hire_date)        <span class="k">AS</span> latest_hire
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> department_id
+<span class="k">ORDER</span> <span class="k">BY</span> department_id;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT department_id,
+       COUNT(*)              AS headcount,
+       ROUND(AVG(salary), 0) AS avg_salary,
+       MAX(hire_date)        AS latest_hire
+FROM employees
+WHERE termination_date IS NULL
+GROUP BY department_id
+ORDER BY department_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>WHERE</code> removed former employees first; then each department got one row. The result shape is "one row per
+department that has at least one active employee".</p>
+<h2 id="grouping-by-several-columns">Grouping by several columns</h2>
+<p>List more than one column to get one row per <strong>combination</strong>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Orders per channel and status</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Orders per channel and status</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> channel,
+       status,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> channel, status
+<span class="k">ORDER</span> <span class="k">BY</span> channel, status;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT channel,
+       status,
+       COUNT(*) AS orders
+FROM orders
+GROUP BY channel, status
+ORDER BY channel, status;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Only combinations that exist in the data appear. There is no "Marketplace, Shipped" row because no such order
+exists; <code>GROUP BY</code> never invents empty groups. (Producing a full grid with zeros needs a join to a list of all
+combinations, which you will see in the joins and time-analysis modules.)</p>
+<h2 id="the-group-by-rule">The GROUP BY rule</h2>
+<p>After grouping, each output row stands for many input rows. A column in <code>SELECT</code> must therefore have <strong>one value
+per group</strong>. That is guaranteed for two kinds of column:</p>
+<ol>
+<li>columns listed in <code>GROUP BY</code> (every row in the group shares the value), and</li>
+<li>aggregates (they reduce the group to one value).</li>
+</ol>
+<p>Anything else is ambiguous. Which <code>order_date</code> should the "West" row show when West has 1,000 orders?</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">SQLite's bare columns look like answers</span></p><p>SQLite accepts a column that is neither grouped nor aggregated and silently picks a value from some row in the
+group. The query below runs, but the <code>order_date</code> it shows means nothing. PostgreSQL, SQL Server and MySQL (in
+its default mode) reject it. Treat it as an error even when SQLite does not.</p></aside>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A query that only SQLite accepts</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: A query that only SQLite accepts</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> region,
+       order_date,          <span class="c">-- not grouped, not aggregated</span>
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> region;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT region,
+       order_date,          -- not grouped, not aggregated
+       COUNT(*) AS orders
+FROM orders
+GROUP BY region;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The fix depends on what you meant. If you wanted the latest order date per region, aggregate it:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Fixed: say which date you want</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Fixed: say which date you want</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> region,
+       <span class="f">MAX</span>(order_date) <span class="k">AS</span> latest_order,
+       <span class="f">COUNT</span>(*)        <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> region;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT region,
+       MAX(order_date) AS latest_order,
+       COUNT(*)        AS orders
+FROM orders
+GROUP BY region;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>If you wanted one row per region and date, add the column to <code>GROUP BY</code>. The result then has many more rows,
+which is a different question.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">How other databases enforce the rule</span></p><p><strong>PostgreSQL</strong>: error <code>column "orders.order_date" must appear in the GROUP BY clause or be used in an aggregate
+function</code>. It does allow other columns of a table when you group by that table's primary key, because they are
+then guaranteed to have one value. <strong>SQL Server</strong>: error 8120, <code>Column 'orders.order_date' is invalid in the
+select list because it is not contained in either an aggregate function or the GROUP BY clause</code>; no exceptions.
+<strong>MySQL</strong>: since 5.7.5 the <code>ONLY_FULL_GROUP_BY</code> SQL mode is on by default and gives error 1055. Older servers, or
+servers where an administrator removed that mode, behave like SQLite. When you knowingly want an arbitrary value,
+MySQL offers <code>ANY_VALUE(col)</code>, which makes the intent visible.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> region,
+       <span class="f">ANY_VALUE</span>(order_date) <span class="k">AS</span> some_order_date,  <span class="c">-- explicit: any value is fine</span>
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> region;</code></pre></figure>
+<p>The opposite direction is allowed everywhere: you may group by a column you do not show. <code>GROUP BY region, channel</code>
+with only <code>region</code> in <code>SELECT</code> is valid, but the result then has several rows per region with no label telling
+them apart, which confuses readers. Show what you group by.</p>
+<h2 id="null-forms-its-own-group">NULL forms its own group</h2>
+<p>Rows whose grouping value is NULL are collected into a single group:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Orders per discount code</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Orders per discount code</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> discount_code,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> discount_code
+<span class="k">ORDER</span> <span class="k">BY</span> orders <span class="k">DESC</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT discount_code,
+       COUNT(*) AS orders
+FROM orders
+GROUP BY discount_code
+ORDER BY orders DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The largest group has <code>discount_code</code> NULL: orders placed without a code. <code>GROUP BY</code> treats all NULLs as one group,
+even though <code>NULL = NULL</code> is not true in a <code>WHERE</code>. Give it a readable label with <code>COALESCE(discount_code, 'No code')</code>
+in both <code>SELECT</code> and <code>GROUP BY</code> if the report goes to a business audience.</p>
+<h2 id="grouping-by-an-expression-orders-per-month">Grouping by an expression: orders per month</h2>
+<p>You can group by any expression. Monthly trends group by the month part of a date. In SQLite,
+<code>strftime('%Y-%m', order_date)</code> turns <code>2025-03-14 10:22:05</code> into <code>2025-03</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Orders and customers per month in 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Orders and customers per month in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, order_date) <span class="k">AS</span> order_month,
+       <span class="f">COUNT</span>(*)                      <span class="k">AS</span> orders,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id)   <span class="k">AS</span> customers
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, order_date)
+<span class="k">ORDER</span> <span class="k">BY</span> order_month;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT strftime(&#x27;%Y-%m&#x27;, order_date) AS order_month,
+       COUNT(*)                      AS orders,
+       COUNT(DISTINCT customer_id)   AS customers
+FROM orders
+WHERE order_date &gt;= &#x27;2025-01-01&#x27;
+  AND order_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY strftime(&#x27;%Y-%m&#x27;, order_date)
+ORDER BY order_month;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Writing the expression twice (in <code>SELECT</code> and in <code>GROUP BY</code>) works in every database. SQLite, PostgreSQL and MySQL
+also let you write <code>GROUP BY order_month</code> (the alias) or <code>GROUP BY 1</code> (the first <code>SELECT</code> column). SQL Server
+accepts neither, so repeating the expression is the portable habit.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Month buckets in other databases</span></p><p>Each engine has its own date functions. All three below return one row per month.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">DATE_TRUNC</span>(<span class="s">&#x27;month&#x27;</span>, order_date) <span class="k">AS</span> order_month, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">DATE_TRUNC</span>(<span class="s">&#x27;month&#x27;</span>, order_date)
+<span class="k">ORDER</span> <span class="k">BY</span> order_month;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="c">-- SQL Server 2022+: DATETRUNC; older versions: YEAR(order_date), MONTH(order_date)</span>
+<span class="k">SELECT</span> <span class="f">DATETRUNC</span>(month, order_date) <span class="k">AS</span> order_month, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">DATETRUNC</span>(month, order_date)
+<span class="k">ORDER</span> <span class="k">BY</span> order_month;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">DATE_FORMAT</span>(order_date, <span class="s">&#x27;%Y-%m&#x27;</span>) <span class="k">AS</span> order_month, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> order_month
+<span class="k">ORDER</span> <span class="k">BY</span> order_month;</code></pre></figure>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">GROUP BY does not sort</span></p><p>Results often come back in group order, but no database promises it. Add <code>ORDER BY</code> whenever order matters,
+especially for months.</p></aside>
+<h2 id="money-by-group-the-general-ledger">Money by group: the general ledger</h2>
+<p><code>gl_transactions</code> holds every accounting posting, with revenue positive and costs negative. Grouping one year of it
+by account gives a compact profit and loss view:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Net amount per account, 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: Net amount per account, 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> account_id,
+       <span class="f">COUNT</span>(*)              <span class="k">AS</span> postings,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(amount), <span class="m">2</span>) <span class="k">AS</span> net_amount
+<span class="k">FROM</span> gl_transactions
+<span class="k">WHERE</span> txn_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> txn_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> account_id
+<span class="k">ORDER</span> <span class="k">BY</span> account_id;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT account_id,
+       COUNT(*)              AS postings,
+       ROUND(SUM(amount), 2) AS net_amount
+FROM gl_transactions
+WHERE txn_date &gt;= &#x27;2025-01-01&#x27;
+  AND txn_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY account_id
+ORDER BY account_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Accounts 4000 and 4100 are revenue (positive); the rest are costs (negative). You will turn these numbers into
+labeled columns with conditional aggregation later in this module.</p>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="04-aggregation/02-group-by#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Customers per segment</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per customer <code>segment</code> with two columns: <code>segment</code> and <code>customers</code> (the number of customers in it).</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Customers per segment</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> segment
+<span class="k">FROM</span> customers
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT segment
+FROM customers</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>GROUP BY segment and COUNT(*).</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> segment,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> customers
+<span class="k">FROM</span> customers
+<span class="k">GROUP</span> <span class="k">BY</span> segment;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Each segment becomes one group, and COUNT(*) counts its rows.</p></details><template class="sol-src">SELECT segment,
+       COUNT(*) AS customers
+FROM customers
+GROUP BY segment;</template></section>
+<section class="ex" id="ex-2" data-ex="04-aggregation/02-group-by#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Ledger net by year and cost center</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Using <code>gl_transactions</code>, return one row per year and <code>cost_center</code> with three columns: <code>txn_year</code> (the four-digit
+year of <code>txn_date</code>), <code>cost_center</code> and <code>net_amount</code> (the sum of <code>amount</code>, rounded to 2 decimals). Sort by <code>txn_year</code>,
+then <code>cost_center</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Ledger net by year and cost center</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>strftime('%Y', txn_date)</code> gives the year. Group by both the year expression and <code>cost_center</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, txn_date) <span class="k">AS</span> txn_year,
+       cost_center,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(amount), <span class="m">2</span>)    <span class="k">AS</span> net_amount
+<span class="k">FROM</span> gl_transactions
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, txn_date), cost_center
+<span class="k">ORDER</span> <span class="k">BY</span> txn_year, cost_center;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Two grouping columns give one row per year and cost-center combination: 2 years x 4 cost centers = 8 rows.</p></details><template class="sol-src">SELECT strftime(&#x27;%Y&#x27;, txn_date) AS txn_year,
+       cost_center,
+       ROUND(SUM(amount), 2)    AS net_amount
+FROM gl_transactions
+GROUP BY strftime(&#x27;%Y&#x27;, txn_date), cost_center
+ORDER BY txn_year, cost_center;</template></section>
+<section class="ex" id="ex-3" data-ex="04-aggregation/02-group-by#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Monthly signups in 2024</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per signup month in <strong>2024</strong> with two columns: <code>signup_month</code> (format <code>YYYY-MM</code>) and <code>signups</code>
+(the number of customers who signed up that month). Sort by <code>signup_month</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Monthly signups in 2024</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Filter <code>signup_date</code> to 2024 with a half-open range, then group by <code>strftime('%Y-%m', signup_date)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, signup_date) <span class="k">AS</span> signup_month,
+       <span class="f">COUNT</span>(*)                       <span class="k">AS</span> signups
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> signup_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span>
+  <span class="k">AND</span> signup_date &lt;  <span class="s">&#x27;2025-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, signup_date)
+<span class="k">ORDER</span> <span class="k">BY</span> signup_month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The expression in GROUP BY creates one bucket per month; WHERE limits the input to 2024 before grouping.</p></details><template class="sol-src">SELECT strftime(&#x27;%Y-%m&#x27;, signup_date) AS signup_month,
+       COUNT(*)                       AS signups
+FROM customers
+WHERE signup_date &gt;= &#x27;2024-01-01&#x27;
+  AND signup_date &lt;  &#x27;2025-01-01&#x27;
+GROUP BY strftime(&#x27;%Y-%m&#x27;, signup_date)
+ORDER BY signup_month;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="04-aggregation/02-group-by#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Which query is valid in PostgreSQL and SQL Server?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code>SELECT region, channel, COUNT(*) FROM orders GROUP BY region;</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>SELECT region, channel, COUNT(*) FROM orders GROUP BY region, channel;</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>SELECT region, COUNT(*) FROM orders;</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span><code>SELECT region, channel FROM orders GROUP BY COUNT(*);</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Every non-aggregated column in SELECT must be in GROUP BY. The first query leaves <code>channel</code> out, the third has no GROUP BY at all, and you cannot group by an aggregate.</p></div></div>
+<div class="chk" data-chk="04-aggregation/02-group-by#c2" data-a="2"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><code>SELECT region, order_date, COUNT(*) FROM orders GROUP BY region;</code> runs in SQLite. What does <code>order_date</code> show?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>The earliest order date in each region</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>The latest order date in each region</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>A value from some row in the group, with no guarantee which</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>Every order date in the region, separated by commas</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">SQLite fills a bare column from an arbitrary row of the group. It looks like data but answers no question. Use MIN or MAX, or add the column to GROUP BY.</p></div></div>
+<div class="chk" data-chk="04-aggregation/02-group-by#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>You group <code>orders</code> by <code>discount_code</code>, and 2,459 orders have no code. What happens to them?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>They are dropped, because NULL is not equal to NULL</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>They form one group whose <code>discount_code</code> is NULL</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Each becomes its own group of one row</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>The query fails</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">GROUP BY puts all NULLs in a single group. Label it with COALESCE if the audience needs a readable name.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>GROUP BY</code> returns one row per distinct combination of its columns; <code>WHERE</code> runs before grouping.</li>
+<li>Every <code>SELECT</code> column must be grouped or aggregated; SQLite's leniency hides bugs that other engines reject.</li>
+<li>Group by expressions for time buckets; repeat the expression in <code>GROUP BY</code> for portability.</li>
+<li>NULLs form one group; add <code>ORDER BY</code> because grouping does not sort.</li>
+</ul><div class="lesson-done" data-lesson="04-aggregation/02-group-by" data-review="GROUP BY returns one row per distinct combination of the grouping columns, and every column in SELECT must either be in GROUP BY or inside an aggregate."><p class="ld-review"><strong>Key idea:</strong> GROUP BY returns one row per distinct combination of the grouping columns, and every column in SELECT must either be in GROUP BY or inside an aggregate.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/04-aggregation/01-aggregate-functions.html"><span>Previous</span>COUNT, SUM, AVG, MIN and MAX</a><a class="pg-next" href="../../course/04-aggregation/03-having.html"><span>Next</span>Filtering groups with HAVING</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

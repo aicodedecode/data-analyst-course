@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star schema, facts and dimensions | SQL for Data Analysts</title>
+<meta name="description" content="Star schema, facts and dimensions: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Power BI models, data warehouses and most reporting tables you will touch are organized as star schemas, and building or querying one is a core analyst skill.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/11-data-modeling/03-star-schema.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Star schema, facts and dimensions | SQL for Data Analysts">
+<meta property="og:description" content="Star schema, facts and dimensions: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Power BI models, data warehouses and most reporting tables you will touch are organized as star schemas, and building or querying one is a core analyst skill.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/11-data-modeling/03-star-schema.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/11-data-modeling/index.html">11 Data modeling</a></li><li aria-current="page">Star schema, facts and dimensions</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 11</span><span class="ln-title">Data modeling</span></summary><ol><li><a href="../../course/11-data-modeling/01-normalization.html" data-lesson="11-data-modeling/01-normalization"><span class="ls-n">1</span><span class="ls-t">Normalization (1NF to 3NF)</span></a></li><li><a href="../../course/11-data-modeling/02-keys-and-relationships.html" data-lesson="11-data-modeling/02-keys-and-relationships"><span class="ls-n">2</span><span class="ls-t">Keys, relationships and ER diagrams</span></a></li><li><a href="../../course/11-data-modeling/03-star-schema.html" aria-current="page" data-lesson="11-data-modeling/03-star-schema"><span class="ls-n">3</span><span class="ls-t">Star schema, facts and dimensions</span></a></li><li><a href="../../course/11-data-modeling/04-grain.html" data-lesson="11-data-modeling/04-grain"><span class="ls-n">4</span><span class="ls-t">Grain, and why it matters</span></a></li><li><a href="../../course/11-data-modeling/05-slowly-changing-dimensions.html" data-lesson="11-data-modeling/05-slowly-changing-dimensions"><span class="ls-n">5</span><span class="ls-t">Slowly changing dimensions</span></a></li><li><a href="../../course/11-data-modeling/quiz.html" class="ls-quiz" data-quiz="11-data-modeling"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="11-data-modeling/03-star-schema"><header class="lesson-head"><p class="kicker">Module 11 · Lesson 3 of 5 · 40 min</p><h1>Star schema, facts and dimensions</h1><p class="job"><span class="job-label">On the job</span> Power BI models, data warehouses and most reporting tables you will touch are organized as star schemas, and building or querying one is a core analyst skill.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Distinguish fact tables (measurements) from dimension tables (descriptive context)</li><li>Build a small star schema from Brightcart source tables with CREATE TABLE ... AS</li><li>Explain conformed dimensions and combine two fact tables through a shared dimension</li><li>Compare star and snowflake designs and explain why Power BI works best with a star</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The finance team wants a Power BI report: revenue and margin by month, category, region, store and customer
+segment, sliced any way they like. You could hand them the source tables (<code>orders</code>, <code>order_items</code>, <code>products</code>,
+<code>customers</code>, <code>stores</code>), but every chart would need the right four-way join, and they would get the joins wrong.
+Instead, you reshape the data into a <strong>star schema</strong>: one table of measurements in the middle, surrounded by
+tables that describe them.</p>
+<h2 id="facts-and-dimensions">Facts and dimensions</h2>
+<p>A star schema has two kinds of table.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Fact table</th>
+<th>Dimension table</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Holds</td>
+<td>Measurements of a business event: quantity, revenue, cost</td>
+<td>Descriptive context: who, what, where, when</td>
+</tr>
+<tr>
+<td>Example rows</td>
+<td>One per order line</td>
+<td>One per product, customer, store, day</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>Long (thousands to billions of rows)</td>
+<td>Short and wide (tens to millions of rows)</td>
+</tr>
+<tr>
+<td>Columns</td>
+<td>Foreign keys to dimensions + numeric measures</td>
+<td>A key + many text attributes</td>
+</tr>
+<tr>
+<td>Used for</td>
+<td><code>SUM</code>, <code>COUNT</code>, <code>AVG</code></td>
+<td><code>GROUP BY</code>, filters, slicers</td>
+</tr>
+</tbody>
+</table></div>
+<p>The test for a column: if you would add it up, it belongs in the fact table; if you would group or filter by it,
+it belongs in a dimension. The design is named for its shape: the fact in the middle, each dimension joined to it
+by one line, like the points of a star.</p>
+<figure class="code"><figcaption><span class="lang">Text</span><button type="button" class="btn-copy" aria-label="Copy Text code">Copy</button></figcaption><pre tabindex="0"><code>                 dim_date
+                    |
+   dim_customer -- fact_sales -- dim_product
+                    |
+                 dim_store</code></pre></figure>
+<h2 id="building-a-star-from-brightcart">Building a star from Brightcart</h2>
+<p>The block below creates four dimensions and one fact table, then runs a typical report query. Read it top to
+bottom; each <code>CREATE TABLE ... AS</code> is one table of the star.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Build a star schema and query it</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Build a star schema and query it</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- When: one row per calendar day, with ready-made grouping columns</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> dim_date <span class="k">AS</span>
+<span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">days</span>(full_date) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2023-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(full_date, <span class="s">&#x27;+1 day&#x27;</span>) <span class="k">FROM</span> days <span class="k">WHERE</span> full_date &lt; <span class="s">&#x27;2025-12-31&#x27;</span>
+)
+<span class="k">SELECT</span> <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y%m%d&#x27;</span>, full_date) <span class="k">AS</span> <span class="k">INTEGER</span>)            <span class="k">AS</span> date_key,
+       full_date,
+       <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, full_date) <span class="k">AS</span> <span class="k">INTEGER</span>)                <span class="k">AS</span> year,
+       (<span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%m&#x27;</span>, full_date) <span class="k">AS</span> <span class="k">INTEGER</span>) + <span class="m">2</span>) / <span class="m">3</span>      <span class="k">AS</span> quarter,
+       <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, full_date)                              <span class="k">AS</span> year_month,
+       <span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">strftime</span>(<span class="s">&#x27;%w&#x27;</span>, full_date) <span class="k">IN</span> (<span class="s">&#x27;0&#x27;</span>, <span class="s">&#x27;6&#x27;</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> is_weekend
+<span class="k">FROM</span> days;
+
+<span class="c">-- What: products, with category and subcategory flattened in</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> dim_product <span class="k">AS</span>
+<span class="k">SELECT</span> product_id <span class="k">AS</span> product_key, product_name, category, subcategory,
+       <span class="f">COALESCE</span>(brand, <span class="s">&#x27;Unbranded&#x27;</span>) <span class="k">AS</span> brand
+<span class="k">FROM</span> products;
+
+<span class="c">-- Who: customers</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> dim_customer <span class="k">AS</span>
+<span class="k">SELECT</span> customer_id <span class="k">AS</span> customer_key, first_name || <span class="s">&#x27; &#x27;</span> || last_name <span class="k">AS</span> customer_name,
+       segment, city, <span class="f">COALESCE</span>(state, <span class="s">&#x27;Outside India&#x27;</span>) <span class="k">AS</span> state, country
+<span class="k">FROM</span> customers;
+
+<span class="c">-- Where: stores, plus one row for orders that have no store</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> dim_store <span class="k">AS</span>
+<span class="k">SELECT</span> store_id <span class="k">AS</span> store_key, store_name, city, region <span class="k">FROM</span> stores
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="m">0</span>, <span class="s">&#x27;No store (online or marketplace)&#x27;</span>, <span class="s">&#x27;n/a&#x27;</span>, <span class="s">&#x27;n/a&#x27;</span>;
+
+<span class="c">-- The fact: one row per order line</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> fact_sales <span class="k">AS</span>
+<span class="k">SELECT</span> oi.order_item_id,
+       oi.order_id,                                            <span class="c">-- degenerate dimension</span>
+       <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y%m%d&#x27;</span>, o.order_date) <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> date_key,
+       oi.product_id                <span class="k">AS</span> product_key,
+       o.customer_id                <span class="k">AS</span> customer_key,
+       <span class="f">COALESCE</span>(o.store_id, <span class="m">0</span>)      <span class="k">AS</span> store_key,
+       o.channel,
+       o.status,
+       oi.quantity,
+       oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">AS</span> net_revenue,
+       oi.quantity * p.unit_cost                       <span class="k">AS</span> cost
+<span class="k">FROM</span> order_items <span class="k">AS</span> oi
+<span class="k">JOIN</span> orders   <span class="k">AS</span> o <span class="k">ON</span> o.order_id = oi.order_id
+<span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.product_id = oi.product_id;
+
+<span class="c">-- A typical report: revenue and margin by year and category</span>
+<span class="k">SELECT</span> d.year,
+       p.category,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(f.net_revenue), <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(f.net_revenue - f.cost) / <span class="f">SUM</span>(f.net_revenue), <span class="m">1</span>) <span class="k">AS</span> margin_pct
+<span class="k">FROM</span> fact_sales <span class="k">AS</span> f
+<span class="k">JOIN</span> dim_date    <span class="k">AS</span> d <span class="k">ON</span> d.date_key = f.date_key
+<span class="k">JOIN</span> dim_product <span class="k">AS</span> p <span class="k">ON</span> p.product_key = f.product_key
+<span class="k">WHERE</span> f.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> d.year, p.category
+<span class="k">ORDER</span> <span class="k">BY</span> d.year, p.category;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">-- When: one row per calendar day, with ready-made grouping columns
+CREATE TABLE dim_date AS
+WITH RECURSIVE days(full_date) AS (
+  SELECT &#x27;2023-01-01&#x27;
+  UNION ALL
+  SELECT date(full_date, &#x27;+1 day&#x27;) FROM days WHERE full_date &lt; &#x27;2025-12-31&#x27;
+)
+SELECT CAST(strftime(&#x27;%Y%m%d&#x27;, full_date) AS INTEGER)            AS date_key,
+       full_date,
+       CAST(strftime(&#x27;%Y&#x27;, full_date) AS INTEGER)                AS year,
+       (CAST(strftime(&#x27;%m&#x27;, full_date) AS INTEGER) + 2) / 3      AS quarter,
+       strftime(&#x27;%Y-%m&#x27;, full_date)                              AS year_month,
+       CASE WHEN strftime(&#x27;%w&#x27;, full_date) IN (&#x27;0&#x27;, &#x27;6&#x27;) THEN 1 ELSE 0 END AS is_weekend
+FROM days;
+
+-- What: products, with category and subcategory flattened in
+CREATE TABLE dim_product AS
+SELECT product_id AS product_key, product_name, category, subcategory,
+       COALESCE(brand, &#x27;Unbranded&#x27;) AS brand
+FROM products;
+
+-- Who: customers
+CREATE TABLE dim_customer AS
+SELECT customer_id AS customer_key, first_name || &#x27; &#x27; || last_name AS customer_name,
+       segment, city, COALESCE(state, &#x27;Outside India&#x27;) AS state, country
+FROM customers;
+
+-- Where: stores, plus one row for orders that have no store
+CREATE TABLE dim_store AS
+SELECT store_id AS store_key, store_name, city, region FROM stores
+UNION ALL
+SELECT 0, &#x27;No store (online or marketplace)&#x27;, &#x27;n/a&#x27;, &#x27;n/a&#x27;;
+
+-- The fact: one row per order line
+CREATE TABLE fact_sales AS
+SELECT oi.order_item_id,
+       oi.order_id,                                            -- degenerate dimension
+       CAST(strftime(&#x27;%Y%m%d&#x27;, o.order_date) AS INTEGER) AS date_key,
+       oi.product_id                AS product_key,
+       o.customer_id                AS customer_key,
+       COALESCE(o.store_id, 0)      AS store_key,
+       o.channel,
+       o.status,
+       oi.quantity,
+       oi.quantity * oi.unit_price * (1 - oi.discount) AS net_revenue,
+       oi.quantity * p.unit_cost                       AS cost
+FROM order_items AS oi
+JOIN orders   AS o ON o.order_id = oi.order_id
+JOIN products AS p ON p.product_id = oi.product_id;
+
+-- A typical report: revenue and margin by year and category
+SELECT d.year,
+       p.category,
+       ROUND(SUM(f.net_revenue), 2) AS revenue,
+       ROUND(100.0 * SUM(f.net_revenue - f.cost) / SUM(f.net_revenue), 1) AS margin_pct
+FROM fact_sales AS f
+JOIN dim_date    AS d ON d.date_key = f.date_key
+JOIN dim_product AS p ON p.product_key = f.product_key
+WHERE f.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY d.year, p.category
+ORDER BY d.year, p.category;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The report query has the shape every star query has: <code>FROM</code> the fact, <code>JOIN</code> the dimensions you need on their
+keys, filter and group by dimension columns, aggregate fact columns. Whatever slice the finance team wants, only
+the dimension in the <code>GROUP BY</code> changes.</p>
+<p>Design choices worth noticing:</p>
+<ul>
+<li><strong>Date key as an integer</strong> (<code>20250314</code>): compact, sorts correctly and readable by humans. <code>dim_date</code> carries
+  <code>year</code>, <code>quarter</code> and <code>year_month</code>, so nobody writes date functions in reports.</li>
+<li><strong>No NULL foreign keys</strong>: online orders point to store key 0, "No store", instead of NULL. Inner joins then keep
+  every fact row, and reports show a labelled group instead of a blank.</li>
+<li><strong>Degenerate dimension</strong>: <code>order_id</code> stays in the fact table without a dimension of its own, so you can still
+  count orders or trace a line back to its order.</li>
+<li><strong>Cost captured on the fact</strong>: margin is a fact measure. The fact copies today's <code>unit_cost</code> because Brightcart
+  does not record historical cost; a production model would capture cost at the time of sale.</li>
+</ul>
+<aside class="callout co-note"><p class="co-head"><span class="co-icon" aria-hidden="true">i</span><span class="co-kind">Note</span><span class="co-title">What CREATE TABLE AS does not copy</span></p><p><code>CREATE TABLE ... AS SELECT</code> copies column names and rows, not primary keys, foreign keys or indexes. In a real
+warehouse you would create the tables with constraints first and load them with <code>INSERT INTO ... SELECT</code>
+(covered in <a href="../12-ddl-dml/01-create-table.html">Creating and changing data</a>), or let a tool such as dbt manage
+them.</p></aside>
+<h2 id="conformed-dimensions">Conformed dimensions</h2>
+<p>A <strong>conformed dimension</strong> is one dimension shared, with the same keys and meanings, by several fact tables. Because
+both facts speak the same "language", you can compare them side by side. Comparing facts through shared dimensions
+is called <strong>drilling across</strong>.</p>
+<p>Brightcart's web events and sales both refer to products. With one <code>dim_product</code>, you can put product views (from
+one fact) next to units sold (from another). The safe method: aggregate each fact to the dimension's grain first,
+then join the two results on the dimension key.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Drill across two facts through a conformed product dimension</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Drill across two facts through a conformed product dimension</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> dim_product <span class="k">AS</span>
+<span class="k">SELECT</span> product_id <span class="k">AS</span> product_key, product_name, category <span class="k">FROM</span> products;
+
+<span class="k">CREATE</span> <span class="k">TABLE</span> fact_web_events <span class="k">AS</span>
+<span class="k">SELECT</span> event_id, product_id <span class="k">AS</span> product_key, event_type, <span class="f">date</span>(event_time) <span class="k">AS</span> event_date
+<span class="k">FROM</span> web_events
+<span class="k">WHERE</span> product_id <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>;
+
+<span class="k">CREATE</span> <span class="k">TABLE</span> fact_sales <span class="k">AS</span>
+<span class="k">SELECT</span> oi.order_item_id, oi.product_id <span class="k">AS</span> product_key, <span class="f">date</span>(o.order_date) <span class="k">AS</span> order_date,
+       o.status, oi.quantity
+<span class="k">FROM</span> order_items <span class="k">AS</span> oi
+<span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.order_id = oi.order_id;
+
+<span class="k">WITH</span> views <span class="k">AS</span> (
+  <span class="k">SELECT</span> product_key, <span class="f">COUNT</span>(*) <span class="k">AS</span> product_views
+  <span class="k">FROM</span> fact_web_events
+  <span class="k">WHERE</span> event_type = <span class="s">&#x27;product_view&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> product_key
+),
+units <span class="k">AS</span> (
+  <span class="k">SELECT</span> product_key, <span class="f">SUM</span>(quantity) <span class="k">AS</span> units_sold
+  <span class="k">FROM</span> fact_sales
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> order_date <span class="k">BETWEEN</span> <span class="s">&#x27;2025-09-01&#x27;</span> <span class="k">AND</span> <span class="s">&#x27;2025-11-30&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> product_key
+)
+<span class="k">SELECT</span> p.category,
+       <span class="f">SUM</span>(<span class="f">COALESCE</span>(v.product_views, <span class="m">0</span>)) <span class="k">AS</span> product_views,
+       <span class="f">SUM</span>(<span class="f">COALESCE</span>(u.units_sold, <span class="m">0</span>))    <span class="k">AS</span> units_sold
+<span class="k">FROM</span> dim_product <span class="k">AS</span> p
+<span class="k">LEFT</span> <span class="k">JOIN</span> views <span class="k">AS</span> v <span class="k">ON</span> v.product_key = p.product_key
+<span class="k">LEFT</span> <span class="k">JOIN</span> units <span class="k">AS</span> u <span class="k">ON</span> u.product_key = p.product_key
+<span class="k">GROUP</span> <span class="k">BY</span> p.category
+<span class="k">ORDER</span> <span class="k">BY</span> p.category;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">CREATE TABLE dim_product AS
+SELECT product_id AS product_key, product_name, category FROM products;
+
+CREATE TABLE fact_web_events AS
+SELECT event_id, product_id AS product_key, event_type, date(event_time) AS event_date
+FROM web_events
+WHERE product_id IS NOT NULL;
+
+CREATE TABLE fact_sales AS
+SELECT oi.order_item_id, oi.product_id AS product_key, date(o.order_date) AS order_date,
+       o.status, oi.quantity
+FROM order_items AS oi
+JOIN orders AS o ON o.order_id = oi.order_id;
+
+WITH views AS (
+  SELECT product_key, COUNT(*) AS product_views
+  FROM fact_web_events
+  WHERE event_type = &#x27;product_view&#x27;
+  GROUP BY product_key
+),
+units AS (
+  SELECT product_key, SUM(quantity) AS units_sold
+  FROM fact_sales
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+    AND order_date BETWEEN &#x27;2025-09-01&#x27; AND &#x27;2025-11-30&#x27;
+  GROUP BY product_key
+)
+SELECT p.category,
+       SUM(COALESCE(v.product_views, 0)) AS product_views,
+       SUM(COALESCE(u.units_sold, 0))    AS units_sold
+FROM dim_product AS p
+LEFT JOIN views AS v ON v.product_key = p.product_key
+LEFT JOIN units AS u ON u.product_key = p.product_key
+GROUP BY p.category
+ORDER BY p.category;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Both measures cover the web data's period (September to November 2025). Each fact is reduced to one row per
+product before the join, so neither can multiply the other. <code>order_date</code> here holds only the date, so <code>BETWEEN</code>
+with the last day is safe.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Joining two fact tables directly</span></p><p><code>fact_sales JOIN fact_web_events ON product_key</code> pairs every sale of a product with every view of it: a product
+with 200 lines and 300 views produces 60,000 rows, and both sums are inflated. Facts relate through dimensions.
+Aggregate each fact to a shared grain, then join the aggregates (or let the BI tool do it through the shared
+dimension).</p></aside>
+<h2 id="star-vs-snowflake">Star vs snowflake</h2>
+<p>In a <strong>snowflake schema</strong>, dimensions are normalized into further tables: <code>dim_product</code> keeps a <code>category_key</code>, and
+category names live in <code>dim_category</code>. It saves a little space and avoids repeating category names, at the cost of
+one more join in every query.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A snowflaked product dimension needs an extra join</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: A snowflaked product dimension needs an extra join</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> dim_category <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> category) <span class="k">AS</span> category_key, category
+<span class="k">FROM</span> (<span class="k">SELECT</span> <span class="k">DISTINCT</span> category <span class="k">FROM</span> products);
+
+<span class="k">CREATE</span> <span class="k">TABLE</span> dim_product_snow <span class="k">AS</span>
+<span class="k">SELECT</span> p.product_id <span class="k">AS</span> product_key, p.product_name, c.category_key
+<span class="k">FROM</span> products <span class="k">AS</span> p
+<span class="k">JOIN</span> dim_category <span class="k">AS</span> c <span class="k">ON</span> c.category = p.category;
+
+<span class="k">SELECT</span> c.category, <span class="f">SUM</span>(oi.quantity) <span class="k">AS</span> units
+<span class="k">FROM</span> order_items <span class="k">AS</span> oi
+<span class="k">JOIN</span> dim_product_snow <span class="k">AS</span> p <span class="k">ON</span> p.product_key = oi.product_id
+<span class="k">JOIN</span> dim_category     <span class="k">AS</span> c <span class="k">ON</span> c.category_key = p.category_key
+<span class="k">GROUP</span> <span class="k">BY</span> c.category
+<span class="k">ORDER</span> <span class="k">BY</span> c.category;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="16">CREATE TABLE dim_category AS
+SELECT ROW_NUMBER() OVER (ORDER BY category) AS category_key, category
+FROM (SELECT DISTINCT category FROM products);
+
+CREATE TABLE dim_product_snow AS
+SELECT p.product_id AS product_key, p.product_name, c.category_key
+FROM products AS p
+JOIN dim_category AS c ON c.category = p.category;
+
+SELECT c.category, SUM(oi.quantity) AS units
+FROM order_items AS oi
+JOIN dim_product_snow AS p ON p.product_key = oi.product_id
+JOIN dim_category     AS c ON c.category_key = p.category_key
+GROUP BY c.category
+ORDER BY c.category;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Star</th>
+<th>Snowflake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dimensions</td>
+<td>Denormalized, one table each</td>
+<td>Normalized into several tables</td>
+</tr>
+<tr>
+<td>Joins per query</td>
+<td>One per dimension</td>
+<td>More</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Slightly more repetition</td>
+<td>Slightly less</td>
+</tr>
+<tr>
+<td>Ease of use</td>
+<td>Simpler for analysts and BI tools</td>
+<td>Harder to navigate</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dimension tables are small compared to facts, so the space a snowflake saves rarely matters. Most teams default to
+a star and snowflake only where a sub-dimension is shared or very large.</p>
+<h2 id="why-power-bi-prefers-a-star">Why Power BI prefers a star</h2>
+<p>Microsoft's guidance for Power BI is to model data as a star schema
+(<a href="https://learn.microsoft.com/en-us/power-bi/guidance/star-schema">Understand star schema and the importance for Power BI</a>).
+The main reasons:</p>
+<ul>
+<li><strong>Filters flow one way, cleanly</strong>: each dimension filters the fact through a single one-to-many relationship.
+  Snowflakes create chains, and flat tables or fact-to-fact links create ambiguous or many-to-many paths.</li>
+<li><strong>Simpler DAX</strong>: measures like <code>SUM(fact_sales[net_revenue])</code> work for every slicer automatically, because
+  every dimension reaches the fact in one hop.</li>
+<li><strong>Compression and speed</strong>: the in-memory engine compresses long, narrow fact tables of integer keys and numbers
+  very well, while text lives once in small dimension tables.</li>
+<li><strong>Usability</strong>: report authors see "Product", "Customer", "Date" and one table of numbers, which matches how they
+  think about the business.</li>
+</ul>
+<figure class="code"><figcaption><span class="lang">DAX</span><button type="button" class="btn-copy" aria-label="Copy DAX code">Copy</button></figcaption><pre tabindex="0"><code>Revenue := SUM ( fact_sales<span class="q">[net_revenue]</span> )
+Margin % := DIVIDE ( <span class="q">[Revenue]</span> - SUM ( fact_sales<span class="q">[cost]</span> ), <span class="q">[Revenue]</span> )</code></pre></figure>
+<p><code>DIVIDE</code> is DAX's safe division, the same idea as <code>NULLIF</code> in SQL.</p>
+<aside class="callout co-job"><p class="co-head"><span class="co-icon" aria-hidden="true">◆</span><span class="co-kind">On the job</span><span class="co-title">Where this happens at work</span></p><p>Analysts often write the SQL views that feed Power BI: one view per dimension and one per fact. If the model
+starts as one wide table, splitting it into a star is usually the single biggest improvement in report speed and
+DAX simplicity.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="11-data-modeling/03-star-schema#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Weekend vs weekday revenue</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>The starter builds <code>dim_date</code> and <code>fact_sales</code>. Add a query that returns <code>year</code>, <code>day_type</code> (<code>'Weekend'</code> when
+<code>is_weekend = 1</code>, otherwise <code>'Weekday'</code>) and <code>revenue</code> (sum of <code>net_revenue</code> for non-cancelled lines, rounded to
+2 decimals). One row per year and day type, sorted by <code>year</code>, then <code>day_type</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: Weekend vs weekday revenue</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> dim_date <span class="k">AS</span>
+<span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">days</span>(full_date) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2023-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(full_date, <span class="s">&#x27;+1 day&#x27;</span>) <span class="k">FROM</span> days <span class="k">WHERE</span> full_date &lt; <span class="s">&#x27;2025-12-31&#x27;</span>
+)
+<span class="k">SELECT</span> <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y%m%d&#x27;</span>, full_date) <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> date_key,
+       <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, full_date) <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> year,
+       <span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">strftime</span>(<span class="s">&#x27;%w&#x27;</span>, full_date) <span class="k">IN</span> (<span class="s">&#x27;0&#x27;</span>, <span class="s">&#x27;6&#x27;</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> is_weekend
+<span class="k">FROM</span> days;
+
+<span class="k">CREATE</span> <span class="k">TABLE</span> fact_sales <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y%m%d&#x27;</span>, o.order_date) <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> date_key,
+       o.status,
+       oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">AS</span> net_revenue
+<span class="k">FROM</span> order_items <span class="k">AS</span> oi
+<span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.order_id = oi.order_id;
+
+<span class="c">-- your query here</span>
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">CREATE TABLE dim_date AS
+WITH RECURSIVE days(full_date) AS (
+  SELECT &#x27;2023-01-01&#x27;
+  UNION ALL
+  SELECT date(full_date, &#x27;+1 day&#x27;) FROM days WHERE full_date &lt; &#x27;2025-12-31&#x27;
+)
+SELECT CAST(strftime(&#x27;%Y%m%d&#x27;, full_date) AS INTEGER) AS date_key,
+       CAST(strftime(&#x27;%Y&#x27;, full_date) AS INTEGER) AS year,
+       CASE WHEN strftime(&#x27;%w&#x27;, full_date) IN (&#x27;0&#x27;, &#x27;6&#x27;) THEN 1 ELSE 0 END AS is_weekend
+FROM days;
+
+CREATE TABLE fact_sales AS
+SELECT CAST(strftime(&#x27;%Y%m%d&#x27;, o.order_date) AS INTEGER) AS date_key,
+       o.status,
+       oi.quantity * oi.unit_price * (1 - oi.discount) AS net_revenue
+FROM order_items AS oi
+JOIN orders AS o ON o.order_id = oi.order_id;
+
+-- your query here</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join <code>fact_sales</code> to <code>dim_date</code> on <code>date_key</code>, filter <code>status &lt;&gt; 'Cancelled'</code>, and group by <code>d.year</code> and a CASE on
+<code>d.is_weekend</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">CREATE</span> <span class="k">TABLE</span> dim_date <span class="k">AS</span>
+<span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">days</span>(full_date) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2023-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(full_date, <span class="s">&#x27;+1 day&#x27;</span>) <span class="k">FROM</span> days <span class="k">WHERE</span> full_date &lt; <span class="s">&#x27;2025-12-31&#x27;</span>
+)
+<span class="k">SELECT</span> <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y%m%d&#x27;</span>, full_date) <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> date_key,
+       <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, full_date) <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> year,
+       <span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">strftime</span>(<span class="s">&#x27;%w&#x27;</span>, full_date) <span class="k">IN</span> (<span class="s">&#x27;0&#x27;</span>, <span class="s">&#x27;6&#x27;</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> is_weekend
+<span class="k">FROM</span> days;
+
+<span class="k">CREATE</span> <span class="k">TABLE</span> fact_sales <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y%m%d&#x27;</span>, o.order_date) <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> date_key,
+       o.status,
+       oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">AS</span> net_revenue
+<span class="k">FROM</span> order_items <span class="k">AS</span> oi
+<span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.order_id = oi.order_id;
+
+<span class="k">SELECT</span> d.year,
+       <span class="k">CASE</span> <span class="k">WHEN</span> d.is_weekend = <span class="m">1</span> <span class="k">THEN</span> <span class="s">&#x27;Weekend&#x27;</span> <span class="k">ELSE</span> <span class="s">&#x27;Weekday&#x27;</span> <span class="k">END</span> <span class="k">AS</span> day_type,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(f.net_revenue), <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> fact_sales <span class="k">AS</span> f
+<span class="k">JOIN</span> dim_date <span class="k">AS</span> d <span class="k">ON</span> d.date_key = f.date_key
+<span class="k">WHERE</span> f.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> d.year, day_type
+<span class="k">ORDER</span> <span class="k">BY</span> d.year, day_type;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Once <code>is_weekend</code> lives in the date dimension, every report can slice by it without date functions. Weekdays bring
+in more revenue mainly because there are five of them for every two weekend days.</p></details><template class="sol-src">CREATE TABLE dim_date AS
+WITH RECURSIVE days(full_date) AS (
+  SELECT &#x27;2023-01-01&#x27;
+  UNION ALL
+  SELECT date(full_date, &#x27;+1 day&#x27;) FROM days WHERE full_date &lt; &#x27;2025-12-31&#x27;
+)
+SELECT CAST(strftime(&#x27;%Y%m%d&#x27;, full_date) AS INTEGER) AS date_key,
+       CAST(strftime(&#x27;%Y&#x27;, full_date) AS INTEGER) AS year,
+       CASE WHEN strftime(&#x27;%w&#x27;, full_date) IN (&#x27;0&#x27;, &#x27;6&#x27;) THEN 1 ELSE 0 END AS is_weekend
+FROM days;
+
+CREATE TABLE fact_sales AS
+SELECT CAST(strftime(&#x27;%Y%m%d&#x27;, o.order_date) AS INTEGER) AS date_key,
+       o.status,
+       oi.quantity * oi.unit_price * (1 - oi.discount) AS net_revenue
+FROM order_items AS oi
+JOIN orders AS o ON o.order_id = oi.order_id;
+
+SELECT d.year,
+       CASE WHEN d.is_weekend = 1 THEN &#x27;Weekend&#x27; ELSE &#x27;Weekday&#x27; END AS day_type,
+       ROUND(SUM(f.net_revenue), 2) AS revenue
+FROM fact_sales AS f
+JOIN dim_date AS d ON d.date_key = f.date_key
+WHERE f.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY d.year, day_type
+ORDER BY d.year, day_type;</template></section>
+<section class="ex" id="ex-2" data-ex="11-data-modeling/03-star-schema#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Revenue by segment and store region</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Build <code>dim_customer</code> (customer key and <code>segment</code>), <code>dim_store</code> (store key and <code>region</code>, plus a row with key 0 and
+region <code>'No store'</code>) and <code>fact_sales</code> (customer key, store key with 0 for NULL <code>store_id</code>, <code>status</code> and
+<code>net_revenue</code>). Then return <code>segment</code>, <code>store_region</code> and <code>revenue</code> (non-cancelled, rounded to 2 decimals). One row
+per segment and store region, sorted by <code>segment</code>, then <code>store_region</code>.</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: Revenue by segment and store region</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>dim_store</code> is <code>SELECT store_id AS store_key, region FROM stores UNION ALL SELECT 0, 'No store'</code>. In the fact, use
+<code>COALESCE(o.store_id, 0)</code>. The final query joins the fact to both dimensions with inner joins.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">CREATE</span> <span class="k">TABLE</span> dim_customer <span class="k">AS</span>
+<span class="k">SELECT</span> customer_id <span class="k">AS</span> customer_key, segment <span class="k">FROM</span> customers;
+
+<span class="k">CREATE</span> <span class="k">TABLE</span> dim_store <span class="k">AS</span>
+<span class="k">SELECT</span> store_id <span class="k">AS</span> store_key, region <span class="k">FROM</span> stores
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="m">0</span>, <span class="s">&#x27;No store&#x27;</span>;
+
+<span class="k">CREATE</span> <span class="k">TABLE</span> fact_sales <span class="k">AS</span>
+<span class="k">SELECT</span> o.customer_id <span class="k">AS</span> customer_key,
+       <span class="f">COALESCE</span>(o.store_id, <span class="m">0</span>) <span class="k">AS</span> store_key,
+       o.status,
+       oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">AS</span> net_revenue
+<span class="k">FROM</span> order_items <span class="k">AS</span> oi
+<span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.order_id = oi.order_id;
+
+<span class="k">SELECT</span> c.segment,
+       s.region <span class="k">AS</span> store_region,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(f.net_revenue), <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> fact_sales <span class="k">AS</span> f
+<span class="k">JOIN</span> dim_customer <span class="k">AS</span> c <span class="k">ON</span> c.customer_key = f.customer_key
+<span class="k">JOIN</span> dim_store    <span class="k">AS</span> s <span class="k">ON</span> s.store_key = f.store_key
+<span class="k">WHERE</span> f.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> c.segment, s.region
+<span class="k">ORDER</span> <span class="k">BY</span> c.segment, store_region;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The "No store" member means inner joins keep online and marketplace sales. With a NULL store key, an inner join
+would drop more than two-thirds of the orders without any error.</p></details><template class="sol-src">CREATE TABLE dim_customer AS
+SELECT customer_id AS customer_key, segment FROM customers;
+
+CREATE TABLE dim_store AS
+SELECT store_id AS store_key, region FROM stores
+UNION ALL
+SELECT 0, &#x27;No store&#x27;;
+
+CREATE TABLE fact_sales AS
+SELECT o.customer_id AS customer_key,
+       COALESCE(o.store_id, 0) AS store_key,
+       o.status,
+       oi.quantity * oi.unit_price * (1 - oi.discount) AS net_revenue
+FROM order_items AS oi
+JOIN orders AS o ON o.order_id = oi.order_id;
+
+SELECT c.segment,
+       s.region AS store_region,
+       ROUND(SUM(f.net_revenue), 2) AS revenue
+FROM fact_sales AS f
+JOIN dim_customer AS c ON c.customer_key = f.customer_key
+JOIN dim_store    AS s ON s.store_key = f.store_key
+WHERE f.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY c.segment, s.region
+ORDER BY c.segment, store_region;</template></section>
+<section class="ex" id="ex-3" data-ex="11-data-modeling/03-star-schema#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Views and units by category, through a conformed dimension</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each product <strong>category</strong>, compare web interest with sales during the web data's period. Return <code>category</code>,
+<code>product_views</code> (number of <code>product_view</code> events in <code>web_events</code>) and <code>units_sold</code> (sum of <code>quantity</code> on
+non-cancelled orders dated <strong>1 September to 30 November 2025</strong>). Aggregate each source to one row per product
+first, then join both to <code>products</code>. One row per category, sorted by <code>product_views</code> descending, then <code>category</code>.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: Views and units by category, through a conformed dimension</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Two CTEs, <code>views</code> and <code>units</code>, each grouped by <code>product_id</code>. Then <code>FROM products LEFT JOIN views ... LEFT JOIN
+units ...</code> and <code>SUM(COALESCE(..., 0))</code> grouped by category. Use <code>o.order_date &gt;= '2025-09-01' AND o.order_date &lt;
+'2025-12-01'</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> views <span class="k">AS</span> (
+  <span class="k">SELECT</span> product_id, <span class="f">COUNT</span>(*) <span class="k">AS</span> product_views
+  <span class="k">FROM</span> web_events
+  <span class="k">WHERE</span> event_type = <span class="s">&#x27;product_view&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> product_id
+),
+units <span class="k">AS</span> (
+  <span class="k">SELECT</span> oi.product_id, <span class="f">SUM</span>(oi.quantity) <span class="k">AS</span> units_sold
+  <span class="k">FROM</span> order_items <span class="k">AS</span> oi
+  <span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-09-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> oi.product_id
+)
+<span class="k">SELECT</span> p.category,
+       <span class="f">SUM</span>(<span class="f">COALESCE</span>(v.product_views, <span class="m">0</span>)) <span class="k">AS</span> product_views,
+       <span class="f">SUM</span>(<span class="f">COALESCE</span>(u.units_sold, <span class="m">0</span>))    <span class="k">AS</span> units_sold
+<span class="k">FROM</span> products <span class="k">AS</span> p
+<span class="k">LEFT</span> <span class="k">JOIN</span> views <span class="k">AS</span> v <span class="k">ON</span> v.product_id = p.product_id
+<span class="k">LEFT</span> <span class="k">JOIN</span> units <span class="k">AS</span> u <span class="k">ON</span> u.product_id = p.product_id
+<span class="k">GROUP</span> <span class="k">BY</span> p.category
+<span class="k">ORDER</span> <span class="k">BY</span> product_views <span class="k">DESC</span>, p.category;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>products</code> plays the conformed dimension. Because each source is reduced to one row per product before the joins,
+views and units cannot multiply each other. <code>order_date</code> has a time part, so the half-open range is required here.</p></details><template class="sol-src">WITH views AS (
+  SELECT product_id, COUNT(*) AS product_views
+  FROM web_events
+  WHERE event_type = &#x27;product_view&#x27;
+  GROUP BY product_id
+),
+units AS (
+  SELECT oi.product_id, SUM(oi.quantity) AS units_sold
+  FROM order_items AS oi
+  JOIN orders AS o ON o.order_id = oi.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-09-01&#x27; AND o.order_date &lt; &#x27;2025-12-01&#x27;
+  GROUP BY oi.product_id
+)
+SELECT p.category,
+       SUM(COALESCE(v.product_views, 0)) AS product_views,
+       SUM(COALESCE(u.units_sold, 0))    AS units_sold
+FROM products AS p
+LEFT JOIN views AS v ON v.product_id = p.product_id
+LEFT JOIN units AS u ON u.product_id = p.product_id
+GROUP BY p.category
+ORDER BY product_views DESC, p.category;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="11-data-modeling/03-star-schema#c1" data-a="2"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Which column belongs in a fact table rather than a dimension table?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code>product_name</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>customer_segment</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>net_revenue</code> for an order line</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span><code>store_region</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Facts hold measurements you aggregate. Names, segments and regions describe the context and belong in dimensions, where you group and filter by them.</p></div></div>
+<div class="chk" data-chk="11-data-modeling/03-star-schema#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Why does the star schema in this lesson give online orders store key 0 ("No store") instead of NULL?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>SQLite cannot store NULL in integer columns</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>So inner joins to <code>dim_store</code> keep those fact rows and reports show a labelled group instead of losing them</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>Because 0 sorts before other keys</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>To make the store dimension larger</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">A NULL foreign key fails every inner join, so those sales would silently vanish from any report that touches the store dimension. A dedicated "unknown / not applicable" member is standard practice.</p></div></div>
+<div class="chk" data-chk="11-data-modeling/03-star-schema#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>You need product views (from <code>fact_web_events</code>) next to units sold (from <code>fact_sales</code>) by product. What is the correct approach?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>Join the two fact tables on <code>product_key</code>, then sum both measures</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Aggregate each fact to one row per product, then join the results through the shared product dimension</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Union the two fact tables and sum everything</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>Copy the views column into fact_sales</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Joining facts directly pairs every sale with every view of the same product and inflates both sums. Drilling across through a conformed dimension keeps each measure at its own correct total.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Facts hold measurements at a declared grain; dimensions hold the descriptive attributes you group and filter by.</li>
+<li>Star queries: <code>FROM</code> the fact, join dimensions on keys, group by dimension columns, aggregate fact columns.</li>
+<li>Use an "unknown" dimension member instead of NULL foreign keys, and keep identifiers like <code>order_id</code> as
+  degenerate dimensions.</li>
+<li>Combine facts only through conformed dimensions, after aggregating each to the shared grain.</li>
+<li>Power BI works best with a star: one-hop, one-to-many filters, simple DAX and good compression.</li>
+</ul><div class="lesson-done" data-lesson="11-data-modeling/03-star-schema" data-review="A star schema has one central fact table of measurements at a declared grain, surrounded by denormalized dimension tables joined one-to-many on keys; facts are combined only through shared (conformed) dimensions, never joined directly."><p class="ld-review"><strong>Key idea:</strong> A star schema has one central fact table of measurements at a declared grain, surrounded by denormalized dimension tables joined one-to-many on keys; facts are combined only through shared (conformed) dimensions, never joined directly.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/11-data-modeling/02-keys-and-relationships.html"><span>Previous</span>Keys, relationships and ER diagrams</a><a class="pg-next" href="../../course/11-data-modeling/04-grain.html"><span>Next</span>Grain, and why it matters</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running totals and window frames | SQL for Data Analysts</title>
+<meta name="description" content="Running totals and window frames: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Year-to-date revenue, cumulative signups and &quot;when did this customer pass ₹50,000 lifetime spend&quot; are running totals, and finance will notice if yours double-counts tied dates.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/08-window-functions/03-running-totals-and-frames.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Running totals and window frames | SQL for Data Analysts">
+<meta property="og:description" content="Running totals and window frames: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Year-to-date revenue, cumulative signups and &quot;when did this customer pass ₹50,000 lifetime spend&quot; are running totals, and finance will notice if yours double-counts tied dates.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/08-window-functions/03-running-totals-and-frames.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/08-window-functions/index.html">08 Window functions</a></li><li aria-current="page">Running totals and window frames</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 08</span><span class="ln-title">Window functions</span></summary><ol><li><a href="../../course/08-window-functions/01-over-and-partition.html" data-lesson="08-window-functions/01-over-and-partition"><span class="ls-n">1</span><span class="ls-t">OVER and PARTITION BY</span></a></li><li><a href="../../course/08-window-functions/02-ranking.html" data-lesson="08-window-functions/02-ranking"><span class="ls-n">2</span><span class="ls-t">ROW_NUMBER, RANK, DENSE_RANK and NTILE</span></a></li><li><a href="../../course/08-window-functions/03-running-totals-and-frames.html" aria-current="page" data-lesson="08-window-functions/03-running-totals-and-frames"><span class="ls-n">3</span><span class="ls-t">Running totals and window frames</span></a></li><li><a href="../../course/08-window-functions/04-lag-lead.html" data-lesson="08-window-functions/04-lag-lead"><span class="ls-n">4</span><span class="ls-t">LAG and LEAD</span></a></li><li><a href="../../course/08-window-functions/05-moving-averages.html" data-lesson="08-window-functions/05-moving-averages"><span class="ls-n">5</span><span class="ls-t">Moving averages and rolling windows</span></a></li><li><a href="../../course/08-window-functions/06-distribution-functions.html" data-lesson="08-window-functions/06-distribution-functions"><span class="ls-n">6</span><span class="ls-t">Percentiles, FIRST_VALUE and distributions</span></a></li><li><a href="../../course/08-window-functions/quiz.html" class="ls-quiz" data-quiz="08-window-functions"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="08-window-functions/03-running-totals-and-frames"><header class="lesson-head"><p class="kicker">Module 08 · Lesson 3 of 6 · 35 min</p><h1>Running totals and window frames</h1><p class="job"><span class="job-label">On the job</span> Year-to-date revenue, cumulative signups and "when did this customer pass ₹50,000 lifetime spend" are running totals, and finance will notice if yours double-counts tied dates.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Build running totals and year-to-date figures with SUM() OVER (ORDER BY ...)</li><li>Write explicit frames with ROWS BETWEEN ... AND ...</li><li>Explain the default frame and why it inflates running totals when the ORDER BY has ties</li><li>Choose between ROWS and RANGE frames</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Finance asks for a table of 2025 monthly revenue with a "year to date" column next to it. Each row needs the sum
+of its own month plus every month before it. That is a running total, and it is one window function away,
+provided you understand which rows the window adds up.</p>
+<h2 id="order-by-inside-over-makes-an-aggregate-cumulative">ORDER BY inside OVER makes an aggregate cumulative</h2>
+<p><code>SUM(x) OVER ()</code> adds up the whole result. Put an <code>ORDER BY</code> inside the <code>OVER</code> and the sum becomes cumulative: each
+row adds itself to everything that came before it in that order.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">2025 revenue with a year-to-date running total</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: 2025 revenue with a year-to-date running total</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date) <span class="k">AS</span> month,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date)
+)
+<span class="k">SELECT</span> month,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> month), <span class="m">2</span>) <span class="k">AS</span> ytd_revenue
+<span class="k">FROM</span> monthly
+<span class="k">ORDER</span> <span class="k">BY</span> month;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="16">WITH monthly AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, o.order_date) AS month,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY strftime(&#x27;%Y-%m&#x27;, o.order_date)
+)
+SELECT month,
+       ROUND(revenue, 2) AS revenue,
+       ROUND(SUM(revenue) OVER (ORDER BY month), 2) AS ytd_revenue
+FROM monthly
+ORDER BY month;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The December <code>ytd_revenue</code> equals the full-year total. The <code>ORDER BY month</code> inside <code>OVER</code> controls the
+accumulation; the final <code>ORDER BY month</code> only controls how rows are displayed. They are independent, and you
+usually want both.</p>
+<p>Add <code>PARTITION BY</code> to restart the total, for example each year: <code>SUM(revenue) OVER (PARTITION BY year ORDER BY
+month)</code>. You will do that in the practice.</p>
+<h2 id="the-frame-which-rows-the-window-adds-up">The frame: which rows the window adds up</h2>
+<p>Inside a partition, the <strong>frame</strong> is the set of rows the function looks at for the current row. You can spell it
+out after the <code>ORDER BY</code>:</p>
+<figure class="code"><figcaption><span class="lang">Text</span><button type="button" class="btn-copy" aria-label="Copy Text code">Copy</button></figcaption><pre tabindex="0"><code>ROWS BETWEEN &lt;start&gt; AND &lt;end&gt;
+
+start / end:  UNBOUNDED PRECEDING   the first row of the partition
+              n PRECEDING           n rows before the current row
+              CURRENT ROW
+              n FOLLOWING           n rows after the current row
+              UNBOUNDED FOLLOWING   the last row of the partition</code></pre></figure>
+<p>A running total is <code>ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>. A three-month window is <code>ROWS BETWEEN 2
+PRECEDING AND CURRENT ROW</code>, and the grand total of the partition is <code>ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED
+FOLLOWING</code>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Running, 3-month and full-year sums side by side</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Running, 3-month and full-year sums side by side</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date) <span class="k">AS</span> month,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date)
+)
+<span class="k">SELECT</span> month,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> month
+             <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>), <span class="m">2</span>) <span class="k">AS</span> running_total,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> month
+             <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="m">2</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>), <span class="m">2</span>) <span class="k">AS</span> last_3_months,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> month
+             <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">UNBOUNDED</span> <span class="k">FOLLOWING</span>), <span class="m">2</span>) <span class="k">AS</span> full_year
+<span class="k">FROM</span> monthly
+<span class="k">ORDER</span> <span class="k">BY</span> month;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH monthly AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, o.order_date) AS month,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY strftime(&#x27;%Y-%m&#x27;, o.order_date)
+)
+SELECT month,
+       ROUND(revenue, 2) AS revenue,
+       ROUND(SUM(revenue) OVER (ORDER BY month
+             ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW), 2) AS running_total,
+       ROUND(SUM(revenue) OVER (ORDER BY month
+             ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS last_3_months,
+       ROUND(SUM(revenue) OVER (ORDER BY month
+             ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING), 2) AS full_year
+FROM monthly
+ORDER BY month;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>January and February have fewer than two earlier rows, so <code>last_3_months</code> sums only what exists there. The frame
+never reaches outside the partition.</p>
+<h2 id="the-default-frame-and-the-ties-trap">The default frame, and the ties trap</h2>
+<p>When you write no frame, the database uses one for you:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>You write</th>
+<th>Default frame</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OVER ()</code> or <code>OVER (PARTITION BY ...)</code> with no <code>ORDER BY</code></td>
+<td>the whole partition</td>
+</tr>
+<tr>
+<td><code>OVER (ORDER BY ...)</code> with no frame</td>
+<td><code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>RANGE</code> does not count rows. It includes every row whose <code>ORDER BY</code> value is <strong>equal</strong> to the current row's
+(its <em>peers</em>). When the <code>ORDER BY</code> has ties, all tied rows get the same, larger running total. Watch the orders
+placed on 12, 15 and 20 January 2023:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Default frame versus ROWS on tied dates</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Default frame versus ROWS on tied dates</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">date</span>(order_date) <span class="k">AS</span> order_day, order_id,
+       <span class="f">COUNT</span>(*) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> <span class="f">date</span>(order_date)) <span class="k">AS</span> default_frame,
+       <span class="f">COUNT</span>(*) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> <span class="f">date</span>(order_date), order_id
+                      <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>) <span class="k">AS</span> rows_frame
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date &lt; <span class="s">&#x27;2023-02-01&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> order_day, order_id;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT date(order_date) AS order_day, order_id,
+       COUNT(*) OVER (ORDER BY date(order_date)) AS default_frame,
+       COUNT(*) OVER (ORDER BY date(order_date), order_id
+                      ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS rows_frame
+FROM orders
+WHERE order_date &lt; &#x27;2023-02-01&#x27;
+ORDER BY order_day, order_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Orders 6 and 7 were both placed on 12 January. With the default frame, order 6 already shows 7, because its peer
+order 7 is included. With <code>ROWS</code> and a unique ordering (<code>order_id</code> as tie-breaker), the count climbs one row at a
+time.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Trusting the default frame for a running total</span></p><p><code>SUM(amount) OVER (ORDER BY txn_date)</code> looks like a running total, but every transaction on the same date gets
+that date's end-of-day total, so a "running balance after each transaction" report is wrong on every busy day.
+For a row-by-row running total, order by something unique and write the frame:
+<code>SUM(amount) OVER (ORDER BY txn_date, txn_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)</code>.</p></aside>
+<p>The default is harmless when the <code>ORDER BY</code> values are unique, as with one row per month in the first example.
+It is also exactly what you want for "total up to and including this date". The problem is only using it without
+knowing which one you are getting.</p>
+<h2 id="rows-versus-range">ROWS versus RANGE</h2>
+<ul>
+<li><code>ROWS</code> counts physical rows: <code>2 PRECEDING</code> means the two rows above, whatever their values.</li>
+<li><code>RANGE</code> works on values: peers are always included, and <code>RANGE BETWEEN 6 PRECEDING AND CURRENT ROW</code> (with a
+  numeric or date <code>ORDER BY</code>) means "values within 6 of the current value", however many rows that is.</li>
+</ul>
+<p>You will use value-based <code>RANGE</code> for true 7-day windows in the moving averages lesson. A third frame type,
+<code>GROUPS</code>, counts groups of peers; it exists in SQLite, PostgreSQL and Oracle 21c+ but not in SQL Server or MySQL,
+so you will rarely meet it.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Cumulative share of 2025 revenue by category (Pareto style)</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Cumulative share of 2025 revenue by category (Pareto style)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> p.category,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)))
+                       <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">DESC</span>
+                             <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>)
+             / <span class="f">SUM</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount))) <span class="k">OVER</span> (), <span class="m">1</span>) <span class="k">AS</span> cumulative_pct
+<span class="k">FROM</span> order_items oi
+<span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+<span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> p.category
+<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">SELECT p.category,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue,
+       ROUND(100.0 * SUM(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)))
+                       OVER (ORDER BY SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) DESC
+                             ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+             / SUM(SUM(oi.quantity * oi.unit_price * (1 - oi.discount))) OVER (), 1) AS cumulative_pct
+FROM order_items oi
+JOIN orders o   ON o.order_id = oi.order_id
+JOIN products p ON p.product_id = oi.product_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+  AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY p.category
+ORDER BY revenue DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Electronics and Home together bring in about 85% of 2025 revenue, and the cumulative percentage reaches 100 on
+the last row. The same shape answers "how many products make up 80% of
+revenue", which you will build in the analytics patterns module.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Frames in other databases</span></p><p>PostgreSQL, MySQL 8 and Oracle support <code>ROWS</code> and <code>RANGE</code> with numeric or interval offsets; PostgreSQL and
+Oracle 21c+ also support <code>GROUPS</code>. SQL Server supports <code>ROWS</code> fully but allows <code>RANGE</code> only with <code>UNBOUNDED PRECEDING</code>, <code>CURRENT ROW</code> and
+<code>UNBOUNDED FOLLOWING</code>, not <code>RANGE BETWEEN 6 PRECEDING ...</code>. SQL Server also runs <code>ROWS</code> frames noticeably faster
+than the <code>RANGE</code> default, one more reason to write the frame explicitly.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> txn_id, txn_date, amount,
+       <span class="f">SUM</span>(amount) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> txn_date, txn_id
+                         <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>) <span class="k">AS</span> running_balance
+<span class="k">FROM</span> gl_transactions;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="08-window-functions/03-running-totals-and-frames#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Year-to-date revenue that resets each year</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For 2024 and 2025, return one row per month with <code>month</code> (<code>YYYY-MM</code>), <code>revenue</code> (excluding cancelled orders) and
+<code>ytd_revenue</code>, the running total that restarts in January of each year. Round both to 2 decimals and sort by
+month.</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: Year-to-date revenue that resets each year</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Aggregate per month in a CTE, then <code>SUM(revenue) OVER (PARTITION BY substr(month, 1, 4) ORDER BY month)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date) <span class="k">AS</span> month,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date)
+)
+<span class="k">SELECT</span> month,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(revenue) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> <span class="f">substr</span>(month, <span class="m">1</span>, <span class="m">4</span>) <span class="k">ORDER</span> <span class="k">BY</span> month
+             <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>), <span class="m">2</span>) <span class="k">AS</span> ytd_revenue
+<span class="k">FROM</span> monthly
+<span class="k">ORDER</span> <span class="k">BY</span> month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Partitioning by the year restarts the total each January. Months are unique within a year, so the default frame
+would give the same numbers here, but the explicit <code>ROWS</code> frame states the intent.</p></details><template class="sol-src">WITH monthly AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, o.order_date) AS month,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2024-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY strftime(&#x27;%Y-%m&#x27;, o.order_date)
+)
+SELECT month,
+       ROUND(revenue, 2) AS revenue,
+       ROUND(SUM(revenue) OVER (PARTITION BY substr(month, 1, 4) ORDER BY month
+             ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW), 2) AS ytd_revenue
+FROM monthly
+ORDER BY month;</template></section>
+<section class="ex" id="ex-2" data-ex="08-window-functions/03-running-totals-and-frames#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Cumulative customer signups</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For signups in <strong>2025</strong>, return one row per signup month with <code>month</code> (<code>YYYY-MM</code>), <code>new_customers</code> (customers whose
+<code>signup_date</code> falls in that month) and <code>cumulative_customers</code> (2025 signups up to and including that month).
+Sort by month.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: Cumulative customer signups</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>COUNT(*)</code> per month with <code>GROUP BY</code>, then <code>SUM(COUNT(*)) OVER (ORDER BY month)</code> in the same SELECT.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, signup_date) <span class="k">AS</span> month,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> new_customers,
+       <span class="f">SUM</span>(<span class="f">COUNT</span>(*)) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, signup_date)
+                           <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>) <span class="k">AS</span> cumulative_customers
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> signup_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> signup_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, signup_date)
+<span class="k">ORDER</span> <span class="k">BY</span> month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The window runs after <code>GROUP BY</code>, so it adds up the monthly counts. Sorting the window by the grouped month
+expression makes it cumulative.</p></details><template class="sol-src">SELECT strftime(&#x27;%Y-%m&#x27;, signup_date) AS month,
+       COUNT(*) AS new_customers,
+       SUM(COUNT(*)) OVER (ORDER BY strftime(&#x27;%Y-%m&#x27;, signup_date)
+                           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cumulative_customers
+FROM customers
+WHERE signup_date &gt;= &#x27;2025-01-01&#x27;
+  AND signup_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY strftime(&#x27;%Y-%m&#x27;, signup_date)
+ORDER BY month;</template></section>
+<section class="ex" id="ex-3" data-ex="08-window-functions/03-running-totals-and-frames#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>When customers crossed ₹50,000</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For each customer whose lifetime spend reached <strong>₹50,000</strong> (50000) or more, find the order that took them over the
+line. Use order revenue excluding cancelled orders, accumulated in order of <code>order_date</code>, then <code>order_id</code>. Return
+<code>customer_id</code>, <code>order_id</code>, <code>order_date</code> and <code>cumulative_spend</code> (the running total after that order, rounded to
+2 decimals). One row per customer.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: When customers crossed ₹50,000</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>CTE 1: revenue per order. CTE 2: running total per customer with <code>ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>.
+CTE 3: keep rows with running total &gt;= 50000 and number them per customer by date; keep number 1.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> order_rev <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.customer_id, o.order_id, o.order_date,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.customer_id, o.order_id, o.order_date
+),
+running <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, order_id, order_date,
+         <span class="f">SUM</span>(revenue) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> order_date, order_id
+                            <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>) <span class="k">AS</span> cumulative_spend
+  <span class="k">FROM</span> order_rev
+),
+crossed <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, order_id, order_date, cumulative_spend,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> order_date, order_id) <span class="k">AS</span> rn
+  <span class="k">FROM</span> running
+  <span class="k">WHERE</span> cumulative_spend &gt;= <span class="m">50000</span>
+)
+<span class="k">SELECT</span> customer_id, order_id, order_date, <span class="f">ROUND</span>(cumulative_spend, <span class="m">2</span>) <span class="k">AS</span> cumulative_spend
+<span class="k">FROM</span> crossed
+<span class="k">WHERE</span> rn = <span class="m">1</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>A running total only grows (revenue is positive), so the first row at or above the threshold is the crossing order.
+Filtering on the running total needs its own step because <code>WHERE</code> cannot see window results in the same SELECT.</p></details><template class="sol-src">WITH order_rev AS (
+  SELECT o.customer_id, o.order_id, o.order_date,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.customer_id, o.order_id, o.order_date
+),
+running AS (
+  SELECT customer_id, order_id, order_date,
+         SUM(revenue) OVER (PARTITION BY customer_id ORDER BY order_date, order_id
+                            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cumulative_spend
+  FROM order_rev
+),
+crossed AS (
+  SELECT customer_id, order_id, order_date, cumulative_spend,
+         ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date, order_id) AS rn
+  FROM running
+  WHERE cumulative_spend &gt;= 50000
+)
+SELECT customer_id, order_id, order_date, ROUND(cumulative_spend, 2) AS cumulative_spend
+FROM crossed
+WHERE rn = 1;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="08-window-functions/03-running-totals-and-frames#c1" data-a="1"><div class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span><p>Two transactions share <code>txn_date = '2025-03-05'</code> with amounts 100 and 50, and the running total before that day is
+1,000. What does <code>SUM(amount) OVER (ORDER BY txn_date)</code> show on <strong>both</strong> rows?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>1,100 and 1,150</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>1,150 on both rows</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>1,000 on both rows</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>An error, because the ORDER BY is not unique</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">With ORDER BY and no frame, the default is RANGE UNBOUNDED PRECEDING, which includes peers (rows with the same date). Both rows see 1,000 + 100 + 50.</p></div></div>
+<div class="chk" data-chk="08-window-functions/03-running-totals-and-frames#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Which window gives the sum of the current month and the two months before it, assuming one row per month?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>SUM(revenue) OVER (ORDER BY month)</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>SUM(revenue) OVER (ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>SUM(revenue) OVER (ORDER BY month ROWS BETWEEN 3 PRECEDING AND CURRENT ROW)</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span><code>SUM(revenue) OVER (PARTITION BY month)</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Two preceding rows plus the current row is three rows. 3 PRECEDING would cover four months. The first option is a running total, and partitioning by month sums each month alone.</p></div></div>
+<div class="chk" data-chk="08-window-functions/03-running-totals-and-frames#c3" data-a="0"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>What is the frame of <code>AVG(salary) OVER (PARTITION BY department_id)</code>?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>Every row in the employee's department</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>The rows from the start of the department up to the current row</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Only the current row</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>Every row in the table</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Without ORDER BY there is no notion of "before", so the default frame is the whole partition. Adding ORDER BY would switch the default to RANGE UNBOUNDED PRECEDING and turn the average into a running average.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>SUM(x) OVER (ORDER BY y)</code> is cumulative; <code>PARTITION BY</code> restarts it.</li>
+<li>Frames are <code>ROWS|RANGE BETWEEN start AND end</code>; <code>UNBOUNDED PRECEDING ... CURRENT ROW</code> is the running total.</li>
+<li>With <code>ORDER BY</code> and no frame you get <code>RANGE</code>, which gives tied rows the same total.</li>
+<li>For row-by-row totals: unique <code>ORDER BY</code> plus an explicit <code>ROWS</code> frame.</li>
+</ul><div class="lesson-done" data-lesson="08-window-functions/03-running-totals-and-frames" data-review="Adding ORDER BY to an aggregate window makes it cumulative; the default frame is RANGE UNBOUNDED PRECEDING, which lumps tied rows together, so write ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW with a unique ORDER BY for an exact running total."><p class="ld-review"><strong>Key idea:</strong> Adding ORDER BY to an aggregate window makes it cumulative; the default frame is RANGE UNBOUNDED PRECEDING, which lumps tied rows together, so write ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW with a unique ORDER BY for an exact running total.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/08-window-functions/02-ranking.html"><span>Previous</span>ROW_NUMBER, RANK, DENSE_RANK and NTILE</a><a class="pg-next" href="../../course/08-window-functions/04-lag-lead.html"><span>Next</span>LAG and LEAD</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

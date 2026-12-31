@@ -1,0 +1,136 @@
+# Module and lesson order. Folder = tools/content/course/<module slug>/, lesson file = <lesson slug>.md
+- slug: 00-start-here
+  title: Start here
+  lessons:
+    - 01-how-this-course-works: How this course works
+    - 02-sql-in-the-analyst-job: SQL in the data analyst job
+    - 03-relational-databases: Tables, rows, keys and relationships
+    - 04-meet-the-data: Meet the Brightcart datasets
+    - 05-setup-and-dialects: Set up a real database and know your dialect
+- slug: 01-select-basics
+  title: Querying with SELECT
+  lessons:
+    - 01-select-from: SELECT and FROM
+    - 02-expressions-and-aliases: Calculated columns and aliases
+    - 03-distinct: Unique values with DISTINCT
+    - 04-order-by: Sorting with ORDER BY
+    - 05-limit-and-top: LIMIT, OFFSET and TOP
+    - 06-style-and-comments: Readable SQL, comments and style
+- slug: 02-filtering
+  title: Filtering rows
+  lessons:
+    - 01-where: Filtering with WHERE
+    - 02-and-or-not: Combining conditions with AND, OR and NOT
+    - 03-in-and-between: IN and BETWEEN
+    - 04-like-patterns: Pattern matching with LIKE
+    - 05-null-logic: NULL and three-valued logic
+- slug: 03-functions
+  title: Functions and expressions
+  lessons:
+    - 01-string-functions: String functions
+    - 02-numeric-functions: Numbers, rounding and division
+    - 03-date-functions: Dates and times
+    - 04-null-functions: COALESCE, NULLIF and friends
+    - 05-case-expressions: CASE expressions
+    - 06-type-casting: Data types and CAST
+- slug: 04-aggregation
+  title: Aggregation and grouping
+  lessons:
+    - 01-aggregate-functions: COUNT, SUM, AVG, MIN and MAX
+    - 02-group-by: Grouping with GROUP BY
+    - 03-having: Filtering groups with HAVING
+    - 04-conditional-aggregation: Conditional aggregation
+    - 05-distinct-counts-and-ratios: Distinct counts, ratios and percentages
+    - 06-order-of-execution: How a query is evaluated
+- slug: 05-joins
+  title: Joining tables
+  lessons:
+    - 01-inner-join: INNER JOIN
+    - 02-outer-joins: LEFT, RIGHT and FULL OUTER JOIN
+    - 03-multi-table-joins: Joining three or more tables
+    - 04-self-joins: Self joins and hierarchies
+    - 05-semi-and-anti-joins: Semi joins and anti joins
+    - 06-cross-joins: CROSS JOIN and generating combinations
+    - 07-join-pitfalls: Join pitfalls, fan-out and double counting
+- slug: 06-subqueries-ctes
+  title: Subqueries and CTEs
+  lessons:
+    - 01-scalar-subqueries: Scalar subqueries
+    - 02-subqueries-in-from-and-in: Subqueries in FROM and IN
+    - 03-correlated-subqueries: Correlated subqueries
+    - 04-ctes: Common table expressions (WITH)
+    - 05-recursive-ctes: Recursive CTEs
+- slug: 07-set-operations
+  title: Set operations
+  lessons:
+    - 01-union: UNION and UNION ALL
+    - 02-intersect-except: INTERSECT and EXCEPT
+    - 03-reporting-with-sets: Building reports with set operations
+- slug: 08-window-functions
+  title: Window functions
+  lessons:
+    - 01-over-and-partition: OVER and PARTITION BY
+    - 02-ranking: ROW_NUMBER, RANK, DENSE_RANK and NTILE
+    - 03-running-totals-and-frames: Running totals and window frames
+    - 04-lag-lead: LAG and LEAD
+    - 05-moving-averages: Moving averages and rolling windows
+    - 06-distribution-functions: Percentiles, FIRST_VALUE and distributions
+- slug: 09-data-cleaning
+  title: Data cleaning
+  lessons:
+    - 01-profiling: Profiling a new dataset
+    - 02-cleaning-text: Cleaning and standardizing text
+    - 03-parsing-dates: Parsing messy dates
+    - 04-numbers-from-text: Numbers stored as text
+    - 05-deduplication: Finding and removing duplicates
+    - 06-data-quality-checks: Data quality checks
+- slug: 10-time-analysis
+  title: Time-based analysis
+  lessons:
+    - 01-date-spines: Date spines and filling gaps
+    - 02-period-over-period: Month-over-month and year-over-year
+    - 03-cohorts: Cohort analysis
+    - 04-retention-and-churn: Retention and churn
+    - 05-funnels: Conversion funnels
+    - 06-sessionization: Sessionization
+- slug: 11-data-modeling
+  title: Data modeling
+  lessons:
+    - 01-normalization: Normalization (1NF to 3NF)
+    - 02-keys-and-relationships: Keys, relationships and ER diagrams
+    - 03-star-schema: Star schema, facts and dimensions
+    - 04-grain: Grain, and why it matters
+    - 05-slowly-changing-dimensions: Slowly changing dimensions
+- slug: 12-ddl-dml
+  title: Creating and changing data
+  lessons:
+    - 01-create-table: CREATE TABLE and data types
+    - 02-constraints: Constraints
+    - 03-insert-update-delete: INSERT, UPDATE, DELETE and UPSERT
+    - 04-transactions: Transactions
+    - 05-views: Views
+    - 06-indexes: Indexes
+- slug: 13-performance
+  title: Query performance
+  lessons:
+    - 01-how-queries-run: How a database runs your query
+    - 02-explain: Reading EXPLAIN plans
+    - 03-sargable-queries: Writing index-friendly queries
+    - 04-efficient-patterns: Efficient query patterns
+- slug: 14-analytics-patterns
+  title: Analytics patterns
+  lessons:
+    - 01-top-n-per-group: Top N per group
+    - 02-gaps-and-islands: Gaps and islands
+    - 03-pivot-unpivot: Pivoting and unpivoting
+    - 04-latest-record-dedup: Latest record per key
+    - 05-share-and-growth: Market share, YoY and contribution
+    - 06-pareto-and-rfm: Pareto (ABC) and RFM segmentation
+    - 07-medians-and-percentiles: Medians and percentiles without built-ins
+- slug: 15-sql-in-the-stack
+  title: SQL in the analytics stack
+  lessons:
+    - 01-sql-for-power-bi: SQL for Power BI and BI tools
+    - 02-sql-and-python: SQL and Python (pandas)
+    - 03-documenting-and-version-control: Documenting, testing and versioning SQL
+    - 04-take-home-and-interviews: Take-home tests and live SQL interviews

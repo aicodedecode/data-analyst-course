@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pivoting and unpivoting | SQL for Data Analysts</title>
+<meta name="description" content="Pivoting and unpivoting: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Finance and management want grids, with years or months across the top and categories down the side, while BI tools and further SQL want long tables; moving data between the two shapes ">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/14-analytics-patterns/03-pivot-unpivot.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pivoting and unpivoting | SQL for Data Analysts">
+<meta property="og:description" content="Pivoting and unpivoting: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Finance and management want grids, with years or months across the top and categories down the side, while BI tools and further SQL want long tables; moving data between the two shapes ">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/14-analytics-patterns/03-pivot-unpivot.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/14-analytics-patterns/index.html">14 Analytics patterns</a></li><li aria-current="page">Pivoting and unpivoting</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 14</span><span class="ln-title">Analytics patterns</span></summary><ol><li><a href="../../course/14-analytics-patterns/01-top-n-per-group.html" data-lesson="14-analytics-patterns/01-top-n-per-group"><span class="ls-n">1</span><span class="ls-t">Top N per group</span></a></li><li><a href="../../course/14-analytics-patterns/02-gaps-and-islands.html" data-lesson="14-analytics-patterns/02-gaps-and-islands"><span class="ls-n">2</span><span class="ls-t">Gaps and islands</span></a></li><li><a href="../../course/14-analytics-patterns/03-pivot-unpivot.html" aria-current="page" data-lesson="14-analytics-patterns/03-pivot-unpivot"><span class="ls-n">3</span><span class="ls-t">Pivoting and unpivoting</span></a></li><li><a href="../../course/14-analytics-patterns/04-latest-record-dedup.html" data-lesson="14-analytics-patterns/04-latest-record-dedup"><span class="ls-n">4</span><span class="ls-t">Latest record per key</span></a></li><li><a href="../../course/14-analytics-patterns/05-share-and-growth.html" data-lesson="14-analytics-patterns/05-share-and-growth"><span class="ls-n">5</span><span class="ls-t">Market share, YoY and contribution</span></a></li><li><a href="../../course/14-analytics-patterns/06-pareto-and-rfm.html" data-lesson="14-analytics-patterns/06-pareto-and-rfm"><span class="ls-n">6</span><span class="ls-t">Pareto (ABC) and RFM segmentation</span></a></li><li><a href="../../course/14-analytics-patterns/07-medians-and-percentiles.html" data-lesson="14-analytics-patterns/07-medians-and-percentiles"><span class="ls-n">7</span><span class="ls-t">Medians and percentiles without built-ins</span></a></li><li><a href="../../course/14-analytics-patterns/quiz.html" class="ls-quiz" data-quiz="14-analytics-patterns"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="14-analytics-patterns/03-pivot-unpivot"><header class="lesson-head"><p class="kicker">Module 14 · Lesson 3 of 7 · 35 min</p><h1>Pivoting and unpivoting</h1><p class="job"><span class="job-label">On the job</span> Finance and management want grids, with years or months across the top and categories down the side, while BI tools and further SQL want long tables; moving data between the two shapes is routine analyst work.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Pivot rows into columns with conditional aggregation</li><li>Add total columns and a total row to a pivoted report</li><li>Unpivot wide columns back into rows with UNION ALL or a cross join to a list of labels</li><li>Recognize PIVOT and UNPIVOT in SQL Server and crosstab in PostgreSQL, and their limits</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The CFO wants one small table for the board pack: "revenue by category, with 2023, 2024 and 2025 side by side". Your
+query naturally produces a <strong>long</strong> table, one row per category and year. The board wants a <strong>wide</strong> one, one row per
+category with a column per year. Turning row values into columns is a <strong>pivot</strong>; turning columns back into rows is an
+<strong>unpivot</strong>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>Example</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Long</td>
+<td><code>category, year, revenue</code> (15 rows)</td>
+<td>BI tools, charts, joins, further SQL</td>
+</tr>
+<tr>
+<td>Wide</td>
+<td><code>category, y2023, y2024, y2025</code> (5 rows)</td>
+<td>reading, slides, spreadsheets, comparing across columns</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pivot-with-conditional-aggregation">Pivot with conditional aggregation</h2>
+<p>The portable pivot is the conditional aggregation you learned in
+<a href="../04-aggregation/04-conditional-aggregation.html">module 4</a>: group by the row dimension, and write one aggregate
+per output column, each counting only the rows that belong to that column.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Revenue by category, one column per year</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Revenue by category, one column per year</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> p.category,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) = <span class="s">&#x27;2023&#x27;</span>
+                      <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> y2023,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) = <span class="s">&#x27;2024&#x27;</span>
+                      <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> y2024,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) = <span class="s">&#x27;2025&#x27;</span>
+                      <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> y2025
+<span class="k">FROM</span> order_items oi
+<span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+<span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> p.category
+<span class="k">ORDER</span> <span class="k">BY</span> p.category;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14">SELECT p.category,
+       ROUND(SUM(CASE WHEN strftime(&#x27;%Y&#x27;, o.order_date) = &#x27;2023&#x27;
+                      THEN oi.quantity * oi.unit_price * (1 - oi.discount) END), 2) AS y2023,
+       ROUND(SUM(CASE WHEN strftime(&#x27;%Y&#x27;, o.order_date) = &#x27;2024&#x27;
+                      THEN oi.quantity * oi.unit_price * (1 - oi.discount) END), 2) AS y2024,
+       ROUND(SUM(CASE WHEN strftime(&#x27;%Y&#x27;, o.order_date) = &#x27;2025&#x27;
+                      THEN oi.quantity * oi.unit_price * (1 - oi.discount) END), 2) AS y2025
+FROM order_items oi
+JOIN orders o   ON o.order_id = oi.order_id
+JOIN products p ON p.product_id = oi.product_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY p.category
+ORDER BY p.category;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Five rows, one per category. Each <code>CASE</code> returns the line revenue for rows of its year and NULL otherwise, and <code>SUM</code>
+skips NULLs. If a category had no sales in a year, that cell would be NULL rather than 0, which is honest ("no data")
+but may need <code>COALESCE(..., 0)</code> before it goes into a spreadsheet.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Grouping by the pivot column too</span></p><p><code>GROUP BY p.category, strftime('%Y', o.order_date)</code> returns 15 rows in a staircase: each row has a value in one year
+column and NULL in the other two. The pivot column must appear <strong>only inside the CASE expressions</strong>, never in
+<code>GROUP BY</code>. Group by the dimension you want down the side, and nothing else.</p></aside>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The staircase you get from the extra GROUP BY column</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: The staircase you get from the extra GROUP BY column</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> p.category,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) = <span class="s">&#x27;2024&#x27;</span>
+                      <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> y2024,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) = <span class="s">&#x27;2025&#x27;</span>
+                      <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> y2025
+<span class="k">FROM</span> order_items oi
+<span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+<span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> p.category, <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date)
+<span class="k">ORDER</span> <span class="k">BY</span> p.category
+<span class="k">LIMIT</span> <span class="m">6</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">SELECT p.category,
+       ROUND(SUM(CASE WHEN strftime(&#x27;%Y&#x27;, o.order_date) = &#x27;2024&#x27;
+                      THEN oi.quantity * oi.unit_price * (1 - oi.discount) END), 2) AS y2024,
+       ROUND(SUM(CASE WHEN strftime(&#x27;%Y&#x27;, o.order_date) = &#x27;2025&#x27;
+                      THEN oi.quantity * oi.unit_price * (1 - oi.discount) END), 2) AS y2025
+FROM order_items oi
+JOIN orders o   ON o.order_id = oi.order_id
+JOIN products p ON p.product_id = oi.product_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY p.category, strftime(&#x27;%Y&#x27;, o.order_date)
+ORDER BY p.category
+LIMIT 6;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="pivoting-by-quarter-or-month">Pivoting by quarter or month</h2>
+<p>The pivot column can be any expression. Finance thinks in quarters, and the general ledger stores revenue as positive
+and costs as negative amounts:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">2025 P&amp;L lines by quarter</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: 2025 P&amp;L lines by quarter</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> a.account_type,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> t.txn_date &lt; <span class="s">&#x27;2025-04-01&#x27;</span> <span class="k">THEN</span> t.amount <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> q1,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> t.txn_date &gt;= <span class="s">&#x27;2025-04-01&#x27;</span> <span class="k">AND</span> t.txn_date &lt; <span class="s">&#x27;2025-07-01&#x27;</span> <span class="k">THEN</span> t.amount <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> q2,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> t.txn_date &gt;= <span class="s">&#x27;2025-07-01&#x27;</span> <span class="k">AND</span> t.txn_date &lt; <span class="s">&#x27;2025-10-01&#x27;</span> <span class="k">THEN</span> t.amount <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> q3,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> t.txn_date &gt;= <span class="s">&#x27;2025-10-01&#x27;</span> <span class="k">THEN</span> t.amount <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> q4,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(t.amount), <span class="m">2</span>) <span class="k">AS</span> full_year
+<span class="k">FROM</span> gl_transactions t
+<span class="k">JOIN</span> gl_accounts a <span class="k">ON</span> a.account_id = t.account_id
+<span class="k">WHERE</span> t.txn_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> t.txn_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> a.account_type
+<span class="k">ORDER</span> <span class="k">BY</span> a.account_type;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">SELECT a.account_type,
+       ROUND(SUM(CASE WHEN t.txn_date &lt; &#x27;2025-04-01&#x27; THEN t.amount END), 2) AS q1,
+       ROUND(SUM(CASE WHEN t.txn_date &gt;= &#x27;2025-04-01&#x27; AND t.txn_date &lt; &#x27;2025-07-01&#x27; THEN t.amount END), 2) AS q2,
+       ROUND(SUM(CASE WHEN t.txn_date &gt;= &#x27;2025-07-01&#x27; AND t.txn_date &lt; &#x27;2025-10-01&#x27; THEN t.amount END), 2) AS q3,
+       ROUND(SUM(CASE WHEN t.txn_date &gt;= &#x27;2025-10-01&#x27; THEN t.amount END), 2) AS q4,
+       ROUND(SUM(t.amount), 2) AS full_year
+FROM gl_transactions t
+JOIN gl_accounts a ON a.account_id = t.account_id
+WHERE t.txn_date &gt;= &#x27;2025-01-01&#x27; AND t.txn_date &lt; &#x27;2026-01-01&#x27;
+GROUP BY a.account_type
+ORDER BY a.account_type;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The <code>WHERE</code> limits the data to 2025 once, so each <code>CASE</code> only has to split the year. The <code>full_year</code> column is a plain
+<code>SUM</code> over the same rows, and it equals the sum of the four quarters, which is a quick check that no row fell between
+the quarter conditions. Q4 revenue is far above the other quarters: the festive season.</p>
+<p>Twelve monthly columns work the same way, <code>CASE WHEN strftime('%m', t.txn_date) = '01' THEN ...</code>, one per month. SQL
+cannot create columns from data on its own: every output column is written in the query.</p>
+<h2 id="totals-in-both-directions">Totals in both directions</h2>
+<p>Reports usually need a total column and a total row. The total column is one more aggregate; the total row is a second
+query with no <code>GROUP BY</code>, stacked underneath with <code>UNION ALL</code>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Orders by year and channel, with totals</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Orders by year and channel, with totals</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> grid <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, order_date) <span class="k">AS</span> order_year,
+         <span class="f">COUNT</span>(<span class="k">CASE</span> <span class="k">WHEN</span> channel = <span class="s">&#x27;Online&#x27;</span>      <span class="k">THEN</span> <span class="m">1</span> <span class="k">END</span>) <span class="k">AS</span> online,
+         <span class="f">COUNT</span>(<span class="k">CASE</span> <span class="k">WHEN</span> channel = <span class="s">&#x27;Store&#x27;</span>       <span class="k">THEN</span> <span class="m">1</span> <span class="k">END</span>) <span class="k">AS</span> store,
+         <span class="f">COUNT</span>(<span class="k">CASE</span> <span class="k">WHEN</span> channel = <span class="s">&#x27;Marketplace&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">END</span>) <span class="k">AS</span> marketplace,
+         <span class="f">COUNT</span>(*) <span class="k">AS</span> total
+  <span class="k">FROM</span> orders
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, order_date)
+)
+<span class="k">SELECT</span> order_year, online, store, marketplace, total <span class="k">FROM</span> grid
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="s">&#x27;Total&#x27;</span>, <span class="f">SUM</span>(online), <span class="f">SUM</span>(store), <span class="f">SUM</span>(marketplace), <span class="f">SUM</span>(total) <span class="k">FROM</span> grid
+<span class="k">ORDER</span> <span class="k">BY</span> order_year;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14">WITH grid AS (
+  SELECT strftime(&#x27;%Y&#x27;, order_date) AS order_year,
+         COUNT(CASE WHEN channel = &#x27;Online&#x27;      THEN 1 END) AS online,
+         COUNT(CASE WHEN channel = &#x27;Store&#x27;       THEN 1 END) AS store,
+         COUNT(CASE WHEN channel = &#x27;Marketplace&#x27; THEN 1 END) AS marketplace,
+         COUNT(*) AS total
+  FROM orders
+  GROUP BY strftime(&#x27;%Y&#x27;, order_date)
+)
+SELECT order_year, online, store, marketplace, total FROM grid
+UNION ALL
+SELECT &#x27;Total&#x27;, SUM(online), SUM(store), SUM(marketplace), SUM(total) FROM grid
+ORDER BY order_year;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>'Total'</code> sorts after <code>'2025'</code> because digits come before letters, so the total row lands last. When the labels do
+not sort that conveniently, add a helper column (0 for detail rows, 1 for the total) and sort by it first.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Pivot last</span></p><p>Keep data long for as long as possible and pivot in the final step. A long table can be filtered, joined and charted;
+a wide one has to be rewritten every time a new year or category appears. If the report lives in Power BI or Excel,
+hand over the long table and let the matrix visual or pivot table do the pivot.</p></aside>
+<h2 id="unpivot-with-union-all">Unpivot with UNION ALL</h2>
+<p>Unpivoting is the reverse: data arrives wide, often from a spreadsheet, and you need it long to analyze it. Write one
+<code>SELECT</code> per column, each returning the same three things (the key, a label saying which column it came from, and the
+value), and stack them with <code>UNION ALL</code>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A spreadsheet-style budget turned into rows</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: A spreadsheet-style budget turned into rows</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> budget_wide (
+  cost_center <span class="k">TEXT</span>, q1 <span class="k">REAL</span>, q2 <span class="k">REAL</span>, q3 <span class="k">REAL</span>, q4 <span class="k">REAL</span>
+);
+<span class="k">INSERT</span> <span class="k">INTO</span> budget_wide <span class="k">VALUES</span>
+  (<span class="s">&#x27;HQ&#x27;</span>,        <span class="m">1200000</span>, <span class="m">1250000</span>, <span class="m">1250000</span>, <span class="m">1400000</span>),
+  (<span class="s">&#x27;Retail&#x27;</span>,    <span class="m">3300000</span>, <span class="m">3100000</span>, <span class="m">3400000</span>, <span class="k">NULL</span>),
+  (<span class="s">&#x27;Warehouse&#x27;</span>,  <span class="m">800000</span>,  <span class="m">820000</span>,  <span class="m">850000</span>,  <span class="m">990000</span>);
+
+<span class="k">SELECT</span> cost_center, <span class="s">&#x27;Q1&#x27;</span> <span class="k">AS</span> quarter, q1 <span class="k">AS</span> budget <span class="k">FROM</span> budget_wide
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> cost_center, <span class="s">&#x27;Q2&#x27;</span>, q2 <span class="k">FROM</span> budget_wide
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> cost_center, <span class="s">&#x27;Q3&#x27;</span>, q3 <span class="k">FROM</span> budget_wide
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> cost_center, <span class="s">&#x27;Q4&#x27;</span>, q4 <span class="k">FROM</span> budget_wide
+<span class="k">ORDER</span> <span class="k">BY</span> cost_center, quarter;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="17">CREATE TABLE budget_wide (
+  cost_center TEXT, q1 REAL, q2 REAL, q3 REAL, q4 REAL
+);
+INSERT INTO budget_wide VALUES
+  (&#x27;HQ&#x27;,        1200000, 1250000, 1250000, 1400000),
+  (&#x27;Retail&#x27;,    3300000, 3100000, 3400000, NULL),
+  (&#x27;Warehouse&#x27;,  800000,  820000,  850000,  990000);
+
+SELECT cost_center, &#x27;Q1&#x27; AS quarter, q1 AS budget FROM budget_wide
+UNION ALL
+SELECT cost_center, &#x27;Q2&#x27;, q2 FROM budget_wide
+UNION ALL
+SELECT cost_center, &#x27;Q3&#x27;, q3 FROM budget_wide
+UNION ALL
+SELECT cost_center, &#x27;Q4&#x27;, q4 FROM budget_wide
+ORDER BY cost_center, quarter;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Three rows with four value columns become 12 rows. Column names come from the first <code>SELECT</code>. Use <code>UNION ALL</code>, not
+<code>UNION</code>: two quarters with the same budget for the same cost center are two real rows, and <code>UNION</code> would also spend
+time sorting to remove duplicates. Retail's missing Q4 stays as a row with a NULL budget; add <code>WHERE q4 IS NOT NULL</code>
+to that branch if blanks should disappear.</p>
+<p>The UNION ALL version reads the table once per column. With many columns, cross join the table to a small list of
+labels instead and pick the matching column with <code>CASE</code>, which reads it once:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Unpivot with a list of labels</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Unpivot with a list of labels</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> budget_wide (
+  cost_center <span class="k">TEXT</span>, q1 <span class="k">REAL</span>, q2 <span class="k">REAL</span>, q3 <span class="k">REAL</span>, q4 <span class="k">REAL</span>
+);
+<span class="k">INSERT</span> <span class="k">INTO</span> budget_wide <span class="k">VALUES</span>
+  (<span class="s">&#x27;HQ&#x27;</span>,        <span class="m">1200000</span>, <span class="m">1250000</span>, <span class="m">1250000</span>, <span class="m">1400000</span>),
+  (<span class="s">&#x27;Retail&#x27;</span>,    <span class="m">3300000</span>, <span class="m">3100000</span>, <span class="m">3400000</span>, <span class="k">NULL</span>),
+  (<span class="s">&#x27;Warehouse&#x27;</span>,  <span class="m">800000</span>,  <span class="m">820000</span>,  <span class="m">850000</span>,  <span class="m">990000</span>);
+
+<span class="k">WITH</span> <span class="f">quarters</span>(quarter) <span class="k">AS</span> (<span class="k">VALUES</span> (<span class="s">&#x27;Q1&#x27;</span>), (<span class="s">&#x27;Q2&#x27;</span>), (<span class="s">&#x27;Q3&#x27;</span>), (<span class="s">&#x27;Q4&#x27;</span>))
+<span class="k">SELECT</span> b.cost_center, q.quarter,
+       <span class="k">CASE</span> q.quarter <span class="k">WHEN</span> <span class="s">&#x27;Q1&#x27;</span> <span class="k">THEN</span> b.q1 <span class="k">WHEN</span> <span class="s">&#x27;Q2&#x27;</span> <span class="k">THEN</span> b.q2
+                      <span class="k">WHEN</span> <span class="s">&#x27;Q3&#x27;</span> <span class="k">THEN</span> b.q3 <span class="k">WHEN</span> <span class="s">&#x27;Q4&#x27;</span> <span class="k">THEN</span> b.q4 <span class="k">END</span> <span class="k">AS</span> budget
+<span class="k">FROM</span> budget_wide b
+<span class="k">CROSS</span> <span class="k">JOIN</span> quarters q
+<span class="k">ORDER</span> <span class="k">BY</span> b.cost_center, q.quarter;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="16">CREATE TABLE budget_wide (
+  cost_center TEXT, q1 REAL, q2 REAL, q3 REAL, q4 REAL
+);
+INSERT INTO budget_wide VALUES
+  (&#x27;HQ&#x27;,        1200000, 1250000, 1250000, 1400000),
+  (&#x27;Retail&#x27;,    3300000, 3100000, 3400000, NULL),
+  (&#x27;Warehouse&#x27;,  800000,  820000,  850000,  990000);
+
+WITH quarters(quarter) AS (VALUES (&#x27;Q1&#x27;), (&#x27;Q2&#x27;), (&#x27;Q3&#x27;), (&#x27;Q4&#x27;))
+SELECT b.cost_center, q.quarter,
+       CASE q.quarter WHEN &#x27;Q1&#x27; THEN b.q1 WHEN &#x27;Q2&#x27; THEN b.q2
+                      WHEN &#x27;Q3&#x27; THEN b.q3 WHEN &#x27;Q4&#x27; THEN b.q4 END AS budget
+FROM budget_wide b
+CROSS JOIN quarters q
+ORDER BY b.cost_center, q.quarter;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Same 12 rows. Each wide row is paired with each label, and the <code>CASE</code> picks the column that matches the label.</p>
+<h2 id="pivot-unpivot-and-crosstab-in-other-databases">PIVOT, UNPIVOT and crosstab in other databases</h2>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Built-in pivot syntax</span></p><p>SQL Server, Oracle, Snowflake, BigQuery and DuckDB have <code>PIVOT</code> and <code>UNPIVOT</code> operators. PostgreSQL has the
+<code>crosstab</code> function in the <code>tablefunc</code> extension. MySQL and SQLite have neither, so conditional aggregation is the
+answer there, and it works everywhere. Whichever you use, the output columns are fixed in the query; a pivot whose
+columns follow the data needs dynamic SQL (a query that builds and runs another query).</p></aside>
+<p>SQL Server's <code>PIVOT</code> groups by every source column that is not the pivot or the value column, so feed it a derived
+table with exactly the columns you want:</p>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> category, [<span class="m">2023</span>], [<span class="m">2024</span>], [<span class="m">2025</span>]
+<span class="k">FROM</span> (
+  <span class="k">SELECT</span> p.category, <span class="f">YEAR</span>(o.order_date) <span class="k">AS</span> order_year,
+         oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> order_items <span class="k">AS</span> oi
+  <span class="k">JOIN</span> orders   <span class="k">AS</span> o <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+) <span class="k">AS</span> src
+<span class="k">PIVOT</span> (<span class="f">SUM</span>(revenue) <span class="k">FOR</span> order_year <span class="k">IN</span> ([<span class="m">2023</span>], [<span class="m">2024</span>], [<span class="m">2025</span>])) <span class="k">AS</span> pvt;</code></pre></figure>
+<p><code>UNPIVOT</code> silently drops rows whose value is NULL, unlike the UNION ALL version, and all the unpivoted columns must
+have the same data type:</p>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> cost_center, quarter, budget
+<span class="k">FROM</span> budget_wide
+<span class="k">UNPIVOT</span> (budget <span class="k">FOR</span> quarter <span class="k">IN</span> (q1, q2, q3, q4)) <span class="k">AS</span> u;</code></pre></figure>
+<p>PostgreSQL's two-argument <code>crosstab</code> takes a query returning row label, column label and value (sorted by row label),
+plus a query listing the column labels. You declare the output columns and their types yourself:</p>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">CREATE</span> EXTENSION <span class="k">IF</span> <span class="k">NOT</span> <span class="k">EXISTS</span> tablefunc;
+
+<span class="k">SELECT</span> *
+<span class="k">FROM</span> <span class="f">crosstab</span>(
+  $$<span class="k">SELECT</span> p.category, <span class="f">EXTRACT</span>(YEAR <span class="k">FROM</span> o.order_date)::<span class="k">int</span>,
+           <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount))
+    <span class="k">FROM</span> order_items oi
+    <span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+    <span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+    <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">GROUP</span> <span class="k">BY</span> <span class="m">1</span>, <span class="m">2</span>
+    <span class="k">ORDER</span> <span class="k">BY</span> <span class="m">1</span>, <span class="m">2</span>$$,
+  $$<span class="k">VALUES</span> (<span class="m">2023</span>), (<span class="m">2024</span>), (<span class="m">2025</span>)$$
+) <span class="k">AS</span> <span class="f">ct</span>(category <span class="k">text</span>, y2023 <span class="k">numeric</span>, y2024 <span class="k">numeric</span>, y2025 <span class="k">numeric</span>);</code></pre></figure>
+<p>In PostgreSQL, many analysts skip <code>crosstab</code> and use conditional aggregation with <code>FILTER</code>:
+<code>SUM(revenue) FILTER (WHERE order_year = 2024) AS y2024</code>. To unpivot, PostgreSQL pairs each row with a <code>VALUES</code> list
+through a lateral join:</p>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> b.cost_center, v.quarter, v.budget
+<span class="k">FROM</span> budget_wide <span class="k">AS</span> b
+<span class="k">CROSS</span> <span class="k">JOIN</span> <span class="k">LATERAL</span> (<span class="k">VALUES</span> (<span class="s">&#x27;Q1&#x27;</span>, b.q1), (<span class="s">&#x27;Q2&#x27;</span>, b.q2), (<span class="s">&#x27;Q3&#x27;</span>, b.q3), (<span class="s">&#x27;Q4&#x27;</span>, b.q4)) <span class="k">AS</span> <span class="f">v</span>(quarter, budget);</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="14-analytics-patterns/03-pivot-unpivot#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Orders by region and channel</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Count orders (any status) by region, with <strong>one column per channel</strong>. Return <code>region</code>, <code>online_orders</code>,
+<code>store_orders</code> and <code>marketplace_orders</code>, one row per region. A region with no orders in a channel shows 0.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Orders by region and channel</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> region,
+       <span class="f">COUNT</span>(<span class="k">CASE</span> <span class="k">WHEN</span> channel = <span class="s">&#x27;Online&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">END</span>) <span class="k">AS</span> online_orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> region;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT region,
+       COUNT(CASE WHEN channel = &#x27;Online&#x27; THEN 1 END) AS online_orders
+FROM orders
+GROUP BY region;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Group by <code>region</code> only. Use <code>COUNT(CASE WHEN channel = 'Online' THEN 1 END)</code> (no ELSE) or
+<code>SUM(CASE WHEN ... THEN 1 ELSE 0 END)</code> for each channel.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> region,
+       <span class="f">COUNT</span>(<span class="k">CASE</span> <span class="k">WHEN</span> channel = <span class="s">&#x27;Online&#x27;</span>      <span class="k">THEN</span> <span class="m">1</span> <span class="k">END</span>) <span class="k">AS</span> online_orders,
+       <span class="f">COUNT</span>(<span class="k">CASE</span> <span class="k">WHEN</span> channel = <span class="s">&#x27;Store&#x27;</span>       <span class="k">THEN</span> <span class="m">1</span> <span class="k">END</span>) <span class="k">AS</span> store_orders,
+       <span class="f">COUNT</span>(<span class="k">CASE</span> <span class="k">WHEN</span> channel = <span class="s">&#x27;Marketplace&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">END</span>) <span class="k">AS</span> marketplace_orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> region;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>COUNT</code> counts non-NULL values, and a CASE without ELSE is NULL for the other channels, so each column counts only
+its own channel. COUNT returns 0, not NULL, for a group with no matches.</p></details><template class="sol-src">SELECT region,
+       COUNT(CASE WHEN channel = &#x27;Online&#x27;      THEN 1 END) AS online_orders,
+       COUNT(CASE WHEN channel = &#x27;Store&#x27;       THEN 1 END) AS store_orders,
+       COUNT(CASE WHEN channel = &#x27;Marketplace&#x27; THEN 1 END) AS marketplace_orders
+FROM orders
+GROUP BY region;</template></section>
+<section class="ex" id="ex-2" data-ex="14-analytics-patterns/03-pivot-unpivot#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>2025 revenue by category and quarter</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Build a grid of <strong>2025 revenue</strong> (line revenue <code>quantity * unit_price * (1 - discount)</code>, cancelled orders excluded,
+quarters by <code>order_date</code>) with one row per product <code>category</code> and columns <code>q1</code>, <code>q2</code>, <code>q3</code> and <code>q4</code> (January to
+March, April to June, July to September, October to December). Round each value to 2 decimals.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: 2025 revenue by category and quarter</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Filter the year in <code>WHERE</code> with a half-open range, then write four <code>SUM(CASE WHEN ... THEN revenue END)</code> columns, each
+with its own date range. Group by category only.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> p.category,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &lt; <span class="s">&#x27;2025-04-01&#x27;</span>
+                      <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> q1,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2025-04-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2025-07-01&#x27;</span>
+                      <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> q2,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2025-07-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2025-10-01&#x27;</span>
+                      <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> q3,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2025-10-01&#x27;</span>
+                      <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> q4
+<span class="k">FROM</span> order_items oi
+<span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+<span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> p.category;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Comparing full timestamps against the first day of the next quarter keeps every order, including those placed late on
+the last day of a quarter. <code>(CAST(strftime('%m', o.order_date) AS INTEGER) + 2) / 3</code> is another way to compute the
+quarter number.</p></details><template class="sol-src">SELECT p.category,
+       ROUND(SUM(CASE WHEN o.order_date &lt; &#x27;2025-04-01&#x27;
+                      THEN oi.quantity * oi.unit_price * (1 - oi.discount) END), 2) AS q1,
+       ROUND(SUM(CASE WHEN o.order_date &gt;= &#x27;2025-04-01&#x27; AND o.order_date &lt; &#x27;2025-07-01&#x27;
+                      THEN oi.quantity * oi.unit_price * (1 - oi.discount) END), 2) AS q2,
+       ROUND(SUM(CASE WHEN o.order_date &gt;= &#x27;2025-07-01&#x27; AND o.order_date &lt; &#x27;2025-10-01&#x27;
+                      THEN oi.quantity * oi.unit_price * (1 - oi.discount) END), 2) AS q3,
+       ROUND(SUM(CASE WHEN o.order_date &gt;= &#x27;2025-10-01&#x27;
+                      THEN oi.quantity * oi.unit_price * (1 - oi.discount) END), 2) AS q4
+FROM order_items oi
+JOIN orders o   ON o.order_id = oi.order_id
+JOIN products p ON p.product_id = oi.product_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+  AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY p.category;</template></section>
+<section class="ex" id="ex-3" data-ex="14-analytics-patterns/03-pivot-unpivot#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>One row per contact point</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>The CRM team wants customers' contact details in long form. For customers with <code>customer_id</code> 1 to 20, return one row
+per <strong>non-NULL</strong> email or phone: <code>customer_id</code>, <code>contact_type</code> (the text <code>'email'</code> or <code>'phone'</code>) and <code>contact_value</code>
+(the email address or phone number). Customers missing one of the two get only one row.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: One row per contact point</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Write one SELECT for emails and one for phones, each with <code>WHERE ... IS NOT NULL</code> and the customer-id filter, and
+combine them with UNION ALL.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> customer_id, <span class="s">&#x27;email&#x27;</span> <span class="k">AS</span> contact_type, email <span class="k">AS</span> contact_value
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> customer_id &lt;= <span class="m">20</span> <span class="k">AND</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> customer_id, <span class="s">&#x27;phone&#x27;</span>, phone
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> customer_id &lt;= <span class="m">20</span> <span class="k">AND</span> phone <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>40 possible values, minus 5 missing emails and 3 missing phones, leaves 32 rows. Each branch needs its own WHERE,
+because a WHERE applies only to the SELECT it belongs to, not to the whole UNION.</p></details><template class="sol-src">SELECT customer_id, &#x27;email&#x27; AS contact_type, email AS contact_value
+FROM customers
+WHERE customer_id &lt;= 20 AND email IS NOT NULL
+UNION ALL
+SELECT customer_id, &#x27;phone&#x27;, phone
+FROM customers
+WHERE customer_id &lt;= 20 AND phone IS NOT NULL;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="14-analytics-patterns/03-pivot-unpivot#c1" data-a="1"><div class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span><p>This query should return one row per category with a column per year, but it returns 15 rows with mostly NULLs. Why?</p>
+<pre tabindex="0"><code>SELECT category,
+       SUM(CASE WHEN yr = '2024' THEN revenue END) AS y2024,
+       SUM(CASE WHEN yr = '2025' THEN revenue END) AS y2025
+FROM sales
+GROUP BY category, yr;
+</code></pre></div><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>The CASE expressions need <code>ELSE 0</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>yr</code> is in the GROUP BY, so each year gets its own row</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>SUM cannot be used with CASE</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>The year must be compared as a number, not text</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Grouping by <code>yr</code> makes one group per category and year, and in each group only one CASE matches. Group by the row dimension only; the pivot column belongs inside the CASE expressions. Adding <code>ELSE 0</code> would turn the NULLs into zeros but keep the 15 rows.</p></div></div>
+<div class="chk" data-chk="14-analytics-patterns/03-pivot-unpivot#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>You unpivot a table with columns <code>q1</code> to <code>q4</code> using four SELECTs. Why use <code>UNION ALL</code> rather than <code>UNION</code>?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>UNION</code> cannot combine more than two SELECTs</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>UNION</code> removes duplicate rows, which can silently merge real rows and costs extra work; an unpivot needs every row kept</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>UNION ALL</code> sorts the output by quarter</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span><code>UNION</code> drops NULL values</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">UNION removes duplicate rows. If the quarter label is in each row the risk is small, but forget it once and real data disappears; UNION ALL keeps every row and skips the de-duplication work. Neither sorts or drops NULLs.</p></div></div>
+<div class="chk" data-chk="14-analytics-patterns/03-pivot-unpivot#c3" data-a="0"><div class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span><p>In SQL Server, a wide table has a NULL in <code>q4</code> for one cost center. What happens to that value with <code>UNPIVOT</code>
+compared with the UNION ALL method?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>UNPIVOT drops the row; UNION ALL keeps it with a NULL value</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Both keep it with a NULL value</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Both drop it</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>UNPIVOT fails with an error</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">UNPIVOT silently removes NULL values, which can make a missing budget look like a quarter that was never planned. The UNION ALL method returns a row for every column unless you filter NULLs yourself, so you decide.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Pivot: <code>GROUP BY</code> the row dimension, one <code>SUM(CASE WHEN ... THEN measure END)</code> per output column.</li>
+<li>Every pivot column is written in the query; columns that follow the data need dynamic SQL.</li>
+<li>Total row: a second aggregate with <code>UNION ALL</code>; total column: one more aggregate.</li>
+<li>Unpivot: one SELECT per column with <code>UNION ALL</code>, or a cross join to a list of labels with <code>CASE</code>.</li>
+<li>SQL Server's <code>PIVOT</code>/<code>UNPIVOT</code> and PostgreSQL's <code>crosstab</code> are shortcuts, not requirements; <code>UNPIVOT</code> drops NULLs.</li>
+</ul><div class="lesson-done" data-lesson="14-analytics-patterns/03-pivot-unpivot" data-review="Pivot with one SUM(CASE WHEN pivot_value = ... THEN measure END) per output column, grouped by the row dimension only; unpivot with one SELECT per column glued together with UNION ALL."><p class="ld-review"><strong>Key idea:</strong> Pivot with one SUM(CASE WHEN pivot_value = ... THEN measure END) per output column, grouped by the row dimension only; unpivot with one SELECT per column glued together with UNION ALL.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/14-analytics-patterns/02-gaps-and-islands.html"><span>Previous</span>Gaps and islands</a><a class="pg-next" href="../../course/14-analytics-patterns/04-latest-record-dedup.html"><span>Next</span>Latest record per key</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

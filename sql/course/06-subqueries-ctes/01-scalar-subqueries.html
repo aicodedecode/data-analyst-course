@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scalar subqueries | SQL for Data Analysts</title>
+<meta name="description" content="Scalar subqueries: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Comparisons against a benchmark, such as &quot;above the average price&quot;, &quot;orders on the latest day&quot; or &quot;share of the total&quot;, are everyday requests, and a scalar subquery computes the benchmark ins">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/06-subqueries-ctes/01-scalar-subqueries.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scalar subqueries | SQL for Data Analysts">
+<meta property="og:description" content="Scalar subqueries: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Comparisons against a benchmark, such as &quot;above the average price&quot;, &quot;orders on the latest day&quot; or &quot;share of the total&quot;, are everyday requests, and a scalar subquery computes the benchmark ins">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/06-subqueries-ctes/01-scalar-subqueries.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/06-subqueries-ctes/index.html">06 Subqueries and CTEs</a></li><li aria-current="page">Scalar subqueries</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 06</span><span class="ln-title">Subqueries and CTEs</span></summary><ol><li><a href="../../course/06-subqueries-ctes/01-scalar-subqueries.html" aria-current="page" data-lesson="06-subqueries-ctes/01-scalar-subqueries"><span class="ls-n">1</span><span class="ls-t">Scalar subqueries</span></a></li><li><a href="../../course/06-subqueries-ctes/02-subqueries-in-from-and-in.html" data-lesson="06-subqueries-ctes/02-subqueries-in-from-and-in"><span class="ls-n">2</span><span class="ls-t">Subqueries in FROM and IN</span></a></li><li><a href="../../course/06-subqueries-ctes/03-correlated-subqueries.html" data-lesson="06-subqueries-ctes/03-correlated-subqueries"><span class="ls-n">3</span><span class="ls-t">Correlated subqueries</span></a></li><li><a href="../../course/06-subqueries-ctes/04-ctes.html" data-lesson="06-subqueries-ctes/04-ctes"><span class="ls-n">4</span><span class="ls-t">Common table expressions (WITH)</span></a></li><li><a href="../../course/06-subqueries-ctes/05-recursive-ctes.html" data-lesson="06-subqueries-ctes/05-recursive-ctes"><span class="ls-n">5</span><span class="ls-t">Recursive CTEs</span></a></li><li><a href="../../course/06-subqueries-ctes/quiz.html" class="ls-quiz" data-quiz="06-subqueries-ctes"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="06-subqueries-ctes/01-scalar-subqueries"><header class="lesson-head"><p class="kicker">Module 06 · Lesson 1 of 5 · 30 min</p><h1>Scalar subqueries</h1><p class="job"><span class="job-label">On the job</span> Comparisons against a benchmark, such as "above the average price", "orders on the latest day" or "share of the total", are everyday requests, and a scalar subquery computes the benchmark inside the same query.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Write a scalar subquery that returns exactly one value and use it in WHERE and SELECT</li><li>Compare rows to an overall average, minimum, maximum or total</li><li>Compute a share of the total without hard-coding numbers</li><li>Explain what happens when a scalar subquery returns zero rows or several rows</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The category manager asks: "Which products are priced above our average product price?" You could run
+<code>SELECT AVG(unit_price) FROM products</code>, read the answer (3405.52), and type it into a second query. That works
+once, but the number is stale the moment a price changes, and a typed-in number is easy to get wrong. Instead you
+can put the first query <strong>inside</strong> the second.</p>
+<h2 id="a-query-that-returns-one-value">A query that returns one value</h2>
+<p>A <strong>subquery</strong> is a complete <code>SELECT</code> written inside another statement, in parentheses. When it returns exactly
+one row with one column, it is a <strong>scalar subquery</strong>, and you can use it anywhere a single value is allowed: in
+<code>WHERE</code>, in <code>SELECT</code>, in a calculation.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Products priced above the average</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Products priced above the average</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name,
+       category,
+       unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> unit_price &gt; (<span class="k">SELECT</span> <span class="f">AVG</span>(unit_price) <span class="k">FROM</span> products)
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT product_name,
+       category,
+       unit_price
+FROM products
+WHERE unit_price &gt; (SELECT AVG(unit_price) FROM products)
+ORDER BY unit_price DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The database evaluates <code>(SELECT AVG(unit_price) FROM products)</code> once, gets 3405.52, and then filters with
+<code>unit_price &gt; 3405.52</code>. 11 of the 46 products qualify.</p>
+<p>You cannot write <code>WHERE unit_price &gt; AVG(unit_price)</code>: aggregates are not allowed in <code>WHERE</code>, because <code>WHERE</code> runs
+row by row before any grouping (see <a href="../04-aggregation/06-order-of-execution.html">How a query is evaluated</a>). The
+subquery computes the aggregate separately, as its own query.</p>
+<h2 id="the-subquery-has-its-own-where">The subquery has its own WHERE</h2>
+<p>The inner query can filter differently from the outer one. Here the benchmark is the average salary of <strong>active</strong>
+employees, and the outer query lists the active employees above it:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Active employees paid above the active average</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Active employees paid above the active average</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id,
+       first_name,
+       last_name,
+       salary
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+  <span class="k">AND</span> salary &gt; (<span class="k">SELECT</span> <span class="f">AVG</span>(salary)
+                <span class="k">FROM</span> employees
+                <span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>)
+<span class="k">ORDER</span> <span class="k">BY</span> salary <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">SELECT employee_id,
+       first_name,
+       last_name,
+       salary
+FROM employees
+WHERE termination_date IS NULL
+  AND salary &gt; (SELECT AVG(salary)
+                FROM employees
+                WHERE termination_date IS NULL)
+ORDER BY salary DESC
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>70 of 191 active employees earn more than the active average of about 13.1 lakh. If you forgot the
+<code>termination_date</code> filter inside the subquery, the benchmark would include former staff: a different, and
+probably wrong, number. Read each query level on its own.</p>
+<h2 id="max-and-min-as-benchmarks">MAX and MIN as benchmarks</h2>
+<p>"Orders placed on the most recent day in the data" is a common pattern for a daily report:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Orders on the latest order day</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Orders on the latest order day</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id,
+       customer_id,
+       order_date,
+       status
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> <span class="f">date</span>(order_date) = (<span class="k">SELECT</span> <span class="f">MAX</span>(<span class="f">date</span>(order_date)) <span class="k">FROM</span> orders)
+<span class="k">ORDER</span> <span class="k">BY</span> order_date;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT order_id,
+       customer_id,
+       order_date,
+       status
+FROM orders
+WHERE date(order_date) = (SELECT MAX(date(order_date)) FROM orders)
+ORDER BY order_date;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The subquery returns <code>'2025-12-31'</code>, so this lists the 11 orders from that day. Unlike <code>ORDER BY ... LIMIT 1</code>, it
+returns <strong>all</strong> ties. The same works for "customers who signed up on the first day" with <code>MIN</code>.</p>
+<h2 id="scalar-subqueries-in-select">Scalar subqueries in SELECT</h2>
+<p>A scalar subquery in the <code>SELECT</code> list adds the same value to every row, which lets you compare each row or group
+with the overall figure:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Each department&#x27;s average salary against the company average</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Each department&#x27;s average salary against the company average</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> d.department_name,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(e.salary)) <span class="k">AS</span> dept_avg,
+       <span class="f">ROUND</span>((<span class="k">SELECT</span> <span class="f">AVG</span>(salary) <span class="k">FROM</span> employees <span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>)) <span class="k">AS</span> company_avg,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(e.salary)
+             - (<span class="k">SELECT</span> <span class="f">AVG</span>(salary) <span class="k">FROM</span> employees <span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>)) <span class="k">AS</span> difference
+<span class="k">FROM</span> employees e
+<span class="k">JOIN</span> departments d <span class="k">ON</span> d.department_id = e.department_id
+<span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> d.department_name
+<span class="k">ORDER</span> <span class="k">BY</span> difference <span class="k">DESC</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT d.department_name,
+       ROUND(AVG(e.salary)) AS dept_avg,
+       ROUND((SELECT AVG(salary) FROM employees WHERE termination_date IS NULL)) AS company_avg,
+       ROUND(AVG(e.salary)
+             - (SELECT AVG(salary) FROM employees WHERE termination_date IS NULL)) AS difference
+FROM employees e
+JOIN departments d ON d.department_id = e.department_id
+WHERE e.termination_date IS NULL
+GROUP BY d.department_name
+ORDER BY difference DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>One row per department. Customer Support sits about 8.6 lakh below the company average.</p>
+<h3 id="share-of-the-total">Share of the total</h3>
+<p>Dividing by a scalar subquery gives a percentage of the total, one of the most requested numbers in reporting:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Share of non-cancelled revenue by category</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Share of non-cancelled revenue by category</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> p.category,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount))
+             / (<span class="k">SELECT</span> <span class="f">SUM</span>(oi2.quantity * oi2.unit_price * (<span class="m">1</span> - oi2.discount))
+                <span class="k">FROM</span> order_items oi2
+                <span class="k">JOIN</span> orders o2 <span class="k">ON</span> o2.order_id = oi2.order_id
+                <span class="k">WHERE</span> o2.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>), <span class="m">1</span>) <span class="k">AS</span> pct_of_total
+<span class="k">FROM</span> order_items oi
+<span class="k">JOIN</span> orders   o <span class="k">ON</span> o.order_id   = oi.order_id
+<span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> p.category
+<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14">SELECT p.category,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue,
+       ROUND(100.0 * SUM(oi.quantity * oi.unit_price * (1 - oi.discount))
+             / (SELECT SUM(oi2.quantity * oi2.unit_price * (1 - oi2.discount))
+                FROM order_items oi2
+                JOIN orders o2 ON o2.order_id = oi2.order_id
+                WHERE o2.status &lt;&gt; &#x27;Cancelled&#x27;), 1) AS pct_of_total
+FROM order_items oi
+JOIN orders   o ON o.order_id   = oi.order_id
+JOIN products p ON p.product_id = oi.product_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY p.category
+ORDER BY revenue DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Electronics makes up 60.6% of revenue. Two details matter. The inner query must apply the <strong>same filters</strong> as the
+outer one (non-cancelled), or the percentages will not add up to 100. And <code>100.0</code> keeps the division in decimals.
+The inner query uses its own aliases (<code>oi2</code>, <code>o2</code>) so it is obvious which tables belong to which level. In
+<a href="../08-window-functions/01-over-and-partition.html">window functions</a> you will meet a shorter way to write shares,
+<code>SUM(...) OVER ()</code>.</p>
+<h2 id="zero-rows-many-rows">Zero rows, many rows</h2>
+<p>A scalar subquery must produce at most one row:</p>
+<ul>
+<li><strong>Zero rows</strong>: the value is NULL. <code>WHERE unit_price &gt; (SELECT unit_price FROM products WHERE category = 'Toys')</code>
+  compares with NULL, so no product qualifies, and there is no error.</li>
+<li><strong>More than one row</strong>: PostgreSQL, SQL Server, MySQL and Oracle raise an error. SQLite does <strong>not</strong>: it silently
+  uses the first row it happens to produce.</li>
+</ul>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">SQLite quietly takes the first of several rows</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: SQLite quietly takes the first of several rows</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> (<span class="k">SELECT</span> product_name
+        <span class="k">FROM</span> products
+        <span class="k">WHERE</span> category = <span class="s">&#x27;Books&#x27;</span>) <span class="k">AS</span> one_book;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT (SELECT product_name
+        FROM products
+        WHERE category = &#x27;Books&#x27;) AS one_book;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>There are seven Books, and SQLite returned one of them without warning. The same query in PostgreSQL fails:</p>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> (<span class="k">SELECT</span> product_name <span class="k">FROM</span> products <span class="k">WHERE</span> category = <span class="s">&#x27;Books&#x27;</span>) <span class="k">AS</span> one_book;
+<span class="c">-- ERROR:  more than one row returned by a subquery used as an expression</span></code></pre></figure>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">A "scalar" subquery that is not scalar</span></p><p>Code that works in SQLite can return arbitrary results there and crash in production on PostgreSQL or SQL Server.
+Make the single row guaranteed: use an aggregate (<code>MAX</code>, <code>AVG</code>, <code>SUM</code>, <code>COUNT</code>), filter on a unique key
+(<code>WHERE product_id = 7</code>), or, when you really mean "any of these", use <code>IN</code> (next lesson).</p>
+<p>[!dialect] Scalar subqueries everywhere
+The syntax is identical across PostgreSQL, SQL Server, MySQL and Oracle. The error messages differ: SQL Server
+says "Subquery returned more than 1 value", MySQL says "Subquery returns more than 1 row". All of them return NULL
+for an empty scalar subquery.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> unit_price &gt; (<span class="k">SELECT</span> <span class="f">AVG</span>(unit_price) <span class="k">FROM</span> products);</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="06-subqueries-ctes/01-scalar-subqueries#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Above-average products</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>product_name</code>, <code>category</code> and <code>unit_price</code> of every product whose <code>unit_price</code> is <strong>greater than the
+average <code>unit_price</code> of all products</strong>. Do not type the average as a number.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Above-average products</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, category, unit_price
+<span class="k">FROM</span> products
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT product_name, category, unit_price
+FROM products</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Compare <code>unit_price</code> with <code>(SELECT AVG(unit_price) FROM products)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> product_name, category, unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> unit_price &gt; (<span class="k">SELECT</span> <span class="f">AVG</span>(unit_price) <span class="k">FROM</span> products);</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The subquery runs once and returns a single number, so it can be used exactly like a literal value.</p></details><template class="sol-src">SELECT product_name, category, unit_price
+FROM products
+WHERE unit_price &gt; (SELECT AVG(unit_price) FROM products);</template></section>
+<section class="ex" id="ex-2" data-ex="06-subqueries-ctes/01-scalar-subqueries#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Below the cheapest phone</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return the <code>product_name</code> and <code>unit_price</code> of every <strong>Electronics</strong> product whose <code>unit_price</code> is lower than the
+cheapest product in the <strong>Phones</strong> subcategory. Sort by <code>unit_price</code> highest first, then <code>product_name</code> A to Z.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Below the cheapest phone</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>The benchmark is <code>(SELECT MIN(unit_price) FROM products WHERE subcategory = 'Phones')</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Electronics&#x27;</span>
+  <span class="k">AND</span> unit_price &lt; (<span class="k">SELECT</span> <span class="f">MIN</span>(unit_price)
+                    <span class="k">FROM</span> products
+                    <span class="k">WHERE</span> subcategory = <span class="s">&#x27;Phones&#x27;</span>)
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>, product_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>MIN</code> guarantees a single value. The outer filter on <code>category</code> and the inner filter on <code>subcategory</code> are
+independent; each query level has its own WHERE.</p></details><template class="sol-src">SELECT product_name, unit_price
+FROM products
+WHERE category = &#x27;Electronics&#x27;
+  AND unit_price &lt; (SELECT MIN(unit_price)
+                    FROM products
+                    WHERE subcategory = &#x27;Phones&#x27;)
+ORDER BY unit_price DESC, product_name;</template></section>
+<section class="ex" id="ex-3" data-ex="06-subqueries-ctes/01-scalar-subqueries#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Segment share of non-cancelled orders</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each customer <code>segment</code>, return <code>orders</code> (number of non-cancelled orders) and <code>pct_of_orders</code> (that number as a
+percentage of <strong>all</strong> non-cancelled orders, rounded to 1 decimal). One row per segment, most orders first.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Segment share of non-cancelled orders</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join <code>orders</code> to <code>customers</code>, filter <code>status &lt;&gt; 'Cancelled'</code>, and divide <code>100.0 * COUNT(*)</code> by
+<code>(SELECT COUNT(*) FROM orders WHERE status &lt;&gt; 'Cancelled')</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> c.segment,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(*)
+             / (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> orders <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>), <span class="m">1</span>) <span class="k">AS</span> pct_of_orders
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> customers c <span class="k">ON</span> c.customer_id = o.customer_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> c.segment
+<span class="k">ORDER</span> <span class="k">BY</span> orders <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The denominator uses the same status filter as the numerator, so the three percentages add up to 100. Without
+<code>100.0</code>, integer division would turn every share into 0.</p></details><template class="sol-src">SELECT c.segment,
+       COUNT(*) AS orders,
+       ROUND(100.0 * COUNT(*)
+             / (SELECT COUNT(*) FROM orders WHERE status &lt;&gt; &#x27;Cancelled&#x27;), 1) AS pct_of_orders
+FROM orders o
+JOIN customers c ON c.customer_id = o.customer_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY c.segment
+ORDER BY orders DESC;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="06-subqueries-ctes/01-scalar-subqueries#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Why does <code>SELECT * FROM products WHERE unit_price &gt; AVG(unit_price)</code> fail?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>AVG only works on integers</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>Aggregate functions are not allowed in WHERE, which filters individual rows before any aggregation</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>You must write HAVING instead of WHERE in every query with numbers</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>The column needs a table alias</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">WHERE evaluates one row at a time. Compute the average in a scalar subquery: <code>WHERE unit_price &gt; (SELECT AVG(unit_price) FROM products)</code>.</p></div></div>
+<div class="chk" data-chk="06-subqueries-ctes/01-scalar-subqueries#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>A scalar subquery returns no rows. What happens in <code>WHERE salary &gt; (subquery)</code>?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>The query fails with an error</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>The subquery's value is NULL, so the comparison is never true and no rows are returned</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>The subquery's value is 0, so every positive salary qualifies</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>The condition is ignored</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">An empty scalar subquery yields NULL, and any comparison with NULL is UNKNOWN, which WHERE treats as false.</p></div></div>
+<div class="chk" data-chk="06-subqueries-ctes/01-scalar-subqueries#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span><code>SELECT (SELECT product_name FROM products WHERE category = 'Books')</code> runs in SQLite. What happens in PostgreSQL?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>It returns the same single book</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>It returns all seven books as seven rows</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>It fails, because the subquery returns more than one row</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>It returns NULL</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">SQLite silently uses the first row; PostgreSQL, SQL Server, MySQL and Oracle reject a scalar subquery that returns several rows.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>A scalar subquery returns one value and can stand anywhere a single value can.</li>
+<li>Use it to compare rows with an average, minimum, maximum or total that the query computes itself.</li>
+<li>For shares of a total, the subquery must apply the same filters as the outer query.</li>
+<li>Zero rows give NULL. Several rows are an error everywhere except SQLite, which hides the bug.</li>
+</ul><div class="lesson-done" data-lesson="06-subqueries-ctes/01-scalar-subqueries" data-review="A scalar subquery is a query in parentheses that returns one row and one column; use it wherever a single value fits, such as comparing to the average or dividing by a total."><p class="ld-review"><strong>Key idea:</strong> A scalar subquery is a query in parentheses that returns one row and one column; use it wherever a single value fits, such as comparing to the average or dividing by a total.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/05-joins/07-join-pitfalls.html"><span>Previous</span>Join pitfalls, fan-out and double counting</a><a class="pg-next" href="../../course/06-subqueries-ctes/02-subqueries-in-from-and-in.html"><span>Next</span>Subqueries in FROM and IN</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scenario and business questions | SQL for Data Analysts</title>
+<meta name="description" content="Fifteen open-ended questions where the interviewer gives you a business situation instead of a schema, with structured model answers covering what to clarify, how to approach it, the SQL you would run and the traps to avoid.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/interview/02-scenario.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scenario and business questions | SQL for Data Analysts">
+<meta property="og:description" content="Fifteen open-ended questions where the interviewer gives you a business situation instead of a schema, with structured model answers covering what to clarify, how to approach it, the SQL you would run and the traps to avoid.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/interview/02-scenario.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../index.html">Learning path</a></li><li><a href="../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../powerbi/index.html">Power BI</a></li><li><a href="../../glossary.html">Glossary</a></li><li><a href="../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../index.html">SQL track</a><ul><li><a href="../course/index.html">Course</a></li><li><a href="../projects/index.html">Case studies</a></li><li><a href="../interview/index.html" aria-current="page">Interview prep</a></li><li><a href="../reference/index.html">Reference</a></li><li><a href="../playground.html">Playground</a></li><li><a href="../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../interview/index.html">Interview prep</a></li><li aria-current="page">Scenario and business questions</li></ol></nav>
+<div class="wrap narrow"><article class="prose page-interview" data-page="interview/02-scenario"><header class="page-head"><h1>Scenario and business questions</h1><p class="lede">Fifteen open-ended questions where the interviewer gives you a business situation instead of a schema, with structured model answers covering what to clarify, how to approach it, the SQL you would run and the traps to avoid.</p><p class="db-note">Queries here run in your browser on the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Scenario questions test judgment more than syntax. The interviewer wants to see that you clarify before you query,
+break a vague problem into checkable pieces, know which numbers can mislead, and finish with a recommendation. A
+reliable structure is: <strong>clarify</strong> the question and the metric definition, outline the <strong>approach</strong>, write the key
+<strong>queries</strong>, and name the <strong>pitfalls</strong>. Think out loud; a structured answer with one imperfect query beats a perfect
+query aimed at the wrong question.</p>
+<p>The queries below run on the Brightcart database. Revenue is <code>quantity * unit_price * (1 - discount)</code> and excludes
+cancelled orders unless stated otherwise.</p>
+<article class="iq"><h2 id="revenue-dropped-20-last-week-how-do-you-investigate-with-sql">Revenue dropped 20% last week. How do you investigate with SQL?</h2><details class="iq-a"><summary>Show model answer</summary>
+<p><strong>Clarify.</strong> Which revenue (gross, net of returns, booked or shipped), compared with what (the previous week, the
+same week last year), and from which dashboard? Is the drop real or a data problem? Check first whether the latest
+data is complete: a pipeline that loaded only part of the week looks exactly like a revenue drop.</p>
+<p><strong>Approach.</strong> Rule out data issues (row counts per day, late-loading tables, a changed filter). Then decompose:
+revenue = orders × average order value, and orders = visitors × conversion. Slice the change by dimension (region,
+channel, category, device, new versus returning customers) and find where the gap is concentrated. A drop spread
+evenly across every slice suggests something global (tracking, pricing, a site outage, seasonality); a drop in one
+slice points at that slice (a store closed, a marketplace listing went down, a payment method failed).</p>
+<p><strong>Queries.</strong> Compare two periods by dimension in one pass, and sort by the absolute change to see the biggest
+contributors. Here, November against October 2025 by channel:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> lines <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.channel,
+         <span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2025-11-01&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;current&#x27;</span> <span class="k">ELSE</span> <span class="s">&#x27;previous&#x27;</span> <span class="k">END</span> <span class="k">AS</span> period,
+         o.order_id,
+         oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-10-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+)
+<span class="k">SELECT</span> channel,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> period = <span class="s">&#x27;previous&#x27;</span> <span class="k">THEN</span> revenue <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> rev_previous,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> period = <span class="s">&#x27;current&#x27;</span>  <span class="k">THEN</span> revenue <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> rev_current,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> period = <span class="s">&#x27;previous&#x27;</span> <span class="k">THEN</span> order_id <span class="k">END</span>) <span class="k">AS</span> orders_previous,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> period = <span class="s">&#x27;current&#x27;</span>  <span class="k">THEN</span> order_id <span class="k">END</span>) <span class="k">AS</span> orders_current,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> period = <span class="s">&#x27;current&#x27;</span> <span class="k">THEN</span> revenue <span class="k">ELSE</span> -revenue <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> change
+<span class="k">FROM</span> lines
+<span class="k">GROUP</span> <span class="k">BY</span> channel
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="f">ABS</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> period = <span class="s">&#x27;current&#x27;</span> <span class="k">THEN</span> revenue <span class="k">ELSE</span> -revenue <span class="k">END</span>)) <span class="k">DESC</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH lines AS (
+  SELECT o.channel,
+         CASE WHEN o.order_date &gt;= &#x27;2025-11-01&#x27; THEN &#x27;current&#x27; ELSE &#x27;previous&#x27; END AS period,
+         o.order_id,
+         oi.quantity * oi.unit_price * (1 - oi.discount) AS revenue
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-10-01&#x27; AND o.order_date &lt; &#x27;2025-12-01&#x27;
+)
+SELECT channel,
+       ROUND(SUM(CASE WHEN period = &#x27;previous&#x27; THEN revenue ELSE 0 END), 2) AS rev_previous,
+       ROUND(SUM(CASE WHEN period = &#x27;current&#x27;  THEN revenue ELSE 0 END), 2) AS rev_current,
+       COUNT(DISTINCT CASE WHEN period = &#x27;previous&#x27; THEN order_id END) AS orders_previous,
+       COUNT(DISTINCT CASE WHEN period = &#x27;current&#x27;  THEN order_id END) AS orders_current,
+       ROUND(SUM(CASE WHEN period = &#x27;current&#x27; THEN revenue ELSE -revenue END), 2) AS change
+FROM lines
+GROUP BY channel
+ORDER BY ABS(SUM(CASE WHEN period = &#x27;current&#x27; THEN revenue ELSE -revenue END)) DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><strong>Pitfalls.</strong> Comparing incomplete periods (a week still in progress, or a holiday week against a normal one);
+forgetting that cancellations and returns arrive later, so recent weeks look different after a few days; and
+reporting percentage changes on tiny slices. Finish with a sentence: "80% of the drop came from Marketplace orders
+in the South, starting Tuesday."</p>
+</details></article><article class="iq"><h2 id="how-would-you-define-and-compute-an-active-user">How would you define and compute an active user?</h2><details class="iq-a"><summary>Show model answer</summary>
+<p><strong>Clarify.</strong> Active doing what? Opening the app, viewing a product, placing an order? Over what window: day (DAU),
+week (WAU) or 28/30 days (MAU)? Logged-in customers only, or anonymous visitors too? The definition should match the
+behavior the business values; "opened the app" is easy to inflate, "placed an order" is strict.</p>
+<p><strong>Approach.</strong> Agree a definition, write it down, and compute it the same way everywhere. Report DAU, MAU and
+stickiness (average DAU / MAU), which shows how often monthly users come back.</p>
+<p><strong>Queries.</strong> Using app opens as the activity:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> daily <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, login_date) <span class="k">AS</span> month, login_date,
+         <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id) <span class="k">AS</span> dau
+  <span class="k">FROM</span> app_logins
+  <span class="k">GROUP</span> <span class="k">BY</span> login_date
+),
+monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, login_date) <span class="k">AS</span> month, <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id) <span class="k">AS</span> mau
+  <span class="k">FROM</span> app_logins
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, login_date)
+)
+<span class="k">SELECT</span> m.month, m.mau,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(d.dau), <span class="m">1</span>) <span class="k">AS</span> avg_dau,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">AVG</span>(d.dau) / m.mau, <span class="m">1</span>) <span class="k">AS</span> stickiness_pct
+<span class="k">FROM</span> monthly <span class="k">AS</span> m
+<span class="k">JOIN</span> daily <span class="k">AS</span> d <span class="k">ON</span> d.month = m.month
+<span class="k">GROUP</span> <span class="k">BY</span> m.month, m.mau
+<span class="k">ORDER</span> <span class="k">BY</span> m.month;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH daily AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, login_date) AS month, login_date,
+         COUNT(DISTINCT customer_id) AS dau
+  FROM app_logins
+  GROUP BY login_date
+),
+monthly AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, login_date) AS month, COUNT(DISTINCT customer_id) AS mau
+  FROM app_logins
+  GROUP BY strftime(&#x27;%Y-%m&#x27;, login_date)
+)
+SELECT m.month, m.mau,
+       ROUND(AVG(d.dau), 1) AS avg_dau,
+       ROUND(100.0 * AVG(d.dau) / m.mau, 1) AS stickiness_pct
+FROM monthly AS m
+JOIN daily AS d ON d.month = m.month
+GROUP BY m.month, m.mau
+ORDER BY m.month;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><strong>Pitfalls.</strong> Summing DAU over a month and calling it MAU (it counts the same person many times); calendar months of
+different lengths (28-day windows compare more fairly); and counting bots, test accounts or employees.</p>
+</details></article><article class="iq"><h2 id="your-numbers-dont-match-the-finance-dashboard-what-do-you-do">Your numbers don't match the finance dashboard. What do you do?</h2><details class="iq-a"><summary>Show model answer</summary>
+<p><strong>Clarify.</strong> Get the exact finance number, its period, and its definition: gross or net, before or after returns and
+discounts, tax included, which currency, booked by order date or recognized by ship or delivery date, and which time
+zone defines a day.</p>
+<p><strong>Approach.</strong> Reconcile step by step instead of guessing. Start from one shared total and walk the differences:
+same date range and time zone, same status filter (cancelled, returned, still processing), same price basis (list
+price or price charged, before or after discount), same source (orders table or general ledger). Narrow down to the
+day, then the order, where the two sources differ, and read a few of those rows.</p>
+<p><strong>Queries.</strong> Build a reconciliation table that shows each adjustment as a separate column, so the gap is explained
+line by line:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date) <span class="k">AS</span> month,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price), <span class="m">2</span>) <span class="k">AS</span> gross_list,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * oi.discount), <span class="m">2</span>) <span class="k">AS</span> discounts,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.status = <span class="s">&#x27;Cancelled&#x27;</span>
+                      <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> cancelled,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+                      <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> net_sales
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.order_date &gt;= <span class="s">&#x27;2025-10-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date)
+<span class="k">ORDER</span> <span class="k">BY</span> month;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">SELECT strftime(&#x27;%Y-%m&#x27;, o.order_date) AS month,
+       ROUND(SUM(oi.quantity * oi.unit_price), 2) AS gross_list,
+       ROUND(SUM(oi.quantity * oi.unit_price * oi.discount), 2) AS discounts,
+       ROUND(SUM(CASE WHEN o.status = &#x27;Cancelled&#x27;
+                      THEN oi.quantity * oi.unit_price * (1 - oi.discount) ELSE 0 END), 2) AS cancelled,
+       ROUND(SUM(CASE WHEN o.status &lt;&gt; &#x27;Cancelled&#x27;
+                      THEN oi.quantity * oi.unit_price * (1 - oi.discount) ELSE 0 END), 2) AS net_sales
+FROM orders AS o
+JOIN order_items AS oi ON oi.order_id = o.order_id
+WHERE o.order_date &gt;= &#x27;2025-10-01&#x27; AND o.order_date &lt; &#x27;2026-01-01&#x27;
+GROUP BY strftime(&#x27;%Y-%m&#x27;, o.order_date)
+ORDER BY month;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Then compare <code>net_sales</code> with the ledger's Product Revenue for the same months (<code>gl_transactions</code>, account 4000) and
+explain the remaining gap, such as returns refunded later or revenue booked on a different date.</p>
+<p><strong>Pitfalls.</strong> "Fixing" your query until the totals match without understanding why; matching totals that still hide
+offsetting errors (check by month and by category, not only the grand total); and not documenting the agreed
+definition, which guarantees the same argument next quarter.</p>
+</details></article><article class="iq"><h2 id="how-would-you-compute-conversion-rate-for-the-website-funnel">How would you compute conversion rate for the website funnel?</h2><details class="iq-a"><summary>Show model answer</summary>
+<p><strong>Clarify.</strong> Conversion of what unit (visitor, session, logged-in customer) from which step to which, within what
+time window? "Purchases divided by visits" and "purchasing visitors divided by visitors" are different numbers.</p>
+<p><strong>Approach.</strong> Pick the unit, count units that reached each step, and divide. Report step-to-step rates as well as the
+overall rate, and segment by device and traffic source, where the differences usually are.</p>
+<p><strong>Queries.</strong> Visitor-level conversion by device:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> device,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> anonymous_id) <span class="k">AS</span> visitors,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> event_type = <span class="s">&#x27;add_to_cart&#x27;</span> <span class="k">THEN</span> anonymous_id <span class="k">END</span>) <span class="k">AS</span> added_to_cart,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> event_type = <span class="s">&#x27;purchase&#x27;</span> <span class="k">THEN</span> anonymous_id <span class="k">END</span>) <span class="k">AS</span> purchasers,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> event_type = <span class="s">&#x27;purchase&#x27;</span> <span class="k">THEN</span> anonymous_id <span class="k">END</span>)
+             / <span class="f">COUNT</span>(<span class="k">DISTINCT</span> anonymous_id), <span class="m">2</span>) <span class="k">AS</span> conversion_pct
+<span class="k">FROM</span> web_events
+<span class="k">GROUP</span> <span class="k">BY</span> device
+<span class="k">ORDER</span> <span class="k">BY</span> conversion_pct <span class="k">DESC</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT device,
+       COUNT(DISTINCT anonymous_id) AS visitors,
+       COUNT(DISTINCT CASE WHEN event_type = &#x27;add_to_cart&#x27; THEN anonymous_id END) AS added_to_cart,
+       COUNT(DISTINCT CASE WHEN event_type = &#x27;purchase&#x27; THEN anonymous_id END) AS purchasers,
+       ROUND(100.0 * COUNT(DISTINCT CASE WHEN event_type = &#x27;purchase&#x27; THEN anonymous_id END)
+             / COUNT(DISTINCT anonymous_id), 2) AS conversion_pct
+FROM web_events
+GROUP BY device
+ORDER BY conversion_pct DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><strong>Pitfalls.</strong> This version ignores order (an add-to-cart after the purchase still counts); for a strict funnel,
+require each step to follow the previous one in time. Counting events instead of distinct visitors inflates rates
+when people repeat a step. A visitor who switches devices is split between rows, so device totals do not add up to
+the overall count.</p>
+</details></article><article class="iq"><h2 id="how-would-you-read-out-an-ab-test-with-sql">How would you read out an A/B test with SQL?</h2><details class="iq-a"><summary>Show model answer</summary>
+<p><strong>Clarify.</strong> What is the primary metric (conversion, revenue per visitor), the unit of randomization (visitor or
+customer), the planned sample size and duration, and the guardrail metrics (refunds, page load time)? Has the test
+run its full planned duration?</p>
+<p><strong>Approach.</strong> First check the experiment is healthy: the split matches the design (a sample ratio mismatch, such as
+52/48 on a planned 50/50 with large samples, means the assignment or logging is broken and the result cannot be
+trusted). Then compute the metric per variant, the absolute and relative lift, and a significance test or confidence
+interval, often in Python or a stats tool using the counts from SQL.</p>
+<p><strong>Queries.</strong> Brightcart has no experiment table, so this example derives a stand-in assignment from the visitor id
+to show the shape of the readout:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> assignments <span class="k">AS</span> (          <span class="c">-- stand-in for a real experiment_assignments table</span>
+  <span class="k">SELECT</span> <span class="k">DISTINCT</span> anonymous_id,
+         <span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">CAST</span>(<span class="f">substr</span>(anonymous_id, <span class="m">2</span>) <span class="k">AS</span> <span class="k">INTEGER</span>) % <span class="m">2</span> = <span class="m">0</span> <span class="k">THEN</span> <span class="s">&#x27;control&#x27;</span> <span class="k">ELSE</span> <span class="s">&#x27;treatment&#x27;</span> <span class="k">END</span> <span class="k">AS</span> variant
+  <span class="k">FROM</span> web_events
+),
+outcomes <span class="k">AS</span> (
+  <span class="k">SELECT</span> a.variant, a.anonymous_id,
+         <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> w.event_type = <span class="s">&#x27;purchase&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> converted
+  <span class="k">FROM</span> assignments <span class="k">AS</span> a
+  <span class="k">JOIN</span> web_events <span class="k">AS</span> w <span class="k">ON</span> w.anonymous_id = a.anonymous_id
+  <span class="k">GROUP</span> <span class="k">BY</span> a.variant, a.anonymous_id
+)
+<span class="k">SELECT</span> variant,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> visitors,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(*) / <span class="f">SUM</span>(<span class="f">COUNT</span>(*)) <span class="k">OVER</span> (), <span class="m">2</span>) <span class="k">AS</span> share_of_traffic_pct,
+       <span class="f">SUM</span>(converted) <span class="k">AS</span> converters,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">AVG</span>(converted), <span class="m">2</span>) <span class="k">AS</span> conversion_pct
+<span class="k">FROM</span> outcomes
+<span class="k">GROUP</span> <span class="k">BY</span> variant;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH assignments AS (          -- stand-in for a real experiment_assignments table
+  SELECT DISTINCT anonymous_id,
+         CASE WHEN CAST(substr(anonymous_id, 2) AS INTEGER) % 2 = 0 THEN &#x27;control&#x27; ELSE &#x27;treatment&#x27; END AS variant
+  FROM web_events
+),
+outcomes AS (
+  SELECT a.variant, a.anonymous_id,
+         MAX(CASE WHEN w.event_type = &#x27;purchase&#x27; THEN 1 ELSE 0 END) AS converted
+  FROM assignments AS a
+  JOIN web_events AS w ON w.anonymous_id = a.anonymous_id
+  GROUP BY a.variant, a.anonymous_id
+)
+SELECT variant,
+       COUNT(*) AS visitors,
+       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS share_of_traffic_pct,
+       SUM(converted) AS converters,
+       ROUND(100.0 * AVG(converted), 2) AS conversion_pct
+FROM outcomes
+GROUP BY variant;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><strong>Pitfalls.</strong> Peeking daily and stopping when the result looks significant (inflates false positives); analyzing by
+a unit different from the randomization unit; including visitors exposed before the test started; and reading many
+segments until one looks significant. A real readout states the lift with its confidence interval, not only a
+p-value.</p>
+</details></article><article class="iq"><h2 id="how-would-you-validate-a-new-table-or-pipeline-before-trusting-it">How would you validate a new table or pipeline before trusting it?</h2><details class="iq-a"><summary>Show model answer</summary>
+<p><strong>Clarify.</strong> What should the table contain (its grain and key), where does it come from, and which numbers must it
+reconcile with?</p>
+<p><strong>Approach.</strong> Run a standard set of checks: row counts against the source; uniqueness of the declared key; NULLs in
+columns that should be filled; referential integrity (every foreign key has a parent); value ranges and allowed
+categories; date coverage with no missing days; and one or two totals reconciled with a trusted report.</p>
+<p><strong>Queries.</strong> Several checks in one result, each row should read 0:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="s">&#x27;duplicate order ids&#x27;</span> <span class="k">AS</span> check_name,
+       <span class="f">COUNT</span>(*) - <span class="f">COUNT</span>(<span class="k">DISTINCT</span> order_id) <span class="k">AS</span> failures <span class="k">FROM</span> orders
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="s">&#x27;orders without a customer&#x27;</span>, <span class="f">COUNT</span>(*)
+<span class="k">FROM</span> orders <span class="k">AS</span> o <span class="k">WHERE</span> <span class="k">NOT</span> <span class="k">EXISTS</span> (<span class="k">SELECT</span> <span class="m">1</span> <span class="k">FROM</span> customers <span class="k">AS</span> c <span class="k">WHERE</span> c.customer_id = o.customer_id)
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="s">&#x27;store orders without store_id&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> orders <span class="k">WHERE</span> channel = <span class="s">&#x27;Store&#x27;</span> <span class="k">AND</span> store_id <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="s">&#x27;shipped before ordered&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> orders <span class="k">WHERE</span> ship_date &lt; <span class="f">date</span>(order_date)
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="s">&#x27;discount outside 0-1&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> order_items <span class="k">WHERE</span> discount &lt; <span class="m">0</span> <span class="k">OR</span> discount &gt;= <span class="m">1</span>
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="s">&#x27;unknown status&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> orders
+<span class="k">WHERE</span> status <span class="k">NOT</span> <span class="k">IN</span> (<span class="s">&#x27;Delivered&#x27;</span>, <span class="s">&#x27;Shipped&#x27;</span>, <span class="s">&#x27;Processing&#x27;</span>, <span class="s">&#x27;Cancelled&#x27;</span>, <span class="s">&#x27;Returned&#x27;</span>);
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">SELECT &#x27;duplicate order ids&#x27; AS check_name,
+       COUNT(*) - COUNT(DISTINCT order_id) AS failures FROM orders
+UNION ALL
+SELECT &#x27;orders without a customer&#x27;, COUNT(*)
+FROM orders AS o WHERE NOT EXISTS (SELECT 1 FROM customers AS c WHERE c.customer_id = o.customer_id)
+UNION ALL
+SELECT &#x27;store orders without store_id&#x27;, COUNT(*) FROM orders WHERE channel = &#x27;Store&#x27; AND store_id IS NULL
+UNION ALL
+SELECT &#x27;shipped before ordered&#x27;, COUNT(*) FROM orders WHERE ship_date &lt; date(order_date)
+UNION ALL
+SELECT &#x27;discount outside 0-1&#x27;, COUNT(*) FROM order_items WHERE discount &lt; 0 OR discount &gt;= 1
+UNION ALL
+SELECT &#x27;unknown status&#x27;, COUNT(*) FROM orders
+WHERE status NOT IN (&#x27;Delivered&#x27;, &#x27;Shipped&#x27;, &#x27;Processing&#x27;, &#x27;Cancelled&#x27;, &#x27;Returned&#x27;);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><strong>Pitfalls.</strong> Checking only that the pipeline ran, not that the data is right; testing once at launch and never
+again (schedule these checks); and checks with no owner or threshold, which get ignored.</p>
+</details></article><article class="iq"><h2 id="how-would-you-define-and-compute-monthly-churn-for-a-subscription-product">How would you define and compute monthly churn for a subscription product?</h2><details class="iq-a"><summary>Show model answer</summary>
+<p><strong>Clarify.</strong> Customer churn (members lost) or revenue churn (MRR lost)? Does a cancel-and-resubscribe within days
+count? Is churn measured against members at the start of the month?</p>
+<p><strong>Approach.</strong> Monthly customer churn = subscriptions cancelled during the month / subscriptions active at the start
+of the month. Use the start-of-month base so that members who join and leave in the same month do not distort the
+rate, or report them separately.</p>
+<p><strong>Queries.</strong></p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(m) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="f">date</span>(m, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">FROM</span> months <span class="k">WHERE</span> m &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, m) <span class="k">AS</span> month,
+       <span class="f">COUNT</span>(<span class="k">CASE</span> <span class="k">WHEN</span> s.start_date &lt; m <span class="k">AND</span> (s.end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> s.end_date &gt;= m) <span class="k">THEN</span> <span class="m">1</span> <span class="k">END</span>) <span class="k">AS</span> active_at_start,
+       <span class="f">COUNT</span>(<span class="k">CASE</span> <span class="k">WHEN</span> s.start_date &lt; m <span class="k">AND</span> s.end_date &gt;= m <span class="k">AND</span> s.end_date &lt; <span class="f">date</span>(m, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">END</span>) <span class="k">AS</span> churned,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(<span class="k">CASE</span> <span class="k">WHEN</span> s.start_date &lt; m <span class="k">AND</span> s.end_date &gt;= m <span class="k">AND</span> s.end_date &lt; <span class="f">date</span>(m, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">END</span>)
+             / <span class="f">COUNT</span>(<span class="k">CASE</span> <span class="k">WHEN</span> s.start_date &lt; m <span class="k">AND</span> (s.end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> s.end_date &gt;= m) <span class="k">THEN</span> <span class="m">1</span> <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> churn_pct
+<span class="k">FROM</span> months
+<span class="k">CROSS</span> <span class="k">JOIN</span> subscriptions <span class="k">AS</span> s
+<span class="k">GROUP</span> <span class="k">BY</span> m
+<span class="k">ORDER</span> <span class="k">BY</span> m;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">WITH RECURSIVE months(m) AS (
+  SELECT &#x27;2025-01-01&#x27; UNION ALL SELECT date(m, &#x27;+1 month&#x27;) FROM months WHERE m &lt; &#x27;2025-12-01&#x27;
+)
+SELECT strftime(&#x27;%Y-%m&#x27;, m) AS month,
+       COUNT(CASE WHEN s.start_date &lt; m AND (s.end_date IS NULL OR s.end_date &gt;= m) THEN 1 END) AS active_at_start,
+       COUNT(CASE WHEN s.start_date &lt; m AND s.end_date &gt;= m AND s.end_date &lt; date(m, &#x27;+1 month&#x27;) THEN 1 END) AS churned,
+       ROUND(100.0 * COUNT(CASE WHEN s.start_date &lt; m AND s.end_date &gt;= m AND s.end_date &lt; date(m, &#x27;+1 month&#x27;) THEN 1 END)
+             / COUNT(CASE WHEN s.start_date &lt; m AND (s.end_date IS NULL OR s.end_date &gt;= m) THEN 1 END), 2) AS churn_pct
+FROM months
+CROSS JOIN subscriptions AS s
+GROUP BY m
+ORDER BY m;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><strong>Pitfalls.</strong> Dividing by members at the end of the month (shrinks the base and overstates churn); using today's
+<code>status</code> column for past months; and averaging monthly rates when you need an annual figure (annual retention is the
+product of monthly retention rates, not twelve times the churn rate).</p>
+</details></article><article class="iq"><h2 id="average-order-value-went-up-but-revenue-went-down-how-is-that-possible">Average order value went up, but revenue went down. How is that possible?</h2><details class="iq-a"><summary>Show model answer</summary>
+<p><strong>Clarify.</strong> Over which periods, and is the AOV calculated per order including cancellations?</p>
+<p><strong>Approach.</strong> Revenue = orders × AOV, so revenue falls when the order count falls faster than AOV rises. Common
+causes: losing many small orders (a free-delivery threshold was raised, a cheap category went out of stock), or a mix
+shift toward a high-value segment while the rest shrank. Decompose the change into a volume effect and a value
+effect, then by segment.</p>
+<p><strong>Queries.</strong></p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) <span class="k">AS</span> year,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id) <span class="k">AS</span> orders,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) / <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id), <span class="m">2</span>) <span class="k">AS</span> aov
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date)
+<span class="k">ORDER</span> <span class="k">BY</span> year;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT strftime(&#x27;%Y&#x27;, o.order_date) AS year,
+       COUNT(DISTINCT o.order_id) AS orders,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) / COUNT(DISTINCT o.order_id), 2) AS aov
+FROM orders AS o
+JOIN order_items AS oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY strftime(&#x27;%Y&#x27;, o.order_date)
+ORDER BY year;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>In Brightcart's data, 2025 shows the mirror image: revenue grew about 76% while AOV fell, because the number of
+orders nearly doubled. The same decomposition explains both directions.</p>
+<p><strong>Pitfalls.</strong> <code>AVG(line_revenue)</code> is the average line value, not the average order value; compute total revenue
+divided by distinct orders. Also watch Simpson's paradox: AOV can rise in every segment while the overall AOV falls,
+purely from the mix changing.</p>
+</details></article><article class="iq"><h2 id="how-do-you-find-and-remove-duplicate-records-safely">How do you find and remove duplicate records safely?</h2><details class="iq-a"><summary>Show model answer</summary>
+<p><strong>Clarify.</strong> What makes two rows the same entity: an identical row, the same business key (email, order number), or
+fuzzy matches (name variants)? Which copy should survive: newest, most complete, first created?</p>
+<p><strong>Approach.</strong> Normalize the key (trim, lower-case, standardize formats), count duplicates per key to size the
+problem, rank rows within each key by the survival rule, and inspect a sample before deleting. In production, prefer
+building a clean table or view over deleting from the source, and add a unique constraint so duplicates cannot return.</p>
+<p><strong>Queries.</strong></p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed9">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> lead_id, full_name, <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)) <span class="k">AS</span> email_key,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)) <span class="k">ORDER</span> <span class="k">BY</span> lead_id <span class="k">DESC</span>) <span class="k">AS</span> rn,
+         <span class="f">COUNT</span>(*) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email))) <span class="k">AS</span> copies
+  <span class="k">FROM</span> raw_leads
+  <span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+)
+<span class="k">SELECT</span> email_key, lead_id, <span class="f">TRIM</span>(full_name) <span class="k">AS</span> full_name, rn
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> copies &gt; <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> email_key, rn
+<span class="k">LIMIT</span> <span class="m">12</span>;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">WITH ranked AS (
+  SELECT lead_id, full_name, LOWER(TRIM(email)) AS email_key,
+         ROW_NUMBER() OVER (PARTITION BY LOWER(TRIM(email)) ORDER BY lead_id DESC) AS rn,
+         COUNT(*) OVER (PARTITION BY LOWER(TRIM(email))) AS copies
+  FROM raw_leads
+  WHERE email IS NOT NULL
+)
+SELECT email_key, lead_id, TRIM(full_name) AS full_name, rn
+FROM ranked
+WHERE copies &gt; 1
+ORDER BY email_key, rn
+LIMIT 12;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>To delete, you would remove the rows with <code>rn &gt; 1</code>, for example <code>DELETE FROM raw_leads WHERE lead_id IN (SELECT
+lead_id FROM ranked WHERE rn &gt; 1)</code>, run inside a transaction after checking the count.</p>
+<p><strong>Pitfalls.</strong> <code>SELECT DISTINCT *</code> misses duplicates that differ in case, spacing or a timestamp; rows with a NULL key
+are not duplicates of each other; and "latest" needs a reliable date, which in messy exports often has to be parsed
+first.</p>
+</details></article><article class="iq"><h2 id="a-stakeholder-asks-for-our-top-customers-what-do-you-clarify-and-how-do-you-answer">A stakeholder asks for "our top customers". What do you clarify, and how do you answer?</h2><details class="iq-a"><summary>Show model answer</summary>
+<p><strong>Clarify.</strong> Top by what: revenue, gross profit, order count, or recent activity? Over what period? Including
+cancelled and returned orders? Should B2B accounts be ranked with consumers? How many: top 10, or the customers who
+make up 80% of revenue? And what decision will the list drive (a loyalty offer, an account manager review)?</p>
+<p><strong>Approach.</strong> Propose a default that fits the decision, such as revenue net of returns over the last 12 months,
+segmented by customer type, and show each customer's share of total so the list has context.</p>
+<p><strong>Queries.</strong></p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed10">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> customer_rev <span class="k">AS</span> (
+  <span class="k">SELECT</span> c.customer_id, c.first_name || <span class="s">&#x27; &#x27;</span> || c.last_name <span class="k">AS</span> customer, c.segment,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue,
+         <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id) <span class="k">AS</span> orders
+  <span class="k">FROM</span> customers <span class="k">AS</span> c
+  <span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.customer_id = c.customer_id
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status <span class="k">NOT</span> <span class="k">IN</span> (<span class="s">&#x27;Cancelled&#x27;</span>, <span class="s">&#x27;Returned&#x27;</span>)
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> c.customer_id, customer, c.segment
+)
+<span class="k">SELECT</span> customer, segment, orders, <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * revenue / <span class="f">SUM</span>(revenue) <span class="k">OVER</span> (), <span class="m">2</span>) <span class="k">AS</span> share_pct
+<span class="k">FROM</span> customer_rev
+<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="17">WITH customer_rev AS (
+  SELECT c.customer_id, c.first_name || &#x27; &#x27; || c.last_name AS customer, c.segment,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue,
+         COUNT(DISTINCT o.order_id) AS orders
+  FROM customers AS c
+  JOIN orders AS o ON o.customer_id = c.customer_id
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status NOT IN (&#x27;Cancelled&#x27;, &#x27;Returned&#x27;)
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27; AND o.order_date &lt; &#x27;2026-01-01&#x27;
+  GROUP BY c.customer_id, customer, c.segment
+)
+SELECT customer, segment, orders, ROUND(revenue, 2) AS revenue,
+       ROUND(100.0 * revenue / SUM(revenue) OVER (), 2) AS share_pct
+FROM customer_rev
+ORDER BY revenue DESC
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><strong>Pitfalls.</strong> One outlier account (a reseller, a test account) dominating the list; mixing currencies or tax bases;
+and a "lifetime" ranking that rewards customers who stopped buying years ago.</p>
+</details></article><article class="iq"><h2 id="how-would-you-measure-the-impact-of-a-discount-campaign-such-as-diwali10">How would you measure the impact of a discount campaign such as DIWALI10?</h2><details class="iq-a"><summary>Show model answer</summary>
+<p><strong>Clarify.</strong> What was the goal: more orders, new customers, higher basket size, clearing stock? What is the
+campaign period, and was there a holdout group that did not receive the code?</p>
+<p><strong>Approach.</strong> Without a holdout, compare the campaign period against a baseline (the same weeks last year, or the
+weeks before) and look at incrementality: did coupon orders add to sales or just discount orders that would have
+happened anyway? Measure the discount cost against the extra gross profit, and check what happened after the
+campaign (a dip means demand was pulled forward).</p>
+<p><strong>Queries.</strong> Code users versus others in the same period:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed11">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">CASE</span> <span class="k">WHEN</span> o.discount_code = <span class="s">&#x27;DIWALI10&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;DIWALI10&#x27;</span> <span class="k">ELSE</span> <span class="s">&#x27;no DIWALI10&#x27;</span> <span class="k">END</span> <span class="k">AS</span> group_name,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id) <span class="k">AS</span> orders,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) / <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id), <span class="m">2</span>) <span class="k">AS</span> aov,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * oi.discount), <span class="m">2</span>) <span class="k">AS</span> discount_given,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * (oi.unit_price * (<span class="m">1</span> - oi.discount) - p.unit_cost)), <span class="m">2</span>) <span class="k">AS</span> gross_profit
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.product_id = oi.product_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-10-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> group_name;
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">SELECT CASE WHEN o.discount_code = &#x27;DIWALI10&#x27; THEN &#x27;DIWALI10&#x27; ELSE &#x27;no DIWALI10&#x27; END AS group_name,
+       COUNT(DISTINCT o.order_id) AS orders,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) / COUNT(DISTINCT o.order_id), 2) AS aov,
+       ROUND(SUM(oi.quantity * oi.unit_price * oi.discount), 2) AS discount_given,
+       ROUND(SUM(oi.quantity * (oi.unit_price * (1 - oi.discount) - p.unit_cost)), 2) AS gross_profit
+FROM orders AS o
+JOIN order_items AS oi ON oi.order_id = o.order_id
+JOIN products AS p ON p.product_id = oi.product_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  AND o.order_date &gt;= &#x27;2025-10-01&#x27; AND o.order_date &lt; &#x27;2025-12-01&#x27;
+GROUP BY group_name;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><strong>Pitfalls.</strong> Treating every coupon order as incremental; comparing code users with non-users as if they were random
+(people who hunt for codes behave differently); and ignoring the festival season itself, which lifts sales with or
+without a discount.</p>
+</details></article><article class="iq"><h2 id="a-query-that-used-to-run-in-seconds-now-times-out-what-do-you-do">A query that used to run in seconds now times out. What do you do?</h2><details class="iq-a"><summary>Show model answer</summary>
+<p><strong>Clarify.</strong> What changed: data volume, the query, an index, the warehouse size, concurrent load? Does it time out
+every time or only at peak hours?</p>
+<p><strong>Approach.</strong> Read the execution plan and compare it with the old one if available. Typical culprits: a table grew
+past the point where a full scan is acceptable, a join started fanning out because a key stopped being unique,
+statistics are stale so the optimizer picked a bad plan, a function on a filter column stopped an index from being
+used, or a new filter is not sargable. Test each step of the query separately to find the slow one.</p>
+<p><strong>Queries.</strong> Check whether a join key is still unique, which is the cheapest test for silent fan-out:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed12">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, <span class="f">COUNT</span>(*) <span class="k">AS</span> rows_per_order
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> order_id
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt; <span class="m">1</span>;
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT order_id, COUNT(*) AS rows_per_order
+FROM orders
+GROUP BY order_id
+HAVING COUNT(*) &gt; 1;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed13">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> c.segment, <span class="f">COUNT</span>(*)
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> customers <span class="k">AS</span> c <span class="k">ON</span> c.customer_id = o.customer_id
+<span class="k">WHERE</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> c.segment;
+</code></pre><textarea id="ed13" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">EXPLAIN QUERY PLAN
+SELECT c.segment, COUNT(*)
+FROM orders AS o
+JOIN customers AS c ON c.customer_id = o.customer_id
+WHERE o.order_date &gt;= &#x27;2025-01-01&#x27;
+GROUP BY c.segment;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><strong>Pitfalls.</strong> Adding indexes blindly (each one slows writes); "fixing" fan-out with <code>DISTINCT</code>, which hides the bug
+and adds a sort; and optimizing without checking that the faster version returns the same result.</p>
+</details></article><article class="iq"><h2 id="how-do-you-handle-time-zones-and-late-arriving-data-in-daily-reporting">How do you handle time zones and late-arriving data in daily reporting?</h2><details class="iq-a"><summary>Show model answer</summary>
+<p><strong>Clarify.</strong> Which time zone defines the business day (IST for Brightcart, or the customer's local time for
+international orders)? How late can data arrive (returns weeks later, marketplace orders a day later)?</p>
+<p><strong>Approach.</strong> Store timestamps in UTC with the zone known, convert to the reporting zone in one place (a view or the
+model layer), and define "day" consistently. For late data, recompute a trailing window (for example, the last 7 or
+30 days) on every run instead of only appending yesterday, and label recent periods as provisional.</p>
+<p><strong>Queries.</strong> Brightcart's timestamps are already local time. In PostgreSQL, converting from UTC to IST before
+truncating to a day looks like this:</p>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">DATE</span>(order_ts AT TIME ZONE <span class="s">&#x27;UTC&#x27;</span> AT TIME ZONE <span class="s">&#x27;Asia/Kolkata&#x27;</span>) <span class="k">AS</span> order_day_ist,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="m">1</span>;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">CAST</span>(order_ts AT TIME ZONE <span class="s">&#x27;UTC&#x27;</span> AT TIME ZONE <span class="s">&#x27;India Standard Time&#x27;</span> <span class="k">AS</span> <span class="k">date</span>) <span class="k">AS</span> order_day_ist,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">CAST</span>(order_ts AT TIME ZONE <span class="s">&#x27;UTC&#x27;</span> AT TIME ZONE <span class="s">&#x27;India Standard Time&#x27;</span> <span class="k">AS</span> <span class="k">date</span>);</code></pre></figure>
+<p><strong>Pitfalls.</strong> Truncating to a day before converting the zone (orders between 00:00 and 05:30 IST land on the wrong
+day); hard-coding offsets that change with daylight saving for international markets; and freezing a daily snapshot
+that never picks up late returns.</p>
+</details></article><article class="iq"><h2 id="a-join-returned-many-more-rows-than-expected-how-do-you-diagnose-it">A join returned many more rows than expected. How do you diagnose it?</h2><details class="iq-a"><summary>Show model answer</summary>
+<p><strong>Clarify.</strong> What is the grain of each input, and what grain should the output have?</p>
+<p><strong>Approach.</strong> More rows than expected almost always means the join key is not unique on the side you assumed it was:
+a many-to-many join, a dimension with duplicate keys, or a type 2 history table joined without a date condition.
+Count rows per key on each side, find the keys with multiple matches, and decide whether to aggregate first, filter
+to one row (the current version, the latest record), or join on an extra column.</p>
+<p><strong>Queries.</strong> Joining to a type 2 history table without a date condition is a classic case. Joining employees to
+their full salary history multiplies every employee by their number of salary changes:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed14">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> employees) <span class="k">AS</span> employees,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> joined_rows,
+       <span class="f">ROUND</span>(<span class="f">COUNT</span>(*) * <span class="m">1.0</span> / (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> employees), <span class="m">2</span>) <span class="k">AS</span> rows_per_employee
+<span class="k">FROM</span> employees <span class="k">AS</span> e
+<span class="k">JOIN</span> salary_history <span class="k">AS</span> s <span class="k">ON</span> s.employee_id = e.employee_id;
+</code></pre><textarea id="ed14" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT (SELECT COUNT(*) FROM employees) AS employees,
+       COUNT(*) AS joined_rows,
+       ROUND(COUNT(*) * 1.0 / (SELECT COUNT(*) FROM employees), 2) AS rows_per_employee
+FROM employees AS e
+JOIN salary_history AS s ON s.employee_id = e.employee_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><strong>Pitfalls.</strong> Adding <code>DISTINCT</code> until the count looks right, which hides the cause and can still leave sums inflated;
+and checking only the row count, not the totals, after the fix.</p>
+</details></article><article class="iq"><h2 id="how-would-you-calculate-customer-lifetime-value-ltv">How would you calculate customer lifetime value (LTV)?</h2><details class="iq-a"><summary>Show model answer</summary>
+<p><strong>Clarify.</strong> Historical LTV (what customers have spent so far) or predicted LTV (what they will spend)? Revenue or
+gross profit? Over what horizon (12 months, 36 months)? Per customer, or as an average per acquisition cohort?</p>
+<p><strong>Approach.</strong> A practical analyst answer: average cumulative gross profit per customer by acquisition cohort, at
+fixed ages (after 3, 6, 12 months). This compares cohorts fairly, because every cohort is measured at the same age.
+A simple formula for a quick estimate is average order value × purchase frequency × expected lifetime × margin, but
+cohort curves are more honest.</p>
+<p><strong>Queries.</strong> 12-month gross profit per customer for 2024 cohorts:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Try it</span></figcaption><div class="ed "><label class="sr-only" for="ed15">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> firsts <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, <span class="f">MIN</span>(order_date) <span class="k">AS</span> first_order
+  <span class="k">FROM</span> orders <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+),
+profit <span class="k">AS</span> (
+  <span class="k">SELECT</span> f.customer_id, <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, f.first_order) <span class="k">AS</span> cohort,
+         <span class="f">SUM</span>(oi.quantity * (oi.unit_price * (<span class="m">1</span> - oi.discount) - p.unit_cost)) <span class="k">AS</span> gp_12m
+  <span class="k">FROM</span> firsts <span class="k">AS</span> f
+  <span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.customer_id = f.customer_id
+                  <span class="k">AND</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+                  <span class="k">AND</span> o.order_date &lt; <span class="f">datetime</span>(f.first_order, <span class="s">&#x27;+12 months&#x27;</span>)
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> f.first_order &gt;= <span class="s">&#x27;2024-01-01&#x27;</span> <span class="k">AND</span> f.first_order &lt; <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> f.customer_id, cohort
+)
+<span class="k">SELECT</span> cohort, <span class="f">COUNT</span>(*) <span class="k">AS</span> customers, <span class="f">ROUND</span>(<span class="f">AVG</span>(gp_12m), <span class="m">2</span>) <span class="k">AS</span> avg_12m_gross_profit
+<span class="k">FROM</span> profit
+<span class="k">GROUP</span> <span class="k">BY</span> cohort
+<span class="k">ORDER</span> <span class="k">BY</span> cohort;
+</code></pre><textarea id="ed15" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH firsts AS (
+  SELECT customer_id, MIN(order_date) AS first_order
+  FROM orders WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY customer_id
+),
+profit AS (
+  SELECT f.customer_id, strftime(&#x27;%Y-%m&#x27;, f.first_order) AS cohort,
+         SUM(oi.quantity * (oi.unit_price * (1 - oi.discount) - p.unit_cost)) AS gp_12m
+  FROM firsts AS f
+  JOIN orders AS o ON o.customer_id = f.customer_id
+                  AND o.status &lt;&gt; &#x27;Cancelled&#x27;
+                  AND o.order_date &lt; datetime(f.first_order, &#x27;+12 months&#x27;)
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  JOIN products AS p ON p.product_id = oi.product_id
+  WHERE f.first_order &gt;= &#x27;2024-01-01&#x27; AND f.first_order &lt; &#x27;2025-01-01&#x27;
+  GROUP BY f.customer_id, cohort
+)
+SELECT cohort, COUNT(*) AS customers, ROUND(AVG(gp_12m), 2) AS avg_12m_gross_profit
+FROM profit
+GROUP BY cohort
+ORDER BY cohort;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><strong>Pitfalls.</strong> Comparing cohorts of different ages; using revenue when acquisition cost decisions need profit; using
+today's <code>unit_cost</code> for old orders (acceptable as an approximation, but say so); and averages distorted by a few very
+large customers, so report the median too.</p></details></article></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../assets/js/app.js?v=1" defer></script><script src="../assets/js/sqlcheck.js?v=1" defer></script><script src="../assets/js/sqlrunner.js?v=1" defer></script><script src="../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

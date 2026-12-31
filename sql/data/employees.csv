@@ -1,0 +1,221 @@
+employee_id,first_name,last_name,email,department_id,job_title,manager_id,hire_date,termination_date,salary,gender,location,performance_rating
+1,Meera,Kulkarni,meera.kulkarni@brightcart.in,1,Chief Executive Officer,,2019-04-01,,9500000.0,F,Mumbai,5
+2,Sneha,Agarwal,sneha.agarwal.2@brightcart.in,2,Head of Sales,1,2020-07-12,,4143000.0,F,Mumbai,4
+3,Sneha,Hassan,sneha.hassan.3@brightcart.in,3,Head of Operations,1,2019-12-02,,4191000.0,F,Pune,3
+4,Neha,Malhotra,neha.malhotra.4@brightcart.in,4,Head of Marketing,1,2021-09-19,,4088000.0,M,Bengaluru,5
+5,Liam,Pillai,liam.pillai.5@brightcart.in,5,Chief Financial Officer,1,2019-09-13,,6329000.0,M,Mumbai,5
+6,Kabir,Sen,kabir.sen.6@brightcart.in,6,Chief Technology Officer,1,2019-11-15,,7537000.0,F,Bengaluru,4
+7,Pooja,Taylor,pooja.taylor.7@brightcart.in,7,HR Manager,1,2019-06-06,,1835000.0,M,Pune,5
+8,Hana,Kaur,hana.kaur.8@brightcart.in,8,Support Manager,1,2021-08-16,,1323000.0,M,Hyderabad,3
+9,Saanvi,Sen,saanvi.sen.9@brightcart.in,9,Head of Data,1,2019-09-06,,3743000.0,F,Bengaluru,4
+10,Zoya,Menon,zoya.menon.10@brightcart.in,3,Warehouse Lead,3,2023-05-30,,1070000.0,M,Lucknow,3
+11,Saanvi,Wang,saanvi.wang.11@brightcart.in,4,Content Specialist,4,2022-11-29,,702000.0,M,Bengaluru,4
+12,Sneha,Gupta,sneha.gupta.12@brightcart.in,2,Sales Associate,2,2025-03-08,,462000.0,F,Delhi,3
+13,Noah,Agarwal,noah.agarwal.13@brightcart.in,2,Key Account Manager,2,2022-04-20,,1535000.0,F,Chandigarh,4
+14,Vikram,Patel,vikram.patel.14@brightcart.in,6,QA Engineer,6,2024-07-09,,1321000.0,F,Bengaluru,4
+15,Gaurav,Iyer,gaurav.iyer.15@brightcart.in,2,Sales Associate,2,2021-09-23,,486000.0,F,Delhi,2
+16,Arjun,Hassan,arjun.hassan.16@brightcart.in,2,Store Manager,2,2020-12-30,,1424000.0,F,Jaipur,3
+17,Pooja,Agarwal,pooja.agarwal.17@brightcart.in,2,Key Account Manager,2,2020-09-11,,1332000.0,M,Bengaluru,3
+18,Priya,Hassan,priya.hassan.18@brightcart.in,4,Performance Marketer,4,2020-12-11,,1328000.0,F,Bengaluru,4
+19,Priya,Mehta,priya.mehta.19@brightcart.in,8,Support Agent,8,2024-12-14,,380000.0,F,Delhi,3
+20,Ira,Bose,ira.bose.20@brightcart.in,4,Performance Marketer,4,2024-09-13,,1153000.0,M,Bengaluru,1
+21,Vikram,Wilson,vikram.wilson.21@brightcart.in,2,Sales Associate,13,2020-07-20,,395000.0,M,Mumbai,3
+22,Arjun,Patel,arjun.patel.22@brightcart.in,6,QA Engineer,6,2020-07-11,,1102000.0,F,Bengaluru,4
+23,Emma,Mukherjee,emma.mukherjee.23@brightcart.in,3,Warehouse Lead,3,2024-10-07,,761000.0,F,Kolkata,3
+24,Rahul,Patel,rahul.patel.24@brightcart.in,3,Warehouse Lead,3,2020-04-10,,1102000.0,M,Kochi,3
+25,Anika,Brown,anika.brown.25@brightcart.in,2,Store Manager,2,2023-09-06,2025-04-11,1419000.0,M,Mumbai,4
+26,Saanvi,Singh,saanvi.singh.26@brightcart.in,5,Accountant,5,2020-07-19,,739000.0,M,Mumbai,3
+27,Meera,Mehta,meera.mehta.27@brightcart.in,4,Performance Marketer,4,2022-06-08,,1312000.0,M,Bengaluru,2
+28,Riya,Nair,riya.nair.28@brightcart.in,9,Data Analyst,9,2020-05-07,,987000.0,M,Bengaluru,2
+29,Anika,Kapoor,anika.kapoor.29@brightcart.in,2,Store Manager,2,2024-02-07,,1533000.0,F,Delhi,2
+30,Liam,Menon,liam.menon.30@brightcart.in,2,Store Manager,2,2023-04-29,,1260000.0,M,Mumbai,3
+31,Vivaan,Mukherjee,vivaan.mukherjee.31@brightcart.in,2,Sales Associate,2,2023-10-25,,406000.0,M,Chandigarh,4
+32,Vivaan,Khan,vivaan.khan.32@brightcart.in,6,Software Engineer,6,2025-05-13,,1757000.0,M,Bengaluru,3
+33,Aadhya,Nair,aadhya.nair.33@brightcart.in,2,Sales Associate,16,2022-06-06,2023-11-01,405000.0,F,Chennai,3
+34,Emma,Joshi,emma.joshi.34@brightcart.in,2,Sales Associate,2,2024-02-24,2025-04-27,439000.0,M,Chennai,4
+35,Harsh,Banerjee,harsh.banerjee.35@brightcart.in,6,QA Engineer,6,2023-01-10,,1173000.0,F,Bengaluru,4
+36,Ira,Shah,ira.shah.36@brightcart.in,3,Store Manager,3,2025-01-05,,1243000.0,M,Ahmedabad,2
+37,Rahul,Wilson,rahul.wilson.37@brightcart.in,2,Store Manager,2,2024-09-21,,1474000.0,F,Bengaluru,3
+38,Pari,Patel,pari.patel.38@brightcart.in,3,Warehouse Lead,3,2021-12-04,,874000.0,M,Kolkata,3
+39,Farah,Kulkarni,farah.kulkarni.39@brightcart.in,7,HR Executive,7,2022-05-29,,731000.0,M,Pune,4
+40,Saanvi,Kapoor,saanvi.kapoor.40@brightcart.in,8,Support Agent,8,2020-09-12,2022-10-04,413000.0,M,Lucknow,1
+41,Aditya,Kulkarni,aditya.kulkarni.41@brightcart.in,5,Financial Analyst,5,2020-11-27,,1270000.0,F,Mumbai,2
+42,Vivaan,Singh,vivaan.singh.42@brightcart.in,6,QA Engineer,6,2021-10-20,,1022000.0,F,Bengaluru,4
+43,Pooja,Verma,pooja.verma.43@brightcart.in,2,Sales Associate,16,2021-05-30,,405000.0,M,Bengaluru,5
+44,Anika,Joshi,anika.joshi.44@brightcart.in,8,Support Agent,8,2023-06-15,,385000.0,M,Mumbai,3
+45,Rahul,Verma,rahul.verma.45@brightcart.in,2,Key Account Manager,2,2024-12-05,,1207000.0,F,Pune,4
+46,Priya,Reddy,priya.reddy.46@brightcart.in,2,Sales Associate,2,2021-12-05,,356000.0,F,Bengaluru,4
+47,Pari,Verma,pari.verma.47@brightcart.in,9,Data Engineer,9,2023-07-03,,1584000.0,,Bengaluru,4
+48,Kabir,Nair,kabir.nair.48@brightcart.in,3,Logistics Coordinator,24,2025-10-18,,586000.0,F,Mumbai,
+49,Karan,Brown,karan.brown.49@brightcart.in,3,Store Manager,3,2022-02-17,,1541000.0,F,Chennai,3
+50,Sneha,Reddy,sneha.reddy.50@brightcart.in,8,Support Agent,8,2020-05-23,,337000.0,F,Ahmedabad,5
+51,Omar,Desai,omar.desai.51@brightcart.in,9,Senior Data Analyst,9,2021-01-31,2022-04-29,1857000.0,M,Bengaluru,3
+52,Aditya,Kapoor,aditya.kapoor.52@brightcart.in,6,QA Engineer,6,2024-03-04,,1195000.0,M,Bengaluru,3
+53,Farah,Khan,farah.khan.53@brightcart.in,8,Support Agent,8,2025-06-13,,343000.0,M,Mumbai,
+54,Aarav,Shah,aarav.shah.54@brightcart.in,2,Key Account Manager,2,2024-01-29,,1301000.0,M,Chennai,4
+55,Pooja,Rao,pooja.rao.55@brightcart.in,8,Support Agent,8,2020-01-15,,425000.0,M,Lucknow,5
+56,Karan,Reddy,karan.reddy.56@brightcart.in,3,Warehouse Lead,3,2021-11-15,2024-05-26,1006000.0,F,Delhi,3
+57,Wei,Malhotra,wei.malhotra.57@brightcart.in,2,Key Account Manager,2,2024-04-10,,1474000.0,M,Mumbai,4
+58,Priya,Hassan,priya.hassan.58@brightcart.in,6,QA Engineer,6,2022-02-22,2023-01-03,1049000.0,,Bengaluru,2
+59,Joseph,Kapoor,joseph.kapoor.59@brightcart.in,5,Accountant,5,2023-10-08,,870000.0,,Mumbai,3
+60,Vikram,Kulkarni,vikram.kulkarni.60@brightcart.in,4,Performance Marketer,4,2024-12-24,,1074000.0,F,Bengaluru,4
+61,Arjun,Kaur,arjun.kaur.61@brightcart.in,6,Software Engineer,6,2021-07-12,,2002000.0,F,Bengaluru,4
+62,Rahul,Khan,rahul.khan.62@brightcart.in,4,Content Specialist,4,2023-04-02,,796000.0,F,Bengaluru,3
+63,Myra,Tanaka,myra.tanaka.63@brightcart.in,3,Store Manager,3,2024-01-16,,1599000.0,M,Mumbai,3
+64,Wei,Fernandes,wei.fernandes.64@brightcart.in,2,Store Manager,2,2019-10-29,,1245000.0,F,Hyderabad,2
+65,Rahul,Banerjee,rahul.banerjee.65@brightcart.in,2,Sales Associate,57,2020-08-24,2022-05-31,352000.0,M,Delhi,3
+66,Zoya,Verma,zoya.verma.66@brightcart.in,9,Senior Data Analyst,9,2022-08-27,2023-06-11,1618000.0,F,Bengaluru,3
+67,Imran,Kulkarni,imran.kulkarni.67@brightcart.in,6,Software Engineer,6,2021-11-03,,2091000.0,M,Bengaluru,5
+68,Omar,Ghosh,omar.ghosh.68@brightcart.in,9,Data Engineer,9,2021-10-05,2024-12-10,2126000.0,M,Bengaluru,4
+69,Noah,Fernandes,noah.fernandes.69@brightcart.in,7,Recruiter,7,2025-08-21,,656000.0,M,Pune,
+70,Reyansh,Singh,reyansh.singh.70@brightcart.in,2,Sales Associate,2,2022-01-01,,482000.0,F,Kolkata,4
+71,Vikram,Shah,vikram.shah.71@brightcart.in,6,Software Engineer,6,2020-08-12,,1958000.0,F,Bengaluru,3
+72,Priya,Shah,priya.shah.72@brightcart.in,2,Store Manager,2,2022-03-20,2024-08-08,1475000.0,M,Bengaluru,3
+73,Saanvi,Ali,saanvi.ali.73@brightcart.in,2,Key Account Manager,2,2019-09-02,,1485000.0,F,Mumbai,5
+74,Vivaan,Kulkarni,vivaan.kulkarni.74@brightcart.in,2,Key Account Manager,2,2024-12-16,,1257000.0,F,Lucknow,4
+75,Liam,Fernandes,liam.fernandes.75@brightcart.in,6,Senior Software Engineer,6,2025-08-15,,2838000.0,M,Bengaluru,
+76,Saanvi,Kulkarni,saanvi.kulkarni.76@brightcart.in,5,Accountant,5,2024-07-29,,820000.0,M,Mumbai,3
+77,Leila,Wilson,leila.wilson.77@brightcart.in,7,HR Executive,7,2023-02-16,2024-07-10,536000.0,M,Pune,2
+78,Omar,Smith,omar.smith.78@brightcart.in,6,QA Engineer,6,2024-09-20,,1130000.0,M,Bengaluru,3
+79,Farah,Gupta,farah.gupta.79@brightcart.in,9,Senior Data Analyst,9,2021-03-09,,1671000.0,F,Bengaluru,5
+80,Neha,Brown,neha.brown.80@brightcart.in,2,Sales Associate,37,2024-10-22,,417000.0,M,Mumbai,3
+81,Harsh,Gupta,harsh.gupta.81@brightcart.in,8,Support Agent,8,2022-09-24,2024-03-04,317000.0,,Mumbai,3
+82,Olivia,Kaur,olivia.kaur.82@brightcart.in,4,Content Specialist,4,2020-09-15,,855000.0,M,Bengaluru,2
+83,Aarav,Bose,aarav.bose.83@brightcart.in,2,Sales Associate,54,2024-09-07,,352000.0,F,Chennai,2
+84,Navya,Bose,navya.bose.84@brightcart.in,6,QA Engineer,6,2025-05-13,,1049000.0,F,Bengaluru,3
+85,Neha,Khan,neha.khan.85@brightcart.in,6,Senior Software Engineer,6,2025-09-23,,3218000.0,M,Bengaluru,
+86,Vihaan,Kulkarni,vihaan.kulkarni.86@brightcart.in,6,QA Engineer,6,2025-08-25,,1019000.0,M,Bengaluru,
+87,Diya,Gupta,diya.gupta.87@brightcart.in,6,Software Engineer,6,2025-07-23,,1569000.0,M,Bengaluru,
+88,Farah,Chopra,farah.chopra.88@brightcart.in,2,Sales Associate,45,2022-06-09,,381000.0,M,Bengaluru,4
+89,Ishaan,Bose,ishaan.bose.89@brightcart.in,3,Store Manager,3,2024-05-30,,1290000.0,M,Bengaluru,3
+90,Chen,Agarwal,chen.agarwal.90@brightcart.in,7,HR Executive,7,2019-09-18,,664000.0,F,Pune,3
+91,Vivaan,Iyer,vivaan.iyer.91@brightcart.in,3,Store Manager,3,2025-01-18,,1406000.0,M,Ahmedabad,3
+92,Krishna,Verma,krishna.verma.92@brightcart.in,6,QA Engineer,6,2023-09-27,,933000.0,F,Bengaluru,2
+93,Leila,Bose,leila.bose.93@brightcart.in,4,Marketing Manager,4,2021-11-26,,1818000.0,F,Bengaluru,3
+94,Harsh,Verma,harsh.verma.94@brightcart.in,5,Accountant,5,2021-03-27,2023-03-24,669000.0,F,Mumbai,3
+95,Farah,Sharma,farah.sharma.95@brightcart.in,4,Performance Marketer,4,2024-09-26,,1227000.0,M,Bengaluru,4
+96,Nikhil,Khan,nikhil.khan.96@brightcart.in,8,Support Agent,8,2025-05-05,,448000.0,F,Mumbai,4
+97,Vihaan,Sen,vihaan.sen.97@brightcart.in,2,Store Manager,2,2024-04-03,,1600000.0,F,Lucknow,1
+98,Leila,Nair,leila.nair.98@brightcart.in,3,Store Manager,3,2024-04-22,,1384000.0,M,Chennai,4
+99,Krishna,Mehta,krishna.mehta.99@brightcart.in,9,Data Engineer,9,2021-03-19,,1873000.0,F,Bengaluru,4
+100,Aarav,Kaur,aarav.kaur.100@brightcart.in,2,Key Account Manager,2,2022-09-11,2023-09-06,1702000.0,F,Jaipur,4
+101,Anika,Verma,anika.verma.101@brightcart.in,3,Warehouse Lead,3,2022-01-08,,855000.0,M,Hyderabad,2
+102,Neha,Patel,neha.patel.102@brightcart.in,4,Content Specialist,93,2020-01-02,,650000.0,M,Bengaluru,1
+103,Tanvi,Nair,tanvi.nair.103@brightcart.in,3,Logistics Coordinator,49,2019-10-05,,536000.0,F,Bengaluru,5
+104,Ananya,Kapoor,ananya.kapoor.104@brightcart.in,9,Data Analyst,9,2025-02-15,,1069000.0,M,Bengaluru,4
+105,Ananya,Gupta,ananya.gupta.105@brightcart.in,3,Store Manager,3,2020-11-10,,1556000.0,M,Bengaluru,4
+106,Pooja,Wilson,pooja.wilson.106@brightcart.in,4,Performance Marketer,93,2025-07-02,,1021000.0,F,Bengaluru,
+107,Chen,Sen,chen.sen.107@brightcart.in,4,Performance Marketer,4,2024-08-31,,1097000.0,F,Bengaluru,4
+108,Karan,Khan,karan.khan.108@brightcart.in,8,Support Agent,8,2024-06-16,,436000.0,M,Hyderabad,3
+109,Sai,Menon,sai.menon.109@brightcart.in,9,Data Engineer,9,2025-07-13,,2204000.0,F,Bengaluru,
+110,Vihaan,Kapoor,vihaan.kapoor.110@brightcart.in,4,Marketing Manager,4,2025-02-10,,1584000.0,F,Bengaluru,1
+111,Rahul,Joshi,rahul.joshi.111@brightcart.in,7,HR Executive,7,2021-11-10,,753000.0,M,Pune,4
+112,Wei,Shah,wei.shah.112@brightcart.in,2,Store Manager,2,2023-10-20,,1614000.0,M,Ahmedabad,3
+113,Sneha,Hassan,sneha.hassan.113@brightcart.in,9,Senior Data Analyst,9,2019-10-06,,1400000.0,F,Bengaluru,4
+114,Farah,Hassan,farah.hassan.114@brightcart.in,3,Logistics Coordinator,3,2020-10-07,,678000.0,F,Pune,3
+115,Vihaan,Hassan,vihaan.hassan.115@brightcart.in,3,Logistics Coordinator,49,2020-05-20,,597000.0,M,Mumbai,3
+116,Rohan,Menon,rohan.menon.116@brightcart.in,2,Store Manager,2,2023-06-04,,1613000.0,F,Chandigarh,2
+117,Ananya,Kulkarni,ananya.kulkarni.117@brightcart.in,6,Software Engineer,6,2020-06-04,,2200000.0,M,Bengaluru,3
+118,Chen,Shah,chen.shah.118@brightcart.in,3,Logistics Coordinator,3,2023-12-08,,672000.0,M,Ahmedabad,3
+119,Vihaan,Wang,vihaan.wang.119@brightcart.in,8,Support Agent,8,2022-10-19,2025-06-04,371000.0,F,Hyderabad,2
+120,Sneha,Wang,sneha.wang.120@brightcart.in,9,Data Engineer,9,2022-06-29,,1659000.0,M,Bengaluru,4
+121,Noah,Sharma,noah.sharma.121@brightcart.in,4,Content Specialist,4,2021-01-15,,767000.0,F,Bengaluru,4
+122,Myra,Singh,myra.singh.122@brightcart.in,2,Key Account Manager,2,2021-06-06,,1586000.0,F,Lucknow,3
+123,Maria,Rao,maria.rao.123@brightcart.in,8,Support Agent,8,2019-09-18,,437000.0,F,Lucknow,5
+124,Ishaan,Wang,ishaan.wang.124@brightcart.in,4,Content Specialist,93,2023-06-13,,691000.0,M,Bengaluru,4
+125,Kabir,Wilson,kabir.wilson.125@brightcart.in,2,Sales Associate,2,2020-05-21,,434000.0,M,Mumbai,2
+126,Sneha,Lee,sneha.lee.126@brightcart.in,3,Store Manager,3,2022-03-16,2024-07-20,1352000.0,F,Mumbai,1
+127,Gaurav,Bhat,gaurav.bhat.127@brightcart.in,6,Software Engineer,6,2023-02-20,,1575000.0,M,Bengaluru,4
+128,Tanvi,Singh,tanvi.singh.128@brightcart.in,3,Warehouse Lead,3,2023-07-27,,954000.0,F,Lucknow,4
+129,Ira,Iyer,ira.iyer.129@brightcart.in,9,Senior Data Analyst,9,2021-02-15,,1881000.0,M,Bengaluru,4
+130,Vihaan,Tanaka,vihaan.tanaka.130@brightcart.in,4,Marketing Manager,4,2021-09-30,,1537000.0,M,Bengaluru,4
+131,Olivia,Sen,olivia.sen.131@brightcart.in,2,Store Manager,2,2025-08-13,,1304000.0,M,Mumbai,
+132,Leila,Bhat,leila.bhat.132@brightcart.in,3,Store Manager,3,2025-03-13,,1212000.0,M,Kolkata,3
+133,Ayaan,Fernandes,ayaan.fernandes.133@brightcart.in,2,Key Account Manager,2,2025-06-23,,1477000.0,M,Kolkata,
+134,Sai,Khan,sai.khan.134@brightcart.in,2,Store Manager,2,2021-07-26,,1266000.0,M,Pune,4
+135,Neha,Bose,neha.bose.135@brightcart.in,4,Marketing Manager,4,2019-12-31,,1801000.0,F,Bengaluru,3
+136,Chen,Kulkarni,chen.kulkarni.136@brightcart.in,2,Key Account Manager,2,2021-08-09,,1873000.0,M,Chandigarh,3
+137,Kabir,Smith,kabir.smith.137@brightcart.in,6,QA Engineer,6,2024-06-05,,1026000.0,F,Bengaluru,1
+138,Priya,Mehta,priya.mehta.138@brightcart.in,2,Store Manager,2,2021-11-13,2024-01-17,1564000.0,M,Mumbai,4
+139,Ishaan,Bhat,ishaan.bhat.139@brightcart.in,8,Support Agent,8,2021-07-14,,467000.0,M,Bhubaneswar,3
+140,Maria,Tanaka,maria.tanaka.140@brightcart.in,5,Financial Analyst,5,2024-03-17,,1155000.0,M,Mumbai,5
+141,Arjun,Iyer,arjun.iyer.141@brightcart.in,3,Warehouse Lead,3,2021-03-01,,797000.0,F,Mumbai,5
+142,Yuki,Gupta,yuki.gupta.142@brightcart.in,3,Warehouse Lead,3,2025-03-07,,902000.0,M,Bhubaneswar,3
+143,Imran,Reddy,imran.reddy.143@brightcart.in,3,Logistics Coordinator,3,2023-08-10,,645000.0,F,Bengaluru,3
+144,Kabir,Singh,kabir.singh.144@brightcart.in,3,Warehouse Lead,3,2021-03-20,,764000.0,M,Jaipur,4
+145,Karan,Fernandes,karan.fernandes.145@brightcart.in,3,Store Manager,3,2024-03-25,,1158000.0,F,Delhi,2
+146,Pooja,Bhat,pooja.bhat.146@brightcart.in,3,Logistics Coordinator,49,2024-08-20,,557000.0,,Chennai,1
+147,Ishaan,Rao,ishaan.rao.147@brightcart.in,8,Support Agent,8,2020-04-22,,453000.0,M,Chennai,3
+148,Riya,Wang,riya.wang.148@brightcart.in,9,Data Analyst,9,2025-01-04,2025-06-21,1168000.0,M,Bengaluru,3
+149,Saanvi,Wang,saanvi.wang.149@brightcart.in,6,QA Engineer,6,2023-09-02,,1027000.0,F,Bengaluru,2
+150,Vivaan,Agarwal,vivaan.agarwal.150@brightcart.in,5,Financial Analyst,5,2022-08-23,,1049000.0,M,Mumbai,4
+151,Nikhil,Mukherjee,nikhil.mukherjee.151@brightcart.in,6,Senior Software Engineer,6,2022-08-16,,3161000.0,M,Bengaluru,3
+152,Arjun,Pillai,arjun.pillai.152@brightcart.in,7,HR Executive,7,2023-08-12,,667000.0,F,Pune,3
+153,Myra,Agarwal,myra.agarwal.153@brightcart.in,2,Sales Associate,2,2024-09-24,,432000.0,F,Bengaluru,3
+154,Emma,Rao,emma.rao.154@brightcart.in,3,Logistics Coordinator,3,2023-09-04,2025-10-18,669000.0,F,Kolkata,4
+155,Zoya,Verma,zoya.verma.155@brightcart.in,4,Content Specialist,93,2022-08-16,2023-04-27,828000.0,F,Bengaluru,3
+156,Liam,Iyer,liam.iyer.156@brightcart.in,2,Sales Associate,2,2020-11-27,,372000.0,M,Bhubaneswar,3
+157,Ayaan,Iyer,ayaan.iyer.157@brightcart.in,2,Store Manager,2,2025-01-14,,1202000.0,F,Mumbai,4
+158,Noah,Banerjee,noah.banerjee.158@brightcart.in,9,Data Analyst,9,2025-10-16,,1185000.0,F,Bengaluru,
+159,Kabir,D'Souza,kabir.dsouza.159@brightcart.in,5,Financial Analyst,5,2020-06-08,,1198000.0,M,Mumbai,4
+160,Sara,Khan,sara.khan.160@brightcart.in,8,Support Agent,8,2020-12-08,,404000.0,F,Delhi,4
+161,Rohan,Mukherjee,rohan.mukherjee.161@brightcart.in,3,Warehouse Lead,3,2024-01-19,,843000.0,M,Jaipur,4
+162,Liam,Patel,liam.patel.162@brightcart.in,2,Store Manager,2,2022-07-30,,1429000.0,F,Delhi,3
+163,Zoya,Hassan,zoya.hassan.163@brightcart.in,8,Support Agent,8,2020-11-24,,400000.0,M,Mumbai,1
+164,Tanvi,Patel,tanvi.patel.164@brightcart.in,2,Key Account Manager,2,2022-01-02,,1708000.0,M,Kolkata,3
+165,Meera,Chopra,meera.chopra.165@brightcart.in,4,Marketing Manager,4,2025-01-26,,2073000.0,M,Bengaluru,3
+166,Vihaan,Pillai,vihaan.pillai.166@brightcart.in,7,Recruiter,7,2024-06-04,2025-10-02,774000.0,M,Pune,3
+167,Sara,Kaur,sara.kaur.167@brightcart.in,2,Key Account Manager,2,2025-10-29,,1636000.0,F,Pune,
+168,Aarav,Sen,aarav.sen.168@brightcart.in,2,Sales Associate,2,2022-06-27,,478000.0,M,Chandigarh,3
+169,Myra,D'Souza,myra.dsouza.169@brightcart.in,3,Store Manager,3,2020-06-12,,1266000.0,M,Pune,2
+170,Priya,Kulkarni,priya.kulkarni.170@brightcart.in,3,Logistics Coordinator,89,2021-04-25,,666000.0,F,Mumbai,2
+171,Neha,Sen,neha.sen.171@brightcart.in,2,Sales Associate,167,2023-09-02,,370000.0,F,Chennai,3
+172,Vivaan,Brown,vivaan.brown.172@brightcart.in,6,QA Engineer,6,2024-04-24,,1261000.0,M,Bengaluru,4
+173,Tanvi,Malhotra,tanvi.malhotra.173@brightcart.in,2,Store Manager,2,2022-02-01,,1089000.0,M,Chennai,4
+174,Riya,Mehta,riya.mehta.174@brightcart.in,9,Senior Data Analyst,9,2025-09-17,,1973000.0,F,Bengaluru,
+175,Ira,Smith,ira.smith.175@brightcart.in,3,Warehouse Lead,3,2023-03-10,,1040000.0,F,Kochi,4
+176,Pari,Mukherjee,pari.mukherjee.176@brightcart.in,6,QA Engineer,6,2020-05-06,,1203000.0,M,Bengaluru,3
+177,Ananya,Reddy,ananya.reddy.177@brightcart.in,2,Sales Associate,173,2021-06-08,2023-11-16,349000.0,M,Pune,3
+178,Ananya,Sen,ananya.sen.178@brightcart.in,5,Financial Analyst,5,2025-05-26,,1211000.0,M,Mumbai,3
+179,Neha,Bose,neha.bose.179@brightcart.in,6,Software Engineer,6,2019-11-03,,2022000.0,F,Bengaluru,4
+180,Ira,Menon,ira.menon.180@brightcart.in,6,Senior Software Engineer,6,2024-04-30,,3032000.0,M,Bengaluru,3
+181,Ishaan,Ghosh,ishaan.ghosh.181@brightcart.in,8,Support Agent,8,2023-04-17,,433000.0,M,Bengaluru,2
+182,Aarav,Wilson,aarav.wilson.182@brightcart.in,6,Software Engineer,6,2021-05-02,,1494000.0,F,Bengaluru,4
+183,Priya,Sharma,priya.sharma.183@brightcart.in,2,Key Account Manager,2,2025-07-08,,1814000.0,F,Chandigarh,
+184,Neha,Hassan,neha.hassan.184@brightcart.in,3,Store Manager,3,2023-10-26,,1277000.0,M,Jaipur,3
+185,Meera,Gupta,meera.gupta.185@brightcart.in,8,Support Agent,8,2024-07-02,,337000.0,F,Bengaluru,2
+186,Imran,Gupta,imran.gupta.186@brightcart.in,6,Software Engineer,6,2025-06-21,,1555000.0,M,Bengaluru,
+187,Diya,Das,diya.das.187@brightcart.in,3,Warehouse Lead,3,2019-12-02,,842000.0,F,Mumbai,4
+188,Joseph,Mukherjee,joseph.mukherjee.188@brightcart.in,6,QA Engineer,6,2020-02-01,,1051000.0,F,Bengaluru,4
+189,Diya,Bose,diya.bose.189@brightcart.in,4,Performance Marketer,130,2024-10-10,,1331000.0,M,Bengaluru,3
+190,Krishna,Joshi,krishna.joshi.190@brightcart.in,9,Senior Data Analyst,9,2024-05-21,,1723000.0,F,Bengaluru,5
+191,Ira,Khan,ira.khan.191@brightcart.in,9,Data Engineer,9,2021-01-11,2023-02-15,1592000.0,F,Bengaluru,3
+192,Priya,Malhotra,priya.malhotra.192@brightcart.in,6,QA Engineer,6,2021-10-11,,958000.0,F,Bengaluru,4
+193,Sara,Banerjee,sara.banerjee.193@brightcart.in,4,Marketing Manager,4,2021-12-10,,2189000.0,F,Bengaluru,4
+194,Myra,Fernandes,myra.fernandes.194@brightcart.in,4,Performance Marketer,4,2022-05-05,,1161000.0,F,Bengaluru,3
+195,Ayaan,Kaur,ayaan.kaur.195@brightcart.in,4,Content Specialist,110,2025-05-30,,922000.0,F,Bengaluru,4
+196,Pari,Brown,pari.brown.196@brightcart.in,9,Senior Data Analyst,9,2022-07-04,,1804000.0,M,Bengaluru,4
+197,Ishaan,Gupta,ishaan.gupta.197@brightcart.in,6,QA Engineer,6,2023-10-11,,1290000.0,F,Bengaluru,3
+198,Maria,Ghosh,maria.ghosh.198@brightcart.in,4,Marketing Manager,4,2020-12-19,,2077000.0,F,Bengaluru,3
+199,Olivia,Khan,olivia.khan.199@brightcart.in,2,Sales Associate,162,2021-10-04,2022-05-05,428000.0,F,Jaipur,3
+200,Harsh,Kulkarni,harsh.kulkarni.200@brightcart.in,3,Store Manager,3,2023-04-28,2024-02-13,1436000.0,M,Chennai,4
+201,Aarav,Patel,aarav.patel.201@brightcart.in,9,Data Analyst,9,2019-11-27,,1200000.0,F,Bengaluru,3
+202,Hana,Bose,hana.bose.202@brightcart.in,3,Store Manager,3,2023-04-13,,1399000.0,M,Pune,2
+203,Chen,Chopra,chen.chopra.203@brightcart.in,6,QA Engineer,6,2024-07-08,,1265000.0,F,Bengaluru,4
+204,Farah,Wilson,farah.wilson.204@brightcart.in,6,QA Engineer,6,2024-06-11,,1162000.0,F,Bengaluru,4
+205,Hana,Mehta,hana.mehta.205@brightcart.in,6,Software Engineer,6,2024-09-28,2025-04-14,1844000.0,F,Bengaluru,2
+206,Nikhil,Verma,nikhil.verma.206@brightcart.in,7,HR Executive,7,2021-09-22,,558000.0,F,Pune,2
+207,Diya,Tanaka,diya.tanaka.207@brightcart.in,8,Support Agent,8,2021-01-24,,328000.0,M,Mumbai,2
+208,Maria,Sharma,maria.sharma.208@brightcart.in,6,Software Engineer,6,2020-08-02,,2041000.0,M,Bengaluru,3
+209,Karan,Pillai,karan.pillai.209@brightcart.in,8,Support Agent,8,2021-06-04,,363000.0,F,Mumbai,3
+210,Leila,Joshi,leila.joshi.210@brightcart.in,8,Support Agent,8,2025-06-27,,428000.0,M,Bengaluru,
+211,Leila,Singh,leila.singh.211@brightcart.in,9,Data Analyst,9,2022-04-17,,910000.0,F,Bengaluru,3
+212,Wei,Ghosh,wei.ghosh.212@brightcart.in,4,Marketing Manager,4,2020-06-16,2023-07-29,2087000.0,M,Bengaluru,3
+213,Arjun,Rao,arjun.rao.213@brightcart.in,2,Sales Associate,97,2020-05-24,,400000.0,M,Bengaluru,5
+214,Diya,D'Souza,diya.dsouza.214@brightcart.in,3,Logistics Coordinator,3,2023-07-18,,630000.0,M,Bengaluru,5
+215,Ananya,Bose,ananya.bose.215@brightcart.in,8,Support Agent,8,2023-07-26,2025-04-21,315000.0,M,Delhi,3
+216,Maria,Kapoor,maria.kapoor.216@brightcart.in,3,Warehouse Lead,3,2023-10-19,,1055000.0,F,Hyderabad,3
+217,Arjun,Iyer,arjun.iyer.217@brightcart.in,3,Store Manager,3,2019-10-27,,1079000.0,M,Mumbai,3
+218,Rahul,Patel,rahul.patel.218@brightcart.in,3,Store Manager,3,2022-01-13,,1381000.0,M,Bhubaneswar,3
+219,Yuki,Lee,yuki.lee.219@brightcart.in,6,Software Engineer,6,2024-06-19,,1964000.0,M,Bengaluru,3
+220,Joseph,D'Souza,joseph.dsouza.220@brightcart.in,3,Logistics Coordinator,187,2020-12-14,,533000.0,F,Ahmedabad,4

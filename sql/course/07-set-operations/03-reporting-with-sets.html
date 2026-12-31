@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building reports with set operations | SQL for Data Analysts</title>
+<meta name="description" content="Building reports with set operations: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Finance and operations reports need total rows, KPI sheets that stack unrelated metrics, budget-vs-actual tables and reconciliations that prove two sources agree, and set o">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/07-set-operations/03-reporting-with-sets.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Building reports with set operations | SQL for Data Analysts">
+<meta property="og:description" content="Building reports with set operations: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Finance and operations reports need total rows, KPI sheets that stack unrelated metrics, budget-vs-actual tables and reconciliations that prove two sources agree, and set o">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/07-set-operations/03-reporting-with-sets.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/07-set-operations/index.html">07 Set operations</a></li><li aria-current="page">Building reports with set operations</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 07</span><span class="ln-title">Set operations</span></summary><ol><li><a href="../../course/07-set-operations/01-union.html" data-lesson="07-set-operations/01-union"><span class="ls-n">1</span><span class="ls-t">UNION and UNION ALL</span></a></li><li><a href="../../course/07-set-operations/02-intersect-except.html" data-lesson="07-set-operations/02-intersect-except"><span class="ls-n">2</span><span class="ls-t">INTERSECT and EXCEPT</span></a></li><li><a href="../../course/07-set-operations/03-reporting-with-sets.html" aria-current="page" data-lesson="07-set-operations/03-reporting-with-sets"><span class="ls-n">3</span><span class="ls-t">Building reports with set operations</span></a></li><li><a href="../../course/07-set-operations/quiz.html" class="ls-quiz" data-quiz="07-set-operations"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="07-set-operations/03-reporting-with-sets"><header class="lesson-head"><p class="kicker">Module 07 · Lesson 3 of 3 · 40 min</p><h1>Building reports with set operations</h1><p class="job"><span class="job-label">On the job</span> Finance and operations reports need total rows, KPI sheets that stack unrelated metrics, budget-vs-actual tables and reconciliations that prove two sources agree, and set operations build all four.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Add a total row to a grouped report and keep it at the bottom</li><li>Stack unrelated KPIs into one metric-and-value table</li><li>Combine two sources in long format with UNION ALL, then pivot them with conditional aggregation</li><li>Reconcile two tables row by row with EXCEPT in both directions</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Month-end at Brightcart: the finance lead wants a 2025 revenue table by region <strong>with a total line</strong>, a one-page
+KPI sheet, product revenue against budget for each month, and proof that a staging copy of the product catalogue
+matches production before it is loaded. None of these is a single <code>GROUP BY</code>. Each one stacks rows from different
+queries, and that is exactly what <code>UNION ALL</code> and <code>EXCEPT</code> are for.</p>
+<h2 id="adding-a-total-row">Adding a total row</h2>
+<p>A grouped query returns one row per group. The total is a second query with no <code>GROUP BY</code>. Stack them, labeling the
+total row:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">2025 revenue by region, plus a total row</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: 2025 revenue by region, plus a total row</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> region, revenue
+<span class="k">FROM</span> (
+    <span class="k">SELECT</span> <span class="m">1</span> <span class="k">AS</span> sort_key,
+           o.region,
+           <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue
+    <span class="k">FROM</span> orders <span class="k">AS</span> o
+    <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+    <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+      <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+    <span class="k">GROUP</span> <span class="k">BY</span> o.region
+    <span class="k">UNION</span> <span class="k">ALL</span>
+    <span class="k">SELECT</span> <span class="m">2</span>, <span class="s">&#x27;Total&#x27;</span>,
+           <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>)
+    <span class="k">FROM</span> orders <span class="k">AS</span> o
+    <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+    <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+      <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+) <span class="k">AS</span> report
+<span class="k">ORDER</span> <span class="k">BY</span> sort_key, revenue <span class="k">DESC</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">SELECT region, revenue
+FROM (
+    SELECT 1 AS sort_key,
+           o.region,
+           ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue
+    FROM orders AS o
+    JOIN order_items AS oi ON oi.order_id = o.order_id
+    WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+      AND o.order_date &gt;= &#x27;2025-01-01&#x27; AND o.order_date &lt; &#x27;2026-01-01&#x27;
+    GROUP BY o.region
+    UNION ALL
+    SELECT 2, &#x27;Total&#x27;,
+           ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2)
+    FROM orders AS o
+    JOIN order_items AS oi ON oi.order_id = o.order_id
+    WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+      AND o.order_date &gt;= &#x27;2025-01-01&#x27; AND o.order_date &lt; &#x27;2026-01-01&#x27;
+) AS report
+ORDER BY sort_key, revenue DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Three details make this work:</p>
+<ul>
+<li>The total branch puts the text <code>'Total'</code> in the <code>region</code> column, so both branches have the same shape.</li>
+<li><code>sort_key</code> (1 for regions, 2 for the total) keeps the total at the bottom whatever the revenue values are.
+  Sorting by <code>revenue DESC</code> alone would put the total first, since it is the largest number.</li>
+<li>The whole set operation sits in a subquery, so the outer query can sort by <code>sort_key</code> without displaying it.
+  An <code>ORDER BY</code> attached directly to the <code>UNION ALL</code> can only use output columns, so <code>sort_key</code> would have to
+  appear in the report.</li>
+</ul>
+<p>The total is computed from the detail rows, not by adding the rounded regional figures, so it is exact. Both
+branches must use identical filters, or the total will not match the sum of the lines. Readers check that first.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">ROLLUP does this in one pass</span></p><p>PostgreSQL and SQL Server support <code>GROUP BY ROLLUP (region)</code>, and MySQL supports <code>GROUP BY region WITH ROLLUP</code>,
+which add subtotal and total rows automatically (the total row has NULL in <code>region</code>; use <code>GROUPING(region)</code> to tell it
+apart from a real NULL). SQLite has no <code>ROLLUP</code>, and the <code>UNION ALL</code> pattern works in every database.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">COALESCE</span>(o.region, <span class="s">&#x27;Total&#x27;</span>) <span class="k">AS</span> region,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> ROLLUP (o.region)
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="f">GROUPING</span>(o.region), revenue <span class="k">DESC</span>;</code></pre></figure>
+<h2 id="stacking-unrelated-kpis-into-one-table">Stacking unrelated KPIs into one table</h2>
+<p>A KPI sheet shows numbers that come from different tables and different filters. Write one small query per metric,
+each returning the same two columns, and stack them:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">2025 KPI sheet</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: 2025 KPI sheet</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="m">1</span> <span class="k">AS</span> line, <span class="s">&#x27;Orders placed&#x27;</span> <span class="k">AS</span> metric,
+       <span class="f">CAST</span>(<span class="f">COUNT</span>(*) <span class="k">AS</span> <span class="k">REAL</span>) <span class="k">AS</span> value
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="m">2</span>, <span class="s">&#x27;Cancelled orders&#x27;</span>, <span class="f">COUNT</span>(*)
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status = <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="m">3</span>, <span class="s">&#x27;Customers who ordered&#x27;</span>, <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id)
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="m">4</span>, <span class="s">&#x27;New signups&#x27;</span>, <span class="f">COUNT</span>(*)
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> signup_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> signup_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="m">5</span>, <span class="s">&#x27;Active members (today)&#x27;</span>, <span class="f">COUNT</span>(*)
+<span class="k">FROM</span> subscriptions
+<span class="k">WHERE</span> end_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">ORDER</span> <span class="k">BY</span> line;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">SELECT 1 AS line, &#x27;Orders placed&#x27; AS metric,
+       CAST(COUNT(*) AS REAL) AS value
+FROM orders
+WHERE order_date &gt;= &#x27;2025-01-01&#x27; AND order_date &lt; &#x27;2026-01-01&#x27;
+UNION ALL
+SELECT 2, &#x27;Cancelled orders&#x27;, COUNT(*)
+FROM orders
+WHERE status = &#x27;Cancelled&#x27;
+  AND order_date &gt;= &#x27;2025-01-01&#x27; AND order_date &lt; &#x27;2026-01-01&#x27;
+UNION ALL
+SELECT 3, &#x27;Customers who ordered&#x27;, COUNT(DISTINCT customer_id)
+FROM orders
+WHERE order_date &gt;= &#x27;2025-01-01&#x27; AND order_date &lt; &#x27;2026-01-01&#x27;
+UNION ALL
+SELECT 4, &#x27;New signups&#x27;, COUNT(*)
+FROM customers
+WHERE signup_date &gt;= &#x27;2025-01-01&#x27; AND signup_date &lt; &#x27;2026-01-01&#x27;
+UNION ALL
+SELECT 5, &#x27;Active members (today)&#x27;, COUNT(*)
+FROM subscriptions
+WHERE end_date IS NULL
+ORDER BY line;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>This "long" shape (one row per metric) is easy to extend, easy to load into a spreadsheet or BI tool, and easy to
+compare across periods. Notes on getting it right:</p>
+<ul>
+<li>The <code>value</code> column must have one type. The first branch casts to <code>REAL</code> so that a later branch returning a
+  decimal (an average, a rate) fits. PostgreSQL and SQL Server resolve mixed numeric branches to a common type on
+  their own, but an explicit cast such as <code>CAST(... AS NUMERIC(18, 2))</code> keeps the output type predictable, and a
+  text branch mixed with numbers fails there.</li>
+<li>Each metric keeps its own filter, so you can mix "during 2025" metrics with "as of today" metrics. Say which is which
+  in the label, as above.</li>
+<li>A <code>line</code> number fixes the display order.</li>
+</ul>
+<h2 id="long-format-plus-conditional-aggregation-budget-vs-actual">Long format plus conditional aggregation: budget vs actual</h2>
+<p>Actuals live in <code>gl_transactions</code> (one row per posting) and budgets in <code>budgets</code> (one row per month, account and
+cost center). Stack both in the same long shape, tagged with their source, then pivot the tag into columns with
+conditional aggregation from the aggregation module:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Product revenue (account 4000): actual vs budget, 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Product revenue (account 4000): actual vs budget, 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> month,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> source = <span class="s">&#x27;Actual&#x27;</span> <span class="k">THEN</span> amount <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> actual,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> source = <span class="s">&#x27;Budget&#x27;</span> <span class="k">THEN</span> amount <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> budget,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> source = <span class="s">&#x27;Actual&#x27;</span> <span class="k">THEN</span> amount <span class="k">ELSE</span> -amount <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> variance
+<span class="k">FROM</span> (
+    <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, txn_date) <span class="k">AS</span> month, <span class="s">&#x27;Actual&#x27;</span> <span class="k">AS</span> source, amount
+    <span class="k">FROM</span> gl_transactions
+    <span class="k">WHERE</span> account_id = <span class="m">4000</span>
+      <span class="k">AND</span> txn_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> txn_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+    <span class="k">UNION</span> <span class="k">ALL</span>
+    <span class="k">SELECT</span> budget_month, <span class="s">&#x27;Budget&#x27;</span>, budget_amount
+    <span class="k">FROM</span> budgets
+    <span class="k">WHERE</span> account_id = <span class="m">4000</span>
+      <span class="k">AND</span> budget_month &gt;= <span class="s">&#x27;2025-01&#x27;</span> <span class="k">AND</span> budget_month &lt;= <span class="s">&#x27;2025-12&#x27;</span>
+) <span class="k">AS</span> combined
+<span class="k">GROUP</span> <span class="k">BY</span> month
+<span class="k">ORDER</span> <span class="k">BY</span> month;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">SELECT month,
+       ROUND(SUM(CASE WHEN source = &#x27;Actual&#x27; THEN amount ELSE 0 END), 2) AS actual,
+       ROUND(SUM(CASE WHEN source = &#x27;Budget&#x27; THEN amount ELSE 0 END), 2) AS budget,
+       ROUND(SUM(CASE WHEN source = &#x27;Actual&#x27; THEN amount ELSE -amount END), 2) AS variance
+FROM (
+    SELECT strftime(&#x27;%Y-%m&#x27;, txn_date) AS month, &#x27;Actual&#x27; AS source, amount
+    FROM gl_transactions
+    WHERE account_id = 4000
+      AND txn_date &gt;= &#x27;2025-01-01&#x27; AND txn_date &lt; &#x27;2026-01-01&#x27;
+    UNION ALL
+    SELECT budget_month, &#x27;Budget&#x27;, budget_amount
+    FROM budgets
+    WHERE account_id = 4000
+      AND budget_month &gt;= &#x27;2025-01&#x27; AND budget_month &lt;= &#x27;2025-12&#x27;
+) AS combined
+GROUP BY month
+ORDER BY month;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Why not join the two tables? A join needs both sides at the same grain first, and a month with a budget but no
+postings (or the reverse) would vanish from an inner join. Stacking keeps every row from both sources, and the
+<code>ELSE 0</code> turns a missing side into 0 instead of losing the month. This "stack, then pivot" pattern handles any number
+of sources: add a <code>'Forecast'</code> branch and a <code>forecast</code> column.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">UNION instead of UNION ALL in a report</span></p><p>In the budget query, two postings in the same month with the same amount produce identical <code>(month, 'Actual', amount)</code>
+rows. <code>UNION</code> would keep only one of them and understate revenue, with no error and no warning. In reports that add
+things up, always use <code>UNION ALL</code>.</p></aside>
+<h2 id="reconciling-two-tables-with-except">Reconciling two tables with EXCEPT</h2>
+<p>Before loading a new product file, you need to know exactly how a staging copy differs from production. <code>EXCEPT</code>
+compares whole rows (treating NULLs as equal), so running it in both directions lists every difference. The block
+below creates a staging copy, changes one price, deletes one product and adds one, then compares:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Compare production and staging row by row</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Compare production and staging row by row</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TEMP</span> <span class="k">TABLE</span> products_staging <span class="k">AS</span> <span class="k">SELECT</span> * <span class="k">FROM</span> products;
+<span class="k">UPDATE</span> products_staging <span class="k">SET</span> unit_price = <span class="m">13999</span> <span class="k">WHERE</span> product_id = <span class="m">1</span>;
+<span class="k">DELETE</span> <span class="k">FROM</span> products_staging <span class="k">WHERE</span> product_id = <span class="m">46</span>;
+<span class="k">INSERT</span> <span class="k">INTO</span> products_staging
+<span class="k">VALUES</span> (<span class="m">47</span>, <span class="s">&#x27;Orbit Earbuds Mini&#x27;</span>, <span class="s">&#x27;Electronics&#x27;</span>, <span class="s">&#x27;Audio&#x27;</span>, <span class="s">&#x27;Orbit&#x27;</span>, <span class="m">1499</span>, <span class="m">650</span>, <span class="s">&#x27;2025-12-01&#x27;</span>, <span class="m">1</span>);
+
+<span class="k">SELECT</span> <span class="s">&#x27;Only in products&#x27;</span> <span class="k">AS</span> side, d.*
+<span class="k">FROM</span> (<span class="k">SELECT</span> * <span class="k">FROM</span> products <span class="k">EXCEPT</span> <span class="k">SELECT</span> * <span class="k">FROM</span> products_staging) <span class="k">AS</span> d
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="s">&#x27;Only in staging&#x27;</span>, d.*
+<span class="k">FROM</span> (<span class="k">SELECT</span> * <span class="k">FROM</span> products_staging <span class="k">EXCEPT</span> <span class="k">SELECT</span> * <span class="k">FROM</span> products) <span class="k">AS</span> d
+<span class="k">ORDER</span> <span class="k">BY</span> product_id, side;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">CREATE TEMP TABLE products_staging AS SELECT * FROM products;
+UPDATE products_staging SET unit_price = 13999 WHERE product_id = 1;
+DELETE FROM products_staging WHERE product_id = 46;
+INSERT INTO products_staging
+VALUES (47, &#x27;Orbit Earbuds Mini&#x27;, &#x27;Electronics&#x27;, &#x27;Audio&#x27;, &#x27;Orbit&#x27;, 1499, 650, &#x27;2025-12-01&#x27;, 1);
+
+SELECT &#x27;Only in products&#x27; AS side, d.*
+FROM (SELECT * FROM products EXCEPT SELECT * FROM products_staging) AS d
+UNION ALL
+SELECT &#x27;Only in staging&#x27;, d.*
+FROM (SELECT * FROM products_staging EXCEPT SELECT * FROM products) AS d
+ORDER BY product_id, side;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Read the result by key:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Pattern for a <code>product_id</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a row on both sides</td>
+<td>the product exists in both but a column changed (product 1: price)</td>
+</tr>
+<tr>
+<td>only "Only in products"</td>
+<td>deleted in staging (product 46)</td>
+</tr>
+<tr>
+<td>only "Only in staging"</td>
+<td>new in staging (product 47)</td>
+</tr>
+<tr>
+<td>no rows at all</td>
+<td>the tables are identical</td>
+</tr>
+</tbody>
+</table></div>
+<p>An empty result is the proof you want before a load. Running only one direction is a classic mistake: it can
+report "no differences" while the other side has extra rows.</p>
+<h2 id="quick-control-totals">Quick control totals</h2>
+<p>Before row-level comparison, analysts check control totals: row counts and sums from each source, stacked side by
+side. They are cheap and catch most load problems:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Row-count checks across related tables</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Row-count checks across related tables</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="s">&#x27;orders&#x27;</span> <span class="k">AS</span> check_name, <span class="f">COUNT</span>(*) <span class="k">AS</span> value <span class="k">FROM</span> orders
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="s">&#x27;distinct orders in order_items&#x27;</span>, <span class="f">COUNT</span>(<span class="k">DISTINCT</span> order_id) <span class="k">FROM</span> order_items
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="s">&#x27;returned orders&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> orders <span class="k">WHERE</span> status = <span class="s">&#x27;Returned&#x27;</span>
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="s">&#x27;orders with a return record&#x27;</span>, <span class="f">COUNT</span>(<span class="k">DISTINCT</span> oi.order_id)
+<span class="k">FROM</span> <span class="k">returns</span> <span class="k">AS</span> r
+<span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_item_id = r.order_item_id;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT &#x27;orders&#x27; AS check_name, COUNT(*) AS value FROM orders
+UNION ALL
+SELECT &#x27;distinct orders in order_items&#x27;, COUNT(DISTINCT order_id) FROM order_items
+UNION ALL
+SELECT &#x27;returned orders&#x27;, COUNT(*) FROM orders WHERE status = &#x27;Returned&#x27;
+UNION ALL
+SELECT &#x27;orders with a return record&#x27;, COUNT(DISTINCT oi.order_id)
+FROM returns AS r
+JOIN order_items AS oi ON oi.order_item_id = r.order_item_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Every order has items (2,957 on both lines). But 106 orders have status Returned, and only 88 orders have a return
+record. That gap is a finding: either the status is wrong or return records are missing. The next step is to list the
+18 orders with <code>EXCEPT</code>, which is your first practice exercise below.</p>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="07-set-operations/03-reporting-with-sets#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Returned orders without a return record</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>order_id</code> of every order whose <code>status</code> is <code>'Returned'</code> but which has <strong>no</strong> row in <code>returns</code> for any of
+its order lines. (<code>returns</code> links to <code>order_items</code> through <code>order_item_id</code>, and <code>order_items</code> has the <code>order_id</code>.)
+One row per order.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: Returned orders without a return record</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Returned orders EXCEPT the order_ids reached by joining <code>returns</code> to <code>order_items</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> order_id
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status = <span class="s">&#x27;Returned&#x27;</span>
+<span class="k">EXCEPT</span>
+<span class="k">SELECT</span> oi.order_id
+<span class="k">FROM</span> <span class="k">returns</span> <span class="k">AS</span> r
+<span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_item_id = r.order_item_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>These 18 orders are the gap found by the control totals. The reverse direction (return records on orders not marked Returned) is empty in this data, which you can confirm by swapping the two queries.</p></details><template class="sol-src">SELECT order_id
+FROM orders
+WHERE status = &#x27;Returned&#x27;
+EXCEPT
+SELECT oi.order_id
+FROM returns AS r
+JOIN order_items AS oi ON oi.order_item_id = r.order_item_id;</template></section>
+<section class="ex" id="ex-2" data-ex="07-set-operations/03-reporting-with-sets#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Product revenue by cost center with a total</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Using <code>gl_transactions</code> for account <strong>4000</strong> (Product Revenue) and postings dated in <strong>2025</strong>, return one row per
+<code>cost_center</code> plus one extra row whose <code>cost_center</code> is the text <code>Total</code>. Return two columns: <code>cost_center</code> and
+<code>revenue</code> (sum of <code>amount</code>, rounded to 2 decimals).</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Product revenue by cost center with a total</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>A grouped query UNION ALL an ungrouped query with the constant 'Total'. Keep the WHERE identical in both branches.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> cost_center, <span class="f">ROUND</span>(<span class="f">SUM</span>(amount), <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> gl_transactions
+<span class="k">WHERE</span> account_id = <span class="m">4000</span>
+  <span class="k">AND</span> txn_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> txn_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> cost_center
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="s">&#x27;Total&#x27;</span>, <span class="f">ROUND</span>(<span class="f">SUM</span>(amount), <span class="m">2</span>)
+<span class="k">FROM</span> gl_transactions
+<span class="k">WHERE</span> account_id = <span class="m">4000</span>
+  <span class="k">AND</span> txn_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> txn_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The total branch has no GROUP BY, so it returns exactly one row. Identical filters make the total equal the sum of the cost-center rows.</p></details><template class="sol-src">SELECT cost_center, ROUND(SUM(amount), 2) AS revenue
+FROM gl_transactions
+WHERE account_id = 4000
+  AND txn_date &gt;= &#x27;2025-01-01&#x27; AND txn_date &lt; &#x27;2026-01-01&#x27;
+GROUP BY cost_center
+UNION ALL
+SELECT &#x27;Total&#x27;, ROUND(SUM(amount), 2)
+FROM gl_transactions
+WHERE account_id = 4000
+  AND txn_date &gt;= &#x27;2025-01-01&#x27; AND txn_date &lt; &#x27;2026-01-01&#x27;;</template></section>
+<section class="ex" id="ex-3" data-ex="07-set-operations/03-reporting-with-sets#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Budget vs actual for membership revenue</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For account <strong>4100</strong> (Membership Revenue) in <strong>2025</strong>, return one row per month with four columns: <code>month</code>
+(<code>YYYY-MM</code>), <code>actual</code> (sum of <code>gl_transactions.amount</code>), <code>budget</code> (sum of <code>budgets.budget_amount</code>) and <code>variance</code>
+(actual minus budget). Round the three amounts to 2 decimals and sort by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Budget vs actual for membership revenue</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Stack actual rows and budget rows with a source label using UNION ALL, then GROUP BY month with SUM(CASE WHEN source = ... THEN amount ELSE 0 END).</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> month,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> source = <span class="s">&#x27;Actual&#x27;</span> <span class="k">THEN</span> amount <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> actual,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> source = <span class="s">&#x27;Budget&#x27;</span> <span class="k">THEN</span> amount <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> budget,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> source = <span class="s">&#x27;Actual&#x27;</span> <span class="k">THEN</span> amount <span class="k">ELSE</span> -amount <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> variance
+<span class="k">FROM</span> (
+    <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, txn_date) <span class="k">AS</span> month, <span class="s">&#x27;Actual&#x27;</span> <span class="k">AS</span> source, amount
+    <span class="k">FROM</span> gl_transactions
+    <span class="k">WHERE</span> account_id = <span class="m">4100</span>
+      <span class="k">AND</span> txn_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> txn_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+    <span class="k">UNION</span> <span class="k">ALL</span>
+    <span class="k">SELECT</span> budget_month, <span class="s">&#x27;Budget&#x27;</span>, budget_amount
+    <span class="k">FROM</span> budgets
+    <span class="k">WHERE</span> account_id = <span class="m">4100</span>
+      <span class="k">AND</span> budget_month &gt;= <span class="s">&#x27;2025-01&#x27;</span> <span class="k">AND</span> budget_month &lt;= <span class="s">&#x27;2025-12&#x27;</span>
+) <span class="k">AS</span> combined
+<span class="k">GROUP</span> <span class="k">BY</span> month
+<span class="k">ORDER</span> <span class="k">BY</span> month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>UNION ALL keeps every posting, even two with the same month and amount. Pivoting by source turns the long stack into actual and budget columns.</p></details><template class="sol-src">SELECT month,
+       ROUND(SUM(CASE WHEN source = &#x27;Actual&#x27; THEN amount ELSE 0 END), 2) AS actual,
+       ROUND(SUM(CASE WHEN source = &#x27;Budget&#x27; THEN amount ELSE 0 END), 2) AS budget,
+       ROUND(SUM(CASE WHEN source = &#x27;Actual&#x27; THEN amount ELSE -amount END), 2) AS variance
+FROM (
+    SELECT strftime(&#x27;%Y-%m&#x27;, txn_date) AS month, &#x27;Actual&#x27; AS source, amount
+    FROM gl_transactions
+    WHERE account_id = 4100
+      AND txn_date &gt;= &#x27;2025-01-01&#x27; AND txn_date &lt; &#x27;2026-01-01&#x27;
+    UNION ALL
+    SELECT budget_month, &#x27;Budget&#x27;, budget_amount
+    FROM budgets
+    WHERE account_id = 4100
+      AND budget_month &gt;= &#x27;2025-01&#x27; AND budget_month &lt;= &#x27;2025-12&#x27;
+) AS combined
+GROUP BY month
+ORDER BY month;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="07-set-operations/03-reporting-with-sets#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>You stack regional revenue rows with a <code>'Total'</code> row and sort with <code>ORDER BY revenue DESC</code>. Where does the total row appear?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>At the bottom, because it was added last</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>At the top, because it has the largest revenue</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>It is removed, because it duplicates the other rows</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>Anywhere; the order is random</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">ORDER BY sorts the combined result by value, and the total is the largest value. Add a sort key (1 for detail rows, 2 for the total) and sort by it first.</p></div></div>
+<div class="chk" data-chk="07-set-operations/03-reporting-with-sets#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><code>A EXCEPT B</code> returns no rows. What can you conclude?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>A and B are identical</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>Every row of A is also in B, but B may have extra rows</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>B is empty</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>A and B have no rows in common</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">EXCEPT only looks one way. To prove two tables match, B EXCEPT A must also be empty (and, if duplicates matter, compare row counts too).</p></div></div>
+<div class="chk" data-chk="07-set-operations/03-reporting-with-sets#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Why is the budget-vs-actual report built with UNION ALL and conditional aggregation rather than UNION?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>UNION cannot combine two different tables</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>UNION does not allow a GROUP BY afterwards</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>UNION would merge identical posting rows and understate the totals</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>UNION ALL sorts the rows by month automatically</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Two postings with the same month and amount look identical once only those columns are selected. UNION keeps one of them; UNION ALL keeps both, so the sums are right.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Add a total row with <code>UNION ALL</code> and a sort key; wrap the stack in a subquery to sort by columns you do not show.</li>
+<li>Stack KPIs in a long <code>metric, value</code> shape, with one type for <code>value</code> and a label that says the period.</li>
+<li>"Stack, then pivot" combines sources at different grains without losing months that exist on one side only.</li>
+<li>Reconcile with <code>EXCEPT</code> in both directions; start with control totals to find where to look.</li>
+</ul><div class="lesson-done" data-lesson="07-set-operations/03-reporting-with-sets" data-review="Use UNION ALL with a label and a sort key to build report rows, and EXCEPT in both directions to prove two tables match."><p class="ld-review"><strong>Key idea:</strong> Use UNION ALL with a label and a sort key to build report rows, and EXCEPT in both directions to prove two tables match.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/07-set-operations/02-intersect-except.html"><span>Previous</span>INTERSECT and EXCEPT</a><a class="pg-next" href="../../course/07-set-operations/quiz.html"><span>Next</span>Module quiz: Set operations</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

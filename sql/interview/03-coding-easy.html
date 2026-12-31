@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding problems: easy | SQL for Data Analysts</title>
+<meta name="description" content="Twenty warm-up problems of the kind screening rounds open with, covering filtering, aggregation, joins, self joins, anti-joins, NULL handling and simple subqueries on the Brightcart database.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/interview/03-coding-easy.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Coding problems: easy | SQL for Data Analysts">
+<meta property="og:description" content="Twenty warm-up problems of the kind screening rounds open with, covering filtering, aggregation, joins, self joins, anti-joins, NULL handling and simple subqueries on the Brightcart database.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/interview/03-coding-easy.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../index.html">Learning path</a></li><li><a href="../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../powerbi/index.html">Power BI</a></li><li><a href="../../glossary.html">Glossary</a></li><li><a href="../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../index.html">SQL track</a><ul><li><a href="../course/index.html">Course</a></li><li><a href="../projects/index.html">Case studies</a></li><li><a href="../interview/index.html" aria-current="page">Interview prep</a></li><li><a href="../reference/index.html">Reference</a></li><li><a href="../playground.html">Playground</a></li><li><a href="../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../interview/index.html">Interview prep</a></li><li aria-current="page">Coding problems: easy</li></ol></nav>
+<div class="wrap narrow"><article class="prose page-interview" data-page="interview/03-coding-easy"><header class="page-head"><h1>Coding problems: easy</h1><p class="lede">Twenty warm-up problems of the kind screening rounds open with, covering filtering, aggregation, joins, self joins, anti-joins, NULL handling and simple subqueries on the Brightcart database.</p><p class="db-note">Queries here run in your browser on the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>These are the problems an interviewer uses in the first ten minutes to check that you can write clean SQL
+without help: one or two tables, a join or a GROUP BY, and one trap (a NULL, a tie, a duplicate). Aim to solve
+each in under five minutes. Read the prompt twice, name the output columns exactly as asked, and say your
+assumptions out loud before you type.</p>
+<p>Unless a problem says otherwise, revenue is <code>quantity * unit_price * (1 - discount)</code> from <code>order_items</code>, and
+cancelled orders are excluded. A current employee has <code>termination_date IS NULL</code>.</p>
+<section class="ex" id="ex-1" data-ex="interview/03-coding-easy#e1" data-ordered="0"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Second-highest salary</h2><div class="ex-meta"><span class="tag tag-easy">Easy</span><span class="tag">Subqueries</span><span class="tag">HR tech</span></div></div><div class="ex-prompt"><p>Return the <strong>second-highest distinct salary</strong> among current employees, as one column named
+<code>second_highest_salary</code>. If several people share the top salary, the answer is the next lower distinct value.</p></div><div class="ed "><label class="sr-only" for="ed1">Your answer for: Second-highest salary</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">MAX</span>(salary) <span class="k">AS</span> second_highest_salary
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT MAX(salary) AS second_highest_salary
+FROM employees
+WHERE termination_date IS NULL;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Find the maximum salary first, then the maximum of everything strictly below it.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">MAX</span>(salary) <span class="k">AS</span> second_highest_salary
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+  <span class="k">AND</span> salary &lt; (<span class="k">SELECT</span> <span class="f">MAX</span>(salary)
+                <span class="k">FROM</span> employees
+                <span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>);</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The inner query finds the top salary; the outer <code>MAX</code> over salaries strictly below it is the second-highest
+distinct value. This form also returns one row with <code>NULL</code> when no second value exists, which interviewers often
+ask about.</p>
+<p>The common alternative <code>ORDER BY salary DESC LIMIT 1 OFFSET 1</code> is wrong without <code>DISTINCT</code>: if two people share
+the top salary, it returns the top salary again. <code>SELECT DISTINCT salary ... LIMIT 1 OFFSET 1</code> fixes that but
+returns zero rows instead of <code>NULL</code> when there is no second value. Forgetting the current-employee filter in the
+subquery is the other frequent slip: the two filters must match.</p></details><template class="sol-src">SELECT MAX(salary) AS second_highest_salary
+FROM employees
+WHERE termination_date IS NULL
+  AND salary &lt; (SELECT MAX(salary)
+                FROM employees
+                WHERE termination_date IS NULL);</template></section>
+<section class="ex" id="ex-2" data-ex="interview/03-coding-easy#e2" data-ordered="0"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Duplicate lead emails</h2><div class="ex-meta"><span class="tag tag-easy">Easy</span><span class="tag">GROUP BY and HAVING</span><span class="tag">SaaS</span></div></div><div class="ex-prompt"><p>The CRM export <code>raw_leads</code> stores the same email in different cases and with stray spaces. Normalize each email
+with <code>LOWER(TRIM(email))</code> and return every normalized email that appears <strong>more than once</strong>, with the number of
+leads that share it. Ignore leads with no email. Return <code>email</code> (the normalized value) and <code>lead_count</code>.</p></div><div class="ed "><label class="sr-only" for="ed2">Your answer for: Duplicate lead emails</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> email, <span class="f">COUNT</span>(*) <span class="k">AS</span> lead_count
+<span class="k">FROM</span> raw_leads
+<span class="k">GROUP</span> <span class="k">BY</span> email;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT email, COUNT(*) AS lead_count
+FROM raw_leads
+GROUP BY email;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Group by the normalized expression, not the raw column, and filter the groups with HAVING.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)) <span class="k">AS</span> email,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> lead_count
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email))
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt; <span class="m">1</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Grouping by the cleaned value makes <code>Emma.Kapoor@example.com</code> and <code>emma.kapoor@example.com</code> one group, and <code>TRIM</code>
+guards against stray spaces. <code>HAVING</code> filters groups
+after counting; <code>WHERE</code> cannot, because the count does not exist yet when WHERE runs.</p>
+<p>Grouping by the raw <code>email</code> misses most duplicates. Leaving out <code>WHERE email IS NOT NULL</code> adds a NULL group
+(GROUP BY puts all NULLs together), which is not a duplicate email.</p></details><template class="sol-src">SELECT LOWER(TRIM(email)) AS email,
+       COUNT(*) AS lead_count
+FROM raw_leads
+WHERE email IS NOT NULL
+GROUP BY LOWER(TRIM(email))
+HAVING COUNT(*) &gt; 1;</template></section>
+<section class="ex" id="ex-3" data-ex="interview/03-coding-easy#e3" data-ordered="0"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Customers who never ordered</h2><div class="ex-meta"><span class="tag tag-easy">Easy</span><span class="tag">Anti-joins</span><span class="tag">E-commerce</span></div></div><div class="ex-prompt"><p>Return the <code>customer_id</code>, <code>first_name</code> and <code>last_name</code> of every customer who has <strong>never placed an order</strong> of any
+status.</p></div><div class="ed "><label class="sr-only" for="ed3">Your answer for: Customers who never ordered</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> c.customer_id, c.first_name, c.last_name
+<span class="k">FROM</span> customers <span class="k">AS</span> c
+<span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.customer_id = c.customer_id;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT c.customer_id, c.first_name, c.last_name
+FROM customers AS c
+JOIN orders AS o ON o.customer_id = c.customer_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Keep customers for which no matching row exists in <code>orders</code>. <code>NOT EXISTS</code> or <code>LEFT JOIN ... IS NULL</code> both work.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> c.customer_id, c.first_name, c.last_name
+<span class="k">FROM</span> customers <span class="k">AS</span> c
+<span class="k">WHERE</span> <span class="k">NOT</span> <span class="k">EXISTS</span> (
+  <span class="k">SELECT</span> <span class="m">1</span>
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">WHERE</span> o.customer_id = c.customer_id
+);</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>NOT EXISTS</code> keeps a customer when the correlated subquery finds no order. The equivalent <code>LEFT JOIN orders o ...
+WHERE o.order_id IS NULL</code> keeps customers whose join found nothing; test a column that is never NULL in a matched
+row, such as the primary key.</p>
+<p><code>WHERE customer_id NOT IN (SELECT customer_id FROM orders)</code> happens to work here because <code>orders.customer_id</code> is
+NOT NULL, but if the subquery ever returns a NULL, <code>NOT IN</code> returns no rows at all. Say this in an interview: it
+is the classic follow-up question.</p></details><template class="sol-src">SELECT c.customer_id, c.first_name, c.last_name
+FROM customers AS c
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM orders AS o
+  WHERE o.customer_id = c.customer_id
+);</template></section>
+<section class="ex" id="ex-4" data-ex="interview/03-coding-easy#e4" data-ordered="0"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Largest department</h2><div class="ex-meta"><span class="tag tag-easy">Easy</span><span class="tag">Joins and aggregation</span><span class="tag">HR tech</span></div></div><div class="ex-prompt"><p>Which department has the most <strong>current</strong> employees? Return one row with <code>department_name</code> and <code>headcount</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: Largest department</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join employees to departments, filter to current staff, count per department, then keep the top row.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> d.department_name,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> headcount
+<span class="k">FROM</span> employees <span class="k">AS</span> e
+<span class="k">JOIN</span> departments <span class="k">AS</span> d <span class="k">ON</span> d.department_id = e.department_id
+<span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> d.department_name
+<span class="k">ORDER</span> <span class="k">BY</span> headcount <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">1</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Count per department, sort descending and keep one row. This is fine when the top count is unique, as it is
+here. If the interviewer asks "what about ties?", switch to a ranking:
+<code>RANK() OVER (ORDER BY COUNT(*) DESC)</code> in a CTE, then keep rank 1, which returns every department tied for first.</p>
+<p>Forgetting <code>termination_date IS NULL</code> counts former staff and can change the answer.</p></details><template class="sol-src">SELECT d.department_name,
+       COUNT(*) AS headcount
+FROM employees AS e
+JOIN departments AS d ON d.department_id = e.department_id
+WHERE e.termination_date IS NULL
+GROUP BY d.department_name
+ORDER BY headcount DESC
+LIMIT 1;</template></section>
+<section class="ex" id="ex-5" data-ex="interview/03-coding-easy#e5" data-ordered="0"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Employees hired before their manager</h2><div class="ex-meta"><span class="tag tag-easy">Easy</span><span class="tag">Self joins</span><span class="tag">HR tech</span></div></div><div class="ex-prompt"><p>Find every employee (current or former) whose <code>hire_date</code> is <strong>earlier</strong> than their manager's <code>hire_date</code>.
+Return <code>employee_id</code>, <code>employee_hire_date</code>, <code>manager_id</code> and <code>manager_hire_date</code>.</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: Employees hired before their manager</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join <code>employees</code> to itself: one alias for the employee, one for the manager, matched on <code>e.manager_id = m.employee_id</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> e.employee_id,
+       e.hire_date <span class="k">AS</span> employee_hire_date,
+       m.employee_id <span class="k">AS</span> manager_id,
+       m.hire_date <span class="k">AS</span> manager_hire_date
+<span class="k">FROM</span> employees <span class="k">AS</span> e
+<span class="k">JOIN</span> employees <span class="k">AS</span> m <span class="k">ON</span> m.employee_id = e.manager_id
+<span class="k">WHERE</span> e.hire_date &lt; m.hire_date;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>A self join treats one table as two roles. The inner join drops the CEO, who has no manager, which is what you
+want here. ISO date text compares correctly with <code>&lt;</code>.</p>
+<p>The usual mistake is reversing the join (<code>e.employee_id = m.manager_id</code>), which pairs each person with their
+reports instead of their manager.</p></details><template class="sol-src">SELECT e.employee_id,
+       e.hire_date AS employee_hire_date,
+       m.employee_id AS manager_id,
+       m.hire_date AS manager_hire_date
+FROM employees AS e
+JOIN employees AS m ON m.employee_id = e.manager_id
+WHERE e.hire_date &lt; m.hire_date;</template></section>
+<section class="ex" id="ex-6" data-ex="interview/03-coding-easy#e6" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Orders by status in 2025</h2><div class="ex-meta"><span class="tag tag-easy">Easy</span><span class="tag">GROUP BY</span><span class="tag">E-commerce</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Count the orders placed in <strong>2025</strong> by <code>status</code>. Return <code>status</code> and <code>order_count</code>, sorted by <code>order_count</code>
+descending, then <code>status</code> ascending.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: Orders by status in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use a half-open date range on <code>order_date</code>, which includes a time part.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> status,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> order_count
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> status
+<span class="k">ORDER</span> <span class="k">BY</span> order_count <span class="k">DESC</span>, status;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The half-open range keeps every order placed on 31 December. <code>order_date &lt;= '2025-12-31'</code> would drop them,
+because <code>'2025-12-31 18:00:00'</code> sorts after <code>'2025-12-31'</code>. <code>strftime('%Y', order_date) = '2025'</code> also works but
+prevents an index on <code>order_date</code> from being used.</p></details><template class="sol-src">SELECT status,
+       COUNT(*) AS order_count
+FROM orders
+WHERE order_date &gt;= &#x27;2025-01-01&#x27;
+  AND order_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY status
+ORDER BY order_count DESC, status;</template></section>
+<section class="ex" id="ex-7" data-ex="interview/03-coding-easy#e7" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Monthly orders in 2025</h2><div class="ex-meta"><span class="tag tag-easy">Easy</span><span class="tag">Dates</span><span class="tag">E-commerce</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Count all orders (every status) placed in each month of <strong>2025</strong>. Return <code>month</code> as <code>YYYY-MM</code> text and
+<code>orders</code>, sorted by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Monthly orders in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>strftime('%Y-%m', order_date)</code> turns a timestamp into its month.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, order_date) <span class="k">AS</span> month,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, order_date)
+<span class="k">ORDER</span> <span class="k">BY</span> month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Truncating the date to a month and grouping by it gives one row per month. In PostgreSQL you would write
+<code>DATE_TRUNC('month', order_date)</code>, in SQL Server <code>DATETRUNC(month, order_date)</code> (2022+) or
+<code>FORMAT(order_date, 'yyyy-MM')</code>, and in MySQL <code>DATE_FORMAT(order_date, '%Y-%m')</code>.</p></details><template class="sol-src">SELECT strftime(&#x27;%Y-%m&#x27;, order_date) AS month,
+       COUNT(*) AS orders
+FROM orders
+WHERE order_date &gt;= &#x27;2025-01-01&#x27;
+  AND order_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY strftime(&#x27;%Y-%m&#x27;, order_date)
+ORDER BY month;</template></section>
+<section class="ex" id="ex-8" data-ex="interview/03-coding-easy#e8" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Top five customers by revenue</h2><div class="ex-meta"><span class="tag tag-easy">Easy</span><span class="tag">Joins and aggregation</span><span class="tag">E-commerce</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return the five customers with the highest lifetime revenue (all years, cancelled orders excluded). Return
+<code>customer_id</code>, <code>first_name</code>, <code>last_name</code> and <code>revenue</code> rounded to 2 decimals, highest revenue first, ties broken
+by <code>customer_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Top five customers by revenue</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join customers, orders and order_items, sum line revenue per customer, then sort and limit.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> c.customer_id, c.first_name, c.last_name,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> customers <span class="k">AS</span> c
+<span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.customer_id = c.customer_id
+<span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> c.customer_id, c.first_name, c.last_name
+<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>, c.customer_id
+<span class="k">LIMIT</span> <span class="m">5</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Revenue lives at the order-line grain, so you join down to <code>order_items</code> and sum there. Group by the key
+(<code>customer_id</code>) plus the name columns you select; grouping by name alone would merge two different customers who
+share a name.</p>
+<p>Wrong answers usually use <code>products.unit_price</code> (today's list price) instead of the price actually charged, or
+forget to exclude cancelled orders.</p></details><template class="sol-src">SELECT c.customer_id, c.first_name, c.last_name,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue
+FROM customers AS c
+JOIN orders AS o ON o.customer_id = c.customer_id
+JOIN order_items AS oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY c.customer_id, c.first_name, c.last_name
+ORDER BY revenue DESC, c.customer_id
+LIMIT 5;</template></section>
+<section class="ex" id="ex-9" data-ex="interview/03-coding-easy#e9" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Average list price by category</h2><div class="ex-meta"><span class="tag tag-easy">Easy</span><span class="tag">GROUP BY</span><span class="tag">Retail</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For <strong>active</strong> products only (<code>is_active = 1</code>), return each <code>category</code> with <code>product_count</code> and <code>avg_price</code>
+(average <code>unit_price</code>, rounded to 2 decimals). Sort by <code>avg_price</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Average list price by category</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Filter rows with WHERE first, then group by category.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> category,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> product_count,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(unit_price), <span class="m">2</span>) <span class="k">AS</span> avg_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> is_active = <span class="m">1</span>
+<span class="k">GROUP</span> <span class="k">BY</span> category
+<span class="k">ORDER</span> <span class="k">BY</span> avg_price <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>WHERE</code> removes discontinued products before grouping, so they affect neither the count nor the average. Putting
+<code>is_active = 1</code> in <code>HAVING</code> is an error in PostgreSQL and SQL Server, because <code>is_active</code> is neither grouped
+nor aggregated, and it filters the wrong thing even where it runs.</p></details><template class="sol-src">SELECT category,
+       COUNT(*) AS product_count,
+       ROUND(AVG(unit_price), 2) AS avg_price
+FROM products
+WHERE is_active = 1
+GROUP BY category
+ORDER BY avg_price DESC;</template></section>
+<section class="ex" id="ex-10" data-ex="interview/03-coding-easy#e10" data-ordered="0"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Missing emails by segment</h2><div class="ex-meta"><span class="tag tag-easy">Easy</span><span class="tag">NULL handling</span><span class="tag">E-commerce</span></div></div><div class="ex-prompt"><p>For each customer <code>segment</code>, return <code>customers</code> (total customers), <code>missing_email</code> (customers with a NULL
+<code>email</code>) and <code>pct_missing</code> (missing as a percentage of the segment, rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Missing emails by segment</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>COUNT(email)</code> skips NULLs while <code>COUNT(*)</code> counts every row, so the difference is the number of NULLs.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> segment,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> customers,
+       <span class="f">COUNT</span>(*) - <span class="f">COUNT</span>(email) <span class="k">AS</span> missing_email,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (<span class="f">COUNT</span>(*) - <span class="f">COUNT</span>(email)) / <span class="f">COUNT</span>(*), <span class="m">1</span>) <span class="k">AS</span> pct_missing
+<span class="k">FROM</span> customers
+<span class="k">GROUP</span> <span class="k">BY</span> segment;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>COUNT(*) - COUNT(email)</code> is a compact NULL counter. <code>SUM(CASE WHEN email IS NULL THEN 1 ELSE 0 END)</code> is the
+explicit version and works everywhere.</p>
+<p>Writing <code>100 * missing / total</code> with integers truncates to a whole number in SQLite, PostgreSQL and SQL Server;
+multiply by <code>100.0</code> first. <code>email = NULL</code> in a CASE never matches.</p></details><template class="sol-src">SELECT segment,
+       COUNT(*) AS customers,
+       COUNT(*) - COUNT(email) AS missing_email,
+       ROUND(100.0 * (COUNT(*) - COUNT(email)) / COUNT(*), 1) AS pct_missing
+FROM customers
+GROUP BY segment;</template></section>
+<section class="ex" id="ex-11" data-ex="interview/03-coding-easy#e11" data-ordered="0"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Referred customers and their referrers</h2><div class="ex-meta"><span class="tag tag-easy">Easy</span><span class="tag">Self joins</span><span class="tag">E-commerce</span></div></div><div class="ex-prompt"><p>List every customer who was referred by another customer. Return <code>customer_id</code>, <code>customer_name</code> (first and last
+name separated by one space) and <code>referrer_name</code> (the referrer's first and last name, same format).</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Referred customers and their referrers</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>referred_by</code> points at another row of <code>customers</code>. Join the table to itself.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> c.customer_id,
+       c.first_name || <span class="s">&#x27; &#x27;</span> || c.last_name <span class="k">AS</span> customer_name,
+       r.first_name || <span class="s">&#x27; &#x27;</span> || r.last_name <span class="k">AS</span> referrer_name
+<span class="k">FROM</span> customers <span class="k">AS</span> c
+<span class="k">JOIN</span> customers <span class="k">AS</span> r <span class="k">ON</span> r.customer_id = c.referred_by;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The inner self join keeps only customers with a non-NULL <code>referred_by</code> that matches a real customer. <code>||</code> is the
+standard concatenation operator (PostgreSQL, SQLite, Oracle); SQL Server uses <code>+</code> or <code>CONCAT()</code>, and MySQL needs
+<code>CONCAT()</code> because <code>||</code> means OR there by default.</p></details><template class="sol-src">SELECT c.customer_id,
+       c.first_name || &#x27; &#x27; || c.last_name AS customer_name,
+       r.first_name || &#x27; &#x27; || r.last_name AS referrer_name
+FROM customers AS c
+JOIN customers AS r ON r.customer_id = c.referred_by;</template></section>
+<section class="ex" id="ex-12" data-ex="interview/03-coding-easy#e12" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Returns by reason</h2><div class="ex-meta"><span class="tag tag-easy">Easy</span><span class="tag">GROUP BY</span><span class="tag">E-commerce</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Summarize the <code>returns</code> table by <code>reason</code>. Return <code>reason</code>, <code>return_count</code> and <code>total_refund</code> (sum of
+<code>refund_amount</code>, rounded to 2 decimals). Sort by <code>return_count</code> descending, then <code>reason</code> ascending.</p></div><div class="ed "><label class="sr-only" for="ed12">Your answer for: Returns by reason</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>One GROUP BY, two aggregates, and a two-column ORDER BY.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> reason,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> return_count,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(refund_amount), <span class="m">2</span>) <span class="k">AS</span> total_refund
+<span class="k">FROM</span> <span class="k">returns</span>
+<span class="k">GROUP</span> <span class="k">BY</span> reason
+<span class="k">ORDER</span> <span class="k">BY</span> return_count <span class="k">DESC</span>, reason;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The second sort key makes the order fully defined when two reasons have the same count. Interviewers notice when
+you add a tie-breaker without being asked.</p></details><template class="sol-src">SELECT reason,
+       COUNT(*) AS return_count,
+       ROUND(SUM(refund_amount), 2) AS total_refund
+FROM returns
+GROUP BY reason
+ORDER BY return_count DESC, reason;</template></section>
+<section class="ex" id="ex-13" data-ex="interview/03-coding-easy#e13" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Store orders in 2025</h2><div class="ex-meta"><span class="tag tag-easy">Easy</span><span class="tag">Joins and aggregation</span><span class="tag">Retail</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each store, count its <strong>non-cancelled</strong> orders placed in 2025. Return <code>store_name</code>, <code>city</code> and <code>order_count</code>
+for all 10 stores, sorted by <code>order_count</code> descending, then <code>store_name</code>.</p></div><div class="ed "><label class="sr-only" for="ed13">Your answer for: Store orders in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed13" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join <code>stores</code> to <code>orders</code> on <code>store_id</code>. Online and marketplace orders have no store, so they drop out of an
+inner join.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> s.store_name, s.city,
+       <span class="f">COUNT</span>(o.order_id) <span class="k">AS</span> order_count
+<span class="k">FROM</span> stores <span class="k">AS</span> s
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders <span class="k">AS</span> o
+  <span class="k">ON</span> o.store_id = s.store_id
+ <span class="k">AND</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+ <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+ <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> s.store_id, s.store_name, s.city
+<span class="k">ORDER</span> <span class="k">BY</span> order_count <span class="k">DESC</span>, s.store_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The filters sit in the <code>ON</code> clause of a LEFT JOIN so that a store with no qualifying orders would still appear
+with 0; <code>COUNT(o.order_id)</code> counts only matched orders. Moving the order filters to <code>WHERE</code> turns the LEFT JOIN
+into an inner join. In this data every store has 2025 orders, so both versions return 10 rows, but only the
+LEFT JOIN version keeps that promise when a store has a quiet year.</p></details><template class="sol-src">SELECT s.store_name, s.city,
+       COUNT(o.order_id) AS order_count
+FROM stores AS s
+LEFT JOIN orders AS o
+  ON o.store_id = s.store_id
+ AND o.status &lt;&gt; &#x27;Cancelled&#x27;
+ AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+ AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY s.store_id, s.store_name, s.city
+ORDER BY order_count DESC, s.store_name;</template></section>
+<section class="ex" id="ex-14" data-ex="interview/03-coding-easy#e14" data-ordered="0"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Membership revenue by plan</h2><div class="ex-meta"><span class="tag tag-easy">Easy</span><span class="tag">GROUP BY</span><span class="tag">Subscription</span></div></div><div class="ex-prompt"><p>For <strong>active</strong> subscriptions (<code>end_date IS NULL</code>), return each <code>plan</code> with <code>active_subscriptions</code> and <code>mrr</code>
+(monthly recurring revenue: the sum of <code>monthly_fee</code>, rounded to 2 decimals).</p></div><div class="ed "><label class="sr-only" for="ed14">Your answer for: Membership revenue by plan</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed14" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Filter to active rows, then group by plan.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="k">plan</span>,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> active_subscriptions,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(monthly_fee), <span class="m">2</span>) <span class="k">AS</span> mrr
+<span class="k">FROM</span> subscriptions
+<span class="k">WHERE</span> end_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="k">plan</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>MRR is the sum of the monthly fees of subscriptions active right now. Using <code>status = 'Active'</code> gives the same
+result in this table, but the course defines active as <code>end_date IS NULL</code>; in an interview, say which column you
+trust and why.</p></details><template class="sol-src">SELECT plan,
+       COUNT(*) AS active_subscriptions,
+       ROUND(SUM(monthly_fee), 2) AS mrr
+FROM subscriptions
+WHERE end_date IS NULL
+GROUP BY plan;</template></section>
+<section class="ex" id="ex-15" data-ex="interview/03-coding-easy#e15" data-ordered="0"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Overall cancellation rate</h2><div class="ex-meta"><span class="tag tag-easy">Easy</span><span class="tag">Conditional aggregation</span><span class="tag">E-commerce</span></div></div><div class="ex-prompt"><p>What percentage of <strong>all</strong> orders were cancelled? Return one row with <code>cancelled_pct</code>, rounded to 2 decimals.</p></div><div class="ed "><label class="sr-only" for="ed15">Your answer for: Overall cancellation rate</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed15" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Average a 1/0 flag, or divide a conditional count by the total. Avoid integer division.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> status = <span class="s">&#x27;Cancelled&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) / <span class="f">COUNT</span>(*), <span class="m">2</span>) <span class="k">AS</span> cancelled_pct
+<span class="k">FROM</span> orders;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Conditional aggregation computes the numerator and the denominator in one pass over the same rows, so they can
+never disagree. <code>AVG(CASE WHEN status = 'Cancelled' THEN 100.0 ELSE 0 END)</code> is an equivalent one-liner.</p>
+<p><code>COUNT(CASE WHEN status = 'Cancelled' THEN 1 END)</code> also works, because COUNT skips the NULL from the missing
+ELSE. <code>COUNT(CASE ... ELSE 0 END)</code> does not: it counts every row.</p></details><template class="sol-src">SELECT ROUND(100.0 * SUM(CASE WHEN status = &#x27;Cancelled&#x27; THEN 1 ELSE 0 END) / COUNT(*), 2) AS cancelled_pct
+FROM orders;</template></section>
+<section class="ex" id="ex-16" data-ex="interview/03-coding-easy#e16" data-ordered="0"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Products priced above their category average</h2><div class="ex-meta"><span class="tag tag-easy">Easy</span><span class="tag">Correlated subqueries</span><span class="tag">Retail</span></div></div><div class="ex-prompt"><p>Return the <code>product_name</code>, <code>category</code> and <code>unit_price</code> of every product whose <code>unit_price</code> is higher than the
+average <code>unit_price</code> of all products in the same category.</p></div><div class="ed "><label class="sr-only" for="ed16">Your answer for: Products priced above their category average</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed16" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>A correlated subquery can compute the average for the outer row's category.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> p.product_name, p.category, p.unit_price
+<span class="k">FROM</span> products <span class="k">AS</span> p
+<span class="k">WHERE</span> p.unit_price &gt; (
+  <span class="k">SELECT</span> <span class="f">AVG</span>(p2.unit_price)
+  <span class="k">FROM</span> products <span class="k">AS</span> p2
+  <span class="k">WHERE</span> p2.category = p.category
+);</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The subquery runs (logically) once per outer row, using that row's category. A window version is equally good
+and often faster: compute <code>AVG(unit_price) OVER (PARTITION BY category)</code> in a CTE and filter on it.</p>
+<p>Comparing to the overall average (no correlation) answers a different question.</p></details><template class="sol-src">SELECT p.product_name, p.category, p.unit_price
+FROM products AS p
+WHERE p.unit_price &gt; (
+  SELECT AVG(p2.unit_price)
+  FROM products AS p2
+  WHERE p2.category = p.category
+);</template></section>
+<section class="ex" id="ex-17" data-ex="interview/03-coding-easy#e17" data-ordered="0"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Last order date for corporate customers</h2><div class="ex-meta"><span class="tag tag-easy">Easy</span><span class="tag">GROUP BY</span><span class="tag">B2B</span></div></div><div class="ex-prompt"><p>For every customer in the <strong>Corporate</strong> segment who has placed at least one order (any status), return
+<code>customer_id</code> and <code>last_order_date</code>, the date of their most recent order as <code>YYYY-MM-DD</code> text.</p></div><div class="ed "><label class="sr-only" for="ed17">Your answer for: Last order date for corporate customers</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed17" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>MAX(order_date)</code> gives the latest timestamp; <code>date()</code> strips the time.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> c.customer_id,
+       <span class="f">date</span>(<span class="f">MAX</span>(o.order_date)) <span class="k">AS</span> last_order_date
+<span class="k">FROM</span> customers <span class="k">AS</span> c
+<span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.customer_id = c.customer_id
+<span class="k">WHERE</span> c.segment = <span class="s">&#x27;Corporate&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> c.customer_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>MAX</code> works on ISO date text because it sorts chronologically. Taking <code>date()</code> of the maximum, rather than the
+maximum of <code>date()</code>, gives the same day either way here. If you also needed the order id of that last order,
+<code>MAX</code> is not enough: use <code>ROW_NUMBER()</code> partitioned by customer.</p></details><template class="sol-src">SELECT c.customer_id,
+       date(MAX(o.order_date)) AS last_order_date
+FROM customers AS c
+JOIN orders AS o ON o.customer_id = c.customer_id
+WHERE c.segment = &#x27;Corporate&#x27;
+GROUP BY c.customer_id;</template></section>
+<section class="ex" id="ex-18" data-ex="interview/03-coding-easy#e18" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Discount code usage in 2025</h2><div class="ex-meta"><span class="tag tag-easy">Easy</span><span class="tag">NULL handling</span><span class="tag">E-commerce</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Count <strong>non-cancelled</strong> orders placed in 2025 by <code>discount_code</code>, showing orders without a code as <code>NONE</code>.
+Return <code>discount_code</code> and <code>orders</code>, sorted by <code>orders</code> descending, then <code>discount_code</code>.</p></div><div class="ed "><label class="sr-only" for="ed18">Your answer for: Discount code usage in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed18" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>COALESCE(discount_code, 'NONE')</code> replaces NULL with a label. Group by the same expression.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">COALESCE</span>(discount_code, <span class="s">&#x27;NONE&#x27;</span>) <span class="k">AS</span> discount_code,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">COALESCE</span>(discount_code, <span class="s">&#x27;NONE&#x27;</span>)
+<span class="k">ORDER</span> <span class="k">BY</span> orders <span class="k">DESC</span>, discount_code;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>GROUP BY already puts NULLs in one group, but a report should label it. Note that <code>status &lt;&gt; 'Cancelled'</code> would
+also drop rows whose status is NULL; <code>status</code> is NOT NULL here, so that is safe.</p></details><template class="sol-src">SELECT COALESCE(discount_code, &#x27;NONE&#x27;) AS discount_code,
+       COUNT(*) AS orders
+FROM orders
+WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+  AND order_date &gt;= &#x27;2025-01-01&#x27;
+  AND order_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY COALESCE(discount_code, &#x27;NONE&#x27;)
+ORDER BY orders DESC, discount_code;</template></section>
+<section class="ex" id="ex-19" data-ex="interview/03-coding-easy#e19" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>High-paying departments</h2><div class="ex-meta"><span class="tag tag-easy">Easy</span><span class="tag">GROUP BY and HAVING</span><span class="tag">HR tech</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return the departments whose <strong>current</strong> employees earn an average salary above 15,00,000 (1500000). Return
+<code>department_name</code> and <code>avg_salary</code> (rounded to 0 decimals), highest average first.</p></div><div class="ed "><label class="sr-only" for="ed19">Your answer for: High-paying departments</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed19" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Filter rows (current staff) with WHERE, filter groups (average above the threshold) with HAVING.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> d.department_name,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(e.salary), <span class="m">0</span>) <span class="k">AS</span> avg_salary
+<span class="k">FROM</span> employees <span class="k">AS</span> e
+<span class="k">JOIN</span> departments <span class="k">AS</span> d <span class="k">ON</span> d.department_id = e.department_id
+<span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> d.department_name
+<span class="k">HAVING</span> <span class="f">AVG</span>(e.salary) &gt; <span class="m">1500000</span>
+<span class="k">ORDER</span> <span class="k">BY</span> avg_salary <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>This is the WHERE-versus-HAVING question in code form. Compare the unrounded average in HAVING; filtering on the
+rounded value can include or exclude a department sitting right at the threshold.</p></details><template class="sol-src">SELECT d.department_name,
+       ROUND(AVG(e.salary), 0) AS avg_salary
+FROM employees AS e
+JOIN departments AS d ON d.department_id = e.department_id
+WHERE e.termination_date IS NULL
+GROUP BY d.department_name
+HAVING AVG(e.salary) &gt; 1500000
+ORDER BY avg_salary DESC;</template></section>
+<section class="ex" id="ex-20" data-ex="interview/03-coding-easy#e20" data-ordered="0"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Customers who used every channel</h2><div class="ex-meta"><span class="tag tag-easy">Easy</span><span class="tag">GROUP BY and HAVING</span><span class="tag">E-commerce</span></div></div><div class="ex-prompt"><p>Return the <code>customer_id</code> of every customer who has <strong>non-cancelled</strong> orders in all three channels (Online, Store
+and Marketplace).</p></div><div class="ed "><label class="sr-only" for="ed20">Your answer for: Customers who used every channel</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed20" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Count the distinct channels per customer.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> customer_id
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id
+<span class="k">HAVING</span> <span class="f">COUNT</span>(<span class="k">DISTINCT</span> channel) = <span class="m">3</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>COUNT(DISTINCT channel) = 3</code> is the relational-division pattern: "has all of the set". Hard-coding 3 is fine
+for a fixed list; for a changing list, compare to <code>(SELECT COUNT(DISTINCT channel) FROM orders)</code>.</p>
+<p><code>COUNT(channel) = 3</code> is wrong: it counts orders, so a customer with three online orders passes.</p></details><template class="sol-src">SELECT customer_id
+FROM orders
+WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY customer_id
+HAVING COUNT(DISTINCT channel) = 3;</template></section></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../assets/js/app.js?v=1" defer></script><script src="../assets/js/sqlcheck.js?v=1" defer></script><script src="../assets/js/sqlrunner.js?v=1" defer></script><script src="../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OVER and PARTITION BY | SQL for Data Analysts</title>
+<meta name="description" content="OVER and PARTITION BY: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Whenever a report needs a detail row next to a total, such as each order beside its customer&#x27;s lifetime spend or each region beside its share of national revenue, you reach for a window f">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/08-window-functions/01-over-and-partition.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OVER and PARTITION BY | SQL for Data Analysts">
+<meta property="og:description" content="OVER and PARTITION BY: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Whenever a report needs a detail row next to a total, such as each order beside its customer&#x27;s lifetime spend or each region beside its share of national revenue, you reach for a window f">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/08-window-functions/01-over-and-partition.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/08-window-functions/index.html">08 Window functions</a></li><li aria-current="page">OVER and PARTITION BY</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 08</span><span class="ln-title">Window functions</span></summary><ol><li><a href="../../course/08-window-functions/01-over-and-partition.html" aria-current="page" data-lesson="08-window-functions/01-over-and-partition"><span class="ls-n">1</span><span class="ls-t">OVER and PARTITION BY</span></a></li><li><a href="../../course/08-window-functions/02-ranking.html" data-lesson="08-window-functions/02-ranking"><span class="ls-n">2</span><span class="ls-t">ROW_NUMBER, RANK, DENSE_RANK and NTILE</span></a></li><li><a href="../../course/08-window-functions/03-running-totals-and-frames.html" data-lesson="08-window-functions/03-running-totals-and-frames"><span class="ls-n">3</span><span class="ls-t">Running totals and window frames</span></a></li><li><a href="../../course/08-window-functions/04-lag-lead.html" data-lesson="08-window-functions/04-lag-lead"><span class="ls-n">4</span><span class="ls-t">LAG and LEAD</span></a></li><li><a href="../../course/08-window-functions/05-moving-averages.html" data-lesson="08-window-functions/05-moving-averages"><span class="ls-n">5</span><span class="ls-t">Moving averages and rolling windows</span></a></li><li><a href="../../course/08-window-functions/06-distribution-functions.html" data-lesson="08-window-functions/06-distribution-functions"><span class="ls-n">6</span><span class="ls-t">Percentiles, FIRST_VALUE and distributions</span></a></li><li><a href="../../course/08-window-functions/quiz.html" class="ls-quiz" data-quiz="08-window-functions"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="08-window-functions/01-over-and-partition"><header class="lesson-head"><p class="kicker">Module 08 · Lesson 1 of 6 · 30 min</p><h1>OVER and PARTITION BY</h1><p class="job"><span class="job-label">On the job</span> Whenever a report needs a detail row next to a total, such as each order beside its customer's lifetime spend or each region beside its share of national revenue, you reach for a window function.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Explain how a window function differs from GROUP BY (rows are kept, not collapsed)</li><li>Compute company-wide and per-group aggregates with OVER () and OVER (PARTITION BY ...)</li><li>Calculate percent-of-total and difference-from-average columns in one query</li><li>Place window functions correctly in the order a query is evaluated</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The category manager asks: "For each product, show its price and how far it sits above or below the average
+price of its category." With <code>GROUP BY category</code> you get the averages, but you lose the products: one row per
+category comes back. You need the detail rows and the group figure on the same line. Window functions do exactly
+that.</p>
+<h2 id="group-by-collapses-over-keeps">GROUP BY collapses, OVER keeps</h2>
+<p>An aggregate with <code>GROUP BY</code> turns many rows into one row per group. The same aggregate followed by <code>OVER (...)</code>
+becomes a <strong>window function</strong>: it still computes across many rows, but it returns its answer on every row and
+removes nothing.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">One row per category (GROUP BY)</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: One row per category (GROUP BY)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> category, <span class="f">ROUND</span>(<span class="f">AVG</span>(unit_price), <span class="m">2</span>) <span class="k">AS</span> avg_price
+<span class="k">FROM</span> products
+<span class="k">GROUP</span> <span class="k">BY</span> category;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT category, ROUND(AVG(unit_price), 2) AS avg_price
+FROM products
+GROUP BY category;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>That returns 5 rows. Now the window version:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">One row per product, with the company average on each (OVER)</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: One row per product, with the company average on each (OVER)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, category, unit_price,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(unit_price) <span class="k">OVER</span> (), <span class="m">2</span>) <span class="k">AS</span> company_avg_price
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> product_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT product_name, category, unit_price,
+       ROUND(AVG(unit_price) OVER (), 2) AS company_avg_price
+FROM products
+ORDER BY product_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>All 46 products come back (the <code>LIMIT</code> only trims the display). The empty brackets in <code>OVER ()</code> mean "the window
+is every row in the result", so <code>company_avg_price</code> is the same on every line.</p>
+<h2 id="partition-by-restarts-the-calculation-per-group">PARTITION BY restarts the calculation per group</h2>
+<p><code>PARTITION BY</code> splits the rows into groups, called partitions, and the function runs separately inside each one.
+It is the window equivalent of <code>GROUP BY</code>, without the collapsing.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Each product against its category average</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Each product against its category average</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, category, unit_price,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(unit_price) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> category), <span class="m">2</span>) <span class="k">AS</span> category_avg,
+       <span class="f">ROUND</span>(unit_price - <span class="f">AVG</span>(unit_price) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> category), <span class="m">2</span>) <span class="k">AS</span> diff_from_avg
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> category, unit_price <span class="k">DESC</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT product_name, category, unit_price,
+       ROUND(AVG(unit_price) OVER (PARTITION BY category), 2) AS category_avg,
+       ROUND(unit_price - AVG(unit_price) OVER (PARTITION BY category), 2) AS diff_from_avg
+FROM products
+ORDER BY category, unit_price DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Every Books row shows the Books average, every Electronics row the Electronics average, and <code>diff_from_avg</code> is
+positive for products priced above their category's norm. One query answers the manager's question.</p>
+<p>You can partition by several columns, <code>PARTITION BY region, channel</code>, just as you can group by several columns.</p>
+<h2 id="several-windows-in-one-query">Several windows in one query</h2>
+<p>Each window function has its own <code>OVER</code>, so one <code>SELECT</code> can mix different partitions. This shows each active
+employee's salary next to their department's average, their department's headcount and the company maximum:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Three windows side by side</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Three windows side by side</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, first_name, department_id, salary,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(salary) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> department_id), <span class="m">0</span>) <span class="k">AS</span> dept_avg_salary,
+       <span class="f">COUNT</span>(*)    <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> department_id)           <span class="k">AS</span> dept_headcount,
+       <span class="f">MAX</span>(salary) <span class="k">OVER</span> ()                                     <span class="k">AS</span> company_max_salary
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">ORDER</span> <span class="k">BY</span> department_id, salary <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">15</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT employee_id, first_name, department_id, salary,
+       ROUND(AVG(salary) OVER (PARTITION BY department_id), 0) AS dept_avg_salary,
+       COUNT(*)    OVER (PARTITION BY department_id)           AS dept_headcount,
+       MAX(salary) OVER ()                                     AS company_max_salary
+FROM employees
+WHERE termination_date IS NULL
+ORDER BY department_id, salary DESC
+LIMIT 15;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>SUM</code>, <code>AVG</code>, <code>COUNT</code>, <code>MIN</code> and <code>MAX</code> all work as window functions. The next lessons add functions that only exist
+as window functions, such as <code>ROW_NUMBER</code> and <code>LAG</code>.</p>
+<h2 id="where-windows-run-in-a-query">Where windows run in a query</h2>
+<p>Window functions are computed <strong>after</strong> <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code> and <code>HAVING</code>, and <strong>before</strong> <code>ORDER BY</code> and
+<code>LIMIT</code>. Two consequences follow:</p>
+<ul>
+<li><code>WHERE</code> changes what the window sees. Above, <code>dept_headcount</code> counts only active employees because the
+  <code>WHERE</code> removed the others first.</li>
+<li><code>LIMIT</code> does not change what the window sees. <code>company_max_salary</code> is the maximum across all 191 active
+  employees even though only 15 rows are displayed.</li>
+</ul>
+<p>Because windows run after <code>GROUP BY</code>, you can apply a window to an aggregate. This is the standard
+percent-of-total pattern: aggregate per group, then divide by the sum of the group totals.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Each region&#x27;s share of 2025 revenue</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Each region&#x27;s share of 2025 revenue</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> o.region,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount))
+             / <span class="f">SUM</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount))) <span class="k">OVER</span> (), <span class="m">1</span>) <span class="k">AS</span> pct_of_total
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> o.region
+<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">SELECT o.region,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue,
+       ROUND(100.0 * SUM(oi.quantity * oi.unit_price * (1 - oi.discount))
+             / SUM(SUM(oi.quantity * oi.unit_price * (1 - oi.discount))) OVER (), 1) AS pct_of_total
+FROM orders o
+JOIN order_items oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+  AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY o.region
+ORDER BY revenue DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Read <code>SUM(SUM(...)) OVER ()</code> from the inside out: the inner <code>SUM</code> is the regular aggregate, one value per region;
+the outer <code>SUM(...) OVER ()</code> adds those five values across all rows of the grouped result. West and South
+together bring in about two thirds of 2025 revenue.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Putting a window function in WHERE</span></p><p><code>WHERE</code> runs before window functions are computed, so the value does not exist yet when rows are being filtered.
+The query below fails. To filter on a window result, compute it in a subquery or CTE and filter in the outer
+query (you will do this in the next lesson).</p></aside>
+<figure class="sql-run expect-error" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">This query fails on purpose</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, category, unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> unit_price &gt; <span class="f">AVG</span>(unit_price) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> category);
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT product_name, category, unit_price
+FROM products
+WHERE unit_price &gt; AVG(unit_price) OVER (PARTITION BY category);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The fix: compute the window first, filter outside</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: The fix: compute the window first, filter outside</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, category, unit_price, category_avg
+<span class="k">FROM</span> (
+  <span class="k">SELECT</span> product_name, category, unit_price,
+         <span class="f">AVG</span>(unit_price) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> category) <span class="k">AS</span> category_avg
+  <span class="k">FROM</span> products
+) <span class="k">AS</span> p
+<span class="k">WHERE</span> unit_price &gt; category_avg
+<span class="k">ORDER</span> <span class="k">BY</span> category, unit_price <span class="k">DESC</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT product_name, category, unit_price, category_avg
+FROM (
+  SELECT product_name, category, unit_price,
+         AVG(unit_price) OVER (PARTITION BY category) AS category_avg
+  FROM products
+) AS p
+WHERE unit_price &gt; category_avg
+ORDER BY category, unit_price DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The same rule applies to <code>HAVING</code>, which also runs before windows. Window functions are allowed only in <code>SELECT</code>
+and <code>ORDER BY</code>.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Window function support</span></p><p>PostgreSQL, SQL Server, Oracle, BigQuery and Snowflake all support the syntax in this lesson. MySQL supports
+window functions from version <strong>8.0</strong>; MySQL 5.7 has none, which is why older MySQL code is full of self joins
+and user variables. SQLite has supported them since 3.25. In SQL Server, an <code>ORDER BY</code> inside <code>OVER</code> for
+aggregates such as <code>SUM</code> needs SQL Server 2012 or later.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="08-window-functions/01-over-and-partition#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Salary against the department average</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For every <strong>active</strong> employee (<code>termination_date IS NULL</code>), return <code>employee_id</code>, <code>department_id</code>, <code>salary</code> and
+<code>dept_avg_salary</code>: the average salary of active employees in the same department, rounded to 2 decimals.
+One row per active employee.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Salary against the department average</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, department_id, salary
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT employee_id, department_id, salary
+FROM employees
+WHERE termination_date IS NULL;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Filter with <code>WHERE termination_date IS NULL</code>, then use <code>AVG(salary) OVER (PARTITION BY department_id)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> employee_id, department_id, salary,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(salary) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> department_id), <span class="m">2</span>) <span class="k">AS</span> dept_avg_salary
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The <code>WHERE</code> runs first, so the average covers active employees only. <code>PARTITION BY department_id</code> restarts the
+average for each department, and every employee row is kept.</p></details><template class="sol-src">SELECT employee_id, department_id, salary,
+       ROUND(AVG(salary) OVER (PARTITION BY department_id), 2) AS dept_avg_salary
+FROM employees
+WHERE termination_date IS NULL;</template></section>
+<section class="ex" id="ex-2" data-ex="08-window-functions/01-over-and-partition#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Lines and their order total</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For orders placed on <strong>31 December 2025</strong> (any status), return <code>order_id</code>, <code>order_item_id</code>, <code>line_revenue</code>
+(quantity * unit_price * (1 - discount)) and <code>order_total</code> (the sum of line revenue for the whole order), both
+rounded to 2 decimals. One row per order line.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Lines and their order total</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join <code>orders</code> to <code>order_items</code>, filter <code>order_date</code> with a half-open range for that day, and use
+<code>SUM(...) OVER (PARTITION BY o.order_id)</code> for the total.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> o.order_id, oi.order_item_id,
+       <span class="f">ROUND</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount), <span class="m">2</span>) <span class="k">AS</span> line_revenue,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> o.order_id), <span class="m">2</span>) <span class="k">AS</span> order_total
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.order_date &gt;= <span class="s">&#x27;2025-12-31&#x27;</span>
+  <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Each line keeps its own revenue, and the partitioned sum repeats the order's total on every line of that order.
+Orders with a single line show the same number in both columns.</p></details><template class="sol-src">SELECT o.order_id, oi.order_item_id,
+       ROUND(oi.quantity * oi.unit_price * (1 - oi.discount), 2) AS line_revenue,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) OVER (PARTITION BY o.order_id), 2) AS order_total
+FROM orders o
+JOIN order_items oi ON oi.order_id = o.order_id
+WHERE o.order_date &gt;= &#x27;2025-12-31&#x27;
+  AND o.order_date &lt;  &#x27;2026-01-01&#x27;;</template></section>
+<section class="ex" id="ex-3" data-ex="08-window-functions/01-over-and-partition#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Channel share of revenue</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For <strong>2024</strong>, return one row per <code>channel</code> with <code>revenue</code> (line revenue, excluding cancelled orders) rounded to 2
+decimals and <code>pct_of_total</code>, the channel's share of all 2024 revenue as a percentage rounded to 1 decimal.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Channel share of revenue</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Group by channel, then divide <code>SUM(...)</code> by <code>SUM(SUM(...)) OVER ()</code>. Multiply by <code>100.0</code> to avoid integer division.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> o.channel,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount))
+             / <span class="f">SUM</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount))) <span class="k">OVER</span> (), <span class="m">1</span>) <span class="k">AS</span> pct_of_total
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span>
+  <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2025-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> o.channel;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The window runs after <code>GROUP BY</code>, so <code>SUM(SUM(...)) OVER ()</code> adds up the three channel totals. The three
+percentages sum to 100 (give or take rounding).</p></details><template class="sol-src">SELECT o.channel,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue,
+       ROUND(100.0 * SUM(oi.quantity * oi.unit_price * (1 - oi.discount))
+             / SUM(SUM(oi.quantity * oi.unit_price * (1 - oi.discount))) OVER (), 1) AS pct_of_total
+FROM orders o
+JOIN order_items oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  AND o.order_date &gt;= &#x27;2024-01-01&#x27;
+  AND o.order_date &lt;  &#x27;2025-01-01&#x27;
+GROUP BY o.channel;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="08-window-functions/01-over-and-partition#c1" data-a="1"><div class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span><p><code>products</code> has 46 rows in 5 categories. How many rows does this return?</p>
+<pre tabindex="0"><code>SELECT category, AVG(unit_price) OVER (PARTITION BY category)
+FROM products;
+</code></pre></div><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>5</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>46</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>1</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>230</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">A window function never removes rows: every product comes back, each showing its category's average. <code>GROUP BY category</code> would return 5.</p></div></div>
+<div class="chk" data-chk="08-window-functions/01-over-and-partition#c2" data-a="2"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Which query correctly lists products priced above their category average?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>SELECT * FROM products WHERE unit_price &gt; AVG(unit_price) OVER (PARTITION BY category);</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>SELECT * FROM products GROUP BY category HAVING unit_price &gt; AVG(unit_price);</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>A subquery that computes <code>AVG(unit_price) OVER (PARTITION BY category) AS avg_p</code>, with <code>WHERE unit_price &gt; avg_p</code> in the outer query</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span><code>SELECT * FROM products ORDER BY AVG(unit_price) OVER (PARTITION BY category);</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Window functions are computed after WHERE and HAVING, so they cannot be used there. Compute the window in an inner query, then filter its result. The ORDER BY option sorts but filters nothing.</p></div></div>
+<div class="chk" data-chk="08-window-functions/01-over-and-partition#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>A query has <code>WHERE region = 'South'</code> and <code>SUM(revenue) OVER ()</code> in its SELECT. What does the window sum?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>Revenue for all regions, because OVER () means every row in the table</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Revenue for South only, because WHERE removes the other rows before windows run</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Nothing: WHERE and OVER cannot be used together</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>Only the rows that survive the final LIMIT</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>OVER ()</code> covers every row of the query's result after WHERE, GROUP BY and HAVING, not every row of the table. LIMIT is applied after windows and does not affect them.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>function(...) OVER (...)</code> computes across related rows and keeps every row.</li>
+<li><code>OVER ()</code> is the whole result; <code>OVER (PARTITION BY x)</code> restarts per value of <code>x</code>.</li>
+<li>Windows run after <code>WHERE</code>, <code>GROUP BY</code> and <code>HAVING</code>, so <code>SUM(SUM(x)) OVER ()</code> gives percent-of-total.</li>
+<li>To filter on a window result, compute it in a subquery or CTE first.</li>
+</ul><div class="lesson-done" data-lesson="08-window-functions/01-over-and-partition" data-review="A window function computes across a set of related rows but keeps every row; OVER () uses all rows, OVER (PARTITION BY x) restarts the calculation for each value of x."><p class="ld-review"><strong>Key idea:</strong> A window function computes across a set of related rows but keeps every row; OVER () uses all rows, OVER (PARTITION BY x) restarts the calculation for each value of x.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/07-set-operations/03-reporting-with-sets.html"><span>Previous</span>Building reports with set operations</a><a class="pg-next" href="../../course/08-window-functions/02-ranking.html"><span>Next</span>ROW_NUMBER, RANK, DENSE_RANK and NTILE</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

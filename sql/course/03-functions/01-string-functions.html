@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>String functions | SQL for Data Analysts</title>
+<meta name="description" content="String functions: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Analysts reshape text constantly, such as building a full name for a mailing list, pulling the domain out of an email or normalizing messy CRM values before matching them.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/03-functions/01-string-functions.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="String functions | SQL for Data Analysts">
+<meta property="og:description" content="String functions: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Analysts reshape text constantly, such as building a full name for a mailing list, pulling the domain out of an email or normalizing messy CRM values before matching them.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/03-functions/01-string-functions.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/03-functions/index.html">03 Functions and expressions</a></li><li aria-current="page">String functions</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 03</span><span class="ln-title">Functions and expressions</span></summary><ol><li><a href="../../course/03-functions/01-string-functions.html" aria-current="page" data-lesson="03-functions/01-string-functions"><span class="ls-n">1</span><span class="ls-t">String functions</span></a></li><li><a href="../../course/03-functions/02-numeric-functions.html" data-lesson="03-functions/02-numeric-functions"><span class="ls-n">2</span><span class="ls-t">Numbers, rounding and division</span></a></li><li><a href="../../course/03-functions/03-date-functions.html" data-lesson="03-functions/03-date-functions"><span class="ls-n">3</span><span class="ls-t">Dates and times</span></a></li><li><a href="../../course/03-functions/04-null-functions.html" data-lesson="03-functions/04-null-functions"><span class="ls-n">4</span><span class="ls-t">COALESCE, NULLIF and friends</span></a></li><li><a href="../../course/03-functions/05-case-expressions.html" data-lesson="03-functions/05-case-expressions"><span class="ls-n">5</span><span class="ls-t">CASE expressions</span></a></li><li><a href="../../course/03-functions/06-type-casting.html" data-lesson="03-functions/06-type-casting"><span class="ls-n">6</span><span class="ls-t">Data types and CAST</span></a></li><li><a href="../../course/03-functions/quiz.html" class="ls-quiz" data-quiz="03-functions"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="03-functions/01-string-functions"><header class="lesson-head"><p class="kicker">Module 03 · Lesson 1 of 6 · 35 min</p><h1>String functions</h1><p class="job"><span class="job-label">On the job</span> Analysts reshape text constantly, such as building a full name for a mailing list, pulling the domain out of an email or normalizing messy CRM values before matching them.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Join text with || and concat(), and explain how each handles NULL</li><li>Change and measure text with UPPER, LOWER, LENGTH and TRIM</li><li>Extract parts of a value with SUBSTR and INSTR, and clean characters with REPLACE</li><li>Translate these functions to PostgreSQL, SQL Server and MySQL</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The CRM team asks for two things: a mailing list with each customer's full name, and a count of customers by
+email provider (Gmail, Outlook and so on). The data has <code>first_name</code>, <code>last_name</code> and a full <code>email</code> column, but
+no <code>full_name</code> and no <code>email_domain</code>. You build those columns in the query itself with string functions.</p>
+<h2 id="joining-text-and-concat">Joining text: || and concat()</h2>
+<p>The <code>||</code> operator joins (concatenates) text. Spaces and punctuation are just more text in quotes:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Full names</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Full names</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id,
+       first_name || <span class="s">&#x27; &#x27;</span> || last_name <span class="k">AS</span> full_name,
+       city
+<span class="k">FROM</span> customers
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT customer_id,
+       first_name || &#x27; &#x27; || last_name AS full_name,
+       city
+FROM customers
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>concat()</code> does the same with a function call, and <code>concat_ws()</code> ("with separator") puts a separator between
+the pieces:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">concat and concat_ws</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: concat and concat_ws</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id,
+       <span class="f">concat</span>(first_name, <span class="s">&#x27; &#x27;</span>, last_name)       <span class="k">AS</span> full_name,
+       <span class="f">concat_ws</span>(<span class="s">&#x27;, &#x27;</span>, city, state, country)    <span class="k">AS</span> location
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> customer_id <span class="k">IN</span> (<span class="m">1</span>, <span class="m">39</span>, <span class="m">80</span>)
+<span class="k">ORDER</span> <span class="k">BY</span> customer_id;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT customer_id,
+       concat(first_name, &#x27; &#x27;, last_name)       AS full_name,
+       concat_ws(&#x27;, &#x27;, city, state, country)    AS location
+FROM customers
+WHERE customer_id IN (1, 39, 80)
+ORDER BY customer_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The difference matters when a piece is NULL. <code>||</code> returns NULL if any piece is NULL. SQLite's <code>concat()</code> and
+<code>concat_ws()</code> skip NULL pieces. Customers 39 and 80 live outside India and have no <code>state</code>, yet their <code>location</code>
+still reads cleanly.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">|| versus concat() with a NULL</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: || versus concat() with a NULL</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id,
+       first_name || <span class="s">&#x27; &lt;&#x27;</span> || email || <span class="s">&#x27;&gt;&#x27;</span>       <span class="k">AS</span> with_pipes,
+       <span class="f">concat</span>(first_name, <span class="s">&#x27; &lt;&#x27;</span>, email, <span class="s">&#x27;&gt;&#x27;</span>)     <span class="k">AS</span> with_concat
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> customer_id <span class="k">IN</span> (<span class="m">1</span>, <span class="m">2</span>)
+<span class="k">ORDER</span> <span class="k">BY</span> customer_id;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT customer_id,
+       first_name || &#x27; &lt;&#x27; || email || &#x27;&gt;&#x27;       AS with_pipes,
+       concat(first_name, &#x27; &lt;&#x27;, email, &#x27;&gt;&#x27;)     AS with_concat
+FROM customers
+WHERE customer_id IN (1, 2)
+ORDER BY customer_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Customer 2 has no email: <code>with_pipes</code> is NULL, while <code>with_concat</code> is <code>Aadhya &lt;&gt;</code>. Neither is automatically
+right; decide what the output should say and handle the NULL deliberately (you will use <code>COALESCE</code> for that in
+<a href="04-null-functions.html">COALESCE, NULLIF and friends</a>).</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">One NULL wipes out a concatenated value</span></p><p><code>first_name || ' ' || middle_name || ' ' || last_name</code> is NULL for everyone without a middle name. Use
+<code>concat_ws(' ', first_name, middle_name, last_name)</code>, which skips the NULL, or wrap the nullable column in
+<code>COALESCE(middle_name, '')</code>.</p></aside>
+<h2 id="case-and-length-upper-lower-length">Case and length: UPPER, LOWER, LENGTH</h2>
+<p><code>UPPER()</code> and <code>LOWER()</code> change letter case. <code>LENGTH()</code> counts characters.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Case and length</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Case and length</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name,
+       <span class="f">UPPER</span>(product_name)  <span class="k">AS</span> shouting,
+       <span class="f">LOWER</span>(product_name)  <span class="k">AS</span> quiet,
+       <span class="f">LENGTH</span>(product_name) <span class="k">AS</span> name_length
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> name_length <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT product_name,
+       UPPER(product_name)  AS shouting,
+       LOWER(product_name)  AS quiet,
+       LENGTH(product_name) AS name_length
+FROM products
+ORDER BY name_length DESC
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Lowercasing is the standard first step before comparing text from different sources, because <code>'SAI.DESAI@EXAMPLE.COM'</code>
+and <code>'sai.desai@example.com'</code> are different strings. <code>LENGTH()</code> is a quick format check: Indian phone numbers in
+<code>customers</code> look like <code>+91 9805444971</code> (14 characters), so <code>WHERE LENGTH(phone) &lt;&gt; 14</code> surfaces the international
+numbers.</p>
+<aside class="callout co-note"><p class="co-head"><span class="co-icon" aria-hidden="true">i</span><span class="co-kind">Note</span><span class="co-title">SQLite only changes the case of ASCII letters</span></p><p>SQLite's built-in <code>UPPER()</code> and <code>LOWER()</code> convert A to Z only; accented and non-Latin letters are left as they
+are. PostgreSQL, SQL Server and MySQL convert other alphabets too, based on the column's collation or locale.</p></aside>
+<h2 id="removing-spaces-trim-ltrim-rtrim">Removing spaces: TRIM, LTRIM, RTRIM</h2>
+<p>Values typed by people often carry leading or trailing spaces. <code>TRIM()</code> removes them from both ends, <code>LTRIM()</code>
+from the left and <code>RTRIM()</code> from the right. Brackets make the spaces visible:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Stray spaces in the raw CRM export</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Stray spaces in the raw CRM export</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> lead_id,
+       <span class="s">&#x27;[&#x27;</span> || full_name || <span class="s">&#x27;]&#x27;</span>        <span class="k">AS</span> original,
+       <span class="s">&#x27;[&#x27;</span> || <span class="f">TRIM</span>(full_name) || <span class="s">&#x27;]&#x27;</span>  <span class="k">AS</span> trimmed,
+       <span class="f">LOWER</span>(<span class="f">TRIM</span>(full_name))         <span class="k">AS</span> normalized
+<span class="k">FROM</span> raw_leads
+<span class="k">LIMIT</span> <span class="m">8</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT lead_id,
+       &#x27;[&#x27; || full_name || &#x27;]&#x27;        AS original,
+       &#x27;[&#x27; || TRIM(full_name) || &#x27;]&#x27;  AS trimmed,
+       LOWER(TRIM(full_name))         AS normalized
+FROM raw_leads
+LIMIT 8;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>TRIM()</code> does not touch spaces in the middle. In SQLite you can also pass the characters to strip:
+<code>TRIM('--sale--', '-')</code> returns <code>sale</code>, and <code>LTRIM('007', '0')</code> returns <code>7</code>.</p>
+<h2 id="extracting-parts-substr-and-instr">Extracting parts: SUBSTR and INSTR</h2>
+<p><code>SUBSTR(text, start, length)</code> returns part of a value. Positions start at <strong>1</strong>. Leave out the length to take
+everything to the end:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SUBSTR('Brightcart', 1, 6)</code></td>
+<td><code>Bright</code></td>
+</tr>
+<tr>
+<td><code>SUBSTR('Brightcart', 7)</code></td>
+<td><code>cart</code></td>
+</tr>
+<tr>
+<td><code>SUBSTR('Brightcart', -4)</code></td>
+<td><code>cart</code> (SQLite: negative start counts from the end)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>INSTR(text, search)</code> returns the position of the first occurrence of <code>search</code>, or 0 if it is absent.
+<code>INSTR('krishna.mehta1@gmail.com', '@')</code> is 15.</p>
+<p>Combine them to split an email at the <code>@</code>. Read nested functions from the inside out: find the <code>@</code>, then take
+everything after it (or before it):</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Splitting an email address</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Splitting an email address</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> email,
+       <span class="f">SUBSTR</span>(email, <span class="m">1</span>, <span class="f">INSTR</span>(email, <span class="s">&#x27;@&#x27;</span>) - <span class="m">1</span>) <span class="k">AS</span> mailbox,
+       <span class="f">SUBSTR</span>(email, <span class="f">INSTR</span>(email, <span class="s">&#x27;@&#x27;</span>) + <span class="m">1</span>)    <span class="k">AS</span> email_domain
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT email,
+       SUBSTR(email, 1, INSTR(email, &#x27;@&#x27;) - 1) AS mailbox,
+       SUBSTR(email, INSTR(email, &#x27;@&#x27;) + 1)    AS email_domain
+FROM customers
+WHERE email IS NOT NULL
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>This is the column the CRM team needs. Once you learn <a href="../04-aggregation/02-group-by.html">GROUP BY</a>, counting
+customers per <code>email_domain</code> is one more line.</p>
+<h2 id="cleaning-characters-replace">Cleaning characters: REPLACE</h2>
+<p><code>REPLACE(text, find, replacement)</code> swaps every occurrence of <code>find</code>. Replacing with <code>''</code> deletes it. Phone numbers
+in <code>raw_leads</code> come in many formats; nesting <code>REPLACE</code> strips the punctuation:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Phone numbers down to digits</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Phone numbers down to digits</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> lead_id,
+       phone,
+       <span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(phone, <span class="s">&#x27; &#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;-&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;(&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;)&#x27;</span>, <span class="s">&#x27;&#x27;</span>) <span class="k">AS</span> phone_digits
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> phone &lt;&gt; <span class="s">&#x27;&#x27;</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT lead_id,
+       phone,
+       REPLACE(REPLACE(REPLACE(REPLACE(phone, &#x27; &#x27;, &#x27;&#x27;), &#x27;-&#x27;, &#x27;&#x27;), &#x27;(&#x27;, &#x27;&#x27;), &#x27;)&#x27;, &#x27;&#x27;) AS phone_digits
+FROM raw_leads
+WHERE phone &lt;&gt; &#x27;&#x27;
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>(+91) 98451 49479</code> becomes <code>+919845149479</code> and <code>92795-85841</code> becomes <code>9279585841</code>. Each <code>REPLACE</code> handles one
+character; the innermost runs first. The <code>raw_leads</code> export gets a full cleanup in
+<a href="../09-data-cleaning/02-cleaning-text.html">Cleaning and standardizing text</a>.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Use functions in WHERE too</span></p><p>Any function can appear in a filter: <code>WHERE LOWER(TRIM(city)) = 'bengaluru'</code> matches <code>' Bengaluru'</code>,
+<code>'BENGALURU'</code> and <code>'Bengaluru'</code> alike. On large tables, a function wrapped around a column can stop the database
+from using an index on it; <a href="../13-performance/03-sargable-queries.html">Writing index-friendly queries</a> covers
+the trade-off.</p></aside>
+<h2 id="dialect-differences">Dialect differences</h2>
+<p>String functions are where databases differ most. The ones you will trip over:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>SQLite</th>
+<th>PostgreSQL</th>
+<th>SQL Server</th>
+<th>MySQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Concatenate</td>
+<td><code>a \|\| b</code>, <code>concat()</code></td>
+<td><code>a \|\| b</code>, <code>concat()</code></td>
+<td><code>a + b</code>, <code>CONCAT()</code></td>
+<td><code>CONCAT()</code></td>
+</tr>
+<tr>
+<td>Characters</td>
+<td><code>length()</code></td>
+<td><code>length()</code>, <code>char_length()</code></td>
+<td><code>LEN()</code> (ignores trailing spaces)</td>
+<td><code>CHAR_LENGTH()</code></td>
+</tr>
+<tr>
+<td>Find position</td>
+<td><code>instr(text, search)</code></td>
+<td><code>strpos(text, search)</code>, <code>position(search IN text)</code></td>
+<td><code>CHARINDEX(search, text)</code></td>
+<td><code>INSTR(text, search)</code>, <code>LOCATE(search, text)</code></td>
+</tr>
+<tr>
+<td>Substring</td>
+<td><code>substr(t, start, len)</code></td>
+<td><code>substr()</code>, <code>substring()</code></td>
+<td><code>SUBSTRING(t, start, len)</code> (length required)</td>
+<td><code>SUBSTRING()</code>, <code>SUBSTR()</code></td>
+</tr>
+<tr>
+<td>Left / right part</td>
+<td><code>substr(t, 1, n)</code>, <code>substr(t, -n)</code></td>
+<td><code>left()</code>, <code>right()</code></td>
+<td><code>LEFT()</code>, <code>RIGHT()</code></td>
+<td><code>LEFT()</code>, <code>RIGHT()</code></td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Traps when you switch databases</span></p><p>In <strong>MySQL</strong>, <code>||</code> means logical OR unless the <code>PIPES_AS_CONCAT</code> SQL mode is on, and <code>LENGTH()</code> counts
+<strong>bytes</strong>: <code>LENGTH('₹')</code> is 3 in UTF-8, so use <code>CHAR_LENGTH()</code> for characters. MySQL's <code>CONCAT()</code> returns NULL
+if any argument is NULL; its <code>CONCAT_WS()</code> skips NULLs. In <strong>SQL Server</strong>, <code>CONCAT()</code> treats NULL as an empty
+string, but <code>+</code> returns NULL; <code>LEN()</code> ignores trailing spaces; and <code>CHARINDEX</code> takes the search text <strong>first</strong>.
+In <strong>PostgreSQL</strong>, <code>concat()</code> and <code>concat_ws()</code> skip NULLs, like SQLite.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> first_name || <span class="s">&#x27; &#x27;</span> || last_name           <span class="k">AS</span> full_name,
+       <span class="f">split_part</span>(email, <span class="s">&#x27;@&#x27;</span>, <span class="m">2</span>)                <span class="k">AS</span> email_domain
+<span class="k">FROM</span> customers;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> first_name + <span class="s">&#x27; &#x27;</span> + last_name                         <span class="k">AS</span> full_name,
+       <span class="f">SUBSTRING</span>(email, <span class="f">CHARINDEX</span>(<span class="s">&#x27;@&#x27;</span>, email) + <span class="m">1</span>, <span class="f">LEN</span>(email)) <span class="k">AS</span> email_domain
+<span class="k">FROM</span> customers;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">CONCAT</span>(first_name, <span class="s">&#x27; &#x27;</span>, last_name)       <span class="k">AS</span> full_name,
+       <span class="f">SUBSTRING_INDEX</span>(email, <span class="s">&#x27;@&#x27;</span>, -<span class="m">1</span>)          <span class="k">AS</span> email_domain
+<span class="k">FROM</span> customers;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="03-functions/01-string-functions#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Mailing list for Pune</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>customer_id</code> and a column <code>full_name</code> (first name, one space, last name) for every customer who lives
+in <strong>Pune</strong>.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Mailing list for Pune</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id, first_name, last_name
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> city = <span class="s">&#x27;Pune&#x27;</span>
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT customer_id, first_name, last_name
+FROM customers
+WHERE city = &#x27;Pune&#x27;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join the pieces with <code>||</code> and a <code>' '</code> in the middle, then filter on <code>city</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> customer_id,
+       first_name || <span class="s">&#x27; &#x27;</span> || last_name <span class="k">AS</span> full_name
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> city = <span class="s">&#x27;Pune&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Neither name column allows NULL, so <code>||</code> is safe here. <code>concat(first_name, ' ', last_name)</code> gives the same result.</p></details><template class="sol-src">SELECT customer_id,
+       first_name || &#x27; &#x27; || last_name AS full_name
+FROM customers
+WHERE city = &#x27;Pune&#x27;;</template></section>
+<section class="ex" id="ex-2" data-ex="03-functions/01-string-functions#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Email providers in Kochi</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>customer_id</code>, <code>email</code> and a column <code>email_domain</code> (everything after the <code>@</code>) for every customer in
+<strong>Kochi</strong> who has an email address.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Email providers in Kochi</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id, email
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> city = <span class="s">&#x27;Kochi&#x27;</span>
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT customer_id, email
+FROM customers
+WHERE city = &#x27;Kochi&#x27;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>INSTR(email, '@')</code> gives the position of the <code>@</code>; <code>SUBSTR(email, that_position + 1)</code> returns the rest. Exclude
+missing emails with <code>IS NOT NULL</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> customer_id,
+       email,
+       <span class="f">SUBSTR</span>(email, <span class="f">INSTR</span>(email, <span class="s">&#x27;@&#x27;</span>) + <span class="m">1</span>) <span class="k">AS</span> email_domain
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> city = <span class="s">&#x27;Kochi&#x27;</span>
+  <span class="k">AND</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Read it from the inside out: <code>INSTR</code> finds the <code>@</code>, <code>+ 1</code> steps past it, and <code>SUBSTR</code> without a length takes the
+rest of the value.</p></details><template class="sol-src">SELECT customer_id,
+       email,
+       SUBSTR(email, INSTR(email, &#x27;@&#x27;) + 1) AS email_domain
+FROM customers
+WHERE city = &#x27;Kochi&#x27;
+  AND email IS NOT NULL;</template></section>
+<section class="ex" id="ex-3" data-ex="03-functions/01-string-functions#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Lead phone numbers as digits</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For every lead in <code>raw_leads</code> whose <code>phone</code> is <strong>not an empty string</strong>, return <code>lead_id</code>, <code>phone</code>, a column
+<code>phone_digits</code> with every space, hyphen, opening parenthesis, closing parenthesis and plus sign removed, and a
+column <code>digit_count</code> with the length of <code>phone_digits</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Lead phone numbers as digits</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Nest five <code>REPLACE</code> calls, one per character, each replacing with <code>''</code>. Then wrap the whole expression in
+<code>LENGTH()</code> for the second column.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> lead_id,
+       phone,
+       <span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(phone, <span class="s">&#x27; &#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;-&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;(&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;)&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;+&#x27;</span>, <span class="s">&#x27;&#x27;</span>) <span class="k">AS</span> phone_digits,
+       <span class="f">LENGTH</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(<span class="f">REPLACE</span>(phone, <span class="s">&#x27; &#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;-&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;(&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;)&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;+&#x27;</span>, <span class="s">&#x27;&#x27;</span>)) <span class="k">AS</span> digit_count
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> phone &lt;&gt; <span class="s">&#x27;&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>After cleaning, numbers with a country code have 12 digits (<code>91</code> plus 10) and numbers without one have 10, which
+is the first clue for standardizing them later.</p></details><template class="sol-src">SELECT lead_id,
+       phone,
+       REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(phone, &#x27; &#x27;, &#x27;&#x27;), &#x27;-&#x27;, &#x27;&#x27;), &#x27;(&#x27;, &#x27;&#x27;), &#x27;)&#x27;, &#x27;&#x27;), &#x27;+&#x27;, &#x27;&#x27;) AS phone_digits,
+       LENGTH(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(phone, &#x27; &#x27;, &#x27;&#x27;), &#x27;-&#x27;, &#x27;&#x27;), &#x27;(&#x27;, &#x27;&#x27;), &#x27;)&#x27;, &#x27;&#x27;), &#x27;+&#x27;, &#x27;&#x27;)) AS digit_count
+FROM raw_leads
+WHERE phone &lt;&gt; &#x27;&#x27;;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="03-functions/01-string-functions#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span><code>email</code> is NULL for customer 2. What does <code>first_name || ' ' || email</code> return for that customer in SQLite?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code>Aadhya</code> (the name and a space)</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>NULL</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>Aadhya NULL</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>An error</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">With <code>||</code>, any NULL piece makes the whole result NULL. <code>concat()</code> would skip the NULL and return <code>Aadhya</code>.</p></div></div>
+<div class="chk" data-chk="03-functions/01-string-functions#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>What does <code>SUBSTR('BC-2025-0042', INSTR('BC-2025-0042', '-') + 1, 4)</code> return?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>BC-2</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>2025</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>-202</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span><code>0042</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>INSTR</code> finds the first <code>-</code> at position 3, so <code>SUBSTR</code> starts at 4 and takes 4 characters: <code>2025</code>.</p></div></div>
+<div class="chk" data-chk="03-functions/01-string-functions#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>You move a query from SQLite to MySQL. Which line needs to change to keep the same meaning?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span><code>UPPER(city)</code></span></label><label class="opt"><input type="radio" name="chk3" value="1"><span><code>REPLACE(phone, ' ', '')</code></span></label><label class="opt"><input type="radio" name="chk3" value="2"><span><code>first_name || ' ' || last_name</code></span></label><label class="opt"><input type="radio" name="chk3" value="3"><span><code>TRIM(full_name)</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">In MySQL's default mode, <code>||</code> is logical OR, so the expression returns 0 or 1 instead of a name. Use <code>CONCAT(first_name, ' ', last_name)</code>. <code>UPPER</code>, <code>REPLACE</code> and <code>TRIM</code> work the same way in both.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>||</code> joins text but returns NULL if any piece is NULL; SQLite's <code>concat()</code> and <code>concat_ws()</code> skip NULLs.</li>
+<li><code>LOWER(TRIM(x))</code> is the standard normalization before comparing text from different sources.</li>
+<li><code>SUBSTR</code> positions start at 1; <code>INSTR</code> returns 0 when the search text is absent.</li>
+<li><code>REPLACE(x, find, '')</code> deletes characters; nest it to remove several.</li>
+<li>Function names and NULL handling differ by database; check <code>||</code>, <code>LENGTH</code> and <code>CONCAT</code> when you switch.</li>
+</ul><div class="lesson-done" data-lesson="03-functions/01-string-functions" data-review="Text functions nest from the inside out (for example substr(email, instr(email, &#x27;@&#x27;) + 1) for a domain); || returns NULL if any piece is NULL, while concat() skips NULLs in SQLite and PostgreSQL."><p class="ld-review"><strong>Key idea:</strong> Text functions nest from the inside out (for example substr(email, instr(email, '@') + 1) for a domain); || returns NULL if any piece is NULL, while concat() skips NULLs in SQLite and PostgreSQL.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/02-filtering/05-null-logic.html"><span>Previous</span>NULL and three-valued logic</a><a class="pg-next" href="../../course/03-functions/02-numeric-functions.html"><span>Next</span>Numbers, rounding and division</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

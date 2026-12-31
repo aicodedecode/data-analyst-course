@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet the Brightcart datasets | SQL for Data Analysts</title>
+<meta name="description" content="Meet the Brightcart datasets: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. The first thing you do at a new analyst job is learn the company&#x27;s tables, what each one holds, its grain and how it joins to the others.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/00-start-here/04-meet-the-data.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Meet the Brightcart datasets | SQL for Data Analysts">
+<meta property="og:description" content="Meet the Brightcart datasets: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. The first thing you do at a new analyst job is learn the company&#x27;s tables, what each one holds, its grain and how it joins to the others.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/00-start-here/04-meet-the-data.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/00-start-here/index.html">00 Start here</a></li><li aria-current="page">Meet the Brightcart datasets</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 00</span><span class="ln-title">Start here</span></summary><ol><li><a href="../../course/00-start-here/01-how-this-course-works.html" data-lesson="00-start-here/01-how-this-course-works"><span class="ls-n">1</span><span class="ls-t">How this course works</span></a></li><li><a href="../../course/00-start-here/02-sql-in-the-analyst-job.html" data-lesson="00-start-here/02-sql-in-the-analyst-job"><span class="ls-n">2</span><span class="ls-t">SQL in the data analyst job</span></a></li><li><a href="../../course/00-start-here/03-relational-databases.html" data-lesson="00-start-here/03-relational-databases"><span class="ls-n">3</span><span class="ls-t">Tables, rows, keys and relationships</span></a></li><li><a href="../../course/00-start-here/04-meet-the-data.html" aria-current="page" data-lesson="00-start-here/04-meet-the-data"><span class="ls-n">4</span><span class="ls-t">Meet the Brightcart datasets</span></a></li><li><a href="../../course/00-start-here/05-setup-and-dialects.html" data-lesson="00-start-here/05-setup-and-dialects"><span class="ls-n">5</span><span class="ls-t">Set up a real database and know your dialect</span></a></li><li><a href="../../course/00-start-here/quiz.html" class="ls-quiz" data-quiz="00-start-here"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="00-start-here/04-meet-the-data"><header class="lesson-head"><p class="kicker">Module 00 · Lesson 4 of 5 · 30 min</p><h1>Meet the Brightcart datasets</h1><p class="job"><span class="job-label">On the job</span> The first thing you do at a new analyst job is learn the company's tables, what each one holds, its grain and how it joins to the others.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Name the Brightcart tables and the business area each one serves</li><li>State the grain of each table and its primary key</li><li>Peek at a new table safely with SELECT and LIMIT</li><li>Name the foreign keys that connect the sales tables</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Brightcart is a fictional Indian retailer that sells electronics, fashion, home goods, groceries and books through
+its website, a marketplace and ten physical stores. Its database is the one you will query for the entire course.
+This lesson is a guided tour: for each table you will see what it is for, its grain, and a short peek query.</p>
+<h2 id="how-to-peek-at-a-table">How to peek at a table</h2>
+<p>When you meet a new table, look at a few rows before writing anything serious. <code>SELECT *</code> returns every column, and
+<code>LIMIT</code> keeps the result short:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A safe first look</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: A safe first look</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> *
+<span class="k">FROM</span> customers
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT *
+FROM customers
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>You will learn <code>LIMIT</code> properly in module 1. For now, add <code>LIMIT 5</code> to any peek so a large table does not flood your
+screen. This query counts the rows in every table at once (you do not need to understand it yet):</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">How big is each table?</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: How big is each table?</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="s">&#x27;customers&#x27;</span> <span class="k">AS</span> table_name, <span class="f">COUNT</span>(*) <span class="k">AS</span> row_count <span class="k">FROM</span> customers
+<span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="s">&#x27;orders&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> orders
+<span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="s">&#x27;order_items&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> order_items
+<span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="s">&#x27;products&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> products
+<span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="s">&#x27;returns&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> <span class="k">returns</span>
+<span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="s">&#x27;stores&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> stores
+<span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="s">&#x27;departments&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> departments
+<span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="s">&#x27;employees&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> employees
+<span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="s">&#x27;salary_history&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> salary_history
+<span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="s">&#x27;web_events&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> web_events
+<span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="s">&#x27;app_logins&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> app_logins
+<span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="s">&#x27;subscriptions&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> subscriptions
+<span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="s">&#x27;gl_accounts&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> gl_accounts
+<span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="s">&#x27;gl_transactions&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> gl_transactions
+<span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="s">&#x27;budgets&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> budgets
+<span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="s">&#x27;raw_leads&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> raw_leads;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="17">SELECT &#x27;customers&#x27; AS table_name, COUNT(*) AS row_count FROM customers
+UNION ALL SELECT &#x27;orders&#x27;, COUNT(*) FROM orders
+UNION ALL SELECT &#x27;order_items&#x27;, COUNT(*) FROM order_items
+UNION ALL SELECT &#x27;products&#x27;, COUNT(*) FROM products
+UNION ALL SELECT &#x27;returns&#x27;, COUNT(*) FROM returns
+UNION ALL SELECT &#x27;stores&#x27;, COUNT(*) FROM stores
+UNION ALL SELECT &#x27;departments&#x27;, COUNT(*) FROM departments
+UNION ALL SELECT &#x27;employees&#x27;, COUNT(*) FROM employees
+UNION ALL SELECT &#x27;salary_history&#x27;, COUNT(*) FROM salary_history
+UNION ALL SELECT &#x27;web_events&#x27;, COUNT(*) FROM web_events
+UNION ALL SELECT &#x27;app_logins&#x27;, COUNT(*) FROM app_logins
+UNION ALL SELECT &#x27;subscriptions&#x27;, COUNT(*) FROM subscriptions
+UNION ALL SELECT &#x27;gl_accounts&#x27;, COUNT(*) FROM gl_accounts
+UNION ALL SELECT &#x27;gl_transactions&#x27;, COUNT(*) FROM gl_transactions
+UNION ALL SELECT &#x27;budgets&#x27;, COUNT(*) FROM budgets
+UNION ALL SELECT &#x27;raw_leads&#x27;, COUNT(*) FROM raw_leads;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The tables range from 9 rows (<code>departments</code>) to over 7,000 (<code>web_events</code>). Real company tables are often millions
+of rows, which is why the <code>LIMIT</code> habit matters.</p>
+<h2 id="sales-customers-orders-order-lines-and-products">Sales: customers, orders, order lines and products</h2>
+<p>These six tables answer "who bought what, when, where and for how much".</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Grain (one row per)</th>
+<th>Primary key</th>
+<th>Points to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>customers</code></td>
+<td>customer</td>
+<td><code>customer_id</code></td>
+<td><code>referred_by</code> → another customer</td>
+</tr>
+<tr>
+<td><code>orders</code></td>
+<td>order (2023 to 2025)</td>
+<td><code>order_id</code></td>
+<td><code>customer_id</code> → customers, <code>store_id</code> → stores</td>
+</tr>
+<tr>
+<td><code>order_items</code></td>
+<td>product line within an order</td>
+<td><code>order_item_id</code></td>
+<td><code>order_id</code> → orders, <code>product_id</code> → products</td>
+</tr>
+<tr>
+<td><code>products</code></td>
+<td>product in the catalog</td>
+<td><code>product_id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>stores</code></td>
+<td>physical store</td>
+<td><code>store_id</code></td>
+<td><code>manager_employee_id</code> → employees</td>
+</tr>
+<tr>
+<td><code>returns</code></td>
+<td>returned order line</td>
+<td><code>return_id</code></td>
+<td><code>order_item_id</code> → order_items</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">orders: one row per order</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: orders: one row per order</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, customer_id, order_date, status, channel, store_id, region
+<span class="k">FROM</span> orders
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT order_id, customer_id, order_date, status, channel, store_id, region
+FROM orders
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>status</code> is one of Delivered, Shipped, Processing, Cancelled or Returned. <code>channel</code> is Online, Store or Marketplace,
+and <code>store_id</code> is filled only for Store orders. <code>order_date</code> includes a time, such as <code>2023-01-03 08:09:03</code>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">order_items: the money lives here</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: order_items: the money lives here</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_item_id, order_id, product_id, quantity, unit_price, discount
+<span class="k">FROM</span> order_items
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT order_item_id, order_id, product_id, quantity, unit_price, discount
+FROM order_items
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Prices and discounts are on the order line, not the order. Throughout the course, <strong>line revenue</strong> is
+<code>quantity * unit_price * (1 - discount)</code>, and sales figures exclude cancelled orders.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">products: the catalog</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: products: the catalog</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_id, product_name, category, subcategory, brand, unit_price, unit_cost, is_active
+<span class="k">FROM</span> products
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT product_id, product_name, category, subcategory, brand, unit_price, unit_cost, is_active
+FROM products
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>unit_price</code> is today's list price; the price actually charged on each order is <code>order_items.unit_price</code>. <code>unit_cost</code>
+lets you compute profit. <code>is_active</code> is 1 for products still sold and 0 for discontinued ones.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">stores: ten physical stores</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: stores: ten physical stores</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> store_id, store_name, city, region, opened_date
+<span class="k">FROM</span> stores;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT store_id, store_name, city, region, opened_date
+FROM stores;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>returns</code> records each returned line with a <code>reason</code> and the <code>refund_amount</code> paid.</p>
+<h2 id="people-departments-employees-and-salary-history">People: departments, employees and salary history</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Grain</th>
+<th>Primary key</th>
+<th>Points to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>departments</code></td>
+<td>department</td>
+<td><code>department_id</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>employees</code></td>
+<td>employee, past or present</td>
+<td><code>employee_id</code></td>
+<td><code>department_id</code> → departments, <code>manager_id</code> → another employee</td>
+</tr>
+<tr>
+<td><code>salary_history</code></td>
+<td>salary change</td>
+<td>(<code>employee_id</code>, <code>effective_date</code>)</td>
+<td><code>employee_id</code> → employees</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">employees: staff past and present</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: employees: staff past and present</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, first_name, job_title, department_id, manager_id, hire_date, termination_date, salary
+<span class="k">FROM</span> employees
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT employee_id, first_name, job_title, department_id, manager_id, hire_date, termination_date, salary
+FROM employees
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>An empty <code>termination_date</code> means the person still works at Brightcart. These tables power HR questions: headcount,
+attrition, pay bands and the reporting hierarchy.</p>
+<h2 id="digital-web-events-app-logins-and-subscriptions">Digital: web events, app logins and subscriptions</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 3"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Grain</th>
+<th>Primary key</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>web_events</code></td>
+<td>website event (Sep to Nov 2025)</td>
+<td><code>event_id</code></td>
+<td><code>event_type</code> runs page_view → product_view → add_to_cart → checkout → purchase</td>
+</tr>
+<tr>
+<td><code>app_logins</code></td>
+<td>customer per day they opened the app (Oct to Dec 2025)</td>
+<td>(<code>customer_id</code>, <code>login_date</code>)</td>
+<td>For streaks and active-user counts</td>
+</tr>
+<tr>
+<td><code>subscriptions</code></td>
+<td>Brightcart Plus membership period</td>
+<td><code>subscription_id</code></td>
+<td>An empty <code>end_date</code> means still active</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">web_events: the clickstream</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: web_events: the clickstream</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> event_id, customer_id, anonymous_id, event_time, event_type, page, device, utm_source
+<span class="k">FROM</span> web_events
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT event_id, customer_id, anonymous_id, event_time, event_type, page, device, utm_source
+FROM web_events
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>customer_id</code> is empty when the visitor was not logged in; <code>anonymous_id</code> (a cookie ID) is always present. There is
+no session ID: in module 10 you will build sessions yourself, which is a classic interview task.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">subscriptions: plans and fees</span></figcaption><div class="ed "><label class="sr-only" for="ed9">SQL editor: subscriptions: plans and fees</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> subscription_id, customer_id, <span class="k">plan</span>, monthly_fee, start_date, end_date, status
+<span class="k">FROM</span> subscriptions
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT subscription_id, customer_id, plan, monthly_fee, start_date, end_date, status
+FROM subscriptions
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="finance-accounts-transactions-and-budgets">Finance: accounts, transactions and budgets</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 4"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Grain</th>
+<th>Primary key</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gl_accounts</code></td>
+<td>general-ledger account</td>
+<td><code>account_id</code></td>
+<td><code>account_type</code> is Revenue, COGS or Expense</td>
+</tr>
+<tr>
+<td><code>gl_transactions</code></td>
+<td>ledger posting (2024 and 2025)</td>
+<td><code>txn_id</code></td>
+<td>Revenue is positive, costs negative</td>
+</tr>
+<tr>
+<td><code>budgets</code></td>
+<td>month, account and cost center</td>
+<td>(<code>budget_month</code>, <code>account_id</code>, <code>cost_center</code>)</td>
+<td>Budgets are positive for every account type</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The chart of accounts</span></figcaption><div class="ed "><label class="sr-only" for="ed10">SQL editor: The chart of accounts</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> account_id, account_name, account_type
+<span class="k">FROM</span> gl_accounts;
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT account_id, account_name, account_type
+FROM gl_accounts;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>These tables support profit and loss statements and budget-versus-actual reports, a staple request from finance teams.
+Watch the sign convention: actual costs are negative in <code>gl_transactions</code> but positive in <code>budgets</code>.</p>
+<h2 id="raw-data-raw_leads">Raw data: raw_leads</h2>
+<p><code>raw_leads</code> is a messy export from a sales CRM, kept messy on purpose for the data cleaning module: names with stray
+spaces, cities spelled two ways (Bangalore and Bengaluru), four date formats and deal values like <code>₹25,000</code> or <code>25k</code>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">raw_leads: real-world mess</span></figcaption><div class="ed "><label class="sr-only" for="ed11">SQL editor: raw_leads: real-world mess</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> *
+<span class="k">FROM</span> raw_leads
+<span class="k">LIMIT</span> <span class="m">8</span>;
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT *
+FROM raw_leads
+LIMIT 8;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Querying before checking the grain</span></p><p>Summing <code>order_items</code> and calling it "orders", or counting <code>web_events</code> rows and calling them "visitors", gives
+numbers that look reasonable and are wrong. Before you aggregate, say the grain out loud: "one row per order
+line", "one row per event". Then decide what you are really counting.</p>
+<p>[!tip] Keep the table list open
+Keep this page open in another tab while you work through the course. Professional analysts do the same with their
+company's data dictionary.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="00-start-here/04-meet-the-data#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Look at the chart of accounts</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return <strong>every column</strong> of the <code>gl_accounts</code> table (one row per account).</p></div><div class="ed "><label class="sr-only" for="ed12">Your answer for: Look at the chart of accounts</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>SELECT *</code> returns all columns. No <code>LIMIT</code> is needed: the table has only 10 rows.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> *
+<span class="k">FROM</span> gl_accounts;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Small reference tables like this are worth reading in full once, so you know the values other tables refer to.</p></details><template class="sol-src">SELECT *
+FROM gl_accounts;</template></section>
+<section class="ex" id="ex-2" data-ex="00-start-here/04-meet-the-data#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>One customer's memberships</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Customer 4 cancelled a membership and later re-subscribed. Return <strong>every column</strong> of the <code>subscriptions</code> rows for
+<code>customer_id</code> 4 (one row per subscription).</p></div><div class="ed "><label class="sr-only" for="ed13">Your answer for: One customer&#x27;s memberships</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed13" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Filter <code>subscriptions</code> with <code>WHERE customer_id = 4</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> *
+<span class="k">FROM</span> subscriptions
+<span class="k">WHERE</span> customer_id = <span class="m">4</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>subscriptions</code> has one row per membership period, so one customer can appear more than once. Its grain is not
+"one row per customer".</p></details><template class="sol-src">SELECT *
+FROM subscriptions
+WHERE customer_id = 4;</template></section>
+<section class="ex" id="ex-3" data-ex="00-start-here/04-meet-the-data#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Where are the stores?</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return the <code>store_name</code>, <code>city</code> and <code>region</code> of every store (one row per store).</p></div><div class="ed "><label class="sr-only" for="ed14">Your answer for: Where are the stores?</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed14" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Name the three columns after <code>SELECT</code> and use the <code>stores</code> table.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> store_name, city, region
+<span class="k">FROM</span> stores;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Listing only the columns you need, instead of <code>*</code>, keeps results readable. You will use this habit in every lesson.</p></details><template class="sol-src">SELECT store_name, city, region
+FROM stores;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="00-start-here/04-meet-the-data#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Where do you find the price a customer actually paid for a product on a given order?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code>products.unit_price</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>order_items.unit_price</code>, with <code>order_items.discount</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>orders.discount_code</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span><code>returns.refund_amount</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>products.unit_price</code> is the current list price. The price charged at the time of the order, and its discount, are stored on each order line.</p></div></div>
+<div class="chk" data-chk="00-start-here/04-meet-the-data#c2" data-a="2"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>What is the grain of <code>web_events</code>?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>One row per visitor</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>One row per session</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>One row per event (a page view, product view, add to cart, checkout or purchase)</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>One row per customer per day</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Each click-level action is its own row. Visitors and sessions must be derived from these events.</p></div></div>
+<div class="chk" data-chk="00-start-here/04-meet-the-data#c3" data-a="0"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>In <code>employees</code>, what does an empty <code>termination_date</code> mean?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>The employee still works at Brightcart</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>The employee left on an unknown date</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>The row is an error and should be deleted</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>The employee was never hired</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Throughout the course, an active employee is one with <code>termination_date</code> empty (<code>NULL</code>).</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Sales tables: <code>customers</code>, <code>orders</code>, <code>order_items</code>, <code>products</code>, <code>stores</code>, <code>returns</code>.</li>
+<li>People tables: <code>departments</code>, <code>employees</code>, <code>salary_history</code>; digital: <code>web_events</code>, <code>app_logins</code>, <code>subscriptions</code>.</li>
+<li>Finance tables: <code>gl_accounts</code>, <code>gl_transactions</code>, <code>budgets</code>; messy data: <code>raw_leads</code>.</li>
+<li>Line revenue is <code>quantity * unit_price * (1 - discount)</code> from <code>order_items</code>, excluding cancelled orders.</li>
+</ul><div class="lesson-done" data-lesson="00-start-here/04-meet-the-data" data-review="Brightcart has sales, people, digital, finance and raw-data tables; always learn a table&#x27;s grain and keys before you query it."><p class="ld-review"><strong>Key idea:</strong> Brightcart has sales, people, digital, finance and raw-data tables; always learn a table's grain and keys before you query it.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/00-start-here/03-relational-databases.html"><span>Previous</span>Tables, rows, keys and relationships</a><a class="pg-next" href="../../course/00-start-here/05-setup-and-dialects.html"><span>Next</span>Set up a real database and know your dialect</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

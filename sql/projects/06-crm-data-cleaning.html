@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM lead data cleaning | SQL for Data Analysts</title>
+<meta name="description" content="Brightcart&#x27;s B2B sales team exported its 2025 leads from an old CRM before moving to a new one, and the file is a mess - stray spaces, mixed case, phone numbers in five formats, dates in four formats, deal values typed as text, inconsistent source labels and duplicate leads. You will profile the exp">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/projects/06-crm-data-cleaning.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CRM lead data cleaning | SQL for Data Analysts">
+<meta property="og:description" content="Brightcart&#x27;s B2B sales team exported its 2025 leads from an old CRM before moving to a new one, and the file is a mess - stray spaces, mixed case, phone numbers in five formats, dates in four formats, deal values typed as text, inconsistent source labels and duplicate leads. You will profile the exp">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/projects/06-crm-data-cleaning.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../index.html">Learning path</a></li><li><a href="../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../powerbi/index.html">Power BI</a></li><li><a href="../../glossary.html">Glossary</a></li><li><a href="../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../index.html">SQL track</a><ul><li><a href="../course/index.html">Course</a></li><li><a href="../projects/index.html" aria-current="page">Case studies</a></li><li><a href="../interview/index.html">Interview prep</a></li><li><a href="../reference/index.html">Reference</a></li><li><a href="../playground.html">Playground</a></li><li><a href="../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../projects/index.html">Case studies</a></li><li aria-current="page">CRM lead data cleaning</li></ol></nav>
+<div class="wrap narrow"><article class="prose page-project" data-page="projects/06-crm-data-cleaning"><header class="page-head"><h1>CRM lead data cleaning</h1><p class="lede">Brightcart's B2B sales team exported its 2025 leads from an old CRM before moving to a new one, and the file is a mess - stray spaces, mixed case, phone numbers in five formats, dates in four formats, deal values typed as text, inconsistent source labels and duplicate leads. You will profile the export, standardize every column with SQL string and date functions, parse amounts, remove duplicates by normalized email, add validity flags, and hand over one clean table with a short data-quality report.</p><dl class="facts"><div><dt>Level</dt><dd>Intermediate</dd></div><div><dt>Tables</dt><dd>raw_leads</dd></div><div><dt>Skills</dt><dd>data profiling, string functions, CASE, date parsing, window functions, deduplication</dd></div></dl><p class="db-note">Queries here run in your browser on the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><h2 id="the-brief">The brief</h2>
+<p><strong>Stakeholder:</strong> Kavya Reddy, Sales Operations Manager, who owns the CRM migration.</p>
+<p><strong>The question:</strong> "The new CRM goes live next month and I do not want to import garbage. Clean the lead export so
+every lead appears once, with a usable email or phone, a proper date and a numeric deal value. Then tell me how bad
+the old data was, how many leads we really have, and which sources bring the most pipeline."</p>
+<p><strong>Deadline:</strong> the clean table and a one-page data-quality note before the import dry run on Wednesday.</p>
+<p><strong>Cleaning rules agreed with Sales Ops</strong> (use them in every task):</p>
+<ul>
+<li>Trim leading and trailing spaces from every text column.</li>
+<li><strong>Names</strong> in title case: first letter of each word upper case, the rest lower case (<code>'  ira fernandes '</code> becomes
+  <code>'Ira Fernandes'</code>).</li>
+<li><strong>Emails</strong> in lower case. Email is the identity of a lead.</li>
+<li><strong>Phones</strong> as the last 10 digits after removing spaces, hyphens, brackets and <code>+</code> (<code>'(+91) 98451 49479'</code> becomes
+  <code>'9845149479'</code>). An empty phone becomes NULL. A valid Indian mobile number has 10 digits and starts with 6, 7, 8
+  or 9.</li>
+<li><strong>Cities</strong> in title case, with <code>Bangalore</code> mapped to <code>Bengaluru</code> and <code>Bombay</code> to <code>Mumbai</code>.</li>
+<li><strong>Dates</strong> as ISO <code>YYYY-MM-DD</code>. The export mixes <code>YYYY-MM-DD</code>, <code>YYYY/MM/DD</code>, <code>DD/MM/YYYY</code> and <code>DD-Mon-YYYY</code>
+  (<code>02-May-2025</code>). Slash dates that start with the day are day first: <code>13/11/2025</code> is 13 November.</li>
+<li><strong>Sources</strong> mapped to <code>LinkedIn</code>, <code>Website</code>, <code>Referral</code> or <code>Trade Show</code>; anything missing becomes <code>Unknown</code>.</li>
+<li><strong>Deal values</strong> as numbers in rupees: <code>'₹25,000'</code>, <code>'25000'</code> and <code>'25k'</code> all become 25000. <code>''</code>, <code>'N/A'</code> and NULL
+  become NULL (unknown, not zero).</li>
+<li><strong>Duplicates:</strong> leads with the same normalized email are one lead. Keep the most recent <code>created_at</code>, and if two
+  rows share that date keep the higher <code>lead_id</code>. Leads without an email cannot be matched and are all kept.</li>
+</ul>
+<h2 id="the-data">The data</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Grain</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../data/raw_leads.csv">raw_leads.csv</a></td>
+<td>one row per exported CRM record (duplicates included)</td>
+<td>everything</td>
+</tr>
+</tbody>
+</table></div>
+<p>The whole database is also available as one SQLite file: <a href="../assets/db/course.sqlite">course.sqlite</a>.</p>
+<p>Every column in <code>raw_leads</code> is TEXT, including <code>created_at</code> and <code>deal_value</code>, because the old CRM stored whatever
+the sales rep typed. Look at the raw rows before you change anything:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A first look at the raw export</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: A first look at the raw export</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> lead_id,
+       <span class="s">&#x27;[&#x27;</span> || full_name || <span class="s">&#x27;]&#x27;</span> <span class="k">AS</span> full_name_brackets,
+       email, phone,
+       <span class="s">&#x27;[&#x27;</span> || city || <span class="s">&#x27;]&#x27;</span> <span class="k">AS</span> city_brackets,
+       created_at, source, deal_value
+<span class="k">FROM</span> raw_leads
+<span class="k">LIMIT</span> <span class="m">15</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT lead_id,
+       &#x27;[&#x27; || full_name || &#x27;]&#x27; AS full_name_brackets,
+       email, phone,
+       &#x27;[&#x27; || city || &#x27;]&#x27; AS city_brackets,
+       created_at, source, deal_value
+FROM raw_leads
+LIMIT 15;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Wrapping a value in brackets makes leading and trailing spaces visible; <code>'[  Gaurav Wang ]'</code> would look like an
+ordinary name without them. NULL shows as NULL even inside the brackets, because <code>'[' || NULL</code> is NULL.</p>
+<p>Never overwrite the raw table. Every task below reads <code>raw_leads</code> and builds the cleaned columns in a query, so you
+can always compare the clean value with the original. In a real project you would save the final query as a view or
+a new table.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Treating blank, 'N/A' and NULL as different things</span></p><p><code>COUNT(deal_value)</code> counts the 52 empty strings and 51 <code>'N/A'</code> values as if they were real deal values, because
+only NULL is skipped. Decide what "missing" means for each column (here: NULL, <code>''</code> after trimming, or <code>'N/A'</code>)
+and test for all of them, or convert them to NULL first with <code>NULLIF(trim(col), '')</code>.</p></aside>
+<h2 id="tasks">Tasks</h2>
+<p>Work through the tasks in order. Tasks 1 and 2 measure the problems, tasks 3 to 7 fix one column each, and tasks 8
+to 10 deduplicate and deliver.</p>
+<section class="ex" id="ex-1" data-ex="projects/06-crm-data-cleaning#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol>
+<li>Profile completeness</li>
+</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row with <code>total_rows</code>, <code>missing_email</code> (NULL or blank after trimming), <code>missing_phone</code> (NULL or blank
+after trimming), <code>missing_source</code> (NULL or blank after trimming), <code>missing_deal_value</code> (NULL, blank after trimming,
+or <code>'N/A'</code>), <code>distinct_emails_raw</code> (distinct <code>email</code> values exactly as stored) and <code>distinct_emails_normalized</code>
+(distinct emails after <code>lower(trim(email))</code>).</p></div><div class="ed "><label class="sr-only" for="ed2">Your answer for: 1. Profile completeness</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> total_rows,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> email <span class="k">IS</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> missing_email
+<span class="k">FROM</span> raw_leads;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT COUNT(*) AS total_rows,
+       SUM(CASE WHEN email IS NULL THEN 1 ELSE 0 END) AS missing_email
+FROM raw_leads;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Count conditionally with <code>SUM(CASE WHEN ... THEN 1 ELSE 0 END)</code>. <code>COUNT(DISTINCT expr)</code> ignores NULLs, which is what
+you want for the two distinct counts.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> total_rows,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> email <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> <span class="f">trim</span>(email) = <span class="s">&#x27;&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> missing_email,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> phone <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> <span class="f">trim</span>(phone) = <span class="s">&#x27;&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> missing_phone,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> source <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> <span class="f">trim</span>(source) = <span class="s">&#x27;&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> missing_source,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> deal_value <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> <span class="f">trim</span>(deal_value) <span class="k">IN</span> (<span class="s">&#x27;&#x27;</span>, <span class="s">&#x27;N/A&#x27;</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> missing_deal_value,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> email) <span class="k">AS</span> distinct_emails_raw,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="f">lower</span>(<span class="f">trim</span>(email))) <span class="k">AS</span> distinct_emails_normalized
+<span class="k">FROM</span> raw_leads;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Of 296 rows, 28 have no email, 32 have no phone, 56 have no source and 154 (more than half) have no usable deal value.
+There are 227 distinct emails as stored but only 216 after lower-casing, so lower-casing merges 11 values that only looked different, and
+the 268 rows with an email collapse to 216 people.</p></details><template class="sol-src">SELECT COUNT(*) AS total_rows,
+       SUM(CASE WHEN email IS NULL OR trim(email) = &#x27;&#x27; THEN 1 ELSE 0 END) AS missing_email,
+       SUM(CASE WHEN phone IS NULL OR trim(phone) = &#x27;&#x27; THEN 1 ELSE 0 END) AS missing_phone,
+       SUM(CASE WHEN source IS NULL OR trim(source) = &#x27;&#x27; THEN 1 ELSE 0 END) AS missing_source,
+       SUM(CASE WHEN deal_value IS NULL OR trim(deal_value) IN (&#x27;&#x27;, &#x27;N/A&#x27;) THEN 1 ELSE 0 END) AS missing_deal_value,
+       COUNT(DISTINCT email) AS distinct_emails_raw,
+       COUNT(DISTINCT lower(trim(email))) AS distinct_emails_normalized
+FROM raw_leads;</template></section>
+<section class="ex" id="ex-2" data-ex="projects/06-crm-data-cleaning#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="2">
+<li>Measure the formatting problems</li>
+</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row counting each kind of formatting problem: <code>untrimmed_names</code> (rows where <code>full_name</code> differs from
+<code>trim(full_name)</code>), <code>names_not_two_words</code> (rows whose trimmed name does not match the pattern word, one space,
+word), <code>mixed_case_emails</code> (non-NULL emails that differ from <code>lower(email)</code>), <code>untrimmed_cities</code> and
+<code>untrimmed_sources</code> (non-NULL values that differ from their trimmed version).</p></div><div class="ed "><label class="sr-only" for="ed3">Your answer for: 2. Measure the formatting problems</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>In SQLite <code>=</code> and <code>&lt;&gt;</code> on text are case-sensitive, so <code>email &lt;&gt; lower(email)</code> finds emails with any upper-case
+letter. For the two-word check use <code>GLOB '[A-Za-z]* [A-Za-z]*'</code> together with <code>NOT GLOB '* * *'</code>; a comparison with
+NULL is never true, so non-NULL is handled for you.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> full_name &lt;&gt; <span class="f">trim</span>(full_name) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> untrimmed_names,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">trim</span>(full_name) <span class="k">GLOB</span> <span class="s">&#x27;[A-Za-z]* [A-Za-z]*&#x27;</span>
+                 <span class="k">AND</span> <span class="f">trim</span>(full_name) <span class="k">NOT</span> <span class="k">GLOB</span> <span class="s">&#x27;* * *&#x27;</span> <span class="k">THEN</span> <span class="m">0</span> <span class="k">ELSE</span> <span class="m">1</span> <span class="k">END</span>) <span class="k">AS</span> names_not_two_words,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> email &lt;&gt; <span class="f">lower</span>(email) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> mixed_case_emails,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> city &lt;&gt; <span class="f">trim</span>(city) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> untrimmed_cities,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> source &lt;&gt; <span class="f">trim</span>(source) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> untrimmed_sources
+<span class="k">FROM</span> raw_leads;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>64 names have stray spaces, 47 emails contain capitals, 19 cities and 38 sources have stray spaces. Every name is
+exactly two words, which matters: the title-case expression in task 3 splits on the single space and would be wrong
+for a three-word name. Profiling first tells you which shortcuts are safe.</p></details><template class="sol-src">SELECT SUM(CASE WHEN full_name &lt;&gt; trim(full_name) THEN 1 ELSE 0 END) AS untrimmed_names,
+       SUM(CASE WHEN trim(full_name) GLOB &#x27;[A-Za-z]* [A-Za-z]*&#x27;
+                 AND trim(full_name) NOT GLOB &#x27;* * *&#x27; THEN 0 ELSE 1 END) AS names_not_two_words,
+       SUM(CASE WHEN email &lt;&gt; lower(email) THEN 1 ELSE 0 END) AS mixed_case_emails,
+       SUM(CASE WHEN city &lt;&gt; trim(city) THEN 1 ELSE 0 END) AS untrimmed_cities,
+       SUM(CASE WHEN source &lt;&gt; trim(source) THEN 1 ELSE 0 END) AS untrimmed_sources
+FROM raw_leads;</template></section>
+<section class="ex" id="ex-3" data-ex="projects/06-crm-data-cleaning#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="3">
+<li>Standardize cities</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Apply the city rule (trim, title case, <code>Bangalore</code> to <code>Bengaluru</code>, <code>Bombay</code> to <code>Mumbai</code>) to every raw row. Return
+one row per cleaned <code>city</code> with <code>raw_spellings</code> (the number of distinct raw <code>city</code> values that map to it) and
+<code>leads</code> (raw rows, before deduplication). Sort by <code>leads</code> descending, then <code>city</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: 3. Standardize cities</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use <code>CASE lower(trim(city)) WHEN 'bangalore' THEN 'Bengaluru' WHEN 'bombay' THEN 'Mumbai' ELSE ... END</code>. Title case
+for a one-word city is <code>upper(substr(x, 1, 1)) || lower(substr(x, 2))</code>. Compute it in a CTE, then group.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> c <span class="k">AS</span> (
+  <span class="k">SELECT</span> city <span class="k">AS</span> raw_city,
+         <span class="k">CASE</span> <span class="f">lower</span>(<span class="f">trim</span>(city))
+           <span class="k">WHEN</span> <span class="s">&#x27;bangalore&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Bengaluru&#x27;</span>
+           <span class="k">WHEN</span> <span class="s">&#x27;bombay&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Mumbai&#x27;</span>
+           <span class="k">ELSE</span> <span class="f">upper</span>(<span class="f">substr</span>(<span class="f">trim</span>(city), <span class="m">1</span>, <span class="m">1</span>)) || <span class="f">lower</span>(<span class="f">substr</span>(<span class="f">trim</span>(city), <span class="m">2</span>))
+         <span class="k">END</span> <span class="k">AS</span> city
+  <span class="k">FROM</span> raw_leads
+)
+<span class="k">SELECT</span> city,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> raw_city) <span class="k">AS</span> raw_spellings,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> leads
+<span class="k">FROM</span> c
+<span class="k">GROUP</span> <span class="k">BY</span> city
+<span class="k">ORDER</span> <span class="k">BY</span> leads <span class="k">DESC</span>, city;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>52 raw spellings collapse into 16 cities. Bengaluru alone had five (<code>Bangalore</code>, <code>Bengaluru</code>, <code>BENGALURU</code>,
+<code>bengaluru</code> and a leading-space version), and Mumbai had four. Without this step a "leads by city" chart would show
+Bangalore and Bengaluru as two separate markets. The title-case shortcut works because every city here is one word;
+check that before you reuse it.</p></details><template class="sol-src">WITH c AS (
+  SELECT city AS raw_city,
+         CASE lower(trim(city))
+           WHEN &#x27;bangalore&#x27; THEN &#x27;Bengaluru&#x27;
+           WHEN &#x27;bombay&#x27; THEN &#x27;Mumbai&#x27;
+           ELSE upper(substr(trim(city), 1, 1)) || lower(substr(trim(city), 2))
+         END AS city
+  FROM raw_leads
+)
+SELECT city,
+       COUNT(DISTINCT raw_city) AS raw_spellings,
+       COUNT(*) AS leads
+FROM c
+GROUP BY city
+ORDER BY leads DESC, city;</template></section>
+<section class="ex" id="ex-4" data-ex="projects/06-crm-data-cleaning#e4" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="4">
+<li>Normalize and validate phone numbers</li>
+</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Strip spaces, hyphens, brackets and <code>+</code> from <code>phone</code>, keep the last 10 digits, and classify each raw row: <code>'Missing'</code>
+when nothing is left, <code>'Valid'</code> when the result is 10 digits starting with 6, 7, 8 or 9, otherwise <code>'Invalid'</code>.
+Return one row per <code>phone_status</code> with <code>leads</code> (raw rows).</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: 4. Normalize and validate phone numbers</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Nest <code>replace()</code>: <code>replace(replace(replace(replace(replace(phone, ' ', ''), '-', ''), '(', ''), ')', ''), '+', '')</code>.
+<code>substr(x, -10)</code> takes the last 10 characters. Check the first character with <code>substr(clean, 1, 1) IN ('6', '7',
+'8', '9')</code>, and check that the string has no non-digit left with <code>NOT GLOB '*[^0-9]*'</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> p <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">replace</span>(<span class="f">replace</span>(<span class="f">replace</span>(<span class="f">replace</span>(<span class="f">replace</span>(phone, <span class="s">&#x27; &#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;-&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;(&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;)&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;+&#x27;</span>, <span class="s">&#x27;&#x27;</span>) <span class="k">AS</span> digits
+  <span class="k">FROM</span> raw_leads
+),
+c <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">CASE</span> <span class="k">WHEN</span> digits <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> digits = <span class="s">&#x27;&#x27;</span> <span class="k">THEN</span> <span class="k">NULL</span> <span class="k">ELSE</span> <span class="f">substr</span>(digits, -<span class="m">10</span>) <span class="k">END</span> <span class="k">AS</span> phone_clean
+  <span class="k">FROM</span> p
+)
+<span class="k">SELECT</span> <span class="k">CASE</span>
+         <span class="k">WHEN</span> phone_clean <span class="k">IS</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="s">&#x27;Missing&#x27;</span>
+         <span class="k">WHEN</span> <span class="f">length</span>(phone_clean) = <span class="m">10</span>
+          <span class="k">AND</span> phone_clean <span class="k">NOT</span> <span class="k">GLOB</span> <span class="s">&#x27;*[^0-9]*&#x27;</span>
+          <span class="k">AND</span> <span class="f">substr</span>(phone_clean, <span class="m">1</span>, <span class="m">1</span>) <span class="k">IN</span> (<span class="s">&#x27;6&#x27;</span>, <span class="s">&#x27;7&#x27;</span>, <span class="s">&#x27;8&#x27;</span>, <span class="s">&#x27;9&#x27;</span>) <span class="k">THEN</span> <span class="s">&#x27;Valid&#x27;</span>
+         <span class="k">ELSE</span> <span class="s">&#x27;Invalid&#x27;</span>
+       <span class="k">END</span> <span class="k">AS</span> phone_status,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> leads
+<span class="k">FROM</span> c
+<span class="k">GROUP</span> <span class="k">BY</span> phone_status;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The export used five formats (<code>9536075103</code>, <code>92795-85841</code>, <code>+91 9998337444</code>, <code>(+91) 96601 07418</code> and empty). After
+stripping, 136 numbers had 12 digits with the <code>91</code> country code and 128 had 10; taking the last 10 digits handles
+both. All 264 non-empty phones are valid and 32 are missing. Do not strip a leading <code>91</code> by pattern: a 10-digit
+number such as <code>9135654309</code> legitimately starts with 91.</p></details><template class="sol-src">WITH p AS (
+  SELECT replace(replace(replace(replace(replace(phone, &#x27; &#x27;, &#x27;&#x27;), &#x27;-&#x27;, &#x27;&#x27;), &#x27;(&#x27;, &#x27;&#x27;), &#x27;)&#x27;, &#x27;&#x27;), &#x27;+&#x27;, &#x27;&#x27;) AS digits
+  FROM raw_leads
+),
+c AS (
+  SELECT CASE WHEN digits IS NULL OR digits = &#x27;&#x27; THEN NULL ELSE substr(digits, -10) END AS phone_clean
+  FROM p
+)
+SELECT CASE
+         WHEN phone_clean IS NULL THEN &#x27;Missing&#x27;
+         WHEN length(phone_clean) = 10
+          AND phone_clean NOT GLOB &#x27;*[^0-9]*&#x27;
+          AND substr(phone_clean, 1, 1) IN (&#x27;6&#x27;, &#x27;7&#x27;, &#x27;8&#x27;, &#x27;9&#x27;) THEN &#x27;Valid&#x27;
+         ELSE &#x27;Invalid&#x27;
+       END AS phone_status,
+       COUNT(*) AS leads
+FROM c
+GROUP BY phone_status;</template></section>
+<section class="ex" id="ex-5" data-ex="projects/06-crm-data-cleaning#e5" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="5">
+<li>Parse four date formats</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Convert <code>created_at</code> to an ISO date (<code>YYYY-MM-DD</code>) using the four formats in the brief. Return one row per
+<code>created_month</code> (<code>'YYYY-MM'</code>, taken from the parsed date) with <code>leads</code> (raw rows) and <code>unparsed</code> (rows where the
+parsed date is NULL or not a real date). Sort by <code>created_month</code>.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: 5. Parse four date formats</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Detect each format with <code>GLOB</code>, for example <code>created_at GLOB '[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]'</code>, and
+rebuild it with <code>substr()</code>. For month names, <code>instr('JanFebMarAprMayJunJulAugSepOctNovDec', 'Mar')</code> returns 7, and
+<code>(7 + 2) / 3</code> is 3. <code>date(x)</code> returns NULL when <code>x</code> is not a valid date, which makes a good test.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> d <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">CASE</span>
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27;</span> <span class="k">THEN</span> created_at
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27;</span> <span class="k">THEN</span> <span class="f">replace</span>(created_at, <span class="s">&#x27;/&#x27;</span>, <span class="s">&#x27;-&#x27;</span>)
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;</span>
+             <span class="k">THEN</span> <span class="f">substr</span>(created_at, <span class="m">7</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">2</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>)
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;</span>
+             <span class="k">THEN</span> <span class="f">substr</span>(created_at, <span class="m">8</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span>
+                  || <span class="f">printf</span>(<span class="s">&#x27;%02d&#x27;</span>, (<span class="f">instr</span>(<span class="s">&#x27;JanFebMarAprMayJunJulAugSepOctNovDec&#x27;</span>, <span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">3</span>)) + <span class="m">2</span>) / <span class="m">3</span>)
+                  || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>)
+         <span class="k">END</span> <span class="k">AS</span> created_date
+  <span class="k">FROM</span> raw_leads
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, created_date) <span class="k">AS</span> created_month,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> leads,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">date</span>(created_date) <span class="k">IS</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> unparsed
+<span class="k">FROM</span> d
+<span class="k">GROUP</span> <span class="k">BY</span> created_month
+<span class="k">ORDER</span> <span class="k">BY</span> created_month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>All 296 dates parse into real 2025 dates (85 were ISO, 62 <code>YYYY/MM/DD</code>, 63 <code>DD/MM/YYYY</code>, 86 <code>DD-Mon-YYYY</code>), so every
+month's <code>unparsed</code> is 0; if a format were missed, its rows would appear under a NULL month. Integer division makes
+<code>(instr(...) + 2) / 3</code> an exact month number, and <code>printf('%02d', ...)</code> pads it to two digits so the result sorts and
+compares as a date.</p></details><template class="sol-src">WITH d AS (
+  SELECT CASE
+           WHEN created_at GLOB &#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27; THEN created_at
+           WHEN created_at GLOB &#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27; THEN replace(created_at, &#x27;/&#x27;, &#x27;-&#x27;)
+           WHEN created_at GLOB &#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;
+             THEN substr(created_at, 7, 4) || &#x27;-&#x27; || substr(created_at, 4, 2) || &#x27;-&#x27; || substr(created_at, 1, 2)
+           WHEN created_at GLOB &#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;
+             THEN substr(created_at, 8, 4) || &#x27;-&#x27;
+                  || printf(&#x27;%02d&#x27;, (instr(&#x27;JanFebMarAprMayJunJulAugSepOctNovDec&#x27;, substr(created_at, 4, 3)) + 2) / 3)
+                  || &#x27;-&#x27; || substr(created_at, 1, 2)
+         END AS created_date
+  FROM raw_leads
+)
+SELECT strftime(&#x27;%Y-%m&#x27;, created_date) AS created_month,
+       COUNT(*) AS leads,
+       SUM(CASE WHEN date(created_date) IS NULL THEN 1 ELSE 0 END) AS unparsed
+FROM d
+GROUP BY created_month
+ORDER BY created_month;</template></section>
+<section class="ex" id="ex-6" data-ex="projects/06-crm-data-cleaning#e6" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="6">
+<li>Parse deal values</li>
+</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Classify each raw <code>deal_value</code> as <code>'Missing'</code> (NULL, blank after trimming, or <code>'N/A'</code>), <code>'Thousands (k)'</code> (ends in
+<code>k</code>), <code>'Rupee symbol'</code> (starts with <code>₹</code>) or <code>'Plain number'</code> (anything else), and parse it to a number with the rule
+in the brief. Return one row per <code>value_format</code> with <code>leads</code> (raw rows) and <code>total_value</code> (sum of parsed values,
+rounded to 2 decimals; NULL for Missing).</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: 6. Parse deal values</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Test for missing first, then <code>deal_value LIKE '%k'</code>, then <code>deal_value LIKE '₹%'</code>. Parse with
+<code>CAST(replace(deal_value, 'k', '') AS REAL) * 1000</code> and <code>CAST(replace(replace(deal_value, '₹', ''), ',', '') AS REAL)</code>.
+<code>SUM</code> of only NULLs is NULL.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> v <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">CASE</span>
+           <span class="k">WHEN</span> deal_value <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> <span class="f">trim</span>(deal_value) <span class="k">IN</span> (<span class="s">&#x27;&#x27;</span>, <span class="s">&#x27;N/A&#x27;</span>) <span class="k">THEN</span> <span class="s">&#x27;Missing&#x27;</span>
+           <span class="k">WHEN</span> deal_value <span class="k">LIKE</span> <span class="s">&#x27;%k&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Thousands (k)&#x27;</span>
+           <span class="k">WHEN</span> deal_value <span class="k">LIKE</span> <span class="s">&#x27;₹%&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Rupee symbol&#x27;</span>
+           <span class="k">ELSE</span> <span class="s">&#x27;Plain number&#x27;</span>
+         <span class="k">END</span> <span class="k">AS</span> value_format,
+         <span class="k">CASE</span>
+           <span class="k">WHEN</span> deal_value <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> <span class="f">trim</span>(deal_value) <span class="k">IN</span> (<span class="s">&#x27;&#x27;</span>, <span class="s">&#x27;N/A&#x27;</span>) <span class="k">THEN</span> <span class="k">NULL</span>
+           <span class="k">WHEN</span> deal_value <span class="k">LIKE</span> <span class="s">&#x27;%k&#x27;</span> <span class="k">THEN</span> <span class="f">CAST</span>(<span class="f">replace</span>(deal_value, <span class="s">&#x27;k&#x27;</span>, <span class="s">&#x27;&#x27;</span>) <span class="k">AS</span> <span class="k">REAL</span>) * <span class="m">1000</span>
+           <span class="k">ELSE</span> <span class="f">CAST</span>(<span class="f">replace</span>(<span class="f">replace</span>(deal_value, <span class="s">&#x27;₹&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;,&#x27;</span>, <span class="s">&#x27;&#x27;</span>) <span class="k">AS</span> <span class="k">REAL</span>)
+         <span class="k">END</span> <span class="k">AS</span> deal_value_num
+  <span class="k">FROM</span> raw_leads
+)
+<span class="k">SELECT</span> value_format,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> leads,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(deal_value_num), <span class="m">2</span>) <span class="k">AS</span> total_value
+<span class="k">FROM</span> v
+<span class="k">GROUP</span> <span class="k">BY</span> value_format;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Order matters in the CASE: the missing test runs first so <code>'N/A'</code> never reaches CAST. <code>CAST('₹25,000' AS REAL)</code> would
+quietly return 0 instead of failing, which is why the symbol and commas are removed first; a silent 0 is worse than
+an error because it looks like data. 142 raw rows carry a deal value and 154 are missing.</p></details><template class="sol-src">WITH v AS (
+  SELECT CASE
+           WHEN deal_value IS NULL OR trim(deal_value) IN (&#x27;&#x27;, &#x27;N/A&#x27;) THEN &#x27;Missing&#x27;
+           WHEN deal_value LIKE &#x27;%k&#x27; THEN &#x27;Thousands (k)&#x27;
+           WHEN deal_value LIKE &#x27;₹%&#x27; THEN &#x27;Rupee symbol&#x27;
+           ELSE &#x27;Plain number&#x27;
+         END AS value_format,
+         CASE
+           WHEN deal_value IS NULL OR trim(deal_value) IN (&#x27;&#x27;, &#x27;N/A&#x27;) THEN NULL
+           WHEN deal_value LIKE &#x27;%k&#x27; THEN CAST(replace(deal_value, &#x27;k&#x27;, &#x27;&#x27;) AS REAL) * 1000
+           ELSE CAST(replace(replace(deal_value, &#x27;₹&#x27;, &#x27;&#x27;), &#x27;,&#x27;, &#x27;&#x27;) AS REAL)
+         END AS deal_value_num
+  FROM raw_leads
+)
+SELECT value_format,
+       COUNT(*) AS leads,
+       ROUND(SUM(deal_value_num), 2) AS total_value
+FROM v
+GROUP BY value_format;</template></section>
+<section class="ex" id="ex-7" data-ex="projects/06-crm-data-cleaning#e7" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="7">
+<li>Map source labels</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Apply the source rule (trim, case-insensitive match to <code>LinkedIn</code>, <code>Website</code>, <code>Referral</code>, <code>Trade Show</code>, everything
+else including NULL to <code>Unknown</code>). Return one row per cleaned <code>source</code> with <code>leads</code> (raw rows). Sort by <code>leads</code>
+descending, then <code>source</code>.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: 7. Map source labels</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>CASE lower(trim(source)) WHEN 'linkedin' THEN 'LinkedIn' ... ELSE 'Unknown' END</code>. A NULL source does not match any
+WHEN, so it falls through to ELSE.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="k">CASE</span> <span class="f">lower</span>(<span class="f">trim</span>(source))
+         <span class="k">WHEN</span> <span class="s">&#x27;linkedin&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;LinkedIn&#x27;</span>
+         <span class="k">WHEN</span> <span class="s">&#x27;website&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Website&#x27;</span>
+         <span class="k">WHEN</span> <span class="s">&#x27;referral&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Referral&#x27;</span>
+         <span class="k">WHEN</span> <span class="s">&#x27;trade show&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Trade Show&#x27;</span>
+         <span class="k">ELSE</span> <span class="s">&#x27;Unknown&#x27;</span>
+       <span class="k">END</span> <span class="k">AS</span> source,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> leads
+<span class="k">FROM</span> raw_leads
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> leads <span class="k">DESC</span>, source;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>'linkedin '</code> (lower case with a trailing space, 38 rows) and <code>'website'</code> (37 rows) are folded into the proper
+labels, giving LinkedIn 85, Website 84, Unknown 56, Referral 41 and Trade Show 30 raw rows. Mapping to a fixed list,
+rather than just changing case, guarantees the new CRM's picklist accepts every value.</p></details><template class="sol-src">SELECT CASE lower(trim(source))
+         WHEN &#x27;linkedin&#x27; THEN &#x27;LinkedIn&#x27;
+         WHEN &#x27;website&#x27; THEN &#x27;Website&#x27;
+         WHEN &#x27;referral&#x27; THEN &#x27;Referral&#x27;
+         WHEN &#x27;trade show&#x27; THEN &#x27;Trade Show&#x27;
+         ELSE &#x27;Unknown&#x27;
+       END AS source,
+       COUNT(*) AS leads
+FROM raw_leads
+GROUP BY 1
+ORDER BY leads DESC, source;</template></section>
+<section class="ex" id="ex-8" data-ex="projects/06-crm-data-cleaning#e8" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="8">
+<li>Size the duplicate problem</li>
+</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Using the normalized email (<code>lower(trim(email))</code>), return one row with <code>emails_with_duplicates</code> (emails that appear on
+more than one row), <code>duplicate_rows_to_remove</code> (rows beyond the first for those emails), <code>max_copies</code> (the most rows
+any single email has) and <code>unique_leads_after_dedup</code> (unique emails plus rows with no email).</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: 8. Size the duplicate problem</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Group by the normalized email in a CTE with <code>COUNT(*) AS copies</code>, excluding NULL emails. Rows to remove are
+<code>SUM(copies - 1)</code>. For the last column, add the number of rows where <code>email IS NULL</code> with a scalar subquery.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> e <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">lower</span>(<span class="f">trim</span>(email)) <span class="k">AS</span> email, <span class="f">COUNT</span>(*) <span class="k">AS</span> copies
+  <span class="k">FROM</span> raw_leads
+  <span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">lower</span>(<span class="f">trim</span>(email))
+)
+<span class="k">SELECT</span> <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> copies &gt; <span class="m">1</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> emails_with_duplicates,
+       <span class="f">SUM</span>(copies - <span class="m">1</span>) <span class="k">AS</span> duplicate_rows_to_remove,
+       <span class="f">MAX</span>(copies) <span class="k">AS</span> max_copies,
+       <span class="f">COUNT</span>(*) + (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> raw_leads <span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NULL</span>) <span class="k">AS</span> unique_leads_after_dedup
+<span class="k">FROM</span> e;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>40 emails appear more than once, adding 52 surplus rows; one lead appears 5 times. After deduplication the export
+holds 216 matched leads plus 28 without an email: 244 leads, not 296. Reporting 296 leads to the sales team would
+overstate the pipeline by 21%.</p></details><template class="sol-src">WITH e AS (
+  SELECT lower(trim(email)) AS email, COUNT(*) AS copies
+  FROM raw_leads
+  WHERE email IS NOT NULL
+  GROUP BY lower(trim(email))
+)
+SELECT SUM(CASE WHEN copies &gt; 1 THEN 1 ELSE 0 END) AS emails_with_duplicates,
+       SUM(copies - 1) AS duplicate_rows_to_remove,
+       MAX(copies) AS max_copies,
+       COUNT(*) + (SELECT COUNT(*) FROM raw_leads WHERE email IS NULL) AS unique_leads_after_dedup
+FROM e;</template></section>
+<section class="ex" id="ex-9" data-ex="projects/06-crm-data-cleaning#e9" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="9">
+<li>Build the clean lead table</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Combine tasks 3 to 8 into the final table. Return one row per lead after deduplication with <code>lead_id</code>, <code>full_name</code>
+(trimmed, title case), <code>email</code> (lower case), <code>phone</code> (last 10 digits, NULL when missing), <code>city</code>, <code>created_date</code>
+(ISO text), <code>source</code>, <code>deal_value</code> (number or NULL), <code>has_valid_email</code> (1 when the email is not NULL and matches
+<code>LIKE '%_@_%._%'</code>, else 0) and <code>has_valid_phone</code> (1 when the phone is 10 digits starting with 6 to 9, else 0). Keep the
+row the brief's duplicate rule selects. Sort by <code>lead_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: 9. Build the clean lead table</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Put every cleaned column in one CTE (<code>std</code>). In a second CTE add <code>ROW_NUMBER() OVER (PARTITION BY COALESCE(email,
+'no-email-' || lead_id) ORDER BY created_date DESC, lead_id DESC)</code>; the COALESCE gives each email-less row its own
+partition so it is always kept. Then keep <code>rn = 1</code>. Sort on the parsed ISO date, not the raw text.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> std <span class="k">AS</span> (
+  <span class="k">SELECT</span> lead_id,
+         <span class="f">upper</span>(<span class="f">substr</span>(<span class="f">trim</span>(full_name), <span class="m">1</span>, <span class="m">1</span>))
+           || <span class="f">lower</span>(<span class="f">substr</span>(<span class="f">trim</span>(full_name), <span class="m">2</span>, <span class="f">instr</span>(<span class="f">trim</span>(full_name), <span class="s">&#x27; &#x27;</span>) - <span class="m">1</span>))
+           || <span class="f">upper</span>(<span class="f">substr</span>(<span class="f">trim</span>(full_name), <span class="f">instr</span>(<span class="f">trim</span>(full_name), <span class="s">&#x27; &#x27;</span>) + <span class="m">1</span>, <span class="m">1</span>))
+           || <span class="f">lower</span>(<span class="f">substr</span>(<span class="f">trim</span>(full_name), <span class="f">instr</span>(<span class="f">trim</span>(full_name), <span class="s">&#x27; &#x27;</span>) + <span class="m">2</span>)) <span class="k">AS</span> full_name,
+         <span class="f">lower</span>(<span class="f">trim</span>(email)) <span class="k">AS</span> email,
+         <span class="f">NULLIF</span>(<span class="f">substr</span>(<span class="f">replace</span>(<span class="f">replace</span>(<span class="f">replace</span>(<span class="f">replace</span>(<span class="f">replace</span>(phone, <span class="s">&#x27; &#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;-&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;(&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;)&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;+&#x27;</span>, <span class="s">&#x27;&#x27;</span>), -<span class="m">10</span>), <span class="s">&#x27;&#x27;</span>) <span class="k">AS</span> phone,
+         <span class="k">CASE</span> <span class="f">lower</span>(<span class="f">trim</span>(city))
+           <span class="k">WHEN</span> <span class="s">&#x27;bangalore&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Bengaluru&#x27;</span>
+           <span class="k">WHEN</span> <span class="s">&#x27;bombay&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Mumbai&#x27;</span>
+           <span class="k">ELSE</span> <span class="f">upper</span>(<span class="f">substr</span>(<span class="f">trim</span>(city), <span class="m">1</span>, <span class="m">1</span>)) || <span class="f">lower</span>(<span class="f">substr</span>(<span class="f">trim</span>(city), <span class="m">2</span>))
+         <span class="k">END</span> <span class="k">AS</span> city,
+         <span class="k">CASE</span>
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27;</span> <span class="k">THEN</span> created_at
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27;</span> <span class="k">THEN</span> <span class="f">replace</span>(created_at, <span class="s">&#x27;/&#x27;</span>, <span class="s">&#x27;-&#x27;</span>)
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;</span>
+             <span class="k">THEN</span> <span class="f">substr</span>(created_at, <span class="m">7</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">2</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>)
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;</span>
+             <span class="k">THEN</span> <span class="f">substr</span>(created_at, <span class="m">8</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span>
+                  || <span class="f">printf</span>(<span class="s">&#x27;%02d&#x27;</span>, (<span class="f">instr</span>(<span class="s">&#x27;JanFebMarAprMayJunJulAugSepOctNovDec&#x27;</span>, <span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">3</span>)) + <span class="m">2</span>) / <span class="m">3</span>)
+                  || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>)
+         <span class="k">END</span> <span class="k">AS</span> created_date,
+         <span class="k">CASE</span> <span class="f">lower</span>(<span class="f">trim</span>(source))
+           <span class="k">WHEN</span> <span class="s">&#x27;linkedin&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;LinkedIn&#x27;</span>
+           <span class="k">WHEN</span> <span class="s">&#x27;website&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Website&#x27;</span>
+           <span class="k">WHEN</span> <span class="s">&#x27;referral&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Referral&#x27;</span>
+           <span class="k">WHEN</span> <span class="s">&#x27;trade show&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Trade Show&#x27;</span>
+           <span class="k">ELSE</span> <span class="s">&#x27;Unknown&#x27;</span>
+         <span class="k">END</span> <span class="k">AS</span> source,
+         <span class="k">CASE</span>
+           <span class="k">WHEN</span> deal_value <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> <span class="f">trim</span>(deal_value) <span class="k">IN</span> (<span class="s">&#x27;&#x27;</span>, <span class="s">&#x27;N/A&#x27;</span>) <span class="k">THEN</span> <span class="k">NULL</span>
+           <span class="k">WHEN</span> deal_value <span class="k">LIKE</span> <span class="s">&#x27;%k&#x27;</span> <span class="k">THEN</span> <span class="f">CAST</span>(<span class="f">replace</span>(deal_value, <span class="s">&#x27;k&#x27;</span>, <span class="s">&#x27;&#x27;</span>) <span class="k">AS</span> <span class="k">REAL</span>) * <span class="m">1000</span>
+           <span class="k">ELSE</span> <span class="f">CAST</span>(<span class="f">replace</span>(<span class="f">replace</span>(deal_value, <span class="s">&#x27;₹&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;,&#x27;</span>, <span class="s">&#x27;&#x27;</span>) <span class="k">AS</span> <span class="k">REAL</span>)
+         <span class="k">END</span> <span class="k">AS</span> deal_value
+  <span class="k">FROM</span> raw_leads
+),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> *,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> <span class="f">COALESCE</span>(email, <span class="s">&#x27;no-email-&#x27;</span> || lead_id)
+                            <span class="k">ORDER</span> <span class="k">BY</span> created_date <span class="k">DESC</span>, lead_id <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> std
+)
+<span class="k">SELECT</span> lead_id, full_name, email, phone, city, created_date, source, deal_value,
+       <span class="k">CASE</span> <span class="k">WHEN</span> email <span class="k">LIKE</span> <span class="s">&#x27;%_@_%._%&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> has_valid_email,
+       <span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">length</span>(phone) = <span class="m">10</span>
+             <span class="k">AND</span> phone <span class="k">NOT</span> <span class="k">GLOB</span> <span class="s">&#x27;*[^0-9]*&#x27;</span>
+             <span class="k">AND</span> <span class="f">substr</span>(phone, <span class="m">1</span>, <span class="m">1</span>) <span class="k">IN</span> (<span class="s">&#x27;6&#x27;</span>, <span class="s">&#x27;7&#x27;</span>, <span class="s">&#x27;8&#x27;</span>, <span class="s">&#x27;9&#x27;</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> has_valid_phone
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn = <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> lead_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The result has 244 rows, one per lead. <code>NULLIF(..., '')</code> turns an empty phone into NULL in one step. <code>email LIKE ...</code>
+is NULL when the email is NULL, and a CASE treats NULL as not true, so email-less leads get 0 without a separate
+test. Ordering the window by <code>created_date</code> only works because the dates are ISO text by then; ordering by the raw
+<code>created_at</code> would compare <code>'31/10/2025'</code> with <code>'2025-12-20'</code> as strings and keep the wrong row. In production, save
+this query as a view (<code>CREATE VIEW clean_leads AS ...</code>) so the import always reads the latest rules.</p></details><template class="sol-src">WITH std AS (
+  SELECT lead_id,
+         upper(substr(trim(full_name), 1, 1))
+           || lower(substr(trim(full_name), 2, instr(trim(full_name), &#x27; &#x27;) - 1))
+           || upper(substr(trim(full_name), instr(trim(full_name), &#x27; &#x27;) + 1, 1))
+           || lower(substr(trim(full_name), instr(trim(full_name), &#x27; &#x27;) + 2)) AS full_name,
+         lower(trim(email)) AS email,
+         NULLIF(substr(replace(replace(replace(replace(replace(phone, &#x27; &#x27;, &#x27;&#x27;), &#x27;-&#x27;, &#x27;&#x27;), &#x27;(&#x27;, &#x27;&#x27;), &#x27;)&#x27;, &#x27;&#x27;), &#x27;+&#x27;, &#x27;&#x27;), -10), &#x27;&#x27;) AS phone,
+         CASE lower(trim(city))
+           WHEN &#x27;bangalore&#x27; THEN &#x27;Bengaluru&#x27;
+           WHEN &#x27;bombay&#x27; THEN &#x27;Mumbai&#x27;
+           ELSE upper(substr(trim(city), 1, 1)) || lower(substr(trim(city), 2))
+         END AS city,
+         CASE
+           WHEN created_at GLOB &#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27; THEN created_at
+           WHEN created_at GLOB &#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27; THEN replace(created_at, &#x27;/&#x27;, &#x27;-&#x27;)
+           WHEN created_at GLOB &#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;
+             THEN substr(created_at, 7, 4) || &#x27;-&#x27; || substr(created_at, 4, 2) || &#x27;-&#x27; || substr(created_at, 1, 2)
+           WHEN created_at GLOB &#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;
+             THEN substr(created_at, 8, 4) || &#x27;-&#x27;
+                  || printf(&#x27;%02d&#x27;, (instr(&#x27;JanFebMarAprMayJunJulAugSepOctNovDec&#x27;, substr(created_at, 4, 3)) + 2) / 3)
+                  || &#x27;-&#x27; || substr(created_at, 1, 2)
+         END AS created_date,
+         CASE lower(trim(source))
+           WHEN &#x27;linkedin&#x27; THEN &#x27;LinkedIn&#x27;
+           WHEN &#x27;website&#x27; THEN &#x27;Website&#x27;
+           WHEN &#x27;referral&#x27; THEN &#x27;Referral&#x27;
+           WHEN &#x27;trade show&#x27; THEN &#x27;Trade Show&#x27;
+           ELSE &#x27;Unknown&#x27;
+         END AS source,
+         CASE
+           WHEN deal_value IS NULL OR trim(deal_value) IN (&#x27;&#x27;, &#x27;N/A&#x27;) THEN NULL
+           WHEN deal_value LIKE &#x27;%k&#x27; THEN CAST(replace(deal_value, &#x27;k&#x27;, &#x27;&#x27;) AS REAL) * 1000
+           ELSE CAST(replace(replace(deal_value, &#x27;₹&#x27;, &#x27;&#x27;), &#x27;,&#x27;, &#x27;&#x27;) AS REAL)
+         END AS deal_value
+  FROM raw_leads
+),
+ranked AS (
+  SELECT *,
+         ROW_NUMBER() OVER (PARTITION BY COALESCE(email, &#x27;no-email-&#x27; || lead_id)
+                            ORDER BY created_date DESC, lead_id DESC) AS rn
+  FROM std
+)
+SELECT lead_id, full_name, email, phone, city, created_date, source, deal_value,
+       CASE WHEN email LIKE &#x27;%_@_%._%&#x27; THEN 1 ELSE 0 END AS has_valid_email,
+       CASE WHEN length(phone) = 10
+             AND phone NOT GLOB &#x27;*[^0-9]*&#x27;
+             AND substr(phone, 1, 1) IN (&#x27;6&#x27;, &#x27;7&#x27;, &#x27;8&#x27;, &#x27;9&#x27;) THEN 1 ELSE 0 END AS has_valid_phone
+FROM ranked
+WHERE rn = 1
+ORDER BY lead_id;</template></section>
+<section class="ex" id="ex-10" data-ex="projects/06-crm-data-cleaning#e10" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="10">
+<li>Data-quality and pipeline summary by source</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Sales Ops wants one table for the handover note. Using the clean, deduplicated leads from task 9, return one row per
+<code>source</code> with <code>leads</code>, <code>contactable</code> (leads with a valid email or a valid phone), <code>with_deal_value</code> (leads whose
+deal value is not NULL), <code>pipeline_value</code> (sum of deal values, rounded to 2 decimals) and <code>avg_deal_value</code> (average of
+known deal values, rounded to 2 decimals). Sort by <code>pipeline_value</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: 10. Data-quality and pipeline summary by source</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Reuse the <code>std</code> and <code>ranked</code> CTEs from task 9 and add the two validity flags in a third CTE, then group by <code>source</code>.
+<code>AVG</code> ignores NULLs, so it averages only known deal values, which is the correct reading of "unknown, not zero".</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> std <span class="k">AS</span> (
+  <span class="k">SELECT</span> lead_id,
+         <span class="f">lower</span>(<span class="f">trim</span>(email)) <span class="k">AS</span> email,
+         <span class="f">NULLIF</span>(<span class="f">substr</span>(<span class="f">replace</span>(<span class="f">replace</span>(<span class="f">replace</span>(<span class="f">replace</span>(<span class="f">replace</span>(phone, <span class="s">&#x27; &#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;-&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;(&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;)&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;+&#x27;</span>, <span class="s">&#x27;&#x27;</span>), -<span class="m">10</span>), <span class="s">&#x27;&#x27;</span>) <span class="k">AS</span> phone,
+         <span class="k">CASE</span>
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27;</span> <span class="k">THEN</span> created_at
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27;</span> <span class="k">THEN</span> <span class="f">replace</span>(created_at, <span class="s">&#x27;/&#x27;</span>, <span class="s">&#x27;-&#x27;</span>)
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;</span>
+             <span class="k">THEN</span> <span class="f">substr</span>(created_at, <span class="m">7</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">2</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>)
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;</span>
+             <span class="k">THEN</span> <span class="f">substr</span>(created_at, <span class="m">8</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span>
+                  || <span class="f">printf</span>(<span class="s">&#x27;%02d&#x27;</span>, (<span class="f">instr</span>(<span class="s">&#x27;JanFebMarAprMayJunJulAugSepOctNovDec&#x27;</span>, <span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">3</span>)) + <span class="m">2</span>) / <span class="m">3</span>)
+                  || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>)
+         <span class="k">END</span> <span class="k">AS</span> created_date,
+         <span class="k">CASE</span> <span class="f">lower</span>(<span class="f">trim</span>(source))
+           <span class="k">WHEN</span> <span class="s">&#x27;linkedin&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;LinkedIn&#x27;</span>
+           <span class="k">WHEN</span> <span class="s">&#x27;website&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Website&#x27;</span>
+           <span class="k">WHEN</span> <span class="s">&#x27;referral&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Referral&#x27;</span>
+           <span class="k">WHEN</span> <span class="s">&#x27;trade show&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Trade Show&#x27;</span>
+           <span class="k">ELSE</span> <span class="s">&#x27;Unknown&#x27;</span>
+         <span class="k">END</span> <span class="k">AS</span> source,
+         <span class="k">CASE</span>
+           <span class="k">WHEN</span> deal_value <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> <span class="f">trim</span>(deal_value) <span class="k">IN</span> (<span class="s">&#x27;&#x27;</span>, <span class="s">&#x27;N/A&#x27;</span>) <span class="k">THEN</span> <span class="k">NULL</span>
+           <span class="k">WHEN</span> deal_value <span class="k">LIKE</span> <span class="s">&#x27;%k&#x27;</span> <span class="k">THEN</span> <span class="f">CAST</span>(<span class="f">replace</span>(deal_value, <span class="s">&#x27;k&#x27;</span>, <span class="s">&#x27;&#x27;</span>) <span class="k">AS</span> <span class="k">REAL</span>) * <span class="m">1000</span>
+           <span class="k">ELSE</span> <span class="f">CAST</span>(<span class="f">replace</span>(<span class="f">replace</span>(deal_value, <span class="s">&#x27;₹&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;,&#x27;</span>, <span class="s">&#x27;&#x27;</span>) <span class="k">AS</span> <span class="k">REAL</span>)
+         <span class="k">END</span> <span class="k">AS</span> deal_value
+  <span class="k">FROM</span> raw_leads
+),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> *,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> <span class="f">COALESCE</span>(email, <span class="s">&#x27;no-email-&#x27;</span> || lead_id)
+                            <span class="k">ORDER</span> <span class="k">BY</span> created_date <span class="k">DESC</span>, lead_id <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> std
+),
+clean <span class="k">AS</span> (
+  <span class="k">SELECT</span> source, deal_value,
+         <span class="k">CASE</span> <span class="k">WHEN</span> email <span class="k">LIKE</span> <span class="s">&#x27;%_@_%._%&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> has_valid_email,
+         <span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">length</span>(phone) = <span class="m">10</span>
+               <span class="k">AND</span> phone <span class="k">NOT</span> <span class="k">GLOB</span> <span class="s">&#x27;*[^0-9]*&#x27;</span>
+               <span class="k">AND</span> <span class="f">substr</span>(phone, <span class="m">1</span>, <span class="m">1</span>) <span class="k">IN</span> (<span class="s">&#x27;6&#x27;</span>, <span class="s">&#x27;7&#x27;</span>, <span class="s">&#x27;8&#x27;</span>, <span class="s">&#x27;9&#x27;</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> has_valid_phone
+  <span class="k">FROM</span> ranked
+  <span class="k">WHERE</span> rn = <span class="m">1</span>
+)
+<span class="k">SELECT</span> source,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> leads,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> has_valid_email = <span class="m">1</span> <span class="k">OR</span> has_valid_phone = <span class="m">1</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> contactable,
+       <span class="f">COUNT</span>(deal_value) <span class="k">AS</span> with_deal_value,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(deal_value), <span class="m">2</span>) <span class="k">AS</span> pipeline_value,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(deal_value), <span class="m">2</span>) <span class="k">AS</span> avg_deal_value
+<span class="k">FROM</span> clean
+<span class="k">GROUP</span> <span class="k">BY</span> source
+<span class="k">ORDER</span> <span class="k">BY</span> pipeline_value <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>LinkedIn brings the most leads and the most pipeline; Referral brings fewer leads but the highest average deal.
+Treating missing deal values as 0 (<code>COALESCE(deal_value, 0)</code> inside AVG) would roughly halve every average and make
+sources with patchy data look worse than they are.</p></details><template class="sol-src">WITH std AS (
+  SELECT lead_id,
+         lower(trim(email)) AS email,
+         NULLIF(substr(replace(replace(replace(replace(replace(phone, &#x27; &#x27;, &#x27;&#x27;), &#x27;-&#x27;, &#x27;&#x27;), &#x27;(&#x27;, &#x27;&#x27;), &#x27;)&#x27;, &#x27;&#x27;), &#x27;+&#x27;, &#x27;&#x27;), -10), &#x27;&#x27;) AS phone,
+         CASE
+           WHEN created_at GLOB &#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27; THEN created_at
+           WHEN created_at GLOB &#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27; THEN replace(created_at, &#x27;/&#x27;, &#x27;-&#x27;)
+           WHEN created_at GLOB &#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;
+             THEN substr(created_at, 7, 4) || &#x27;-&#x27; || substr(created_at, 4, 2) || &#x27;-&#x27; || substr(created_at, 1, 2)
+           WHEN created_at GLOB &#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;
+             THEN substr(created_at, 8, 4) || &#x27;-&#x27;
+                  || printf(&#x27;%02d&#x27;, (instr(&#x27;JanFebMarAprMayJunJulAugSepOctNovDec&#x27;, substr(created_at, 4, 3)) + 2) / 3)
+                  || &#x27;-&#x27; || substr(created_at, 1, 2)
+         END AS created_date,
+         CASE lower(trim(source))
+           WHEN &#x27;linkedin&#x27; THEN &#x27;LinkedIn&#x27;
+           WHEN &#x27;website&#x27; THEN &#x27;Website&#x27;
+           WHEN &#x27;referral&#x27; THEN &#x27;Referral&#x27;
+           WHEN &#x27;trade show&#x27; THEN &#x27;Trade Show&#x27;
+           ELSE &#x27;Unknown&#x27;
+         END AS source,
+         CASE
+           WHEN deal_value IS NULL OR trim(deal_value) IN (&#x27;&#x27;, &#x27;N/A&#x27;) THEN NULL
+           WHEN deal_value LIKE &#x27;%k&#x27; THEN CAST(replace(deal_value, &#x27;k&#x27;, &#x27;&#x27;) AS REAL) * 1000
+           ELSE CAST(replace(replace(deal_value, &#x27;₹&#x27;, &#x27;&#x27;), &#x27;,&#x27;, &#x27;&#x27;) AS REAL)
+         END AS deal_value
+  FROM raw_leads
+),
+ranked AS (
+  SELECT *,
+         ROW_NUMBER() OVER (PARTITION BY COALESCE(email, &#x27;no-email-&#x27; || lead_id)
+                            ORDER BY created_date DESC, lead_id DESC) AS rn
+  FROM std
+),
+clean AS (
+  SELECT source, deal_value,
+         CASE WHEN email LIKE &#x27;%_@_%._%&#x27; THEN 1 ELSE 0 END AS has_valid_email,
+         CASE WHEN length(phone) = 10
+               AND phone NOT GLOB &#x27;*[^0-9]*&#x27;
+               AND substr(phone, 1, 1) IN (&#x27;6&#x27;, &#x27;7&#x27;, &#x27;8&#x27;, &#x27;9&#x27;) THEN 1 ELSE 0 END AS has_valid_phone
+  FROM ranked
+  WHERE rn = 1
+)
+SELECT source,
+       COUNT(*) AS leads,
+       SUM(CASE WHEN has_valid_email = 1 OR has_valid_phone = 1 THEN 1 ELSE 0 END) AS contactable,
+       COUNT(deal_value) AS with_deal_value,
+       ROUND(SUM(deal_value), 2) AS pipeline_value,
+       ROUND(AVG(deal_value), 2) AS avg_deal_value
+FROM clean
+GROUP BY source
+ORDER BY pipeline_value DESC;</template></section>
+<p>Two checks a careful analyst runs before signing off. Both reuse the cleaning logic; run them and read the counts.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Survivorship and possible unmatched duplicates</span></figcaption><div class="ed "><label class="sr-only" for="ed12">SQL editor: Survivorship and possible unmatched duplicates</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> std <span class="k">AS</span> (
+  <span class="k">SELECT</span> lead_id,
+         <span class="f">lower</span>(<span class="f">trim</span>(full_name)) <span class="k">AS</span> name_key,
+         <span class="f">lower</span>(<span class="f">trim</span>(email)) <span class="k">AS</span> email,
+         <span class="k">CASE</span>
+           <span class="k">WHEN</span> deal_value <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> <span class="f">trim</span>(deal_value) <span class="k">IN</span> (<span class="s">&#x27;&#x27;</span>, <span class="s">&#x27;N/A&#x27;</span>) <span class="k">THEN</span> <span class="k">NULL</span>
+           <span class="k">WHEN</span> deal_value <span class="k">LIKE</span> <span class="s">&#x27;%k&#x27;</span> <span class="k">THEN</span> <span class="f">CAST</span>(<span class="f">replace</span>(deal_value, <span class="s">&#x27;k&#x27;</span>, <span class="s">&#x27;&#x27;</span>) <span class="k">AS</span> <span class="k">REAL</span>) * <span class="m">1000</span>
+           <span class="k">ELSE</span> <span class="f">CAST</span>(<span class="f">replace</span>(<span class="f">replace</span>(deal_value, <span class="s">&#x27;₹&#x27;</span>, <span class="s">&#x27;&#x27;</span>), <span class="s">&#x27;,&#x27;</span>, <span class="s">&#x27;&#x27;</span>) <span class="k">AS</span> <span class="k">REAL</span>)
+         <span class="k">END</span> <span class="k">AS</span> deal_value,
+         <span class="k">CASE</span>
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27;</span> <span class="k">THEN</span> created_at
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27;</span> <span class="k">THEN</span> <span class="f">replace</span>(created_at, <span class="s">&#x27;/&#x27;</span>, <span class="s">&#x27;-&#x27;</span>)
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;</span>
+             <span class="k">THEN</span> <span class="f">substr</span>(created_at, <span class="m">7</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">2</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>)
+           <span class="k">ELSE</span> <span class="f">substr</span>(created_at, <span class="m">8</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span>
+                || <span class="f">printf</span>(<span class="s">&#x27;%02d&#x27;</span>, (<span class="f">instr</span>(<span class="s">&#x27;JanFebMarAprMayJunJulAugSepOctNovDec&#x27;</span>, <span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">3</span>)) + <span class="m">2</span>) / <span class="m">3</span>)
+                || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>)
+         <span class="k">END</span> <span class="k">AS</span> created_date
+  <span class="k">FROM</span> raw_leads
+),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> *,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> <span class="f">COALESCE</span>(email, <span class="s">&#x27;no-email-&#x27;</span> || lead_id)
+                            <span class="k">ORDER</span> <span class="k">BY</span> created_date <span class="k">DESC</span>, lead_id <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> std
+)
+<span class="k">SELECT</span>
+  (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> ranked <span class="k">AS</span> k
+   <span class="k">WHERE</span> k.rn = <span class="m">1</span> <span class="k">AND</span> k.deal_value <span class="k">IS</span> <span class="k">NULL</span>
+     <span class="k">AND</span> <span class="k">EXISTS</span> (<span class="k">SELECT</span> <span class="m">1</span> <span class="k">FROM</span> ranked <span class="k">AS</span> o
+                 <span class="k">WHERE</span> o.email = k.email <span class="k">AND</span> o.rn &gt; <span class="m">1</span> <span class="k">AND</span> o.deal_value <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>)) <span class="k">AS</span> kept_rows_losing_a_deal_value,
+  (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> ranked <span class="k">AS</span> k
+   <span class="k">WHERE</span> k.rn = <span class="m">1</span> <span class="k">AND</span> k.email <span class="k">IS</span> <span class="k">NULL</span>
+     <span class="k">AND</span> <span class="k">EXISTS</span> (<span class="k">SELECT</span> <span class="m">1</span> <span class="k">FROM</span> ranked <span class="k">AS</span> o
+                 <span class="k">WHERE</span> o.name_key = k.name_key <span class="k">AND</span> o.email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>)) <span class="k">AS</span> emailless_leads_matching_a_named_lead;
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH std AS (
+  SELECT lead_id,
+         lower(trim(full_name)) AS name_key,
+         lower(trim(email)) AS email,
+         CASE
+           WHEN deal_value IS NULL OR trim(deal_value) IN (&#x27;&#x27;, &#x27;N/A&#x27;) THEN NULL
+           WHEN deal_value LIKE &#x27;%k&#x27; THEN CAST(replace(deal_value, &#x27;k&#x27;, &#x27;&#x27;) AS REAL) * 1000
+           ELSE CAST(replace(replace(deal_value, &#x27;₹&#x27;, &#x27;&#x27;), &#x27;,&#x27;, &#x27;&#x27;) AS REAL)
+         END AS deal_value,
+         CASE
+           WHEN created_at GLOB &#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27; THEN created_at
+           WHEN created_at GLOB &#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27; THEN replace(created_at, &#x27;/&#x27;, &#x27;-&#x27;)
+           WHEN created_at GLOB &#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;
+             THEN substr(created_at, 7, 4) || &#x27;-&#x27; || substr(created_at, 4, 2) || &#x27;-&#x27; || substr(created_at, 1, 2)
+           ELSE substr(created_at, 8, 4) || &#x27;-&#x27;
+                || printf(&#x27;%02d&#x27;, (instr(&#x27;JanFebMarAprMayJunJulAugSepOctNovDec&#x27;, substr(created_at, 4, 3)) + 2) / 3)
+                || &#x27;-&#x27; || substr(created_at, 1, 2)
+         END AS created_date
+  FROM raw_leads
+),
+ranked AS (
+  SELECT *,
+         ROW_NUMBER() OVER (PARTITION BY COALESCE(email, &#x27;no-email-&#x27; || lead_id)
+                            ORDER BY created_date DESC, lead_id DESC) AS rn
+  FROM std
+)
+SELECT
+  (SELECT COUNT(*) FROM ranked AS k
+   WHERE k.rn = 1 AND k.deal_value IS NULL
+     AND EXISTS (SELECT 1 FROM ranked AS o
+                 WHERE o.email = k.email AND o.rn &gt; 1 AND o.deal_value IS NOT NULL)) AS kept_rows_losing_a_deal_value,
+  (SELECT COUNT(*) FROM ranked AS k
+   WHERE k.rn = 1 AND k.email IS NULL
+     AND EXISTS (SELECT 1 FROM ranked AS o
+                 WHERE o.name_key = k.name_key AND o.email IS NOT NULL)) AS emailless_leads_matching_a_named_lead;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The first count shows leads where "keep the latest row" threw away a deal value that an older copy had. The second
+shows email-less leads whose name matches a lead that does have an email: possible duplicates that the email rule
+cannot catch. A name alone is weak evidence (two people can share a name), so these go to Sales Ops for manual review
+rather than being merged automatically.</p>
+<h2 id="findings-to-write-up">Findings to write up</h2>
+<p>These are the numbers the queries above return. The data-quality note should state each problem, its size, and the
+rule that fixed it.</p>
+<ol>
+<li><strong>The export overstates the lead count by 21%.</strong> 296 rows hold 244 unique leads: 40 emails appear on more than one
+   row (52 surplus rows, one email five times), and lower-casing the email merges 11 values that only looked different.</li>
+<li><strong>Almost every column needed fixing.</strong> 64 names and 19 cities had stray spaces, 47 emails had capital letters, 38
+   source labels had trailing spaces or lower case, cities came in 52 spellings for 16 real cities (Bengaluru alone
+   had five), phones came in five formats and dates in four (85 ISO, 62 <code>YYYY/MM/DD</code>, 63 <code>DD/MM/YYYY</code>, 86
+   <code>DD-Mon-YYYY</code>). After cleaning, all 296 dates parse, all 264 non-empty phones are valid 10-digit mobile numbers,
+   and every email matches the basic pattern.</li>
+<li><strong>Deal value is the weakest field.</strong> Only 142 of 296 raw rows (and 119 of 244 clean leads) have a usable deal
+   value; the rest are blank, <code>'N/A'</code> or NULL and are kept as NULL, not zero. Known clean deal values total
+   26,257,000 with an average of 220,647.06, ranging from 12,000 to 489,000.</li>
+<li><strong>Contactability is high.</strong> Of 244 clean leads, 216 have a valid email and 221 a valid phone; only 5 have neither
+   and cannot be contacted.</li>
+<li><strong>LinkedIn and Website drive the pipeline, Referral the deal size.</strong> LinkedIn has 72 leads and 8,420,000 of known
+   pipeline, Website 67 leads and 6,876,000. Referral has only 34 leads but the highest average deal (289,812.50
+   against 215,897.44 for LinkedIn). 48 leads (20%) have an Unknown source, which the new CRM should prevent by
+   making source a required picklist.</li>
+<li><strong>Two caveats for Sales Ops.</strong> Keeping the latest row dropped a deal value that an older duplicate carried for 7
+   leads; a better survivorship rule would take the latest non-NULL value per column. And 13 email-less leads share a
+   name with a lead that has an email: send them for manual review before the import.</li>
+</ol>
+<h2 id="portfolio-readme-template">Portfolio README template</h2>
+<figure class="code"><figcaption><span class="lang">Text</span><button type="button" class="btn-copy" aria-label="Copy Text code">Copy</button></figcaption><pre tabindex="0"><code># CRM lead data cleaning (SQL)
+
+## Business question
+Brightcart&#x27;s Sales Operations team needed a clean, deduplicated lead list before
+migrating to a new CRM, plus a data-quality note on how bad the old export was.
+
+## Data
+raw_leads: a 296-row CRM export (2025) where every column is text: stray spaces,
+mixed case, five phone formats, four date formats, deal values typed as
+&#x27;₹25,000&#x27;, &#x27;25k&#x27;, &#x27;N/A&#x27; or blank, inconsistent source labels and duplicate leads.
+
+## Approach
+- Profiled completeness and formatting problems before changing anything
+- Standardized names, emails, cities and sources with trim, lower/upper, substr and CASE
+- Normalized phones to 10 digits and flagged valid Indian mobile numbers
+- Parsed four date formats to ISO with GLOB pattern tests and substr
+- Parsed text amounts to numbers, keeping unknown values as NULL rather than zero
+- Deduplicated by normalized email with ROW_NUMBER, keeping the most recent record
+- Added validity flags and a by-source quality and pipeline summary
+
+## Key findings
+- 296 rows held only 244 unique leads (21% overstatement)
+- 52 raw city spellings collapsed into 16 cities
+- Only 119 of 244 leads have a known deal value; known pipeline is 26.26M
+- 5 leads have neither a valid email nor a valid phone
+- Referral leads have the highest average deal value (289,812.50)
+
+## Recommendations
+1. Make source and deal value required fields in the new CRM
+2. Use picklists for city and source instead of free text
+3. Manually review 13 possible duplicates that have no email
+
+## Files
+- cleaning.sql: profiling queries and the final clean_leads view
+- data_quality_note.md: the one-page note for Sales Ops</code></pre></figure></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../assets/js/app.js?v=1" defer></script><script src="../assets/js/sqlcheck.js?v=1" defer></script><script src="../assets/js/sqlrunner.js?v=1" defer></script><script src="../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

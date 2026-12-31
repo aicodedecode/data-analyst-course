@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transactions | SQL for Data Analysts</title>
+<meta name="description" content="Transactions: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Any time you change data by hand, such as fixing mislabeled orders or reloading a target table, you wrap the change in a transaction so you can check it and undo it before anyone sees it.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/12-ddl-dml/04-transactions.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Transactions | SQL for Data Analysts">
+<meta property="og:description" content="Transactions: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Any time you change data by hand, such as fixing mislabeled orders or reloading a target table, you wrap the change in a transaction so you can check it and undo it before anyone sees it.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/12-ddl-dml/04-transactions.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/12-ddl-dml/index.html">12 Creating and changing data</a></li><li aria-current="page">Transactions</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 12</span><span class="ln-title">Creating and changing data</span></summary><ol><li><a href="../../course/12-ddl-dml/01-create-table.html" data-lesson="12-ddl-dml/01-create-table"><span class="ls-n">1</span><span class="ls-t">CREATE TABLE and data types</span></a></li><li><a href="../../course/12-ddl-dml/02-constraints.html" data-lesson="12-ddl-dml/02-constraints"><span class="ls-n">2</span><span class="ls-t">Constraints</span></a></li><li><a href="../../course/12-ddl-dml/03-insert-update-delete.html" data-lesson="12-ddl-dml/03-insert-update-delete"><span class="ls-n">3</span><span class="ls-t">INSERT, UPDATE, DELETE and UPSERT</span></a></li><li><a href="../../course/12-ddl-dml/04-transactions.html" aria-current="page" data-lesson="12-ddl-dml/04-transactions"><span class="ls-n">4</span><span class="ls-t">Transactions</span></a></li><li><a href="../../course/12-ddl-dml/05-views.html" data-lesson="12-ddl-dml/05-views"><span class="ls-n">5</span><span class="ls-t">Views</span></a></li><li><a href="../../course/12-ddl-dml/06-indexes.html" data-lesson="12-ddl-dml/06-indexes"><span class="ls-n">6</span><span class="ls-t">Indexes</span></a></li><li><a href="../../course/12-ddl-dml/quiz.html" class="ls-quiz" data-quiz="12-ddl-dml"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="12-ddl-dml/04-transactions"><header class="lesson-head"><p class="kicker">Module 12 · Lesson 4 of 6 · 30 min</p><h1>Transactions</h1><p class="job"><span class="job-label">On the job</span> Any time you change data by hand, such as fixing mislabeled orders or reloading a target table, you wrap the change in a transaction so you can check it and undo it before anyone sees it.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Group several changes into one all-or-nothing unit with BEGIN, COMMIT and ROLLBACK</li><li>Explain the four ACID properties in plain words</li><li>Undo part of a transaction with SAVEPOINT and ROLLBACK TO</li><li>Describe what isolation levels control and why long reports can block or be blocked</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Finance asks you to move ₹20,00,000 of annual budget from Marketing to Data &amp; Analytics. That is two updates:
+subtract from one department and add to the other. If the first update runs and the second fails, ₹20,00,000
+disappears from the company's budget. A <strong>transaction</strong> groups statements so they either all take effect or
+none do.</p>
+<h2 id="begin-commit-and-rollback">BEGIN, COMMIT and ROLLBACK</h2>
+<p><code>BEGIN</code> starts a transaction. Every change after it is provisional until you end the transaction:</p>
+<ul>
+<li><code>COMMIT</code> makes all the changes permanent and visible to everyone.</li>
+<li><code>ROLLBACK</code> discards all of them, as if they never ran.</li>
+</ul>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Move budget between departments as one unit</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Move budget between departments as one unit</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">BEGIN</span>;
+
+<span class="k">UPDATE</span> departments
+<span class="k">SET</span> annual_budget = annual_budget - <span class="m">2000000</span>
+<span class="k">WHERE</span> department_name = <span class="s">&#x27;Marketing&#x27;</span>;
+
+<span class="k">UPDATE</span> departments
+<span class="k">SET</span> annual_budget = annual_budget + <span class="m">2000000</span>
+<span class="k">WHERE</span> department_name = <span class="s">&#x27;Data &amp; Analytics&#x27;</span>;
+
+<span class="k">COMMIT</span>;
+
+<span class="k">SELECT</span> department_name, annual_budget
+<span class="k">FROM</span> departments
+<span class="k">WHERE</span> department_name <span class="k">IN</span> (<span class="s">&#x27;Marketing&#x27;</span>, <span class="s">&#x27;Data &amp; Analytics&#x27;</span>);
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="16">BEGIN;
+
+UPDATE departments
+SET annual_budget = annual_budget - 2000000
+WHERE department_name = &#x27;Marketing&#x27;;
+
+UPDATE departments
+SET annual_budget = annual_budget + 2000000
+WHERE department_name = &#x27;Data &amp; Analytics&#x27;;
+
+COMMIT;
+
+SELECT department_name, annual_budget
+FROM departments
+WHERE department_name IN (&#x27;Marketing&#x27;, &#x27;Data &amp; Analytics&#x27;);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Marketing now has 19,000,000 and Data &amp; Analytics 16,000,000; the total is unchanged. If the database had
+crashed between the two updates, neither change would have been saved.</p>
+<p>Outside an explicit transaction, most databases run in <strong>autocommit</strong> mode: every statement is its own
+transaction and is committed as soon as it finishes. That is why a lone <code>UPDATE</code> without <code>WHERE</code> cannot be undone.</p>
+<h2 id="rollback-is-your-safety-net">ROLLBACK is your safety net</h2>
+<p>The most useful habit for an analyst who changes data: open a transaction, make the change, look at the
+result, and only then decide.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Inside the transaction: the change is visible to you</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Inside the transaction: the change is visible to you</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">BEGIN</span>;
+
+<span class="k">DELETE</span> <span class="k">FROM</span> orders
+<span class="k">WHERE</span> status = <span class="s">&#x27;Cancelled&#x27;</span>;
+
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> orders_now
+<span class="k">FROM</span> orders;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">BEGIN;
+
+DELETE FROM orders
+WHERE status = &#x27;Cancelled&#x27;;
+
+SELECT COUNT(*) AS orders_now
+FROM orders;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Inside the transaction the 211 cancelled orders are gone and you see 2,746 rows. Suppose that was not what you
+meant. Roll back, and the table is exactly as before:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">After ROLLBACK: nothing happened</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: After ROLLBACK: nothing happened</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">BEGIN</span>;
+
+<span class="k">DELETE</span> <span class="k">FROM</span> orders
+<span class="k">WHERE</span> status = <span class="s">&#x27;Cancelled&#x27;</span>;
+
+<span class="k">ROLLBACK</span>;
+
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> orders_now
+<span class="k">FROM</span> orders;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">BEGIN;
+
+DELETE FROM orders
+WHERE status = &#x27;Cancelled&#x27;;
+
+ROLLBACK;
+
+SELECT COUNT(*) AS orders_now
+FROM orders;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>All 2,957 orders are back. Other users never saw the deletion, because uncommitted changes are visible only
+inside your own transaction (under the isolation levels databases use by default).</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Leaving a transaction open</span></p><p>A transaction you start and forget keeps its locks. Other people's queries and loads that need those rows (or,
+in SQLite, the whole database file) wait behind you, and your changes are lost if the session disconnects.
+End every <code>BEGIN</code> with <code>COMMIT</code> or <code>ROLLBACK</code>, and check your SQL client: some, such as DBeaver in manual-commit
+mode or Oracle tools, open a transaction for you without you typing <code>BEGIN</code>.</p></aside>
+<h2 id="acid-what-a-transaction-guarantees">ACID: what a transaction guarantees</h2>
+<p>Relational databases promise four properties for transactions, known as <strong>ACID</strong>:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Plain meaning</th>
+<th>Budget example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Atomicity</strong></td>
+<td>all or nothing</td>
+<td>both updates happen, or neither does</td>
+</tr>
+<tr>
+<td><strong>Consistency</strong></td>
+<td>constraints still hold afterwards</td>
+<td>a CHECK that budgets are positive cannot be broken by a commit</td>
+</tr>
+<tr>
+<td><strong>Isolation</strong></td>
+<td>concurrent transactions do not see each other's half-finished work</td>
+<td>a report running meanwhile sees the old or new budgets, not a mix</td>
+</tr>
+<tr>
+<td><strong>Durability</strong></td>
+<td>once committed, it survives a crash or power cut</td>
+<td>after COMMIT returns, the move is on disk</td>
+</tr>
+</tbody>
+</table></div>
+<p>Isolation is the property with settings, covered below.</p>
+<h2 id="savepoint-undo-part-of-a-transaction">SAVEPOINT: undo part of a transaction</h2>
+<p>A savepoint is a named point inside a transaction. <code>ROLLBACK TO name</code> undoes everything after it while keeping
+the work before it, and the transaction stays open. <code>RELEASE name</code> forgets the savepoint and keeps its changes.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Keep the load, undo a bad correction</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Keep the load, undo a bad correction</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> region_targets (
+  region      <span class="k">TEXT</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  target_inr  <span class="k">REAL</span> <span class="k">NOT</span> <span class="k">NULL</span>
+);
+
+<span class="k">BEGIN</span>;
+
+<span class="k">INSERT</span> <span class="k">INTO</span> region_targets <span class="k">VALUES</span>
+  (<span class="s">&#x27;North&#x27;</span>, <span class="m">2500000</span>), (<span class="s">&#x27;South&#x27;</span>, <span class="m">4000000</span>), (<span class="s">&#x27;West&#x27;</span>, <span class="m">4200000</span>), (<span class="s">&#x27;East&#x27;</span>, <span class="m">900000</span>);
+
+<span class="k">SAVEPOINT</span> before_fix;
+
+<span class="k">UPDATE</span> region_targets <span class="k">SET</span> target_inr = target_inr * <span class="m">1.10</span>;   <span class="c">-- oops: meant only East</span>
+
+<span class="k">ROLLBACK</span> <span class="k">TO</span> before_fix;
+
+<span class="k">UPDATE</span> region_targets <span class="k">SET</span> target_inr = target_inr * <span class="m">1.10</span>
+<span class="k">WHERE</span> region = <span class="s">&#x27;East&#x27;</span>;
+
+<span class="k">RELEASE</span> before_fix;
+<span class="k">COMMIT</span>;
+
+<span class="k">SELECT</span> region, target_inr <span class="k">FROM</span> region_targets <span class="k">ORDER</span> <span class="k">BY</span> region;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">CREATE TABLE region_targets (
+  region      TEXT PRIMARY KEY,
+  target_inr  REAL NOT NULL
+);
+
+BEGIN;
+
+INSERT INTO region_targets VALUES
+  (&#x27;North&#x27;, 2500000), (&#x27;South&#x27;, 4000000), (&#x27;West&#x27;, 4200000), (&#x27;East&#x27;, 900000);
+
+SAVEPOINT before_fix;
+
+UPDATE region_targets SET target_inr = target_inr * 1.10;   -- oops: meant only East
+
+ROLLBACK TO before_fix;
+
+UPDATE region_targets SET target_inr = target_inr * 1.10
+WHERE region = &#x27;East&#x27;;
+
+RELEASE before_fix;
+COMMIT;
+
+SELECT region, target_inr FROM region_targets ORDER BY region;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The insert survived, the accidental 10% on every region was undone, and only East went up to 990,000.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Transaction syntax across databases</span></p><p>SQLite and PostgreSQL accept <code>BEGIN</code> (or <code>BEGIN TRANSACTION</code>), <code>COMMIT</code> and <code>ROLLBACK</code>; MySQL uses
+<code>START TRANSACTION</code>. SQL Server uses <code>BEGIN TRANSACTION</code> / <code>COMMIT TRANSACTION</code> and names savepoints with
+<code>SAVE TRANSACTION name</code> and <code>ROLLBACK TRANSACTION name</code>. In PostgreSQL an error inside a transaction marks it
+as failed, and every later statement is refused until you <code>ROLLBACK</code>. For ordinary errors such as a
+constraint violation, SQLite and MySQL undo only the failed statement and keep the transaction open. SQL Server
+behaves that way for many errors by default; with <code>SET XACT_ABORT ON</code>, which production scripts usually set,
+it rolls back the whole transaction instead.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SET</span> XACT_ABORT <span class="k">ON</span>;
+<span class="k">BEGIN</span> TRY
+  <span class="k">BEGIN</span> <span class="k">TRANSACTION</span>;
+    <span class="k">UPDATE</span> dbo.departments <span class="k">SET</span> annual_budget = annual_budget - <span class="m">2000000</span> <span class="k">WHERE</span> department_name = <span class="s">&#x27;Marketing&#x27;</span>;
+    <span class="k">UPDATE</span> dbo.departments <span class="k">SET</span> annual_budget = annual_budget + <span class="m">2000000</span> <span class="k">WHERE</span> department_name = <span class="s">&#x27;Data &amp; Analytics&#x27;</span>;
+  <span class="k">COMMIT</span> <span class="k">TRANSACTION</span>;
+<span class="k">END</span> TRY
+<span class="k">BEGIN</span> CATCH
+  <span class="k">IF</span> @@TRANCOUNT &gt; <span class="m">0</span> <span class="k">ROLLBACK</span> <span class="k">TRANSACTION</span>;
+  THROW;   <span class="c">-- re-raise the error so the caller sees it</span>
+<span class="k">END</span> CATCH;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code>START <span class="k">TRANSACTION</span>;
+<span class="k">UPDATE</span> departments <span class="k">SET</span> annual_budget = annual_budget - <span class="m">2000000</span> <span class="k">WHERE</span> department_name = <span class="s">&#x27;Marketing&#x27;</span>;
+<span class="k">UPDATE</span> departments <span class="k">SET</span> annual_budget = annual_budget + <span class="m">2000000</span> <span class="k">WHERE</span> department_name = <span class="s">&#x27;Data &amp; Analytics&#x27;</span>;
+<span class="k">COMMIT</span>;</code></pre></figure>
+<p>Not every statement can be rolled back everywhere. MySQL commits automatically before and after DDL such as
+<code>CREATE TABLE</code> or <code>DROP TABLE</code>, so a <code>DROP TABLE</code> inside a MySQL transaction is permanent. PostgreSQL, SQL Server
+and SQLite can roll back most DDL along with the data changes.</p>
+<h2 id="isolation-levels">Isolation levels</h2>
+<p>When many people read and write at once, the database must decide what one transaction sees of another's
+changes. Stricter isolation prevents more surprises but makes transactions wait for, or retry after, each other
+more often. The SQL standard names the surprises:</p>
+<ul>
+<li><strong>Dirty read</strong>: you read a change another transaction has not committed (and may roll back).</li>
+<li><strong>Non-repeatable read</strong>: you read a row twice in one transaction and get different values, because someone
+  committed an update in between.</li>
+<li><strong>Phantom read</strong>: you run the same filter twice and new rows appear, because someone inserted matching rows.</li>
+</ul>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Isolation level</th>
+<th>Dirty reads</th>
+<th>Non-repeatable reads</th>
+<th>Phantoms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read uncommitted</td>
+<td>possible</td>
+<td>possible</td>
+<td>possible</td>
+</tr>
+<tr>
+<td>Read committed</td>
+<td>prevented</td>
+<td>possible</td>
+<td>possible</td>
+</tr>
+<tr>
+<td>Repeatable read</td>
+<td>prevented</td>
+<td>prevented</td>
+<td>possible in the standard</td>
+</tr>
+<tr>
+<td>Serializable</td>
+<td>prevented</td>
+<td>prevented</td>
+<td>prevented</td>
+</tr>
+</tbody>
+</table></div>
+<p>The table shows what the standard allows; real databases often give more protection. Defaults differ:
+<strong>read committed</strong> in PostgreSQL and SQL Server, <strong>repeatable read</strong> in MySQL (InnoDB), and effectively
+<strong>serializable</strong> in SQLite, which allows only one writer at a time.</p>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">BEGIN</span> ISOLATION LEVEL REPEATABLE READ;   <span class="c">-- one consistent snapshot for the whole report</span>
+<span class="k">SELECT</span> <span class="f">SUM</span>(amount) <span class="k">FROM</span> gl_transactions <span class="k">WHERE</span> txn_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>;
+<span class="k">SELECT</span> account_id, <span class="f">SUM</span>(amount) <span class="k">FROM</span> gl_transactions <span class="k">WHERE</span> txn_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">GROUP</span> <span class="k">BY</span> account_id;
+<span class="k">COMMIT</span>;</code></pre></figure>
+<p>Under read committed, the two queries above could see different data if a load commits between them, and the
+total would not match the breakdown. Repeatable read in PostgreSQL gives both queries the same snapshot.</p>
+<aside class="callout co-job"><p class="co-head"><span class="co-icon" aria-hidden="true">◆</span><span class="co-kind">On the job</span><span class="co-title">What isolation means for an analyst</span></p><p>You rarely change isolation levels, but you see their effects. A long report on a busy SQL Server database can
+wait on locks held by a load, or make the load wait. You may see the <code>WITH (NOLOCK)</code> hint suggested as a fix:
+it reads uncommitted data, so rows can be missed or counted twice. Ask the DBA about read committed snapshot
+isolation, or run heavy reports against a replica or warehouse instead.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="12-ddl-dml/04-transactions#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Transfer stock between stores</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Create <code>store_stock</code> with <code>store_id</code> INTEGER, <code>product_id</code> INTEGER, <code>units</code> INTEGER NOT NULL and the primary key
+<code>(store_id, product_id)</code>. Insert (1, 28, 40) and (2, 28, 5). In <strong>one transaction</strong>, move 15 units of product 28
+from store 1 to store 2, and commit. Return <code>store_id</code> and <code>units</code> for product 28, ordered by <code>store_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: Transfer stock between stores</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> store_stock (
+  store_id   <span class="k">INTEGER</span>,
+  product_id <span class="k">INTEGER</span>,
+  units      <span class="k">INTEGER</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  <span class="k">PRIMARY</span> <span class="k">KEY</span> (store_id, product_id)
+);
+<span class="k">INSERT</span> <span class="k">INTO</span> store_stock <span class="k">VALUES</span> (<span class="m">1</span>, <span class="m">28</span>, <span class="m">40</span>), (<span class="m">2</span>, <span class="m">28</span>, <span class="m">5</span>);
+
+<span class="k">BEGIN</span>;
+
+<span class="k">COMMIT</span>;
+
+<span class="k">SELECT</span> store_id, units <span class="k">FROM</span> store_stock <span class="k">WHERE</span> product_id = <span class="m">28</span> <span class="k">ORDER</span> <span class="k">BY</span> store_id;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14">CREATE TABLE store_stock (
+  store_id   INTEGER,
+  product_id INTEGER,
+  units      INTEGER NOT NULL,
+  PRIMARY KEY (store_id, product_id)
+);
+INSERT INTO store_stock VALUES (1, 28, 40), (2, 28, 5);
+
+BEGIN;
+
+COMMIT;
+
+SELECT store_id, units FROM store_stock WHERE product_id = 28 ORDER BY store_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>BEGIN;</code> then two UPDATEs, one subtracting 15 for store 1 and one adding 15 for store 2, then <code>COMMIT;</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">CREATE</span> <span class="k">TABLE</span> store_stock (
+  store_id   <span class="k">INTEGER</span>,
+  product_id <span class="k">INTEGER</span>,
+  units      <span class="k">INTEGER</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  <span class="k">PRIMARY</span> <span class="k">KEY</span> (store_id, product_id)
+);
+<span class="k">INSERT</span> <span class="k">INTO</span> store_stock <span class="k">VALUES</span> (<span class="m">1</span>, <span class="m">28</span>, <span class="m">40</span>), (<span class="m">2</span>, <span class="m">28</span>, <span class="m">5</span>);
+
+<span class="k">BEGIN</span>;
+<span class="k">UPDATE</span> store_stock <span class="k">SET</span> units = units - <span class="m">15</span> <span class="k">WHERE</span> store_id = <span class="m">1</span> <span class="k">AND</span> product_id = <span class="m">28</span>;
+<span class="k">UPDATE</span> store_stock <span class="k">SET</span> units = units + <span class="m">15</span> <span class="k">WHERE</span> store_id = <span class="m">2</span> <span class="k">AND</span> product_id = <span class="m">28</span>;
+<span class="k">COMMIT</span>;
+
+<span class="k">SELECT</span> store_id, units <span class="k">FROM</span> store_stock <span class="k">WHERE</span> product_id = <span class="m">28</span> <span class="k">ORDER</span> <span class="k">BY</span> store_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Store 1 ends with 25 and store 2 with 20; the total of 45 is unchanged. Inside a transaction, a failure between
+the two updates cannot leave 15 units missing.</p></details><template class="sol-src">CREATE TABLE store_stock (
+  store_id   INTEGER,
+  product_id INTEGER,
+  units      INTEGER NOT NULL,
+  PRIMARY KEY (store_id, product_id)
+);
+INSERT INTO store_stock VALUES (1, 28, 40), (2, 28, 5);
+
+BEGIN;
+UPDATE store_stock SET units = units - 15 WHERE store_id = 1 AND product_id = 28;
+UPDATE store_stock SET units = units + 15 WHERE store_id = 2 AND product_id = 28;
+COMMIT;
+
+SELECT store_id, units FROM store_stock WHERE product_id = 28 ORDER BY store_id;</template></section>
+<section class="ex" id="ex-2" data-ex="12-ddl-dml/04-transactions#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Undo an accidental delete</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>The starter deletes every Online order inside a transaction. Without removing the DELETE, finish the script so
+that no change is kept, then return <code>channel</code> and the number of orders as <code>orders</code>, one row per channel, ordered
+by <code>channel</code>.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: Undo an accidental delete</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">BEGIN</span>;
+
+<span class="k">DELETE</span> <span class="k">FROM</span> orders <span class="k">WHERE</span> channel = <span class="s">&#x27;Online&#x27;</span>;
+
+<span class="k">SELECT</span> channel, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> channel
+<span class="k">ORDER</span> <span class="k">BY</span> channel;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">BEGIN;
+
+DELETE FROM orders WHERE channel = &#x27;Online&#x27;;
+
+SELECT channel, COUNT(*) AS orders
+FROM orders
+GROUP BY channel
+ORDER BY channel;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Add <code>ROLLBACK;</code> after the DELETE and before the final SELECT.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">BEGIN</span>;
+
+<span class="k">DELETE</span> <span class="k">FROM</span> orders <span class="k">WHERE</span> channel = <span class="s">&#x27;Online&#x27;</span>;
+
+<span class="k">ROLLBACK</span>;
+
+<span class="k">SELECT</span> channel, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> channel
+<span class="k">ORDER</span> <span class="k">BY</span> channel;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>ROLLBACK discards everything since BEGIN, so all 1,599 Online orders are back. Run without ROLLBACK, the result
+shows only Marketplace and Store, because inside the open transaction the deleted rows are already gone for you.</p></details><template class="sol-src">BEGIN;
+
+DELETE FROM orders WHERE channel = &#x27;Online&#x27;;
+
+ROLLBACK;
+
+SELECT channel, COUNT(*) AS orders
+FROM orders
+GROUP BY channel
+ORDER BY channel;</template></section>
+<section class="ex" id="ex-3" data-ex="12-ddl-dml/04-transactions#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Roll back to a savepoint</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Create <code>price_list</code> from <code>products</code> with the columns <code>product_id</code>, <code>category</code> and <code>unit_price</code> (use CREATE TABLE
+AS). In one transaction: set a savepoint named <code>before_books</code>, multiply <strong>every</strong> price by 0.9 by mistake, roll
+back to the savepoint, then multiply only the <strong>Books</strong> prices by 0.9, release the savepoint and commit. Return
+<code>product_id</code> and <code>unit_price</code> rounded to 2 decimals for the Books products, ordered by <code>product_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Roll back to a savepoint</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>SAVEPOINT before_books;</code> ... <code>ROLLBACK TO before_books;</code> undoes the mistaken update but keeps the transaction open.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">CREATE</span> <span class="k">TABLE</span> price_list <span class="k">AS</span>
+<span class="k">SELECT</span> product_id, category, unit_price
+<span class="k">FROM</span> products;
+
+<span class="k">BEGIN</span>;
+<span class="k">SAVEPOINT</span> before_books;
+<span class="k">UPDATE</span> price_list <span class="k">SET</span> unit_price = unit_price * <span class="m">0.9</span>;
+<span class="k">ROLLBACK</span> <span class="k">TO</span> before_books;
+<span class="k">UPDATE</span> price_list <span class="k">SET</span> unit_price = unit_price * <span class="m">0.9</span> <span class="k">WHERE</span> category = <span class="s">&#x27;Books&#x27;</span>;
+<span class="k">RELEASE</span> before_books;
+<span class="k">COMMIT</span>;
+
+<span class="k">SELECT</span> product_id, <span class="f">ROUND</span>(unit_price, <span class="m">2</span>) <span class="k">AS</span> unit_price
+<span class="k">FROM</span> price_list
+<span class="k">WHERE</span> category = <span class="s">&#x27;Books&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> product_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Books prices are discounted once, not twice: the first update was undone by ROLLBACK TO. If you had used plain
+ROLLBACK there, the whole transaction would have ended and the release would fail.</p></details><template class="sol-src">CREATE TABLE price_list AS
+SELECT product_id, category, unit_price
+FROM products;
+
+BEGIN;
+SAVEPOINT before_books;
+UPDATE price_list SET unit_price = unit_price * 0.9;
+ROLLBACK TO before_books;
+UPDATE price_list SET unit_price = unit_price * 0.9 WHERE category = &#x27;Books&#x27;;
+RELEASE before_books;
+COMMIT;
+
+SELECT product_id, ROUND(unit_price, 2) AS unit_price
+FROM price_list
+WHERE category = &#x27;Books&#x27;
+ORDER BY product_id;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="12-ddl-dml/04-transactions#c1" data-a="1"><div class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span><p>You run <code>BEGIN;</code>, then <code>UPDATE orders SET status = 'Delivered' WHERE order_id = 10;</code>, then <code>ROLLBACK;</code>. What is
+order 10's status?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>Delivered</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>Whatever it was before the BEGIN</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>NULL</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>It depends on whether the UPDATE matched a row</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">ROLLBACK discards every change made since BEGIN, so the row is exactly as it was.</p></div></div>
+<div class="chk" data-chk="12-ddl-dml/04-transactions#c2" data-a="2"><div class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><p>Which ACID property guarantees that a report running during the budget transfer never sees Marketing reduced
+but Data &amp; Analytics not yet increased?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>Atomicity</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>Durability</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>Isolation</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>Consistency</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Isolation controls what concurrent transactions see of each other. Atomicity is about the transfer itself being all-or-nothing; isolation is about others not seeing it half-done.</p></div></div>
+<div class="chk" data-chk="12-ddl-dml/04-transactions#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>A colleague adds <code>WITH (NOLOCK)</code> to every SQL Server report query "to make it faster". What is the risk?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>None; NOLOCK only skips logging</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>The query can read uncommitted changes and miss or double-count rows</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>The query locks the whole table</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>The query is rolled back automatically</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">NOLOCK means read uncommitted: dirty reads, and rows moving during the scan can be missed or read twice. It trades correctness for less blocking.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>BEGIN</code> ... <code>COMMIT</code> makes several changes permanent together; <code>ROLLBACK</code> discards them all.</li>
+<li>Wrap manual changes in a transaction, check the result, then decide; never leave one open.</li>
+<li>ACID: atomic, consistent, isolated, durable.</li>
+<li>Savepoints undo part of a transaction; isolation levels decide what concurrent work you can see.</li>
+</ul><div class="lesson-done" data-lesson="12-ddl-dml/04-transactions" data-review="A transaction makes several statements succeed or fail together; BEGIN starts it, COMMIT makes the changes permanent and ROLLBACK discards them."><p class="ld-review"><strong>Key idea:</strong> A transaction makes several statements succeed or fail together; BEGIN starts it, COMMIT makes the changes permanent and ROLLBACK discards them.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/12-ddl-dml/03-insert-update-delete.html"><span>Previous</span>INSERT, UPDATE, DELETE and UPSERT</a><a class="pg-next" href="../../course/12-ddl-dml/05-views.html"><span>Next</span>Views</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

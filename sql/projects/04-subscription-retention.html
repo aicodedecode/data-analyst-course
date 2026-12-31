@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription retention and MRR review | SQL for Data Analysts</title>
+<meta name="description" content="Brightcart Plus, the paid membership that gives free delivery, has run for two years. The CFO wants to know whether it is a healthy recurring business before approving next year&#x27;s marketing budget for it. You will measure active subscribers and monthly recurring revenue (MRR) at each month end, comp">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/projects/04-subscription-retention.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Subscription retention and MRR review | SQL for Data Analysts">
+<meta property="og:description" content="Brightcart Plus, the paid membership that gives free delivery, has run for two years. The CFO wants to know whether it is a healthy recurring business before approving next year&#x27;s marketing budget for it. You will measure active subscribers and monthly recurring revenue (MRR) at each month end, comp">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/projects/04-subscription-retention.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../index.html">Learning path</a></li><li><a href="../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../powerbi/index.html">Power BI</a></li><li><a href="../../glossary.html">Glossary</a></li><li><a href="../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../index.html">SQL track</a><ul><li><a href="../course/index.html">Course</a></li><li><a href="../projects/index.html" aria-current="page">Case studies</a></li><li><a href="../interview/index.html">Interview prep</a></li><li><a href="../reference/index.html">Reference</a></li><li><a href="../playground.html">Playground</a></li><li><a href="../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../projects/index.html">Case studies</a></li><li aria-current="page">Subscription retention and MRR review</li></ol></nav>
+<div class="wrap narrow"><article class="prose page-project" data-page="projects/04-subscription-retention"><header class="page-head"><h1>Subscription retention and MRR review</h1><p class="lede">Brightcart Plus, the paid membership that gives free delivery, has run for two years. The CFO wants to know whether it is a healthy recurring business before approving next year's marketing budget for it. You will measure active subscribers and monthly recurring revenue (MRR) at each month end, compute monthly churn, follow start-quarter cohorts at months 1, 3 and 6, size the group of members who come back, break MRR down by plan, and test the claim that members order more. The deliverable is a one-page retention memo with ten supporting queries.</p><dl class="facts"><div><dt>Level</dt><dd>Advanced</dd></div><div><dt>Tables</dt><dd>subscriptions, customers, orders</dd></div><div><dt>Skills</dt><dd>date logic, CTEs, recursive CTEs, conditional aggregation, window functions, cohort analysis</dd></div></dl><p class="db-note">Queries here run in your browser on the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><h2 id="the-brief">The brief</h2>
+<p><strong>Stakeholder:</strong> Liam Pillai, Chief Financial Officer, with the product manager who runs Brightcart Plus.</p>
+<p><strong>The question:</strong> "Brightcart Plus has been live since January 2024. I need to know four things before I sign off
+next year's budget for it. How much recurring revenue do we have now, and is it growing? How many members do we
+lose each month? How long do new members stay? And is it true that members order more than everyone else, which is
+the reason we sell the membership at all?"</p>
+<p><strong>Deadline:</strong> a one-page memo for the budget meeting on Friday.</p>
+<p><strong>Definitions agreed with Finance</strong> (write these at the top of your memo, because every number depends on them):</p>
+<ul>
+<li>A subscription is <strong>active on a date D</strong> when <code>start_date &lt;= D</code> and (<code>end_date IS NULL</code> or <code>end_date &gt; D</code>).
+  <code>end_date</code> is the first day without membership, so a subscription that ends on 1 March is not active on 1 March.
+  At the end of the data (31 December 2025) this is the same as <code>end_date IS NULL</code>.</li>
+<li><strong>Active subscribers at month end</strong> = subscriptions active on the last day of the month. Each customer has at
+  most one subscription at a time in this data, so subscriptions and subscribers are the same count.</li>
+<li><strong>MRR at month end</strong> = the sum of <code>monthly_fee</code> over subscriptions active on the last day of the month.</li>
+<li><strong>Monthly churn rate</strong> = subscriptions active at the start of the month (that is, active on the last day of the
+  previous month) whose <code>end_date</code> falls in the month, divided by the subscriptions active at the start of the
+  month, * 100. A subscription that starts and ends within the same month is not in the starting count, so it is
+  not counted as churn either.</li>
+<li><strong>Churn for a year</strong> pools the months: churned subscriptions summed over the twelve months / starting
+  subscriptions summed over the twelve months (subscriber-months) * 100. It is a monthly rate, averaged with each
+  month weighted by its size.</li>
+<li><strong>Retained at month N</strong>: a subscription is still active on the date N months after its <code>start_date</code>, that is
+  <code>end_date IS NULL OR end_date &gt; date(start_date, '+N months')</code>. A <strong>cohort</strong> is all subscriptions that started
+  in the same calendar quarter.</li>
+<li>A <strong>resubscriber</strong> is a customer who started a new subscription after an earlier one of theirs had ended. The
+  <strong>gap</strong> is the days from the earlier <code>end_date</code> to the new <code>start_date</code>.</li>
+<li>A <strong>subscriber</strong>, for the ordering comparison, is a customer with at least one subscription at any time.
+  Orders exclude cancelled orders (<code>status &lt;&gt; 'Cancelled'</code>).</li>
+</ul>
+<h2 id="the-data">The data</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Grain</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../data/subscriptions.csv">subscriptions.csv</a></td>
+<td>one row per subscription</td>
+<td>plan, monthly fee, start and end dates</td>
+</tr>
+<tr>
+<td><a href="../data/customers.csv">customers.csv</a></td>
+<td>one row per customer</td>
+<td>every customer, including those with no subscription</td>
+</tr>
+<tr>
+<td><a href="../data/orders.csv">orders.csv</a></td>
+<td>one row per order</td>
+<td>order counts per customer</td>
+</tr>
+</tbody>
+</table></div>
+<p>The whole database is also available as one SQLite file: <a href="../assets/db/course.sqlite">course.sqlite</a>.</p>
+<p>There are three plans: Basic (199 per month), Plus (399) and Family (699). <code>status</code> is <code>'Active'</code> when <code>end_date</code>
+is NULL and <code>'Cancelled'</code> otherwise; task 1 checks that this holds before you rely on either column. Dates are
+plain <code>YYYY-MM-DD</code> text with no time part, so text comparisons such as <code>end_date &gt; '2025-12-31'</code> work.</p>
+<p>Most tasks need one row per month. SQLite has no <code>generate_series</code> by default, so you build the months with a
+recursive CTE and pair every month with every subscription. Read this block once; you will reuse the pattern.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Month list with each month&#x27;s first and last day</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Month list with each month&#x27;s first and last day</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">FROM</span> months <span class="k">WHERE</span> month_start &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+)
+<span class="k">SELECT</span> month_start,
+       <span class="f">date</span>(month_start, <span class="s">&#x27;-1 day&#x27;</span>) <span class="k">AS</span> previous_month_end,
+       <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>, <span class="s">&#x27;-1 day&#x27;</span>) <span class="k">AS</span> month_end
+<span class="k">FROM</span> months;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">WITH RECURSIVE months(month_start) AS (
+  SELECT &#x27;2025-01-01&#x27;
+  UNION ALL
+  SELECT date(month_start, &#x27;+1 month&#x27;) FROM months WHERE month_start &lt; &#x27;2025-12-01&#x27;
+)
+SELECT month_start,
+       date(month_start, &#x27;-1 day&#x27;) AS previous_month_end,
+       date(month_start, &#x27;+1 month&#x27;, &#x27;-1 day&#x27;) AS month_end
+FROM months;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The result has one row per month of 2025. <code>date(month_start, '+1 month', '-1 day')</code> is the reliable way to get a
+month's last day in SQLite, because it handles 28, 30 and 31-day months for you.</p>
+<h2 id="tasks">Tasks</h2>
+<section class="ex" id="ex-1" data-ex="projects/04-subscription-retention#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol>
+<li>Check the data before you measure</li>
+</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row with <code>subscriptions</code> (all rows), <code>customers</code> (distinct customers with a subscription), <code>active</code>
+(rows with <code>end_date IS NULL</code>), <code>status_mismatches</code> (rows where <code>status = 'Active'</code> does not agree with
+<code>end_date IS NULL</code>), <code>first_start</code> (earliest <code>start_date</code>), <code>last_start</code> (latest <code>start_date</code>) and <code>last_end</code>
+(latest <code>end_date</code>).</p></div><div class="ed "><label class="sr-only" for="ed2">Your answer for: 1. Check the data before you measure</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> subscriptions
+<span class="k">FROM</span> subscriptions;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT COUNT(*) AS subscriptions
+FROM subscriptions;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Everything is one aggregate query over <code>subscriptions</code>. A mismatch is a row that is <code>'Active'</code> with an end date, or
+not <code>'Active'</code> without one: <code>SUM(CASE WHEN (status = 'Active' AND end_date IS NOT NULL) OR (status &lt;&gt; 'Active'
+AND end_date IS NULL) THEN 1 ELSE 0 END)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> subscriptions,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id) <span class="k">AS</span> customers,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> active,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> (status = <span class="s">&#x27;Active&#x27;</span> <span class="k">AND</span> end_date <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>)
+                  <span class="k">OR</span> (status &lt;&gt; <span class="s">&#x27;Active&#x27;</span> <span class="k">AND</span> end_date <span class="k">IS</span> <span class="k">NULL</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> status_mismatches,
+       <span class="f">MIN</span>(start_date) <span class="k">AS</span> first_start,
+       <span class="f">MAX</span>(start_date) <span class="k">AS</span> last_start,
+       <span class="f">MAX</span>(end_date) <span class="k">AS</span> last_end
+<span class="k">FROM</span> subscriptions;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>302 subscriptions belong to 264 customers, so some customers have had more than one. Status and end date agree on
+every row, and 99 are active. Note <code>last_start</code>: no subscription starts after 30 November 2025, so December 2025
+has no new members. Ask the product team whether December sign-ups are missing from the extract before you report
+December as a decline; this caveat goes in the memo.</p></details><template class="sol-src">SELECT COUNT(*) AS subscriptions,
+       COUNT(DISTINCT customer_id) AS customers,
+       SUM(CASE WHEN end_date IS NULL THEN 1 ELSE 0 END) AS active,
+       SUM(CASE WHEN (status = &#x27;Active&#x27; AND end_date IS NOT NULL)
+                  OR (status &lt;&gt; &#x27;Active&#x27; AND end_date IS NULL) THEN 1 ELSE 0 END) AS status_mismatches,
+       MIN(start_date) AS first_start,
+       MAX(start_date) AS last_start,
+       MAX(end_date) AS last_end
+FROM subscriptions;</template></section>
+<section class="ex" id="ex-2" data-ex="projects/04-subscription-retention#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="2">
+<li>Active subscribers and MRR at each month end</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each month from December 2024 to December 2025, return <code>month</code> (<code>'YYYY-MM'</code>), <code>active_subscribers</code>
+(subscriptions active on the last day of the month, as defined in the brief) and <code>mrr</code> (sum of <code>monthly_fee</code> of
+those subscriptions). Sort by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed3">Your answer for: 2. Active subscribers and MRR at each month end</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2024-12-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">FROM</span> months <span class="k">WHERE</span> month_start &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+)
+<span class="k">SELECT</span> month_start <span class="k">FROM</span> months;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">WITH RECURSIVE months(month_start) AS (
+  SELECT &#x27;2024-12-01&#x27;
+  UNION ALL
+  SELECT date(month_start, &#x27;+1 month&#x27;) FROM months WHERE month_start &lt; &#x27;2025-12-01&#x27;
+)
+SELECT month_start FROM months;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Build the month list with a recursive CTE starting at <code>'2024-12-01'</code>, compute <code>month_end</code> as
+<code>date(month_start, '+1 month', '-1 day')</code>, then <code>CROSS JOIN subscriptions</code> and use conditional aggregation:
+<code>start_date &lt;= month_end AND (end_date IS NULL OR end_date &gt; month_end)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2024-12-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">FROM</span> months <span class="k">WHERE</span> month_start &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+),
+bounds <span class="k">AS</span> (
+  <span class="k">SELECT</span> month_start, <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>, <span class="s">&#x27;-1 day&#x27;</span>) <span class="k">AS</span> month_end
+  <span class="k">FROM</span> months
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, b.month_start) <span class="k">AS</span> month,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> s.start_date &lt;= b.month_end
+                 <span class="k">AND</span> (s.end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> s.end_date &gt; b.month_end) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> active_subscribers,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> s.start_date &lt;= b.month_end
+                 <span class="k">AND</span> (s.end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> s.end_date &gt; b.month_end) <span class="k">THEN</span> s.monthly_fee <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> mrr
+<span class="k">FROM</span> bounds <span class="k">AS</span> b
+<span class="k">CROSS</span> <span class="k">JOIN</span> subscriptions <span class="k">AS</span> s
+<span class="k">GROUP</span> <span class="k">BY</span> b.month_start
+<span class="k">ORDER</span> <span class="k">BY</span> b.month_start;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The CROSS JOIN pairs 13 months with 302 subscriptions, and the CASE decides which pairs count. MRR rose from
+23,826 (74 members) at the end of 2024 to a peak of 34,496 in August 2025, then fell back to 30,801 (99 members)
+in December, partly because December has no new starts (task 1). Always use the same "active on a date" rule for
+MRR and for churn, or the two numbers will not reconcile.</p></details><template class="sol-src">WITH RECURSIVE months(month_start) AS (
+  SELECT &#x27;2024-12-01&#x27;
+  UNION ALL
+  SELECT date(month_start, &#x27;+1 month&#x27;) FROM months WHERE month_start &lt; &#x27;2025-12-01&#x27;
+),
+bounds AS (
+  SELECT month_start, date(month_start, &#x27;+1 month&#x27;, &#x27;-1 day&#x27;) AS month_end
+  FROM months
+)
+SELECT strftime(&#x27;%Y-%m&#x27;, b.month_start) AS month,
+       SUM(CASE WHEN s.start_date &lt;= b.month_end
+                 AND (s.end_date IS NULL OR s.end_date &gt; b.month_end) THEN 1 ELSE 0 END) AS active_subscribers,
+       SUM(CASE WHEN s.start_date &lt;= b.month_end
+                 AND (s.end_date IS NULL OR s.end_date &gt; b.month_end) THEN s.monthly_fee ELSE 0 END) AS mrr
+FROM bounds AS b
+CROSS JOIN subscriptions AS s
+GROUP BY b.month_start
+ORDER BY b.month_start;</template></section>
+<section class="ex" id="ex-3" data-ex="projects/04-subscription-retention#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="3">
+<li>Monthly churn in 2025</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each month of 2025, return <code>month</code> (<code>'YYYY-MM'</code>), <code>start_active</code> (subscriptions active on the last day of the
+previous month), <code>churned</code> (those of them whose <code>end_date</code> falls in the month) and <code>churn_pct</code> (churned /
+start_active * 100, rounded to 2 decimals). Sort by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: 3. Monthly churn in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join each month to the subscriptions active at its start: <code>s.start_date &lt; month_start AND (s.end_date IS NULL OR
+s.end_date &gt;= month_start)</code>. Then count the rows whose <code>end_date</code> is on or after <code>month_start</code> and before
+<code>date(month_start, '+1 month')</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">FROM</span> months <span class="k">WHERE</span> month_start &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+),
+at_start <span class="k">AS</span> (
+  <span class="k">SELECT</span> m.month_start,
+         <span class="k">CASE</span> <span class="k">WHEN</span> s.end_date &gt;= m.month_start
+               <span class="k">AND</span> s.end_date &lt; <span class="f">date</span>(m.month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> churned
+  <span class="k">FROM</span> months <span class="k">AS</span> m
+  <span class="k">JOIN</span> subscriptions <span class="k">AS</span> s
+    <span class="k">ON</span> s.start_date &lt; m.month_start
+   <span class="k">AND</span> (s.end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> s.end_date &gt;= m.month_start)
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, month_start) <span class="k">AS</span> month,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> start_active,
+       <span class="f">SUM</span>(churned) <span class="k">AS</span> churned,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(churned) / <span class="f">COUNT</span>(*), <span class="m">2</span>) <span class="k">AS</span> churn_pct
+<span class="k">FROM</span> at_start
+<span class="k">GROUP</span> <span class="k">BY</span> month_start
+<span class="k">ORDER</span> <span class="k">BY</span> month_start;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>"Active on the last day of the previous month" (<code>start_date &lt;= previous_month_end AND end_date &gt; previous_month_end</code>)
+is the same as <code>start_date &lt; month_start AND end_date &gt;= month_start</code>, which is shorter to write. Churn ran from
+4.05% in January to 13.86% in October. Monthly figures on about 100 members move a lot from one month to the next,
+so report the pooled rate from task 4 as the headline.</p></details><template class="sol-src">WITH RECURSIVE months(month_start) AS (
+  SELECT &#x27;2025-01-01&#x27;
+  UNION ALL
+  SELECT date(month_start, &#x27;+1 month&#x27;) FROM months WHERE month_start &lt; &#x27;2025-12-01&#x27;
+),
+at_start AS (
+  SELECT m.month_start,
+         CASE WHEN s.end_date &gt;= m.month_start
+               AND s.end_date &lt; date(m.month_start, &#x27;+1 month&#x27;) THEN 1 ELSE 0 END AS churned
+  FROM months AS m
+  JOIN subscriptions AS s
+    ON s.start_date &lt; m.month_start
+   AND (s.end_date IS NULL OR s.end_date &gt;= m.month_start)
+)
+SELECT strftime(&#x27;%Y-%m&#x27;, month_start) AS month,
+       COUNT(*) AS start_active,
+       SUM(churned) AS churned,
+       ROUND(100.0 * SUM(churned) / COUNT(*), 2) AS churn_pct
+FROM at_start
+GROUP BY month_start
+ORDER BY month_start;</template></section>
+<section class="ex" id="ex-4" data-ex="projects/04-subscription-retention#e4" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="4">
+<li>Pooled monthly churn, 2024 against 2025</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For 2024 and 2025, return <code>year</code> (text), <code>subscriber_months</code> (the sum over the year's twelve months of
+subscriptions active at the start of each month), <code>churned</code> (the sum of churned subscriptions, as in task 3) and
+<code>monthly_churn_pct</code> (churned / subscriber_months * 100, rounded to 2 decimals). Sort by <code>year</code>.</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: 4. Pooled monthly churn, 2024 against 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Reuse task 3 with the month list starting at <code>'2024-01-01'</code>, and group by <code>strftime('%Y', month_start)</code> instead of
+by month. Summing the rows of the join gives subscriber-months directly.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2024-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">FROM</span> months <span class="k">WHERE</span> month_start &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+),
+at_start <span class="k">AS</span> (
+  <span class="k">SELECT</span> m.month_start,
+         <span class="k">CASE</span> <span class="k">WHEN</span> s.end_date &gt;= m.month_start
+               <span class="k">AND</span> s.end_date &lt; <span class="f">date</span>(m.month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> churned
+  <span class="k">FROM</span> months <span class="k">AS</span> m
+  <span class="k">JOIN</span> subscriptions <span class="k">AS</span> s
+    <span class="k">ON</span> s.start_date &lt; m.month_start
+   <span class="k">AND</span> (s.end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> s.end_date &gt;= m.month_start)
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, month_start) <span class="k">AS</span> year,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> subscriber_months,
+       <span class="f">SUM</span>(churned) <span class="k">AS</span> churned,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(churned) / <span class="f">COUNT</span>(*), <span class="m">2</span>) <span class="k">AS</span> monthly_churn_pct
+<span class="k">FROM</span> at_start
+<span class="k">GROUP</span> <span class="k">BY</span> year
+<span class="k">ORDER</span> <span class="k">BY</span> year;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Churn improved from 13.41% a month in 2024 to 10.30% in 2025 (119 of 1,155 subscriber-months). The pooled rate is
+not the simple average of twelve monthly percentages: big months weigh more, which is what Finance wants. Dividing
+all 123 subscriptions that ended in 2025 by 1,155 would give 10.65%, but 4 of those started and ended inside the
+same month and were never in the starting count, so including them mixes two populations.</p></details><template class="sol-src">WITH RECURSIVE months(month_start) AS (
+  SELECT &#x27;2024-01-01&#x27;
+  UNION ALL
+  SELECT date(month_start, &#x27;+1 month&#x27;) FROM months WHERE month_start &lt; &#x27;2025-12-01&#x27;
+),
+at_start AS (
+  SELECT m.month_start,
+         CASE WHEN s.end_date &gt;= m.month_start
+               AND s.end_date &lt; date(m.month_start, &#x27;+1 month&#x27;) THEN 1 ELSE 0 END AS churned
+  FROM months AS m
+  JOIN subscriptions AS s
+    ON s.start_date &lt; m.month_start
+   AND (s.end_date IS NULL OR s.end_date &gt;= m.month_start)
+)
+SELECT strftime(&#x27;%Y&#x27;, month_start) AS year,
+       COUNT(*) AS subscriber_months,
+       SUM(churned) AS churned,
+       ROUND(100.0 * SUM(churned) / COUNT(*), 2) AS monthly_churn_pct
+FROM at_start
+GROUP BY year
+ORDER BY year;</template></section>
+<section class="ex" id="ex-5" data-ex="projects/04-subscription-retention#e5" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="5">
+<li>Retention by start-quarter cohort</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Group subscriptions by the calendar quarter of <code>start_date</code>. Return one row per cohort with <code>cohort</code> (text such as
+<code>'2024-Q1'</code>), <code>subscriptions</code>, and <code>retained_m1_pct</code>, <code>retained_m3_pct</code> and <code>retained_m6_pct</code> (the percentage of
+the cohort still active 1, 3 and 6 months after their own <code>start_date</code>, as defined in the brief, each rounded to
+1 decimal). A cohort is fully observed at month N only when its latest <code>start_date</code> plus N months is on or before
+<code>'2025-12-31'</code>; return NULL for that column otherwise. Sort by <code>cohort</code>.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: 5. Retention by start-quarter cohort</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>The quarter number is <code>(CAST(strftime('%m', start_date) AS INTEGER) + 2) / 3</code> (integer division). For each
+column, <code>AVG(CASE WHEN end_date IS NULL OR end_date &gt; date(start_date, '+1 month') THEN 1.0 ELSE 0 END)</code> gives the
+retained share; wrap it in <code>CASE WHEN date(MAX(start_date), '+1 month') &lt;= '2025-12-31' THEN ... END</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> c <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, start_date) || <span class="s">&#x27;-Q&#x27;</span> ||
+         ((<span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%m&#x27;</span>, start_date) <span class="k">AS</span> <span class="k">INTEGER</span>) + <span class="m">2</span>) / <span class="m">3</span>) <span class="k">AS</span> cohort,
+         start_date, end_date
+  <span class="k">FROM</span> subscriptions
+)
+<span class="k">SELECT</span> cohort,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> subscriptions,
+       <span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">date</span>(<span class="f">MAX</span>(start_date), <span class="s">&#x27;+1 month&#x27;</span>) &lt;= <span class="s">&#x27;2025-12-31&#x27;</span> <span class="k">THEN</span>
+         <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">AVG</span>(<span class="k">CASE</span> <span class="k">WHEN</span> end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> end_date &gt; <span class="f">date</span>(start_date, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">THEN</span> <span class="m">1.0</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>), <span class="m">1</span>)
+       <span class="k">END</span> <span class="k">AS</span> retained_m1_pct,
+       <span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">date</span>(<span class="f">MAX</span>(start_date), <span class="s">&#x27;+3 months&#x27;</span>) &lt;= <span class="s">&#x27;2025-12-31&#x27;</span> <span class="k">THEN</span>
+         <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">AVG</span>(<span class="k">CASE</span> <span class="k">WHEN</span> end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> end_date &gt; <span class="f">date</span>(start_date, <span class="s">&#x27;+3 months&#x27;</span>) <span class="k">THEN</span> <span class="m">1.0</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>), <span class="m">1</span>)
+       <span class="k">END</span> <span class="k">AS</span> retained_m3_pct,
+       <span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">date</span>(<span class="f">MAX</span>(start_date), <span class="s">&#x27;+6 months&#x27;</span>) &lt;= <span class="s">&#x27;2025-12-31&#x27;</span> <span class="k">THEN</span>
+         <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">AVG</span>(<span class="k">CASE</span> <span class="k">WHEN</span> end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> end_date &gt; <span class="f">date</span>(start_date, <span class="s">&#x27;+6 months&#x27;</span>) <span class="k">THEN</span> <span class="m">1.0</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>), <span class="m">1</span>)
+       <span class="k">END</span> <span class="k">AS</span> retained_m6_pct
+<span class="k">FROM</span> c
+<span class="k">GROUP</span> <span class="k">BY</span> cohort
+<span class="k">ORDER</span> <span class="k">BY</span> cohort;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Measuring from each subscription's own start date makes cohorts comparable, and the NULLs stop you from reporting
+a young cohort's month-6 figure before six months have passed for all its members. About 82% to 94% are still
+active after one month, 58% to 74% after three and 40% to 56% after six. The 2025 cohorts are not better than
+the 2024 ones at month 6 (40.0% and 41.5% against 44.2% to 55.9%), so the lower 2025 churn in task 4 comes from a
+larger base of long-standing members, not from new members staying longer. One SQLite detail: <code>date('2024-01-31',
+'+1 month')</code> overflows to <code>'2024-03-02'</code>; other engines clamp to the month's last day, which can shift a member
+by a day or two.</p></details><template class="sol-src">WITH c AS (
+  SELECT strftime(&#x27;%Y&#x27;, start_date) || &#x27;-Q&#x27; ||
+         ((CAST(strftime(&#x27;%m&#x27;, start_date) AS INTEGER) + 2) / 3) AS cohort,
+         start_date, end_date
+  FROM subscriptions
+)
+SELECT cohort,
+       COUNT(*) AS subscriptions,
+       CASE WHEN date(MAX(start_date), &#x27;+1 month&#x27;) &lt;= &#x27;2025-12-31&#x27; THEN
+         ROUND(100.0 * AVG(CASE WHEN end_date IS NULL OR end_date &gt; date(start_date, &#x27;+1 month&#x27;) THEN 1.0 ELSE 0 END), 1)
+       END AS retained_m1_pct,
+       CASE WHEN date(MAX(start_date), &#x27;+3 months&#x27;) &lt;= &#x27;2025-12-31&#x27; THEN
+         ROUND(100.0 * AVG(CASE WHEN end_date IS NULL OR end_date &gt; date(start_date, &#x27;+3 months&#x27;) THEN 1.0 ELSE 0 END), 1)
+       END AS retained_m3_pct,
+       CASE WHEN date(MAX(start_date), &#x27;+6 months&#x27;) &lt;= &#x27;2025-12-31&#x27; THEN
+         ROUND(100.0 * AVG(CASE WHEN end_date IS NULL OR end_date &gt; date(start_date, &#x27;+6 months&#x27;) THEN 1.0 ELSE 0 END), 1)
+       END AS retained_m6_pct
+FROM c
+GROUP BY cohort
+ORDER BY cohort;</template></section>
+<section class="ex" id="ex-6" data-ex="projects/04-subscription-retention#e6" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="6">
+<li>Members who come back</li>
+</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row describing resubscriptions (subscriptions that start after the same customer's previous
+subscription ended), with <code>resubscribers</code> (number of such subscriptions), <code>same_plan</code> (how many are on the same
+plan as the previous subscription), <code>avg_gap_days</code> (average days from the previous <code>end_date</code> to the new
+<code>start_date</code>, rounded to 1 decimal), <code>min_gap_days</code>, <code>max_gap_days</code> and <code>still_active</code> (how many of them have
+<code>end_date IS NULL</code>).</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: 6. Members who come back</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use <code>LAG(plan)</code> and <code>LAG(end_date)</code> over <code>PARTITION BY customer_id ORDER BY start_date, subscription_id</code>. A row is
+a resubscription when the previous end date is not NULL. Days between two dates: <code>julianday(a) - julianday(b)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> s <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, <span class="k">plan</span>, start_date, end_date,
+         <span class="f">LAG</span>(<span class="k">plan</span>) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> start_date, subscription_id) <span class="k">AS</span> previous_plan,
+         <span class="f">LAG</span>(end_date) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> start_date, subscription_id) <span class="k">AS</span> previous_end
+  <span class="k">FROM</span> subscriptions
+)
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> resubscribers,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> <span class="k">plan</span> = previous_plan <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> same_plan,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(<span class="f">julianday</span>(start_date) - <span class="f">julianday</span>(previous_end)), <span class="m">1</span>) <span class="k">AS</span> avg_gap_days,
+       <span class="f">MIN</span>(<span class="f">julianday</span>(start_date) - <span class="f">julianday</span>(previous_end)) <span class="k">AS</span> min_gap_days,
+       <span class="f">MAX</span>(<span class="f">julianday</span>(start_date) - <span class="f">julianday</span>(previous_end)) <span class="k">AS</span> max_gap_days,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> still_active
+<span class="k">FROM</span> s
+<span class="k">WHERE</span> previous_end <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>38 customers came back, all on the plan they had before, after 65.3 days on average (20 to 120). All 38 are still
+active, so returning members make up 38 of the 99 current subscribers. A win-back offer in the first two to four
+months after cancellation targets the window in which people actually return.</p></details><template class="sol-src">WITH s AS (
+  SELECT customer_id, plan, start_date, end_date,
+         LAG(plan) OVER (PARTITION BY customer_id ORDER BY start_date, subscription_id) AS previous_plan,
+         LAG(end_date) OVER (PARTITION BY customer_id ORDER BY start_date, subscription_id) AS previous_end
+  FROM subscriptions
+)
+SELECT COUNT(*) AS resubscribers,
+       SUM(CASE WHEN plan = previous_plan THEN 1 ELSE 0 END) AS same_plan,
+       ROUND(AVG(julianday(start_date) - julianday(previous_end)), 1) AS avg_gap_days,
+       MIN(julianday(start_date) - julianday(previous_end)) AS min_gap_days,
+       MAX(julianday(start_date) - julianday(previous_end)) AS max_gap_days,
+       SUM(CASE WHEN end_date IS NULL THEN 1 ELSE 0 END) AS still_active
+FROM s
+WHERE previous_end IS NOT NULL;</template></section>
+<section class="ex" id="ex-7" data-ex="projects/04-subscription-retention#e7" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="7">
+<li>Plan mix of current MRR</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For subscriptions active at the end of the data (<code>end_date IS NULL</code>), return one row per <code>plan</code> with <code>plan</code>,
+<code>active_subscribers</code>, <code>mrr</code> (sum of <code>monthly_fee</code>) and <code>mrr_share_pct</code> (the plan's MRR as a percentage of total
+active MRR, rounded to 1 decimal). Sort by <code>mrr</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: 7. Plan mix of current MRR</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">plan</span>, <span class="f">COUNT</span>(*) <span class="k">AS</span> active_subscribers
+<span class="k">FROM</span> subscriptions
+<span class="k">WHERE</span> end_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="k">plan</span>;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT plan, COUNT(*) AS active_subscribers
+FROM subscriptions
+WHERE end_date IS NULL
+GROUP BY plan;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Group active rows by plan. <code>SUM(SUM(monthly_fee)) OVER ()</code> puts the grand total on every row.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="k">plan</span>,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> active_subscribers,
+       <span class="f">SUM</span>(monthly_fee) <span class="k">AS</span> mrr,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(monthly_fee) / <span class="f">SUM</span>(<span class="f">SUM</span>(monthly_fee)) <span class="k">OVER</span> (), <span class="m">1</span>) <span class="k">AS</span> mrr_share_pct
+<span class="k">FROM</span> subscriptions
+<span class="k">WHERE</span> end_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="k">plan</span>
+<span class="k">ORDER</span> <span class="k">BY</span> mrr <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Basic has 60 of the 99 members but only 38.8% of MRR; Plus brings 36.3% with 28 members, and Family 25.0% with
+11. Moving members up a plan is worth more than adding Basic members: one Basic-to-Plus upgrade adds 200 a month.</p></details><template class="sol-src">SELECT plan,
+       COUNT(*) AS active_subscribers,
+       SUM(monthly_fee) AS mrr,
+       ROUND(100.0 * SUM(monthly_fee) / SUM(SUM(monthly_fee)) OVER (), 1) AS mrr_share_pct
+FROM subscriptions
+WHERE end_date IS NULL
+GROUP BY plan
+ORDER BY mrr DESC;</template></section>
+<section class="ex" id="ex-8" data-ex="projects/04-subscription-retention#e8" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="8">
+<li>Churn by plan in 2025</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For 2025, return one row per <code>plan</code> with <code>plan</code>, <code>subscriber_months</code> (subscriptions of that plan active at the
+start of each month, summed over the twelve months), <code>churned</code> (as in task 3) and <code>monthly_churn_pct</code> (churned /
+subscriber_months * 100, rounded to 2 decimals). Sort by <code>plan</code>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: 8. Churn by plan in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Take task 4, keep only the 2025 months, carry <code>s.plan</code> through the CTE, and group by plan.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">FROM</span> months <span class="k">WHERE</span> month_start &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+),
+at_start <span class="k">AS</span> (
+  <span class="k">SELECT</span> s.<span class="k">plan</span>,
+         <span class="k">CASE</span> <span class="k">WHEN</span> s.end_date &gt;= m.month_start
+               <span class="k">AND</span> s.end_date &lt; <span class="f">date</span>(m.month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> churned
+  <span class="k">FROM</span> months <span class="k">AS</span> m
+  <span class="k">JOIN</span> subscriptions <span class="k">AS</span> s
+    <span class="k">ON</span> s.start_date &lt; m.month_start
+   <span class="k">AND</span> (s.end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> s.end_date &gt;= m.month_start)
+)
+<span class="k">SELECT</span> <span class="k">plan</span>,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> subscriber_months,
+       <span class="f">SUM</span>(churned) <span class="k">AS</span> churned,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(churned) / <span class="f">COUNT</span>(*), <span class="m">2</span>) <span class="k">AS</span> monthly_churn_pct
+<span class="k">FROM</span> at_start
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="k">plan</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="k">plan</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The plans churn at similar rates: Basic 10.60%, Plus 9.97%, Family 9.63%. Family rests on only 13 cancellations,
+so the differences are too small to call. Price does not seem to drive cancellations, which supports upselling.</p></details><template class="sol-src">WITH RECURSIVE months(month_start) AS (
+  SELECT &#x27;2025-01-01&#x27;
+  UNION ALL
+  SELECT date(month_start, &#x27;+1 month&#x27;) FROM months WHERE month_start &lt; &#x27;2025-12-01&#x27;
+),
+at_start AS (
+  SELECT s.plan,
+         CASE WHEN s.end_date &gt;= m.month_start
+               AND s.end_date &lt; date(m.month_start, &#x27;+1 month&#x27;) THEN 1 ELSE 0 END AS churned
+  FROM months AS m
+  JOIN subscriptions AS s
+    ON s.start_date &lt; m.month_start
+   AND (s.end_date IS NULL OR s.end_date &gt;= m.month_start)
+)
+SELECT plan,
+       COUNT(*) AS subscriber_months,
+       SUM(churned) AS churned,
+       ROUND(100.0 * SUM(churned) / COUNT(*), 2) AS monthly_churn_pct
+FROM at_start
+GROUP BY plan
+ORDER BY plan;</template></section>
+<section class="ex" id="ex-9" data-ex="projects/04-subscription-retention#e9" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="9">
+<li>Find accounts that would distort an average</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Averages are sensitive to extreme values, so look before you compare. Return the 5 customers with the most
+non-cancelled orders, with <code>customer_id</code>, <code>segment</code> (from <code>customers</code>), <code>orders</code> (non-cancelled orders) and
+<code>is_subscriber</code> (1 if the customer has ever had a subscription, otherwise 0). Sort by <code>orders</code> descending, then
+<code>customer_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: 9. Find accounts that would distort an average</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Count non-cancelled orders per customer, join <code>customers</code> for the segment, and use <code>EXISTS (SELECT 1 FROM
+subscriptions AS s WHERE s.customer_id = c.customer_id)</code> for the flag. <code>CASE WHEN EXISTS (...) THEN 1 ELSE 0 END</code>
+returns 1 or 0 in every engine.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> c.customer_id,
+       c.segment,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders,
+       <span class="k">CASE</span> <span class="k">WHEN</span> <span class="k">EXISTS</span> (<span class="k">SELECT</span> <span class="m">1</span> <span class="k">FROM</span> subscriptions <span class="k">AS</span> s <span class="k">WHERE</span> s.customer_id = c.customer_id)
+            <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> is_subscriber
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> customers <span class="k">AS</span> c <span class="k">ON</span> c.customer_id = o.customer_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> c.customer_id, c.segment
+<span class="k">ORDER</span> <span class="k">BY</span> orders <span class="k">DESC</span>, c.customer_id
+<span class="k">LIMIT</span> <span class="m">5</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Customer 126, a Consumer account that is not a subscriber, has 240 non-cancelled orders, more than twice the next
+account (101) and over 40 times the company average of about 5 per ordering customer. That pattern looks like a
+reseller or a shared account. Do not delete it silently: report results with and without it and ask the sales team
+what it is.</p></details><template class="sol-src">SELECT c.customer_id,
+       c.segment,
+       COUNT(*) AS orders,
+       CASE WHEN EXISTS (SELECT 1 FROM subscriptions AS s WHERE s.customer_id = c.customer_id)
+            THEN 1 ELSE 0 END AS is_subscriber
+FROM orders AS o
+JOIN customers AS c ON c.customer_id = o.customer_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY c.customer_id, c.segment
+ORDER BY orders DESC, c.customer_id
+LIMIT 5;</template></section>
+<section class="ex" id="ex-10" data-ex="projects/04-subscription-retention#e10" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="10">
+<li>Do subscribers order more?</li>
+</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per group, <code>'Subscriber'</code> or <code>'Non-subscriber'</code> (as defined in the brief), with <code>customer_group</code>,
+<code>customers</code> (all customers in the group, including those with no orders), <code>orders</code> (non-cancelled orders),
+<code>orders_per_customer</code> (orders / customers, rounded to 2 decimals) and <code>orders_per_customer_excl_126</code> (the same
+ratio with customer 126 removed from both the orders and the customers, rounded to 2 decimals). Sort by
+<code>customer_group</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: 10. Do subscribers order more?</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Start from <code>customers</code> and LEFT JOIN a CTE of non-cancelled order counts per customer, so customers with no orders
+count with <code>COALESCE(n, 0)</code>. Label the group with <code>CASE WHEN EXISTS (...)</code>. For the last column, use
+<code>SUM(CASE WHEN customer_id &lt;&gt; 126 THEN orders END)</code> over <code>SUM(CASE WHEN customer_id &lt;&gt; 126 THEN 1 END)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> order_counts <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, <span class="f">COUNT</span>(*) <span class="k">AS</span> n
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+),
+per_customer <span class="k">AS</span> (
+  <span class="k">SELECT</span> c.customer_id,
+         <span class="k">CASE</span> <span class="k">WHEN</span> <span class="k">EXISTS</span> (<span class="k">SELECT</span> <span class="m">1</span> <span class="k">FROM</span> subscriptions <span class="k">AS</span> s <span class="k">WHERE</span> s.customer_id = c.customer_id)
+              <span class="k">THEN</span> <span class="s">&#x27;Subscriber&#x27;</span> <span class="k">ELSE</span> <span class="s">&#x27;Non-subscriber&#x27;</span> <span class="k">END</span> <span class="k">AS</span> customer_group,
+         <span class="f">COALESCE</span>(oc.n, <span class="m">0</span>) <span class="k">AS</span> orders
+  <span class="k">FROM</span> customers <span class="k">AS</span> c
+  <span class="k">LEFT</span> <span class="k">JOIN</span> order_counts <span class="k">AS</span> oc <span class="k">ON</span> oc.customer_id = c.customer_id
+)
+<span class="k">SELECT</span> customer_group,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> customers,
+       <span class="f">SUM</span>(orders) <span class="k">AS</span> orders,
+       <span class="f">ROUND</span>(<span class="m">1.0</span> * <span class="f">SUM</span>(orders) / <span class="f">COUNT</span>(*), <span class="m">2</span>) <span class="k">AS</span> orders_per_customer,
+       <span class="f">ROUND</span>(<span class="m">1.0</span> * <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> customer_id &lt;&gt; <span class="m">126</span> <span class="k">THEN</span> orders <span class="k">END</span>)
+                 / <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> customer_id &lt;&gt; <span class="m">126</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> orders_per_customer_excl_126
+<span class="k">FROM</span> per_customer
+<span class="k">GROUP</span> <span class="k">BY</span> customer_group
+<span class="k">ORDER</span> <span class="k">BY</span> customer_group;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Subscribers place 3.79 orders per customer against 5.19 for everyone else; without customer 126 the other group
+drops to 4.49, still higher. The data does not support "members order more". It does not prove the membership
+lowers ordering either: this compares different people over 2023 to 2025, while the membership only started in
+2024. A fair test compares the same customers' order rate before and after they join, which is the next analysis
+to propose.</p></details><template class="sol-src">WITH order_counts AS (
+  SELECT customer_id, COUNT(*) AS n
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY customer_id
+),
+per_customer AS (
+  SELECT c.customer_id,
+         CASE WHEN EXISTS (SELECT 1 FROM subscriptions AS s WHERE s.customer_id = c.customer_id)
+              THEN &#x27;Subscriber&#x27; ELSE &#x27;Non-subscriber&#x27; END AS customer_group,
+         COALESCE(oc.n, 0) AS orders
+  FROM customers AS c
+  LEFT JOIN order_counts AS oc ON oc.customer_id = c.customer_id
+)
+SELECT customer_group,
+       COUNT(*) AS customers,
+       SUM(orders) AS orders,
+       ROUND(1.0 * SUM(orders) / COUNT(*), 2) AS orders_per_customer,
+       ROUND(1.0 * SUM(CASE WHEN customer_id &lt;&gt; 126 THEN orders END)
+                 / SUM(CASE WHEN customer_id &lt;&gt; 126 THEN 1 END), 2) AS orders_per_customer_excl_126
+FROM per_customer
+GROUP BY customer_group
+ORDER BY customer_group;</template></section>
+<h2 id="findings-to-write-up">Findings to write up</h2>
+<ol>
+<li><strong>MRR is 30,801 from 99 members, up 29% in a year.</strong> At the end of 2024 Brightcart Plus had 74 members and MRR
+   of 23,826; it peaked at 34,496 (104 members) in August 2025 and ended December 2025 at 30,801. No subscription
+   starts after 30 November 2025, so confirm December sign-ups are not missing from the data before calling the
+   last quarter a decline.</li>
+<li><strong>Churn is improving but high.</strong> Pooled monthly churn fell from 13.41% in 2024 to 10.30% in 2025 (119 of 1,155
+   subscriber-months). At about 10% a month, the average member stays roughly ten months, and the base has to
+   replace about one member in ten every month just to stand still. Single months ranged from 4.05% (January) to
+   13.86% (October) in 2025.</li>
+<li><strong>The first months decide.</strong> Across start-quarter cohorts, 81.8% to 94.1% of members are still active after one
+   month, 57.6% to 73.5% after three and 40.0% to 55.9% after six. The 2025 cohorts retain no better at month 6
+   (40.0% and 41.5%) than the 2024 cohorts (44.2% to 55.9%).</li>
+<li><strong>Members come back.</strong> 38 customers resubscribed, all to the same plan, after 65.3 days on average (20 to 120).
+   All 38 are active, 38 of the 99 current members. A win-back offer two to four months after cancellation
+   matches when people return.</li>
+<li><strong>Plan mix.</strong> Basic has 60 members and 38.8% of MRR, Plus 28 members and 36.3%, Family 11 members and 25.0%.
+   Churn in 2025 is similar across plans (Basic 10.60%, Plus 9.97%, Family 9.63%), so upgrades add revenue without
+   an obvious retention cost.</li>
+<li><strong>Members do not order more.</strong> Subscribers placed 3.79 non-cancelled orders per customer against 5.19 for
+   non-subscribers, or 4.49 after removing one Consumer account with 240 orders. This is a comparison between
+   different customers, not a causal test.</li>
+<li><strong>Recommendations.</strong> Keep funding the membership but tie the budget to retention: an onboarding push in the
+   first three months, a win-back offer at 60 days after cancellation, and a Basic-to-Plus upgrade campaign.
+   Before claiming the membership increases ordering, run a before-and-after comparison on the same customers.</li>
+</ol>
+<h2 id="portfolio-readme-template">Portfolio README template</h2>
+<figure class="code"><figcaption><span class="lang">Text</span><button type="button" class="btn-copy" aria-label="Copy Text code">Copy</button></figcaption><pre tabindex="0"><code># Subscription retention and MRR review (SQL)
+
+## Business question
+Brightcart&#x27;s CFO needed to know whether the Brightcart Plus membership is a healthy
+recurring business: current MRR and its trend, monthly churn, how long new members stay,
+whether members come back, and whether members order more than other customers.
+
+## Data
+Brightcart tables (SQLite): subscriptions (302 rows, 264 customers, Jan 2024 to Dec 2025),
+customers (600), orders (2,957).
+
+## Definitions
+- Active on date D: start_date &lt;= D and (end_date is NULL or end_date &gt; D)
+- MRR: sum of monthly_fee of subscriptions active at month end
+- Monthly churn: subscriptions active at the start of the month that end during it,
+  divided by subscriptions active at the start of the month; pooled over a year
+- Retention at month N: still active N months after the subscription&#x27;s own start date
+
+## Approach
+- Month list with a recursive CTE, cross joined to subscriptions for month-end counts and MRR
+- Monthly and pooled annual churn; churn by plan
+- Start-quarter cohorts at months 1, 3 and 6, with NULL where a cohort is not fully observed
+- Resubscription gaps with LAG; plan mix with a window total
+- Outlier check, then orders per customer for subscribers vs non-subscribers
+
+## Key findings
+- MRR 30,801 from 99 members at Dec 2025, up from 23,826 (74) a year earlier
+- Monthly churn fell from 13.41% (2024) to 10.30% (2025)
+- Month-6 retention 40-56% by cohort; 2025 cohorts no better than 2024
+- 38 members came back after 65 days on average, all to the same plan
+- Subscribers order less (3.79 vs 5.19, or 4.49 without one outlier account)
+
+## Recommendations
+1. Onboarding for the first three months of membership
+2. Win-back offer about 60 days after cancellation
+3. Basic-to-Plus upgrade campaign
+4. Before-and-after test of ordering for customers who join
+
+## Files
+- queries.sql: one section per task
+- memo.md: the one-page CFO memo</code></pre></figure></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../assets/js/app.js?v=1" defer></script><script src="../assets/js/sqlcheck.js?v=1" defer></script><script src="../assets/js/sqlrunner.js?v=1" defer></script><script src="../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

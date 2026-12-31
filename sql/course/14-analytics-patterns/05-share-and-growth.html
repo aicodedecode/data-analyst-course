@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market share, YoY and contribution | SQL for Data Analysts</title>
+<meta name="description" content="Market share, YoY and contribution: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Every business review asks the same three questions about a breakdown (how big is each part, how fast is it growing, and how much of the total growth came from it), and you w">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/14-analytics-patterns/05-share-and-growth.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Market share, YoY and contribution | SQL for Data Analysts">
+<meta property="og:description" content="Market share, YoY and contribution: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Every business review asks the same three questions about a breakdown (how big is each part, how fast is it growing, and how much of the total growth came from it), and you w">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/14-analytics-patterns/05-share-and-growth.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/14-analytics-patterns/index.html">14 Analytics patterns</a></li><li aria-current="page">Market share, YoY and contribution</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 14</span><span class="ln-title">Analytics patterns</span></summary><ol><li><a href="../../course/14-analytics-patterns/01-top-n-per-group.html" data-lesson="14-analytics-patterns/01-top-n-per-group"><span class="ls-n">1</span><span class="ls-t">Top N per group</span></a></li><li><a href="../../course/14-analytics-patterns/02-gaps-and-islands.html" data-lesson="14-analytics-patterns/02-gaps-and-islands"><span class="ls-n">2</span><span class="ls-t">Gaps and islands</span></a></li><li><a href="../../course/14-analytics-patterns/03-pivot-unpivot.html" data-lesson="14-analytics-patterns/03-pivot-unpivot"><span class="ls-n">3</span><span class="ls-t">Pivoting and unpivoting</span></a></li><li><a href="../../course/14-analytics-patterns/04-latest-record-dedup.html" data-lesson="14-analytics-patterns/04-latest-record-dedup"><span class="ls-n">4</span><span class="ls-t">Latest record per key</span></a></li><li><a href="../../course/14-analytics-patterns/05-share-and-growth.html" aria-current="page" data-lesson="14-analytics-patterns/05-share-and-growth"><span class="ls-n">5</span><span class="ls-t">Market share, YoY and contribution</span></a></li><li><a href="../../course/14-analytics-patterns/06-pareto-and-rfm.html" data-lesson="14-analytics-patterns/06-pareto-and-rfm"><span class="ls-n">6</span><span class="ls-t">Pareto (ABC) and RFM segmentation</span></a></li><li><a href="../../course/14-analytics-patterns/07-medians-and-percentiles.html" data-lesson="14-analytics-patterns/07-medians-and-percentiles"><span class="ls-n">7</span><span class="ls-t">Medians and percentiles without built-ins</span></a></li><li><a href="../../course/14-analytics-patterns/quiz.html" class="ls-quiz" data-quiz="14-analytics-patterns"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="14-analytics-patterns/05-share-and-growth"><header class="lesson-head"><p class="kicker">Module 14 · Lesson 5 of 7 · 35 min</p><h1>Market share, YoY and contribution</h1><p class="job"><span class="job-label">On the job</span> Every business review asks the same three questions about a breakdown (how big is each part, how fast is it growing, and how much of the total growth came from it), and you will answer them for categories, regions, channels and products.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Compute each group's share of a total, and of a subtotal, with SUM() OVER ()</li><li>Calculate year-over-year growth per group and the change in share in percentage points</li><li>Calculate each group's contribution to total growth and check that contributions add up</li><li>Avoid the filter-before-share and percent-versus-points mistakes</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The annual review deck needs one slide per question: "Which categories make up our revenue? Which grew fastest? Where
+did the growth come from?" They sound similar but are three different calculations, and mixing them up is how a slide
+ends up claiming that a category grew while it was actually losing ground. This lesson builds all three on 2024 and
+2025 revenue by category.</p>
+<h2 id="share-of-total-with-sum-over">Share of total with SUM() OVER ()</h2>
+<p>A share divides each group's value by the total of all groups. Grouping gives you the per-group values; a window over
+the grouped rows gives you the total on every row, without a second query.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Each category&#x27;s share of 2025 revenue</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Each category&#x27;s share of 2025 revenue</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> p.category,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount))
+             / <span class="f">SUM</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount))) <span class="k">OVER</span> (), <span class="m">1</span>) <span class="k">AS</span> share_pct
+<span class="k">FROM</span> order_items oi
+<span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+<span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> p.category
+<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">SELECT p.category,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue,
+       ROUND(100.0 * SUM(oi.quantity * oi.unit_price * (1 - oi.discount))
+             / SUM(SUM(oi.quantity * oi.unit_price * (1 - oi.discount))) OVER (), 1) AS share_pct
+FROM order_items oi
+JOIN orders o   ON o.order_id = oi.order_id
+JOIN products p ON p.product_id = oi.product_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+  AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY p.category
+ORDER BY revenue DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>SUM(SUM(...)) OVER ()</code> reads from the inside out: the inner <code>SUM</code> is the ordinary aggregate per category, and the
+outer <code>SUM ... OVER ()</code> adds those five results together. Window functions run after <code>GROUP BY</code>, which is why this
+works. Electronics brings in 58.1% of 2025 revenue, Home 26.6%. The shares add up to 100 (give or take rounding).</p>
+<p>Most people find the CTE version easier to read, and it avoids repeating the revenue expression:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The same shares from a CTE</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: The same shares from a CTE</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> cat <span class="k">AS</span> (
+  <span class="k">SELECT</span> p.category,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> order_items oi
+  <span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> p.category
+)
+<span class="k">SELECT</span> category,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * revenue / <span class="f">SUM</span>(revenue) <span class="k">OVER</span> (), <span class="m">1</span>) <span class="k">AS</span> share_pct
+<span class="k">FROM</span> cat
+<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="17">WITH cat AS (
+  SELECT p.category,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM order_items oi
+  JOIN orders o   ON o.order_id = oi.order_id
+  JOIN products p ON p.product_id = oi.product_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY p.category
+)
+SELECT category,
+       ROUND(revenue, 2) AS revenue,
+       ROUND(100.0 * revenue / SUM(revenue) OVER (), 1) AS share_pct
+FROM cat
+ORDER BY revenue DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="share-within-a-group">Share within a group</h2>
+<p>Add <code>PARTITION BY</code> and the denominator becomes the subtotal of each group. "What share of each region's 2025 orders
+came through each channel?":</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Channel mix within each region, 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Channel mix within each region, 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> region, channel,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(*) / <span class="f">SUM</span>(<span class="f">COUNT</span>(*)) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> region), <span class="m">1</span>) <span class="k">AS</span> pct_of_region
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> region, channel
+<span class="k">ORDER</span> <span class="k">BY</span> region, channel;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT region, channel,
+       COUNT(*) AS orders,
+       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY region), 1) AS pct_of_region
+FROM orders
+WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+  AND order_date &gt;= &#x27;2025-01-01&#x27;
+  AND order_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY region, channel
+ORDER BY region, channel;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Each region's three percentages add up to 100. The <code>100.0</code> matters: <code>COUNT(*)</code> is an integer, and integer division in
+SQLite (and SQL Server and PostgreSQL) would truncate every share to 0.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Filtering before computing the share</span></p><p>The window total is computed over the rows that survive <code>WHERE</code> (and <code>HAVING</code>). Add <code>AND p.category IN ('Books',
+'Grocery')</code> to the share query and Books suddenly holds about 51% "of revenue", because the denominator is now just
+the two categories. If you want the share of the whole business but only display some groups, compute the shares
+over all groups in a CTE and filter in the outer query.</p></aside>
+<h2 id="year-over-year-growth-by-category">Year-over-year growth by category</h2>
+<p>Growth compares the same group across two periods. Put both years on one row with conditional aggregation, then
+divide:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">2025 vs 2024 revenue by category</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: 2025 vs 2024 revenue by category</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> cat <span class="k">AS</span> (
+  <span class="k">SELECT</span> p.category,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2025-01-01&#x27;</span>
+                  <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> rev_2024,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+                  <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> rev_2025
+  <span class="k">FROM</span> order_items oi
+  <span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> p.category
+)
+<span class="k">SELECT</span> category,
+       <span class="f">ROUND</span>(rev_2024, <span class="m">2</span>) <span class="k">AS</span> rev_2024,
+       <span class="f">ROUND</span>(rev_2025, <span class="m">2</span>) <span class="k">AS</span> rev_2025,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (rev_2025 - rev_2024) / <span class="f">NULLIF</span>(rev_2024, <span class="m">0</span>), <span class="m">1</span>) <span class="k">AS</span> yoy_pct
+<span class="k">FROM</span> cat
+<span class="k">ORDER</span> <span class="k">BY</span> yoy_pct <span class="k">DESC</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH cat AS (
+  SELECT p.category,
+         SUM(CASE WHEN o.order_date &gt;= &#x27;2024-01-01&#x27; AND o.order_date &lt; &#x27;2025-01-01&#x27;
+                  THEN oi.quantity * oi.unit_price * (1 - oi.discount) ELSE 0 END) AS rev_2024,
+         SUM(CASE WHEN o.order_date &gt;= &#x27;2025-01-01&#x27; AND o.order_date &lt; &#x27;2026-01-01&#x27;
+                  THEN oi.quantity * oi.unit_price * (1 - oi.discount) ELSE 0 END) AS rev_2025
+  FROM order_items oi
+  JOIN orders o   ON o.order_id = oi.order_id
+  JOIN products p ON p.product_id = oi.product_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY p.category
+)
+SELECT category,
+       ROUND(rev_2024, 2) AS rev_2024,
+       ROUND(rev_2025, 2) AS rev_2025,
+       ROUND(100.0 * (rev_2025 - rev_2024) / NULLIF(rev_2024, 0), 1) AS yoy_pct
+FROM cat
+ORDER BY yoy_pct DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Home grew 123%, Fashion 102%, and Electronics 57%. <code>NULLIF(rev_2024, 0)</code> turns a zero base into NULL, so a category
+launched in 2025 shows NULL growth instead of a division error (other databases) or a silent NULL you did not plan for.
+Here the conditional sums use <code>ELSE 0</code> on purpose: a category with no 2024 sales should have 0 revenue that year, not
+NULL.</p>
+<p>With more than two years, keep one row per category and year and use <code>LAG</code> partitioned by category, as in
+<a href="../10-time-analysis/02-period-over-period.html">period-over-period analysis</a>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Growth for every year, one row per category and year</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Growth for every year, one row per category and year</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> cat_year <span class="k">AS</span> (
+  <span class="k">SELECT</span> p.category, <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) <span class="k">AS</span> yr,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> order_items oi
+  <span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> p.category, yr
+)
+<span class="k">SELECT</span> category, yr, <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (revenue - <span class="f">LAG</span>(revenue) <span class="k">OVER</span> w) / <span class="f">LAG</span>(revenue) <span class="k">OVER</span> w, <span class="m">1</span>) <span class="k">AS</span> yoy_pct
+<span class="k">FROM</span> cat_year
+<span class="k">WINDOW</span> w <span class="k">AS</span> (<span class="k">PARTITION</span> <span class="k">BY</span> category <span class="k">ORDER</span> <span class="k">BY</span> yr)
+<span class="k">ORDER</span> <span class="k">BY</span> category, yr;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">WITH cat_year AS (
+  SELECT p.category, strftime(&#x27;%Y&#x27;, o.order_date) AS yr,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM order_items oi
+  JOIN orders o   ON o.order_id = oi.order_id
+  JOIN products p ON p.product_id = oi.product_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY p.category, yr
+)
+SELECT category, yr, ROUND(revenue, 2) AS revenue,
+       ROUND(100.0 * (revenue - LAG(revenue) OVER w) / LAG(revenue) OVER w, 1) AS yoy_pct
+FROM cat_year
+WINDOW w AS (PARTITION BY category ORDER BY yr)
+ORDER BY category, yr;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="growth-versus-share-percentage-points">Growth versus share: percentage points</h2>
+<p>Everything grew, so does that mean everything is doing well? Compare each category's share in both years. The change
+in a share is measured in <strong>percentage points</strong> (pp): a share moving from 20.9% to 26.6% is up 5.7 pp, which is a 27%
+relative increase. Say which one you mean.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Share in each year and the change in points</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Share in each year and the change in points</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> cat <span class="k">AS</span> (
+  <span class="k">SELECT</span> p.category,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2025-01-01&#x27;</span>
+                  <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> rev_2024,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+                  <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> rev_2025
+  <span class="k">FROM</span> order_items oi
+  <span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> p.category
+),
+shares <span class="k">AS</span> (
+  <span class="k">SELECT</span> category,
+         <span class="m">100.0</span> * rev_2024 / <span class="f">SUM</span>(rev_2024) <span class="k">OVER</span> () <span class="k">AS</span> share_2024,
+         <span class="m">100.0</span> * rev_2025 / <span class="f">SUM</span>(rev_2025) <span class="k">OVER</span> () <span class="k">AS</span> share_2025
+  <span class="k">FROM</span> cat
+)
+<span class="k">SELECT</span> category,
+       <span class="f">ROUND</span>(share_2024, <span class="m">1</span>) <span class="k">AS</span> share_2024,
+       <span class="f">ROUND</span>(share_2025, <span class="m">1</span>) <span class="k">AS</span> share_2025,
+       <span class="f">ROUND</span>(share_2025 - share_2024, <span class="m">1</span>) <span class="k">AS</span> change_pp
+<span class="k">FROM</span> shares
+<span class="k">ORDER</span> <span class="k">BY</span> change_pp <span class="k">DESC</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH cat AS (
+  SELECT p.category,
+         SUM(CASE WHEN o.order_date &gt;= &#x27;2024-01-01&#x27; AND o.order_date &lt; &#x27;2025-01-01&#x27;
+                  THEN oi.quantity * oi.unit_price * (1 - oi.discount) ELSE 0 END) AS rev_2024,
+         SUM(CASE WHEN o.order_date &gt;= &#x27;2025-01-01&#x27; AND o.order_date &lt; &#x27;2026-01-01&#x27;
+                  THEN oi.quantity * oi.unit_price * (1 - oi.discount) ELSE 0 END) AS rev_2025
+  FROM order_items oi
+  JOIN orders o   ON o.order_id = oi.order_id
+  JOIN products p ON p.product_id = oi.product_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY p.category
+),
+shares AS (
+  SELECT category,
+         100.0 * rev_2024 / SUM(rev_2024) OVER () AS share_2024,
+         100.0 * rev_2025 / SUM(rev_2025) OVER () AS share_2025
+  FROM cat
+)
+SELECT category,
+       ROUND(share_2024, 1) AS share_2024,
+       ROUND(share_2025, 1) AS share_2025,
+       ROUND(share_2025 - share_2024, 1) AS change_pp
+FROM shares
+ORDER BY change_pp DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Electronics grew 57% yet lost 6.7 points of share, because the business as a whole grew faster (about 76%). Home
+gained 5.7 points. A category grows its share only when it grows faster than the total.</p>
+<h2 id="contribution-to-growth">Contribution to growth</h2>
+<p>The last slide asks where the growth came from. A category's <strong>contribution</strong> is its own change divided by the total
+change. Contributions add up to 100%, which makes them ideal for a waterfall or bar chart.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Where the 2025 growth came from</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Where the 2025 growth came from</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> cat <span class="k">AS</span> (
+  <span class="k">SELECT</span> p.category,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2025-01-01&#x27;</span>
+                  <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> rev_2024,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+                  <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> rev_2025
+  <span class="k">FROM</span> order_items oi
+  <span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> p.category
+)
+<span class="k">SELECT</span> category,
+       <span class="f">ROUND</span>(rev_2025 - rev_2024, <span class="m">2</span>) <span class="k">AS</span> change,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (rev_2025 - rev_2024) / <span class="f">SUM</span>(rev_2025 - rev_2024) <span class="k">OVER</span> (), <span class="m">1</span>) <span class="k">AS</span> contribution_pct,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (rev_2025 - rev_2024) / <span class="f">SUM</span>(rev_2024) <span class="k">OVER</span> (), <span class="m">1</span>) <span class="k">AS</span> growth_points
+<span class="k">FROM</span> cat
+<span class="k">ORDER</span> <span class="k">BY</span> change <span class="k">DESC</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH cat AS (
+  SELECT p.category,
+         SUM(CASE WHEN o.order_date &gt;= &#x27;2024-01-01&#x27; AND o.order_date &lt; &#x27;2025-01-01&#x27;
+                  THEN oi.quantity * oi.unit_price * (1 - oi.discount) ELSE 0 END) AS rev_2024,
+         SUM(CASE WHEN o.order_date &gt;= &#x27;2025-01-01&#x27; AND o.order_date &lt; &#x27;2026-01-01&#x27;
+                  THEN oi.quantity * oi.unit_price * (1 - oi.discount) ELSE 0 END) AS rev_2025
+  FROM order_items oi
+  JOIN orders o   ON o.order_id = oi.order_id
+  JOIN products p ON p.product_id = oi.product_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY p.category
+)
+SELECT category,
+       ROUND(rev_2025 - rev_2024, 2) AS change,
+       ROUND(100.0 * (rev_2025 - rev_2024) / SUM(rev_2025 - rev_2024) OVER (), 1) AS contribution_pct,
+       ROUND(100.0 * (rev_2025 - rev_2024) / SUM(rev_2024) OVER (), 1) AS growth_points
+FROM cat
+ORDER BY change DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Electronics delivered 49% of the growth and Home 34%, even though Home started from a base less than a third the
+size. The <code>growth_points</code> column divides each change by the <strong>total 2024 revenue</strong> instead: these values add up to
+the company's overall growth rate (75.7%), so you can say "of our 75.7% growth, 37.2 points came from Electronics".</p>
+<aside class="callout co-warning"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Warning</span><span class="co-title">Growth rates do not add up</span></p><p>You cannot average or add category growth rates to get the company's growth: Books grew 57% but is 2% of revenue.
+The total growth rate is the total change over the total base, which equals the sum of the growth points, not the
+mean of the growth rates. When some groups shrink, contributions can be negative and others can exceed 100%.</p>
+<p>[!dialect] Rounding and division in other databases
+In PostgreSQL, <code>ROUND(x, 1)</code> exists only for <code>numeric</code>; if your revenue column is <code>double precision</code>, cast first:
+<code>ROUND((100.0 * a / b)::numeric, 1)</code>. SQL Server truncates integer division like SQLite, and returns a division
+error for a zero denominator, so <code>NULLIF</code> is essential there. MySQL's <code>/</code> always returns a decimal, so <code>7 / 2</code> is
+<code>3.5000</code> (use <code>DIV</code> for integer division).</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> category,
+       <span class="f">ROUND</span>((<span class="m">100.0</span> * revenue / <span class="f">SUM</span>(revenue) <span class="k">OVER</span> ())::<span class="k">numeric</span>, <span class="m">1</span>) <span class="k">AS</span> share_pct
+<span class="k">FROM</span> cat;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="14-analytics-patterns/05-share-and-growth#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Region share of 2025 revenue</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return each order region's share of total <strong>2025 revenue</strong> (line revenue <code>quantity * unit_price * (1 - discount)</code>,
+cancelled orders excluded, orders placed in 2025). Return <code>region</code>, <code>revenue</code> rounded to 2 decimals and <code>share_pct</code>
+(the percentage of total 2025 revenue, 0 to 100) rounded to 1 decimal. One row per region.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Region share of 2025 revenue</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Group by <code>o.region</code>, then divide each region's revenue by <code>SUM(...) OVER ()</code> over the grouped rows. Multiply by <code>100.0</code>
+before dividing.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> reg <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.region,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.region
+)
+<span class="k">SELECT</span> region,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * revenue / <span class="f">SUM</span>(revenue) <span class="k">OVER</span> (), <span class="m">1</span>) <span class="k">AS</span> share_pct
+<span class="k">FROM</span> reg;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The window total runs over the five grouped rows, so each region is divided by the 2025 total. West and South
+together bring in about two thirds of revenue.</p></details><template class="sol-src">WITH reg AS (
+  SELECT o.region,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY o.region
+)
+SELECT region,
+       ROUND(revenue, 2) AS revenue,
+       ROUND(100.0 * revenue / SUM(revenue) OVER (), 1) AS share_pct
+FROM reg;</template></section>
+<section class="ex" id="ex-2" data-ex="14-analytics-patterns/05-share-and-growth#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Channel growth, 2025 vs 2024</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For each order <code>channel</code>, compare revenue in <strong>2024</strong> and <strong>2025</strong> (line revenue, cancelled orders excluded, years by
+<code>order_date</code>). Return <code>channel</code>, <code>rev_2024</code> and <code>rev_2025</code> rounded to 2 decimals, and <code>yoy_pct</code>, the growth from 2024
+to 2025 as a percentage rounded to 1 decimal. One row per channel.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Channel growth, 2025 vs 2024</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Two conditional sums with half-open date ranges, one per year, grouped by channel; growth is
+<code>100.0 * (rev_2025 - rev_2024) / rev_2024</code>. Round only in the final SELECT.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> ch <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.channel,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2025-01-01&#x27;</span>
+                  <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> rev_2024,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+                  <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> rev_2025
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.channel
+)
+<span class="k">SELECT</span> channel,
+       <span class="f">ROUND</span>(rev_2024, <span class="m">2</span>) <span class="k">AS</span> rev_2024,
+       <span class="f">ROUND</span>(rev_2025, <span class="m">2</span>) <span class="k">AS</span> rev_2025,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (rev_2025 - rev_2024) / <span class="f">NULLIF</span>(rev_2024, <span class="m">0</span>), <span class="m">1</span>) <span class="k">AS</span> yoy_pct
+<span class="k">FROM</span> ch;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Computing the growth from the unrounded sums avoids small rounding errors in the percentage. <code>NULLIF</code> protects
+against a channel with no 2024 revenue.</p></details><template class="sol-src">WITH ch AS (
+  SELECT o.channel,
+         SUM(CASE WHEN o.order_date &gt;= &#x27;2024-01-01&#x27; AND o.order_date &lt; &#x27;2025-01-01&#x27;
+                  THEN oi.quantity * oi.unit_price * (1 - oi.discount) ELSE 0 END) AS rev_2024,
+         SUM(CASE WHEN o.order_date &gt;= &#x27;2025-01-01&#x27; AND o.order_date &lt; &#x27;2026-01-01&#x27;
+                  THEN oi.quantity * oi.unit_price * (1 - oi.discount) ELSE 0 END) AS rev_2025
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.channel
+)
+SELECT channel,
+       ROUND(rev_2024, 2) AS rev_2024,
+       ROUND(rev_2025, 2) AS rev_2025,
+       ROUND(100.0 * (rev_2025 - rev_2024) / NULLIF(rev_2024, 0), 1) AS yoy_pct
+FROM ch;</template></section>
+<section class="ex" id="ex-3" data-ex="14-analytics-patterns/05-share-and-growth#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Which regions drove the growth?</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each order region, calculate the revenue change from <strong>2024 to 2025</strong> (line revenue, cancelled orders excluded)
+and its <strong>contribution to total growth</strong>: the region's change as a percentage of the change summed over all regions.
+Return <code>region</code>, <code>revenue_change</code> rounded to 2 decimals and <code>contribution_pct</code> rounded to 1 decimal, sorted by
+<code>revenue_change</code> from largest to smallest.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Which regions drove the growth?</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Build <code>rev_2024</code> and <code>rev_2025</code> per region in a CTE, then divide <code>rev_2025 - rev_2024</code> by
+<code>SUM(rev_2025 - rev_2024) OVER ()</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> reg <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.region,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2025-01-01&#x27;</span>
+                  <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> rev_2024,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+                  <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> rev_2025
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.region
+)
+<span class="k">SELECT</span> region,
+       <span class="f">ROUND</span>(rev_2025 - rev_2024, <span class="m">2</span>) <span class="k">AS</span> revenue_change,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (rev_2025 - rev_2024) / <span class="f">SUM</span>(rev_2025 - rev_2024) <span class="k">OVER</span> (), <span class="m">1</span>) <span class="k">AS</span> contribution_pct
+<span class="k">FROM</span> reg
+<span class="k">ORDER</span> <span class="k">BY</span> revenue_change <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The contributions add up to 100%. Compare them with each region's share of revenue: a region whose contribution is
+larger than its share is gaining ground.</p></details><template class="sol-src">WITH reg AS (
+  SELECT o.region,
+         SUM(CASE WHEN o.order_date &gt;= &#x27;2024-01-01&#x27; AND o.order_date &lt; &#x27;2025-01-01&#x27;
+                  THEN oi.quantity * oi.unit_price * (1 - oi.discount) ELSE 0 END) AS rev_2024,
+         SUM(CASE WHEN o.order_date &gt;= &#x27;2025-01-01&#x27; AND o.order_date &lt; &#x27;2026-01-01&#x27;
+                  THEN oi.quantity * oi.unit_price * (1 - oi.discount) ELSE 0 END) AS rev_2025
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.region
+)
+SELECT region,
+       ROUND(rev_2025 - rev_2024, 2) AS revenue_change,
+       ROUND(100.0 * (rev_2025 - rev_2024) / SUM(rev_2025 - rev_2024) OVER (), 1) AS contribution_pct
+FROM reg
+ORDER BY revenue_change DESC;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="14-analytics-patterns/05-share-and-growth#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Category A's share of revenue moved from 20% to 25%. Which statement is correct?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>Its share grew by 5%</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>Its share grew by 5 percentage points, a 25% relative increase</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>Its revenue grew by 25%</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>Its revenue grew by 5 percentage points</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The difference between two percentages is measured in percentage points. 5 points on a base of 20 is a 25% relative increase in share. Neither number tells you how much revenue grew, which depends on how the total moved.</p></div></div>
+<div class="chk" data-chk="14-analytics-patterns/05-share-and-growth#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Electronics revenue grew 57% while total revenue grew 76%. What happened to Electronics' share?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>It rose, because its revenue grew</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>It fell, because it grew more slowly than the total</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>It stayed the same</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>It cannot be known without the other categories' growth rates</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">A share is value divided by total. If the value grows by a smaller factor than the total (1.57 versus 1.76), the ratio shrinks. Growing in absolute terms and losing share happen together all the time.</p></div></div>
+<div class="chk" data-chk="14-analytics-patterns/05-share-and-growth#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>What does <code>SUM(SUM(revenue)) OVER ()</code> return in a query grouped by category?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>An error, because aggregates cannot be nested</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Each category's revenue</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>The total revenue across all categories, repeated on every row</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>A running total of revenue by category</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The inner SUM is the GROUP BY aggregate, one value per category. The outer SUM is a window function over the grouped rows, and the empty OVER () makes its window all rows, so it returns the grand total. A running total would need an ORDER BY inside OVER.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Share of total: <code>value / SUM(value) OVER ()</code>; share within a group: add <code>PARTITION BY</code>.</li>
+<li>The window total only sees rows that survive <code>WHERE</code>; compute shares before filtering for display.</li>
+<li>YoY growth = (current - prior) / prior, guarded with <code>NULLIF</code>; a change in share is in percentage points.</li>
+<li>Contribution to growth = group change / total change, and it adds up to 100%; growth rates never add up.</li>
+</ul><div class="lesson-done" data-lesson="14-analytics-patterns/05-share-and-growth" data-review="Share = value / SUM(value) OVER (), growth = (this year - last year) / last year, and contribution to growth = a group&#x27;s change / the total change; contributions add up to 100%, growth rates do not."><p class="ld-review"><strong>Key idea:</strong> Share = value / SUM(value) OVER (), growth = (this year - last year) / last year, and contribution to growth = a group's change / the total change; contributions add up to 100%, growth rates do not.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/14-analytics-patterns/04-latest-record-dedup.html"><span>Previous</span>Latest record per key</a><a class="pg-next" href="../../course/14-analytics-patterns/06-pareto-and-rfm.html"><span>Next</span>Pareto (ABC) and RFM segmentation</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

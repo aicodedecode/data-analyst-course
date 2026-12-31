@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date spines and filling gaps | SQL for Data Analysts</title>
+<meta name="description" content="Date spines and filling gaps: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Every trend chart and monthly report you hand over needs one row per day or month, including the days when nothing happened, and a date spine is how you guarantee that.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/10-time-analysis/01-date-spines.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Date spines and filling gaps | SQL for Data Analysts">
+<meta property="og:description" content="Date spines and filling gaps: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Every trend chart and monthly report you hand over needs one row per day or month, including the days when nothing happened, and a date spine is how you guarantee that.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/10-time-analysis/01-date-spines.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/10-time-analysis/index.html">10 Time-based analysis</a></li><li aria-current="page">Date spines and filling gaps</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 10</span><span class="ln-title">Time-based analysis</span></summary><ol><li><a href="../../course/10-time-analysis/01-date-spines.html" aria-current="page" data-lesson="10-time-analysis/01-date-spines"><span class="ls-n">1</span><span class="ls-t">Date spines and filling gaps</span></a></li><li><a href="../../course/10-time-analysis/02-period-over-period.html" data-lesson="10-time-analysis/02-period-over-period"><span class="ls-n">2</span><span class="ls-t">Month-over-month and year-over-year</span></a></li><li><a href="../../course/10-time-analysis/03-cohorts.html" data-lesson="10-time-analysis/03-cohorts"><span class="ls-n">3</span><span class="ls-t">Cohort analysis</span></a></li><li><a href="../../course/10-time-analysis/04-retention-and-churn.html" data-lesson="10-time-analysis/04-retention-and-churn"><span class="ls-n">4</span><span class="ls-t">Retention and churn</span></a></li><li><a href="../../course/10-time-analysis/05-funnels.html" data-lesson="10-time-analysis/05-funnels"><span class="ls-n">5</span><span class="ls-t">Conversion funnels</span></a></li><li><a href="../../course/10-time-analysis/06-sessionization.html" data-lesson="10-time-analysis/06-sessionization"><span class="ls-n">6</span><span class="ls-t">Sessionization</span></a></li><li><a href="../../course/10-time-analysis/quiz.html" class="ls-quiz" data-quiz="10-time-analysis"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="10-time-analysis/01-date-spines"><header class="lesson-head"><p class="kicker">Module 10 · Lesson 1 of 6 · 30 min</p><h1>Date spines and filling gaps</h1><p class="job"><span class="job-label">On the job</span> Every trend chart and monthly report you hand over needs one row per day or month, including the days when nothing happened, and a date spine is how you guarantee that.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Explain why GROUP BY on a date silently drops periods with no rows</li><li>Generate a daily or monthly date spine with a recursive CTE</li><li>LEFT JOIN facts to a spine and turn missing periods into zeros with COALESCE</li><li>Build a complete grid of periods by category with a CROSS JOIN</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The store operations lead asks: "Show me Brightcart Kochi's orders for every month of 2025, so I can put it on a
+chart next to the other stores." You group by month, paste the result into a chart, and nobody notices that two
+months are missing. The line jumps straight from January to March, and the average per month comes out too high.
+This lesson fixes that problem at its root.</p>
+<h2 id="group-by-cannot-invent-missing-periods">GROUP BY cannot invent missing periods</h2>
+<p><code>GROUP BY</code> builds one group for each value that exists in the data. A month with no orders has no rows, so it has
+no group, so it does not appear at all. It does not come back as zero.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Brightcart Kochi (store 10) orders per month in 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Brightcart Kochi (store 10) orders per month in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, order_date) <span class="k">AS</span> order_month,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> store_id = <span class="m">10</span>
+  <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> order_month
+<span class="k">ORDER</span> <span class="k">BY</span> order_month;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT strftime(&#x27;%Y-%m&#x27;, order_date) AS order_month,
+       COUNT(*) AS orders
+FROM orders
+WHERE store_id = 10
+  AND order_date &gt;= &#x27;2025-01-01&#x27; AND order_date &lt; &#x27;2026-01-01&#x27;
+GROUP BY order_month
+ORDER BY order_month;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The result has 10 rows, not 12: February and June are missing. Anyone who reads "average orders per month" from
+this result divides by 10 instead of 12.</p>
+<p>The same thing happens at day level. Brightcart took orders on most days of 2025, but not all of them:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Days in 2025 with at least one order</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Days in 2025 with at least one order</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="f">date</span>(order_date)) <span class="k">AS</span> days_with_orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT COUNT(DISTINCT date(order_date)) AS days_with_orders
+FROM orders
+WHERE order_date &gt;= &#x27;2025-01-01&#x27; AND order_date &lt; &#x27;2026-01-01&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The answer is 358. A year has 365 days, so 7 days are invisible in any daily report built with <code>GROUP BY</code> alone.</p>
+<h2 id="generating-a-date-spine-with-a-recursive-cte">Generating a date spine with a recursive CTE</h2>
+<p>A <strong>date spine</strong> (also called a calendar table or date scaffold) is a list of every period in a range, one row per
+day or month, generated independently of the data. A recursive CTE produces it: the anchor row is the first date,
+and the recursive part adds one day until it reaches the last date.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Every day of January 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Every day of January 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">days</span>(day) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span>                       <span class="c">-- anchor: the first day</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(day, <span class="s">&#x27;+1 day&#x27;</span>)                <span class="c">-- recursive step: the next day</span>
+  <span class="k">FROM</span> days
+  <span class="k">WHERE</span> day &lt; <span class="s">&#x27;2025-01-31&#x27;</span>                  <span class="c">-- stop condition</span>
+)
+<span class="k">SELECT</span> day
+<span class="k">FROM</span> days;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">WITH RECURSIVE days(day) AS (
+  SELECT &#x27;2025-01-01&#x27;                       -- anchor: the first day
+  UNION ALL
+  SELECT date(day, &#x27;+1 day&#x27;)                -- recursive step: the next day
+  FROM days
+  WHERE day &lt; &#x27;2025-01-31&#x27;                  -- stop condition
+)
+SELECT day
+FROM days;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The result has exactly 31 rows. The <code>WHERE</code> in the recursive part is the stop condition: the step runs only while
+the previous day is before 31 January, so the last row produced is <code>2025-01-31</code>.</p>
+<p>A monthly spine works the same way with <code>'+1 month'</code>. Store month starts (<code>2025-01-01</code>) rather than labels such as
+<code>2025-01</code>, because date functions accept a full date and you can always format it later.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Every month start of 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Every month start of 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>)
+  <span class="k">FROM</span> months
+  <span class="k">WHERE</span> month_start &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+)
+<span class="k">SELECT</span> month_start,
+       <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, month_start) <span class="k">AS</span> month_label
+<span class="k">FROM</span> months;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">WITH RECURSIVE months(month_start) AS (
+  SELECT &#x27;2025-01-01&#x27;
+  UNION ALL
+  SELECT date(month_start, &#x27;+1 month&#x27;)
+  FROM months
+  WHERE month_start &lt; &#x27;2025-12-01&#x27;
+)
+SELECT month_start,
+       strftime(&#x27;%Y-%m&#x27;, month_start) AS month_label
+FROM months;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Step from the first of the month</span></p><p>Always add months to the first day of a month. Adding one month to 31 January gives 3 March in SQLite (and
+28 February in PostgreSQL), so a spine anchored on the 31st drifts. Month starts never have this problem.</p></aside>
+<h2 id="left-join-the-data-onto-the-spine">LEFT JOIN the data onto the spine</h2>
+<p>With the spine in hand, the pattern is always the same:</p>
+<ol>
+<li>Aggregate the facts to the spine's grain (one row per day or month) in a CTE.</li>
+<li><code>LEFT JOIN</code> that CTE onto the spine, so every spine row survives.</li>
+<li>Wrap the measure in <code>COALESCE(..., 0)</code>, because periods with no data come back as <code>NULL</code>.</li>
+</ol>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Store 10 orders for all 12 months of 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Store 10 orders for all 12 months of 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">FROM</span> months <span class="k">WHERE</span> month_start &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+),
+store_orders <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">date</span>(order_date, <span class="s">&#x27;start of month&#x27;</span>) <span class="k">AS</span> month_start,
+         <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> store_id = <span class="m">10</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> month_start
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, m.month_start) <span class="k">AS</span> order_month,
+       <span class="f">COALESCE</span>(s.orders, <span class="m">0</span>) <span class="k">AS</span> orders
+<span class="k">FROM</span> months <span class="k">AS</span> m
+<span class="k">LEFT</span> <span class="k">JOIN</span> store_orders <span class="k">AS</span> s <span class="k">ON</span> s.month_start = m.month_start
+<span class="k">ORDER</span> <span class="k">BY</span> m.month_start;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH RECURSIVE months(month_start) AS (
+  SELECT &#x27;2025-01-01&#x27;
+  UNION ALL
+  SELECT date(month_start, &#x27;+1 month&#x27;) FROM months WHERE month_start &lt; &#x27;2025-12-01&#x27;
+),
+store_orders AS (
+  SELECT date(order_date, &#x27;start of month&#x27;) AS month_start,
+         COUNT(*) AS orders
+  FROM orders
+  WHERE store_id = 10
+  GROUP BY month_start
+)
+SELECT strftime(&#x27;%Y-%m&#x27;, m.month_start) AS order_month,
+       COALESCE(s.orders, 0) AS orders
+FROM months AS m
+LEFT JOIN store_orders AS s ON s.month_start = m.month_start
+ORDER BY m.month_start;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Now there are 12 rows, and February and June show 0. Notice that the date filter lives in the spine, not in the
+<code>store_orders</code> CTE: the spine decides which periods appear, and the join keeps only the facts that match them.</p>
+<p>Both sides of the join must use the same format. <code>date(order_date, 'start of month')</code> turns
+<code>2025-03-14 10:22:05</code> into <code>2025-03-01</code>, which matches the spine exactly.</p>
+<h2 id="finding-the-days-with-no-activity">Finding the days with no activity</h2>
+<p>The spine is also the easiest way to list the gaps themselves, using the anti-join pattern (<code>LEFT JOIN ... WHERE
+right side IS NULL</code>):</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Days in 2025 with no orders at all</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Days in 2025 with no orders at all</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">days</span>(day) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(day, <span class="s">&#x27;+1 day&#x27;</span>) <span class="k">FROM</span> days <span class="k">WHERE</span> day &lt; <span class="s">&#x27;2025-12-31&#x27;</span>
+),
+daily <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">date</span>(order_date) <span class="k">AS</span> day, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+  <span class="k">FROM</span> orders
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">date</span>(order_date)
+)
+<span class="k">SELECT</span> d.day
+<span class="k">FROM</span> days <span class="k">AS</span> d
+<span class="k">LEFT</span> <span class="k">JOIN</span> daily <span class="k">AS</span> o <span class="k">ON</span> o.day = d.day
+<span class="k">WHERE</span> o.day <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">ORDER</span> <span class="k">BY</span> d.day;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="16">WITH RECURSIVE days(day) AS (
+  SELECT &#x27;2025-01-01&#x27;
+  UNION ALL
+  SELECT date(day, &#x27;+1 day&#x27;) FROM days WHERE day &lt; &#x27;2025-12-31&#x27;
+),
+daily AS (
+  SELECT date(order_date) AS day, COUNT(*) AS orders
+  FROM orders
+  GROUP BY date(order_date)
+)
+SELECT d.day
+FROM days AS d
+LEFT JOIN daily AS o ON o.day = d.day
+WHERE o.day IS NULL
+ORDER BY d.day;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>This returns the 7 missing days. In a data-quality review, a run of empty days in the middle of busy weeks usually
+means a broken data feed rather than a quiet week, so this query is worth keeping.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Filtering the joined table in WHERE</span></p><p><code>FROM months m LEFT JOIN orders o ON ... WHERE o.store_id = 10</code> throws away every spine row where <code>o</code> is
+<code>NULL</code>, which turns the LEFT JOIN back into an inner join and deletes the zero months you wanted. Put conditions
+on the right-hand table in a pre-aggregated CTE (as above) or in the <code>ON</code> clause, never in <code>WHERE</code>.</p></aside>
+<h2 id="complete-grids-spine-cross-join-categories">Complete grids: spine CROSS JOIN categories</h2>
+<p>Often you need every period for every category, such as each store for each month. <code>CROSS JOIN</code> the spine with
+the list of categories first, then <code>LEFT JOIN</code> the facts on both keys.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Orders per store per month, Q1 2025, zeros included</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Orders per store per month, Q1 2025, zeros included</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">FROM</span> months <span class="k">WHERE</span> month_start &lt; <span class="s">&#x27;2025-03-01&#x27;</span>
+),
+store_month <span class="k">AS</span> (
+  <span class="k">SELECT</span> store_id,
+         <span class="f">date</span>(order_date, <span class="s">&#x27;start of month&#x27;</span>) <span class="k">AS</span> month_start,
+         <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> store_id <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> store_id, month_start
+)
+<span class="k">SELECT</span> s.store_name,
+       <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, m.month_start) <span class="k">AS</span> order_month,
+       <span class="f">COALESCE</span>(sm.orders, <span class="m">0</span>) <span class="k">AS</span> orders
+<span class="k">FROM</span> months <span class="k">AS</span> m
+<span class="k">CROSS</span> <span class="k">JOIN</span> stores <span class="k">AS</span> s
+<span class="k">LEFT</span> <span class="k">JOIN</span> store_month <span class="k">AS</span> sm
+       <span class="k">ON</span> sm.store_id = s.store_id
+      <span class="k">AND</span> sm.month_start = m.month_start
+<span class="k">ORDER</span> <span class="k">BY</span> s.store_id, m.month_start;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH RECURSIVE months(month_start) AS (
+  SELECT &#x27;2025-01-01&#x27;
+  UNION ALL
+  SELECT date(month_start, &#x27;+1 month&#x27;) FROM months WHERE month_start &lt; &#x27;2025-03-01&#x27;
+),
+store_month AS (
+  SELECT store_id,
+         date(order_date, &#x27;start of month&#x27;) AS month_start,
+         COUNT(*) AS orders
+  FROM orders
+  WHERE store_id IS NOT NULL
+  GROUP BY store_id, month_start
+)
+SELECT s.store_name,
+       strftime(&#x27;%Y-%m&#x27;, m.month_start) AS order_month,
+       COALESCE(sm.orders, 0) AS orders
+FROM months AS m
+CROSS JOIN stores AS s
+LEFT JOIN store_month AS sm
+       ON sm.store_id = s.store_id
+      AND sm.month_start = m.month_start
+ORDER BY s.store_id, m.month_start;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The result always has 10 stores x 3 months = 30 rows. This is the shape BI tools and moving-average windows need.</p>
+<h2 id="why-gaps-break-window-functions">Why gaps break window functions</h2>
+<p>Window functions count rows, not days. <code>ROWS BETWEEN 6 PRECEDING AND CURRENT ROW</code> means "the last 7 rows". If two
+days are missing, those 7 rows cover 9 calendar days, and <code>LAG(x, 1)</code> compares with whatever row came before, not
+with yesterday. Filling the spine first makes "7 rows" mean "7 days".</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">7-day average of daily orders, February 2025, on a complete spine</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: 7-day average of daily orders, February 2025, on a complete spine</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">days</span>(day) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-26&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(day, <span class="s">&#x27;+1 day&#x27;</span>) <span class="k">FROM</span> days <span class="k">WHERE</span> day &lt; <span class="s">&#x27;2025-02-28&#x27;</span>
+),
+daily <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">date</span>(order_date) <span class="k">AS</span> day, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+  <span class="k">FROM</span> orders
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">date</span>(order_date)
+),
+filled <span class="k">AS</span> (
+  <span class="k">SELECT</span> d.day, <span class="f">COALESCE</span>(o.orders, <span class="m">0</span>) <span class="k">AS</span> orders
+  <span class="k">FROM</span> days <span class="k">AS</span> d
+  <span class="k">LEFT</span> <span class="k">JOIN</span> daily <span class="k">AS</span> o <span class="k">ON</span> o.day = d.day
+)
+<span class="k">SELECT</span> day,
+       orders,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(orders) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> day <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="m">6</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>), <span class="m">2</span>) <span class="k">AS</span> avg_7d
+<span class="k">FROM</span> filled
+<span class="k">WHERE</span> day &gt;= <span class="s">&#x27;2025-02-01&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> day;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH RECURSIVE days(day) AS (
+  SELECT &#x27;2025-01-26&#x27;
+  UNION ALL
+  SELECT date(day, &#x27;+1 day&#x27;) FROM days WHERE day &lt; &#x27;2025-02-28&#x27;
+),
+daily AS (
+  SELECT date(order_date) AS day, COUNT(*) AS orders
+  FROM orders
+  GROUP BY date(order_date)
+),
+filled AS (
+  SELECT d.day, COALESCE(o.orders, 0) AS orders
+  FROM days AS d
+  LEFT JOIN daily AS o ON o.day = d.day
+)
+SELECT day,
+       orders,
+       ROUND(AVG(orders) OVER (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW), 2) AS avg_7d
+FROM filled
+WHERE day &gt;= &#x27;2025-02-01&#x27;
+ORDER BY day;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The spine starts six days early so that the first February rows already have a full 7-day window. The final
+<code>WHERE</code> runs after the window function, so it trims the extra days without changing the averages.</p>
+<aside class="callout co-job"><p class="co-head"><span class="co-icon" aria-hidden="true">◆</span><span class="co-kind">On the job</span><span class="co-title">Calendar tables at work</span></p><p>Data warehouses usually keep a permanent <code>dim_date</code> table with one row per day for decades, plus columns such as
+<code>month_start</code>, <code>fiscal_quarter</code>, <code>is_weekend</code> and <code>is_holiday</code>. When one exists, join to it instead of generating
+a spine. You will build one in the <a href="../11-data-modeling/03-star-schema.html">star schema lesson</a>.</p></aside>
+<h2 id="date-spines-in-other-databases">Date spines in other databases</h2>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Generating series outside SQLite</span></p><p>PostgreSQL has <code>generate_series</code>, which is shorter and faster than recursion. SQL Server needs <code>OPTION
+(MAXRECURSION ...)</code> for a recursive spine longer than 100 rows, because its default recursion limit is 100.
+MySQL 8 supports <code>WITH RECURSIVE</code> with a default depth limit of 1000 (<code>cte_max_recursion_depth</code>).</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> d::<span class="k">date</span> <span class="k">AS</span> day
+<span class="k">FROM</span> <span class="f">generate_series</span>(<span class="k">DATE</span> <span class="s">&#x27;2025-01-01&#x27;</span>, <span class="k">DATE</span> <span class="s">&#x27;2025-12-31&#x27;</span>, <span class="k">INTERVAL</span> <span class="s">&#x27;1 day&#x27;</span>) <span class="k">AS</span> <span class="f">g</span>(d);</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="c">-- T-SQL has no RECURSIVE keyword; raise the 100-level default limit</span>
+<span class="k">WITH</span> days <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">CAST</span>(<span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AS</span> <span class="k">date</span>) <span class="k">AS</span> day
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">DATEADD</span>(day, <span class="m">1</span>, day) <span class="k">FROM</span> days <span class="k">WHERE</span> day &lt; <span class="s">&#x27;2025-12-31&#x27;</span>
+)
+<span class="k">SELECT</span> day <span class="k">FROM</span> days
+OPTION (MAXRECURSION <span class="m">400</span>);</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> days <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">DATE</span> <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AS</span> day
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> day + <span class="k">INTERVAL</span> <span class="m">1</span> DAY <span class="k">FROM</span> days <span class="k">WHERE</span> day &lt; <span class="s">&#x27;2025-12-31&#x27;</span>
+)
+<span class="k">SELECT</span> day <span class="k">FROM</span> days;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">BigQuery</span><button type="button" class="btn-copy" aria-label="Copy BigQuery code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> day
+<span class="k">FROM</span> <span class="f">UNNEST</span>(<span class="f">GENERATE_DATE_ARRAY</span>(<span class="s">&#x27;2025-01-01&#x27;</span>, <span class="s">&#x27;2025-12-31&#x27;</span>)) <span class="k">AS</span> day;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="10-time-analysis/01-date-spines#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Returns per month, zeros included</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Count returns per month for <strong>every month from January 2024 to December 2025</strong> (24 rows), based on <code>return_date</code>.
+Return <code>return_month</code> as text in <code>YYYY-MM</code> format and <code>returns</code> (0 for months with no returns). Sort by
+<code>return_month</code>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Returns per month, zeros included</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, return_date) <span class="k">AS</span> return_month,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> <span class="k">returns</span>
+<span class="k">FROM</span> <span class="k">returns</span>
+<span class="k">WHERE</span> return_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span> <span class="k">AND</span> return_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> return_month
+<span class="k">ORDER</span> <span class="k">BY</span> return_month;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT strftime(&#x27;%Y-%m&#x27;, return_date) AS return_month,
+       COUNT(*) AS returns
+FROM returns
+WHERE return_date &gt;= &#x27;2024-01-01&#x27; AND return_date &lt; &#x27;2026-01-01&#x27;
+GROUP BY return_month
+ORDER BY return_month;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Generate month starts from <code>'2024-01-01'</code> to <code>'2025-12-01'</code>, aggregate <code>returns</code> by
+<code>date(return_date, 'start of month')</code>, LEFT JOIN, then <code>COALESCE(..., 0)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2024-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">FROM</span> months <span class="k">WHERE</span> month_start &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+),
+monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">date</span>(return_date, <span class="s">&#x27;start of month&#x27;</span>) <span class="k">AS</span> month_start, <span class="f">COUNT</span>(*) <span class="k">AS</span> <span class="k">returns</span>
+  <span class="k">FROM</span> <span class="k">returns</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> month_start
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, m.month_start) <span class="k">AS</span> return_month,
+       <span class="f">COALESCE</span>(r.<span class="k">returns</span>, <span class="m">0</span>) <span class="k">AS</span> <span class="k">returns</span>
+<span class="k">FROM</span> months <span class="k">AS</span> m
+<span class="k">LEFT</span> <span class="k">JOIN</span> monthly <span class="k">AS</span> r <span class="k">ON</span> r.month_start = m.month_start
+<span class="k">ORDER</span> <span class="k">BY</span> m.month_start;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The starter returns only 21 rows because February 2024, June 2024 and February 2025 had no returns. The spine
+supplies all 24 months, and COALESCE turns the three missing months into 0.</p></details><template class="sol-src">WITH RECURSIVE months(month_start) AS (
+  SELECT &#x27;2024-01-01&#x27;
+  UNION ALL
+  SELECT date(month_start, &#x27;+1 month&#x27;) FROM months WHERE month_start &lt; &#x27;2025-12-01&#x27;
+),
+monthly AS (
+  SELECT date(return_date, &#x27;start of month&#x27;) AS month_start, COUNT(*) AS returns
+  FROM returns
+  GROUP BY month_start
+)
+SELECT strftime(&#x27;%Y-%m&#x27;, m.month_start) AS return_month,
+       COALESCE(r.returns, 0) AS returns
+FROM months AS m
+LEFT JOIN monthly AS r ON r.month_start = m.month_start
+ORDER BY m.month_start;</template></section>
+<section class="ex" id="ex-2" data-ex="10-time-analysis/01-date-spines#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Quiet days in the East region</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>List every day in <strong>March 2025</strong> on which the <strong>East</strong> region had <strong>no orders</strong>. Return one column, <code>day</code>, as text in
+<code>YYYY-MM-DD</code> format, sorted by <code>day</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Quiet days in the East region</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Build a daily spine for 1 to 31 March 2025. Aggregate East orders by <code>date(order_date)</code> in a CTE, LEFT JOIN, and
+keep the rows where the joined side is NULL.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">days</span>(day) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-03-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(day, <span class="s">&#x27;+1 day&#x27;</span>) <span class="k">FROM</span> days <span class="k">WHERE</span> day &lt; <span class="s">&#x27;2025-03-31&#x27;</span>
+),
+east <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">DISTINCT</span> <span class="f">date</span>(order_date) <span class="k">AS</span> day
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> region = <span class="s">&#x27;East&#x27;</span>
+)
+<span class="k">SELECT</span> d.day
+<span class="k">FROM</span> days <span class="k">AS</span> d
+<span class="k">LEFT</span> <span class="k">JOIN</span> east <span class="k">AS</span> e <span class="k">ON</span> e.day = d.day
+<span class="k">WHERE</span> e.day <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">ORDER</span> <span class="k">BY</span> d.day;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>East had orders on only 4 days in March 2025, so 27 days come back. The region filter sits inside the CTE; putting
+it in the outer WHERE would remove every unmatched day.</p></details><template class="sol-src">WITH RECURSIVE days(day) AS (
+  SELECT &#x27;2025-03-01&#x27;
+  UNION ALL
+  SELECT date(day, &#x27;+1 day&#x27;) FROM days WHERE day &lt; &#x27;2025-03-31&#x27;
+),
+east AS (
+  SELECT DISTINCT date(order_date) AS day
+  FROM orders
+  WHERE region = &#x27;East&#x27;
+)
+SELECT d.day
+FROM days AS d
+LEFT JOIN east AS e ON e.day = d.day
+WHERE e.day IS NULL
+ORDER BY d.day;</template></section>
+<section class="ex" id="ex-3" data-ex="10-time-analysis/01-date-spines#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Monthly revenue grid by channel</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For every month of <strong>2025</strong> and every channel (<code>Marketplace</code>, <code>Online</code>, <code>Store</code>), return <code>order_month</code> (text,
+<code>YYYY-MM</code>), <code>channel</code> and <code>revenue</code>: the sum of <code>quantity * unit_price * (1 - discount)</code> for non-cancelled orders,
+rounded to 2 decimals, with 0 where there were no sales. One row per month per channel (36 rows), sorted by
+<code>order_month</code>, then <code>channel</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Monthly revenue grid by channel</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>CROSS JOIN a monthly spine with <code>SELECT DISTINCT channel FROM orders</code>. Aggregate revenue by month start and channel
+in a CTE (excluding <code>status = 'Cancelled'</code>), then LEFT JOIN on both keys.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">FROM</span> months <span class="k">WHERE</span> month_start &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+),
+channels <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">DISTINCT</span> channel <span class="k">FROM</span> orders
+),
+rev <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">date</span>(o.order_date, <span class="s">&#x27;start of month&#x27;</span>) <span class="k">AS</span> month_start,
+         o.channel,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> month_start, o.channel
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, m.month_start) <span class="k">AS</span> order_month,
+       c.channel,
+       <span class="f">ROUND</span>(<span class="f">COALESCE</span>(r.revenue, <span class="m">0</span>), <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> months <span class="k">AS</span> m
+<span class="k">CROSS</span> <span class="k">JOIN</span> channels <span class="k">AS</span> c
+<span class="k">LEFT</span> <span class="k">JOIN</span> rev <span class="k">AS</span> r
+       <span class="k">ON</span> r.month_start = m.month_start
+      <span class="k">AND</span> r.channel = c.channel
+<span class="k">ORDER</span> <span class="k">BY</span> order_month, c.channel;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The CROSS JOIN guarantees 12 x 3 rows before any data arrives. Brightcart happens to sell in every channel every
+month, but the query would still return 36 rows if a channel had a dead month, which is exactly what a dashboard
+feed needs.</p></details><template class="sol-src">WITH RECURSIVE months(month_start) AS (
+  SELECT &#x27;2025-01-01&#x27;
+  UNION ALL
+  SELECT date(month_start, &#x27;+1 month&#x27;) FROM months WHERE month_start &lt; &#x27;2025-12-01&#x27;
+),
+channels AS (
+  SELECT DISTINCT channel FROM orders
+),
+rev AS (
+  SELECT date(o.order_date, &#x27;start of month&#x27;) AS month_start,
+         o.channel,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY month_start, o.channel
+)
+SELECT strftime(&#x27;%Y-%m&#x27;, m.month_start) AS order_month,
+       c.channel,
+       ROUND(COALESCE(r.revenue, 0), 2) AS revenue
+FROM months AS m
+CROSS JOIN channels AS c
+LEFT JOIN rev AS r
+       ON r.month_start = m.month_start
+      AND r.channel = c.channel
+ORDER BY order_month, c.channel;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="10-time-analysis/01-date-spines#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>A query groups 2025 orders by <code>strftime('%Y-%m', order_date)</code> for one store and returns 10 rows. What is the most likely reason?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>The store opened in March 2025</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>Two months had no orders, and GROUP BY cannot create groups for values that do not exist</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>strftime</code> returns NULL for some months</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>GROUP BY merges months with equal counts</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">GROUP BY only makes groups from existing rows. A month with no orders disappears instead of showing 0. A date spine plus LEFT JOIN restores it. The store might have opened late, but you would have to check; the missing-months behavior is guaranteed.</p></div></div>
+<div class="chk" data-chk="10-time-analysis/01-date-spines#c2" data-a="2"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>You LEFT JOIN a monthly spine to an aggregated CTE and get <code>NULL</code> for months with no orders. What turns them into 0?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>Adding <code>WHERE orders IS NOT NULL</code> to the outer query</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>COUNT(*)</code> on the outer query</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>COALESCE(orders, 0)</code> in the SELECT list</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>Changing the LEFT JOIN to an INNER JOIN</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">COALESCE returns its first non-NULL argument, so missing months become 0. <code>WHERE orders IS NOT NULL</code> removes those months instead of filling them, an INNER JOIN also drops them, and an outer COUNT(*) would count the spine row itself and return 1.</p></div></div>
+<div class="chk" data-chk="10-time-analysis/01-date-spines#c3" data-a="0"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Why does a spine for "every month start" begin at the 1st rather than at the 31st?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>Adding a month to the 31st can overflow into the following month or clamp to a shorter month, so the dates drift</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span><code>date()</code> does not accept day numbers above 28</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Recursive CTEs cannot produce more than 28 rows</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>The 1st is required by the SQL standard</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>date('2025-01-31', '+1 month')</code> gives <code>2025-03-03</code> in SQLite, and PostgreSQL clamps to 28 February. Month starts always step cleanly.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>GROUP BY</code> returns only periods that have rows; empty days and months disappear silently.</li>
+<li>Generate a date spine with a recursive CTE, aggregate the facts in a CTE, LEFT JOIN, and <code>COALESCE</code> to 0.</li>
+<li>Keep right-table filters out of the outer <code>WHERE</code>, or the LEFT JOIN becomes an inner join.</li>
+<li>CROSS JOIN the spine with a category list for complete period-by-category grids, and fill gaps before using
+  row-based window frames.</li>
+</ul><div class="lesson-done" data-lesson="10-time-analysis/01-date-spines" data-review="GROUP BY only returns periods that have rows, so start from a generated date spine and LEFT JOIN the data onto it, using COALESCE to turn the gaps into zeros."><p class="ld-review"><strong>Key idea:</strong> GROUP BY only returns periods that have rows, so start from a generated date spine and LEFT JOIN the data onto it, using COALESCE to turn the gaps into zeros.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/09-data-cleaning/06-data-quality-checks.html"><span>Previous</span>Data quality checks</a><a class="pg-next" href="../../course/10-time-analysis/02-period-over-period.html"><span>Next</span>Month-over-month and year-over-year</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

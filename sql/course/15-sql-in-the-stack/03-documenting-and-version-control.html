@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documenting, testing and versioning SQL | SQL for Data Analysts</title>
+<meta name="description" content="Documenting, testing and versioning SQL: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Queries that feed dashboards and finance reports are code; analytics teams keep them in Git, review them, document their grain and assumptions, and run automated tests s">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/15-sql-in-the-stack/03-documenting-and-version-control.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Documenting, testing and versioning SQL | SQL for Data Analysts">
+<meta property="og:description" content="Documenting, testing and versioning SQL: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Queries that feed dashboards and finance reports are code; analytics teams keep them in Git, review them, document their grain and assumptions, and run automated tests s">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/15-sql-in-the-stack/03-documenting-and-version-control.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/15-sql-in-the-stack/index.html">15 SQL in the analytics stack</a></li><li aria-current="page">Documenting, testing and versioning SQL</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 15</span><span class="ln-title">SQL in the analytics stack</span></summary><ol><li><a href="../../course/15-sql-in-the-stack/01-sql-for-power-bi.html" data-lesson="15-sql-in-the-stack/01-sql-for-power-bi"><span class="ls-n">1</span><span class="ls-t">SQL for Power BI and BI tools</span></a></li><li><a href="../../course/15-sql-in-the-stack/02-sql-and-python.html" data-lesson="15-sql-in-the-stack/02-sql-and-python"><span class="ls-n">2</span><span class="ls-t">SQL and Python (pandas)</span></a></li><li><a href="../../course/15-sql-in-the-stack/03-documenting-and-version-control.html" aria-current="page" data-lesson="15-sql-in-the-stack/03-documenting-and-version-control"><span class="ls-n">3</span><span class="ls-t">Documenting, testing and versioning SQL</span></a></li><li><a href="../../course/15-sql-in-the-stack/04-take-home-and-interviews.html" data-lesson="15-sql-in-the-stack/04-take-home-and-interviews"><span class="ls-n">4</span><span class="ls-t">Take-home tests and live SQL interviews</span></a></li><li><a href="../../course/15-sql-in-the-stack/quiz.html" class="ls-quiz" data-quiz="15-sql-in-the-stack"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="15-sql-in-the-stack/03-documenting-and-version-control"><header class="lesson-head"><p class="kicker">Module 15 · Lesson 3 of 4 · 40 min</p><h1>Documenting, testing and versioning SQL</h1><p class="job"><span class="job-label">On the job</span> Queries that feed dashboards and finance reports are code; analytics teams keep them in Git, review them, document their grain and assumptions, and run automated tests so a bad load is caught before a stakeholder sees it.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Document a query with a header (purpose, grain, sources, assumptions) and structure it with CTEs</li><li>Write data tests as SQL queries that return failing rows (unique, not null, accepted values, relationships)</li><li>Explain the core dbt ideas (models, ref, sources, materializations and tests)</li><li>Keep SQL in Git with a README, small commits and reviews</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Six months ago you wrote the query behind the regional revenue dashboard. Today the numbers look wrong, you are
+on leave, and a colleague has to fix it. Can they tell what the query was meant to count, which rows it
+excludes and why, and what changed last week? Documentation, tests and version control are what make that
+possible. They are also what hiring managers look for in a take-home or portfolio.</p>
+<h2 id="a-query-header-and-why-comments">A query header and why-comments</h2>
+<p>Start every saved query with a short header. The most important line is the <strong>grain</strong>: what one row means.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A documented query</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: A documented query</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">/*
+  Purpose : Monthly net revenue and order count by region, for the Regional Sales dashboard.
+  Grain   : one row per region per month (YYYY-MM).
+  Sources : orders, order_items.
+  Rules   : revenue = quantity * unit_price * (1 - discount); cancelled orders excluded;
+            returned orders are included (refunds are reported separately).
+  Owner   : analytics team. Last change: 2026-01-05, added order_count.
+*/</span>
+<span class="k">SELECT</span> o.region,
+       <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date)                                <span class="k">AS</span> month,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id)                                     <span class="k">AS</span> order_count,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)), <span class="m">2</span>) <span class="k">AS</span> net_revenue
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>                 <span class="c">-- finance counts cancellations as never sold</span>
+  <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-10-01&#x27;</span>            <span class="c">-- dashboard shows the last quarter only</span>
+  <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> o.region, <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date)
+<span class="k">ORDER</span> <span class="k">BY</span> month, o.region;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">/*
+  Purpose : Monthly net revenue and order count by region, for the Regional Sales dashboard.
+  Grain   : one row per region per month (YYYY-MM).
+  Sources : orders, order_items.
+  Rules   : revenue = quantity * unit_price * (1 - discount); cancelled orders excluded;
+            returned orders are included (refunds are reported separately).
+  Owner   : analytics team. Last change: 2026-01-05, added order_count.
+*/
+SELECT o.region,
+       strftime(&#x27;%Y-%m&#x27;, o.order_date)                                AS month,
+       COUNT(DISTINCT o.order_id)                                     AS order_count,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS net_revenue
+FROM orders o
+JOIN order_items oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;                 -- finance counts cancellations as never sold
+  AND o.order_date &gt;= &#x27;2025-10-01&#x27;            -- dashboard shows the last quarter only
+  AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+GROUP BY o.region, strftime(&#x27;%Y-%m&#x27;, o.order_date)
+ORDER BY month, o.region;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Inline comments explain <strong>why</strong>, not what: <code>-- finance counts cancellations as never sold</code> saves a debate;
+<code>-- filter status</code> repeats the code. Write the business rule and its source, and date the decisions people will
+question later.</p>
+<h2 id="structure-long-queries-with-ctes">Structure long queries with CTEs</h2>
+<p>A query that nests three subqueries reads inside out. The same logic as a chain of named CTEs reads top to
+bottom, and each step can be run and checked alone. A common convention (used by dbt projects) is:</p>
+<ol>
+<li><strong>Import CTEs</strong>: one per source table, selecting only the needed columns and rows.</li>
+<li><strong>Logical CTEs</strong>: one transformation each, named for what they produce.</li>
+<li><strong>Final SELECT</strong>: simple, often <code>SELECT * FROM final</code>.</li>
+</ol>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A model structured as import, logical and final CTEs</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: A model structured as import, logical and final CTEs</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> orders_src <span class="k">AS</span> (                      <span class="c">-- import</span>
+  <span class="k">SELECT</span> order_id, customer_id, order_date
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+),
+items_src <span class="k">AS</span> (                            <span class="c">-- import</span>
+  <span class="k">SELECT</span> order_id, quantity * unit_price * (<span class="m">1</span> - discount) <span class="k">AS</span> line_revenue
+  <span class="k">FROM</span> order_items
+),
+order_revenue <span class="k">AS</span> (                        <span class="c">-- logical: one row per order</span>
+  <span class="k">SELECT</span> o.order_id, o.customer_id, o.order_date, <span class="f">SUM</span>(i.line_revenue) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders_src o
+  <span class="k">JOIN</span> items_src i <span class="k">ON</span> i.order_id = o.order_id
+  <span class="k">GROUP</span> <span class="k">BY</span> o.order_id, o.customer_id, o.order_date
+),
+customer_summary <span class="k">AS</span> (                     <span class="c">-- logical: one row per customer</span>
+  <span class="k">SELECT</span> customer_id,
+         <span class="f">COUNT</span>(*)           <span class="k">AS</span> orders,
+         <span class="f">MIN</span>(order_date)    <span class="k">AS</span> first_order_at,
+         <span class="f">ROUND</span>(<span class="f">SUM</span>(revenue), <span class="m">2</span>) <span class="k">AS</span> lifetime_revenue
+  <span class="k">FROM</span> order_revenue
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+)
+<span class="k">SELECT</span> *                                  <span class="c">-- final</span>
+<span class="k">FROM</span> customer_summary
+<span class="k">ORDER</span> <span class="k">BY</span> lifetime_revenue <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH orders_src AS (                      -- import
+  SELECT order_id, customer_id, order_date
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+),
+items_src AS (                            -- import
+  SELECT order_id, quantity * unit_price * (1 - discount) AS line_revenue
+  FROM order_items
+),
+order_revenue AS (                        -- logical: one row per order
+  SELECT o.order_id, o.customer_id, o.order_date, SUM(i.line_revenue) AS revenue
+  FROM orders_src o
+  JOIN items_src i ON i.order_id = o.order_id
+  GROUP BY o.order_id, o.customer_id, o.order_date
+),
+customer_summary AS (                     -- logical: one row per customer
+  SELECT customer_id,
+         COUNT(*)           AS orders,
+         MIN(order_date)    AS first_order_at,
+         ROUND(SUM(revenue), 2) AS lifetime_revenue
+  FROM order_revenue
+  GROUP BY customer_id
+)
+SELECT *                                  -- final
+FROM customer_summary
+ORDER BY lifetime_revenue DESC
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Each CTE has one job and one grain. When a number looks wrong, replace the final <code>SELECT</code> with
+<code>SELECT * FROM order_revenue</code> and inspect the step before it.</p>
+<h2 id="data-tests-are-queries-that-return-failing-rows">Data tests are queries that return failing rows</h2>
+<p>A data test is a query that returns the rows breaking a rule; <strong>zero rows means the test passes</strong>. This is how
+dbt, Great Expectations and most data teams test tables. The four generic tests dbt ships with are:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Rule</th>
+<th>Query shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unique</code></td>
+<td>no duplicate values in a column</td>
+<td><code>GROUP BY col HAVING COUNT(*) &gt; 1</code></td>
+</tr>
+<tr>
+<td><code>not_null</code></td>
+<td>no NULLs in a column</td>
+<td><code>WHERE col IS NULL</code></td>
+</tr>
+<tr>
+<td><code>accepted_values</code></td>
+<td>only listed values appear</td>
+<td><code>WHERE col NOT IN (...)</code></td>
+</tr>
+<tr>
+<td><code>relationships</code></td>
+<td>every value exists in another table</td>
+<td>anti-join to the parent table</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Test: order_id is unique in orders (passes: no rows)</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Test: order_id is unique in orders (passes: no rows)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, <span class="f">COUNT</span>(*) <span class="k">AS</span> copies
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> order_id
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt; <span class="m">1</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT order_id, COUNT(*) AS copies
+FROM orders
+GROUP BY order_id
+HAVING COUNT(*) &gt; 1;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Test: accepted values for raw_leads.source (fails)</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Test: accepted values for raw_leads.source (fails)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> source, <span class="f">COUNT</span>(*) <span class="k">AS</span> failing_rows
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> source <span class="k">NOT</span> <span class="k">IN</span> (<span class="s">&#x27;Website&#x27;</span>, <span class="s">&#x27;LinkedIn&#x27;</span>, <span class="s">&#x27;Referral&#x27;</span>, <span class="s">&#x27;Trade Show&#x27;</span>)
+<span class="k">GROUP</span> <span class="k">BY</span> source;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT source, COUNT(*) AS failing_rows
+FROM raw_leads
+WHERE source NOT IN (&#x27;Website&#x27;, &#x27;LinkedIn&#x27;, &#x27;Referral&#x27;, &#x27;Trade Show&#x27;)
+GROUP BY source;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The second test fails: <code>'website'</code> and <code>'linkedin '</code> (with a trailing space) are not accepted labels. Note that
+NULL sources do not appear, because <code>NULL NOT IN (...)</code> is unknown, not true; dbt's <code>accepted_values</code> behaves the
+same way, which is why you pair it with a <code>not_null</code> test when NULL is also wrong.</p>
+<p>Beyond the generic four, write <strong>singular tests</strong> for business rules: refunds never exceed the line's revenue,
+<code>ship_date</code> is never before <code>order_date</code>, budgets exist for every month. Run them all together as a summary:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A test summary: one row per test</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: A test summary: one row per test</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="s">&#x27;orders.order_id unique&#x27;</span> <span class="k">AS</span> test,
+       (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> (<span class="k">SELECT</span> order_id <span class="k">FROM</span> orders
+                              <span class="k">GROUP</span> <span class="k">BY</span> order_id <span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt; <span class="m">1</span>)) <span class="k">AS</span> failures
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="s">&#x27;orders.customer_id relationships&#x27;</span>,
+       (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> orders o
+        <span class="k">WHERE</span> <span class="k">NOT</span> <span class="k">EXISTS</span> (<span class="k">SELECT</span> <span class="m">1</span> <span class="k">FROM</span> customers c <span class="k">WHERE</span> c.customer_id = o.customer_id))
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="s">&#x27;orders ship_date &gt;= order_date&#x27;</span>,
+       (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> orders <span class="k">WHERE</span> ship_date &lt; <span class="f">date</span>(order_date))
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="s">&#x27;customers.email not_null&#x27;</span>,
+       (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> customers <span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NULL</span>);
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14">SELECT &#x27;orders.order_id unique&#x27; AS test,
+       (SELECT COUNT(*) FROM (SELECT order_id FROM orders
+                              GROUP BY order_id HAVING COUNT(*) &gt; 1)) AS failures
+UNION ALL
+SELECT &#x27;orders.customer_id relationships&#x27;,
+       (SELECT COUNT(*) FROM orders o
+        WHERE NOT EXISTS (SELECT 1 FROM customers c WHERE c.customer_id = o.customer_id))
+UNION ALL
+SELECT &#x27;orders ship_date &gt;= order_date&#x27;,
+       (SELECT COUNT(*) FROM orders WHERE ship_date &lt; date(order_date))
+UNION ALL
+SELECT &#x27;customers.email not_null&#x27;,
+       (SELECT COUNT(*) FROM customers WHERE email IS NULL);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The email test reports 26 failures. That is not necessarily a data problem: email is optional for Brightcart
+customers. Decide per column whether a rule is a hard error, a warning, or not a rule at all, and write that
+decision down.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Testing only when something looks wrong</span></p><p>A test you run by hand after a complaint is already too late. Tests belong in the pipeline, run after every
+load, with a failure stopping the refresh or alerting the owner. At minimum, keep a test file next to each
+important query and run it before you publish numbers.</p></aside>
+<h2 id="dbt-in-one-page">dbt in one page</h2>
+<p><strong>dbt</strong> (data build tool) is the most common way analytics teams organize SQL transformations in a warehouse.
+Its core ideas map directly onto what you have learned:</p>
+<ul>
+<li>A <strong>model</strong> is one <code>SELECT</code> statement in a <code>.sql</code> file. dbt wraps it in <code>CREATE VIEW</code> or <code>CREATE TABLE AS</code> for
+  you; the choice is the model's <strong>materialization</strong> (<code>view</code>, <code>table</code>, <code>incremental</code>, <code>ephemeral</code>).</li>
+<li><code>{{ ref('stg_orders') }}</code> refers to another model. dbt uses these references to build models in dependency
+  order and to draw the lineage graph.</li>
+<li><code>{{ source('shop', 'orders') }}</code> refers to a raw table loaded by another tool.</li>
+<li><strong>Tests</strong> are declared in YAML and compiled to queries like the ones above. <code>dbt build</code> runs models and tests.</li>
+<li><strong>Docs</strong>: descriptions in the same YAML become a browsable documentation site.</li>
+</ul>
+<figure class="code"><figcaption><span class="lang">Text</span><button type="button" class="btn-copy" aria-label="Copy Text code">Copy</button></figcaption><pre tabindex="0"><code>models/
+  staging/
+    stg_orders.sql          -- one cleaned model per source table
+    stg_order_items.sql
+    _staging.yml            -- sources, descriptions, tests
+  marts/
+    fct_order_revenue.sql   -- business-level models for BI
+    dim_customers.sql
+    _marts.yml</code></pre></figure>
+<figure class="code"><figcaption><span class="lang">Text</span><button type="button" class="btn-copy" aria-label="Copy Text code">Copy</button></figcaption><pre tabindex="0"><code>-- models/marts/fct_order_revenue.sql
+{{ config(materialized=&#x27;table&#x27;) }}
+
+with orders as (
+    select * from {{ ref(&#x27;stg_orders&#x27;) }}
+    where status &lt;&gt; &#x27;Cancelled&#x27;
+),
+items as (
+    select * from {{ ref(&#x27;stg_order_items&#x27;) }}
+)
+select
+    o.order_id,
+    o.customer_id,
+    o.order_date,
+    sum(i.quantity * i.unit_price * (1 - i.discount)) as revenue
+from orders o
+join items i on i.order_id = o.order_id
+group by 1, 2, 3</code></pre></figure>
+<figure class="code"><figcaption><span class="lang">YAML</span><button type="button" class="btn-copy" aria-label="Copy YAML code">Copy</button></figcaption><pre tabindex="0"><code># models/marts/_marts.yml
+version: 2
+models:
+  - name: fct_order_revenue
+    description: &quot;One row per non-cancelled order with its net revenue (INR).&quot;
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref(&#x27;dim_customers&#x27;)
+              field: customer_id</code></pre></figure>
+<p>dbt is not required for a first analyst job, but recognizing models, <code>ref</code>, materializations and tests will make
+you productive in teams that use it, and its conventions improve any SQL project.</p>
+<h2 id="version-control-with-git">Version control with Git</h2>
+<p>Git records every change to your files, who made it and why, and lets a teammate review a change before it goes
+live. For SQL that means you can answer "what changed in the revenue query last Tuesday?" in seconds.</p>
+<figure class="code"><figcaption><span class="lang">Shell</span><button type="button" class="btn-copy" aria-label="Copy Shell code">Copy</button></figcaption><pre tabindex="0"><code>git init brightcart-analytics &amp;&amp; cd brightcart-analytics
+git add queries/regional_revenue.sql tests/test_orders.sql README.md
+git commit -m &quot;Add regional revenue query and order tests&quot;
+
+git switch -c exclude-returns          # a branch for the change
+# ...edit queries/regional_revenue.sql...
+git diff                               # review exactly what changed
+git commit -am &quot;Exclude returned orders from net revenue (finance request, 2026-01-12)&quot;
+git push -u origin exclude-returns     # then open a pull request for review</code></pre></figure>
+<p>Habits that make SQL easy to review:</p>
+<ul>
+<li><strong>One column per line</strong> and consistent formatting, so a diff shows exactly which column or condition changed.</li>
+<li><strong>Small commits with messages that say why</strong>: "Exclude returned orders (finance request)", not "update".</li>
+<li><strong>Never commit secrets or data</strong>: passwords and connection strings go in environment variables, and a
+  <code>.gitignore</code> excludes <code>.env</code>, extracts and <code>*.csv</code> outputs.</li>
+<li><strong>A README</strong> at the top of the repository.</li>
+</ul>
+<figure class="code"><figcaption><span class="lang">Text</span><button type="button" class="btn-copy" aria-label="Copy Text code">Copy</button></figcaption><pre tabindex="0"><code># Brightcart regional reporting
+
+Queries behind the Regional Sales dashboard (Power BI, refreshed daily at 06:00 IST).
+
+## Contents
+- queries/regional_revenue.sql   one row per region per month; net revenue excl. cancelled orders
+- queries/customer_summary.sql   one row per customer; lifetime revenue and first order date
+- tests/test_orders.sql          data tests; every test must return 0 failures
+
+## Definitions
+- Net revenue = quantity * unit_price * (1 - discount), cancelled orders excluded.
+
+## How to run
+1. Set BRIGHTCART_DB_URL in your environment (never in the code).
+2. Run tests/test_orders.sql; stop if any test reports failures.
+3. Refresh the dashboard.
+
+## Owner
+Analytics team (#analytics-help). Changes via pull request.</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="15-sql-in-the-stack/03-documenting-and-version-control#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>A test summary for raw_leads</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Write one query that returns a row per test with columns <code>test</code> and <code>failures</code>, in this order:
+<code>'lead_id unique'</code> (number of <code>lead_id</code> values appearing more than once), <code>'email not_null'</code> (rows with NULL
+<code>email</code>) and <code>'source accepted_values'</code> (rows whose <code>source</code> is not one of <code>'Website'</code>, <code>'LinkedIn'</code>,
+<code>'Referral'</code>, <code>'Trade Show'</code>; NULL sources do not count as failures). Order the rows as listed (use a
+<code>test_order</code> column of 1, 2, 3 for sorting, but do not return it).</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: A test summary for raw_leads</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Three SELECTs joined with UNION ALL, each returning a label, a scalar COUNT and a number for sorting. Wrap them in
+a subquery or CTE and <code>ORDER BY test_order</code>, selecting only <code>test</code> and <code>failures</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> tests <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="m">1</span> <span class="k">AS</span> test_order, <span class="s">&#x27;lead_id unique&#x27;</span> <span class="k">AS</span> test,
+         (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> (<span class="k">SELECT</span> lead_id <span class="k">FROM</span> raw_leads
+                                <span class="k">GROUP</span> <span class="k">BY</span> lead_id <span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt; <span class="m">1</span>)) <span class="k">AS</span> failures
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="m">2</span>, <span class="s">&#x27;email not_null&#x27;</span>,
+         (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> raw_leads <span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NULL</span>)
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="m">3</span>, <span class="s">&#x27;source accepted_values&#x27;</span>,
+         (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> raw_leads
+          <span class="k">WHERE</span> source <span class="k">NOT</span> <span class="k">IN</span> (<span class="s">&#x27;Website&#x27;</span>, <span class="s">&#x27;LinkedIn&#x27;</span>, <span class="s">&#x27;Referral&#x27;</span>, <span class="s">&#x27;Trade Show&#x27;</span>))
+)
+<span class="k">SELECT</span> test, failures
+<span class="k">FROM</span> tests
+<span class="k">ORDER</span> <span class="k">BY</span> test_order;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>lead_id</code> is the primary key, so its test passes with 0. Email and source fail: the export has missing emails and
+inconsistent source labels, exactly what the data-cleaning module fixes. A summary like this is a quick health
+report to run after each load.</p></details><template class="sol-src">WITH tests AS (
+  SELECT 1 AS test_order, &#x27;lead_id unique&#x27; AS test,
+         (SELECT COUNT(*) FROM (SELECT lead_id FROM raw_leads
+                                GROUP BY lead_id HAVING COUNT(*) &gt; 1)) AS failures
+  UNION ALL
+  SELECT 2, &#x27;email not_null&#x27;,
+         (SELECT COUNT(*) FROM raw_leads WHERE email IS NULL)
+  UNION ALL
+  SELECT 3, &#x27;source accepted_values&#x27;,
+         (SELECT COUNT(*) FROM raw_leads
+          WHERE source NOT IN (&#x27;Website&#x27;, &#x27;LinkedIn&#x27;, &#x27;Referral&#x27;, &#x27;Trade Show&#x27;))
+)
+SELECT test, failures
+FROM tests
+ORDER BY test_order;</template></section>
+<section class="ex" id="ex-2" data-ex="15-sql-in-the-stack/03-documenting-and-version-control#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Refactor into CTEs</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Rewrite this nested query as a chain of CTEs (an import CTE for 2025 non-cancelled orders, a logical CTE with one
+row per customer, and a final SELECT):
+<code>SELECT segment, COUNT(*) AS customers, ROUND(AVG(orders), 2) AS avg_orders FROM (SELECT c.segment, o.customer_id, COUNT(*) AS orders FROM (SELECT * FROM orders WHERE status &lt;&gt; 'Cancelled' AND order_date &gt;= '2025-01-01' AND order_date &lt; '2026-01-01') o JOIN customers c ON c.customer_id = o.customer_id GROUP BY c.segment, o.customer_id) t GROUP BY segment</code>.
+Return <code>segment</code>, <code>customers</code> and <code>avg_orders</code>, one row per segment, ordered by <code>segment</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Refactor into CTEs</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>WITH orders_2025 AS (...), customer_orders AS (... GROUP BY c.segment, o.customer_id) SELECT segment, ... FROM customer_orders GROUP BY segment ORDER BY segment;</code></p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> orders_2025 <span class="k">AS</span> (
+  <span class="k">SELECT</span> order_id, customer_id
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+),
+customer_orders <span class="k">AS</span> (
+  <span class="k">SELECT</span> c.segment, o.customer_id, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+  <span class="k">FROM</span> orders_2025 o
+  <span class="k">JOIN</span> customers c <span class="k">ON</span> c.customer_id = o.customer_id
+  <span class="k">GROUP</span> <span class="k">BY</span> c.segment, o.customer_id
+)
+<span class="k">SELECT</span> segment,
+       <span class="f">COUNT</span>(*)               <span class="k">AS</span> customers,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(orders), <span class="m">2</span>)  <span class="k">AS</span> avg_orders
+<span class="k">FROM</span> customer_orders
+<span class="k">GROUP</span> <span class="k">BY</span> segment
+<span class="k">ORDER</span> <span class="k">BY</span> segment;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The result is identical, but each step now has a name and a grain: orders, then customers, then segments. The
+import CTE also selects only the two columns needed instead of <code>SELECT *</code>.</p></details><template class="sol-src">WITH orders_2025 AS (
+  SELECT order_id, customer_id
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+    AND order_date &gt;= &#x27;2025-01-01&#x27;
+    AND order_date &lt;  &#x27;2026-01-01&#x27;
+),
+customer_orders AS (
+  SELECT c.segment, o.customer_id, COUNT(*) AS orders
+  FROM orders_2025 o
+  JOIN customers c ON c.customer_id = o.customer_id
+  GROUP BY c.segment, o.customer_id
+)
+SELECT segment,
+       COUNT(*)               AS customers,
+       ROUND(AVG(orders), 2)  AS avg_orders
+FROM customer_orders
+GROUP BY segment
+ORDER BY segment;</template></section>
+<section class="ex" id="ex-3" data-ex="15-sql-in-the-stack/03-documenting-and-version-control#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>A singular test for stores</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Write a singular test that returns the failing rows for this rule: every order with <code>channel = 'Store'</code> must have
+a <code>store_id</code> that exists in <code>stores</code>, and every order with another channel must have a NULL <code>store_id</code>. To show the
+test's shape, return one row with <code>failures</code>, the number of orders breaking either part of the rule.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: A singular test for stores</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Count orders where <code>(channel = 'Store' AND NOT EXISTS (matching store))</code> OR <code>(channel &lt;&gt; 'Store' AND store_id IS NOT NULL)</code>.
+A Store order with a NULL <code>store_id</code> also fails the first part, because no store matches NULL.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> failures
+<span class="k">FROM</span> orders o
+<span class="k">WHERE</span> (o.channel = <span class="s">&#x27;Store&#x27;</span>
+       <span class="k">AND</span> <span class="k">NOT</span> <span class="k">EXISTS</span> (<span class="k">SELECT</span> <span class="m">1</span> <span class="k">FROM</span> stores s <span class="k">WHERE</span> s.store_id = o.store_id))
+   <span class="k">OR</span> (o.channel &lt;&gt; <span class="s">&#x27;Store&#x27;</span> <span class="k">AND</span> o.store_id <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>);</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The test returns 0: the data follows the rule. In a test file you would return the failing orders themselves
+(<code>SELECT o.*</code>) so whoever investigates sees them directly; the count form fits a summary like the one above.</p></details><template class="sol-src">SELECT COUNT(*) AS failures
+FROM orders o
+WHERE (o.channel = &#x27;Store&#x27;
+       AND NOT EXISTS (SELECT 1 FROM stores s WHERE s.store_id = o.store_id))
+   OR (o.channel &lt;&gt; &#x27;Store&#x27; AND o.store_id IS NOT NULL);</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="15-sql-in-the-stack/03-documenting-and-version-control#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>What is the most important line in a query's header comment?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>The author's name</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>The grain: what one row of the result represents</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>The date the database was installed</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>The number of lines in the query</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Knowing the grain tells a reader how to aggregate and join the result safely. Owner and change history help too, but a misunderstood grain causes wrong numbers.</p></div></div>
+<div class="chk" data-chk="15-sql-in-the-stack/03-documenting-and-version-control#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>A dbt <code>not_null</code> test on <code>orders.customer_id</code> passes. What did the compiled test query return?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>One row saying "passed"</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>Zero rows</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>Every order</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>The number of customers</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Data tests are queries that return failing rows. No rows means no NULLs were found.</p></div></div>
+<div class="chk" data-chk="15-sql-in-the-stack/03-documenting-and-version-control#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Which commit message is most useful to a teammate reviewing history six months later?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>"fix"</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>"updated query"</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>"Exclude returned orders from net revenue (finance request, 2026-01-12)"</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>"changes from Friday"</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">A good message says what changed and why, so a reviewer can connect a change in the numbers to a decision.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Every saved query gets a header with purpose, grain, sources and rules; comments explain why.</li>
+<li>Structure long queries as import CTEs, logical CTEs and a simple final SELECT.</li>
+<li>Data tests are queries that return failing rows: unique, not null, accepted values, relationships, plus business rules.</li>
+<li>dbt models are SELECT statements connected with <code>ref</code>, materialized as views or tables and tested from YAML.</li>
+<li>Keep SQL in Git with a README, small explained commits, reviews and no secrets.</li>
+</ul><div class="lesson-done" data-lesson="15-sql-in-the-stack/03-documenting-and-version-control" data-review="Treat SQL like code, with a header that states the grain, CTEs that read top to bottom, tests that return failing rows, and every change committed to Git and reviewed."><p class="ld-review"><strong>Key idea:</strong> Treat SQL like code, with a header that states the grain, CTEs that read top to bottom, tests that return failing rows, and every change committed to Git and reviewed.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/15-sql-in-the-stack/02-sql-and-python.html"><span>Previous</span>SQL and Python (pandas)</a><a class="pg-next" href="../../course/15-sql-in-the-stack/04-take-home-and-interviews.html"><span>Next</span>Take-home tests and live SQL interviews</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

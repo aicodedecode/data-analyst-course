@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top N per group | SQL for Data Analysts</title>
+<meta name="description" content="Top N per group: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Leaderboards such as best products per category, top customers per region or the strongest store each month are some of the most common requests an analyst gets, and each one is the same three-">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/14-analytics-patterns/01-top-n-per-group.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Top N per group | SQL for Data Analysts">
+<meta property="og:description" content="Top N per group: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Leaderboards such as best products per category, top customers per region or the strongest store each month are some of the most common requests an analyst gets, and each one is the same three-">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/14-analytics-patterns/01-top-n-per-group.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/14-analytics-patterns/index.html">14 Analytics patterns</a></li><li aria-current="page">Top N per group</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 14</span><span class="ln-title">Analytics patterns</span></summary><ol><li><a href="../../course/14-analytics-patterns/01-top-n-per-group.html" aria-current="page" data-lesson="14-analytics-patterns/01-top-n-per-group"><span class="ls-n">1</span><span class="ls-t">Top N per group</span></a></li><li><a href="../../course/14-analytics-patterns/02-gaps-and-islands.html" data-lesson="14-analytics-patterns/02-gaps-and-islands"><span class="ls-n">2</span><span class="ls-t">Gaps and islands</span></a></li><li><a href="../../course/14-analytics-patterns/03-pivot-unpivot.html" data-lesson="14-analytics-patterns/03-pivot-unpivot"><span class="ls-n">3</span><span class="ls-t">Pivoting and unpivoting</span></a></li><li><a href="../../course/14-analytics-patterns/04-latest-record-dedup.html" data-lesson="14-analytics-patterns/04-latest-record-dedup"><span class="ls-n">4</span><span class="ls-t">Latest record per key</span></a></li><li><a href="../../course/14-analytics-patterns/05-share-and-growth.html" data-lesson="14-analytics-patterns/05-share-and-growth"><span class="ls-n">5</span><span class="ls-t">Market share, YoY and contribution</span></a></li><li><a href="../../course/14-analytics-patterns/06-pareto-and-rfm.html" data-lesson="14-analytics-patterns/06-pareto-and-rfm"><span class="ls-n">6</span><span class="ls-t">Pareto (ABC) and RFM segmentation</span></a></li><li><a href="../../course/14-analytics-patterns/07-medians-and-percentiles.html" data-lesson="14-analytics-patterns/07-medians-and-percentiles"><span class="ls-n">7</span><span class="ls-t">Medians and percentiles without built-ins</span></a></li><li><a href="../../course/14-analytics-patterns/quiz.html" class="ls-quiz" data-quiz="14-analytics-patterns"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="14-analytics-patterns/01-top-n-per-group"><header class="lesson-head"><p class="kicker">Module 14 · Lesson 1 of 7 · 35 min</p><h1>Top N per group</h1><p class="job"><span class="job-label">On the job</span> Leaderboards such as best products per category, top customers per region or the strongest store each month are some of the most common requests an analyst gets, and each one is the same three-step pattern.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Build a top-N-per-group query in three steps (aggregate, rank, filter)</li><li>Choose ROW_NUMBER, RANK or DENSE_RANK from what the business wants to happen on a tie</li><li>Write the correlated-subquery alternative and explain when it is acceptable</li><li>Roll everything outside the top N into an "Other" row for a chart</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The category managers want "the top 3 products in each category by 2025 revenue" for the annual review. You met the
+idea in <a href="../08-window-functions/02-ranking.html">ranking functions</a>. This lesson turns it into a pattern you can
+apply without thinking, then deals with what goes wrong in real requests: ties at the cut-off, databases without the
+function you want, and charts that need an "Other" bar.</p>
+<h2 id="the-three-step-pattern">The three-step pattern</h2>
+<p>Every top-N-per-group query has the same shape:</p>
+<ol>
+<li><strong>Aggregate</strong> to the grain you rank: one row per product, with its revenue.</li>
+<li><strong>Rank</strong> inside each group with <code>PARTITION BY group ORDER BY measure DESC</code>.</li>
+<li><strong>Filter</strong> the rank in an outer query, because a window function cannot appear in <code>WHERE</code>.</li>
+</ol>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Top 3 products by 2025 revenue in each category</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Top 3 products by 2025 revenue in each category</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> product_rev <span class="k">AS</span> (                       <span class="c">-- 1. one row per product</span>
+  <span class="k">SELECT</span> p.category, p.product_name,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> order_items oi
+  <span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> p.category, p.product_name
+),
+ranked <span class="k">AS</span> (                                 <span class="c">-- 2. number products inside each category</span>
+  <span class="k">SELECT</span> category, product_name, revenue,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> category
+                            <span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>, product_name) <span class="k">AS</span> rn
+  <span class="k">FROM</span> product_rev
+)
+<span class="k">SELECT</span> category, rn, product_name, <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> ranked                                 <span class="c">-- 3. keep the top 3</span>
+<span class="k">WHERE</span> rn &lt;= <span class="m">3</span>
+<span class="k">ORDER</span> <span class="k">BY</span> category, rn;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH product_rev AS (                       -- 1. one row per product
+  SELECT p.category, p.product_name,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM order_items oi
+  JOIN orders o   ON o.order_id = oi.order_id
+  JOIN products p ON p.product_id = oi.product_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY p.category, p.product_name
+),
+ranked AS (                                 -- 2. number products inside each category
+  SELECT category, product_name, revenue,
+         ROW_NUMBER() OVER (PARTITION BY category
+                            ORDER BY revenue DESC, product_name) AS rn
+  FROM product_rev
+)
+SELECT category, rn, product_name, ROUND(revenue, 2) AS revenue
+FROM ranked                                 -- 3. keep the top 3
+WHERE rn &lt;= 3
+ORDER BY category, rn;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The result has 15 rows, three for each of the five categories. Notice where each filter lives: the date and status
+filters belong in step 1, because they define <em>which sales count</em>. Only the rank filter goes in step 3.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Using LIMIT for a per-group question</span></p><p><code>ORDER BY revenue DESC LIMIT 3</code> returns the three best products in the whole catalog, which will all be phones.
+<code>LIMIT</code> applies once to the final result; it knows nothing about groups. "Per category", "per region" or
+"per month" in a request means you need <code>PARTITION BY</code>.</p></aside>
+<h2 id="ties-decide-the-function">Ties decide the function</h2>
+<p>The three ranking functions only differ when two rows have the same value. That happens far more with counts than
+with money. Here is Fashion ranked by <strong>units</strong> sold in 2025:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Units sold in Fashion, three ways to rank</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Units sold in Fashion, three ways to rank</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> units <span class="k">AS</span> (
+  <span class="k">SELECT</span> p.product_name, <span class="f">SUM</span>(oi.quantity) <span class="k">AS</span> units
+  <span class="k">FROM</span> order_items oi
+  <span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+    <span class="k">AND</span> p.category = <span class="s">&#x27;Fashion&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> p.product_name
+)
+<span class="k">SELECT</span> product_name, units,
+       <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> units <span class="k">DESC</span>, product_name) <span class="k">AS</span> row_num,
+       <span class="f">RANK</span>()       <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> units <span class="k">DESC</span>)               <span class="k">AS</span> rnk,
+       <span class="f">DENSE_RANK</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> units <span class="k">DESC</span>)               <span class="k">AS</span> dense_rnk
+<span class="k">FROM</span> units
+<span class="k">ORDER</span> <span class="k">BY</span> units <span class="k">DESC</span>, product_name;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH units AS (
+  SELECT p.product_name, SUM(oi.quantity) AS units
+  FROM order_items oi
+  JOIN orders o   ON o.order_id = oi.order_id
+  JOIN products p ON p.product_id = oi.product_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+    AND p.category = &#x27;Fashion&#x27;
+  GROUP BY p.product_name
+)
+SELECT product_name, units,
+       ROW_NUMBER() OVER (ORDER BY units DESC, product_name) AS row_num,
+       RANK()       OVER (ORDER BY units DESC)               AS rnk,
+       DENSE_RANK() OVER (ORDER BY units DESC)               AS dense_rnk
+FROM units
+ORDER BY units DESC, product_name;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Two products sold 64 units and three sold 62. Ask for the "top 5" and each function gives a different answer:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Filter</th>
+<th>Rows kept</th>
+<th>What the reader sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>row_num &lt;= 5</code></td>
+<td>5</td>
+<td>Exactly five; one of the 64-unit products is dropped, chosen by the tie-breaker (here, alphabetically)</td>
+</tr>
+<tr>
+<td><code>rnk &lt;= 5</code></td>
+<td>6</td>
+<td>Both 64-unit products share 5th place</td>
+</tr>
+<tr>
+<td><code>dense_rnk &lt;= 6</code></td>
+<td>9</td>
+<td>Six distinct unit values, so all three 62-unit products are in</td>
+</tr>
+</tbody>
+</table></div>
+<p>There is no universally correct choice; there is the one the stakeholder agreed to. A dashboard tile with five slots
+needs <code>ROW_NUMBER</code> with a documented tie-breaker. A sales contest where two reps tie for third should use <code>RANK</code> so
+nobody is unfairly cut. "The three highest <em>distinct</em> prices" is <code>DENSE_RANK</code>. When the request does not say, ask, or
+use <code>RANK</code> and mention in your notes that ties made the list longer.</p>
+<h2 id="the-correlated-subquery-alternative">The correlated-subquery alternative</h2>
+<p>Before window functions were common (MySQL only gained them in version 8.0), analysts wrote top N per group with a
+correlated subquery: keep a row if fewer than N rows in the same group beat it.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Top 3 per category without window functions</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Top 3 per category without window functions</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> product_rev <span class="k">AS</span> (
+  <span class="k">SELECT</span> p.category, p.product_name,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> order_items oi
+  <span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> p.category, p.product_name
+)
+<span class="k">SELECT</span> a.category, a.product_name, <span class="f">ROUND</span>(a.revenue, <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> product_rev a
+<span class="k">WHERE</span> (<span class="k">SELECT</span> <span class="f">COUNT</span>(*)
+       <span class="k">FROM</span> product_rev b
+       <span class="k">WHERE</span> b.category = a.category
+         <span class="k">AND</span> b.revenue  &gt; a.revenue) &lt; <span class="m">3</span>
+<span class="k">ORDER</span> <span class="k">BY</span> a.category, a.revenue <span class="k">DESC</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH product_rev AS (
+  SELECT p.category, p.product_name,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM order_items oi
+  JOIN orders o   ON o.order_id = oi.order_id
+  JOIN products p ON p.product_id = oi.product_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY p.category, p.product_name
+)
+SELECT a.category, a.product_name, ROUND(a.revenue, 2) AS revenue
+FROM product_rev a
+WHERE (SELECT COUNT(*)
+       FROM product_rev b
+       WHERE b.category = a.category
+         AND b.revenue  &gt; a.revenue) &lt; 3
+ORDER BY a.category, a.revenue DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>It returns the same 15 rows. Counting the rows that are <em>strictly greater</em> is exactly how <code>RANK</code> works (rank = 1 +
+number of rows ahead of you), so this version keeps ties at the cut-off, like <code>RANK() &lt;= 3</code>. It is worth knowing for
+two reasons: you will meet it in older code, and interviewers sometimes ask for it. In production prefer the window
+version. The subquery runs once per row, so on a large table it compares every row with every other row in its group.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Shortcuts in other databases</span></p><p>Snowflake, BigQuery and Databricks filter windows directly with <code>QUALIFY</code>. PostgreSQL and SQL Server can run a
+"top N" subquery once per group with a lateral join, which is fast when an index matches the <code>ORDER BY</code>. SQL Server's
+<code>TOP (n) WITH TIES</code> and PostgreSQL 13+'s <code>FETCH FIRST n ROWS WITH TIES</code> keep ties like <code>RANK</code>.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">Snowflake</span><button type="button" class="btn-copy" aria-label="Copy Snowflake code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> category, product_name, revenue
+<span class="k">FROM</span> product_rev
+<span class="k">QUALIFY</span> <span class="f">RANK</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> category <span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>) &lt;= <span class="m">3</span>;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="c">-- One small &quot;top 3&quot; query per category, run by the lateral join</span>
+<span class="k">SELECT</span> c.category, t.product_name, t.revenue
+<span class="k">FROM</span> (<span class="k">SELECT</span> <span class="k">DISTINCT</span> category <span class="k">FROM</span> product_rev) <span class="k">AS</span> c
+<span class="k">CROSS</span> <span class="k">JOIN</span> <span class="k">LATERAL</span> (
+  <span class="k">SELECT</span> r.product_name, r.revenue
+  <span class="k">FROM</span> product_rev <span class="k">AS</span> r
+  <span class="k">WHERE</span> r.category = c.category
+  <span class="k">ORDER</span> <span class="k">BY</span> r.revenue <span class="k">DESC</span>
+  <span class="k">FETCH</span> <span class="k">FIRST</span> <span class="m">3</span> <span class="k">ROWS</span> <span class="k">WITH</span> <span class="k">TIES</span>
+) <span class="k">AS</span> t;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> c.category, t.product_name, t.revenue
+<span class="k">FROM</span> (<span class="k">SELECT</span> <span class="k">DISTINCT</span> category <span class="k">FROM</span> product_rev) <span class="k">AS</span> c
+<span class="k">CROSS</span> <span class="k">APPLY</span> (
+  <span class="k">SELECT</span> <span class="k">TOP</span> (<span class="m">3</span>) <span class="k">WITH</span> <span class="k">TIES</span> r.product_name, r.revenue
+  <span class="k">FROM</span> product_rev <span class="k">AS</span> r
+  <span class="k">WHERE</span> r.category = c.category
+  <span class="k">ORDER</span> <span class="k">BY</span> r.revenue <span class="k">DESC</span>
+) <span class="k">AS</span> t;</code></pre></figure>
+<h2 id="top-n-plus-other">Top N plus "Other"</h2>
+<p>Charts with 46 product bars are unreadable, so a common request is "top 3 per category, everything else as
+Other". Rank as before, then relabel instead of filtering:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Top 3 products per category, the rest grouped as Other</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Top 3 products per category, the rest grouped as Other</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> product_rev <span class="k">AS</span> (
+  <span class="k">SELECT</span> p.category, p.product_name,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> order_items oi
+  <span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> p.category, p.product_name
+),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> category, product_name, revenue,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> category
+                            <span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>, product_name) <span class="k">AS</span> rn
+  <span class="k">FROM</span> product_rev
+)
+<span class="k">SELECT</span> category,
+       <span class="k">CASE</span> <span class="k">WHEN</span> rn &lt;= <span class="m">3</span> <span class="k">THEN</span> product_name <span class="k">ELSE</span> <span class="s">&#x27;Other&#x27;</span> <span class="k">END</span> <span class="k">AS</span> product_group,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(revenue), <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> ranked
+<span class="k">GROUP</span> <span class="k">BY</span> category, <span class="k">CASE</span> <span class="k">WHEN</span> rn &lt;= <span class="m">3</span> <span class="k">THEN</span> product_name <span class="k">ELSE</span> <span class="s">&#x27;Other&#x27;</span> <span class="k">END</span>
+<span class="k">ORDER</span> <span class="k">BY</span> category, <span class="f">MIN</span>(rn);
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH product_rev AS (
+  SELECT p.category, p.product_name,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM order_items oi
+  JOIN orders o   ON o.order_id = oi.order_id
+  JOIN products p ON p.product_id = oi.product_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY p.category, p.product_name
+),
+ranked AS (
+  SELECT category, product_name, revenue,
+         ROW_NUMBER() OVER (PARTITION BY category
+                            ORDER BY revenue DESC, product_name) AS rn
+  FROM product_rev
+)
+SELECT category,
+       CASE WHEN rn &lt;= 3 THEN product_name ELSE &#x27;Other&#x27; END AS product_group,
+       ROUND(SUM(revenue), 2) AS revenue
+FROM ranked
+GROUP BY category, CASE WHEN rn &lt;= 3 THEN product_name ELSE &#x27;Other&#x27; END
+ORDER BY category, MIN(rn);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Each category now has four rows, and the revenue still adds up to the category total because nothing was filtered
+out. <code>ORDER BY MIN(rn)</code> keeps the top 3 in rank order and puts Other last, since its smallest rank is 4. Here
+<code>ROW_NUMBER</code> is the right function: with <code>RANK</code>, a tie at third place would put four named products on the chart.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Rank on the unrounded value</span></p><p>Round only in the final <code>SELECT</code>. If you round in step 1, two products that differ by a fraction of a rupee become
+a tie, and the ranking changes.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="14-analytics-patterns/01-top-n-per-group#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Two highest-paid people per department</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For each department, return the <strong>two highest-paid active employees</strong> (active means <code>termination_date IS NULL</code>).
+Return <code>department_id</code>, <code>first_name</code>, <code>last_name</code> and <code>salary</code>. If two people earn the same, the one with the lower
+<code>employee_id</code> ranks higher, so every department returns at most two rows.</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: Two highest-paid people per department</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> department_id, first_name, last_name, salary,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> department_id <span class="k">ORDER</span> <span class="k">BY</span> salary <span class="k">DESC</span>, employee_id) <span class="k">AS</span> rn
+  <span class="k">FROM</span> employees
+  <span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+)
+<span class="k">SELECT</span> department_id, first_name, last_name, salary
+<span class="k">FROM</span> ranked
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">WITH ranked AS (
+  SELECT department_id, first_name, last_name, salary,
+         ROW_NUMBER() OVER (PARTITION BY department_id ORDER BY salary DESC, employee_id) AS rn
+  FROM employees
+  WHERE termination_date IS NULL
+)
+SELECT department_id, first_name, last_name, salary
+FROM ranked</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Rank in a CTE with <code>ROW_NUMBER() OVER (PARTITION BY department_id ORDER BY salary DESC, employee_id)</code>, filter active
+employees inside the CTE, then keep <code>rn &lt;= 2</code> outside.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> department_id, first_name, last_name, salary,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> department_id
+                            <span class="k">ORDER</span> <span class="k">BY</span> salary <span class="k">DESC</span>, employee_id) <span class="k">AS</span> rn
+  <span class="k">FROM</span> employees
+  <span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+)
+<span class="k">SELECT</span> department_id, first_name, last_name, salary
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn &lt;= <span class="m">2</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The Executive department has a single active employee, so it returns one row: top N per group never invents rows.
+The active filter sits inside the CTE so that people who left cannot take a top-2 slot.</p></details><template class="sol-src">WITH ranked AS (
+  SELECT department_id, first_name, last_name, salary,
+         ROW_NUMBER() OVER (PARTITION BY department_id
+                            ORDER BY salary DESC, employee_id) AS rn
+  FROM employees
+  WHERE termination_date IS NULL
+)
+SELECT department_id, first_name, last_name, salary
+FROM ranked
+WHERE rn &lt;= 2;</template></section>
+<section class="ex" id="ex-2" data-ex="14-analytics-patterns/01-top-n-per-group#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Top 3 customers per region in 2025</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Find each region's <strong>three biggest customers by 2025 revenue</strong> (line revenue <code>quantity * unit_price * (1 - discount)</code>,
+cancelled orders excluded, orders placed in 2025). Use the region on the order. Return <code>region</code>, <code>customer_id</code> and
+<code>revenue</code> rounded to 2 decimals, at most three rows per region. Break revenue ties by the lower <code>customer_id</code>. Sort by
+<code>region</code>, then revenue from highest to lowest.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: Top 3 customers per region in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Aggregate to one row per region and customer, rank with <code>ROW_NUMBER() OVER (PARTITION BY region ORDER BY revenue DESC,
+customer_id)</code>, filter <code>rn &lt;= 3</code>, and sort by <code>region, rn</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> cust_rev <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.region, o.customer_id,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders o
+  <span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.region, o.customer_id
+),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> region, customer_id, revenue,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> region
+                            <span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>, customer_id) <span class="k">AS</span> rn
+  <span class="k">FROM</span> cust_rev
+)
+<span class="k">SELECT</span> region, customer_id, <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn &lt;= <span class="m">3</span>
+<span class="k">ORDER</span> <span class="k">BY</span> region, rn;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Sorting by <code>rn</code> reproduces the ranking order exactly, including the tie-breaker, which <code>ORDER BY revenue DESC</code> alone
+would not guarantee. Fifteen rows: three for each of the five regions.</p></details><template class="sol-src">WITH cust_rev AS (
+  SELECT o.region, o.customer_id,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders o
+  JOIN order_items oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY o.region, o.customer_id
+),
+ranked AS (
+  SELECT region, customer_id, revenue,
+         ROW_NUMBER() OVER (PARTITION BY region
+                            ORDER BY revenue DESC, customer_id) AS rn
+  FROM cust_rev
+)
+SELECT region, customer_id, ROUND(revenue, 2) AS revenue
+FROM ranked
+WHERE rn &lt;= 3
+ORDER BY region, rn;</template></section>
+<section class="ex" id="ex-3" data-ex="14-analytics-patterns/01-top-n-per-group#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Top 5 by units, ties included</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For each product category, list the products in the <strong>top 5 by units sold in 2025</strong> (sum of <code>quantity</code>, cancelled
+orders excluded, orders placed in 2025), and <strong>keep every product tied at the cut-off</strong>: if two products share 5th
+place, both appear. Return <code>category</code>, <code>product_name</code> and <code>units</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Top 5 by units, ties included</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>ROW_NUMBER</code> always stops at exactly five. Use a function that gives tied rows the same number, then keep numbers up
+to 5.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> units <span class="k">AS</span> (
+  <span class="k">SELECT</span> p.category, p.product_name, <span class="f">SUM</span>(oi.quantity) <span class="k">AS</span> units
+  <span class="k">FROM</span> order_items oi
+  <span class="k">JOIN</span> orders o   <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">JOIN</span> products p <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> p.category, p.product_name
+),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> category, product_name, units,
+         <span class="f">RANK</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> category <span class="k">ORDER</span> <span class="k">BY</span> units <span class="k">DESC</span>) <span class="k">AS</span> rnk
+  <span class="k">FROM</span> units
+)
+<span class="k">SELECT</span> category, product_name, units
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rnk &lt;= <span class="m">5</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The result has 26 rows, not 25: in Fashion two products tie at 64 units for 5th place and both are kept. Here
+<code>DENSE_RANK() &lt;= 5</code> happens to return the same rows, because the tie is at the boundary and no earlier ties exist.
+After an earlier tie the two would differ: <code>DENSE_RANK</code> would then admit more products than <code>RANK</code>.</p></details><template class="sol-src">WITH units AS (
+  SELECT p.category, p.product_name, SUM(oi.quantity) AS units
+  FROM order_items oi
+  JOIN orders o   ON o.order_id = oi.order_id
+  JOIN products p ON p.product_id = oi.product_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY p.category, p.product_name
+),
+ranked AS (
+  SELECT category, product_name, units,
+         RANK() OVER (PARTITION BY category ORDER BY units DESC) AS rnk
+  FROM units
+)
+SELECT category, product_name, units
+FROM ranked
+WHERE rnk &lt;= 5;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="14-analytics-patterns/01-top-n-per-group#c1" data-a="2"><div class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span><p>A stakeholder wants "the 3 best-selling products per category" for a dashboard with exactly three slots per
+category. Units sold often tie. What should you use?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code>RANK()</code> filtered with <code>&lt;= 3</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>DENSE_RANK()</code> filtered with <code>&lt;= 3</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>ROW_NUMBER()</code> with a documented tie-breaker in its <code>ORDER BY</code>, filtered with <code>&lt;= 3</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span><code>ORDER BY units DESC LIMIT 3</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Only ROW_NUMBER guarantees exactly three rows per group, and the tie-breaker makes the choice repeatable. RANK and DENSE_RANK can return more than three when there are ties, which breaks a fixed layout, and LIMIT ignores the categories entirely.</p></div></div>
+<div class="chk" data-chk="14-analytics-patterns/01-top-n-per-group#c2" data-a="1"><div class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><p>What does this correlated filter keep?</p>
+<pre tabindex="0"><code>WHERE (SELECT COUNT(*) FROM product_rev b
+       WHERE b.category = a.category AND b.revenue &gt; a.revenue) &lt; 3
+</code></pre></div><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>Exactly three products per category</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>The same rows as <code>RANK() OVER (PARTITION BY category ORDER BY revenue DESC) &lt;= 3</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>The same rows as <code>DENSE_RANK() OVER (PARTITION BY category ORDER BY revenue DESC) &lt;= 3</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>The three lowest-revenue products per category</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">A product's RANK is one plus the number of products strictly ahead of it, so "fewer than 3 ahead" is "rank 3 or better". Tied products have the same count, so ties at the cut-off are all kept, which is why it is not exactly three rows. DENSE_RANK would count distinct values ahead instead of rows.</p></div></div>
+<div class="chk" data-chk="14-analytics-patterns/01-top-n-per-group#c3" data-a="0"><div class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span><p>You compute the top 3 products per category by 2025 revenue. Where should the condition <code>o.order_date &gt;= '2025-01-01'</code>
+go?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>In the aggregation step, before ranking</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>In the outer query, next to <code>rn &lt;= 3</code></span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>In the window: <code>OVER (PARTITION BY category WHERE order_date &gt;= '2025-01-01')</code></span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>It does not matter; the result is the same</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The date filter defines which sales count, so it must be applied before revenue is summed and ranked. The ranked CTE no longer has an order date to filter on, and OVER has no WHERE clause. Filtering after ranking would rank on all-time revenue and then keep a different set of products.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Aggregate, rank with <code>PARTITION BY</code>, then filter the rank in an outer query.</li>
+<li><code>ROW_NUMBER</code> returns exactly N rows (add a tie-breaker); <code>RANK</code> keeps ties at the cut-off; <code>DENSE_RANK</code> counts
+  distinct values.</li>
+<li>The correlated "fewer than N rows beat me" filter behaves like <code>RANK</code>, but scales poorly.</li>
+<li>For charts, relabel ranks above N as "Other" instead of filtering them out, so totals still add up.</li>
+</ul><div class="lesson-done" data-lesson="14-analytics-patterns/01-top-n-per-group" data-review="Top N per group is aggregate, then rank with PARTITION BY in a CTE, then filter the rank outside; ROW_NUMBER returns exactly N rows, RANK and DENSE_RANK keep ties at the cut-off."><p class="ld-review"><strong>Key idea:</strong> Top N per group is aggregate, then rank with PARTITION BY in a CTE, then filter the rank outside; ROW_NUMBER returns exactly N rows, RANK and DENSE_RANK keep ties at the cut-off.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/13-performance/04-efficient-patterns.html"><span>Previous</span>Efficient query patterns</a><a class="pg-next" href="../../course/14-analytics-patterns/02-gaps-and-islands.html"><span>Next</span>Gaps and islands</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

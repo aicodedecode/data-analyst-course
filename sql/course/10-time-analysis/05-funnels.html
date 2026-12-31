@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversion funnels | SQL for Data Analysts</title>
+<meta name="description" content="Conversion funnels: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Product and marketing teams ask where visitors drop off between landing and buying, and which devices or campaigns convert best; a funnel query answers both.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/10-time-analysis/05-funnels.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Conversion funnels | SQL for Data Analysts">
+<meta property="og:description" content="Conversion funnels: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Product and marketing teams ask where visitors drop off between landing and buying, and which devices or campaigns convert best; a funnel query answers both.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/10-time-analysis/05-funnels.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/10-time-analysis/index.html">10 Time-based analysis</a></li><li aria-current="page">Conversion funnels</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 10</span><span class="ln-title">Time-based analysis</span></summary><ol><li><a href="../../course/10-time-analysis/01-date-spines.html" data-lesson="10-time-analysis/01-date-spines"><span class="ls-n">1</span><span class="ls-t">Date spines and filling gaps</span></a></li><li><a href="../../course/10-time-analysis/02-period-over-period.html" data-lesson="10-time-analysis/02-period-over-period"><span class="ls-n">2</span><span class="ls-t">Month-over-month and year-over-year</span></a></li><li><a href="../../course/10-time-analysis/03-cohorts.html" data-lesson="10-time-analysis/03-cohorts"><span class="ls-n">3</span><span class="ls-t">Cohort analysis</span></a></li><li><a href="../../course/10-time-analysis/04-retention-and-churn.html" data-lesson="10-time-analysis/04-retention-and-churn"><span class="ls-n">4</span><span class="ls-t">Retention and churn</span></a></li><li><a href="../../course/10-time-analysis/05-funnels.html" aria-current="page" data-lesson="10-time-analysis/05-funnels"><span class="ls-n">5</span><span class="ls-t">Conversion funnels</span></a></li><li><a href="../../course/10-time-analysis/06-sessionization.html" data-lesson="10-time-analysis/06-sessionization"><span class="ls-n">6</span><span class="ls-t">Sessionization</span></a></li><li><a href="../../course/10-time-analysis/quiz.html" class="ls-quiz" data-quiz="10-time-analysis"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="10-time-analysis/05-funnels"><header class="lesson-head"><p class="kicker">Module 10 · Lesson 5 of 6 · 35 min</p><h1>Conversion funnels</h1><p class="job"><span class="job-label">On the job</span> Product and marketing teams ask where visitors drop off between landing and buying, and which devices or campaigns convert best; a funnel query answers both.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Count distinct visitors reaching each funnel step and calculate step and overall conversion</li><li>Build an ordered funnel in which each step must happen after the previous one</li><li>Attribute each visitor to one device and one traffic source and compare conversion</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The e-commerce manager asks: "Of the people who look at a product, how many add it to the cart, how many start
+checkout, and how many buy? And is mobile really converting worse than desktop?" The <code>web_events</code> table records
+every step a visitor takes, identified by a cookie, <code>anonymous_id</code>. A <strong>funnel</strong> turns those events into a few
+numbers that show where people drop off.</p>
+<h2 id="step-counts-visitors-not-events">Step counts: visitors, not events</h2>
+<p>The first instinct is to count events per type. That answers the wrong question: one visitor who adds three items
+to the cart produces three <code>add_to_cart</code> events.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Events vs distinct visitors per step</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Events vs distinct visitors per step</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> event_type,
+       <span class="f">COUNT</span>(*)                     <span class="k">AS</span> events,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> anonymous_id) <span class="k">AS</span> visitors
+<span class="k">FROM</span> web_events
+<span class="k">GROUP</span> <span class="k">BY</span> event_type
+<span class="k">ORDER</span> <span class="k">BY</span> visitors <span class="k">DESC</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT event_type,
+       COUNT(*)                     AS events,
+       COUNT(DISTINCT anonymous_id) AS visitors
+FROM web_events
+GROUP BY event_type
+ORDER BY visitors DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>There are 882 <code>add_to_cart</code> events but only 838 visitors who added to cart. Funnels are always about <strong>people</strong>
+(visitors, users, customers), so use <code>COUNT(DISTINCT ...)</code>.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Counting events instead of visitors</span></p><p>A conversion rate built from event counts (purchases / product views) mixes up "how many people" with "how many
+times". Repeat views inflate the bottom, repeat purchases inflate the top, and the rate drifts whenever behavior
+changes. Count distinct visitors at every step.</p></aside>
+<h2 id="a-funnel-in-one-row">A funnel in one row</h2>
+<p>The standard shape is one row per visitor with a 1/0 flag per step, then one summary row. <code>MAX(CASE ...)</code> gives
+1 if the visitor did the step at least once.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Visitor funnel with step and overall conversion</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Visitor funnel with step and overall conversion</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> visitor_steps <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id,
+         <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> event_type = <span class="s">&#x27;product_view&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> viewed,
+         <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> event_type = <span class="s">&#x27;add_to_cart&#x27;</span>  <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> carted,
+         <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> event_type = <span class="s">&#x27;checkout&#x27;</span>     <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> checked_out,
+         <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> event_type = <span class="s">&#x27;purchase&#x27;</span>     <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> purchased
+  <span class="k">FROM</span> web_events
+  <span class="k">GROUP</span> <span class="k">BY</span> anonymous_id
+)
+<span class="k">SELECT</span> <span class="f">SUM</span>(viewed)      <span class="k">AS</span> viewed,
+       <span class="f">SUM</span>(carted)      <span class="k">AS</span> carted,
+       <span class="f">SUM</span>(checked_out) <span class="k">AS</span> checked_out,
+       <span class="f">SUM</span>(purchased)   <span class="k">AS</span> purchased,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(carted)      / <span class="f">SUM</span>(viewed), <span class="m">1</span>)      <span class="k">AS</span> view_to_cart_pct,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(checked_out) / <span class="f">SUM</span>(carted), <span class="m">1</span>)      <span class="k">AS</span> cart_to_checkout_pct,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(purchased)   / <span class="f">SUM</span>(checked_out), <span class="m">1</span>) <span class="k">AS</span> checkout_to_purchase_pct,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(purchased)   / <span class="f">SUM</span>(viewed), <span class="m">1</span>)      <span class="k">AS</span> overall_pct
+<span class="k">FROM</span> visitor_steps;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH visitor_steps AS (
+  SELECT anonymous_id,
+         MAX(CASE WHEN event_type = &#x27;product_view&#x27; THEN 1 ELSE 0 END) AS viewed,
+         MAX(CASE WHEN event_type = &#x27;add_to_cart&#x27;  THEN 1 ELSE 0 END) AS carted,
+         MAX(CASE WHEN event_type = &#x27;checkout&#x27;     THEN 1 ELSE 0 END) AS checked_out,
+         MAX(CASE WHEN event_type = &#x27;purchase&#x27;     THEN 1 ELSE 0 END) AS purchased
+  FROM web_events
+  GROUP BY anonymous_id
+)
+SELECT SUM(viewed)      AS viewed,
+       SUM(carted)      AS carted,
+       SUM(checked_out) AS checked_out,
+       SUM(purchased)   AS purchased,
+       ROUND(100.0 * SUM(carted)      / SUM(viewed), 1)      AS view_to_cart_pct,
+       ROUND(100.0 * SUM(checked_out) / SUM(carted), 1)      AS cart_to_checkout_pct,
+       ROUND(100.0 * SUM(purchased)   / SUM(checked_out), 1) AS checkout_to_purchase_pct,
+       ROUND(100.0 * SUM(purchased)   / SUM(viewed), 1)      AS overall_pct
+FROM visitor_steps;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Two kinds of rate appear in every funnel report:</p>
+<ul>
+<li><strong>Step conversion</strong>: visitors at a step / visitors at the previous step. It shows where the biggest leak is.
+  Here, only about 36% of product viewers add to cart, while about 62% of checkouts become purchases.</li>
+<li><strong>Overall conversion</strong>: visitors at a step / visitors at the first step. About 12.9% of product viewers buy.</li>
+</ul>
+<p>Writing the steps in one row also makes it easy to present as a bar chart or to UNPIVOT later.</p>
+<h2 id="ordered-funnels-steps-must-happen-in-sequence">Ordered funnels: steps must happen in sequence</h2>
+<p>The flag version only asks "did the visitor ever do this step?". A visitor who bought something, and three weeks
+later viewed a product, counts as converting from that view. A strict funnel requires each step to happen <strong>after</strong>
+the previous one. The small example below builds three visitors inline, so you can see the difference.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Unordered vs ordered on a toy dataset</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Unordered vs ordered on a toy dataset</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="f">events</span>(anonymous_id, event_time, event_type) <span class="k">AS</span> (
+  <span class="k">VALUES</span> (<span class="s">&#x27;v1&#x27;</span>, <span class="s">&#x27;2025-10-01 10:00:00&#x27;</span>, <span class="s">&#x27;product_view&#x27;</span>),
+         (<span class="s">&#x27;v1&#x27;</span>, <span class="s">&#x27;2025-10-01 10:05:00&#x27;</span>, <span class="s">&#x27;add_to_cart&#x27;</span>),
+         (<span class="s">&#x27;v1&#x27;</span>, <span class="s">&#x27;2025-10-01 10:09:00&#x27;</span>, <span class="s">&#x27;purchase&#x27;</span>),
+         (<span class="s">&#x27;v2&#x27;</span>, <span class="s">&#x27;2025-10-02 09:00:00&#x27;</span>, <span class="s">&#x27;add_to_cart&#x27;</span>),   <span class="c">-- cart before any view</span>
+         (<span class="s">&#x27;v2&#x27;</span>, <span class="s">&#x27;2025-10-03 18:00:00&#x27;</span>, <span class="s">&#x27;product_view&#x27;</span>),
+         (<span class="s">&#x27;v3&#x27;</span>, <span class="s">&#x27;2025-10-04 12:00:00&#x27;</span>, <span class="s">&#x27;product_view&#x27;</span>)
+),
+first_view <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, <span class="f">MIN</span>(event_time) <span class="k">AS</span> viewed_at
+  <span class="k">FROM</span> events
+  <span class="k">WHERE</span> event_type = <span class="s">&#x27;product_view&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> anonymous_id
+),
+cart_after_view <span class="k">AS</span> (
+  <span class="k">SELECT</span> v.anonymous_id, <span class="f">MIN</span>(e.event_time) <span class="k">AS</span> carted_at
+  <span class="k">FROM</span> first_view <span class="k">AS</span> v
+  <span class="k">JOIN</span> events <span class="k">AS</span> e
+    <span class="k">ON</span> e.anonymous_id = v.anonymous_id
+   <span class="k">AND</span> e.event_type = <span class="s">&#x27;add_to_cart&#x27;</span>
+   <span class="k">AND</span> e.event_time &gt; v.viewed_at
+  <span class="k">GROUP</span> <span class="k">BY</span> v.anonymous_id
+)
+<span class="k">SELECT</span> (<span class="k">SELECT</span> <span class="f">COUNT</span>(<span class="k">DISTINCT</span> anonymous_id) <span class="k">FROM</span> events <span class="k">WHERE</span> event_type = <span class="s">&#x27;add_to_cart&#x27;</span>) <span class="k">AS</span> carted_any_order,
+       (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> cart_after_view) <span class="k">AS</span> carted_after_view;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH events(anonymous_id, event_time, event_type) AS (
+  VALUES (&#x27;v1&#x27;, &#x27;2025-10-01 10:00:00&#x27;, &#x27;product_view&#x27;),
+         (&#x27;v1&#x27;, &#x27;2025-10-01 10:05:00&#x27;, &#x27;add_to_cart&#x27;),
+         (&#x27;v1&#x27;, &#x27;2025-10-01 10:09:00&#x27;, &#x27;purchase&#x27;),
+         (&#x27;v2&#x27;, &#x27;2025-10-02 09:00:00&#x27;, &#x27;add_to_cart&#x27;),   -- cart before any view
+         (&#x27;v2&#x27;, &#x27;2025-10-03 18:00:00&#x27;, &#x27;product_view&#x27;),
+         (&#x27;v3&#x27;, &#x27;2025-10-04 12:00:00&#x27;, &#x27;product_view&#x27;)
+),
+first_view AS (
+  SELECT anonymous_id, MIN(event_time) AS viewed_at
+  FROM events
+  WHERE event_type = &#x27;product_view&#x27;
+  GROUP BY anonymous_id
+),
+cart_after_view AS (
+  SELECT v.anonymous_id, MIN(e.event_time) AS carted_at
+  FROM first_view AS v
+  JOIN events AS e
+    ON e.anonymous_id = v.anonymous_id
+   AND e.event_type = &#x27;add_to_cart&#x27;
+   AND e.event_time &gt; v.viewed_at
+  GROUP BY v.anonymous_id
+)
+SELECT (SELECT COUNT(DISTINCT anonymous_id) FROM events WHERE event_type = &#x27;add_to_cart&#x27;) AS carted_any_order,
+       (SELECT COUNT(*) FROM cart_after_view) AS carted_after_view;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Visitor <code>v2</code> added to cart before viewing, so the unordered count says 2 and the ordered count says 1. Each step's
+CTE starts from the visitors who reached the previous step and keeps only events after that step's time. Chaining
+the CTEs builds the full ordered funnel:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Ordered funnel on web_events</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Ordered funnel on web_events</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> s1 <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, <span class="f">MIN</span>(event_time) <span class="k">AS</span> t
+  <span class="k">FROM</span> web_events
+  <span class="k">WHERE</span> event_type = <span class="s">&#x27;product_view&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> anonymous_id
+),
+s2 <span class="k">AS</span> (
+  <span class="k">SELECT</span> s1.anonymous_id, <span class="f">MIN</span>(e.event_time) <span class="k">AS</span> t
+  <span class="k">FROM</span> s1
+  <span class="k">JOIN</span> web_events <span class="k">AS</span> e
+    <span class="k">ON</span> e.anonymous_id = s1.anonymous_id <span class="k">AND</span> e.event_type = <span class="s">&#x27;add_to_cart&#x27;</span> <span class="k">AND</span> e.event_time &gt; s1.t
+  <span class="k">GROUP</span> <span class="k">BY</span> s1.anonymous_id
+),
+s3 <span class="k">AS</span> (
+  <span class="k">SELECT</span> s2.anonymous_id, <span class="f">MIN</span>(e.event_time) <span class="k">AS</span> t
+  <span class="k">FROM</span> s2
+  <span class="k">JOIN</span> web_events <span class="k">AS</span> e
+    <span class="k">ON</span> e.anonymous_id = s2.anonymous_id <span class="k">AND</span> e.event_type = <span class="s">&#x27;checkout&#x27;</span> <span class="k">AND</span> e.event_time &gt; s2.t
+  <span class="k">GROUP</span> <span class="k">BY</span> s2.anonymous_id
+),
+s4 <span class="k">AS</span> (
+  <span class="k">SELECT</span> s3.anonymous_id, <span class="f">MIN</span>(e.event_time) <span class="k">AS</span> t
+  <span class="k">FROM</span> s3
+  <span class="k">JOIN</span> web_events <span class="k">AS</span> e
+    <span class="k">ON</span> e.anonymous_id = s3.anonymous_id <span class="k">AND</span> e.event_type = <span class="s">&#x27;purchase&#x27;</span> <span class="k">AND</span> e.event_time &gt; s3.t
+  <span class="k">GROUP</span> <span class="k">BY</span> s3.anonymous_id
+)
+<span class="k">SELECT</span> <span class="s">&#x27;product_view&#x27;</span> <span class="k">AS</span> step, <span class="f">COUNT</span>(*) <span class="k">AS</span> visitors <span class="k">FROM</span> s1
+<span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="s">&#x27;add_to_cart&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> s2
+<span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="s">&#x27;checkout&#x27;</span>,    <span class="f">COUNT</span>(*) <span class="k">FROM</span> s3
+<span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="s">&#x27;purchase&#x27;</span>,    <span class="f">COUNT</span>(*) <span class="k">FROM</span> s4;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH s1 AS (
+  SELECT anonymous_id, MIN(event_time) AS t
+  FROM web_events
+  WHERE event_type = &#x27;product_view&#x27;
+  GROUP BY anonymous_id
+),
+s2 AS (
+  SELECT s1.anonymous_id, MIN(e.event_time) AS t
+  FROM s1
+  JOIN web_events AS e
+    ON e.anonymous_id = s1.anonymous_id AND e.event_type = &#x27;add_to_cart&#x27; AND e.event_time &gt; s1.t
+  GROUP BY s1.anonymous_id
+),
+s3 AS (
+  SELECT s2.anonymous_id, MIN(e.event_time) AS t
+  FROM s2
+  JOIN web_events AS e
+    ON e.anonymous_id = s2.anonymous_id AND e.event_type = &#x27;checkout&#x27; AND e.event_time &gt; s2.t
+  GROUP BY s2.anonymous_id
+),
+s4 AS (
+  SELECT s3.anonymous_id, MIN(e.event_time) AS t
+  FROM s3
+  JOIN web_events AS e
+    ON e.anonymous_id = s3.anonymous_id AND e.event_type = &#x27;purchase&#x27; AND e.event_time &gt; s3.t
+  GROUP BY s3.anonymous_id
+)
+SELECT &#x27;product_view&#x27; AS step, COUNT(*) AS visitors FROM s1
+UNION ALL SELECT &#x27;add_to_cart&#x27;, COUNT(*) FROM s2
+UNION ALL SELECT &#x27;checkout&#x27;,    COUNT(*) FROM s3
+UNION ALL SELECT &#x27;purchase&#x27;,    COUNT(*) FROM s4;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>On Brightcart's tracking data the ordered and unordered counts match (2320, 838, 484, 300), which is itself a
+useful data-quality finding: events arrive in a sensible order. On real sites they often differ, because of
+tracking bugs, back-button behavior and visitors who return days later. Production funnels usually add a time
+limit too, for example <code>AND e.event_time &lt;= datetime(s1.t, '+1 day')</code>, or require all steps within one
+<a href="06-sessionization.html">session</a>.</p>
+<h2 id="conversion-by-device-and-traffic-source">Conversion by device and traffic source</h2>
+<p>To compare segments, each visitor must belong to exactly one segment. A visitor who browsed on mobile and
+returned on desktop would otherwise be counted in both. A common rule is <strong>first touch</strong>: use the device and
+<code>utm_source</code> of the visitor's first event.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Conversion by device (first-touch)</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Conversion by device (first-touch)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> first_touch <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, device, utm_source
+  <span class="k">FROM</span> (
+    <span class="k">SELECT</span> anonymous_id, device, utm_source,
+           <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> event_time, event_id) <span class="k">AS</span> rn
+    <span class="k">FROM</span> web_events
+  ) <span class="k">AS</span> ranked
+  <span class="k">WHERE</span> rn = <span class="m">1</span>
+),
+visitor_steps <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id,
+         <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> event_type = <span class="s">&#x27;add_to_cart&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> carted,
+         <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> event_type = <span class="s">&#x27;purchase&#x27;</span>    <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> purchased
+  <span class="k">FROM</span> web_events
+  <span class="k">GROUP</span> <span class="k">BY</span> anonymous_id
+)
+<span class="k">SELECT</span> f.device,
+       <span class="f">COUNT</span>(*)           <span class="k">AS</span> visitors,
+       <span class="f">SUM</span>(v.carted)      <span class="k">AS</span> carted,
+       <span class="f">SUM</span>(v.purchased)   <span class="k">AS</span> purchased,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(v.purchased) / <span class="f">COUNT</span>(*), <span class="m">1</span>) <span class="k">AS</span> conversion_pct
+<span class="k">FROM</span> first_touch <span class="k">AS</span> f
+<span class="k">JOIN</span> visitor_steps <span class="k">AS</span> v <span class="k">ON</span> v.anonymous_id = f.anonymous_id
+<span class="k">GROUP</span> <span class="k">BY</span> f.device
+<span class="k">ORDER</span> <span class="k">BY</span> conversion_pct <span class="k">DESC</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH first_touch AS (
+  SELECT anonymous_id, device, utm_source
+  FROM (
+    SELECT anonymous_id, device, utm_source,
+           ROW_NUMBER() OVER (PARTITION BY anonymous_id ORDER BY event_time, event_id) AS rn
+    FROM web_events
+  ) AS ranked
+  WHERE rn = 1
+),
+visitor_steps AS (
+  SELECT anonymous_id,
+         MAX(CASE WHEN event_type = &#x27;add_to_cart&#x27; THEN 1 ELSE 0 END) AS carted,
+         MAX(CASE WHEN event_type = &#x27;purchase&#x27;    THEN 1 ELSE 0 END) AS purchased
+  FROM web_events
+  GROUP BY anonymous_id
+)
+SELECT f.device,
+       COUNT(*)           AS visitors,
+       SUM(v.carted)      AS carted,
+       SUM(v.purchased)   AS purchased,
+       ROUND(100.0 * SUM(v.purchased) / COUNT(*), 1) AS conversion_pct
+FROM first_touch AS f
+JOIN visitor_steps AS v ON v.anonymous_id = f.anonymous_id
+GROUP BY f.device
+ORDER BY conversion_pct DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Desktop converts at about 18.5% against about 10.3% on mobile, even though mobile brings twice as many visitors.
+That is the kind of finding a product team acts on. <code>event_id</code> in the ROW_NUMBER order is a tie-breaker so that
+"first event" is always well defined.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">Say which attribution you used</span></p><p>First touch credits the source that brought the visitor in; last touch credits the source of the visit that
+converted. They can rank channels differently. Name the rule in the chart title or a footnote.</p>
+<p>[!dialect] Conditional counts in other dialects
+PostgreSQL and SQLite accept <code>COUNT(DISTINCT anonymous_id) FILTER (WHERE event_type = 'purchase')</code>. SQL Server
+and MySQL do not support <code>FILTER</code>; use <code>COUNT(DISTINCT CASE WHEN ... THEN anonymous_id END)</code>. BigQuery also has
+<code>COUNTIF(condition)</code>.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(<span class="k">DISTINCT</span> anonymous_id) <span class="k">FILTER</span> (<span class="k">WHERE</span> event_type = <span class="s">&#x27;product_view&#x27;</span>) <span class="k">AS</span> viewed,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> anonymous_id) <span class="k">FILTER</span> (<span class="k">WHERE</span> event_type = <span class="s">&#x27;purchase&#x27;</span>)     <span class="k">AS</span> purchased
+<span class="k">FROM</span> web_events;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> event_type = <span class="s">&#x27;product_view&#x27;</span> <span class="k">THEN</span> anonymous_id <span class="k">END</span>) <span class="k">AS</span> viewed,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> event_type = <span class="s">&#x27;purchase&#x27;</span>     <span class="k">THEN</span> anonymous_id <span class="k">END</span>) <span class="k">AS</span> purchased
+<span class="k">FROM</span> web_events;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="10-time-analysis/05-funnels#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Funnel step counts</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per funnel step with the number of <strong>distinct visitors</strong> (<code>anonymous_id</code>) who reached it. Return
+<code>event_type</code> and <code>visitors</code>, sorted by <code>visitors</code> descending, then <code>event_type</code>.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: Funnel step counts</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> event_type, <span class="f">COUNT</span>(*) <span class="k">AS</span> visitors
+<span class="k">FROM</span> web_events
+<span class="k">GROUP</span> <span class="k">BY</span> event_type
+<span class="k">ORDER</span> <span class="k">BY</span> visitors <span class="k">DESC</span>, event_type;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT event_type, COUNT(*) AS visitors
+FROM web_events
+GROUP BY event_type
+ORDER BY visitors DESC, event_type;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>COUNT(DISTINCT anonymous_id)</code> grouped by <code>event_type</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> event_type,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> anonymous_id) <span class="k">AS</span> visitors
+<span class="k">FROM</span> web_events
+<span class="k">GROUP</span> <span class="k">BY</span> event_type
+<span class="k">ORDER</span> <span class="k">BY</span> visitors <span class="k">DESC</span>, event_type;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The starter counts events. page_view and product_view both have 2320 visitors, so the second sort key makes the
+order fully defined.</p></details><template class="sol-src">SELECT event_type,
+       COUNT(DISTINCT anonymous_id) AS visitors
+FROM web_events
+GROUP BY event_type
+ORDER BY visitors DESC, event_type;</template></section>
+<section class="ex" id="ex-2" data-ex="10-time-analysis/05-funnels#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Conversion by traffic source</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Attribute each visitor to the <code>utm_source</code> of their <strong>first event</strong> (earliest <code>event_time</code>, ties broken by
+<code>event_id</code>), showing NULL sources as <code>'(unknown)'</code>. For each source return <code>utm_source</code>, <code>visitors</code>, <code>purchasers</code>
+(visitors with at least one <code>purchase</code> event) and <code>conversion_pct</code> (purchasers / visitors in percent, rounded to
+1 decimal). One row per source, sorted by <code>conversion_pct</code> descending, then <code>utm_source</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Conversion by traffic source</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Pick the first event per visitor with <code>ROW_NUMBER() OVER (PARTITION BY anonymous_id ORDER BY event_time,
+event_id)</code>, build a purchased flag per visitor with <code>MAX(CASE ...)</code>, join them, and use <code>COALESCE(utm_source,
+'(unknown)')</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> first_touch <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, utm_source
+  <span class="k">FROM</span> (
+    <span class="k">SELECT</span> anonymous_id, utm_source,
+           <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> event_time, event_id) <span class="k">AS</span> rn
+    <span class="k">FROM</span> web_events
+  ) <span class="k">AS</span> ranked
+  <span class="k">WHERE</span> rn = <span class="m">1</span>
+),
+visitor_steps <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id,
+         <span class="f">MAX</span>(<span class="k">CASE</span> <span class="k">WHEN</span> event_type = <span class="s">&#x27;purchase&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> purchased
+  <span class="k">FROM</span> web_events
+  <span class="k">GROUP</span> <span class="k">BY</span> anonymous_id
+)
+<span class="k">SELECT</span> <span class="f">COALESCE</span>(f.utm_source, <span class="s">&#x27;(unknown)&#x27;</span>) <span class="k">AS</span> utm_source,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> visitors,
+       <span class="f">SUM</span>(v.purchased) <span class="k">AS</span> purchasers,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(v.purchased) / <span class="f">COUNT</span>(*), <span class="m">1</span>) <span class="k">AS</span> conversion_pct
+<span class="k">FROM</span> first_touch <span class="k">AS</span> f
+<span class="k">JOIN</span> visitor_steps <span class="k">AS</span> v <span class="k">ON</span> v.anonymous_id = f.anonymous_id
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">COALESCE</span>(f.utm_source, <span class="s">&#x27;(unknown)&#x27;</span>)
+<span class="k">ORDER</span> <span class="k">BY</span> conversion_pct <span class="k">DESC</span>, utm_source;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Affiliate traffic is small but converts best (about 16.9%). Grouping by the raw column would also work, but
+grouping by the COALESCE expression keeps the label and the group identical.</p></details><template class="sol-src">WITH first_touch AS (
+  SELECT anonymous_id, utm_source
+  FROM (
+    SELECT anonymous_id, utm_source,
+           ROW_NUMBER() OVER (PARTITION BY anonymous_id ORDER BY event_time, event_id) AS rn
+    FROM web_events
+  ) AS ranked
+  WHERE rn = 1
+),
+visitor_steps AS (
+  SELECT anonymous_id,
+         MAX(CASE WHEN event_type = &#x27;purchase&#x27; THEN 1 ELSE 0 END) AS purchased
+  FROM web_events
+  GROUP BY anonymous_id
+)
+SELECT COALESCE(f.utm_source, &#x27;(unknown)&#x27;) AS utm_source,
+       COUNT(*) AS visitors,
+       SUM(v.purchased) AS purchasers,
+       ROUND(100.0 * SUM(v.purchased) / COUNT(*), 1) AS conversion_pct
+FROM first_touch AS f
+JOIN visitor_steps AS v ON v.anonymous_id = f.anonymous_id
+GROUP BY COALESCE(f.utm_source, &#x27;(unknown)&#x27;)
+ORDER BY conversion_pct DESC, utm_source;</template></section>
+<section class="ex" id="ex-3" data-ex="10-time-analysis/05-funnels#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Ordered cart-to-purchase by device</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Using first-touch <code>device</code> (device of the visitor's earliest event, ties broken by <code>event_id</code>), count for each device
+the visitors who added to cart (<code>carted</code>, using each visitor's first <code>add_to_cart</code> time) and the visitors who made a
+<code>purchase</code> <strong>after</strong> that first add-to-cart (<code>purchased_after_cart</code>). Return <code>device</code>, <code>carted</code>,
+<code>purchased_after_cart</code> and <code>cart_conversion_pct</code> (purchased_after_cart / carted in percent, rounded to 1 decimal).
+One row per device, sorted by <code>device</code>.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Ordered cart-to-purchase by device</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Build <code>first_touch</code>, a <code>carts</code> CTE with <code>MIN(event_time)</code> of add_to_cart per visitor, and a <code>buys</code> CTE that joins
+carts to purchase events with <code>e.event_time &gt; c.t</code>. LEFT JOIN buys onto carts so non-buyers stay.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> first_touch <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, device
+  <span class="k">FROM</span> (
+    <span class="k">SELECT</span> anonymous_id, device,
+           <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> event_time, event_id) <span class="k">AS</span> rn
+    <span class="k">FROM</span> web_events
+  ) <span class="k">AS</span> ranked
+  <span class="k">WHERE</span> rn = <span class="m">1</span>
+),
+carts <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, <span class="f">MIN</span>(event_time) <span class="k">AS</span> t
+  <span class="k">FROM</span> web_events
+  <span class="k">WHERE</span> event_type = <span class="s">&#x27;add_to_cart&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> anonymous_id
+),
+buys <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">DISTINCT</span> c.anonymous_id
+  <span class="k">FROM</span> carts <span class="k">AS</span> c
+  <span class="k">JOIN</span> web_events <span class="k">AS</span> e
+    <span class="k">ON</span> e.anonymous_id = c.anonymous_id
+   <span class="k">AND</span> e.event_type = <span class="s">&#x27;purchase&#x27;</span>
+   <span class="k">AND</span> e.event_time &gt; c.t
+)
+<span class="k">SELECT</span> f.device,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> carted,
+       <span class="f">COUNT</span>(b.anonymous_id) <span class="k">AS</span> purchased_after_cart,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(b.anonymous_id) / <span class="f">COUNT</span>(*), <span class="m">1</span>) <span class="k">AS</span> cart_conversion_pct
+<span class="k">FROM</span> carts <span class="k">AS</span> c
+<span class="k">JOIN</span> first_touch <span class="k">AS</span> f <span class="k">ON</span> f.anonymous_id = c.anonymous_id
+<span class="k">LEFT</span> <span class="k">JOIN</span> buys <span class="k">AS</span> b <span class="k">ON</span> b.anonymous_id = c.anonymous_id
+<span class="k">GROUP</span> <span class="k">BY</span> f.device
+<span class="k">ORDER</span> <span class="k">BY</span> f.device;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>COUNT(b.anonymous_id) counts only carts with a matching later purchase, because the LEFT JOIN leaves NULL for the
+rest. Desktop carts convert better than mobile carts, so the mobile gap is not only about adding to cart.</p></details><template class="sol-src">WITH first_touch AS (
+  SELECT anonymous_id, device
+  FROM (
+    SELECT anonymous_id, device,
+           ROW_NUMBER() OVER (PARTITION BY anonymous_id ORDER BY event_time, event_id) AS rn
+    FROM web_events
+  ) AS ranked
+  WHERE rn = 1
+),
+carts AS (
+  SELECT anonymous_id, MIN(event_time) AS t
+  FROM web_events
+  WHERE event_type = &#x27;add_to_cart&#x27;
+  GROUP BY anonymous_id
+),
+buys AS (
+  SELECT DISTINCT c.anonymous_id
+  FROM carts AS c
+  JOIN web_events AS e
+    ON e.anonymous_id = c.anonymous_id
+   AND e.event_type = &#x27;purchase&#x27;
+   AND e.event_time &gt; c.t
+)
+SELECT f.device,
+       COUNT(*) AS carted,
+       COUNT(b.anonymous_id) AS purchased_after_cart,
+       ROUND(100.0 * COUNT(b.anonymous_id) / COUNT(*), 1) AS cart_conversion_pct
+FROM carts AS c
+JOIN first_touch AS f ON f.anonymous_id = c.anonymous_id
+LEFT JOIN buys AS b ON b.anonymous_id = c.anonymous_id
+GROUP BY f.device
+ORDER BY f.device;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="10-time-analysis/05-funnels#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Why does a funnel count <code>COUNT(DISTINCT anonymous_id)</code> rather than <code>COUNT(*)</code> per step?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>COUNT(*) does not work with GROUP BY</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>A visitor can trigger a step several times, and the funnel measures people, not repetitions</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>DISTINCT makes the query faster</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>anonymous_id contains NULLs that COUNT(*) would include</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Repeat events inflate event counts unevenly across steps. Distinct visitors keep every step measured on the same unit.</p></div></div>
+<div class="chk" data-chk="10-time-analysis/05-funnels#c2" data-a="2"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>In an unordered funnel, a visitor who purchased on Monday and viewed a product on Friday counts as having viewed and purchased. What fixes this?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>Counting events instead of visitors</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>Using first-touch attribution</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>Requiring each step's event to occur after the previous step's time, for example with chained CTEs joined on <code>event_time &gt; previous_time</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>Filtering out visitors who purchased</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">An ordered funnel only credits a step when it happens after the step before it. Attribution decides which segment a visitor belongs to, which is a different problem.</p></div></div>
+<div class="chk" data-chk="10-time-analysis/05-funnels#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>A visitor's events come from both mobile and desktop. What does first-touch attribution do?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>Counts the visitor in both segments</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Drops the visitor from the analysis</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Assigns the visitor to the device of their earliest event, so each visitor is in exactly one segment</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>Assigns the visitor to the device used for the purchase</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Each visitor must sit in exactly one segment, or segment totals exceed the overall total. Using the purchase device would be last-touch attribution.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Count distinct visitors at every step, never events.</li>
+<li>One row per visitor with <code>MAX(CASE ...)</code> flags, then sum the flags, is the standard funnel shape.</li>
+<li>Ordered funnels chain one CTE per step, each requiring a later timestamp than the step before.</li>
+<li>Assign each visitor to one segment (first touch is common) before comparing conversion, and say which rule you used.</li>
+</ul><div class="lesson-done" data-lesson="10-time-analysis/05-funnels" data-review="A funnel counts distinct visitors per step (not events), in order, from one consistent population; conversion = visitors at a step / visitors at the previous step (or at the first step for overall conversion)."><p class="ld-review"><strong>Key idea:</strong> A funnel counts distinct visitors per step (not events), in order, from one consistent population; conversion = visitors at a step / visitors at the previous step (or at the first step for overall conversion).</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/10-time-analysis/04-retention-and-churn.html"><span>Previous</span>Retention and churn</a><a class="pg-next" href="../../course/10-time-analysis/06-sessionization.html"><span>Next</span>Sessionization</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

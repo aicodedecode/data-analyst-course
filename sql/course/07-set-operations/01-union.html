@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNION and UNION ALL | SQL for Data Analysts</title>
+<meta name="description" content="UNION and UNION ALL: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Stacking results from similar sources, such as this year&#x27;s and last year&#x27;s extracts, customers and employees in one contact list, or several event types in one timeline, is a weekly task, a">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/07-set-operations/01-union.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UNION and UNION ALL | SQL for Data Analysts">
+<meta property="og:description" content="UNION and UNION ALL: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Stacking results from similar sources, such as this year&#x27;s and last year&#x27;s extracts, customers and employees in one contact list, or several event types in one timeline, is a weekly task, a">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/07-set-operations/01-union.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/07-set-operations/index.html">07 Set operations</a></li><li aria-current="page">UNION and UNION ALL</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 07</span><span class="ln-title">Set operations</span></summary><ol><li><a href="../../course/07-set-operations/01-union.html" aria-current="page" data-lesson="07-set-operations/01-union"><span class="ls-n">1</span><span class="ls-t">UNION and UNION ALL</span></a></li><li><a href="../../course/07-set-operations/02-intersect-except.html" data-lesson="07-set-operations/02-intersect-except"><span class="ls-n">2</span><span class="ls-t">INTERSECT and EXCEPT</span></a></li><li><a href="../../course/07-set-operations/03-reporting-with-sets.html" data-lesson="07-set-operations/03-reporting-with-sets"><span class="ls-n">3</span><span class="ls-t">Building reports with set operations</span></a></li><li><a href="../../course/07-set-operations/quiz.html" class="ls-quiz" data-quiz="07-set-operations"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="07-set-operations/01-union"><header class="lesson-head"><p class="kicker">Module 07 · Lesson 1 of 3 · 30 min</p><h1>UNION and UNION ALL</h1><p class="job"><span class="job-label">On the job</span> Stacking results from similar sources, such as this year's and last year's extracts, customers and employees in one contact list, or several event types in one timeline, is a weekly task, and choosing UNION ALL over UNION is often the difference between a correct count and a silently wrong one.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Stack the results of two or more queries with UNION and UNION ALL</li><li>Choose UNION ALL by default and explain when UNION's de-duplication is worth its cost</li><li>Apply the column-count, column-type, naming and ORDER BY rules of set operations</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The operations team asks for "one list of every city where Brightcart has customers, a store or staff". The answer
+lives in three columns of three tables: <code>customers.city</code>, <code>stores.city</code> and <code>employees.location</code>. A join puts
+tables side by side; here you need them <strong>on top of each other</strong>. That is what set operations do, starting with
+<code>UNION</code> and <code>UNION ALL</code>.</p>
+<h2 id="stacking-two-queries">Stacking two queries</h2>
+<p>Write two complete <code>SELECT</code> statements and put <code>UNION ALL</code> between them. The rows of the second are appended below
+the rows of the first.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Store cities and staff locations, stacked</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Store cities and staff locations, stacked</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> city <span class="k">FROM</span> stores
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> location <span class="k">FROM</span> employees;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT city FROM stores
+UNION ALL
+SELECT location FROM employees;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>That returns 230 rows: 10 store cities followed by 220 employee locations, with plenty of repeats.</p>
+<p><code>UNION</code> (without <code>ALL</code>) does the same stacking and then removes duplicate rows from the combined result:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Every city where Brightcart is present</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Every city where Brightcart is present</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> city <span class="k">FROM</span> customers
+<span class="k">UNION</span>
+<span class="k">SELECT</span> city <span class="k">FROM</span> stores
+<span class="k">UNION</span>
+<span class="k">SELECT</span> location <span class="k">FROM</span> employees
+<span class="k">ORDER</span> <span class="k">BY</span> city;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT city FROM customers
+UNION
+SELECT city FROM stores
+UNION
+SELECT location FROM employees
+ORDER BY city;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The 830 stacked rows collapse to 17 distinct cities. You can chain as many queries as you like.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Keeps duplicates</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UNION ALL</code></td>
+<td>yes</td>
+<td>stacking data, counting, totals, logs</td>
+</tr>
+<tr>
+<td><code>UNION</code></td>
+<td>no, every output row is unique</td>
+<td>building a list of distinct values</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="union-all-is-the-default-choice">UNION ALL is the default choice</h2>
+<p>To remove duplicates, the database must sort or hash the <strong>entire</strong> combined result and compare whole rows. On
+millions of rows that is real work and memory. <code>UNION ALL</code> just appends. Use <code>UNION</code> only when you actually want a
+distinct list.</p>
+<p>More importantly, de-duplication can change the answer. <code>UNION</code> compares entire rows, so two different people
+with the same name become one row:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Two ways to build a name list</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Two ways to build a name list</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="s">&#x27;UNION ALL&#x27;</span> <span class="k">AS</span> method, <span class="f">COUNT</span>(*) <span class="k">AS</span> name_rows
+<span class="k">FROM</span> (<span class="k">SELECT</span> first_name, last_name <span class="k">FROM</span> customers
+      <span class="k">UNION</span> <span class="k">ALL</span>
+      <span class="k">SELECT</span> first_name, last_name <span class="k">FROM</span> employees) <span class="k">AS</span> t
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="s">&#x27;UNION&#x27;</span>, <span class="f">COUNT</span>(*)
+<span class="k">FROM</span> (<span class="k">SELECT</span> first_name, last_name <span class="k">FROM</span> customers
+      <span class="k">UNION</span>
+      <span class="k">SELECT</span> first_name, last_name <span class="k">FROM</span> employees) <span class="k">AS</span> t;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT &#x27;UNION ALL&#x27; AS method, COUNT(*) AS name_rows
+FROM (SELECT first_name, last_name FROM customers
+      UNION ALL
+      SELECT first_name, last_name FROM employees) AS t
+UNION ALL
+SELECT &#x27;UNION&#x27;, COUNT(*)
+FROM (SELECT first_name, last_name FROM customers
+      UNION
+      SELECT first_name, last_name FROM employees) AS t;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>UNION</code> returns 688 rows, 132 fewer than the 820 people in the two tables, because Brightcart has many repeated
+first-and-last-name pairs. A mailing list built that way silently loses people.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Using UNION when you mean "stack everything"</span></p><p>If the rows represent separate events, transactions or people, two identical-looking rows are still two
+things. <code>UNION</code> merges them and undercounts. Use <code>UNION ALL</code>, and include a key column (an id) when you do want
+to de-duplicate, so only true duplicates collapse.</p></aside>
+<h2 id="the-rules-every-set-operation-follows">The rules every set operation follows</h2>
+<ol>
+<li><strong>Same number of columns.</strong> Each <code>SELECT</code> must return the same number of columns, or the query fails:</li>
+</ol>
+<figure class="sql-run expect-error" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">This query fails on purpose</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> city <span class="k">FROM</span> stores
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> location, department_id <span class="k">FROM</span> employees;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT city FROM stores
+UNION ALL
+SELECT location, department_id FROM employees;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>SQLite reports <code>SELECTs to the left and right of UNION ALL do not have the same number of result columns</code>.</p>
+<ol start="2">
+<li>
+<p><strong>Columns match by position, not by name.</strong> The first column of each query goes into the first output
+   column, whatever it is called. Swapping two columns in one branch does not raise an error; it puts emails under
+   the name heading.</p>
+</li>
+<li>
+<p><strong>Output names come from the first query.</strong> Aliases in later branches are ignored, so name the columns in the
+   first <code>SELECT</code>.</p>
+</li>
+<li>
+<p><strong>Types must be compatible.</strong> SQLite is permissive and happily stacks a number on top of text. Other databases
+   are not:</p>
+</li>
+</ol>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">SQLite accepts mixed types (most databases do not)</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: SQLite accepts mixed types (most databases do not)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> store_id <span class="k">AS</span> value <span class="k">FROM</span> stores <span class="k">WHERE</span> store_id = <span class="m">1</span>
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> store_name <span class="k">FROM</span> stores <span class="k">WHERE</span> store_id = <span class="m">1</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT store_id AS value FROM stores WHERE store_id = 1
+UNION ALL
+SELECT store_name FROM stores WHERE store_id = 1;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Type rules in other databases</span></p><p><strong>PostgreSQL</strong> rejects it: <code>UNION types integer and text cannot be matched</code>. <strong>SQL Server</strong> converts every branch
+to the type with the highest precedence (here <code>int</code>) and fails at run time when <code>'Brightcart Mumbai'</code> cannot be
+converted. <strong>MySQL</strong> quietly converts to a common type. Make types match yourself with <code>CAST</code> so the query behaves
+the same everywhere.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">CAST</span>(store_id <span class="k">AS</span> <span class="k">TEXT</span>) <span class="k">AS</span> value <span class="k">FROM</span> stores <span class="k">WHERE</span> store_id = <span class="m">1</span>
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> store_name <span class="k">FROM</span> stores <span class="k">WHERE</span> store_id = <span class="m">1</span>;</code></pre></figure>
+<h2 id="labeling-where-each-row-came-from">Labeling where each row came from</h2>
+<p>Once rows are stacked, you usually need to know their source. Add a constant column to each branch:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Contact list for Kochi, with a person type</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Contact list for Kochi, with a person type</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> first_name, last_name, email, <span class="s">&#x27;Customer&#x27;</span> <span class="k">AS</span> person_type
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> city = <span class="s">&#x27;Kochi&#x27;</span>
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> first_name, last_name, email, <span class="s">&#x27;Employee&#x27;</span>
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> location = <span class="s">&#x27;Kochi&#x27;</span>
+  <span class="k">AND</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">ORDER</span> <span class="k">BY</span> person_type, last_name, first_name;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT first_name, last_name, email, &#x27;Customer&#x27; AS person_type
+FROM customers
+WHERE city = &#x27;Kochi&#x27;
+UNION ALL
+SELECT first_name, last_name, email, &#x27;Employee&#x27;
+FROM employees
+WHERE location = &#x27;Kochi&#x27;
+  AND termination_date IS NULL
+ORDER BY person_type, last_name, first_name;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Each branch has its own <code>WHERE</code>; the filters can differ completely. The label column also stops <code>UNION</code> from
+merging a customer and an employee who share a name, which is one more reason to add it.</p>
+<h2 id="order-by-and-limit-apply-to-the-whole-result">ORDER BY and LIMIT apply to the whole result</h2>
+<p>A set operation has <strong>one</strong> <code>ORDER BY</code>, written at the very end, and it sorts the combined result. It refers to the
+output column names (from the first branch) or their positions. The same goes for <code>LIMIT</code>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Sorting the stacked result</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Sorting the stacked result</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> city <span class="k">AS</span> place, <span class="s">&#x27;Store&#x27;</span> <span class="k">AS</span> kind <span class="k">FROM</span> stores
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="k">DISTINCT</span> location, <span class="s">&#x27;Staff&#x27;</span> <span class="k">FROM</span> employees
+<span class="k">ORDER</span> <span class="k">BY</span> place, kind
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT city AS place, &#x27;Store&#x27; AS kind FROM stores
+UNION ALL
+SELECT DISTINCT location, &#x27;Staff&#x27; FROM employees
+ORDER BY place, kind
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>DISTINCT</code> inside a branch is allowed; it de-duplicates that branch only, before stacking.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Sorting branches and parentheses</span></p><p>An <code>ORDER BY</code> in the middle of a set operation is an error in every major database. PostgreSQL and MySQL let you
+wrap a branch in parentheses to give it its own <code>ORDER BY ... LIMIT</code>; SQLite does not accept parentheses around
+branches at all. The way that works in SQLite is to put the branch in a subquery:
+<code>SELECT * FROM (SELECT ... ORDER BY ... LIMIT 3)</code>. SQL Server allows <code>ORDER BY</code> inside such a subquery only
+together with <code>TOP</code> (or <code>OFFSET ... FETCH</code>). In SQLite the final <code>ORDER BY</code> must also name output
+columns exactly: <code>ORDER BY upper(place)</code> fails with <code>1st ORDER BY term does not match any column in the result set</code>.</p></aside>
+<h2 id="nulls-count-as-duplicates">NULLs count as duplicates</h2>
+<p>In <code>WHERE</code>, <code>NULL = NULL</code> is not true. Set operations instead treat two NULLs as the same value, so <code>UNION</code> keeps
+one row of NULLs, not two. That makes set operations convenient for comparing rows that contain NULLs, which you
+will use for reconciliation in this module.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Two NULL rows become one</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: Two NULL rows become one</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">NULL</span> <span class="k">AS</span> brand
+<span class="k">UNION</span>
+<span class="k">SELECT</span> <span class="k">NULL</span>;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT NULL AS brand
+UNION
+SELECT NULL;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="07-set-operations/01-union#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Every city on the map</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one column, <code>city</code>, listing each distinct city that appears in <code>customers.city</code>, <code>stores.city</code> or
+<code>employees.location</code>, sorted alphabetically.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Every city on the map</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Chain three SELECTs with UNION (not UNION ALL), then put a single ORDER BY at the end.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> city <span class="k">FROM</span> customers
+<span class="k">UNION</span>
+<span class="k">SELECT</span> city <span class="k">FROM</span> stores
+<span class="k">UNION</span>
+<span class="k">SELECT</span> location <span class="k">FROM</span> employees
+<span class="k">ORDER</span> <span class="k">BY</span> city;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>UNION removes duplicates across all three branches. The output column takes its name, <code>city</code>, from the first query.</p></details><template class="sol-src">SELECT city FROM customers
+UNION
+SELECT city FROM stores
+UNION
+SELECT location FROM employees
+ORDER BY city;</template></section>
+<section class="ex" id="ex-2" data-ex="07-set-operations/01-union#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Kochi contact list</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Build a contact list of everyone in <strong>Kochi</strong>: customers whose <code>city</code> is Kochi and <strong>active</strong> employees
+(<code>termination_date IS NULL</code>) whose <code>location</code> is Kochi. Return four columns: <code>first_name</code>, <code>last_name</code>, <code>email</code> and
+<code>person_type</code> (the text <code>Customer</code> or <code>Employee</code>). Keep every person, even if two share a name.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Kochi contact list</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Two SELECTs with a constant label in each, joined with UNION ALL so nobody is merged.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> first_name, last_name, email, <span class="s">&#x27;Customer&#x27;</span> <span class="k">AS</span> person_type
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> city = <span class="s">&#x27;Kochi&#x27;</span>
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> first_name, last_name, email, <span class="s">&#x27;Employee&#x27;</span>
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> location = <span class="s">&#x27;Kochi&#x27;</span>
+  <span class="k">AND</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>UNION ALL keeps every row. The label tells the reader which table each person came from.</p></details><template class="sol-src">SELECT first_name, last_name, email, &#x27;Customer&#x27; AS person_type
+FROM customers
+WHERE city = &#x27;Kochi&#x27;
+UNION ALL
+SELECT first_name, last_name, email, &#x27;Employee&#x27;
+FROM employees
+WHERE location = &#x27;Kochi&#x27;
+  AND termination_date IS NULL;</template></section>
+<section class="ex" id="ex-3" data-ex="07-set-operations/01-union#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>One customer's timeline</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Build an activity timeline for customer <strong>4</strong>. Return two columns: <code>activity_date</code> and <code>activity</code>. Include one row
+per order (<code>activity_date</code> = the date part of <code>order_date</code>, <code>activity</code> = <code>'Order '</code> followed by the <code>order_id</code>, for
+example <code>Order 2318</code>), one row per subscription start (<code>start_date</code>, <code>'Subscribed: '</code> followed by the <code>plan</code>) and one
+row per subscription end where <code>end_date</code> is not NULL (<code>end_date</code>, <code>'Cancelled: '</code> followed by the <code>plan</code>). Sort by
+<code>activity_date</code>, then <code>activity</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: One customer&#x27;s timeline</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Three SELECTs joined with UNION ALL. Use <code>date(order_date)</code> and the <code>||</code> operator to build the text. The ORDER BY goes once, at the end.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">date</span>(order_date) <span class="k">AS</span> activity_date, <span class="s">&#x27;Order &#x27;</span> || order_id <span class="k">AS</span> activity
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> customer_id = <span class="m">4</span>
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> start_date, <span class="s">&#x27;Subscribed: &#x27;</span> || <span class="k">plan</span>
+<span class="k">FROM</span> subscriptions
+<span class="k">WHERE</span> customer_id = <span class="m">4</span>
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> end_date, <span class="s">&#x27;Cancelled: &#x27;</span> || <span class="k">plan</span>
+<span class="k">FROM</span> subscriptions
+<span class="k">WHERE</span> customer_id = <span class="m">4</span>
+  <span class="k">AND</span> end_date <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+<span class="k">ORDER</span> <span class="k">BY</span> activity_date, activity;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Each branch turns a different table into the same two-column shape, so they can be stacked into one event log.</p></details><template class="sol-src">SELECT date(order_date) AS activity_date, &#x27;Order &#x27; || order_id AS activity
+FROM orders
+WHERE customer_id = 4
+UNION ALL
+SELECT start_date, &#x27;Subscribed: &#x27; || plan
+FROM subscriptions
+WHERE customer_id = 4
+UNION ALL
+SELECT end_date, &#x27;Cancelled: &#x27; || plan
+FROM subscriptions
+WHERE customer_id = 4
+  AND end_date IS NOT NULL
+ORDER BY activity_date, activity;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="07-set-operations/01-union#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Query A returns 10 rows and query B returns 8 rows; 3 rows appear in both, and neither query has duplicates of its own. How many rows do <code>A UNION ALL B</code> and <code>A UNION B</code> return?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>18 and 18</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>18 and 15</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>15 and 18</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>15 and 12</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">UNION ALL keeps all 10 + 8 = 18 rows. UNION removes the 3 duplicates: 18 - 3 = 15.</p></div></div>
+<div class="chk" data-chk="07-set-operations/01-union#c2" data-a="0"><div class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><p>What is the column name of this query's result?</p>
+<pre tabindex="0"><code>SELECT city AS place FROM stores
+UNION ALL
+SELECT location AS office FROM employees;
+</code></pre></div><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>place</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>office</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>city</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>Two columns, <code>place</code> and <code>office</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The output columns take their names from the first SELECT. Later aliases are ignored, and rows are stacked into one column.</p></div></div>
+<div class="chk" data-chk="07-set-operations/01-union#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Where may the ORDER BY of a UNION ALL query go in standard SQL?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>After each SELECT, to sort each branch</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Only after the first SELECT</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Once, at the end, where it sorts the whole combined result</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>Nowhere; set operations cannot be sorted</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">A single ORDER BY at the end sorts the final result. To sort or limit one branch, put that branch in a subquery.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>UNION ALL</code> appends rows; <code>UNION</code> also removes duplicate rows across the whole result.</li>
+<li>Prefer <code>UNION ALL</code>: it is faster and never merges separate events or people by accident.</li>
+<li>Branches need the same number of columns, matched by position; names come from the first branch; cast types to match.</li>
+<li>One <code>ORDER BY</code> at the end sorts everything; set operations treat NULLs as equal.</li>
+</ul><div class="lesson-done" data-lesson="07-set-operations/01-union" data-review="UNION ALL stacks rows as they are; UNION also removes duplicate rows, which costs a sort or hash and can merge rows you meant to keep."><p class="ld-review"><strong>Key idea:</strong> UNION ALL stacks rows as they are; UNION also removes duplicate rows, which costs a sort or hash and can merge rows you meant to keep.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/06-subqueries-ctes/05-recursive-ctes.html"><span>Previous</span>Recursive CTEs</a><a class="pg-next" href="../../course/07-set-operations/02-intersect-except.html"><span>Next</span>INTERSECT and EXCEPT</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

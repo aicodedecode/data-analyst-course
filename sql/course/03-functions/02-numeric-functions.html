@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers, rounding and division | SQL for Data Analysts</title>
+<meta name="description" content="Numbers, rounding and division: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Margins, shares, averages and per-unit figures all involve division and rounding, and integer division is one of the most common reasons an analyst reports a ratio of 0.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/03-functions/02-numeric-functions.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Numbers, rounding and division | SQL for Data Analysts">
+<meta property="og:description" content="Numbers, rounding and division: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Margins, shares, averages and per-unit figures all involve division and rounding, and integer division is one of the most common reasons an analyst reports a ratio of 0.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/03-functions/02-numeric-functions.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/03-functions/index.html">03 Functions and expressions</a></li><li aria-current="page">Numbers, rounding and division</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 03</span><span class="ln-title">Functions and expressions</span></summary><ol><li><a href="../../course/03-functions/01-string-functions.html" data-lesson="03-functions/01-string-functions"><span class="ls-n">1</span><span class="ls-t">String functions</span></a></li><li><a href="../../course/03-functions/02-numeric-functions.html" aria-current="page" data-lesson="03-functions/02-numeric-functions"><span class="ls-n">2</span><span class="ls-t">Numbers, rounding and division</span></a></li><li><a href="../../course/03-functions/03-date-functions.html" data-lesson="03-functions/03-date-functions"><span class="ls-n">3</span><span class="ls-t">Dates and times</span></a></li><li><a href="../../course/03-functions/04-null-functions.html" data-lesson="03-functions/04-null-functions"><span class="ls-n">4</span><span class="ls-t">COALESCE, NULLIF and friends</span></a></li><li><a href="../../course/03-functions/05-case-expressions.html" data-lesson="03-functions/05-case-expressions"><span class="ls-n">5</span><span class="ls-t">CASE expressions</span></a></li><li><a href="../../course/03-functions/06-type-casting.html" data-lesson="03-functions/06-type-casting"><span class="ls-n">6</span><span class="ls-t">Data types and CAST</span></a></li><li><a href="../../course/03-functions/quiz.html" class="ls-quiz" data-quiz="03-functions"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="03-functions/02-numeric-functions"><header class="lesson-head"><p class="kicker">Module 03 · Lesson 2 of 6 · 35 min</p><h1>Numbers, rounding and division</h1><p class="job"><span class="job-label">On the job</span> Margins, shares, averages and per-unit figures all involve division and rounding, and integer division is one of the most common reasons an analyst reports a ratio of 0.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Avoid integer division by making one side of the division a decimal</li><li>Round, truncate and bucket numbers with ROUND, CEIL, FLOOR, ABS and %</li><li>Explain what SQLite, PostgreSQL, SQL Server and MySQL do with division by zero and rounding</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The category manager asks: "What share of our catalogue is still active, and what margin does each book make?"
+Both answers are divisions. The first one, written the obvious way, returns 0. This lesson covers how SQL does
+arithmetic, where it quietly loses precision, and how to round results for a report.</p>
+<h2 id="arithmetic-operators">Arithmetic operators</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>With 7 and 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code></td>
+<td>add</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>subtract</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>multiply</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>divide</td>
+<td>3 (integers), 3.5 (if either side is decimal)</td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>remainder (modulo)</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>The usual precedence applies: <code>*</code>, <code>/</code> and <code>%</code> before <code>+</code> and <code>-</code>; use parentheses when in doubt. Line revenue
+from the course definitions is a good example:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Line revenue</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Line revenue</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_item_id,
+       quantity,
+       unit_price,
+       discount,
+       quantity * unit_price * (<span class="m">1</span> - discount) <span class="k">AS</span> line_revenue
+<span class="k">FROM</span> order_items
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT order_item_id,
+       quantity,
+       unit_price,
+       discount,
+       quantity * unit_price * (1 - discount) AS line_revenue
+FROM order_items
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="integer-division">Integer division</h2>
+<p>When both sides of <code>/</code> are integers, SQLite returns an integer and throws the fraction away:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Integer and decimal division</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Integer and decimal division</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="m">7</span> / <span class="m">2</span>               <span class="k">AS</span> int_div,
+       <span class="m">7.0</span> / <span class="m">2</span>             <span class="k">AS</span> dec_div,
+       <span class="m">1.0</span> * <span class="m">7</span> / <span class="m">2</span>         <span class="k">AS</span> times_one_point_zero,
+       <span class="f">CAST</span>(<span class="m">7</span> <span class="k">AS</span> <span class="k">REAL</span>) / <span class="m">2</span> <span class="k">AS</span> with_cast,
+       -<span class="m">7</span> / <span class="m">2</span>              <span class="k">AS</span> negative_int_div;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT 7 / 2               AS int_div,
+       7.0 / 2             AS dec_div,
+       1.0 * 7 / 2         AS times_one_point_zero,
+       CAST(7 AS REAL) / 2 AS with_cast,
+       -7 / 2              AS negative_int_div;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>7 / 2</code> is 3, not 3.5, and <code>-7 / 2</code> is -3: the result is truncated toward zero, not rounded. This bites hardest
+with counts, which are always integers:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Share of active products: wrong and right</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Share of active products: wrong and right</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">SUM</span>(is_active) / <span class="f">COUNT</span>(*)       <span class="k">AS</span> share_wrong,
+       <span class="m">1.0</span> * <span class="f">SUM</span>(is_active) / <span class="f">COUNT</span>(*) <span class="k">AS</span> share_right
+<span class="k">FROM</span> products;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT SUM(is_active) / COUNT(*)       AS share_wrong,
+       1.0 * SUM(is_active) / COUNT(*) AS share_right
+FROM products;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>39 active products out of 46 gives <code>share_wrong</code> = 0 and <code>share_right</code> = 0.848. (<code>SUM</code> and <code>COUNT</code> are covered in
+<a href="../04-aggregation/01-aggregate-functions.html">COUNT, SUM, AVG, MIN and MAX</a>; here they just produce two integers.)</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Dividing two integers</span></p><p><code>active / total</code> with two integer columns or counts returns 0 for any share below 1. Multiply by <code>1.0</code> first
+(<code>1.0 * active / total</code>), or <code>CAST</code> one side to <code>REAL</code>. For a percentage, <code>100.0 * active / total</code> does both
+jobs at once. Put the <code>1.0</code> at the <strong>front</strong>: <code>active / total * 1.0</code> divides first and converts too late.</p></aside>
+<h2 id="modulo-the-remainder">Modulo: the remainder</h2>
+<p><code>a % b</code> is what is left after dividing <code>a</code> by <code>b</code>. It is how you test "every Nth row" or even and odd numbers,
+for example to split customers into two test groups by id:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Even and odd customer ids for an A/B split</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Even and odd customer ids for an A/B split</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id,
+       customer_id % <span class="m">2</span> <span class="k">AS</span> remainder,
+       customer_id / <span class="m">2</span> <span class="k">AS</span> pairs
+<span class="k">FROM</span> customers
+<span class="k">LIMIT</span> <span class="m">6</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT customer_id,
+       customer_id % 2 AS remainder,
+       customer_id / 2 AS pairs
+FROM customers
+LIMIT 6;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-note"><p class="co-head"><span class="co-icon" aria-hidden="true">i</span><span class="co-kind">Note</span><span class="co-title">Modulo with negatives and decimals</span></p><p>In SQLite, PostgreSQL, SQL Server and MySQL the result of <code>%</code> takes the sign of the left side (<code>-7 % 2</code> is -1).
+SQLite also converts both sides of <code>%</code> to integers first, so <code>5.5 % 2</code> is 1, while PostgreSQL and MySQL return
+1.5.</p></aside>
+<h2 id="round">ROUND</h2>
+<p><code>ROUND(x, n)</code> rounds to <code>n</code> decimal places; <code>ROUND(x)</code> rounds to a whole number. Margin per book, in rupees and
+as a percentage of price:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Book margins</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Book margins</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name,
+       unit_price,
+       unit_cost,
+       <span class="f">ROUND</span>(unit_price - unit_cost, <span class="m">2</span>)                     <span class="k">AS</span> margin,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (unit_price - unit_cost) / unit_price, <span class="m">1</span>) <span class="k">AS</span> margin_pct
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Books&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> margin_pct <span class="k">DESC</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT product_name,
+       unit_price,
+       unit_cost,
+       ROUND(unit_price - unit_cost, 2)                     AS margin,
+       ROUND(100.0 * (unit_price - unit_cost) / unit_price, 1) AS margin_pct
+FROM products
+WHERE category = &#x27;Books&#x27;
+ORDER BY margin_pct DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Round once, at the end, on the value you display. Rounding intermediate steps (each line, then the total)
+accumulates error and makes your totals disagree with finance's.</p>
+<p>Three details about SQLite's <code>ROUND</code>:</p>
+<ul>
+<li>Halves round away from zero: <code>ROUND(2.5)</code> is 3.0 and <code>ROUND(-2.5)</code> is -3.0.</li>
+<li>Values are binary floating point, so <code>2.675</code> is stored as slightly less than 2.675 and <code>ROUND(2.675, 2)</code> is
+  2.67. For money that must round exactly, databases with a <code>DECIMAL</code> type store exact values.</li>
+<li>A negative number of places is treated as 0. To round to the nearest thousand, divide, round and multiply:
+  <code>ROUND(salary / 1000.0) * 1000</code>.</li>
+</ul>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Rounding salaries to the nearest lakh</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Rounding salaries to the nearest lakh</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id,
+       salary,
+       <span class="f">ROUND</span>(salary / <span class="m">100000.0</span>) * <span class="m">100000</span> <span class="k">AS</span> salary_nearest_lakh
+<span class="k">FROM</span> employees
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT employee_id,
+       salary,
+       ROUND(salary / 100000.0) * 100000 AS salary_nearest_lakh
+FROM employees
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="ceil-floor-and-abs">CEIL, FLOOR and ABS</h2>
+<p><code>CEIL(x)</code> rounds <strong>up</strong> to the next whole number, <code>FLOOR(x)</code> rounds <strong>down</strong>, and <code>ABS(x)</code> drops the sign.</p>
+<p><code>CEIL</code> answers "how many containers do I need?" If a shipping box holds 2 units, an order line of 5 units needs 3
+boxes:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Boxes needed per order line</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Boxes needed per order line</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_item_id,
+       quantity,
+       <span class="f">CEIL</span>(quantity / <span class="m">2.0</span>) <span class="k">AS</span> boxes
+<span class="k">FROM</span> order_items
+<span class="k">WHERE</span> quantity &gt;= <span class="m">3</span>
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT order_item_id,
+       quantity,
+       CEIL(quantity / 2.0) AS boxes
+FROM order_items
+WHERE quantity &gt;= 3
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Note the <code>2.0</code>: <code>CEIL(5 / 2)</code> is <code>CEIL(2)</code>, which is 2, because the integer division happens first.</p>
+<p><code>FLOOR</code> builds price bands of equal width:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Price bands of 1,000 rupees</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: Price bands of 1,000 rupees</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name,
+       unit_price,
+       <span class="f">FLOOR</span>(unit_price / <span class="m">1000</span>) * <span class="m">1000</span> <span class="k">AS</span> band_start
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Electronics&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT product_name,
+       unit_price,
+       FLOOR(unit_price / 1000) * 1000 AS band_start
+FROM products
+WHERE category = &#x27;Electronics&#x27;
+ORDER BY unit_price;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>ABS</code> is useful when signs carry meaning you want to set aside. Costs in <code>gl_transactions</code> are negative; <code>ABS</code>
+shows their size:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Size of cost postings</span></figcaption><div class="ed "><label class="sr-only" for="ed9">SQL editor: Size of cost postings</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> txn_id, account_id, amount, <span class="f">ABS</span>(amount) <span class="k">AS</span> amount_abs
+<span class="k">FROM</span> gl_transactions
+<span class="k">WHERE</span> amount &lt; <span class="m">0</span>
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT txn_id, account_id, amount, ABS(amount) AS amount_abs
+FROM gl_transactions
+WHERE amount &lt; 0
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="division-by-zero">Division by zero</h2>
+<p>In SQLite, dividing by zero returns NULL instead of an error: <code>SELECT 10 / 0</code> gives NULL. That is convenient and
+dangerous, because a report can fill with blanks without anyone noticing. Other databases stop the query, so the
+portable pattern is to turn a zero divisor into NULL yourself with <code>NULLIF</code>, covered in
+<a href="04-null-functions.html">COALESCE, NULLIF and friends</a>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Division by zero in SQLite</span></figcaption><div class="ed "><label class="sr-only" for="ed10">SQL editor: Division by zero in SQLite</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="m">10</span> / <span class="m">0</span>     <span class="k">AS</span> int_by_zero,
+       <span class="m">10.0</span> / <span class="m">0</span>   <span class="k">AS</span> real_by_zero,
+       <span class="m">10</span> % <span class="m">0</span>     <span class="k">AS</span> mod_by_zero;
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT 10 / 0     AS int_by_zero,
+       10.0 / 0   AS real_by_zero,
+       10 % 0     AS mod_by_zero;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="dialect-differences">Dialect differences</h2>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Division, rounding and their names</span></p><p>- <strong>Integer division:</strong> PostgreSQL and SQL Server truncate <code>7 / 2</code> to 3, like SQLite. MySQL's <code>/</code> always
+  returns a decimal (<code>7 / 2</code> is 3.5000); its <code>DIV</code> operator does integer division.
+- <strong>Division by zero:</strong> PostgreSQL and SQL Server raise an error. MySQL returns NULL with a warning (and can
+  error in strict mode when inserting or updating data).
+- <strong>Ceiling:</strong> SQL Server only has <code>CEILING()</code>. PostgreSQL and MySQL accept both <code>CEIL()</code> and <code>CEILING()</code>. The
+  SQLite build in this course has <code>ceil</code> and <code>floor</code>, but not <code>ceiling</code>.
+- <strong>Truncation:</strong> PostgreSQL has <code>TRUNC(x, n)</code>, MySQL <code>TRUNCATE(x, n)</code>, and SQL Server uses
+  <code>ROUND(x, n, 1)</code>. In this course's SQLite, <code>CAST(x AS INTEGER)</code> truncates to a whole number.
+- <strong>ROUND:</strong> SQL Server requires the second argument (<code>ROUND(x, 0)</code>). PostgreSQL's two-argument <code>round</code> only
+  accepts <code>numeric</code>, so a <code>double precision</code> value needs a cast: <code>ROUND(x::numeric, 2)</code>. Negative places work
+  in all three (<code>ROUND(4143000, -5)</code> is 4100000).
+- <strong>Modulo:</strong> PostgreSQL and MySQL also have <code>MOD(a, b)</code>; SQL Server and SQLite only have <code>%</code>.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> product_name,
+       <span class="f">ROUND</span>((<span class="m">100.0</span> * (unit_price - unit_cost) / unit_price)::<span class="k">numeric</span>, <span class="m">1</span>) <span class="k">AS</span> margin_pct,
+       <span class="f">CEIL</span>(unit_price / <span class="m">1000.0</span>) <span class="k">AS</span> thousands_up
+<span class="k">FROM</span> products;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> product_name,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (unit_price - unit_cost) / unit_price, <span class="m">1</span>) <span class="k">AS</span> margin_pct,
+       <span class="f">CEILING</span>(unit_price / <span class="m">1000.0</span>) <span class="k">AS</span> thousands_up
+<span class="k">FROM</span> products;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="m">7</span> / <span class="m">2</span> <span class="k">AS</span> decimal_div, <span class="m">7</span> DIV <span class="m">2</span> <span class="k">AS</span> int_div, <span class="f">MOD</span>(<span class="m">7</span>, <span class="m">2</span>) <span class="k">AS</span> remainder;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="03-functions/02-numeric-functions#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Margin percentage for Home products</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For every product in the <strong>Home</strong> category, return <code>product_name</code>, <code>unit_price</code>, <code>unit_cost</code> and <code>margin_pct</code>:
+the margin as a percentage of the price, <code>(unit_price - unit_cost) / unit_price * 100</code>, rounded to <strong>1 decimal</strong>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Margin percentage for Home products</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, unit_price, unit_cost
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Home&#x27;</span>
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT product_name, unit_price, unit_cost
+FROM products
+WHERE category = &#x27;Home&#x27;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Write <code>ROUND(100.0 * (unit_price - unit_cost) / unit_price, 1)</code>. The <code>100.0</code> at the front keeps the division decimal.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> product_name,
+       unit_price,
+       unit_cost,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (unit_price - unit_cost) / unit_price, <span class="m">1</span>) <span class="k">AS</span> margin_pct
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Home&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The prices happen to be stored as REAL already, but writing <code>100.0</code> makes the query correct even if a column were
+an integer.</p></details><template class="sol-src">SELECT product_name,
+       unit_price,
+       unit_cost,
+       ROUND(100.0 * (unit_price - unit_cost) / unit_price, 1) AS margin_pct
+FROM products
+WHERE category = &#x27;Home&#x27;;</template></section>
+<section class="ex" id="ex-2" data-ex="03-functions/02-numeric-functions#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Revenue per order line</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For order lines whose <code>order_id</code> is <strong>between 100 and 120</strong> (inclusive), return <code>order_item_id</code>, <code>order_id</code> and
+<code>line_revenue</code> (quantity times unit price times one minus the discount), rounded to <strong>2 decimals</strong>. Sort by
+<code>order_item_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed12">Your answer for: Revenue per order line</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>ROUND(quantity * unit_price * (1 - discount), 2)</code>, filtered with <code>BETWEEN 100 AND 120</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> order_item_id,
+       order_id,
+       <span class="f">ROUND</span>(quantity * unit_price * (<span class="m">1</span> - discount), <span class="m">2</span>) <span class="k">AS</span> line_revenue
+<span class="k">FROM</span> order_items
+<span class="k">WHERE</span> order_id <span class="k">BETWEEN</span> <span class="m">100</span> <span class="k">AND</span> <span class="m">120</span>
+<span class="k">ORDER</span> <span class="k">BY</span> order_item_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Rounding is applied once, to the final value of each line. <code>order_id</code> holds whole numbers, so <code>BETWEEN</code> is safe here.</p></details><template class="sol-src">SELECT order_item_id,
+       order_id,
+       ROUND(quantity * unit_price * (1 - discount), 2) AS line_revenue
+FROM order_items
+WHERE order_id BETWEEN 100 AND 120
+ORDER BY order_item_id;</template></section>
+<section class="ex" id="ex-3" data-ex="03-functions/02-numeric-functions#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Boxes for bigger orders</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>A shipping box holds <strong>2 units</strong>. For every order line with a <code>quantity</code> of <strong>3 or more</strong>, return
+<code>order_item_id</code>, <code>quantity</code> and <code>boxes</code>: the number of boxes needed (a part-full box still counts as a box).</p></div><div class="ed "><label class="sr-only" for="ed13">Your answer for: Boxes for bigger orders</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_item_id, quantity, quantity / <span class="m">2</span> <span class="k">AS</span> boxes
+<span class="k">FROM</span> order_items
+<span class="k">WHERE</span> quantity &gt;= <span class="m">3</span>
+</code></pre><textarea id="ed13" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT order_item_id, quantity, quantity / 2 AS boxes
+FROM order_items
+WHERE quantity &gt;= 3</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Rounding <strong>up</strong> is <code>CEIL</code>. Divide by <code>2.0</code>, not <code>2</code>, or the integer division happens before <code>CEIL</code> sees it.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> order_item_id,
+       quantity,
+       <span class="f">CEIL</span>(quantity / <span class="m">2.0</span>) <span class="k">AS</span> boxes
+<span class="k">FROM</span> order_items
+<span class="k">WHERE</span> quantity &gt;= <span class="m">3</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The starter returns 1 box for 3 units and 2 boxes for 5 units, because <code>/</code> truncates. <code>CEIL(3 / 2.0)</code> is 2 and
+<code>CEIL(5 / 2.0)</code> is 3.</p></details><template class="sol-src">SELECT order_item_id,
+       quantity,
+       CEIL(quantity / 2.0) AS boxes
+FROM order_items
+WHERE quantity &gt;= 3;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="03-functions/02-numeric-functions#c1" data-a="2"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span><code>active_count</code> is 39 and <code>total_count</code> is 46, both integers. Which expression returns about 84.8 in SQLite?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code>active_count / total_count * 100</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>ROUND(active_count / total_count, 3) * 100</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>100.0 * active_count / total_count</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span><code>active_count / total_count * 100.0</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Evaluation runs left to right. In the other options the integer division <code>39 / 46</code> runs first and gives 0, so the result is 0. Starting with <code>100.0</code> makes the first multiplication decimal and keeps the fraction.</p></div></div>
+<div class="chk" data-chk="03-functions/02-numeric-functions#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>What does <code>SELECT CEIL(7 / 2), FLOOR(-2.5), ROUND(-2.5)</code> return in SQLite?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>4, -2, -2</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>3, -3, -3</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>4, -3, -3</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>3, -2, -3</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>7 / 2</code> is integer division (3), so <code>CEIL(3)</code> is 3. <code>FLOOR</code> rounds down, toward negative infinity: -3. SQLite's <code>ROUND</code> sends halves away from zero: -3.</p></div></div>
+<div class="chk" data-chk="03-functions/02-numeric-functions#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>A query runs fine in SQLite but fails in PostgreSQL with a division-by-zero error. Why?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>PostgreSQL does not support the <code>/</code> operator on decimals</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>SQLite returns NULL when dividing by zero, while PostgreSQL raises an error</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>SQLite skips rows with a zero divisor automatically</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>PostgreSQL treats NULL as zero</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">SQLite quietly returns NULL for <code>x / 0</code>; PostgreSQL and SQL Server stop the query. Write <code>x / NULLIF(y, 0)</code> so the query behaves the same everywhere.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Integer divided by integer truncates in SQLite, PostgreSQL and SQL Server: write <code>1.0 * a / b</code> or <code>100.0 * a / b</code>.</li>
+<li><code>ROUND(x, n)</code> once, at the end; SQLite ignores negative <code>n</code>, so divide, round and multiply instead.</li>
+<li><code>CEIL</code> rounds up (containers needed), <code>FLOOR</code> rounds down (bands), <code>ABS</code> drops the sign, <code>%</code> gives the remainder.</li>
+<li>SQLite returns NULL for division by zero; most other databases raise an error.</li>
+</ul><div class="lesson-done" data-lesson="03-functions/02-numeric-functions" data-review="In SQLite, PostgreSQL and SQL Server an integer divided by an integer is truncated to an integer (7 / 2 = 3), so write 1.0 * a / b, and round only at the end."><p class="ld-review"><strong>Key idea:</strong> In SQLite, PostgreSQL and SQL Server an integer divided by an integer is truncated to an integer (7 / 2 = 3), so write 1.0 * a / b, and round only at the end.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/03-functions/01-string-functions.html"><span>Previous</span>String functions</a><a class="pg-next" href="../../course/03-functions/03-date-functions.html"><span>Next</span>Dates and times</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

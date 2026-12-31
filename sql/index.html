@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-root="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL for Data Analysts</title>
+<meta name="description" content="A free, hands-on SQL course for data analysts: 87 lessons with in-browser SQL editors, 259 auto-checked exercises, case studies, interview questions and a final exam.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SQL for Data Analysts: a free course from beginner to job-ready">
+<meta property="og:description" content="A free, hands-on SQL course for data analysts: 87 lessons with in-browser SQL editors, 259 auto-checked exercises, case studies, interview questions and a final exam.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../index.html">Learning path</a></li><li><a href="../sql/index.html" aria-current="page">SQL</a></li><li><a href="../powerbi/index.html">Power BI</a></li><li><a href="../glossary.html">Glossary</a></li><li><a href="../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="index.html">SQL track</a><ul><li><a href="course/index.html">Course</a></li><li><a href="projects/index.html">Case studies</a></li><li><a href="interview/index.html">Interview prep</a></li><li><a href="reference/index.html">Reference</a></li><li><a href="playground.html">Playground</a></li><li><a href="exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="hero"><div class="wrap hero-in">
+  <div class="hero-copy">
+    <p class="kicker">Free course · Beginner to job-ready</p>
+    <h1>Learn SQL the way data analysts use it at work</h1>
+    <p class="lede">87 lessons, each with a live SQL editor in your browser. Query a realistic retail company's sales, HR, web and finance data, get instant feedback on 259 exercises, and finish with portfolio projects and interview practice.</p>
+    <p class="hero-cta"><a class="btn btn-primary btn-lg" id="start-btn" href="course/00-start-here/01-how-this-course-works.html">Start lesson 1</a><a class="btn btn-ghost btn-lg" href="course/index.html">See all modules</a></p>
+    <p class="resume" id="resume" hidden></p>
+  </div>
+  <figure class="hero-demo sql-run" data-kind="sample" aria-label="Try a query">
+    <figcaption><span class="lang">SQL</span><span class="cap">Try it now: revenue by region in 2025</span></figcaption>
+    <div class="ed "><label class="sr-only" for="ed1">SQL editor: revenue by region</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> o.region,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(i.quantity * i.unit_price
+                 * (<span class="m">1</span> - i.discount))) <span class="k">AS</span> revenue
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> order_items <span class="k">AS</span> i <span class="k">ON</span> i.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> o.region
+<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT o.region,
+       ROUND(SUM(i.quantity * i.unit_price
+                 * (1 - i.discount))) AS revenue
+FROM orders AS o
+JOIN order_items AS i ON i.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+GROUP BY o.region
+ORDER BY revenue DESC;</textarea></div>
+    <div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div>
+    <div class="ed-out"></div>
+  </figure>
+</div></section>
+<div class="wrap">
+<section class="review-panel" id="review" aria-labelledby="review-h" hidden><h2 id="review-h">Review today</h2><div class="review-list"></div></section>
+<section class="stats" aria-label="What is in the course"><ul>
+<li><strong>16</strong> modules</li><li><strong>87</strong> lessons</li><li><strong>259</strong> auto-checked exercises</li>
+<li><strong>115</strong> interview questions</li><li><strong>6</strong> case studies</li><li><strong>16</strong> tables of practice data</li></ul></section>
+<section class="how"><h2 class="sec-h">How every lesson works</h2><ol class="how-grid">
+<li><h3>A real question first</h3><p>Each lesson opens with a request you would get as an analyst, and the objectives you can tick off by the end.</p></li>
+<li><h3>Run every example</h3><p>Edit and run each query on the Brightcart database right on the page. Nothing to install, and every run starts from clean data.</p></li>
+<li><h3>Practice with feedback</h3><p>Exercises compare your result with the expected one and tell you what differs: a missing row, a wrong column, the wrong order.</p></li>
+<li><h3>Remember it later</h3><p>Self-check questions, module quizzes that mix in earlier topics, and a review list that brings lessons back after 1, 3, 7 and 14 days.</p></li>
+</ol></section>
+<section class="curr"><h2 class="sec-h">The curriculum</h2><ol class="home-mods"><li><a href="course/00-start-here/index.html"><span class="hm-n">00</span>Start here</a></li><li><a href="course/01-select-basics/index.html"><span class="hm-n">01</span>Querying with SELECT</a></li><li><a href="course/02-filtering/index.html"><span class="hm-n">02</span>Filtering rows</a></li><li><a href="course/03-functions/index.html"><span class="hm-n">03</span>Functions and expressions</a></li><li><a href="course/04-aggregation/index.html"><span class="hm-n">04</span>Aggregation and grouping</a></li><li><a href="course/05-joins/index.html"><span class="hm-n">05</span>Joining tables</a></li><li><a href="course/06-subqueries-ctes/index.html"><span class="hm-n">06</span>Subqueries and CTEs</a></li><li><a href="course/07-set-operations/index.html"><span class="hm-n">07</span>Set operations</a></li><li><a href="course/08-window-functions/index.html"><span class="hm-n">08</span>Window functions</a></li><li><a href="course/09-data-cleaning/index.html"><span class="hm-n">09</span>Data cleaning</a></li><li><a href="course/10-time-analysis/index.html"><span class="hm-n">10</span>Time-based analysis</a></li><li><a href="course/11-data-modeling/index.html"><span class="hm-n">11</span>Data modeling</a></li><li><a href="course/12-ddl-dml/index.html"><span class="hm-n">12</span>Creating and changing data</a></li><li><a href="course/13-performance/index.html"><span class="hm-n">13</span>Query performance</a></li><li><a href="course/14-analytics-patterns/index.html"><span class="hm-n">14</span>Analytics patterns</a></li><li><a href="course/15-sql-in-the-stack/index.html"><span class="hm-n">15</span>SQL in the analytics stack</a></li></ol>
+<p>Then prove it: the <a href="exam/index.html">final exam</a>, <a href="projects/index.html">6 portfolio case studies</a>, <a href="interview/index.html">115 interview questions</a> and a <a href="certificate/index.html">certificate of completion</a>.</p></section>
+<section class="dialects prose narrow-block"><h2>Which SQL will I learn?</h2><p>Standard SQL, run on SQLite in your browser. Where PostgreSQL, SQL Server or MySQL differ, the lesson shows their version side by side, so what you learn transfers to whatever database your employer uses. The <a href="reference/cheat-sheet.html">cheat sheet</a> has a translation table.</p></section>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="assets/js/app.js?v=1" defer></script><script src="assets/js/sqlcheck.js?v=1" defer></script><script src="assets/js/sqlrunner.js?v=1" defer></script><script src="assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

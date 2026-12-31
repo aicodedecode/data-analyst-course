@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indexes | SQL for Data Analysts</title>
+<meta name="description" content="Indexes: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. When a dashboard query takes minutes, the first question is whether its filters and joins can use an index; analysts propose indexes on their own summary tables and discuss them with engineers for shar">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/12-ddl-dml/06-indexes.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Indexes | SQL for Data Analysts">
+<meta property="og:description" content="Indexes: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. When a dashboard query takes minutes, the first question is whether its filters and joins can use an index; analysts propose indexes on their own summary tables and discuss them with engineers for shar">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/12-ddl-dml/06-indexes.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/12-ddl-dml/index.html">12 Creating and changing data</a></li><li aria-current="page">Indexes</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 12</span><span class="ln-title">Creating and changing data</span></summary><ol><li><a href="../../course/12-ddl-dml/01-create-table.html" data-lesson="12-ddl-dml/01-create-table"><span class="ls-n">1</span><span class="ls-t">CREATE TABLE and data types</span></a></li><li><a href="../../course/12-ddl-dml/02-constraints.html" data-lesson="12-ddl-dml/02-constraints"><span class="ls-n">2</span><span class="ls-t">Constraints</span></a></li><li><a href="../../course/12-ddl-dml/03-insert-update-delete.html" data-lesson="12-ddl-dml/03-insert-update-delete"><span class="ls-n">3</span><span class="ls-t">INSERT, UPDATE, DELETE and UPSERT</span></a></li><li><a href="../../course/12-ddl-dml/04-transactions.html" data-lesson="12-ddl-dml/04-transactions"><span class="ls-n">4</span><span class="ls-t">Transactions</span></a></li><li><a href="../../course/12-ddl-dml/05-views.html" data-lesson="12-ddl-dml/05-views"><span class="ls-n">5</span><span class="ls-t">Views</span></a></li><li><a href="../../course/12-ddl-dml/06-indexes.html" aria-current="page" data-lesson="12-ddl-dml/06-indexes"><span class="ls-n">6</span><span class="ls-t">Indexes</span></a></li><li><a href="../../course/12-ddl-dml/quiz.html" class="ls-quiz" data-quiz="12-ddl-dml"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="12-ddl-dml/06-indexes"><header class="lesson-head"><p class="kicker">Module 12 · Lesson 6 of 6 · 35 min</p><h1>Indexes</h1><p class="job"><span class="job-label">On the job</span> When a dashboard query takes minutes, the first question is whether its filters and joins can use an index; analysts propose indexes on their own summary tables and discuss them with engineers for shared ones.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Explain what an index is and why it speeds up filters, joins and sorts</li><li>Create single-column, composite, unique, expression and partial indexes</li><li>Choose the column order of a composite index from the query's filters</li><li>Explain when an index does not help or makes things worse</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The finance team's ledger report filters <code>gl_transactions</code> by account and date, and it gets slower every month
+as rows pile up. To answer <code>WHERE account_id = 4000</code>, the database reads every row and keeps the matches. An
+<strong>index</strong> lets it jump straight to the matching rows, the way a book's index takes you to page 212 without
+reading the first 211.</p>
+<h2 id="what-an-index-is">What an index is</h2>
+<p>An index is a separate structure, usually a <strong>B-tree</strong>, that stores the values of one or more columns in sorted
+order, each with a pointer to its row. Because the values are sorted, the database can find a value, or the
+start of a range, in a handful of steps even in a table of millions of rows, then read only the rows it needs.</p>
+<p>Without a usable index the database does a <strong>scan</strong>: it reads every row. With one it does a <strong>search</strong> (also
+called a seek). The Brightcart database already has a few indexes. You can list them from SQLite's catalog:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Indexes in the course database</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Indexes in the course database</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> name, tbl_name, sql
+<span class="k">FROM</span> sqlite_master
+<span class="k">WHERE</span> type = <span class="s">&#x27;index&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> tbl_name, name;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT name, tbl_name, sql
+FROM sqlite_master
+WHERE type = &#x27;index&#x27;
+ORDER BY tbl_name, name;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The <code>sqlite_autoindex_...</code> entries were created automatically for <code>PRIMARY KEY</code> and <code>UNIQUE</code> constraints, so
+their <code>sql</code> is empty. The four <code>idx_...</code> indexes were created explicitly. An <code>INTEGER PRIMARY KEY</code> needs no
+separate index at all: in SQLite it is the row's own address.</p>
+<h2 id="seeing-whether-an-index-is-used">Seeing whether an index is used</h2>
+<p><code>EXPLAIN QUERY PLAN</code> shows how SQLite will run a query, without running it. The next module reads plans in
+detail; for now look for <code>SCAN</code> (read everything) or <code>SEARCH ... USING INDEX</code> (jump to matches).</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Filter on an indexed column: SEARCH</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Filter on an indexed column: SEARCH</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> order_id, order_date
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> customer_id = <span class="m">452</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">EXPLAIN QUERY PLAN
+SELECT order_id, order_date
+FROM orders
+WHERE customer_id = 452;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Filter on a column without an index: SCAN</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Filter on a column without an index: SCAN</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> order_id, order_date
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status = <span class="s">&#x27;Returned&#x27;</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">EXPLAIN QUERY PLAN
+SELECT order_id, order_date
+FROM orders
+WHERE status = &#x27;Returned&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="create-index">CREATE INDEX</h2>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Add an index, then check the plan again</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Add an index, then check the plan again</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">INDEX</span> idx_orders_status <span class="k">ON</span> orders (status);
+
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> order_id, order_date
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status = <span class="s">&#x27;Returned&#x27;</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">CREATE INDEX idx_orders_status ON orders (status);
+
+EXPLAIN QUERY PLAN
+SELECT order_id, order_date
+FROM orders
+WHERE status = &#x27;Returned&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The same query now reads <code>SEARCH orders USING INDEX idx_orders_status (status=?)</code>. The results are identical
+with or without the index; only the work done to find them changes. Indexes never change what a query returns.</p>
+<p>Name indexes so you can tell what they cover: <code>idx_&lt;table&gt;_&lt;columns&gt;</code>. Remove one with
+<code>DROP INDEX idx_orders_status;</code>.</p>
+<p>A <code>UNIQUE</code> index also enforces uniqueness, exactly like a <code>UNIQUE</code> constraint:</p>
+<figure class="sql-run expect-error" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A unique index rejects a duplicate email</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: A unique index rejects a duplicate email</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">UNIQUE</span> <span class="k">INDEX</span> idx_customers_email <span class="k">ON</span> customers (email);
+
+<span class="k">INSERT</span> <span class="k">INTO</span> customers (first_name, last_name, email, city, country, signup_date, segment)
+<span class="k">VALUES</span> (<span class="s">&#x27;Krishna&#x27;</span>, <span class="s">&#x27;Mehta&#x27;</span>, <span class="s">&#x27;krishna.mehta1@gmail.com&#x27;</span>, <span class="s">&#x27;Chennai&#x27;</span>, <span class="s">&#x27;India&#x27;</span>, <span class="s">&#x27;2026-01-05&#x27;</span>, <span class="s">&#x27;Consumer&#x27;</span>);
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">CREATE UNIQUE INDEX idx_customers_email ON customers (email);
+
+INSERT INTO customers (first_name, last_name, email, city, country, signup_date, segment)
+VALUES (&#x27;Krishna&#x27;, &#x27;Mehta&#x27;, &#x27;krishna.mehta1@gmail.com&#x27;, &#x27;Chennai&#x27;, &#x27;India&#x27;, &#x27;2026-01-05&#x27;, &#x27;Consumer&#x27;);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="composite-indexes-column-order-matters">Composite indexes: column order matters</h2>
+<p>A <strong>composite</strong> index covers several columns, sorted by the first column, then by the second within each value
+of the first, and so on, like a phone book sorted by last name then first name. It can be used for a filter on
+the first column, or the first and second, but <strong>not on the second column alone</strong>, just as a phone book cannot
+find everyone named "Priya" without reading every page.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Equality on account, range on date: both columns used</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Equality on account, range on date: both columns used</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">INDEX</span> idx_gl_account_date <span class="k">ON</span> gl_transactions (account_id, txn_date);
+
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> <span class="f">SUM</span>(amount)
+<span class="k">FROM</span> gl_transactions
+<span class="k">WHERE</span> account_id = <span class="m">4000</span>
+  <span class="k">AND</span> txn_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">CREATE INDEX idx_gl_account_date ON gl_transactions (account_id, txn_date);
+
+EXPLAIN QUERY PLAN
+SELECT SUM(amount)
+FROM gl_transactions
+WHERE account_id = 4000
+  AND txn_date &gt;= &#x27;2025-01-01&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The plan shows <code>(account_id=? AND txn_date&gt;?)</code>: the database jumps to account 4000 and, within it, to the first
+2025 date. (SQLite prints <code>&gt;</code> for both <code>&gt;</code> and <code>&gt;=</code>.) Now filter on the second column only:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Filter only on the second column: SCAN</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Filter only on the second column: SCAN</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">INDEX</span> idx_gl_account_date <span class="k">ON</span> gl_transactions (account_id, txn_date);
+
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> <span class="f">SUM</span>(amount)
+<span class="k">FROM</span> gl_transactions
+<span class="k">WHERE</span> txn_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">CREATE INDEX idx_gl_account_date ON gl_transactions (account_id, txn_date);
+
+EXPLAIN QUERY PLAN
+SELECT SUM(amount)
+FROM gl_transactions
+WHERE txn_date &gt;= &#x27;2025-01-01&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The index is ignored, because 2025 dates are scattered across every account. The rule of thumb for column order:</p>
+<ol>
+<li>Columns compared with <strong>equality</strong> (<code>=</code>, <code>IN</code>) first.</li>
+<li>Then <strong>one range</strong> column (<code>&gt;</code>, <code>&lt;</code>, <code>BETWEEN</code>), or the column you <code>ORDER BY</code>.</li>
+<li>A column after a range column cannot be used to narrow the search.</li>
+</ol>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The wrong order uses only the date</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: The wrong order uses only the date</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">INDEX</span> idx_gl_date_account <span class="k">ON</span> gl_transactions (txn_date, account_id);
+
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> <span class="f">SUM</span>(amount)
+<span class="k">FROM</span> gl_transactions
+<span class="k">WHERE</span> account_id = <span class="m">4000</span>
+  <span class="k">AND</span> txn_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">CREATE INDEX idx_gl_date_account ON gl_transactions (txn_date, account_id);
+
+EXPLAIN QUERY PLAN
+SELECT SUM(amount)
+FROM gl_transactions
+WHERE account_id = 4000
+  AND txn_date &gt;= &#x27;2025-01-01&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>With the date first, the plan narrows only by <code>txn_date&gt;?</code> and then checks the account of every 2025 row.</p>
+<h2 id="covering-indexes">Covering indexes</h2>
+<p>If an index contains every column a query needs, the database never visits the table: the plan says
+<code>COVERING INDEX</code>. Adding <code>amount</code> to the end of the index makes the ledger query covered:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Every needed column is in the index</span></figcaption><div class="ed "><label class="sr-only" for="ed9">SQL editor: Every needed column is in the index</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">INDEX</span> idx_gl_account_date_amount <span class="k">ON</span> gl_transactions (account_id, txn_date, amount);
+
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> <span class="f">SUM</span>(amount)
+<span class="k">FROM</span> gl_transactions
+<span class="k">WHERE</span> account_id = <span class="m">4000</span>
+  <span class="k">AND</span> txn_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">CREATE INDEX idx_gl_account_date_amount ON gl_transactions (account_id, txn_date, amount);
+
+EXPLAIN QUERY PLAN
+SELECT SUM(amount)
+FROM gl_transactions
+WHERE account_id = 4000
+  AND txn_date &gt;= &#x27;2025-01-01&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Clustered indexes and included columns</span></p><p>In SQL Server, a table's <strong>clustered index</strong> (by default its primary key) is the table itself, stored in key
+order; other indexes are nonclustered and can carry extra columns with <code>INCLUDE</code> to cover queries without
+making the key wider. MySQL InnoDB always clusters the table by its primary key. PostgreSQL stores tables
+unordered (a heap) and supports <code>INCLUDE</code> from version 11.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">CREATE</span> NONCLUSTERED <span class="k">INDEX</span> idx_gl_account_date
+<span class="k">ON</span> dbo.gl_transactions (account_id, txn_date)
+INCLUDE (amount);</code></pre></figure>
+<h2 id="expression-and-partial-indexes">Expression and partial indexes</h2>
+<p>An index on an <strong>expression</strong> helps queries that filter on that same expression. A <strong>partial</strong> index covers
+only rows matching a <code>WHERE</code>, which keeps it small when you only ever query a slice of the table.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A partial index for the few orders still processing</span></figcaption><div class="ed "><label class="sr-only" for="ed10">SQL editor: A partial index for the few orders still processing</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">INDEX</span> idx_orders_open <span class="k">ON</span> orders (order_date)
+<span class="k">WHERE</span> status = <span class="s">&#x27;Processing&#x27;</span>;
+
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> order_id, order_date
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status = <span class="s">&#x27;Processing&#x27;</span>
+  <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-12-01&#x27;</span>;
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">CREATE INDEX idx_orders_open ON orders (order_date)
+WHERE status = &#x27;Processing&#x27;;
+
+EXPLAIN QUERY PLAN
+SELECT order_id, order_date
+FROM orders
+WHERE status = &#x27;Processing&#x27;
+  AND order_date &gt;= &#x27;2025-12-01&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>SQLite and PostgreSQL support both kinds (<code>CREATE INDEX ... ON customers (lower(email))</code>). SQL Server calls
+partial indexes <strong>filtered indexes</strong> and indexes expressions through a computed column. MySQL 8.0.13+ supports
+functional indexes but not partial ones.</p>
+<h2 id="when-indexes-do-not-help-or-hurt">When indexes do not help, or hurt</h2>
+<p>Indexes are not free. Every index is extra storage and must be updated on every <code>INSERT</code>, <code>UPDATE</code> of its
+columns and <code>DELETE</code>, so each one slows writes. An index is worth it only when queries use it often enough.</p>
+<ul>
+<li><strong>Small tables</strong>: scanning 46 products is faster than using an index.</li>
+<li><strong>Low selectivity</strong>: a column like <code>channel</code> with three values, where each value matches a third of the
+  table, rarely benefits; reading a third of the rows through an index can cost more than one scan.</li>
+<li><strong>Queries that wrap the column</strong>: <code>WHERE date(order_date) = '2025-11-01'</code> cannot use an index on
+  <code>order_date</code>. Lesson <a href="../13-performance/03-sargable-queries.html">Writing index-friendly queries</a> covers this.</li>
+<li><strong>Write-heavy tables</strong>: a table loaded with millions of rows an hour pays for every index on every insert.
+  Bulk loads often drop indexes, load, and recreate them.</li>
+<li><strong>Duplicates</strong>: an index on <code>(account_id)</code> is redundant when <code>(account_id, txn_date)</code> exists, because the
+  composite index already serves filters on <code>account_id</code> alone.</li>
+</ul>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Indexing every column one by one</span></p><p>Ten single-column indexes serve a query that filters on two columns at once worse than one composite index
+(SQLite usually uses only one index per table in a query), and every one of them slows every write.
+Look at the queries that actually run (their <code>WHERE</code>, <code>JOIN</code> and <code>ORDER BY</code> columns), then add one well-ordered
+composite index that serves them.</p>
+<p>[!job] Who creates indexes at work
+On production databases, indexes are usually owned by engineers or DBAs. Your job is to notice the slow
+query, show the plan, and propose the index with the column order and the queries it serves. On your own
+analytics tables, you create them yourself. Columnar warehouses such as BigQuery and Snowflake have no
+B-tree indexes; they rely on partitioning and clustering keys instead.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="12-ddl-dml/06-indexes#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Index the status filter</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Create an index named <code>idx_orders_status</code> on <code>orders (status)</code>. Then run <code>EXPLAIN QUERY PLAN</code> on exactly this
+query: <code>SELECT order_id FROM orders WHERE status = 'Returned';</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Index the status filter</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> order_id <span class="k">FROM</span> orders <span class="k">WHERE</span> status = <span class="s">&#x27;Returned&#x27;</span>;
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">EXPLAIN QUERY PLAN
+SELECT order_id FROM orders WHERE status = &#x27;Returned&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Put <code>CREATE INDEX idx_orders_status ON orders (status);</code> before the <code>EXPLAIN QUERY PLAN</code> line, in the same run.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">CREATE</span> <span class="k">INDEX</span> idx_orders_status <span class="k">ON</span> orders (status);
+
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> order_id <span class="k">FROM</span> orders <span class="k">WHERE</span> status = <span class="s">&#x27;Returned&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The plan becomes <code>SEARCH orders USING COVERING INDEX idx_orders_status (status=?)</code>. It is covering because the
+only other column needed, <code>order_id</code>, is the rowid, which every SQLite index stores.</p></details><template class="sol-src">CREATE INDEX idx_orders_status ON orders (status);
+
+EXPLAIN QUERY PLAN
+SELECT order_id FROM orders WHERE status = &#x27;Returned&#x27;;</template></section>
+<section class="ex" id="ex-2" data-ex="12-ddl-dml/06-indexes#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Choose the column order</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>The marketing team runs <code>SELECT COUNT(*) FROM web_events WHERE event_type = 'purchase' AND event_time &gt;= '2025-11-01';</code>
+many times a day. Create <strong>one</strong> index named <code>idx_web_events_type_time</code> on the two filtered columns, in the column order that
+lets SQLite narrow the search by <strong>both</strong> conditions, then run <code>EXPLAIN QUERY PLAN</code> on exactly that query.</p></div><div class="ed "><label class="sr-only" for="ed12">Your answer for: Choose the column order</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">INDEX</span> idx_web_events_type_time <span class="k">ON</span> web_events (event_time, event_type);
+
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> web_events <span class="k">WHERE</span> event_type = <span class="s">&#x27;purchase&#x27;</span> <span class="k">AND</span> event_time &gt;= <span class="s">&#x27;2025-11-01&#x27;</span>;
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">CREATE INDEX idx_web_events_type_time ON web_events (event_time, event_type);
+
+EXPLAIN QUERY PLAN
+SELECT COUNT(*) FROM web_events WHERE event_type = &#x27;purchase&#x27; AND event_time &gt;= &#x27;2025-11-01&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Equality columns go first, the range column second.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">CREATE</span> <span class="k">INDEX</span> idx_web_events_type_time <span class="k">ON</span> web_events (event_type, event_time);
+
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> web_events <span class="k">WHERE</span> event_type = <span class="s">&#x27;purchase&#x27;</span> <span class="k">AND</span> event_time &gt;= <span class="s">&#x27;2025-11-01&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>With <code>(event_type, event_time)</code>, the plan reads <code>(event_type=? AND event_time&gt;?)</code>: jump to purchases, then to
+November within them. The starter's order can only narrow by the range on <code>event_time</code> and must check
+<code>event_type</code> on every row after 1 November.</p></details><template class="sol-src">CREATE INDEX idx_web_events_type_time ON web_events (event_type, event_time);
+
+EXPLAIN QUERY PLAN
+SELECT COUNT(*) FROM web_events WHERE event_type = &#x27;purchase&#x27; AND event_time &gt;= &#x27;2025-11-01&#x27;;</template></section>
+<section class="ex" id="ex-3" data-ex="12-ddl-dml/06-indexes#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Which indexes does order_items have?</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Using SQLite's catalog table <code>sqlite_master</code>, return the <code>name</code> and the <code>sql</code> of every index on the
+<code>order_items</code> table, ordered by <code>name</code>.</p></div><div class="ed "><label class="sr-only" for="ed13">Your answer for: Which indexes does order_items have?</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed13" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Indexes have <code>type = 'index'</code>; the table they belong to is in <code>tbl_name</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> name, sql
+<span class="k">FROM</span> sqlite_master
+<span class="k">WHERE</span> type = <span class="s">&#x27;index&#x27;</span>
+  <span class="k">AND</span> tbl_name = <span class="s">&#x27;order_items&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>order_items</code> has indexes on <code>order_id</code> and <code>product_id</code>, the two columns used to join it to <code>orders</code> and
+<code>products</code>. Indexing foreign key columns used in joins is one of the most common and useful choices. Other
+databases expose the same information through <code>pg_indexes</code> (PostgreSQL), <code>sys.indexes</code> (SQL Server) or
+<code>information_schema.statistics</code> (MySQL).</p></details><template class="sol-src">SELECT name, sql
+FROM sqlite_master
+WHERE type = &#x27;index&#x27;
+  AND tbl_name = &#x27;order_items&#x27;
+ORDER BY name;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="12-ddl-dml/06-indexes#c1" data-a="0"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>A table has an index on <code>(region, order_date)</code>. Which filter can use it to narrow the search?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code>WHERE region = 'South' AND order_date &gt;= '2025-01-01'</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>WHERE order_date &gt;= '2025-01-01'</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>WHERE channel = 'Online'</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span><code>WHERE order_date = '2025-03-01' OR channel = 'Store'</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">A composite index is sorted by its first column. A filter that does not constrain <code>region</code> cannot jump into it, just as a phone book sorted by last name cannot find a first name quickly.</p></div></div>
+<div class="chk" data-chk="12-ddl-dml/06-indexes#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>You add an index to <code>orders</code>. What happens to the results of existing queries?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>They may return fewer rows</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>Nothing; indexes change how rows are found, never which rows are returned</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>They return rows in index order, guaranteed</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>Queries without the indexed column fail</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Indexes affect performance only. Row order is still guaranteed only by ORDER BY, even if an index often makes results come back sorted.</p></div></div>
+<div class="chk" data-chk="12-ddl-dml/06-indexes#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Which situation is the <strong>weakest</strong> case for adding an index?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>Joining <code>order_items</code> to <code>orders</code> on <code>order_id</code> in most reports</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Filtering a 50-million-row event table by <code>customer_id</code></span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Filtering a table that receives millions of inserts an hour by a column with three distinct values</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>Looking up employees by their unique email</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Low selectivity means the index barely narrows the search, and heavy inserts pay the cost of maintaining it on every write. The other three are classic, selective, frequently used lookups.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>An index is a sorted structure that turns a full <code>SCAN</code> into a <code>SEARCH</code> for matching rows.</li>
+<li>In a composite index, put equality columns first and one range or sort column after them.</li>
+<li>A covering index holds every column a query needs, so the table is never read.</li>
+<li>Indexes cost storage and slow writes; add them for frequent, selective filters and joins.</li>
+</ul><div class="lesson-done" data-lesson="12-ddl-dml/06-indexes" data-review="An index is a sorted copy of some columns that lets the database jump to matching rows instead of scanning the table; a composite index helps only when the query filters on its leading columns."><p class="ld-review"><strong>Key idea:</strong> An index is a sorted copy of some columns that lets the database jump to matching rows instead of scanning the table; a composite index helps only when the query filters on its leading columns.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/12-ddl-dml/05-views.html"><span>Previous</span>Views</a><a class="pg-next" href="../../course/12-ddl-dml/quiz.html"><span>Next</span>Module quiz: Creating and changing data</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

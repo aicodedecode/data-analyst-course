@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CASE expressions | SQL for Data Analysts</title>
+<meta name="description" content="CASE expressions: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Analysts use CASE every day to bucket numbers into bands, relabel codes for a stakeholder, flag rows and impose a business sort order that alphabetical sorting cannot give.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/03-functions/05-case-expressions.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CASE expressions | SQL for Data Analysts">
+<meta property="og:description" content="CASE expressions: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Analysts use CASE every day to bucket numbers into bands, relabel codes for a stakeholder, flag rows and impose a business sort order that alphabetical sorting cannot give.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/03-functions/05-case-expressions.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/03-functions/index.html">03 Functions and expressions</a></li><li aria-current="page">CASE expressions</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 03</span><span class="ln-title">Functions and expressions</span></summary><ol><li><a href="../../course/03-functions/01-string-functions.html" data-lesson="03-functions/01-string-functions"><span class="ls-n">1</span><span class="ls-t">String functions</span></a></li><li><a href="../../course/03-functions/02-numeric-functions.html" data-lesson="03-functions/02-numeric-functions"><span class="ls-n">2</span><span class="ls-t">Numbers, rounding and division</span></a></li><li><a href="../../course/03-functions/03-date-functions.html" data-lesson="03-functions/03-date-functions"><span class="ls-n">3</span><span class="ls-t">Dates and times</span></a></li><li><a href="../../course/03-functions/04-null-functions.html" data-lesson="03-functions/04-null-functions"><span class="ls-n">4</span><span class="ls-t">COALESCE, NULLIF and friends</span></a></li><li><a href="../../course/03-functions/05-case-expressions.html" aria-current="page" data-lesson="03-functions/05-case-expressions"><span class="ls-n">5</span><span class="ls-t">CASE expressions</span></a></li><li><a href="../../course/03-functions/06-type-casting.html" data-lesson="03-functions/06-type-casting"><span class="ls-n">6</span><span class="ls-t">Data types and CAST</span></a></li><li><a href="../../course/03-functions/quiz.html" class="ls-quiz" data-quiz="03-functions"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="03-functions/05-case-expressions"><header class="lesson-head"><p class="kicker">Module 03 · Lesson 5 of 6 · 35 min</p><h1>CASE expressions</h1><p class="job"><span class="job-label">On the job</span> Analysts use CASE every day to bucket numbers into bands, relabel codes for a stakeholder, flag rows and impose a business sort order that alphabetical sorting cannot give.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Write searched and simple CASE expressions with WHEN, THEN, ELSE and END</li><li>Order WHEN branches correctly, knowing that the first true branch wins</li><li>Handle NULL inside CASE and use CASE for custom sort orders</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The merchandising team wants every product tagged as Budget, Mid-range, Premium or Flagship by price, and they
+want reports sorted North, West, South, East rather than alphabetically. Neither label nor sort order exists in
+the data. <code>CASE</code> lets you write if-then-else logic inside a query and return a new value for each row.</p>
+<h2 id="searched-case">Searched CASE</h2>
+<p>The general form tests a list of conditions:</p>
+<figure class="code"><figcaption><span class="lang">Text</span><button type="button" class="btn-copy" aria-label="Copy Text code">Copy</button></figcaption><pre tabindex="0"><code>CASE
+  WHEN condition_1 THEN result_1
+  WHEN condition_2 THEN result_2
+  ...
+  ELSE fallback_result
+END</code></pre></figure>
+<p>The database checks the <code>WHEN</code> conditions from top to bottom and returns the <code>THEN</code> of the <strong>first</strong> one that is
+true. Price bands:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Price bands</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Price bands</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name,
+       unit_price,
+       <span class="k">CASE</span>
+         <span class="k">WHEN</span> unit_price &lt; <span class="m">500</span>   <span class="k">THEN</span> <span class="s">&#x27;Budget&#x27;</span>
+         <span class="k">WHEN</span> unit_price &lt; <span class="m">2000</span>  <span class="k">THEN</span> <span class="s">&#x27;Mid-range&#x27;</span>
+         <span class="k">WHEN</span> unit_price &lt; <span class="m">10000</span> <span class="k">THEN</span> <span class="s">&#x27;Premium&#x27;</span>
+         <span class="k">ELSE</span> <span class="s">&#x27;Flagship&#x27;</span>
+       <span class="k">END</span> <span class="k">AS</span> price_band
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT product_name,
+       unit_price,
+       CASE
+         WHEN unit_price &lt; 500   THEN &#x27;Budget&#x27;
+         WHEN unit_price &lt; 2000  THEN &#x27;Mid-range&#x27;
+         WHEN unit_price &lt; 10000 THEN &#x27;Premium&#x27;
+         ELSE &#x27;Flagship&#x27;
+       END AS price_band
+FROM products
+ORDER BY unit_price;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>A product priced at 1,209 fails the first test and passes the second, so it is Mid-range; the later branches are
+never checked. That is why the second branch can say <code>&lt; 2000</code> without also writing <code>&gt;= 500</code>: anything under 500
+has already been claimed.</p>
+<p>A <code>CASE</code> expression is a value like any other: you can alias it, put it in <code>WHERE</code> or <code>ORDER BY</code>, wrap it in a
+function or compare it.</p>
+<h2 id="the-order-of-when-branches-matters">The order of WHEN branches matters</h2>
+<p>Because the first true branch wins, put the narrowest conditions first. Here are the same bands written from the
+bottom up with <code>&gt;=</code>, in the wrong order:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Wrong: the broad condition comes first</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Wrong: the broad condition comes first</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name,
+       unit_price,
+       <span class="k">CASE</span>
+         <span class="k">WHEN</span> unit_price &gt;= <span class="m">500</span>   <span class="k">THEN</span> <span class="s">&#x27;Mid-range&#x27;</span>
+         <span class="k">WHEN</span> unit_price &gt;= <span class="m">2000</span>  <span class="k">THEN</span> <span class="s">&#x27;Premium&#x27;</span>
+         <span class="k">WHEN</span> unit_price &gt;= <span class="m">10000</span> <span class="k">THEN</span> <span class="s">&#x27;Flagship&#x27;</span>
+         <span class="k">ELSE</span> <span class="s">&#x27;Budget&#x27;</span>
+       <span class="k">END</span> <span class="k">AS</span> price_band
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">8</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">SELECT product_name,
+       unit_price,
+       CASE
+         WHEN unit_price &gt;= 500   THEN &#x27;Mid-range&#x27;
+         WHEN unit_price &gt;= 2000  THEN &#x27;Premium&#x27;
+         WHEN unit_price &gt;= 10000 THEN &#x27;Flagship&#x27;
+         ELSE &#x27;Budget&#x27;
+       END AS price_band
+FROM products
+ORDER BY unit_price DESC
+LIMIT 8;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The ₹27,209 Nimbus Smartphone Pro comes out as Mid-range, because <code>&gt;= 500</code> is true for it and is tested first.
+With <code>&gt;=</code>, list the thresholds from highest to lowest; with <code>&lt;</code>, from lowest to highest.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Overlapping WHEN branches in the wrong order</span></p><p><code>CASE</code> never looks for the best match, only the first. If a row could satisfy two branches, the earlier one
+wins. Order thresholds so each branch only sees the rows the previous ones rejected, then test the boundary
+values (499, 500, 1999, 2000) to be sure.</p></aside>
+<h2 id="else-and-what-happens-without-it">ELSE, and what happens without it</h2>
+<p>If no <code>WHEN</code> is true and there is no <code>ELSE</code>, the result is NULL:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">No ELSE means NULL</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: No ELSE means NULL</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name,
+       unit_price,
+       <span class="k">CASE</span>
+         <span class="k">WHEN</span> unit_price &gt;= <span class="m">10000</span> <span class="k">THEN</span> <span class="s">&#x27;Flagship&#x27;</span>
+       <span class="k">END</span> <span class="k">AS</span> flag
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">6</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT product_name,
+       unit_price,
+       CASE
+         WHEN unit_price &gt;= 10000 THEN &#x27;Flagship&#x27;
+       END AS flag
+FROM products
+ORDER BY unit_price DESC
+LIMIT 6;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The four flagship phones get a label; everything else is NULL. Sometimes that is what you want (a flag column),
+but usually you should write an explicit <code>ELSE</code> so no row ends up unlabeled by accident. A common habit is
+<code>ELSE 'Other'</code> or <code>ELSE 'Check'</code>, which makes unexpected values visible instead of silently blank.</p>
+<h2 id="simple-case">Simple CASE</h2>
+<p>When every branch compares the <strong>same</strong> expression with <code>=</code>, the shorter simple form reads better:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Simple CASE: relabel status codes</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Simple CASE: relabel status codes</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id,
+       status,
+       <span class="k">CASE</span> status
+         <span class="k">WHEN</span> <span class="s">&#x27;Delivered&#x27;</span>  <span class="k">THEN</span> <span class="s">&#x27;Completed&#x27;</span>
+         <span class="k">WHEN</span> <span class="s">&#x27;Shipped&#x27;</span>    <span class="k">THEN</span> <span class="s">&#x27;In progress&#x27;</span>
+         <span class="k">WHEN</span> <span class="s">&#x27;Processing&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;In progress&#x27;</span>
+         <span class="k">WHEN</span> <span class="s">&#x27;Returned&#x27;</span>   <span class="k">THEN</span> <span class="s">&#x27;Returned&#x27;</span>
+         <span class="k">ELSE</span> <span class="s">&#x27;Lost sale&#x27;</span>
+       <span class="k">END</span> <span class="k">AS</span> status_group
+<span class="k">FROM</span> orders
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">SELECT order_id,
+       status,
+       CASE status
+         WHEN &#x27;Delivered&#x27;  THEN &#x27;Completed&#x27;
+         WHEN &#x27;Shipped&#x27;    THEN &#x27;In progress&#x27;
+         WHEN &#x27;Processing&#x27; THEN &#x27;In progress&#x27;
+         WHEN &#x27;Returned&#x27;   THEN &#x27;Returned&#x27;
+         ELSE &#x27;Lost sale&#x27;
+       END AS status_group
+FROM orders
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>CASE status WHEN 'Shipped' THEN ...</code> means <code>CASE WHEN status = 'Shipped' THEN ...</code>. Simple CASE only tests
+equality; for ranges, <code>LIKE</code> or <code>IS NULL</code>, use the searched form.</p>
+<p>Simple CASE is also how you turn codes into readable names, such as the weekday number from
+<a href="03-date-functions.html">Dates and times</a>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Weekday names</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Weekday names</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id,
+       order_date,
+       <span class="k">CASE</span> <span class="f">strftime</span>(<span class="s">&#x27;%w&#x27;</span>, order_date)
+         <span class="k">WHEN</span> <span class="s">&#x27;0&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Sun&#x27;</span> <span class="k">WHEN</span> <span class="s">&#x27;1&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Mon&#x27;</span> <span class="k">WHEN</span> <span class="s">&#x27;2&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Tue&#x27;</span>
+         <span class="k">WHEN</span> <span class="s">&#x27;3&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Wed&#x27;</span> <span class="k">WHEN</span> <span class="s">&#x27;4&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Thu&#x27;</span> <span class="k">WHEN</span> <span class="s">&#x27;5&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Fri&#x27;</span>
+         <span class="k">WHEN</span> <span class="s">&#x27;6&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;Sat&#x27;</span>
+       <span class="k">END</span> <span class="k">AS</span> weekday
+<span class="k">FROM</span> orders
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT order_id,
+       order_date,
+       CASE strftime(&#x27;%w&#x27;, order_date)
+         WHEN &#x27;0&#x27; THEN &#x27;Sun&#x27; WHEN &#x27;1&#x27; THEN &#x27;Mon&#x27; WHEN &#x27;2&#x27; THEN &#x27;Tue&#x27;
+         WHEN &#x27;3&#x27; THEN &#x27;Wed&#x27; WHEN &#x27;4&#x27; THEN &#x27;Thu&#x27; WHEN &#x27;5&#x27; THEN &#x27;Fri&#x27;
+         WHEN &#x27;6&#x27; THEN &#x27;Sat&#x27;
+       END AS weekday
+FROM orders
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="case-and-null">CASE and NULL</h2>
+<p>Simple CASE compares with <code>=</code>, and <code>= NULL</code> is never true (see
+<a href="../02-filtering/05-null-logic.html">NULL and three-valued logic</a>). So this branch never fires:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Wrong: WHEN NULL never matches</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Wrong: WHEN NULL never matches</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id,
+       gender,
+       <span class="k">CASE</span> gender
+         <span class="k">WHEN</span> <span class="s">&#x27;F&#x27;</span>  <span class="k">THEN</span> <span class="s">&#x27;Female&#x27;</span>
+         <span class="k">WHEN</span> <span class="s">&#x27;M&#x27;</span>  <span class="k">THEN</span> <span class="s">&#x27;Male&#x27;</span>
+         <span class="k">WHEN</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="s">&#x27;Not disclosed&#x27;</span>
+       <span class="k">END</span> <span class="k">AS</span> gender_label
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> gender <span class="k">IS</span> <span class="k">NULL</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT employee_id,
+       gender,
+       CASE gender
+         WHEN &#x27;F&#x27;  THEN &#x27;Female&#x27;
+         WHEN &#x27;M&#x27;  THEN &#x27;Male&#x27;
+         WHEN NULL THEN &#x27;Not disclosed&#x27;
+       END AS gender_label
+FROM employees
+WHERE gender IS NULL;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Every row shows NULL instead of <code>Not disclosed</code>. Use the searched form with <code>IS NULL</code>, or catch it with <code>ELSE</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Right: test NULL with IS NULL</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Right: test NULL with IS NULL</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id,
+       gender,
+       <span class="k">CASE</span>
+         <span class="k">WHEN</span> gender <span class="k">IS</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="s">&#x27;Not disclosed&#x27;</span>
+         <span class="k">WHEN</span> gender = <span class="s">&#x27;F&#x27;</span>   <span class="k">THEN</span> <span class="s">&#x27;Female&#x27;</span>
+         <span class="k">WHEN</span> gender = <span class="s">&#x27;M&#x27;</span>   <span class="k">THEN</span> <span class="s">&#x27;Male&#x27;</span>
+         <span class="k">ELSE</span> <span class="s">&#x27;Check&#x27;</span>
+       <span class="k">END</span> <span class="k">AS</span> gender_label
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> employee_id &lt;= <span class="m">10</span> <span class="k">OR</span> gender <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">ORDER</span> <span class="k">BY</span> employee_id;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="12">SELECT employee_id,
+       gender,
+       CASE
+         WHEN gender IS NULL THEN &#x27;Not disclosed&#x27;
+         WHEN gender = &#x27;F&#x27;   THEN &#x27;Female&#x27;
+         WHEN gender = &#x27;M&#x27;   THEN &#x27;Male&#x27;
+         ELSE &#x27;Check&#x27;
+       END AS gender_label
+FROM employees
+WHERE employee_id &lt;= 10 OR gender IS NULL
+ORDER BY employee_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="custom-sort-orders">Custom sort orders</h2>
+<p><code>ORDER BY region</code> sorts the stores alphabetically (East, North, South, West). To impose a business order, sort
+by a <code>CASE</code> that maps each value to a number:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Stores in the order the regional teams use</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: Stores in the order the regional teams use</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> store_id, store_name, region
+<span class="k">FROM</span> stores
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="k">CASE</span> region
+           <span class="k">WHEN</span> <span class="s">&#x27;North&#x27;</span> <span class="k">THEN</span> <span class="m">1</span>
+           <span class="k">WHEN</span> <span class="s">&#x27;West&#x27;</span>  <span class="k">THEN</span> <span class="m">2</span>
+           <span class="k">WHEN</span> <span class="s">&#x27;South&#x27;</span> <span class="k">THEN</span> <span class="m">3</span>
+           <span class="k">WHEN</span> <span class="s">&#x27;East&#x27;</span>  <span class="k">THEN</span> <span class="m">4</span>
+           <span class="k">ELSE</span> <span class="m">5</span>
+         <span class="k">END</span>,
+         store_name;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT store_id, store_name, region
+FROM stores
+ORDER BY CASE region
+           WHEN &#x27;North&#x27; THEN 1
+           WHEN &#x27;West&#x27;  THEN 2
+           WHEN &#x27;South&#x27; THEN 3
+           WHEN &#x27;East&#x27;  THEN 4
+           ELSE 5
+         END,
+         store_name;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The <code>CASE</code> does not need to appear in the <code>SELECT</code> list. <code>store_name</code> breaks ties inside each region.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">CASE inside aggregates</span></p><p><code>CASE</code> becomes even more useful inside <code>SUM</code> and <code>COUNT</code>, for example counting cancelled and delivered orders
+side by side in one row. That technique has its own lesson:
+<a href="../04-aggregation/04-conditional-aggregation.html">Conditional aggregation</a>.</p></aside>
+<h2 id="shortcuts-iif-and-if">Shortcuts: iif() and IF()</h2>
+<p>For a single condition with two outcomes, several databases have a shortcut. They are all equivalent to
+<code>CASE WHEN condition THEN a ELSE b END</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">iif() in SQLite</span></figcaption><div class="ed "><label class="sr-only" for="ed9">SQL editor: iif() in SQLite</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id,
+       order_date,
+       <span class="f">iif</span>(<span class="f">strftime</span>(<span class="s">&#x27;%w&#x27;</span>, order_date) <span class="k">IN</span> (<span class="s">&#x27;0&#x27;</span>, <span class="s">&#x27;6&#x27;</span>), <span class="s">&#x27;Weekend&#x27;</span>, <span class="s">&#x27;Weekday&#x27;</span>) <span class="k">AS</span> day_type
+<span class="k">FROM</span> orders
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT order_id,
+       order_date,
+       iif(strftime(&#x27;%w&#x27;, order_date) IN (&#x27;0&#x27;, &#x27;6&#x27;), &#x27;Weekend&#x27;, &#x27;Weekday&#x27;) AS day_type
+FROM orders
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">CASE is portable, the shortcuts are not</span></p><p><code>CASE</code> works identically in every database. SQL Server has <code>IIF(condition, a, b)</code> (2012 and later) and SQLite has
+<code>iif()</code> (3.32 and later). MySQL uses <code>IF(condition, a, b)</code>. PostgreSQL has no shortcut, so use <code>CASE</code>. SQL Server
+also has <code>CHOOSE(index, a, b, c)</code> for mapping 1, 2, 3 to values. Keep the branch results the same type (all
+text or all numbers): PostgreSQL and SQL Server raise an error or convert unexpectedly when branches mix types.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> order_id,
+       <span class="f">IF</span>(<span class="f">DAYOFWEEK</span>(order_date) <span class="k">IN</span> (<span class="m">1</span>, <span class="m">7</span>), <span class="s">&#x27;Weekend&#x27;</span>, <span class="s">&#x27;Weekday&#x27;</span>) <span class="k">AS</span> day_type
+<span class="k">FROM</span> orders;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> order_id,
+       <span class="f">IIF</span>(<span class="f">DATEPART</span>(weekday, order_date) <span class="k">IN</span> (<span class="m">1</span>, <span class="m">7</span>), <span class="s">&#x27;Weekend&#x27;</span>, <span class="s">&#x27;Weekday&#x27;</span>) <span class="k">AS</span> day_type  <span class="c">-- assumes DATEFIRST 7</span>
+<span class="k">FROM</span> orders;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="03-functions/05-case-expressions#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Price bands for the catalogue</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return <code>product_name</code>, <code>unit_price</code> and <code>price_band</code> for every product, where the band is <strong>Budget</strong> below 500,
+<strong>Mid-range</strong> from 500 up to but not including 2000, <strong>Premium</strong> from 2000 up to but not including 10000, and
+<strong>Flagship</strong> at 10000 or more.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Price bands for the catalogue</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, unit_price,
+       <span class="k">CASE</span>
+         <span class="k">WHEN</span> unit_price &gt;= <span class="m">500</span> <span class="k">THEN</span> <span class="s">&#x27;Mid-range&#x27;</span>
+         <span class="k">WHEN</span> unit_price &gt;= <span class="m">2000</span> <span class="k">THEN</span> <span class="s">&#x27;Premium&#x27;</span>
+         <span class="k">WHEN</span> unit_price &gt;= <span class="m">10000</span> <span class="k">THEN</span> <span class="s">&#x27;Flagship&#x27;</span>
+         <span class="k">ELSE</span> <span class="s">&#x27;Budget&#x27;</span>
+       <span class="k">END</span> <span class="k">AS</span> price_band
+<span class="k">FROM</span> products
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="9">SELECT product_name, unit_price,
+       CASE
+         WHEN unit_price &gt;= 500 THEN &#x27;Mid-range&#x27;
+         WHEN unit_price &gt;= 2000 THEN &#x27;Premium&#x27;
+         WHEN unit_price &gt;= 10000 THEN &#x27;Flagship&#x27;
+         ELSE &#x27;Budget&#x27;
+       END AS price_band
+FROM products</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Searched <code>CASE</code> with <code>&lt;</code> thresholds from lowest to highest, and <code>ELSE 'Flagship'</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> product_name,
+       unit_price,
+       <span class="k">CASE</span>
+         <span class="k">WHEN</span> unit_price &lt; <span class="m">500</span>   <span class="k">THEN</span> <span class="s">&#x27;Budget&#x27;</span>
+         <span class="k">WHEN</span> unit_price &lt; <span class="m">2000</span>  <span class="k">THEN</span> <span class="s">&#x27;Mid-range&#x27;</span>
+         <span class="k">WHEN</span> unit_price &lt; <span class="m">10000</span> <span class="k">THEN</span> <span class="s">&#x27;Premium&#x27;</span>
+         <span class="k">ELSE</span> <span class="s">&#x27;Flagship&#x27;</span>
+       <span class="k">END</span> <span class="k">AS</span> price_band
+<span class="k">FROM</span> products;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The starter's first branch catches every product at 500 or more, so Premium and Flagship never appear. Ordering
+the branches from the lowest threshold up (or flipping to <code>&gt;=</code> from the highest down) fixes it.</p></details><template class="sol-src">SELECT product_name,
+       unit_price,
+       CASE
+         WHEN unit_price &lt; 500   THEN &#x27;Budget&#x27;
+         WHEN unit_price &lt; 2000  THEN &#x27;Mid-range&#x27;
+         WHEN unit_price &lt; 10000 THEN &#x27;Premium&#x27;
+         ELSE &#x27;Flagship&#x27;
+       END AS price_band
+FROM products;</template></section>
+<section class="ex" id="ex-2" data-ex="03-functions/05-case-expressions#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Performance labels in Technology</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For every employee in department <strong>6</strong> (Technology), return <code>employee_id</code>, <code>performance_rating</code> and
+<code>rating_label</code>: <strong>Exceeds</strong> for ratings 4 or 5, <strong>Meets</strong> for 3, <strong>Below</strong> for 1 or 2, and <strong>Not rated</strong> when the
+rating is NULL.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Performance labels in Technology</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> employee_id, performance_rating,
+       <span class="k">CASE</span> performance_rating
+         <span class="k">WHEN</span> <span class="m">5</span> <span class="k">THEN</span> <span class="s">&#x27;Exceeds&#x27;</span> <span class="k">WHEN</span> <span class="m">4</span> <span class="k">THEN</span> <span class="s">&#x27;Exceeds&#x27;</span>
+         <span class="k">WHEN</span> <span class="m">3</span> <span class="k">THEN</span> <span class="s">&#x27;Meets&#x27;</span>
+         <span class="k">WHEN</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="s">&#x27;Not rated&#x27;</span>
+         <span class="k">ELSE</span> <span class="s">&#x27;Below&#x27;</span>
+       <span class="k">END</span> <span class="k">AS</span> rating_label
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> department_id = <span class="m">6</span>
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT employee_id, performance_rating,
+       CASE performance_rating
+         WHEN 5 THEN &#x27;Exceeds&#x27; WHEN 4 THEN &#x27;Exceeds&#x27;
+         WHEN 3 THEN &#x27;Meets&#x27;
+         WHEN NULL THEN &#x27;Not rated&#x27;
+         ELSE &#x27;Below&#x27;
+       END AS rating_label
+FROM employees
+WHERE department_id = 6</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use the searched form so you can write <code>performance_rating IS NULL</code>. <code>IN (4, 5)</code> keeps the branches short.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> employee_id,
+       performance_rating,
+       <span class="k">CASE</span>
+         <span class="k">WHEN</span> performance_rating <span class="k">IS</span> <span class="k">NULL</span>     <span class="k">THEN</span> <span class="s">&#x27;Not rated&#x27;</span>
+         <span class="k">WHEN</span> performance_rating <span class="k">IN</span> (<span class="m">4</span>, <span class="m">5</span>)   <span class="k">THEN</span> <span class="s">&#x27;Exceeds&#x27;</span>
+         <span class="k">WHEN</span> performance_rating = <span class="m">3</span>         <span class="k">THEN</span> <span class="s">&#x27;Meets&#x27;</span>
+         <span class="k">ELSE</span> <span class="s">&#x27;Below&#x27;</span>
+       <span class="k">END</span> <span class="k">AS</span> rating_label
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> department_id = <span class="m">6</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>In the starter, <code>WHEN NULL</code> never matches, so unrated employees fall through to <code>ELSE</code> and are wrongly labeled
+Below. Testing <code>IS NULL</code> first gives them their own label.</p></details><template class="sol-src">SELECT employee_id,
+       performance_rating,
+       CASE
+         WHEN performance_rating IS NULL     THEN &#x27;Not rated&#x27;
+         WHEN performance_rating IN (4, 5)   THEN &#x27;Exceeds&#x27;
+         WHEN performance_rating = 3         THEN &#x27;Meets&#x27;
+         ELSE &#x27;Below&#x27;
+       END AS rating_label
+FROM employees
+WHERE department_id = 6;</template></section>
+<section class="ex" id="ex-3" data-ex="03-functions/05-case-expressions#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Stores in regional order</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return <code>store_id</code>, <code>store_name</code> and <code>region</code> for every store, sorted by region in the order <strong>North, West,
+South, East</strong>, and by <code>store_name</code> (A to Z) within each region.</p></div><div class="ed "><label class="sr-only" for="ed12">Your answer for: Stores in regional order</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> store_id, store_name, region
+<span class="k">FROM</span> stores
+<span class="k">ORDER</span> <span class="k">BY</span> region, store_name
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT store_id, store_name, region
+FROM stores
+ORDER BY region, store_name</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>ORDER BY CASE region WHEN 'North' THEN 1 ... END, store_name</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> store_id, store_name, region
+<span class="k">FROM</span> stores
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="k">CASE</span> region
+           <span class="k">WHEN</span> <span class="s">&#x27;North&#x27;</span> <span class="k">THEN</span> <span class="m">1</span>
+           <span class="k">WHEN</span> <span class="s">&#x27;West&#x27;</span>  <span class="k">THEN</span> <span class="m">2</span>
+           <span class="k">WHEN</span> <span class="s">&#x27;South&#x27;</span> <span class="k">THEN</span> <span class="m">3</span>
+           <span class="k">WHEN</span> <span class="s">&#x27;East&#x27;</span>  <span class="k">THEN</span> <span class="m">4</span>
+           <span class="k">ELSE</span> <span class="m">5</span>
+         <span class="k">END</span>,
+         store_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The <code>CASE</code> maps each region to its position in the business order. Store names are unique, so the order is fully
+determined.</p></details><template class="sol-src">SELECT store_id, store_name, region
+FROM stores
+ORDER BY CASE region
+           WHEN &#x27;North&#x27; THEN 1
+           WHEN &#x27;West&#x27;  THEN 2
+           WHEN &#x27;South&#x27; THEN 3
+           WHEN &#x27;East&#x27;  THEN 4
+           ELSE 5
+         END,
+         store_name;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="03-functions/05-case-expressions#c1" data-a="0"><div class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span><p><code>unit_price</code> is 2500. What does this return?</p>
+<pre tabindex="0"><code>CASE WHEN unit_price &gt; 1000 THEN 'A'
+     WHEN unit_price &gt; 2000 THEN 'B'
+     ELSE 'C' END
+</code></pre></div><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code>A</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>B</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>C</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span><code>A</code> and <code>B</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why"><code>CASE</code> returns the result of the first true branch. 2500 is greater than 1000, so it returns <code>A</code> and never checks the second branch, even though it is also true and more specific.</p></div></div>
+<div class="chk" data-chk="03-functions/05-case-expressions#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><code>gender</code> is NULL. What does <code>CASE gender WHEN NULL THEN 'Unknown' ELSE 'Known' END</code> return?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>Unknown</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>Known</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>NULL</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>An error</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Simple CASE tests <code>gender = NULL</code>, which is never true, so the row falls through to <code>ELSE</code>. Write <code>CASE WHEN gender IS NULL THEN 'Unknown' ELSE 'Known' END</code>.</p></div></div>
+<div class="chk" data-chk="03-functions/05-case-expressions#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>A <code>CASE</code> has three <code>WHEN</code> branches and no <code>ELSE</code>. A row matches none of them. What is the result for that row?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>An empty string</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>The row is removed from the result</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>NULL</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>The value of the last THEN</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Without <code>ELSE</code>, an unmatched <code>CASE</code> returns NULL. The row stays in the result; <code>CASE</code> never filters rows.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Searched <code>CASE WHEN condition THEN ...</code> handles ranges, patterns and NULL; simple <code>CASE x WHEN value</code> only tests equality.</li>
+<li>The first true <code>WHEN</code> wins: order thresholds so each branch sees only the rows earlier branches rejected.</li>
+<li>No <code>ELSE</code> means NULL; an explicit <code>ELSE</code> makes unexpected values visible.</li>
+<li><code>WHEN NULL</code> never matches in simple CASE; use <code>WHEN x IS NULL</code>.</li>
+<li><code>ORDER BY CASE ... END</code> imposes a business sort order.</li>
+</ul><div class="lesson-done" data-lesson="03-functions/05-case-expressions" data-review="CASE returns the THEN of the first WHEN that is true and NULL if none is true and there is no ELSE; order the WHEN branches from most specific to least."><p class="ld-review"><strong>Key idea:</strong> CASE returns the THEN of the first WHEN that is true and NULL if none is true and there is no ELSE; order the WHEN branches from most specific to least.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/03-functions/04-null-functions.html"><span>Previous</span>COALESCE, NULLIF and friends</a><a class="pg-next" href="../../course/03-functions/06-type-casting.html"><span>Next</span>Data types and CAST</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

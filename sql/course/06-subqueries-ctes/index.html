@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 06: Subqueries and CTEs | SQL for Data Analysts</title>
+<meta name="description" content="Put queries inside queries to compare rows with benchmarks, aggregate in two steps, filter by computed lists, and build results as a readable chain of named steps. Recursive CTEs then handle hierarchies and date series of any length.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/06-subqueries-ctes/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Module 06: Subqueries and CTEs | SQL for Data Analysts">
+<meta property="og:description" content="Put queries inside queries to compare rows with benchmarks, aggregate in two steps, filter by computed lists, and build results as a readable chain of named steps. Recursive CTEs then handle hierarchies and date series of any length.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/06-subqueries-ctes/">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li aria-current="page">06 Subqueries and CTEs</li></ol></nav>
+<div class="wrap narrow"><header class="mod-head"><p class="kicker">Module 06 · 5 lessons · about 3 h</p><h1>Subqueries and CTEs</h1><p class="lede">Put queries inside queries to compare rows with benchmarks, aggregate in two steps, filter by computed lists, and build results as a readable chain of named steps. Recursive CTEs then handle hierarchies and date series of any length.</p><div class="mod-progress" data-module="06-subqueries-ctes"></div></header><div class="prose"><p>Many business questions need an intermediate result before the final answer: the average to compare against, the
+order totals to average, the customer summary to group by segment. This module teaches every place a query can sit
+inside another, and then the <code>WITH</code> clause, which turns nested logic into a sequence of named, checkable steps,
+the way most production analytics SQL is written.</p>
+<p>You will use <code>orders</code>, <code>order_items</code>, <code>products</code> and <code>customers</code> for revenue questions, <code>employees</code> and
+<code>salary_history</code> for benchmarks and org charts, and <code>customers.referred_by</code> for referral chains. Each lesson ends with
+auto-checked exercises, and the module quiz mixes recall with predicting results and spotting bugs.</p><h2>You will be able to</h2><ul><li>Use scalar subqueries to compare rows with averages, extremes and totals, and know how they behave with zero or many rows</li><li>Aggregate in two steps with derived tables and filter with IN subqueries at the right grain</li><li>Write correlated subqueries for "compared with its own group" questions and rewrite them as joins when performance matters</li><li>Structure multi-step analysis as chained CTEs and explain how databases inline or materialize them</li><li>Build recursive CTEs for org charts, referral chains and date series, with guards that guarantee they stop</li></ul></div><h2 class="sec-h">Lessons</h2><ol class="mod-lessons"><li class="mod-lesson"><a href="../../course/06-subqueries-ctes/01-scalar-subqueries.html" data-lesson="06-subqueries-ctes/01-scalar-subqueries"><span class="ml-n">1</span><span class="ml-t">Scalar subqueries</span><span class="ml-m">30 min</span></a></li><li class="mod-lesson"><a href="../../course/06-subqueries-ctes/02-subqueries-in-from-and-in.html" data-lesson="06-subqueries-ctes/02-subqueries-in-from-and-in"><span class="ml-n">2</span><span class="ml-t">Subqueries in FROM and IN</span><span class="ml-m">35 min</span></a></li><li class="mod-lesson"><a href="../../course/06-subqueries-ctes/03-correlated-subqueries.html" data-lesson="06-subqueries-ctes/03-correlated-subqueries"><span class="ml-n">3</span><span class="ml-t">Correlated subqueries</span><span class="ml-m">35 min</span></a></li><li class="mod-lesson"><a href="../../course/06-subqueries-ctes/04-ctes.html" data-lesson="06-subqueries-ctes/04-ctes"><span class="ml-n">4</span><span class="ml-t">Common table expressions (WITH)</span><span class="ml-m">35 min</span></a></li><li class="mod-lesson"><a href="../../course/06-subqueries-ctes/05-recursive-ctes.html" data-lesson="06-subqueries-ctes/05-recursive-ctes"><span class="ml-n">5</span><span class="ml-t">Recursive CTEs</span><span class="ml-m">40 min</span></a></li><li class="mod-lesson is-quiz"><a href="../../course/06-subqueries-ctes/quiz.html" data-quiz="06-subqueries-ctes"><span class="ml-n">Q</span><span class="ml-t">Module quiz</span><span class="ml-m">12 questions</span></a></li></ol><p class="next-mod">Next module: <a href="../../course/07-set-operations/index.html">07 Set operations</a></p></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

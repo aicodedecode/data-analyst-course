@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding and removing duplicates | SQL for Data Analysts</title>
+<meta name="description" content="Finding and removing duplicates: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. CRM exports, form submissions and repeated data loads all create duplicate records, and before you count customers or leads you find them, decide which copy wins, and keep exact">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/09-data-cleaning/05-deduplication.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Finding and removing duplicates | SQL for Data Analysts">
+<meta property="og:description" content="Finding and removing duplicates: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. CRM exports, form submissions and repeated data loads all create duplicate records, and before you count customers or leads you find them, decide which copy wins, and keep exact">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/09-data-cleaning/05-deduplication.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/09-data-cleaning/index.html">09 Data cleaning</a></li><li aria-current="page">Finding and removing duplicates</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 09</span><span class="ln-title">Data cleaning</span></summary><ol><li><a href="../../course/09-data-cleaning/01-profiling.html" data-lesson="09-data-cleaning/01-profiling"><span class="ls-n">1</span><span class="ls-t">Profiling a new dataset</span></a></li><li><a href="../../course/09-data-cleaning/02-cleaning-text.html" data-lesson="09-data-cleaning/02-cleaning-text"><span class="ls-n">2</span><span class="ls-t">Cleaning and standardizing text</span></a></li><li><a href="../../course/09-data-cleaning/03-parsing-dates.html" data-lesson="09-data-cleaning/03-parsing-dates"><span class="ls-n">3</span><span class="ls-t">Parsing messy dates</span></a></li><li><a href="../../course/09-data-cleaning/04-numbers-from-text.html" data-lesson="09-data-cleaning/04-numbers-from-text"><span class="ls-n">4</span><span class="ls-t">Numbers stored as text</span></a></li><li><a href="../../course/09-data-cleaning/05-deduplication.html" aria-current="page" data-lesson="09-data-cleaning/05-deduplication"><span class="ls-n">5</span><span class="ls-t">Finding and removing duplicates</span></a></li><li><a href="../../course/09-data-cleaning/06-data-quality-checks.html" data-lesson="09-data-cleaning/06-data-quality-checks"><span class="ls-n">6</span><span class="ls-t">Data quality checks</span></a></li><li><a href="../../course/09-data-cleaning/quiz.html" class="ls-quiz" data-quiz="09-data-cleaning"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="09-data-cleaning/05-deduplication"><header class="lesson-head"><p class="kicker">Module 09 · Lesson 5 of 6 · 35 min</p><h1>Finding and removing duplicates</h1><p class="job"><span class="job-label">On the job</span> CRM exports, form submissions and repeated data loads all create duplicate records, and before you count customers or leads you find them, decide which copy wins, and keep exactly one.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Find duplicate keys with GROUP BY and HAVING COUNT(*) &gt; 1 on a normalized key</li><li>Explain why DISTINCT does not remove near-duplicates</li><li>Keep the latest record per key with ROW_NUMBER and a deterministic ORDER BY</li><li>Fill gaps in the surviving record from older copies, and delete duplicates safely</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Marketing wants to email every lead in <code>raw_leads</code> once. The table has 296 rows, but profiling showed only 216
+distinct email addresses once case is ignored. Sending to every row would hit some people five times. You need to
+decide what makes two rows "the same lead", find the copies, and keep the best one.</p>
+<h2 id="decide-the-matching-key">Decide the matching key</h2>
+<p>Duplicates are rarely identical rows. Here every row has its own <code>lead_id</code>, and copies of the same person differ in
+name spacing, email case, phone format, city spelling and date. <code>DISTINCT</code> compares whole rows, so it removes
+nothing:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">DISTINCT does not see near-duplicates</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: DISTINCT does not see near-duplicates</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> distinct_rows
+<span class="k">FROM</span> (
+  <span class="k">SELECT</span> <span class="k">DISTINCT</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(full_name)), <span class="f">LOWER</span>(email), phone, city, created_at, source, deal_value
+  <span class="k">FROM</span> raw_leads
+);
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT COUNT(*) AS distinct_rows
+FROM (
+  SELECT DISTINCT LOWER(TRIM(full_name)), LOWER(email), phone, city, created_at, source, deal_value
+  FROM raw_leads
+);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Still 296. You need a <strong>key</strong>: the column, or normalized expression, that identifies one real-world lead. Email is
+the strongest candidate, after <code>LOWER(TRIM(...))</code>, because an address belongs to one person. Names are weaker: two
+different people can share a name.</p>
+<h2 id="find-duplicates-with-group-by-and-having">Find duplicates with GROUP BY and HAVING</h2>
+<p>Group by the key and keep groups with more than one row:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Emails that appear more than once</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Emails that appear more than once</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)) <span class="k">AS</span> email_key,
+       <span class="f">COUNT</span>(*)           <span class="k">AS</span> copies,
+       <span class="f">MIN</span>(lead_id)       <span class="k">AS</span> first_lead_id,
+       <span class="f">MAX</span>(lead_id)       <span class="k">AS</span> last_lead_id
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email))
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt; <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> copies <span class="k">DESC</span>, email_key
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT LOWER(TRIM(email)) AS email_key,
+       COUNT(*)           AS copies,
+       MIN(lead_id)       AS first_lead_id,
+       MAX(lead_id)       AS last_lead_id
+FROM raw_leads
+WHERE email IS NOT NULL
+GROUP BY LOWER(TRIM(email))
+HAVING COUNT(*) &gt; 1
+ORDER BY copies DESC, email_key
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Forty addresses are duplicated, one of them five times. To size the problem in a single row:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">How many rows are surplus copies?</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: How many rows are surplus copies?</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*)                                <span class="k">AS</span> rows_with_email,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)))      <span class="k">AS</span> distinct_emails,
+       <span class="f">COUNT</span>(*) - <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email))) <span class="k">AS</span> surplus_rows
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT COUNT(*)                                AS rows_with_email,
+       COUNT(DISTINCT LOWER(TRIM(email)))      AS distinct_emails,
+       COUNT(*) - COUNT(DISTINCT LOWER(TRIM(email))) AS surplus_rows
+FROM raw_leads
+WHERE email IS NOT NULL;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>52 rows are extra copies. To inspect one group in full, join back or filter on the key:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">All copies of one lead</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: All copies of one lead</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> lead_id, full_name, email, phone, city, created_at, source, deal_value
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)) = <span class="s">&#x27;sara.iyer@example.com&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> lead_id;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT lead_id, full_name, email, phone, city, created_at, source, deal_value
+FROM raw_leads
+WHERE LOWER(TRIM(email)) = &#x27;sara.iyer@example.com&#x27;
+ORDER BY lead_id;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The five rows disagree on city and deal value. Which one is "right" is a business rule, and the usual rule is: the
+most recent record wins.</p>
+<h2 id="keep-the-latest-copy-with-row_number">Keep the latest copy with ROW_NUMBER</h2>
+<p>Number the rows inside each key, newest first, and keep row 1. "Newest" needs a real date, so the query reuses
+the date parsing from the parsing lesson (compact <code>instr</code> month lookup).</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">One row per email, latest record wins</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: One row per email, latest record wins</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> parsed <span class="k">AS</span> (
+  <span class="k">SELECT</span> lead_id, full_name, email, city, deal_value,
+         <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)) <span class="k">AS</span> email_key,
+         <span class="k">CASE</span>
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27;</span> <span class="k">THEN</span> created_at
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27;</span> <span class="k">THEN</span> <span class="f">REPLACE</span>(created_at, <span class="s">&#x27;/&#x27;</span>, <span class="s">&#x27;-&#x27;</span>)
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;</span>
+             <span class="k">THEN</span> <span class="f">substr</span>(created_at, <span class="m">7</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">2</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>)
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;</span>
+             <span class="k">THEN</span> <span class="f">substr</span>(created_at, <span class="m">8</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span> ||
+                  <span class="f">printf</span>(<span class="s">&#x27;%02d&#x27;</span>, (<span class="f">instr</span>(<span class="s">&#x27;JanFebMarAprMayJunJulAugSepOctNovDec&#x27;</span>, <span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">3</span>)) + <span class="m">2</span>) / <span class="m">3</span>)
+                  || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>)
+         <span class="k">END</span> <span class="k">AS</span> created_date
+  <span class="k">FROM</span> raw_leads
+  <span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> *,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> email_key <span class="k">ORDER</span> <span class="k">BY</span> created_date <span class="k">DESC</span>, lead_id <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> parsed
+)
+<span class="k">SELECT</span> lead_id, email_key, <span class="f">TRIM</span>(full_name) <span class="k">AS</span> full_name, created_date, city, deal_value
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn = <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> email_key
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH parsed AS (
+  SELECT lead_id, full_name, email, city, deal_value,
+         LOWER(TRIM(email)) AS email_key,
+         CASE
+           WHEN created_at GLOB &#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27; THEN created_at
+           WHEN created_at GLOB &#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27; THEN REPLACE(created_at, &#x27;/&#x27;, &#x27;-&#x27;)
+           WHEN created_at GLOB &#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;
+             THEN substr(created_at, 7, 4) || &#x27;-&#x27; || substr(created_at, 4, 2) || &#x27;-&#x27; || substr(created_at, 1, 2)
+           WHEN created_at GLOB &#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;
+             THEN substr(created_at, 8, 4) || &#x27;-&#x27; ||
+                  printf(&#x27;%02d&#x27;, (instr(&#x27;JanFebMarAprMayJunJulAugSepOctNovDec&#x27;, substr(created_at, 4, 3)) + 2) / 3)
+                  || &#x27;-&#x27; || substr(created_at, 1, 2)
+         END AS created_date
+  FROM raw_leads
+  WHERE email IS NOT NULL
+),
+ranked AS (
+  SELECT *,
+         ROW_NUMBER() OVER (PARTITION BY email_key ORDER BY created_date DESC, lead_id DESC) AS rn
+  FROM parsed
+)
+SELECT lead_id, email_key, TRIM(full_name) AS full_name, created_date, city, deal_value
+FROM ranked
+WHERE rn = 1
+ORDER BY email_key
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>216 rows survive, one per address. <code>lead_id DESC</code> is the tie-breaker: if two copies share a date, the one loaded
+last wins, and the result is the same on every run.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Deduplicating with an ORDER BY that has ties</span></p><p><code>ROW_NUMBER() OVER (PARTITION BY email_key ORDER BY created_date DESC)</code> picks arbitrarily between copies created
+on the same day. The "kept" record can change between runs, so a count stays the same while names, cities and
+deal values quietly change in the report. Always finish the <code>ORDER BY</code> with a unique column.</p></aside>
+<h2 id="leads-without-an-email">Leads without an email</h2>
+<p>28 leads have no email, so they cannot join an email group. You have two honest options: keep each of them as its
+own lead, or match them on a weaker key such as the normalized name, and flag those matches for review. A common
+pattern is a fallback key:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Fallback key: email, else name</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Fallback key: email, else name</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> total_rows,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="f">COALESCE</span>(<span class="f">LOWER</span>(<span class="f">TRIM</span>(email)), <span class="s">&#x27;name:&#x27;</span> || <span class="f">LOWER</span>(<span class="f">TRIM</span>(full_name)))) <span class="k">AS</span> distinct_leads
+<span class="k">FROM</span> raw_leads;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT COUNT(*) AS total_rows,
+       COUNT(DISTINCT COALESCE(LOWER(TRIM(email)), &#x27;name:&#x27; || LOWER(TRIM(full_name)))) AS distinct_leads
+FROM raw_leads;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>244 distinct leads: 216 email keys plus 28 name keys. The <code>'name:'</code> prefix keeps a name key from ever colliding with
+an email key. Some of those 28 names also appear on rows that do have an email (Gaurav Mukherjee, for example);
+merging them is a judgment call to agree with marketing, not something to do silently.</p>
+<h2 id="fill-gaps-from-older-copies">Fill gaps from older copies</h2>
+<p>Suppose the most recently loaded copy wins. For ira.fernandes@example.com that is lead 235, whose <code>deal_value</code> is
+an empty string, while the older lead 13 says <code>'₹264,000'</code>. Keeping only row 1 throws that information away. A window over the same partition can take, for each column, the newest <strong>non-missing</strong> value:
+sort missing values last, then take the first.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Latest non-missing deal value per lead</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Latest non-missing deal value per lead</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> lead_id, <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)) <span class="k">AS</span> email_key, deal_value,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)) <span class="k">ORDER</span> <span class="k">BY</span> lead_id <span class="k">DESC</span>) <span class="k">AS</span> rn,
+         <span class="f">FIRST_VALUE</span>(deal_value) <span class="k">OVER</span> (
+           <span class="k">PARTITION</span> <span class="k">BY</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email))
+           <span class="k">ORDER</span> <span class="k">BY</span> (deal_value <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> deal_value <span class="k">IN</span> (<span class="s">&#x27;&#x27;</span>, <span class="s">&#x27;N/A&#x27;</span>)), lead_id <span class="k">DESC</span>
+         ) <span class="k">AS</span> best_deal_value
+  <span class="k">FROM</span> raw_leads
+  <span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+)
+<span class="k">SELECT</span> email_key, lead_id <span class="k">AS</span> kept_lead_id, deal_value <span class="k">AS</span> kept_deal_value, best_deal_value
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn = <span class="m">1</span>
+  <span class="k">AND</span> email_key <span class="k">IN</span> (<span class="s">&#x27;sara.iyer@example.com&#x27;</span>, <span class="s">&#x27;ira.fernandes@example.com&#x27;</span>, <span class="s">&#x27;harsh.ali@example.com&#x27;</span>);
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">WITH ranked AS (
+  SELECT lead_id, LOWER(TRIM(email)) AS email_key, deal_value,
+         ROW_NUMBER() OVER (PARTITION BY LOWER(TRIM(email)) ORDER BY lead_id DESC) AS rn,
+         FIRST_VALUE(deal_value) OVER (
+           PARTITION BY LOWER(TRIM(email))
+           ORDER BY (deal_value IS NULL OR deal_value IN (&#x27;&#x27;, &#x27;N/A&#x27;)), lead_id DESC
+         ) AS best_deal_value
+  FROM raw_leads
+  WHERE email IS NOT NULL
+)
+SELECT email_key, lead_id AS kept_lead_id, deal_value AS kept_deal_value, best_deal_value
+FROM ranked
+WHERE rn = 1
+  AND email_key IN (&#x27;sara.iyer@example.com&#x27;, &#x27;ira.fernandes@example.com&#x27;, &#x27;harsh.ali@example.com&#x27;);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The expression <code>(deal_value IS NULL OR deal_value IN ('', 'N/A'))</code> is 0 for a real value and 1 for a missing one,
+so real values sort first. (This example uses <code>lead_id</code> as the recency order to keep it short.) This is called
+<strong>survivorship</strong>: one surviving record, with each field taken by an agreed rule.</p>
+<h2 id="removing-duplicates-from-a-table">Removing duplicates from a table</h2>
+<p>Analysts usually dedupe in a query or view and leave the raw table alone. When you do need to delete, select the
+<code>lead_id</code>s of every copy except the keeper, then delete those ids. Run the <code>SELECT</code> first and check the count.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Delete surplus copies (on this page&#x27;s copy of the database)</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: Delete surplus copies (on this page&#x27;s copy of the database)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> lead_id,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)) <span class="k">ORDER</span> <span class="k">BY</span> lead_id <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> raw_leads
+  <span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+)
+<span class="k">DELETE</span> <span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> lead_id <span class="k">IN</span> (<span class="k">SELECT</span> lead_id <span class="k">FROM</span> ranked <span class="k">WHERE</span> rn &gt; <span class="m">1</span>);
+
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> rows_left,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email))) <span class="k">AS</span> distinct_emails,
+       <span class="f">COUNT</span>(*) - <span class="f">COUNT</span>(email) <span class="k">AS</span> rows_without_email
+<span class="k">FROM</span> raw_leads;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="14">WITH ranked AS (
+  SELECT lead_id,
+         ROW_NUMBER() OVER (PARTITION BY LOWER(TRIM(email)) ORDER BY lead_id DESC) AS rn
+  FROM raw_leads
+  WHERE email IS NOT NULL
+)
+DELETE FROM raw_leads
+WHERE lead_id IN (SELECT lead_id FROM ranked WHERE rn &gt; 1);
+
+SELECT COUNT(*) AS rows_left,
+       COUNT(DISTINCT LOWER(TRIM(email))) AS distinct_emails,
+       COUNT(*) - COUNT(email) AS rows_without_email
+FROM raw_leads;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>296 - 52 = 244 rows remain: 216 with a unique email and the 28 without one, which the <code>WHERE email IS NOT NULL</code>
+left untouched on purpose.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Deleting duplicates in other databases</span></p><p>SQL Server lets you delete straight through a CTE. PostgreSQL usually deletes by key with <code>USING</code>. MySQL 8 does
+not allow deleting from a CTE, so use a join to a derived table. In every database, wrap the delete in a
+transaction and compare row counts before committing.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)) <span class="k">ORDER</span> <span class="k">BY</span> lead_id <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> raw_leads
+  <span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+)
+<span class="k">DELETE</span> <span class="k">FROM</span> ranked <span class="k">WHERE</span> rn &gt; <span class="m">1</span>;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">DELETE</span> <span class="k">FROM</span> raw_leads r
+<span class="k">USING</span> (
+  <span class="k">SELECT</span> lead_id,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)) <span class="k">ORDER</span> <span class="k">BY</span> lead_id <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> raw_leads
+  <span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+) d
+<span class="k">WHERE</span> r.lead_id = d.lead_id
+  <span class="k">AND</span> d.rn &gt; <span class="m">1</span>;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="09-data-cleaning/05-deduplication#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Duplicated email addresses</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return every normalized email (<code>LOWER(TRIM(email))</code>) that appears on more than one lead, with <code>email_key</code> and
+<code>copies</code>. Ignore NULL emails. Sort by <code>copies</code> descending, then <code>email_key</code>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Duplicated email addresses</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> email, <span class="f">COUNT</span>(*) <span class="k">AS</span> copies
+<span class="k">FROM</span> raw_leads
+<span class="k">GROUP</span> <span class="k">BY</span> email
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt; <span class="m">1</span>;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT email, COUNT(*) AS copies
+FROM raw_leads
+GROUP BY email
+HAVING COUNT(*) &gt; 1;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>GROUP BY LOWER(TRIM(email))</code> with <code>HAVING COUNT(*) &gt; 1</code>, and filter out NULL emails in <code>WHERE</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)) <span class="k">AS</span> email_key,
+       <span class="f">COUNT</span>(*)           <span class="k">AS</span> copies
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email))
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt; <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> copies <span class="k">DESC</span>, email_key;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The starter groups on the raw email, so <code>'SAI.DESAI@EXAMPLE.COM'</code> and <code>'sai.desai@example.com'</code> stay separate and
+it also returns a NULL group. Normalizing the key finds all 40 duplicated addresses.</p></details><template class="sol-src">SELECT LOWER(TRIM(email)) AS email_key,
+       COUNT(*)           AS copies
+FROM raw_leads
+WHERE email IS NOT NULL
+GROUP BY LOWER(TRIM(email))
+HAVING COUNT(*) &gt; 1
+ORDER BY copies DESC, email_key;</template></section>
+<section class="ex" id="ex-2" data-ex="09-data-cleaning/05-deduplication#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Keep the most recently loaded copy</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per normalized email (ignore NULL emails), keeping the copy with the <strong>highest</strong> <code>lead_id</code>. Return
+<code>email_key</code> and <code>lead_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Keep the most recently loaded copy</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>ROW_NUMBER() OVER (PARTITION BY LOWER(TRIM(email)) ORDER BY lead_id DESC)</code> in a CTE, then <code>WHERE rn = 1</code>. (A
+<code>GROUP BY</code> with <code>MAX(lead_id)</code> also works for this simple case.)</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)) <span class="k">AS</span> email_key, lead_id,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)) <span class="k">ORDER</span> <span class="k">BY</span> lead_id <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> raw_leads
+  <span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+)
+<span class="k">SELECT</span> email_key, lead_id
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn = <span class="m">1</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>216 rows, one per address. <code>GROUP BY ... MAX(lead_id)</code> gives the same ids, but ROW_NUMBER extends to keeping every
+column of the winning row, which MAX alone cannot do.</p></details><template class="sol-src">WITH ranked AS (
+  SELECT LOWER(TRIM(email)) AS email_key, lead_id,
+         ROW_NUMBER() OVER (PARTITION BY LOWER(TRIM(email)) ORDER BY lead_id DESC) AS rn
+  FROM raw_leads
+  WHERE email IS NOT NULL
+)
+SELECT email_key, lead_id
+FROM ranked
+WHERE rn = 1;</template></section>
+<section class="ex" id="ex-3" data-ex="09-data-cleaning/05-deduplication#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Latest lead per email by real date</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Parse <code>created_at</code> (all four formats) to an ISO <code>created_date</code>. Then return one row per normalized email (ignore NULL
+emails) for the copy with the latest <code>created_date</code>, breaking ties by the higher <code>lead_id</code>. Return <code>email_key</code>,
+<code>lead_id</code>, <code>created_date</code> and <code>city_clean</code>: the city trimmed and lowercased, with <code>'bangalore'</code> mapped to
+<code>'bengaluru'</code> and <code>'bombay'</code> to <code>'mumbai'</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Latest lead per email by real date</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Combine three earlier steps: the date-parsing CASE in a CTE, <code>ROW_NUMBER() OVER (PARTITION BY email_key ORDER BY
+created_date DESC, lead_id DESC)</code>, and the city CASE from the text-cleaning lesson in the final SELECT.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> parsed <span class="k">AS</span> (
+  <span class="k">SELECT</span> lead_id, city,
+         <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)) <span class="k">AS</span> email_key,
+         <span class="k">CASE</span>
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27;</span> <span class="k">THEN</span> created_at
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27;</span> <span class="k">THEN</span> <span class="f">REPLACE</span>(created_at, <span class="s">&#x27;/&#x27;</span>, <span class="s">&#x27;-&#x27;</span>)
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;</span>
+             <span class="k">THEN</span> <span class="f">substr</span>(created_at, <span class="m">7</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">2</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>)
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;</span>
+             <span class="k">THEN</span> <span class="f">substr</span>(created_at, <span class="m">8</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span> ||
+                  <span class="f">printf</span>(<span class="s">&#x27;%02d&#x27;</span>, (<span class="f">instr</span>(<span class="s">&#x27;JanFebMarAprMayJunJulAugSepOctNovDec&#x27;</span>, <span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">3</span>)) + <span class="m">2</span>) / <span class="m">3</span>)
+                  || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>)
+         <span class="k">END</span> <span class="k">AS</span> created_date
+  <span class="k">FROM</span> raw_leads
+  <span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> *,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> email_key <span class="k">ORDER</span> <span class="k">BY</span> created_date <span class="k">DESC</span>, lead_id <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> parsed
+)
+<span class="k">SELECT</span> email_key, lead_id, created_date,
+       <span class="k">CASE</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(city))
+         <span class="k">WHEN</span> <span class="s">&#x27;bangalore&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;bengaluru&#x27;</span>
+         <span class="k">WHEN</span> <span class="s">&#x27;bombay&#x27;</span>    <span class="k">THEN</span> <span class="s">&#x27;mumbai&#x27;</span>
+         <span class="k">ELSE</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(city))
+       <span class="k">END</span> <span class="k">AS</span> city_clean
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn = <span class="m">1</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Sorting by the raw <code>created_at</code> text would pick the "latest" copy alphabetically. Parsing first makes "latest"
+mean latest in time; for sara.iyer@example.com that is lead 209 from 14 November 2025.</p></details><template class="sol-src">WITH parsed AS (
+  SELECT lead_id, city,
+         LOWER(TRIM(email)) AS email_key,
+         CASE
+           WHEN created_at GLOB &#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27; THEN created_at
+           WHEN created_at GLOB &#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27; THEN REPLACE(created_at, &#x27;/&#x27;, &#x27;-&#x27;)
+           WHEN created_at GLOB &#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;
+             THEN substr(created_at, 7, 4) || &#x27;-&#x27; || substr(created_at, 4, 2) || &#x27;-&#x27; || substr(created_at, 1, 2)
+           WHEN created_at GLOB &#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;
+             THEN substr(created_at, 8, 4) || &#x27;-&#x27; ||
+                  printf(&#x27;%02d&#x27;, (instr(&#x27;JanFebMarAprMayJunJulAugSepOctNovDec&#x27;, substr(created_at, 4, 3)) + 2) / 3)
+                  || &#x27;-&#x27; || substr(created_at, 1, 2)
+         END AS created_date
+  FROM raw_leads
+  WHERE email IS NOT NULL
+),
+ranked AS (
+  SELECT *,
+         ROW_NUMBER() OVER (PARTITION BY email_key ORDER BY created_date DESC, lead_id DESC) AS rn
+  FROM parsed
+)
+SELECT email_key, lead_id, created_date,
+       CASE LOWER(TRIM(city))
+         WHEN &#x27;bangalore&#x27; THEN &#x27;bengaluru&#x27;
+         WHEN &#x27;bombay&#x27;    THEN &#x27;mumbai&#x27;
+         ELSE LOWER(TRIM(city))
+       END AS city_clean
+FROM ranked
+WHERE rn = 1;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="09-data-cleaning/05-deduplication#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Two rows describe the same customer but differ only in email case (<code>A@X.COM</code> vs <code>a@x.com</code>). What does <code>SELECT DISTINCT * FROM leads</code> do with them?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>Keeps one, because DISTINCT ignores case</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>Keeps both, because the rows are not identical</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>Removes both</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>Raises an error</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">DISTINCT compares whole rows, value by value, and in SQLite text comparison is case-sensitive. Even a different id column alone would keep both. Deduplicate on a normalized key instead.</p></div></div>
+<div class="chk" data-chk="09-data-cleaning/05-deduplication#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Which query lists keys that occur more than once?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>SELECT email FROM leads WHERE COUNT(*) &gt; 1 GROUP BY email;</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>SELECT LOWER(TRIM(email)) FROM leads GROUP BY LOWER(TRIM(email)) HAVING COUNT(*) &gt; 1;</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>SELECT DISTINCT email FROM leads HAVING COUNT(*) &gt; 1;</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span><code>SELECT email, ROW_NUMBER() OVER (PARTITION BY email) FROM leads WHERE ROW_NUMBER() &gt; 1;</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Conditions on aggregates go in HAVING, after GROUP BY. Aggregates are not allowed in WHERE, the DISTINCT version collapses everything into a single group, and window functions cannot be used in WHERE.</p></div></div>
+<div class="chk" data-chk="09-data-cleaning/05-deduplication#c3" data-a="2"><div class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span><p>You keep <code>ROW_NUMBER() OVER (PARTITION BY email_key ORDER BY created_date DESC) = 1</code>. Two copies have the same
+<code>created_date</code>. What happens?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>Both are kept</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Neither is kept</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>One is kept, but which one is not guaranteed and can change between runs</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>The query fails</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">ROW_NUMBER always numbers ties differently, so exactly one gets 1, but the choice between tied rows is arbitrary. Add a unique tie-breaker such as <code>lead_id DESC</code>.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Decide the matching key first and normalize it (<code>LOWER(TRIM(email))</code>); <code>DISTINCT</code> will not catch near-duplicates.</li>
+<li><code>GROUP BY key HAVING COUNT(*) &gt; 1</code> finds duplicates; <code>COUNT(*) - COUNT(DISTINCT key)</code> sizes the problem.</li>
+<li><code>ROW_NUMBER() OVER (PARTITION BY key ORDER BY recency DESC, id DESC) = 1</code> keeps one deterministic winner.</li>
+<li>Fill gaps from older copies by agreed rules, and delete only after checking the rows you will remove.</li>
+</ul><div class="lesson-done" data-lesson="09-data-cleaning/05-deduplication" data-review="Normalize the matching key, find duplicates with GROUP BY key HAVING COUNT(*) &amp;gt; 1, then keep one row per key with ROW_NUMBER() OVER (PARTITION BY key ORDER BY latest DESC, id DESC) = 1."><p class="ld-review"><strong>Key idea:</strong> Normalize the matching key, find duplicates with GROUP BY key HAVING COUNT(*) &gt; 1, then keep one row per key with ROW_NUMBER() OVER (PARTITION BY key ORDER BY latest DESC, id DESC) = 1.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/09-data-cleaning/04-numbers-from-text.html"><span>Previous</span>Numbers stored as text</a><a class="pg-next" href="../../course/09-data-cleaning/06-data-quality-checks.html"><span>Next</span>Data quality checks</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

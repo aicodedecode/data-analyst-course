@@ -1,0 +1,3368 @@
+txn_id,txn_date,account_id,cost_center,amount,description
+1,2024-01-01,4000,HQ,246442.65,Product Revenue - HQ
+2,2024-01-01,4100,Online,46070.79,Membership Revenue - Online
+3,2024-01-01,4100,Online,35503.16,Membership Revenue - Online
+4,2024-01-01,6200,HQ,-18781.36,Marketing - HQ
+5,2024-01-01,6200,Warehouse,-51349.68,Marketing - Warehouse
+6,2024-01-01,6400,Warehouse,-12514.9,Software & Cloud - Warehouse
+7,2024-01-02,4000,Retail,268533.97,Product Revenue - Retail
+8,2024-01-02,6400,Warehouse,-575.56,Software & Cloud - Warehouse
+9,2024-01-02,6400,Warehouse,-10466.79,Software & Cloud - Warehouse
+10,2024-01-03,6000,HQ,-132365.77,Salaries - HQ
+11,2024-01-03,6000,Online,-321836.32,Salaries - Online
+12,2024-01-03,6100,HQ,-7050.3,Rent - HQ
+13,2024-01-03,6500,Warehouse,-2048.01,Travel - Warehouse
+14,2024-01-03,6500,Warehouse,-2847.56,Travel - Warehouse
+15,2024-01-04,5000,Warehouse,-117335.55,Cost of Goods Sold - Warehouse
+16,2024-01-04,6400,Online,-43853.34,Software & Cloud - Online
+17,2024-01-05,4000,HQ,734530.27,Product Revenue - HQ
+18,2024-01-05,5000,Online,-960335.46,Cost of Goods Sold - Online
+19,2024-01-05,5000,Warehouse,-144547.27,Cost of Goods Sold - Warehouse
+20,2024-01-05,6100,Warehouse,-25695.79,Rent - Warehouse
+21,2024-01-05,6200,Retail,-69159.28,Marketing - Retail
+22,2024-01-05,6200,Online,-89436.45,Marketing - Online
+23,2024-01-05,6500,HQ,-9050.14,Travel - HQ
+24,2024-01-06,6500,Warehouse,-2166.21,Travel - Warehouse
+25,2024-01-06,6600,Retail,-7606.5,Utilities - Retail
+26,2024-01-07,5000,Online,-87289.72,Cost of Goods Sold - Online
+27,2024-01-07,5000,Warehouse,-238992.96,Cost of Goods Sold - Warehouse
+28,2024-01-07,6000,Online,-381427.21,Salaries - Online
+29,2024-01-07,6000,Warehouse,-43746.72,Salaries - Warehouse
+30,2024-01-07,6500,Warehouse,-471.61,Travel - Warehouse
+31,2024-01-07,6600,Retail,-3285.65,Utilities - Retail
+32,2024-01-09,5000,Warehouse,-112896.74,Cost of Goods Sold - Warehouse
+33,2024-01-09,6000,Warehouse,-68287.45,Salaries - Warehouse
+34,2024-01-09,6200,Retail,-74229.17,Marketing - Retail
+35,2024-01-09,6600,HQ,-15002.93,Utilities - HQ
+36,2024-01-09,6600,Online,-6736.58,Utilities - Online
+37,2024-01-10,4100,Warehouse,12009.13,Membership Revenue - Warehouse
+38,2024-01-10,6000,HQ,-55747.87,Salaries - HQ
+39,2024-01-10,6000,Retail,-306168.26,Salaries - Retail
+40,2024-01-10,6200,Warehouse,-5797.49,Marketing - Warehouse
+41,2024-01-11,6000,Online,-603371.93,Salaries - Online
+42,2024-01-11,6200,Warehouse,-11709.62,Marketing - Warehouse
+43,2024-01-11,6300,Warehouse,-10310.03,Logistics - Warehouse
+44,2024-01-11,6500,Online,-10721.96,Travel - Online
+45,2024-01-12,6200,Online,-74977.57,Marketing - Online
+46,2024-01-12,6300,Online,-75212.14,Logistics - Online
+47,2024-01-12,6500,Online,-10835.26,Travel - Online
+48,2024-01-12,6500,Warehouse,-2364.57,Travel - Warehouse
+49,2024-01-12,6600,Retail,-20601.27,Utilities - Retail
+50,2024-01-13,5000,Retail,-380878.44,Cost of Goods Sold - Retail
+51,2024-01-13,6300,Retail,-109643.21,Logistics - Retail
+52,2024-01-13,6400,HQ,-7584.78,Software & Cloud - HQ
+53,2024-01-13,6400,Retail,-36364.0,Software & Cloud - Retail
+54,2024-01-13,6400,Online,-22511.24,Software & Cloud - Online
+55,2024-01-14,4100,Retail,34019.11,Membership Revenue - Retail
+56,2024-01-14,6100,Online,-211640.2,Rent - Online
+57,2024-01-14,6100,Online,-156156.33,Rent - Online
+58,2024-01-14,6200,Retail,-14840.02,Marketing - Retail
+59,2024-01-14,6400,Online,-16247.2,Software & Cloud - Online
+60,2024-01-14,6400,Warehouse,-3197.3,Software & Cloud - Warehouse
+61,2024-01-15,4100,Retail,55234.63,Membership Revenue - Retail
+62,2024-01-15,6100,Retail,-108587.08,Rent - Retail
+63,2024-01-15,6400,Warehouse,-3352.81,Software & Cloud - Warehouse
+64,2024-01-15,6500,Online,-13467.31,Travel - Online
+65,2024-01-16,4000,Warehouse,90216.83,Product Revenue - Warehouse
+66,2024-01-16,6000,Retail,-245105.58,Salaries - Retail
+67,2024-01-16,6100,Warehouse,-9849.3,Rent - Warehouse
+68,2024-01-16,6200,Online,-111148.18,Marketing - Online
+69,2024-01-16,6400,Retail,-66269.95,Software & Cloud - Retail
+70,2024-01-16,6600,Online,-6684.76,Utilities - Online
+71,2024-01-17,4000,Retail,1268053.4,Product Revenue - Retail
+72,2024-01-17,5000,HQ,-260555.3,Cost of Goods Sold - HQ
+73,2024-01-17,6100,HQ,-29868.83,Rent - HQ
+74,2024-01-17,6500,Retail,-20269.1,Travel - Retail
+75,2024-01-18,4000,HQ,96061.76,Product Revenue - HQ
+76,2024-01-18,4100,Retail,40154.65,Membership Revenue - Retail
+77,2024-01-18,6000,Retail,-276854.88,Salaries - Retail
+78,2024-01-18,6100,Warehouse,-23492.66,Rent - Warehouse
+79,2024-01-18,6200,Online,-12524.43,Marketing - Online
+80,2024-01-18,6500,HQ,-1670.96,Travel - HQ
+81,2024-01-19,4100,Online,21499.63,Membership Revenue - Online
+82,2024-01-19,5000,HQ,-181062.93,Cost of Goods Sold - HQ
+83,2024-01-19,5000,HQ,-185198.08,Cost of Goods Sold - HQ
+84,2024-01-19,6400,Online,-48063.3,Software & Cloud - Online
+85,2024-01-19,6600,Retail,-14883.73,Utilities - Retail
+86,2024-01-20,5000,HQ,-246758.1,Cost of Goods Sold - HQ
+87,2024-01-20,6100,HQ,-10811.45,Rent - HQ
+88,2024-01-20,6600,Warehouse,-5523.05,Utilities - Warehouse
+89,2024-01-21,4100,Warehouse,11239.87,Membership Revenue - Warehouse
+90,2024-01-21,6000,Retail,-101217.93,Salaries - Retail
+91,2024-01-21,6100,HQ,-30836.5,Rent - HQ
+92,2024-01-21,6200,Online,-80542.16,Marketing - Online
+93,2024-01-21,6300,Online,-51485.43,Logistics - Online
+94,2024-01-21,6400,HQ,-35330.19,Software & Cloud - HQ
+95,2024-01-21,6500,Online,-3207.94,Travel - Online
+96,2024-01-21,6600,HQ,-5477.63,Utilities - HQ
+97,2024-01-22,4000,HQ,435174.73,Product Revenue - HQ
+98,2024-01-22,4000,Online,640313.04,Product Revenue - Online
+99,2024-01-22,4100,Online,70976.25,Membership Revenue - Online
+100,2024-01-22,4100,Online,24455.23,Membership Revenue - Online
+101,2024-01-22,5000,Online,-879634.16,Cost of Goods Sold - Online
+102,2024-01-22,6000,Warehouse,-178871.97,Salaries - Warehouse
+103,2024-01-23,4000,Online,550469.0,Product Revenue - Online
+104,2024-01-23,4000,Warehouse,402089.21,Product Revenue - Warehouse
+105,2024-01-23,4100,HQ,51399.85,Membership Revenue - HQ
+106,2024-01-23,4100,HQ,16583.5,Membership Revenue - HQ
+107,2024-01-23,5000,Retail,-1543494.39,Cost of Goods Sold - Retail
+108,2024-01-23,6300,Online,-123791.46,Logistics - Online
+109,2024-01-24,5000,Online,-574664.27,Cost of Goods Sold - Online
+110,2024-01-24,6000,HQ,-106199.31,Salaries - HQ
+111,2024-01-24,6100,HQ,-21793.76,Rent - HQ
+112,2024-01-24,6200,Retail,-83721.44,Marketing - Retail
+113,2024-01-24,6200,Warehouse,-13440.91,Marketing - Warehouse
+114,2024-01-24,6300,Retail,-75324.8,Logistics - Retail
+115,2024-01-25,4000,HQ,13434.07,Product Revenue - HQ
+116,2024-01-25,4000,Online,2221244.48,Product Revenue - Online
+117,2024-01-25,4000,Warehouse,322631.77,Product Revenue - Warehouse
+118,2024-01-25,6300,HQ,-37854.94,Logistics - HQ
+119,2024-01-25,6300,HQ,-32071.53,Logistics - HQ
+120,2024-01-25,6600,Online,-24562.76,Utilities - Online
+121,2024-01-25,6600,Warehouse,-4950.44,Utilities - Warehouse
+122,2024-01-25,6600,Warehouse,-1734.4,Utilities - Warehouse
+123,2024-01-26,4000,Online,365006.34,Product Revenue - Online
+124,2024-01-26,4100,Warehouse,15261.01,Membership Revenue - Warehouse
+125,2024-01-26,5000,Online,-150579.61,Cost of Goods Sold - Online
+126,2024-01-26,6200,HQ,-116575.98,Marketing - HQ
+127,2024-01-26,6500,Retail,-12852.02,Travel - Retail
+128,2024-01-26,6600,Retail,-1535.08,Utilities - Retail
+129,2024-01-26,6600,Online,-19984.18,Utilities - Online
+130,2024-01-27,4100,Warehouse,4027.72,Membership Revenue - Warehouse
+131,2024-01-27,6300,Warehouse,-38550.33,Logistics - Warehouse
+132,2024-01-27,6400,Online,-4329.67,Software & Cloud - Online
+133,2024-01-28,4000,Retail,1585539.89,Product Revenue - Retail
+134,2024-01-28,6000,HQ,-143263.21,Salaries - HQ
+135,2024-01-28,6000,Retail,-92456.21,Salaries - Retail
+136,2024-01-28,6100,Retail,-134950.19,Rent - Retail
+137,2024-01-28,6100,Warehouse,-6625.09,Rent - Warehouse
+138,2024-01-28,6200,Retail,-111014.14,Marketing - Retail
+139,2024-01-28,6500,HQ,-7968.44,Travel - HQ
+140,2024-02-01,6200,Warehouse,-43999.25,Marketing - Warehouse
+141,2024-02-01,6600,Online,-30427.54,Utilities - Online
+142,2024-02-02,4000,Warehouse,197682.54,Product Revenue - Warehouse
+143,2024-02-02,6000,Retail,-423110.22,Salaries - Retail
+144,2024-02-02,6300,Retail,-21953.75,Logistics - Retail
+145,2024-02-02,6500,HQ,-11450.98,Travel - HQ
+146,2024-02-02,6500,HQ,-2853.08,Travel - HQ
+147,2024-02-03,4000,HQ,174471.15,Product Revenue - HQ
+148,2024-02-03,4100,HQ,3877.99,Membership Revenue - HQ
+149,2024-02-03,6300,HQ,-12852.68,Logistics - HQ
+150,2024-02-03,6300,Warehouse,-34472.22,Logistics - Warehouse
+151,2024-02-03,6400,HQ,-11991.2,Software & Cloud - HQ
+152,2024-02-03,6600,Retail,-36991.62,Utilities - Retail
+153,2024-02-04,4000,HQ,296271.24,Product Revenue - HQ
+154,2024-02-04,5000,HQ,-561374.07,Cost of Goods Sold - HQ
+155,2024-02-04,5000,HQ,-108188.22,Cost of Goods Sold - HQ
+156,2024-02-04,5000,Retail,-198593.88,Cost of Goods Sold - Retail
+157,2024-02-04,6100,Online,-83178.21,Rent - Online
+158,2024-02-04,6100,Warehouse,-23756.44,Rent - Warehouse
+159,2024-02-04,6400,HQ,-19664.07,Software & Cloud - HQ
+160,2024-02-04,6500,Retail,-8504.34,Travel - Retail
+161,2024-02-05,6200,Retail,-120465.64,Marketing - Retail
+162,2024-02-05,6400,Warehouse,-14116.93,Software & Cloud - Warehouse
+163,2024-02-06,4100,HQ,13877.81,Membership Revenue - HQ
+164,2024-02-06,4100,Retail,55361.49,Membership Revenue - Retail
+165,2024-02-06,5000,HQ,-174443.52,Cost of Goods Sold - HQ
+166,2024-02-06,6400,Retail,-30094.48,Software & Cloud - Retail
+167,2024-02-06,6400,Online,-42687.13,Software & Cloud - Online
+168,2024-02-06,6400,Warehouse,-11148.18,Software & Cloud - Warehouse
+169,2024-02-06,6500,Retail,-24955.06,Travel - Retail
+170,2024-02-07,4000,Online,1445948.03,Product Revenue - Online
+171,2024-02-07,4000,Online,544828.8,Product Revenue - Online
+172,2024-02-07,4100,Retail,3271.73,Membership Revenue - Retail
+173,2024-02-07,5000,Online,-1329953.94,Cost of Goods Sold - Online
+174,2024-02-07,6300,Online,-48840.16,Logistics - Online
+175,2024-02-07,6400,Online,-37609.15,Software & Cloud - Online
+176,2024-02-07,6600,HQ,-12705.35,Utilities - HQ
+177,2024-02-08,5000,Online,-225452.47,Cost of Goods Sold - Online
+178,2024-02-08,6000,HQ,-227617.62,Salaries - HQ
+179,2024-02-08,6000,Online,-343147.54,Salaries - Online
+180,2024-02-08,6100,Warehouse,-7866.28,Rent - Warehouse
+181,2024-02-08,6200,HQ,-46538.44,Marketing - HQ
+182,2024-02-08,6300,Retail,-44474.27,Logistics - Retail
+183,2024-02-08,6400,Retail,-37327.73,Software & Cloud - Retail
+184,2024-02-09,4000,HQ,213090.12,Product Revenue - HQ
+185,2024-02-09,4000,HQ,459289.64,Product Revenue - HQ
+186,2024-02-09,4100,Retail,65984.85,Membership Revenue - Retail
+187,2024-02-09,6000,Online,-204550.96,Salaries - Online
+188,2024-02-10,4000,Retail,717913.98,Product Revenue - Retail
+189,2024-02-10,6000,Online,-630109.11,Salaries - Online
+190,2024-02-10,6000,Warehouse,-78181.63,Salaries - Warehouse
+191,2024-02-10,6000,Warehouse,-5615.68,Salaries - Warehouse
+192,2024-02-10,6100,Online,-77078.41,Rent - Online
+193,2024-02-10,6200,Warehouse,-2444.33,Marketing - Warehouse
+194,2024-02-10,6400,Online,-49775.02,Software & Cloud - Online
+195,2024-02-10,6500,Warehouse,-882.32,Travel - Warehouse
+196,2024-02-10,6600,Retail,-10029.21,Utilities - Retail
+197,2024-02-10,6600,Warehouse,-7661.73,Utilities - Warehouse
+198,2024-02-11,6600,Warehouse,-1662.64,Utilities - Warehouse
+199,2024-02-12,6200,Retail,-168935.97,Marketing - Retail
+200,2024-02-13,6100,Online,-47381.75,Rent - Online
+201,2024-02-13,6200,Online,-122661.76,Marketing - Online
+202,2024-02-13,6200,Online,-86233.53,Marketing - Online
+203,2024-02-13,6300,Online,-60854.51,Logistics - Online
+204,2024-02-13,6400,Retail,-4084.85,Software & Cloud - Retail
+205,2024-02-14,4000,Online,837879.44,Product Revenue - Online
+206,2024-02-14,4100,Warehouse,16310.47,Membership Revenue - Warehouse
+207,2024-02-14,6500,Warehouse,-11468.67,Travel - Warehouse
+208,2024-02-15,4100,Warehouse,21161.3,Membership Revenue - Warehouse
+209,2024-02-15,5000,Online,-674026.51,Cost of Goods Sold - Online
+210,2024-02-15,6100,HQ,-16911.63,Rent - HQ
+211,2024-02-15,6600,Warehouse,-2580.76,Utilities - Warehouse
+212,2024-02-16,5000,Retail,-454265.73,Cost of Goods Sold - Retail
+213,2024-02-16,6200,HQ,-33453.11,Marketing - HQ
+214,2024-02-16,6600,HQ,-2584.13,Utilities - HQ
+215,2024-02-17,4000,Retail,302437.25,Product Revenue - Retail
+216,2024-02-17,4000,Online,724937.18,Product Revenue - Online
+217,2024-02-17,4100,HQ,5830.8,Membership Revenue - HQ
+218,2024-02-17,6200,Warehouse,-16658.53,Marketing - Warehouse
+219,2024-02-17,6200,Warehouse,-25036.86,Marketing - Warehouse
+220,2024-02-17,6400,Retail,-28643.84,Software & Cloud - Retail
+221,2024-02-17,6500,Online,-36894.67,Travel - Online
+222,2024-02-18,4000,HQ,279205.79,Product Revenue - HQ
+223,2024-02-18,4000,Retail,85192.47,Product Revenue - Retail
+224,2024-02-18,4000,Online,356036.69,Product Revenue - Online
+225,2024-02-18,4100,HQ,12499.12,Membership Revenue - HQ
+226,2024-02-18,6000,Warehouse,-28034.1,Salaries - Warehouse
+227,2024-02-18,6000,Warehouse,-114303.29,Salaries - Warehouse
+228,2024-02-18,6100,Warehouse,-20377.52,Rent - Warehouse
+229,2024-02-18,6400,HQ,-18928.84,Software & Cloud - HQ
+230,2024-02-18,6600,HQ,-2707.48,Utilities - HQ
+231,2024-02-19,4000,Warehouse,38629.19,Product Revenue - Warehouse
+232,2024-02-19,5000,Retail,-449351.79,Cost of Goods Sold - Retail
+233,2024-02-19,6300,HQ,-20627.61,Logistics - HQ
+234,2024-02-19,6400,Warehouse,-4837.74,Software & Cloud - Warehouse
+235,2024-02-19,6500,Retail,-4385.95,Travel - Retail
+236,2024-02-19,6600,Warehouse,-1880.39,Utilities - Warehouse
+237,2024-02-20,4000,Warehouse,531175.98,Product Revenue - Warehouse
+238,2024-02-20,4100,Retail,10928.44,Membership Revenue - Retail
+239,2024-02-20,4100,Online,35757.92,Membership Revenue - Online
+240,2024-02-20,6100,Warehouse,-6101.35,Rent - Warehouse
+241,2024-02-20,6200,HQ,-26602.82,Marketing - HQ
+242,2024-02-20,6300,Retail,-25219.3,Logistics - Retail
+243,2024-02-21,4000,Warehouse,193482.69,Product Revenue - Warehouse
+244,2024-02-21,4100,HQ,20230.43,Membership Revenue - HQ
+245,2024-02-21,5000,Retail,-298237.32,Cost of Goods Sold - Retail
+246,2024-02-21,6300,Retail,-30295.26,Logistics - Retail
+247,2024-02-21,6300,Online,-46370.68,Logistics - Online
+248,2024-02-22,6000,Retail,-160318.98,Salaries - Retail
+249,2024-02-22,6100,HQ,-57000.62,Rent - HQ
+250,2024-02-22,6100,HQ,-39910.02,Rent - HQ
+251,2024-02-22,6300,HQ,-17303.13,Logistics - HQ
+252,2024-02-22,6300,Retail,-60470.44,Logistics - Retail
+253,2024-02-23,4100,Online,112021.79,Membership Revenue - Online
+254,2024-02-23,6600,Online,-27414.5,Utilities - Online
+255,2024-02-24,5000,Warehouse,-274715.4,Cost of Goods Sold - Warehouse
+256,2024-02-24,6000,Warehouse,-46752.83,Salaries - Warehouse
+257,2024-02-24,6100,Retail,-103787.68,Rent - Retail
+258,2024-02-24,6100,Retail,-201337.72,Rent - Retail
+259,2024-02-24,6100,Online,-22274.01,Rent - Online
+260,2024-02-24,6100,Warehouse,-17941.13,Rent - Warehouse
+261,2024-02-25,4000,Retail,304638.66,Product Revenue - Retail
+262,2024-02-25,5000,Warehouse,-41086.23,Cost of Goods Sold - Warehouse
+263,2024-02-25,5000,Warehouse,-137799.46,Cost of Goods Sold - Warehouse
+264,2024-02-25,6000,HQ,-246194.28,Salaries - HQ
+265,2024-02-25,6100,Online,-53259.63,Rent - Online
+266,2024-02-25,6200,HQ,-34058.58,Marketing - HQ
+267,2024-02-25,6400,Warehouse,-4739.56,Software & Cloud - Warehouse
+268,2024-02-26,4000,Retail,1405816.39,Product Revenue - Retail
+269,2024-02-26,6000,Retail,-17865.08,Salaries - Retail
+270,2024-02-26,6300,HQ,-6166.71,Logistics - HQ
+271,2024-02-26,6500,Online,-6220.42,Travel - Online
+272,2024-02-27,5000,Warehouse,-109238.62,Cost of Goods Sold - Warehouse
+273,2024-02-27,6000,Retail,-449765.89,Salaries - Retail
+274,2024-02-27,6300,Warehouse,-18407.68,Logistics - Warehouse
+275,2024-02-28,5000,Retail,-435370.33,Cost of Goods Sold - Retail
+276,2024-02-28,6000,Online,-189690.56,Salaries - Online
+277,2024-02-28,6200,Online,-101833.04,Marketing - Online
+278,2024-02-28,6300,HQ,-17057.09,Logistics - HQ
+279,2024-02-28,6300,Online,-44066.35,Logistics - Online
+280,2024-02-28,6400,Online,-13208.37,Software & Cloud - Online
+281,2024-03-01,6100,HQ,-91223.93,Rent - HQ
+282,2024-03-01,6200,HQ,-79437.84,Marketing - HQ
+283,2024-03-01,6400,Warehouse,-13734.0,Software & Cloud - Warehouse
+284,2024-03-01,6500,Retail,-15844.92,Travel - Retail
+285,2024-03-02,5000,Retail,-294978.65,Cost of Goods Sold - Retail
+286,2024-03-02,6000,HQ,-61174.83,Salaries - HQ
+287,2024-03-02,6000,Warehouse,-151925.42,Salaries - Warehouse
+288,2024-03-02,6100,Online,-43274.2,Rent - Online
+289,2024-03-02,6300,HQ,-26805.74,Logistics - HQ
+290,2024-03-02,6400,Online,-27548.5,Software & Cloud - Online
+291,2024-03-02,6600,Online,-23202.78,Utilities - Online
+292,2024-03-03,4100,HQ,16439.37,Membership Revenue - HQ
+293,2024-03-03,6100,Retail,-68267.96,Rent - Retail
+294,2024-03-03,6100,Online,-97165.73,Rent - Online
+295,2024-03-03,6400,Retail,-70677.55,Software & Cloud - Retail
+296,2024-03-03,6500,Warehouse,-2556.2,Travel - Warehouse
+297,2024-03-03,6600,Warehouse,-1150.27,Utilities - Warehouse
+298,2024-03-04,4000,HQ,200872.19,Product Revenue - HQ
+299,2024-03-04,6600,Online,-10643.07,Utilities - Online
+300,2024-03-05,4000,Online,621588.75,Product Revenue - Online
+301,2024-03-05,4000,Warehouse,456409.59,Product Revenue - Warehouse
+302,2024-03-05,5000,HQ,-586392.84,Cost of Goods Sold - HQ
+303,2024-03-05,6100,HQ,-7423.24,Rent - HQ
+304,2024-03-05,6200,Online,-52452.99,Marketing - Online
+305,2024-03-06,4000,HQ,332342.81,Product Revenue - HQ
+306,2024-03-06,4000,Retail,173769.7,Product Revenue - Retail
+307,2024-03-06,6300,HQ,-15334.76,Logistics - HQ
+308,2024-03-06,6400,Online,-43010.16,Software & Cloud - Online
+309,2024-03-06,6500,Online,-34983.26,Travel - Online
+310,2024-03-06,6500,Warehouse,-4014.53,Travel - Warehouse
+311,2024-03-06,6600,Retail,-6256.57,Utilities - Retail
+312,2024-03-07,4000,Online,1815411.73,Product Revenue - Online
+313,2024-03-07,5000,Retail,-2322134.53,Cost of Goods Sold - Retail
+314,2024-03-07,6200,Warehouse,-16203.55,Marketing - Warehouse
+315,2024-03-07,6300,Warehouse,-21795.67,Logistics - Warehouse
+316,2024-03-07,6600,HQ,-5685.82,Utilities - HQ
+317,2024-03-08,5000,Retail,-49385.65,Cost of Goods Sold - Retail
+318,2024-03-08,5000,Online,-564659.55,Cost of Goods Sold - Online
+319,2024-03-08,5000,Warehouse,-228226.41,Cost of Goods Sold - Warehouse
+320,2024-03-08,6100,Retail,-90566.56,Rent - Retail
+321,2024-03-08,6200,Warehouse,-33423.15,Marketing - Warehouse
+322,2024-03-08,6300,Warehouse,-23588.27,Logistics - Warehouse
+323,2024-03-08,6400,Online,-28215.31,Software & Cloud - Online
+324,2024-03-09,4100,Online,64606.11,Membership Revenue - Online
+325,2024-03-09,6500,Retail,-8092.08,Travel - Retail
+326,2024-03-09,6600,Retail,-15211.26,Utilities - Retail
+327,2024-03-10,4100,Online,27095.77,Membership Revenue - Online
+328,2024-03-10,6000,Online,-87579.26,Salaries - Online
+329,2024-03-10,6300,Retail,-37173.8,Logistics - Retail
+330,2024-03-10,6300,Online,-60984.99,Logistics - Online
+331,2024-03-11,4000,HQ,285838.87,Product Revenue - HQ
+332,2024-03-11,4100,Warehouse,6673.11,Membership Revenue - Warehouse
+333,2024-03-11,5000,Warehouse,-262780.65,Cost of Goods Sold - Warehouse
+334,2024-03-11,6000,Retail,-97644.2,Salaries - Retail
+335,2024-03-11,6500,Online,-1956.75,Travel - Online
+336,2024-03-12,4000,Warehouse,67238.03,Product Revenue - Warehouse
+337,2024-03-12,4100,Online,87025.19,Membership Revenue - Online
+338,2024-03-12,5000,HQ,-494950.6,Cost of Goods Sold - HQ
+339,2024-03-12,6300,Online,-192386.56,Logistics - Online
+340,2024-03-13,5000,Online,-912203.22,Cost of Goods Sold - Online
+341,2024-03-13,5000,Warehouse,-129979.15,Cost of Goods Sold - Warehouse
+342,2024-03-13,6000,Retail,-232325.28,Salaries - Retail
+343,2024-03-13,6200,Online,-164202.65,Marketing - Online
+344,2024-03-13,6200,Online,-9378.59,Marketing - Online
+345,2024-03-14,4100,HQ,22383.36,Membership Revenue - HQ
+346,2024-03-14,6000,Warehouse,-62221.68,Salaries - Warehouse
+347,2024-03-14,6000,Warehouse,-90283.13,Salaries - Warehouse
+348,2024-03-14,6100,Warehouse,-21370.37,Rent - Warehouse
+349,2024-03-14,6300,HQ,-12438.72,Logistics - HQ
+350,2024-03-15,4000,Online,1962834.92,Product Revenue - Online
+351,2024-03-15,4100,Retail,66963.88,Membership Revenue - Retail
+352,2024-03-15,6000,HQ,-123118.81,Salaries - HQ
+353,2024-03-15,6200,HQ,-72695.72,Marketing - HQ
+354,2024-03-15,6500,Warehouse,-3496.16,Travel - Warehouse
+355,2024-03-15,6600,Warehouse,-10738.74,Utilities - Warehouse
+356,2024-03-16,4000,Warehouse,453999.79,Product Revenue - Warehouse
+357,2024-03-16,5000,Online,-943572.61,Cost of Goods Sold - Online
+358,2024-03-16,6300,Retail,-45730.47,Logistics - Retail
+359,2024-03-16,6300,Warehouse,-3422.85,Logistics - Warehouse
+360,2024-03-16,6400,Retail,-18797.98,Software & Cloud - Retail
+361,2024-03-16,6500,Warehouse,-304.63,Travel - Warehouse
+362,2024-03-17,4000,HQ,385187.94,Product Revenue - HQ
+363,2024-03-17,6100,Warehouse,-22488.35,Rent - Warehouse
+364,2024-03-17,6200,HQ,-4624.74,Marketing - HQ
+365,2024-03-17,6200,Retail,-152555.46,Marketing - Retail
+366,2024-03-17,6500,HQ,-7433.73,Travel - HQ
+367,2024-03-17,6600,Retail,-14879.82,Utilities - Retail
+368,2024-03-18,4100,HQ,18424.22,Membership Revenue - HQ
+369,2024-03-18,4100,Retail,100778.33,Membership Revenue - Retail
+370,2024-03-18,6300,Retail,-72127.12,Logistics - Retail
+371,2024-03-18,6500,Retail,-16172.63,Travel - Retail
+372,2024-03-18,6600,HQ,-14247.22,Utilities - HQ
+373,2024-03-19,5000,Online,-562290.82,Cost of Goods Sold - Online
+374,2024-03-19,6000,Retail,-258345.36,Salaries - Retail
+375,2024-03-19,6200,Retail,-139139.44,Marketing - Retail
+376,2024-03-19,6300,Warehouse,-16227.73,Logistics - Warehouse
+377,2024-03-19,6600,Online,-23777.43,Utilities - Online
+378,2024-03-20,4000,Retail,3004177.52,Product Revenue - Retail
+379,2024-03-21,6100,Retail,-92367.21,Rent - Retail
+380,2024-03-21,6100,Online,-84172.42,Rent - Online
+381,2024-03-21,6300,Retail,-24294.44,Logistics - Retail
+382,2024-03-21,6400,Retail,-3167.35,Software & Cloud - Retail
+383,2024-03-21,6400,Online,-7489.59,Software & Cloud - Online
+384,2024-03-22,4100,Online,26597.84,Membership Revenue - Online
+385,2024-03-23,4000,HQ,220862.6,Product Revenue - HQ
+386,2024-03-23,6400,Warehouse,-22871.97,Software & Cloud - Warehouse
+387,2024-03-23,6500,HQ,-4664.77,Travel - HQ
+388,2024-03-23,6500,HQ,-1755.32,Travel - HQ
+389,2024-03-24,5000,Online,-99313.15,Cost of Goods Sold - Online
+390,2024-03-24,6000,HQ,-261407.93,Salaries - HQ
+391,2024-03-24,6000,Online,-444165.87,Salaries - Online
+392,2024-03-24,6200,Online,-87723.83,Marketing - Online
+393,2024-03-25,4100,Warehouse,36751.09,Membership Revenue - Warehouse
+394,2024-03-25,6300,Retail,-38569.31,Logistics - Retail
+395,2024-03-26,6000,HQ,-27642.78,Salaries - HQ
+396,2024-03-26,6000,Retail,-287323.79,Salaries - Retail
+397,2024-03-26,6600,Retail,-4391.38,Utilities - Retail
+398,2024-03-27,4100,HQ,23282.76,Membership Revenue - HQ
+399,2024-03-27,6100,Warehouse,-23210.0,Rent - Warehouse
+400,2024-03-27,6200,Warehouse,-50841.72,Marketing - Warehouse
+401,2024-03-27,6200,Warehouse,-11262.47,Marketing - Warehouse
+402,2024-03-27,6400,HQ,-15195.9,Software & Cloud - HQ
+403,2024-03-27,6400,HQ,-28468.29,Software & Cloud - HQ
+404,2024-03-27,6600,Online,-5937.02,Utilities - Online
+405,2024-03-28,6000,Online,-483129.17,Salaries - Online
+406,2024-03-28,6100,Online,-68832.48,Rent - Online
+407,2024-03-28,6200,Online,-62840.61,Marketing - Online
+408,2024-03-28,6300,HQ,-31085.12,Logistics - HQ
+409,2024-04-01,4000,Retail,635341.87,Product Revenue - Retail
+410,2024-04-01,6200,Online,-93827.92,Marketing - Online
+411,2024-04-01,6400,Online,-48497.12,Software & Cloud - Online
+412,2024-04-01,6500,Retail,-23614.74,Travel - Retail
+413,2024-04-01,6600,Online,-18209.1,Utilities - Online
+414,2024-04-01,6600,Warehouse,-10738.86,Utilities - Warehouse
+415,2024-04-02,4100,Retail,14427.17,Membership Revenue - Retail
+416,2024-04-02,5000,Retail,-743185.53,Cost of Goods Sold - Retail
+417,2024-04-02,6100,Retail,-62722.51,Rent - Retail
+418,2024-04-02,6200,Online,-228074.86,Marketing - Online
+419,2024-04-02,6300,Retail,-43683.86,Logistics - Retail
+420,2024-04-02,6400,HQ,-8427.01,Software & Cloud - HQ
+421,2024-04-03,5000,HQ,-686998.63,Cost of Goods Sold - HQ
+422,2024-04-03,6000,Warehouse,-35216.97,Salaries - Warehouse
+423,2024-04-03,6100,Retail,-48596.82,Rent - Retail
+424,2024-04-03,6600,HQ,-2919.35,Utilities - HQ
+425,2024-04-03,6600,Retail,-11590.35,Utilities - Retail
+426,2024-04-04,4000,Retail,809282.98,Product Revenue - Retail
+427,2024-04-04,5000,Online,-161876.12,Cost of Goods Sold - Online
+428,2024-04-04,5000,Online,-764231.38,Cost of Goods Sold - Online
+429,2024-04-04,6200,HQ,-40341.2,Marketing - HQ
+430,2024-04-04,6200,Retail,-66583.42,Marketing - Retail
+431,2024-04-05,4000,Warehouse,128839.0,Product Revenue - Warehouse
+432,2024-04-05,4100,Warehouse,4596.41,Membership Revenue - Warehouse
+433,2024-04-05,5000,Online,-607775.18,Cost of Goods Sold - Online
+434,2024-04-05,6000,Online,-540567.85,Salaries - Online
+435,2024-04-05,6100,HQ,-44035.29,Rent - HQ
+436,2024-04-05,6600,Retail,-20064.64,Utilities - Retail
+437,2024-04-06,4100,Online,46176.2,Membership Revenue - Online
+438,2024-04-06,5000,Retail,-755787.81,Cost of Goods Sold - Retail
+439,2024-04-07,5000,Online,-705935.61,Cost of Goods Sold - Online
+440,2024-04-07,6100,HQ,-9452.97,Rent - HQ
+441,2024-04-08,4000,Online,596521.96,Product Revenue - Online
+442,2024-04-08,4100,Retail,23837.96,Membership Revenue - Retail
+443,2024-04-08,4100,Warehouse,45178.51,Membership Revenue - Warehouse
+444,2024-04-08,6200,HQ,-44923.52,Marketing - HQ
+445,2024-04-08,6300,Warehouse,-33138.11,Logistics - Warehouse
+446,2024-04-08,6400,HQ,-7301.51,Software & Cloud - HQ
+447,2024-04-08,6400,Warehouse,-13828.69,Software & Cloud - Warehouse
+448,2024-04-08,6500,HQ,-1047.56,Travel - HQ
+449,2024-04-08,6600,Online,-8224.92,Utilities - Online
+450,2024-04-09,4000,HQ,336208.75,Product Revenue - HQ
+451,2024-04-09,4100,HQ,32995.13,Membership Revenue - HQ
+452,2024-04-09,5000,Warehouse,-208097.98,Cost of Goods Sold - Warehouse
+453,2024-04-10,5000,Online,-348741.31,Cost of Goods Sold - Online
+454,2024-04-10,6100,Online,-72664.03,Rent - Online
+455,2024-04-10,6100,Warehouse,-40835.53,Rent - Warehouse
+456,2024-04-10,6300,Retail,-81774.66,Logistics - Retail
+457,2024-04-10,6300,Online,-42469.66,Logistics - Online
+458,2024-04-11,4100,HQ,2141.39,Membership Revenue - HQ
+459,2024-04-11,4100,Online,22076.37,Membership Revenue - Online
+460,2024-04-11,6200,Retail,-128312.82,Marketing - Retail
+461,2024-04-11,6300,Online,-94768.51,Logistics - Online
+462,2024-04-11,6400,HQ,-13767.39,Software & Cloud - HQ
+463,2024-04-12,4100,Online,16412.97,Membership Revenue - Online
+464,2024-04-12,5000,Warehouse,-132257.61,Cost of Goods Sold - Warehouse
+465,2024-04-12,6000,Retail,-396704.85,Salaries - Retail
+466,2024-04-12,6000,Warehouse,-92437.16,Salaries - Warehouse
+467,2024-04-12,6200,Warehouse,-4722.2,Marketing - Warehouse
+468,2024-04-12,6300,Retail,-95388.58,Logistics - Retail
+469,2024-04-12,6500,Warehouse,-4589.04,Travel - Warehouse
+470,2024-04-12,6600,HQ,-7939.41,Utilities - HQ
+471,2024-04-13,4000,HQ,939159.43,Product Revenue - HQ
+472,2024-04-13,4000,Retail,510751.92,Product Revenue - Retail
+473,2024-04-13,4000,Online,2328633.97,Product Revenue - Online
+474,2024-04-13,4100,Retail,2335.64,Membership Revenue - Retail
+475,2024-04-13,5000,Retail,-248780.64,Cost of Goods Sold - Retail
+476,2024-04-13,6200,HQ,-25751.94,Marketing - HQ
+477,2024-04-13,6200,HQ,-7186.96,Marketing - HQ
+478,2024-04-13,6600,Online,-17773.39,Utilities - Online
+479,2024-04-14,6400,Retail,-24243.58,Software & Cloud - Retail
+480,2024-04-14,6500,HQ,-5829.99,Travel - HQ
+481,2024-04-14,6500,Warehouse,-3073.33,Travel - Warehouse
+482,2024-04-15,4000,Online,1244068.38,Product Revenue - Online
+483,2024-04-15,6000,Retail,-167514.13,Salaries - Retail
+484,2024-04-15,6100,Online,-103870.55,Rent - Online
+485,2024-04-15,6500,Online,-7001.63,Travel - Online
+486,2024-04-16,6100,Online,-82151.16,Rent - Online
+487,2024-04-16,6400,Online,-14649.2,Software & Cloud - Online
+488,2024-04-17,4000,HQ,357737.25,Product Revenue - HQ
+489,2024-04-17,6000,Warehouse,-2492.1,Salaries - Warehouse
+490,2024-04-17,6300,Warehouse,-24465.73,Logistics - Warehouse
+491,2024-04-17,6500,Retail,-15482.2,Travel - Retail
+492,2024-04-18,4100,HQ,3807.38,Membership Revenue - HQ
+493,2024-04-18,6200,Retail,-89878.54,Marketing - Retail
+494,2024-04-18,6500,Warehouse,-1838.83,Travel - Warehouse
+495,2024-04-19,6100,HQ,-34233.63,Rent - HQ
+496,2024-04-19,6300,HQ,-28707.83,Logistics - HQ
+497,2024-04-19,6500,HQ,-4102.97,Travel - HQ
+498,2024-04-20,4000,Retail,21775.34,Product Revenue - Retail
+499,2024-04-20,6000,HQ,-195755.64,Salaries - HQ
+500,2024-04-20,6000,Warehouse,-81072.63,Salaries - Warehouse
+501,2024-04-20,6300,Online,-107837.52,Logistics - Online
+502,2024-04-20,6600,HQ,-6971.29,Utilities - HQ
+503,2024-04-20,6600,Warehouse,-4202.61,Utilities - Warehouse
+504,2024-04-21,5000,Retail,-708081.65,Cost of Goods Sold - Retail
+505,2024-04-21,6000,Warehouse,-44149.58,Salaries - Warehouse
+506,2024-04-21,6300,HQ,-4152.04,Logistics - HQ
+507,2024-04-21,6500,HQ,-3596.37,Travel - HQ
+508,2024-04-21,6500,Warehouse,-826.56,Travel - Warehouse
+509,2024-04-21,6600,HQ,-5049.56,Utilities - HQ
+510,2024-04-21,6600,Retail,-22023.72,Utilities - Retail
+511,2024-04-22,4100,Retail,65800.34,Membership Revenue - Retail
+512,2024-04-22,4100,Online,92996.12,Membership Revenue - Online
+513,2024-04-22,5000,HQ,-66822.95,Cost of Goods Sold - HQ
+514,2024-04-22,6400,Warehouse,-2114.38,Software & Cloud - Warehouse
+515,2024-04-22,6600,Online,-17302.15,Utilities - Online
+516,2024-04-23,4000,Retail,779333.21,Product Revenue - Retail
+517,2024-04-23,5000,Warehouse,-93790.24,Cost of Goods Sold - Warehouse
+518,2024-04-23,6000,HQ,-50978.87,Salaries - HQ
+519,2024-04-23,6000,Retail,-472413.72,Salaries - Retail
+520,2024-04-23,6100,Retail,-101768.63,Rent - Retail
+521,2024-04-23,6100,Warehouse,-30719.99,Rent - Warehouse
+522,2024-04-23,6200,HQ,-14928.46,Marketing - HQ
+523,2024-04-23,6300,HQ,-28283.4,Logistics - HQ
+524,2024-04-23,6400,HQ,-3293.75,Software & Cloud - HQ
+525,2024-04-23,6400,Warehouse,-2550.22,Software & Cloud - Warehouse
+526,2024-04-23,6600,HQ,-168.79,Utilities - HQ
+527,2024-04-24,6000,HQ,-229195.81,Salaries - HQ
+528,2024-04-24,6100,Retail,-44417.47,Rent - Retail
+529,2024-04-24,6100,Retail,-22260.11,Rent - Retail
+530,2024-04-24,6300,HQ,-23418.8,Logistics - HQ
+531,2024-04-24,6400,HQ,-7792.25,Software & Cloud - HQ
+532,2024-04-24,6400,Warehouse,-13852.76,Software & Cloud - Warehouse
+533,2024-04-25,6500,Online,-24689.26,Travel - Online
+534,2024-04-26,6000,Online,-555298.59,Salaries - Online
+535,2024-04-26,6400,Retail,-97629.91,Software & Cloud - Retail
+536,2024-04-26,6500,HQ,-3926.99,Travel - HQ
+537,2024-04-27,4000,Warehouse,759297.09,Product Revenue - Warehouse
+538,2024-04-27,4100,HQ,33441.35,Membership Revenue - HQ
+539,2024-04-27,5000,Warehouse,-269224.81,Cost of Goods Sold - Warehouse
+540,2024-04-27,6100,HQ,-27166.74,Rent - HQ
+541,2024-04-27,6400,Online,-69745.59,Software & Cloud - Online
+542,2024-04-28,4100,Retail,37932.5,Membership Revenue - Retail
+543,2024-04-28,4100,Online,11977.4,Membership Revenue - Online
+544,2024-04-28,6100,Online,-108952.43,Rent - Online
+545,2024-04-28,6200,Warehouse,-88558.91,Marketing - Warehouse
+546,2024-04-28,6500,Online,-17727.61,Travel - Online
+547,2024-05-01,4000,Warehouse,344772.69,Product Revenue - Warehouse
+548,2024-05-01,5000,HQ,-216261.88,Cost of Goods Sold - HQ
+549,2024-05-01,5000,Warehouse,-80732.21,Cost of Goods Sold - Warehouse
+550,2024-05-01,6000,HQ,-230804.95,Salaries - HQ
+551,2024-05-01,6100,Retail,-80708.52,Rent - Retail
+552,2024-05-01,6400,Retail,-64494.5,Software & Cloud - Retail
+553,2024-05-02,5000,Warehouse,-60451.0,Cost of Goods Sold - Warehouse
+554,2024-05-02,6000,Retail,-229495.05,Salaries - Retail
+555,2024-05-02,6100,HQ,-13888.8,Rent - HQ
+556,2024-05-02,6200,Online,-33360.57,Marketing - Online
+557,2024-05-02,6500,HQ,-3878.39,Travel - HQ
+558,2024-05-02,6500,Warehouse,-3029.13,Travel - Warehouse
+559,2024-05-02,6600,Warehouse,-4123.09,Utilities - Warehouse
+560,2024-05-03,4100,Warehouse,15492.86,Membership Revenue - Warehouse
+561,2024-05-03,6500,HQ,-4971.68,Travel - HQ
+562,2024-05-03,6500,Online,-19464.15,Travel - Online
+563,2024-05-03,6600,HQ,-6570.79,Utilities - HQ
+564,2024-05-04,4100,HQ,12075.02,Membership Revenue - HQ
+565,2024-05-04,4100,Online,10313.73,Membership Revenue - Online
+566,2024-05-04,6200,HQ,-23999.95,Marketing - HQ
+567,2024-05-04,6300,HQ,-14895.92,Logistics - HQ
+568,2024-05-04,6500,Retail,-6820.27,Travel - Retail
+569,2024-05-04,6500,Online,-9285.09,Travel - Online
+570,2024-05-05,4000,HQ,790859.72,Product Revenue - HQ
+571,2024-05-05,4100,Warehouse,34936.09,Membership Revenue - Warehouse
+572,2024-05-05,6200,Warehouse,-24475.82,Marketing - Warehouse
+573,2024-05-05,6400,Retail,-57073.73,Software & Cloud - Retail
+574,2024-05-06,4100,HQ,2713.29,Membership Revenue - HQ
+575,2024-05-06,4100,HQ,14052.32,Membership Revenue - HQ
+576,2024-05-06,4100,Retail,68693.25,Membership Revenue - Retail
+577,2024-05-06,5000,HQ,-313721.47,Cost of Goods Sold - HQ
+578,2024-05-06,5000,Warehouse,-259744.97,Cost of Goods Sold - Warehouse
+579,2024-05-06,6200,Retail,-83359.09,Marketing - Retail
+580,2024-05-06,6300,HQ,-18246.11,Logistics - HQ
+581,2024-05-06,6500,Retail,-9948.08,Travel - Retail
+582,2024-05-06,6500,Retail,-18845.85,Travel - Retail
+583,2024-05-07,6200,HQ,-67729.71,Marketing - HQ
+584,2024-05-07,6300,HQ,-7035.12,Logistics - HQ
+585,2024-05-07,6300,Retail,-106612.75,Logistics - Retail
+586,2024-05-08,4100,HQ,29071.12,Membership Revenue - HQ
+587,2024-05-08,6100,HQ,-63219.24,Rent - HQ
+588,2024-05-09,4000,HQ,546325.49,Product Revenue - HQ
+589,2024-05-09,5000,HQ,-305871.53,Cost of Goods Sold - HQ
+590,2024-05-09,6000,Warehouse,-166508.2,Salaries - Warehouse
+591,2024-05-09,6100,Online,-50729.72,Rent - Online
+592,2024-05-09,6500,Online,-12637.92,Travel - Online
+593,2024-05-09,6500,Warehouse,-2262.33,Travel - Warehouse
+594,2024-05-09,6600,Warehouse,-4053.13,Utilities - Warehouse
+595,2024-05-10,6100,Retail,-221749.84,Rent - Retail
+596,2024-05-10,6100,Warehouse,-27933.8,Rent - Warehouse
+597,2024-05-10,6100,Warehouse,-45348.42,Rent - Warehouse
+598,2024-05-10,6200,Online,-120886.02,Marketing - Online
+599,2024-05-10,6400,HQ,-27213.28,Software & Cloud - HQ
+600,2024-05-10,6600,Retail,-960.94,Utilities - Retail
+601,2024-05-11,4000,Retail,1127964.94,Product Revenue - Retail
+602,2024-05-11,6000,Retail,-542924.37,Salaries - Retail
+603,2024-05-11,6100,Online,-253961.17,Rent - Online
+604,2024-05-11,6200,Online,-62657.65,Marketing - Online
+605,2024-05-11,6300,Warehouse,-32472.86,Logistics - Warehouse
+606,2024-05-12,4100,HQ,6858.49,Membership Revenue - HQ
+607,2024-05-12,6300,HQ,-19343.36,Logistics - HQ
+608,2024-05-12,6400,Online,-46342.46,Software & Cloud - Online
+609,2024-05-13,4000,Warehouse,233671.82,Product Revenue - Warehouse
+610,2024-05-13,6200,Online,-171283.77,Marketing - Online
+611,2024-05-13,6500,Warehouse,-2343.67,Travel - Warehouse
+612,2024-05-14,6000,Warehouse,-116437.01,Salaries - Warehouse
+613,2024-05-14,6100,HQ,-42278.4,Rent - HQ
+614,2024-05-14,6600,Retail,-22568.31,Utilities - Retail
+615,2024-05-15,4100,Retail,73756.21,Membership Revenue - Retail
+616,2024-05-15,4100,Online,28303.3,Membership Revenue - Online
+617,2024-05-15,5000,Retail,-905715.17,Cost of Goods Sold - Retail
+618,2024-05-15,6300,Retail,-112966.69,Logistics - Retail
+619,2024-05-15,6400,Online,-24787.65,Software & Cloud - Online
+620,2024-05-16,4000,Online,497821.16,Product Revenue - Online
+621,2024-05-16,6000,HQ,-174950.11,Salaries - HQ
+622,2024-05-16,6300,Online,-32886.62,Logistics - Online
+623,2024-05-16,6400,Online,-12450.87,Software & Cloud - Online
+624,2024-05-16,6600,HQ,-8354.23,Utilities - HQ
+625,2024-05-17,5000,Warehouse,-112148.97,Cost of Goods Sold - Warehouse
+626,2024-05-17,6200,Retail,-132449.18,Marketing - Retail
+627,2024-05-17,6400,Warehouse,-313.39,Software & Cloud - Warehouse
+628,2024-05-17,6500,Retail,-1812.63,Travel - Retail
+629,2024-05-18,6000,Online,-923981.66,Salaries - Online
+630,2024-05-18,6200,Online,-12412.71,Marketing - Online
+631,2024-05-18,6500,HQ,-4726.46,Travel - HQ
+632,2024-05-19,6200,Retail,-44226.72,Marketing - Retail
+633,2024-05-19,6200,Warehouse,-32390.44,Marketing - Warehouse
+634,2024-05-19,6300,Online,-107222.7,Logistics - Online
+635,2024-05-20,6000,HQ,-60142.58,Salaries - HQ
+636,2024-05-20,6200,HQ,-45440.3,Marketing - HQ
+637,2024-05-20,6400,HQ,-22600.84,Software & Cloud - HQ
+638,2024-05-20,6500,HQ,-1368.85,Travel - HQ
+639,2024-05-21,4000,Online,1013847.73,Product Revenue - Online
+640,2024-05-21,4100,Online,9083.99,Membership Revenue - Online
+641,2024-05-21,6200,Retail,-67083.12,Marketing - Retail
+642,2024-05-21,6200,Warehouse,-30578.74,Marketing - Warehouse
+643,2024-05-21,6300,HQ,-21080.68,Logistics - HQ
+644,2024-05-21,6600,Online,-32926.91,Utilities - Online
+645,2024-05-22,6300,Online,-73835.33,Logistics - Online
+646,2024-05-22,6600,Retail,-6653.25,Utilities - Retail
+647,2024-05-23,4000,Online,1439401.14,Product Revenue - Online
+648,2024-05-23,4000,Warehouse,231021.26,Product Revenue - Warehouse
+649,2024-05-23,4100,Online,70982.85,Membership Revenue - Online
+650,2024-05-23,6400,Warehouse,-18945.41,Software & Cloud - Warehouse
+651,2024-05-23,6500,Online,-6657.25,Travel - Online
+652,2024-05-24,4000,Retail,1595213.6,Product Revenue - Retail
+653,2024-05-24,4000,Warehouse,191868.07,Product Revenue - Warehouse
+654,2024-05-24,6300,Online,-4703.52,Logistics - Online
+655,2024-05-24,6500,Warehouse,-1980.45,Travel - Warehouse
+656,2024-05-24,6600,HQ,-3027.58,Utilities - HQ
+657,2024-05-24,6600,Online,-25359.13,Utilities - Online
+658,2024-05-25,6000,Warehouse,-20468.94,Salaries - Warehouse
+659,2024-05-25,6300,Warehouse,-27648.92,Logistics - Warehouse
+660,2024-05-25,6400,Warehouse,-15032.29,Software & Cloud - Warehouse
+661,2024-05-25,6600,Retail,-18764.75,Utilities - Retail
+662,2024-05-26,5000,Retail,-1212819.02,Cost of Goods Sold - Retail
+663,2024-05-26,5000,Online,-1627064.34,Cost of Goods Sold - Online
+664,2024-05-26,6000,Retail,-125668.33,Salaries - Retail
+665,2024-05-26,6000,Online,-248743.37,Salaries - Online
+666,2024-05-26,6400,Online,-19074.7,Software & Cloud - Online
+667,2024-05-26,6400,Warehouse,-1692.98,Software & Cloud - Warehouse
+668,2024-05-27,4100,Retail,2213.4,Membership Revenue - Retail
+669,2024-05-27,4100,Online,78656.39,Membership Revenue - Online
+670,2024-05-27,5000,Online,-903651.54,Cost of Goods Sold - Online
+671,2024-05-27,6000,Warehouse,-25558.81,Salaries - Warehouse
+672,2024-05-27,6600,Online,-6429.63,Utilities - Online
+673,2024-05-27,6600,Warehouse,-5646.25,Utilities - Warehouse
+674,2024-05-28,4000,Retail,716328.91,Product Revenue - Retail
+675,2024-05-28,4000,Online,89750.2,Product Revenue - Online
+676,2024-05-28,4000,Online,1253416.39,Product Revenue - Online
+677,2024-05-28,6400,Online,-17249.45,Software & Cloud - Online
+678,2024-06-01,4000,HQ,345564.69,Product Revenue - HQ
+679,2024-06-01,6000,Retail,-194683.61,Salaries - Retail
+680,2024-06-01,6000,Warehouse,-25939.92,Salaries - Warehouse
+681,2024-06-01,6300,HQ,-24559.89,Logistics - HQ
+682,2024-06-01,6600,HQ,-669.85,Utilities - HQ
+683,2024-06-02,6300,HQ,-23437.56,Logistics - HQ
+684,2024-06-03,4100,HQ,18545.56,Membership Revenue - HQ
+685,2024-06-03,5000,Online,-361660.35,Cost of Goods Sold - Online
+686,2024-06-03,6100,Retail,-68352.54,Rent - Retail
+687,2024-06-03,6200,Online,-68034.85,Marketing - Online
+688,2024-06-03,6200,Online,-200068.68,Marketing - Online
+689,2024-06-03,6200,Warehouse,-15450.14,Marketing - Warehouse
+690,2024-06-03,6600,Warehouse,-7226.7,Utilities - Warehouse
+691,2024-06-04,4100,Warehouse,14130.0,Membership Revenue - Warehouse
+692,2024-06-04,5000,Warehouse,-31694.22,Cost of Goods Sold - Warehouse
+693,2024-06-04,6100,Warehouse,-18233.01,Rent - Warehouse
+694,2024-06-04,6200,Warehouse,-13542.25,Marketing - Warehouse
+695,2024-06-04,6500,Warehouse,-5994.93,Travel - Warehouse
+696,2024-06-05,4100,Online,43522.12,Membership Revenue - Online
+697,2024-06-05,6200,HQ,-40385.27,Marketing - HQ
+698,2024-06-05,6200,Online,-83687.57,Marketing - Online
+699,2024-06-05,6600,Retail,-9867.73,Utilities - Retail
+700,2024-06-06,6100,HQ,-17840.73,Rent - HQ
+701,2024-06-06,6200,HQ,-20530.86,Marketing - HQ
+702,2024-06-06,6200,Warehouse,-29653.31,Marketing - Warehouse
+703,2024-06-06,6400,Warehouse,-11755.62,Software & Cloud - Warehouse
+704,2024-06-07,4000,Retail,487742.39,Product Revenue - Retail
+705,2024-06-07,4100,Retail,106411.74,Membership Revenue - Retail
+706,2024-06-07,5000,HQ,-399437.19,Cost of Goods Sold - HQ
+707,2024-06-07,6100,HQ,-34151.79,Rent - HQ
+708,2024-06-07,6100,Online,-149838.36,Rent - Online
+709,2024-06-07,6600,Warehouse,-7725.44,Utilities - Warehouse
+710,2024-06-08,4100,Online,40907.31,Membership Revenue - Online
+711,2024-06-08,6100,Online,-83178.44,Rent - Online
+712,2024-06-08,6300,Retail,-130042.18,Logistics - Retail
+713,2024-06-08,6300,Online,-80231.38,Logistics - Online
+714,2024-06-08,6600,Retail,-15616.67,Utilities - Retail
+715,2024-06-09,4000,Online,1448220.09,Product Revenue - Online
+716,2024-06-09,5000,HQ,-186706.21,Cost of Goods Sold - HQ
+717,2024-06-09,6000,Warehouse,-41441.7,Salaries - Warehouse
+718,2024-06-09,6600,Online,-1042.44,Utilities - Online
+719,2024-06-10,6000,HQ,-343875.66,Salaries - HQ
+720,2024-06-10,6000,Warehouse,-48607.46,Salaries - Warehouse
+721,2024-06-10,6100,Warehouse,-11076.76,Rent - Warehouse
+722,2024-06-11,5000,Warehouse,-209514.49,Cost of Goods Sold - Warehouse
+723,2024-06-11,6400,Online,-17883.89,Software & Cloud - Online
+724,2024-06-12,4000,Warehouse,104984.47,Product Revenue - Warehouse
+725,2024-06-12,4100,Warehouse,8577.25,Membership Revenue - Warehouse
+726,2024-06-12,6100,Retail,-86253.91,Rent - Retail
+727,2024-06-12,6500,Retail,-10397.99,Travel - Retail
+728,2024-06-12,6600,HQ,-6637.96,Utilities - HQ
+729,2024-06-12,6600,Retail,-11126.6,Utilities - Retail
+730,2024-06-13,4000,Warehouse,193874.4,Product Revenue - Warehouse
+731,2024-06-13,6200,Online,-1146.4,Marketing - Online
+732,2024-06-13,6300,Online,-85024.51,Logistics - Online
+733,2024-06-13,6500,HQ,-5339.09,Travel - HQ
+734,2024-06-14,4000,Online,915916.58,Product Revenue - Online
+735,2024-06-14,4000,Warehouse,45356.49,Product Revenue - Warehouse
+736,2024-06-14,5000,Online,-744372.03,Cost of Goods Sold - Online
+737,2024-06-14,6000,Online,-226957.97,Salaries - Online
+738,2024-06-14,6100,Retail,-100957.41,Rent - Retail
+739,2024-06-14,6200,Retail,-25060.99,Marketing - Retail
+740,2024-06-14,6300,HQ,-18228.6,Logistics - HQ
+741,2024-06-14,6300,Online,-66080.57,Logistics - Online
+742,2024-06-14,6400,HQ,-7135.96,Software & Cloud - HQ
+743,2024-06-14,6400,Online,-18880.81,Software & Cloud - Online
+744,2024-06-14,6500,HQ,-3676.79,Travel - HQ
+745,2024-06-15,5000,Online,-384554.23,Cost of Goods Sold - Online
+746,2024-06-15,6000,Warehouse,-72504.04,Salaries - Warehouse
+747,2024-06-15,6400,HQ,-26276.75,Software & Cloud - HQ
+748,2024-06-15,6400,Warehouse,-22875.21,Software & Cloud - Warehouse
+749,2024-06-15,6600,HQ,-3048.72,Utilities - HQ
+750,2024-06-16,6000,HQ,-127362.25,Salaries - HQ
+751,2024-06-16,6100,HQ,-39420.43,Rent - HQ
+752,2024-06-16,6200,HQ,-39169.09,Marketing - HQ
+753,2024-06-16,6200,Retail,-6758.28,Marketing - Retail
+754,2024-06-16,6400,Retail,-12599.36,Software & Cloud - Retail
+755,2024-06-16,6600,Online,-18128.49,Utilities - Online
+756,2024-06-17,4000,HQ,323437.91,Product Revenue - HQ
+757,2024-06-17,4100,Online,71874.45,Membership Revenue - Online
+758,2024-06-17,5000,Retail,-240808.03,Cost of Goods Sold - Retail
+759,2024-06-17,6000,Retail,-226467.9,Salaries - Retail
+760,2024-06-17,6100,Warehouse,-11647.75,Rent - Warehouse
+761,2024-06-17,6200,Retail,-147814.54,Marketing - Retail
+762,2024-06-17,6500,Warehouse,-4617.61,Travel - Warehouse
+763,2024-06-17,6600,Retail,-13454.3,Utilities - Retail
+764,2024-06-18,5000,Retail,-24196.64,Cost of Goods Sold - Retail
+765,2024-06-18,6000,Online,-1045537.06,Salaries - Online
+766,2024-06-18,6100,Online,-105762.33,Rent - Online
+767,2024-06-18,6500,Online,-11058.17,Travel - Online
+768,2024-06-18,6600,Online,-15890.78,Utilities - Online
+769,2024-06-19,6000,Retail,-251946.31,Salaries - Retail
+770,2024-06-19,6100,HQ,-42524.24,Rent - HQ
+771,2024-06-19,6200,Retail,-105527.75,Marketing - Retail
+772,2024-06-19,6500,Retail,-12381.99,Travel - Retail
+773,2024-06-19,6600,HQ,-1157.65,Utilities - HQ
+774,2024-06-19,6600,HQ,-8139.83,Utilities - HQ
+775,2024-06-19,6600,Online,-9946.17,Utilities - Online
+776,2024-06-20,4100,Warehouse,22253.96,Membership Revenue - Warehouse
+777,2024-06-20,5000,Retail,-123747.3,Cost of Goods Sold - Retail
+778,2024-06-20,6200,Warehouse,-2117.53,Marketing - Warehouse
+779,2024-06-20,6300,Retail,-90853.09,Logistics - Retail
+780,2024-06-20,6300,Warehouse,-24606.01,Logistics - Warehouse
+781,2024-06-20,6300,Warehouse,-34361.73,Logistics - Warehouse
+782,2024-06-21,6500,Retail,-9469.79,Travel - Retail
+783,2024-06-22,4000,Online,1228249.72,Product Revenue - Online
+784,2024-06-22,4000,Online,288654.32,Product Revenue - Online
+785,2024-06-22,6100,Warehouse,-3355.95,Rent - Warehouse
+786,2024-06-22,6100,Warehouse,-42941.31,Rent - Warehouse
+787,2024-06-23,4000,Warehouse,121234.62,Product Revenue - Warehouse
+788,2024-06-23,4100,HQ,36679.86,Membership Revenue - HQ
+789,2024-06-23,5000,Retail,-885424.65,Cost of Goods Sold - Retail
+790,2024-06-23,6200,HQ,-39318.37,Marketing - HQ
+791,2024-06-23,6400,Retail,-112762.95,Software & Cloud - Retail
+792,2024-06-23,6400,Online,-44490.53,Software & Cloud - Online
+793,2024-06-23,6500,Retail,-4677.95,Travel - Retail
+794,2024-06-23,6500,Online,-25083.16,Travel - Online
+795,2024-06-23,6600,Retail,-2731.96,Utilities - Retail
+796,2024-06-24,4000,HQ,391380.51,Product Revenue - HQ
+797,2024-06-24,4000,Retail,2181750.83,Product Revenue - Retail
+798,2024-06-24,5000,Retail,-892722.02,Cost of Goods Sold - Retail
+799,2024-06-24,6400,HQ,-9241.3,Software & Cloud - HQ
+800,2024-06-24,6400,Online,-16688.27,Software & Cloud - Online
+801,2024-06-25,4000,HQ,515449.68,Product Revenue - HQ
+802,2024-06-25,4000,Retail,460734.7,Product Revenue - Retail
+803,2024-06-25,4100,Retail,71824.87,Membership Revenue - Retail
+804,2024-06-25,5000,Warehouse,-211275.78,Cost of Goods Sold - Warehouse
+805,2024-06-25,6000,Retail,-397181.06,Salaries - Retail
+806,2024-06-25,6000,Warehouse,-72793.04,Salaries - Warehouse
+807,2024-06-25,6600,Online,-13687.25,Utilities - Online
+808,2024-06-26,4000,Warehouse,404480.77,Product Revenue - Warehouse
+809,2024-06-26,5000,Online,-327825.78,Cost of Goods Sold - Online
+810,2024-06-26,5000,Online,-731840.27,Cost of Goods Sold - Online
+811,2024-06-26,5000,Warehouse,-115665.18,Cost of Goods Sold - Warehouse
+812,2024-06-26,6200,Warehouse,-16283.79,Marketing - Warehouse
+813,2024-06-26,6400,HQ,-2311.18,Software & Cloud - HQ
+814,2024-06-26,6500,HQ,-2152.68,Travel - HQ
+815,2024-06-27,5000,HQ,-376596.29,Cost of Goods Sold - HQ
+816,2024-06-27,6000,Retail,-52331.07,Salaries - Retail
+817,2024-06-27,6300,HQ,-20371.42,Logistics - HQ
+818,2024-06-27,6400,HQ,-1824.47,Software & Cloud - HQ
+819,2024-06-27,6500,Retail,-186.91,Travel - Retail
+820,2024-06-28,4100,HQ,13391.74,Membership Revenue - HQ
+821,2024-06-28,6300,Online,-20031.56,Logistics - Online
+822,2024-06-28,6400,Online,-23917.26,Software & Cloud - Online
+823,2024-06-28,6500,HQ,-2993.6,Travel - HQ
+824,2024-07-01,4000,Warehouse,211213.77,Product Revenue - Warehouse
+825,2024-07-01,4100,HQ,21288.3,Membership Revenue - HQ
+826,2024-07-01,6300,Retail,-108502.46,Logistics - Retail
+827,2024-07-01,6500,Warehouse,-2173.06,Travel - Warehouse
+828,2024-07-01,6600,Warehouse,-3109.85,Utilities - Warehouse
+829,2024-07-02,6600,Online,-20168.71,Utilities - Online
+830,2024-07-03,4100,Online,6705.96,Membership Revenue - Online
+831,2024-07-03,5000,Online,-500230.14,Cost of Goods Sold - Online
+832,2024-07-03,6000,Retail,-809858.06,Salaries - Retail
+833,2024-07-03,6200,Retail,-150055.93,Marketing - Retail
+834,2024-07-03,6400,HQ,-8020.37,Software & Cloud - HQ
+835,2024-07-04,6100,Retail,-63044.75,Rent - Retail
+836,2024-07-04,6200,Online,-105617.72,Marketing - Online
+837,2024-07-04,6400,HQ,-11930.44,Software & Cloud - HQ
+838,2024-07-05,4000,Warehouse,266798.87,Product Revenue - Warehouse
+839,2024-07-05,4100,Online,87128.81,Membership Revenue - Online
+840,2024-07-05,5000,HQ,-370740.14,Cost of Goods Sold - HQ
+841,2024-07-05,6400,HQ,-8539.92,Software & Cloud - HQ
+842,2024-07-06,4000,Retail,330872.75,Product Revenue - Retail
+843,2024-07-06,4000,Warehouse,100641.47,Product Revenue - Warehouse
+844,2024-07-06,6200,Online,-110536.3,Marketing - Online
+845,2024-07-06,6300,Retail,-31338.4,Logistics - Retail
+846,2024-07-06,6300,Warehouse,-16884.93,Logistics - Warehouse
+847,2024-07-06,6400,Retail,-22214.43,Software & Cloud - Retail
+848,2024-07-06,6400,Online,-46718.65,Software & Cloud - Online
+849,2024-07-06,6600,Retail,-16936.75,Utilities - Retail
+850,2024-07-07,6100,Retail,-260259.53,Rent - Retail
+851,2024-07-07,6100,Warehouse,-12973.08,Rent - Warehouse
+852,2024-07-07,6400,Retail,-74761.39,Software & Cloud - Retail
+853,2024-07-07,6500,Warehouse,-1295.95,Travel - Warehouse
+854,2024-07-07,6600,HQ,-8396.51,Utilities - HQ
+855,2024-07-07,6600,Retail,-2631.0,Utilities - Retail
+856,2024-07-08,4000,Warehouse,322101.45,Product Revenue - Warehouse
+857,2024-07-08,4100,Online,46378.47,Membership Revenue - Online
+858,2024-07-08,4100,Warehouse,5253.61,Membership Revenue - Warehouse
+859,2024-07-08,5000,Warehouse,-199446.79,Cost of Goods Sold - Warehouse
+860,2024-07-08,6300,HQ,-5989.37,Logistics - HQ
+861,2024-07-08,6300,Online,-61462.0,Logistics - Online
+862,2024-07-08,6600,Warehouse,-2876.63,Utilities - Warehouse
+863,2024-07-09,4000,Online,1616249.84,Product Revenue - Online
+864,2024-07-09,5000,HQ,-405839.87,Cost of Goods Sold - HQ
+865,2024-07-09,6300,Warehouse,-17451.21,Logistics - Warehouse
+866,2024-07-10,6000,HQ,-106744.81,Salaries - HQ
+867,2024-07-10,6100,Online,-179574.72,Rent - Online
+868,2024-07-10,6300,Online,-42120.31,Logistics - Online
+869,2024-07-10,6400,Warehouse,-3197.66,Software & Cloud - Warehouse
+870,2024-07-10,6600,Retail,-4905.38,Utilities - Retail
+871,2024-07-11,4100,Online,50576.39,Membership Revenue - Online
+872,2024-07-11,5000,Online,-1156956.14,Cost of Goods Sold - Online
+873,2024-07-11,6300,Online,-29641.11,Logistics - Online
+874,2024-07-11,6300,Online,-58775.15,Logistics - Online
+875,2024-07-11,6500,Warehouse,-3792.82,Travel - Warehouse
+876,2024-07-12,4000,Retail,1182216.19,Product Revenue - Retail
+877,2024-07-12,4100,Warehouse,28141.73,Membership Revenue - Warehouse
+878,2024-07-12,5000,Warehouse,-95269.82,Cost of Goods Sold - Warehouse
+879,2024-07-12,6200,HQ,-59975.0,Marketing - HQ
+880,2024-07-12,6200,Retail,-88124.33,Marketing - Retail
+881,2024-07-12,6200,Warehouse,-19636.67,Marketing - Warehouse
+882,2024-07-12,6300,HQ,-39473.49,Logistics - HQ
+883,2024-07-12,6500,Online,-15907.88,Travel - Online
+884,2024-07-13,4100,Retail,62120.07,Membership Revenue - Retail
+885,2024-07-13,6000,Warehouse,-126212.42,Salaries - Warehouse
+886,2024-07-13,6200,Online,-81638.88,Marketing - Online
+887,2024-07-13,6300,Retail,-32824.11,Logistics - Retail
+888,2024-07-13,6300,Warehouse,-4373.2,Logistics - Warehouse
+889,2024-07-13,6500,HQ,-8886.5,Travel - HQ
+890,2024-07-14,6100,HQ,-47987.88,Rent - HQ
+891,2024-07-14,6200,Warehouse,-25298.01,Marketing - Warehouse
+892,2024-07-14,6300,HQ,-24372.71,Logistics - HQ
+893,2024-07-14,6600,HQ,-3704.75,Utilities - HQ
+894,2024-07-14,6600,Online,-2548.5,Utilities - Online
+895,2024-07-15,5000,Retail,-1018892.41,Cost of Goods Sold - Retail
+896,2024-07-15,6000,HQ,-188157.64,Salaries - HQ
+897,2024-07-15,6600,HQ,-5603.04,Utilities - HQ
+898,2024-07-15,6600,Warehouse,-3347.27,Utilities - Warehouse
+899,2024-07-16,6000,Retail,-142876.45,Salaries - Retail
+900,2024-07-16,6100,Online,-188720.48,Rent - Online
+901,2024-07-16,6300,Online,-52120.0,Logistics - Online
+902,2024-07-17,4000,HQ,464252.78,Product Revenue - HQ
+903,2024-07-17,5000,HQ,-58574.13,Cost of Goods Sold - HQ
+904,2024-07-17,5000,Retail,-821826.74,Cost of Goods Sold - Retail
+905,2024-07-17,6400,Online,-46467.28,Software & Cloud - Online
+906,2024-07-17,6600,Retail,-15421.32,Utilities - Retail
+907,2024-07-17,6600,Online,-4907.76,Utilities - Online
+908,2024-07-18,6200,HQ,-58532.99,Marketing - HQ
+909,2024-07-18,6200,Warehouse,-24954.67,Marketing - Warehouse
+910,2024-07-19,4000,HQ,400706.84,Product Revenue - HQ
+911,2024-07-19,4000,HQ,21839.01,Product Revenue - HQ
+912,2024-07-19,4100,HQ,14646.05,Membership Revenue - HQ
+913,2024-07-19,5000,Retail,-147188.92,Cost of Goods Sold - Retail
+914,2024-07-19,6000,Warehouse,-119153.05,Salaries - Warehouse
+915,2024-07-19,6400,HQ,-9070.11,Software & Cloud - HQ
+916,2024-07-19,6500,Retail,-28129.58,Travel - Retail
+917,2024-07-19,6600,Online,-3992.48,Utilities - Online
+918,2024-07-20,4100,HQ,37442.11,Membership Revenue - HQ
+919,2024-07-20,5000,Warehouse,-81527.67,Cost of Goods Sold - Warehouse
+920,2024-07-20,6000,Online,-914807.32,Salaries - Online
+921,2024-07-20,6500,HQ,-4789.12,Travel - HQ
+922,2024-07-20,6500,Online,-32515.69,Travel - Online
+923,2024-07-20,6600,Online,-21282.62,Utilities - Online
+924,2024-07-21,4000,Retail,1195888.34,Product Revenue - Retail
+925,2024-07-21,4000,Online,1688441.79,Product Revenue - Online
+926,2024-07-21,4000,Warehouse,162482.48,Product Revenue - Warehouse
+927,2024-07-21,4100,Retail,45117.12,Membership Revenue - Retail
+928,2024-07-22,4000,Retail,740231.86,Product Revenue - Retail
+929,2024-07-22,4100,Retail,68877.93,Membership Revenue - Retail
+930,2024-07-22,4100,Warehouse,3684.47,Membership Revenue - Warehouse
+931,2024-07-22,5000,Warehouse,-181237.79,Cost of Goods Sold - Warehouse
+932,2024-07-22,6000,HQ,-63004.69,Salaries - HQ
+933,2024-07-22,6000,HQ,-156055.82,Salaries - HQ
+934,2024-07-22,6100,Warehouse,-79718.86,Rent - Warehouse
+935,2024-07-22,6200,Retail,-100528.81,Marketing - Retail
+936,2024-07-23,6400,HQ,-9827.24,Software & Cloud - HQ
+937,2024-07-24,6200,Warehouse,-32275.64,Marketing - Warehouse
+938,2024-07-25,6200,Warehouse,-239.19,Marketing - Warehouse
+939,2024-07-25,6400,Warehouse,-23512.22,Software & Cloud - Warehouse
+940,2024-07-26,6000,Online,-227620.63,Salaries - Online
+941,2024-07-26,6000,Warehouse,-90433.11,Salaries - Warehouse
+942,2024-07-26,6500,Retail,-14578.0,Travel - Retail
+943,2024-07-27,4000,HQ,383261.64,Product Revenue - HQ
+944,2024-07-27,5000,Retail,-53237.39,Cost of Goods Sold - Retail
+945,2024-07-27,5000,Online,-1137962.33,Cost of Goods Sold - Online
+946,2024-07-27,6100,HQ,-53856.62,Rent - HQ
+947,2024-07-27,6300,Warehouse,-19416.41,Logistics - Warehouse
+948,2024-07-27,6400,Online,-21858.79,Software & Cloud - Online
+949,2024-07-27,6500,Warehouse,-2113.85,Travel - Warehouse
+950,2024-07-27,6600,Retail,-16798.27,Utilities - Retail
+951,2024-07-27,6600,Warehouse,-2919.41,Utilities - Warehouse
+952,2024-07-28,4000,Online,647181.69,Product Revenue - Online
+953,2024-07-28,6300,Warehouse,-3035.49,Logistics - Warehouse
+954,2024-08-01,4000,Online,1747707.88,Product Revenue - Online
+955,2024-08-01,6100,Retail,-245100.46,Rent - Retail
+956,2024-08-01,6200,Retail,-70486.36,Marketing - Retail
+957,2024-08-02,4000,Online,1821940.53,Product Revenue - Online
+958,2024-08-02,4100,Warehouse,22144.26,Membership Revenue - Warehouse
+959,2024-08-02,5000,Retail,-773435.64,Cost of Goods Sold - Retail
+960,2024-08-02,5000,Warehouse,-1862.76,Cost of Goods Sold - Warehouse
+961,2024-08-02,6300,Retail,-86964.06,Logistics - Retail
+962,2024-08-02,6300,Warehouse,-17000.99,Logistics - Warehouse
+963,2024-08-03,4100,Online,145490.94,Membership Revenue - Online
+964,2024-08-03,4100,Warehouse,7904.11,Membership Revenue - Warehouse
+965,2024-08-03,5000,Online,-470190.66,Cost of Goods Sold - Online
+966,2024-08-03,6000,Warehouse,-127727.23,Salaries - Warehouse
+967,2024-08-03,6100,HQ,-45684.9,Rent - HQ
+968,2024-08-03,6100,Online,-58364.83,Rent - Online
+969,2024-08-03,6400,Online,-42211.05,Software & Cloud - Online
+970,2024-08-03,6500,Warehouse,-2543.67,Travel - Warehouse
+971,2024-08-03,6600,Online,-15903.29,Utilities - Online
+972,2024-08-04,6000,Online,-303223.55,Salaries - Online
+973,2024-08-04,6200,HQ,-37359.32,Marketing - HQ
+974,2024-08-04,6200,HQ,-20928.25,Marketing - HQ
+975,2024-08-04,6200,Warehouse,-50624.54,Marketing - Warehouse
+976,2024-08-04,6400,HQ,-11075.05,Software & Cloud - HQ
+977,2024-08-04,6500,HQ,-4025.3,Travel - HQ
+978,2024-08-04,6500,Warehouse,-2767.64,Travel - Warehouse
+979,2024-08-05,4000,Retail,1442366.71,Product Revenue - Retail
+980,2024-08-05,4100,Retail,150624.98,Membership Revenue - Retail
+981,2024-08-05,6000,HQ,-87378.38,Salaries - HQ
+982,2024-08-05,6200,Online,-132612.07,Marketing - Online
+983,2024-08-05,6300,Warehouse,-11990.03,Logistics - Warehouse
+984,2024-08-05,6500,Retail,-18753.87,Travel - Retail
+985,2024-08-05,6500,Warehouse,-2940.37,Travel - Warehouse
+986,2024-08-05,6600,Retail,-33403.65,Utilities - Retail
+987,2024-08-05,6600,Warehouse,-2946.88,Utilities - Warehouse
+988,2024-08-05,6600,Warehouse,-1237.15,Utilities - Warehouse
+989,2024-08-06,6400,Retail,-1725.62,Software & Cloud - Retail
+990,2024-08-06,6600,Retail,-8018.16,Utilities - Retail
+991,2024-08-07,4100,Warehouse,4295.14,Membership Revenue - Warehouse
+992,2024-08-07,5000,Online,-785162.49,Cost of Goods Sold - Online
+993,2024-08-07,6200,Warehouse,-10646.03,Marketing - Warehouse
+994,2024-08-08,5000,HQ,-234842.42,Cost of Goods Sold - HQ
+995,2024-08-08,5000,Warehouse,-236387.41,Cost of Goods Sold - Warehouse
+996,2024-08-08,6000,HQ,-80953.78,Salaries - HQ
+997,2024-08-08,6000,Retail,-65029.63,Salaries - Retail
+998,2024-08-08,6300,Online,-139370.71,Logistics - Online
+999,2024-08-09,4100,HQ,24762.08,Membership Revenue - HQ
+1000,2024-08-09,6100,Online,-89666.56,Rent - Online
+1001,2024-08-09,6200,Retail,-110466.41,Marketing - Retail
+1002,2024-08-09,6200,Online,-55239.38,Marketing - Online
+1003,2024-08-10,5000,HQ,-376728.57,Cost of Goods Sold - HQ
+1004,2024-08-10,6000,Warehouse,-7574.13,Salaries - Warehouse
+1005,2024-08-10,6200,HQ,-16208.12,Marketing - HQ
+1006,2024-08-10,6400,Warehouse,-9571.96,Software & Cloud - Warehouse
+1007,2024-08-11,5000,Warehouse,-343853.1,Cost of Goods Sold - Warehouse
+1008,2024-08-11,6100,Online,-16680.21,Rent - Online
+1009,2024-08-11,6400,Retail,-18132.01,Software & Cloud - Retail
+1010,2024-08-12,4000,Warehouse,751440.17,Product Revenue - Warehouse
+1011,2024-08-12,6200,HQ,-36019.27,Marketing - HQ
+1012,2024-08-12,6200,HQ,-38731.48,Marketing - HQ
+1013,2024-08-13,5000,Online,-525676.39,Cost of Goods Sold - Online
+1014,2024-08-13,6200,Online,-68480.51,Marketing - Online
+1015,2024-08-13,6200,Warehouse,-1364.55,Marketing - Warehouse
+1016,2024-08-13,6500,HQ,-5703.19,Travel - HQ
+1017,2024-08-13,6600,Retail,-5322.79,Utilities - Retail
+1018,2024-08-13,6600,Online,-466.81,Utilities - Online
+1019,2024-08-14,4100,HQ,20701.99,Membership Revenue - HQ
+1020,2024-08-14,6300,Retail,-147301.32,Logistics - Retail
+1021,2024-08-14,6400,HQ,-20675.19,Software & Cloud - HQ
+1022,2024-08-14,6400,Retail,-23618.25,Software & Cloud - Retail
+1023,2024-08-14,6400,Online,-57181.82,Software & Cloud - Online
+1024,2024-08-14,6400,Warehouse,-7760.34,Software & Cloud - Warehouse
+1025,2024-08-14,6500,Online,-16430.34,Travel - Online
+1026,2024-08-14,6600,Warehouse,-5442.13,Utilities - Warehouse
+1027,2024-08-14,6600,Warehouse,-2362.44,Utilities - Warehouse
+1028,2024-08-15,4000,Warehouse,246766.59,Product Revenue - Warehouse
+1029,2024-08-15,6100,Warehouse,-38047.27,Rent - Warehouse
+1030,2024-08-15,6200,Retail,-69756.8,Marketing - Retail
+1031,2024-08-15,6300,HQ,-43255.47,Logistics - HQ
+1032,2024-08-15,6600,Online,-9630.29,Utilities - Online
+1033,2024-08-16,4000,Retail,585437.2,Product Revenue - Retail
+1034,2024-08-16,4100,HQ,13070.72,Membership Revenue - HQ
+1035,2024-08-16,6000,HQ,-134690.1,Salaries - HQ
+1036,2024-08-16,6000,Retail,-383458.65,Salaries - Retail
+1037,2024-08-16,6100,Online,-101626.15,Rent - Online
+1038,2024-08-16,6200,Online,-186325.3,Marketing - Online
+1039,2024-08-16,6600,HQ,-4891.54,Utilities - HQ
+1040,2024-08-17,5000,Online,-759688.27,Cost of Goods Sold - Online
+1041,2024-08-17,6000,HQ,-58685.17,Salaries - HQ
+1042,2024-08-17,6000,Warehouse,-98276.83,Salaries - Warehouse
+1043,2024-08-18,4000,HQ,736517.91,Product Revenue - HQ
+1044,2024-08-18,6000,Retail,-335122.28,Salaries - Retail
+1045,2024-08-18,6600,Online,-11573.82,Utilities - Online
+1046,2024-08-19,5000,HQ,-125186.48,Cost of Goods Sold - HQ
+1047,2024-08-19,6300,Warehouse,-15108.92,Logistics - Warehouse
+1048,2024-08-19,6500,Warehouse,-1217.68,Travel - Warehouse
+1049,2024-08-20,4000,HQ,1069940.45,Product Revenue - HQ
+1050,2024-08-20,6000,HQ,-68393.17,Salaries - HQ
+1051,2024-08-20,6200,Warehouse,-6110.49,Marketing - Warehouse
+1052,2024-08-20,6300,Warehouse,-9265.9,Logistics - Warehouse
+1053,2024-08-20,6400,HQ,-11858.8,Software & Cloud - HQ
+1054,2024-08-20,6400,HQ,-4196.53,Software & Cloud - HQ
+1055,2024-08-20,6400,Retail,-64004.86,Software & Cloud - Retail
+1056,2024-08-20,6500,Retail,-21309.55,Travel - Retail
+1057,2024-08-20,6500,Online,-20504.65,Travel - Online
+1058,2024-08-20,6500,Warehouse,-1562.59,Travel - Warehouse
+1059,2024-08-21,4000,Retail,1429454.47,Product Revenue - Retail
+1060,2024-08-21,6000,Retail,-258259.51,Salaries - Retail
+1061,2024-08-21,6500,HQ,-5847.09,Travel - HQ
+1062,2024-08-21,6600,Online,-21835.18,Utilities - Online
+1063,2024-08-22,6100,HQ,-71701.69,Rent - HQ
+1064,2024-08-22,6100,Online,-42126.98,Rent - Online
+1065,2024-08-22,6200,Retail,-101610.36,Marketing - Retail
+1066,2024-08-22,6600,HQ,-11177.21,Utilities - HQ
+1067,2024-08-23,4000,Online,101826.25,Product Revenue - Online
+1068,2024-08-23,5000,Retail,-347545.51,Cost of Goods Sold - Retail
+1069,2024-08-23,5000,Retail,-522094.96,Cost of Goods Sold - Retail
+1070,2024-08-23,6100,Warehouse,-29605.49,Rent - Warehouse
+1071,2024-08-23,6300,HQ,-36947.07,Logistics - HQ
+1072,2024-08-24,4100,Retail,42544.34,Membership Revenue - Retail
+1073,2024-08-24,4100,Online,32375.0,Membership Revenue - Online
+1074,2024-08-24,4100,Warehouse,18023.24,Membership Revenue - Warehouse
+1075,2024-08-24,6000,Online,-528205.18,Salaries - Online
+1076,2024-08-24,6000,Warehouse,-28788.03,Salaries - Warehouse
+1077,2024-08-24,6400,Warehouse,-12336.68,Software & Cloud - Warehouse
+1078,2024-08-25,4100,HQ,16193.14,Membership Revenue - HQ
+1079,2024-08-25,5000,Retail,-713766.48,Cost of Goods Sold - Retail
+1080,2024-08-25,6100,Retail,-68835.79,Rent - Retail
+1081,2024-08-25,6300,Online,-107532.49,Logistics - Online
+1082,2024-08-25,6300,Warehouse,-17006.2,Logistics - Warehouse
+1083,2024-08-26,4000,Online,24086.26,Product Revenue - Online
+1084,2024-08-26,6000,Online,-285825.8,Salaries - Online
+1085,2024-08-26,6400,Warehouse,-2590.34,Software & Cloud - Warehouse
+1086,2024-08-27,5000,HQ,-457852.77,Cost of Goods Sold - HQ
+1087,2024-08-27,5000,Retail,-203339.53,Cost of Goods Sold - Retail
+1088,2024-08-27,6200,Warehouse,-22280.93,Marketing - Warehouse
+1089,2024-08-27,6600,HQ,-5896.73,Utilities - HQ
+1090,2024-08-28,5000,Online,-613247.42,Cost of Goods Sold - Online
+1091,2024-08-28,6000,Warehouse,-1245.94,Salaries - Warehouse
+1092,2024-08-28,6400,Online,-39425.33,Software & Cloud - Online
+1093,2024-08-28,6400,Warehouse,-1661.36,Software & Cloud - Warehouse
+1094,2024-09-01,6000,Online,-144614.13,Salaries - Online
+1095,2024-09-01,6100,HQ,-33101.04,Rent - HQ
+1096,2024-09-01,6200,Retail,-154707.2,Marketing - Retail
+1097,2024-09-01,6500,Warehouse,-3981.8,Travel - Warehouse
+1098,2024-09-02,4000,Online,708043.64,Product Revenue - Online
+1099,2024-09-02,6000,Online,-198951.19,Salaries - Online
+1100,2024-09-02,6000,Online,-364142.19,Salaries - Online
+1101,2024-09-02,6200,Online,-80559.14,Marketing - Online
+1102,2024-09-02,6300,Retail,-11035.43,Logistics - Retail
+1103,2024-09-02,6400,Retail,-11127.06,Software & Cloud - Retail
+1104,2024-09-02,6500,Online,-13127.89,Travel - Online
+1105,2024-09-02,6600,Retail,-5466.12,Utilities - Retail
+1106,2024-09-03,4000,HQ,63398.61,Product Revenue - HQ
+1107,2024-09-03,4100,Online,172641.99,Membership Revenue - Online
+1108,2024-09-03,4100,Warehouse,15966.25,Membership Revenue - Warehouse
+1109,2024-09-03,6300,Online,-47981.07,Logistics - Online
+1110,2024-09-03,6300,Warehouse,-9738.88,Logistics - Warehouse
+1111,2024-09-03,6400,HQ,-3851.88,Software & Cloud - HQ
+1112,2024-09-03,6500,HQ,-7547.1,Travel - HQ
+1113,2024-09-04,4000,Retail,1576803.22,Product Revenue - Retail
+1114,2024-09-04,5000,Retail,-713501.73,Cost of Goods Sold - Retail
+1115,2024-09-04,6200,Warehouse,-24680.55,Marketing - Warehouse
+1116,2024-09-04,6300,Retail,-33263.3,Logistics - Retail
+1117,2024-09-04,6500,HQ,-3777.64,Travel - HQ
+1118,2024-09-04,6500,Retail,-594.06,Travel - Retail
+1119,2024-09-05,6100,Retail,-125652.57,Rent - Retail
+1120,2024-09-05,6100,Online,-10837.05,Rent - Online
+1121,2024-09-05,6300,HQ,-39901.83,Logistics - HQ
+1122,2024-09-05,6300,Online,-36592.02,Logistics - Online
+1123,2024-09-05,6400,Retail,-10867.97,Software & Cloud - Retail
+1124,2024-09-05,6500,Retail,-11401.97,Travel - Retail
+1125,2024-09-06,4000,Online,856423.67,Product Revenue - Online
+1126,2024-09-06,4100,Retail,21677.38,Membership Revenue - Retail
+1127,2024-09-06,6200,HQ,-49093.65,Marketing - HQ
+1128,2024-09-06,6200,Retail,-187547.21,Marketing - Retail
+1129,2024-09-06,6300,Online,-26342.07,Logistics - Online
+1130,2024-09-06,6400,Online,-42257.64,Software & Cloud - Online
+1131,2024-09-06,6600,Retail,-5992.96,Utilities - Retail
+1132,2024-09-06,6600,Retail,-14939.34,Utilities - Retail
+1133,2024-09-06,6600,Warehouse,-6095.83,Utilities - Warehouse
+1134,2024-09-07,4100,HQ,17128.07,Membership Revenue - HQ
+1135,2024-09-07,4100,Retail,27401.52,Membership Revenue - Retail
+1136,2024-09-07,6000,Warehouse,-74708.47,Salaries - Warehouse
+1137,2024-09-07,6300,Warehouse,-18558.42,Logistics - Warehouse
+1138,2024-09-07,6400,Retail,-21015.13,Software & Cloud - Retail
+1139,2024-09-07,6600,HQ,-2365.31,Utilities - HQ
+1140,2024-09-08,4100,Retail,27032.26,Membership Revenue - Retail
+1141,2024-09-08,4100,Warehouse,3956.7,Membership Revenue - Warehouse
+1142,2024-09-08,5000,Warehouse,-252456.83,Cost of Goods Sold - Warehouse
+1143,2024-09-08,6200,Online,-55600.54,Marketing - Online
+1144,2024-09-09,4100,Online,15593.04,Membership Revenue - Online
+1145,2024-09-09,6200,Online,-28596.08,Marketing - Online
+1146,2024-09-09,6200,Warehouse,-43127.3,Marketing - Warehouse
+1147,2024-09-09,6300,Online,-58116.36,Logistics - Online
+1148,2024-09-09,6400,HQ,-4902.01,Software & Cloud - HQ
+1149,2024-09-09,6400,HQ,-16998.88,Software & Cloud - HQ
+1150,2024-09-09,6500,Warehouse,-1674.31,Travel - Warehouse
+1151,2024-09-10,5000,Online,-1210806.8,Cost of Goods Sold - Online
+1152,2024-09-10,6100,HQ,-65402.3,Rent - HQ
+1153,2024-09-10,6100,HQ,-1823.0,Rent - HQ
+1154,2024-09-11,4100,Retail,26863.61,Membership Revenue - Retail
+1155,2024-09-11,6000,Retail,-336215.91,Salaries - Retail
+1156,2024-09-11,6000,Warehouse,-102643.12,Salaries - Warehouse
+1157,2024-09-11,6300,HQ,-10423.52,Logistics - HQ
+1158,2024-09-11,6300,Retail,-26825.88,Logistics - Retail
+1159,2024-09-11,6400,Warehouse,-7118.86,Software & Cloud - Warehouse
+1160,2024-09-11,6500,Retail,-7690.95,Travel - Retail
+1161,2024-09-11,6500,Warehouse,-1826.65,Travel - Warehouse
+1162,2024-09-11,6600,Online,-10943.69,Utilities - Online
+1163,2024-09-12,4000,Online,1139824.97,Product Revenue - Online
+1164,2024-09-12,6000,Warehouse,-63685.95,Salaries - Warehouse
+1165,2024-09-12,6100,Online,-199444.86,Rent - Online
+1166,2024-09-12,6200,HQ,-31021.03,Marketing - HQ
+1167,2024-09-12,6300,Retail,-41638.66,Logistics - Retail
+1168,2024-09-12,6400,Online,-48963.88,Software & Cloud - Online
+1169,2024-09-12,6400,Warehouse,-5465.36,Software & Cloud - Warehouse
+1170,2024-09-12,6600,Retail,-14772.29,Utilities - Retail
+1171,2024-09-13,4000,HQ,238632.2,Product Revenue - HQ
+1172,2024-09-13,4100,Retail,28305.11,Membership Revenue - Retail
+1173,2024-09-13,6500,Retail,-14354.66,Travel - Retail
+1174,2024-09-14,4100,HQ,11389.16,Membership Revenue - HQ
+1175,2024-09-14,5000,Retail,-226866.72,Cost of Goods Sold - Retail
+1176,2024-09-14,6100,Warehouse,-2732.82,Rent - Warehouse
+1177,2024-09-14,6100,Warehouse,-30100.96,Rent - Warehouse
+1178,2024-09-14,6500,Warehouse,-3670.45,Travel - Warehouse
+1179,2024-09-15,4100,HQ,29093.19,Membership Revenue - HQ
+1180,2024-09-15,5000,HQ,-482353.74,Cost of Goods Sold - HQ
+1181,2024-09-15,5000,Retail,-514889.4,Cost of Goods Sold - Retail
+1182,2024-09-15,5000,Warehouse,-396896.31,Cost of Goods Sold - Warehouse
+1183,2024-09-15,6000,Retail,-271640.84,Salaries - Retail
+1184,2024-09-15,6100,Warehouse,-25068.24,Rent - Warehouse
+1185,2024-09-15,6300,HQ,-27014.76,Logistics - HQ
+1186,2024-09-15,6300,Retail,-65034.63,Logistics - Retail
+1187,2024-09-15,6500,HQ,-166.43,Travel - HQ
+1188,2024-09-16,6100,Warehouse,-6940.12,Rent - Warehouse
+1189,2024-09-16,6100,Warehouse,-19539.57,Rent - Warehouse
+1190,2024-09-17,6400,HQ,-11086.26,Software & Cloud - HQ
+1191,2024-09-17,6400,Warehouse,-2453.92,Software & Cloud - Warehouse
+1192,2024-09-17,6600,HQ,-2218.78,Utilities - HQ
+1193,2024-09-17,6600,Warehouse,-2835.71,Utilities - Warehouse
+1194,2024-09-18,5000,Online,-191490.96,Cost of Goods Sold - Online
+1195,2024-09-18,5000,Online,-1057049.31,Cost of Goods Sold - Online
+1196,2024-09-18,6000,Online,-209244.35,Salaries - Online
+1197,2024-09-18,6400,HQ,-8655.5,Software & Cloud - HQ
+1198,2024-09-18,6400,Warehouse,-5610.7,Software & Cloud - Warehouse
+1199,2024-09-19,4000,Warehouse,656393.66,Product Revenue - Warehouse
+1200,2024-09-19,4100,Warehouse,6786.62,Membership Revenue - Warehouse
+1201,2024-09-19,6300,Warehouse,-6882.52,Logistics - Warehouse
+1202,2024-09-19,6400,Retail,-36113.47,Software & Cloud - Retail
+1203,2024-09-20,4100,Warehouse,12110.8,Membership Revenue - Warehouse
+1204,2024-09-20,6000,Retail,-54763.26,Salaries - Retail
+1205,2024-09-20,6500,Retail,-5339.69,Travel - Retail
+1206,2024-09-20,6500,Online,-21189.75,Travel - Online
+1207,2024-09-20,6600,Warehouse,-4935.64,Utilities - Warehouse
+1208,2024-09-21,4000,HQ,1261574.56,Product Revenue - HQ
+1209,2024-09-21,5000,Retail,-572392.97,Cost of Goods Sold - Retail
+1210,2024-09-21,6000,Warehouse,-36591.55,Salaries - Warehouse
+1211,2024-09-21,6100,Online,-41515.83,Rent - Online
+1212,2024-09-21,6200,Warehouse,-16105.96,Marketing - Warehouse
+1213,2024-09-21,6300,Online,-42037.44,Logistics - Online
+1214,2024-09-21,6300,Warehouse,-15176.66,Logistics - Warehouse
+1215,2024-09-21,6400,Warehouse,-9206.46,Software & Cloud - Warehouse
+1216,2024-09-22,6000,Retail,-1105.66,Salaries - Retail
+1217,2024-09-22,6000,Online,-257215.77,Salaries - Online
+1218,2024-09-22,6200,Online,-39616.9,Marketing - Online
+1219,2024-09-22,6600,Warehouse,-2009.49,Utilities - Warehouse
+1220,2024-09-23,6000,HQ,-484911.74,Salaries - HQ
+1221,2024-09-23,6000,Retail,-268862.66,Salaries - Retail
+1222,2024-09-23,6100,Retail,-114532.58,Rent - Retail
+1223,2024-09-23,6500,HQ,-6414.21,Travel - HQ
+1224,2024-09-24,4000,Retail,1348583.36,Product Revenue - Retail
+1225,2024-09-24,4000,Online,106095.44,Product Revenue - Online
+1226,2024-09-24,4000,Online,319431.79,Product Revenue - Online
+1227,2024-09-24,6000,Warehouse,-937.47,Salaries - Warehouse
+1228,2024-09-24,6100,Online,-45807.85,Rent - Online
+1229,2024-09-24,6200,Online,-104134.49,Marketing - Online
+1230,2024-09-24,6500,Online,-7838.88,Travel - Online
+1231,2024-09-24,6600,Online,-17016.07,Utilities - Online
+1232,2024-09-25,5000,Retail,-428388.85,Cost of Goods Sold - Retail
+1233,2024-09-25,6100,Online,-35151.96,Rent - Online
+1234,2024-09-25,6300,Warehouse,-9968.77,Logistics - Warehouse
+1235,2024-09-25,6400,Retail,-13528.85,Software & Cloud - Retail
+1236,2024-09-25,6600,Retail,-7026.05,Utilities - Retail
+1237,2024-09-26,5000,HQ,-458970.99,Cost of Goods Sold - HQ
+1238,2024-09-26,6600,HQ,-15295.93,Utilities - HQ
+1239,2024-09-27,6000,HQ,-5558.98,Salaries - HQ
+1240,2024-09-27,6200,HQ,-46278.31,Marketing - HQ
+1241,2024-09-27,6500,Online,-2963.92,Travel - Online
+1242,2024-09-28,4000,Warehouse,323243.0,Product Revenue - Warehouse
+1243,2024-09-28,4100,HQ,14094.47,Membership Revenue - HQ
+1244,2024-09-28,6400,Online,-34718.49,Software & Cloud - Online
+1245,2024-09-28,6600,Online,-23787.89,Utilities - Online
+1246,2024-09-28,6600,Online,-7776.18,Utilities - Online
+1247,2024-10-01,4100,Online,177414.18,Membership Revenue - Online
+1248,2024-10-01,4100,Warehouse,7430.24,Membership Revenue - Warehouse
+1249,2024-10-01,5000,Online,-888671.56,Cost of Goods Sold - Online
+1250,2024-10-01,6400,Retail,-31678.12,Software & Cloud - Retail
+1251,2024-10-01,6400,Warehouse,-13670.51,Software & Cloud - Warehouse
+1252,2024-10-02,4000,Online,902141.55,Product Revenue - Online
+1253,2024-10-02,4100,HQ,45395.9,Membership Revenue - HQ
+1254,2024-10-02,5000,Warehouse,-233759.19,Cost of Goods Sold - Warehouse
+1255,2024-10-03,5000,Warehouse,-286003.73,Cost of Goods Sold - Warehouse
+1256,2024-10-03,6200,Retail,-111272.06,Marketing - Retail
+1257,2024-10-03,6200,Warehouse,-82175.66,Marketing - Warehouse
+1258,2024-10-04,6100,Online,-78217.82,Rent - Online
+1259,2024-10-04,6200,Warehouse,-28080.05,Marketing - Warehouse
+1260,2024-10-05,6100,Online,-36557.99,Rent - Online
+1261,2024-10-05,6400,Retail,-15109.51,Software & Cloud - Retail
+1262,2024-10-06,6000,HQ,-70780.96,Salaries - HQ
+1263,2024-10-06,6100,HQ,-22049.18,Rent - HQ
+1264,2024-10-06,6300,Retail,-227041.57,Logistics - Retail
+1265,2024-10-06,6300,Warehouse,-19188.43,Logistics - Warehouse
+1266,2024-10-06,6400,Warehouse,-10524.15,Software & Cloud - Warehouse
+1267,2024-10-06,6500,Online,-1555.91,Travel - Online
+1268,2024-10-07,4000,HQ,1302922.18,Product Revenue - HQ
+1269,2024-10-07,5000,HQ,-350025.64,Cost of Goods Sold - HQ
+1270,2024-10-07,6300,Warehouse,-22561.82,Logistics - Warehouse
+1271,2024-10-07,6500,Online,-15702.35,Travel - Online
+1272,2024-10-07,6500,Warehouse,-2586.63,Travel - Warehouse
+1273,2024-10-07,6600,HQ,-20588.47,Utilities - HQ
+1274,2024-10-08,4100,Online,19636.81,Membership Revenue - Online
+1275,2024-10-08,6000,Online,-274498.84,Salaries - Online
+1276,2024-10-08,6200,HQ,-64897.74,Marketing - HQ
+1277,2024-10-08,6300,Online,-157472.75,Logistics - Online
+1278,2024-10-09,5000,HQ,-325288.37,Cost of Goods Sold - HQ
+1279,2024-10-09,6300,HQ,-33567.77,Logistics - HQ
+1280,2024-10-09,6400,Online,-27244.62,Software & Cloud - Online
+1281,2024-10-09,6600,HQ,-1628.69,Utilities - HQ
+1282,2024-10-10,5000,HQ,-493524.57,Cost of Goods Sold - HQ
+1283,2024-10-10,6600,Retail,-32054.45,Utilities - Retail
+1284,2024-10-12,4000,Retail,1511367.01,Product Revenue - Retail
+1285,2024-10-12,4000,Warehouse,270198.89,Product Revenue - Warehouse
+1286,2024-10-12,4100,Retail,67201.86,Membership Revenue - Retail
+1287,2024-10-12,6400,HQ,-35201.46,Software & Cloud - HQ
+1288,2024-10-12,6600,Retail,-13038.67,Utilities - Retail
+1289,2024-10-13,4000,HQ,992784.06,Product Revenue - HQ
+1290,2024-10-13,4000,Warehouse,1080498.2,Product Revenue - Warehouse
+1291,2024-10-13,5000,Retail,-466387.23,Cost of Goods Sold - Retail
+1292,2024-10-13,5000,Online,-750756.0,Cost of Goods Sold - Online
+1293,2024-10-13,6000,HQ,-79608.92,Salaries - HQ
+1294,2024-10-13,6000,Warehouse,-84636.45,Salaries - Warehouse
+1295,2024-10-13,6100,Retail,-183882.51,Rent - Retail
+1296,2024-10-13,6200,Retail,-411354.34,Marketing - Retail
+1297,2024-10-13,6200,Online,-448321.0,Marketing - Online
+1298,2024-10-13,6300,Warehouse,-23147.92,Logistics - Warehouse
+1299,2024-10-13,6400,Retail,-18950.65,Software & Cloud - Retail
+1300,2024-10-13,6400,Online,-40593.65,Software & Cloud - Online
+1301,2024-10-13,6500,HQ,-7933.27,Travel - HQ
+1302,2024-10-13,6600,Online,-14150.79,Utilities - Online
+1303,2024-10-13,6600,Warehouse,-6210.08,Utilities - Warehouse
+1304,2024-10-14,4000,Online,1315109.29,Product Revenue - Online
+1305,2024-10-14,4100,Retail,80475.1,Membership Revenue - Retail
+1306,2024-10-14,5000,Online,-1090960.26,Cost of Goods Sold - Online
+1307,2024-10-14,6100,HQ,-21345.56,Rent - HQ
+1308,2024-10-14,6100,Warehouse,-7979.66,Rent - Warehouse
+1309,2024-10-15,4100,Retail,72465.73,Membership Revenue - Retail
+1310,2024-10-15,5000,Online,-825111.17,Cost of Goods Sold - Online
+1311,2024-10-15,6500,Online,-5844.25,Travel - Online
+1312,2024-10-16,5000,Warehouse,-44577.92,Cost of Goods Sold - Warehouse
+1313,2024-10-16,6000,Retail,-456882.44,Salaries - Retail
+1314,2024-10-16,6100,HQ,-471.19,Rent - HQ
+1315,2024-10-16,6600,Online,-18685.35,Utilities - Online
+1316,2024-10-16,6600,Online,-21285.45,Utilities - Online
+1317,2024-10-17,4000,Online,4280415.83,Product Revenue - Online
+1318,2024-10-17,5000,Retail,-114887.87,Cost of Goods Sold - Retail
+1319,2024-10-17,6000,HQ,-229780.35,Salaries - HQ
+1320,2024-10-17,6000,HQ,-44537.0,Salaries - HQ
+1321,2024-10-17,6100,Online,-89261.4,Rent - Online
+1322,2024-10-17,6300,HQ,-24021.27,Logistics - HQ
+1323,2024-10-18,6300,Warehouse,-3967.71,Logistics - Warehouse
+1324,2024-10-18,6400,Retail,-32286.55,Software & Cloud - Retail
+1325,2024-10-18,6500,Retail,-26486.24,Travel - Retail
+1326,2024-10-18,6600,Retail,-4948.27,Utilities - Retail
+1327,2024-10-18,6600,Warehouse,-6280.4,Utilities - Warehouse
+1328,2024-10-19,5000,Warehouse,-79894.47,Cost of Goods Sold - Warehouse
+1329,2024-10-19,6000,Online,-448021.66,Salaries - Online
+1330,2024-10-19,6000,Warehouse,-142374.59,Salaries - Warehouse
+1331,2024-10-19,6300,Retail,-29591.0,Logistics - Retail
+1332,2024-10-19,6300,Online,-74156.23,Logistics - Online
+1333,2024-10-19,6400,Online,-37580.89,Software & Cloud - Online
+1334,2024-10-19,6500,HQ,-9114.27,Travel - HQ
+1335,2024-10-20,4100,HQ,18321.01,Membership Revenue - HQ
+1336,2024-10-20,6300,HQ,-37531.3,Logistics - HQ
+1337,2024-10-20,6300,HQ,-23427.64,Logistics - HQ
+1338,2024-10-21,4100,Online,62745.73,Membership Revenue - Online
+1339,2024-10-21,6100,Online,-94179.18,Rent - Online
+1340,2024-10-21,6200,HQ,-120251.11,Marketing - HQ
+1341,2024-10-21,6200,Warehouse,-50550.81,Marketing - Warehouse
+1342,2024-10-21,6300,Warehouse,-26583.24,Logistics - Warehouse
+1343,2024-10-21,6600,Retail,-4783.49,Utilities - Retail
+1344,2024-10-22,4000,Retail,3514575.13,Product Revenue - Retail
+1345,2024-10-22,4000,Online,133362.36,Product Revenue - Online
+1346,2024-10-22,4100,Online,65950.95,Membership Revenue - Online
+1347,2024-10-22,5000,Warehouse,-244408.28,Cost of Goods Sold - Warehouse
+1348,2024-10-22,6000,Online,-378284.07,Salaries - Online
+1349,2024-10-22,6100,Retail,-104495.6,Rent - Retail
+1350,2024-10-22,6200,Online,-150900.31,Marketing - Online
+1351,2024-10-22,6400,HQ,-6652.23,Software & Cloud - HQ
+1352,2024-10-23,4100,HQ,51666.64,Membership Revenue - HQ
+1353,2024-10-23,5000,Retail,-51869.88,Cost of Goods Sold - Retail
+1354,2024-10-23,6000,Warehouse,-24146.58,Salaries - Warehouse
+1355,2024-10-23,6100,Warehouse,-30035.19,Rent - Warehouse
+1356,2024-10-23,6400,Retail,-19844.33,Software & Cloud - Retail
+1357,2024-10-24,5000,HQ,-248331.43,Cost of Goods Sold - HQ
+1358,2024-10-24,6100,Warehouse,-39765.81,Rent - Warehouse
+1359,2024-10-24,6300,HQ,-628.8,Logistics - HQ
+1360,2024-10-25,4100,Retail,36419.09,Membership Revenue - Retail
+1361,2024-10-25,5000,Retail,-2493460.9,Cost of Goods Sold - Retail
+1362,2024-10-25,6000,Retail,-31729.62,Salaries - Retail
+1363,2024-10-25,6300,Online,-83422.51,Logistics - Online
+1364,2024-10-26,5000,Online,-149377.15,Cost of Goods Sold - Online
+1365,2024-10-26,6200,HQ,-16303.86,Marketing - HQ
+1366,2024-10-26,6400,Online,-3185.52,Software & Cloud - Online
+1367,2024-10-26,6400,Online,-22231.16,Software & Cloud - Online
+1368,2024-10-26,6500,Online,-17931.73,Travel - Online
+1369,2024-10-27,4000,Retail,488105.59,Product Revenue - Retail
+1370,2024-10-27,6000,Retail,-466489.6,Salaries - Retail
+1371,2024-10-28,4100,Warehouse,67274.21,Membership Revenue - Warehouse
+1372,2024-10-28,6000,Retail,-50218.52,Salaries - Retail
+1373,2024-10-28,6100,HQ,-43412.4,Rent - HQ
+1374,2024-10-28,6100,HQ,-20798.98,Rent - HQ
+1375,2024-10-28,6400,Warehouse,-5735.9,Software & Cloud - Warehouse
+1376,2024-10-28,6500,Retail,-7966.34,Travel - Retail
+1377,2024-10-28,6500,Warehouse,-6870.4,Travel - Warehouse
+1378,2024-10-28,6600,Online,-7683.48,Utilities - Online
+1379,2024-11-01,4100,HQ,28607.34,Membership Revenue - HQ
+1380,2024-11-01,5000,Retail,-2480265.68,Cost of Goods Sold - Retail
+1381,2024-11-01,5000,Warehouse,-103639.56,Cost of Goods Sold - Warehouse
+1382,2024-11-01,6000,Warehouse,-112247.34,Salaries - Warehouse
+1383,2024-11-01,6100,Retail,-84867.42,Rent - Retail
+1384,2024-11-01,6400,Warehouse,-24770.68,Software & Cloud - Warehouse
+1385,2024-11-01,6600,Online,-26107.3,Utilities - Online
+1386,2024-11-02,6100,HQ,-38414.74,Rent - HQ
+1387,2024-11-02,6300,Retail,-5400.43,Logistics - Retail
+1388,2024-11-02,6300,Warehouse,-17823.17,Logistics - Warehouse
+1389,2024-11-02,6500,Warehouse,-1026.79,Travel - Warehouse
+1390,2024-11-03,4100,Online,105244.22,Membership Revenue - Online
+1391,2024-11-03,4100,Online,32973.24,Membership Revenue - Online
+1392,2024-11-03,6300,Online,-26564.5,Logistics - Online
+1393,2024-11-03,6300,Online,-6283.71,Logistics - Online
+1394,2024-11-03,6300,Warehouse,-13145.11,Logistics - Warehouse
+1395,2024-11-03,6500,Warehouse,-1042.05,Travel - Warehouse
+1396,2024-11-03,6500,Warehouse,-1242.25,Travel - Warehouse
+1397,2024-11-04,4100,HQ,11345.33,Membership Revenue - HQ
+1398,2024-11-04,5000,HQ,-300973.21,Cost of Goods Sold - HQ
+1399,2024-11-04,5000,Online,-332768.74,Cost of Goods Sold - Online
+1400,2024-11-04,6000,Online,-227996.51,Salaries - Online
+1401,2024-11-04,6000,Online,-228273.98,Salaries - Online
+1402,2024-11-04,6400,Retail,-59534.67,Software & Cloud - Retail
+1403,2024-11-04,6500,Retail,-4714.25,Travel - Retail
+1404,2024-11-04,6500,Online,-16525.59,Travel - Online
+1405,2024-11-04,6600,Online,-19635.28,Utilities - Online
+1406,2024-11-04,6600,Warehouse,-1405.19,Utilities - Warehouse
+1407,2024-11-05,4100,Warehouse,84106.43,Membership Revenue - Warehouse
+1408,2024-11-05,5000,Online,-935135.78,Cost of Goods Sold - Online
+1409,2024-11-05,5000,Warehouse,-696656.26,Cost of Goods Sold - Warehouse
+1410,2024-11-05,6100,Online,-30731.16,Rent - Online
+1411,2024-11-05,6200,Retail,-235969.51,Marketing - Retail
+1412,2024-11-05,6300,Retail,-117975.96,Logistics - Retail
+1413,2024-11-06,4100,Retail,167919.51,Membership Revenue - Retail
+1414,2024-11-06,4100,Online,50883.99,Membership Revenue - Online
+1415,2024-11-06,4100,Warehouse,2351.67,Membership Revenue - Warehouse
+1416,2024-11-06,6200,HQ,-161842.1,Marketing - HQ
+1417,2024-11-06,6400,Online,-66989.13,Software & Cloud - Online
+1418,2024-11-06,6600,Online,-4463.91,Utilities - Online
+1419,2024-11-07,5000,HQ,-731030.22,Cost of Goods Sold - HQ
+1420,2024-11-07,6200,Online,-171975.98,Marketing - Online
+1421,2024-11-07,6200,Warehouse,-5425.75,Marketing - Warehouse
+1422,2024-11-07,6300,HQ,-43127.79,Logistics - HQ
+1423,2024-11-07,6300,Retail,-102235.99,Logistics - Retail
+1424,2024-11-07,6600,Retail,-11686.94,Utilities - Retail
+1425,2024-11-07,6600,Warehouse,-2120.97,Utilities - Warehouse
+1426,2024-11-08,4100,HQ,13526.15,Membership Revenue - HQ
+1427,2024-11-08,6000,Retail,-154036.23,Salaries - Retail
+1428,2024-11-08,6000,Retail,-250083.52,Salaries - Retail
+1429,2024-11-08,6400,Warehouse,-324.97,Software & Cloud - Warehouse
+1430,2024-11-08,6500,Online,-1105.59,Travel - Online
+1431,2024-11-08,6600,Online,-3486.25,Utilities - Online
+1432,2024-11-09,4100,Retail,139306.45,Membership Revenue - Retail
+1433,2024-11-09,6000,Retail,-236588.18,Salaries - Retail
+1434,2024-11-09,6000,Retail,-524323.2,Salaries - Retail
+1435,2024-11-09,6300,Retail,-54125.55,Logistics - Retail
+1436,2024-11-09,6500,HQ,-6012.21,Travel - HQ
+1437,2024-11-09,6600,Warehouse,-3740.05,Utilities - Warehouse
+1438,2024-11-10,4000,Online,1322850.32,Product Revenue - Online
+1439,2024-11-10,6100,Retail,-1588.0,Rent - Retail
+1440,2024-11-10,6400,HQ,-10627.76,Software & Cloud - HQ
+1441,2024-11-10,6500,Online,-1983.93,Travel - Online
+1442,2024-11-10,6500,Warehouse,-3277.54,Travel - Warehouse
+1443,2024-11-10,6600,Online,-10089.29,Utilities - Online
+1444,2024-11-10,6600,Warehouse,-8209.87,Utilities - Warehouse
+1445,2024-11-11,4000,Online,260398.58,Product Revenue - Online
+1446,2024-11-11,6500,HQ,-4746.34,Travel - HQ
+1447,2024-11-12,6500,Retail,-9052.56,Travel - Retail
+1448,2024-11-13,4000,Online,1834408.26,Product Revenue - Online
+1449,2024-11-13,4000,Warehouse,575362.92,Product Revenue - Warehouse
+1450,2024-11-13,5000,Retail,-663260.78,Cost of Goods Sold - Retail
+1451,2024-11-13,6000,HQ,-180063.38,Salaries - HQ
+1452,2024-11-13,6500,HQ,-152.0,Travel - HQ
+1453,2024-11-13,6600,HQ,-3966.49,Utilities - HQ
+1454,2024-11-14,4000,HQ,569653.52,Product Revenue - HQ
+1455,2024-11-14,6100,Retail,-145655.94,Rent - Retail
+1456,2024-11-14,6100,Warehouse,-25582.36,Rent - Warehouse
+1457,2024-11-14,6400,HQ,-11697.9,Software & Cloud - HQ
+1458,2024-11-14,6400,HQ,-3868.41,Software & Cloud - HQ
+1459,2024-11-15,4000,Warehouse,364051.54,Product Revenue - Warehouse
+1460,2024-11-15,6100,Online,-225053.6,Rent - Online
+1461,2024-11-15,6400,Warehouse,-7479.1,Software & Cloud - Warehouse
+1462,2024-11-15,6500,HQ,-2842.67,Travel - HQ
+1463,2024-11-15,6600,Retail,-1395.85,Utilities - Retail
+1464,2024-11-16,6300,Retail,-37807.89,Logistics - Retail
+1465,2024-11-16,6300,Warehouse,-6044.39,Logistics - Warehouse
+1466,2024-11-16,6600,HQ,-5452.04,Utilities - HQ
+1467,2024-11-17,4100,Online,93191.65,Membership Revenue - Online
+1468,2024-11-17,6200,Online,-60752.32,Marketing - Online
+1469,2024-11-17,6300,HQ,-90064.6,Logistics - HQ
+1470,2024-11-17,6400,Online,-40128.99,Software & Cloud - Online
+1471,2024-11-18,6200,Retail,-271892.94,Marketing - Retail
+1472,2024-11-18,6200,Retail,-60006.5,Marketing - Retail
+1473,2024-11-18,6300,Warehouse,-35555.54,Logistics - Warehouse
+1474,2024-11-18,6600,Retail,-33190.79,Utilities - Retail
+1475,2024-11-19,4000,Retail,2928530.28,Product Revenue - Retail
+1476,2024-11-19,4000,Warehouse,525495.45,Product Revenue - Warehouse
+1477,2024-11-19,5000,Retail,-469572.44,Cost of Goods Sold - Retail
+1478,2024-11-19,6000,HQ,-295599.37,Salaries - HQ
+1479,2024-11-19,6400,Online,-11082.76,Software & Cloud - Online
+1480,2024-11-19,6500,HQ,-4731.42,Travel - HQ
+1481,2024-11-19,6500,Retail,-22501.37,Travel - Retail
+1482,2024-11-20,4000,HQ,427966.18,Product Revenue - HQ
+1483,2024-11-20,4000,HQ,857441.86,Product Revenue - HQ
+1484,2024-11-20,4100,Retail,19850.67,Membership Revenue - Retail
+1485,2024-11-20,6000,Online,-84120.52,Salaries - Online
+1486,2024-11-20,6100,HQ,-10394.49,Rent - HQ
+1487,2024-11-20,6200,Online,-125443.47,Marketing - Online
+1488,2024-11-20,6200,Warehouse,-112084.4,Marketing - Warehouse
+1489,2024-11-20,6400,HQ,-22763.02,Software & Cloud - HQ
+1490,2024-11-20,6400,Warehouse,-1005.11,Software & Cloud - Warehouse
+1491,2024-11-21,4100,HQ,17036.34,Membership Revenue - HQ
+1492,2024-11-21,4100,HQ,31525.47,Membership Revenue - HQ
+1493,2024-11-21,6300,Online,-138567.3,Logistics - Online
+1494,2024-11-23,4000,HQ,150177.78,Product Revenue - HQ
+1495,2024-11-23,4000,Retail,2474287.8,Product Revenue - Retail
+1496,2024-11-23,6000,Online,-296724.08,Salaries - Online
+1497,2024-11-23,6000,Warehouse,-105698.09,Salaries - Warehouse
+1498,2024-11-23,6100,HQ,-81156.18,Rent - HQ
+1499,2024-11-23,6100,Online,-27598.92,Rent - Online
+1500,2024-11-23,6300,Online,-142800.14,Logistics - Online
+1501,2024-11-23,6500,Online,-11087.86,Travel - Online
+1502,2024-11-23,6600,HQ,-9594.0,Utilities - HQ
+1503,2024-11-24,4000,HQ,295608.81,Product Revenue - HQ
+1504,2024-11-24,4000,Retail,450430.7,Product Revenue - Retail
+1505,2024-11-24,4000,Online,2232988.18,Product Revenue - Online
+1506,2024-11-24,4000,Online,1111399.95,Product Revenue - Online
+1507,2024-11-24,4100,Online,11403.36,Membership Revenue - Online
+1508,2024-11-24,5000,Online,-2837438.23,Cost of Goods Sold - Online
+1509,2024-11-24,6100,Retail,-8704.94,Rent - Retail
+1510,2024-11-25,6000,Online,-341847.93,Salaries - Online
+1511,2024-11-25,6100,Warehouse,-39274.42,Rent - Warehouse
+1512,2024-11-25,6200,Warehouse,-52328.29,Marketing - Warehouse
+1513,2024-11-25,6500,Retail,-3928.15,Travel - Retail
+1514,2024-11-26,6100,Warehouse,-2212.35,Rent - Warehouse
+1515,2024-11-26,6200,HQ,-52230.2,Marketing - HQ
+1516,2024-11-26,6500,Warehouse,-3479.93,Travel - Warehouse
+1517,2024-11-27,4000,Warehouse,455826.19,Product Revenue - Warehouse
+1518,2024-11-27,5000,HQ,-681363.87,Cost of Goods Sold - HQ
+1519,2024-11-27,5000,Warehouse,-424994.06,Cost of Goods Sold - Warehouse
+1520,2024-11-27,6000,Warehouse,-118636.71,Salaries - Warehouse
+1521,2024-11-27,6200,Online,-235778.32,Marketing - Online
+1522,2024-11-27,6400,Retail,-56926.95,Software & Cloud - Retail
+1523,2024-11-27,6400,Warehouse,-3094.28,Software & Cloud - Warehouse
+1524,2024-11-27,6500,Online,-6435.13,Travel - Online
+1525,2024-11-28,6300,Online,-108794.71,Logistics - Online
+1526,2024-11-28,6300,Warehouse,-25656.68,Logistics - Warehouse
+1527,2024-12-01,4100,Online,118337.57,Membership Revenue - Online
+1528,2024-12-01,4100,Online,1270.82,Membership Revenue - Online
+1529,2024-12-01,6000,Warehouse,-18888.89,Salaries - Warehouse
+1530,2024-12-01,6100,Online,-3004.04,Rent - Online
+1531,2024-12-01,6100,Warehouse,-72650.34,Rent - Warehouse
+1532,2024-12-01,6400,Retail,-32324.17,Software & Cloud - Retail
+1533,2024-12-01,6500,Online,-13002.59,Travel - Online
+1534,2024-12-01,6500,Warehouse,-1756.1,Travel - Warehouse
+1535,2024-12-02,4100,Retail,46960.64,Membership Revenue - Retail
+1536,2024-12-02,6000,Retail,-262225.05,Salaries - Retail
+1537,2024-12-02,6000,Online,-142644.85,Salaries - Online
+1538,2024-12-02,6200,HQ,-5875.51,Marketing - HQ
+1539,2024-12-03,4000,Warehouse,1118941.69,Product Revenue - Warehouse
+1540,2024-12-03,4100,HQ,6075.09,Membership Revenue - HQ
+1541,2024-12-03,4100,HQ,40964.06,Membership Revenue - HQ
+1542,2024-12-03,5000,HQ,-316899.8,Cost of Goods Sold - HQ
+1543,2024-12-03,6000,Retail,-36809.06,Salaries - Retail
+1544,2024-12-03,6300,Retail,-72328.39,Logistics - Retail
+1545,2024-12-04,4000,Online,809696.01,Product Revenue - Online
+1546,2024-12-04,6200,Online,-16282.97,Marketing - Online
+1547,2024-12-04,6200,Online,-47225.04,Marketing - Online
+1548,2024-12-04,6400,Retail,-7660.31,Software & Cloud - Retail
+1549,2024-12-04,6500,HQ,-11427.95,Travel - HQ
+1550,2024-12-04,6600,HQ,-4644.23,Utilities - HQ
+1551,2024-12-05,4000,HQ,594701.21,Product Revenue - HQ
+1552,2024-12-05,6000,Retail,-89987.93,Salaries - Retail
+1553,2024-12-05,6100,HQ,-44662.47,Rent - HQ
+1554,2024-12-05,6300,HQ,-22195.78,Logistics - HQ
+1555,2024-12-05,6400,Warehouse,-12119.76,Software & Cloud - Warehouse
+1556,2024-12-05,6500,Warehouse,-2731.08,Travel - Warehouse
+1557,2024-12-05,6600,HQ,-1770.53,Utilities - HQ
+1558,2024-12-05,6600,Retail,-42048.35,Utilities - Retail
+1559,2024-12-06,4100,Retail,93914.39,Membership Revenue - Retail
+1560,2024-12-06,6000,Warehouse,-168688.14,Salaries - Warehouse
+1561,2024-12-06,6100,Retail,-41137.62,Rent - Retail
+1562,2024-12-06,6100,Retail,-51656.75,Rent - Retail
+1563,2024-12-06,6600,Warehouse,-2726.26,Utilities - Warehouse
+1564,2024-12-06,6600,Warehouse,-267.03,Utilities - Warehouse
+1565,2024-12-07,4100,Warehouse,10796.62,Membership Revenue - Warehouse
+1566,2024-12-07,5000,Retail,-893635.75,Cost of Goods Sold - Retail
+1567,2024-12-07,5000,Warehouse,-30592.04,Cost of Goods Sold - Warehouse
+1568,2024-12-07,6400,HQ,-9793.14,Software & Cloud - HQ
+1569,2024-12-08,4000,Retail,1824402.64,Product Revenue - Retail
+1570,2024-12-08,4100,Online,137620.47,Membership Revenue - Online
+1571,2024-12-08,6200,Retail,-100843.28,Marketing - Retail
+1572,2024-12-09,4100,Retail,35142.4,Membership Revenue - Retail
+1573,2024-12-09,5000,Warehouse,-359705.12,Cost of Goods Sold - Warehouse
+1574,2024-12-09,6200,Online,-142915.96,Marketing - Online
+1575,2024-12-09,6500,HQ,-4921.19,Travel - HQ
+1576,2024-12-10,4100,Warehouse,14900.42,Membership Revenue - Warehouse
+1577,2024-12-10,5000,HQ,-180206.76,Cost of Goods Sold - HQ
+1578,2024-12-10,6100,HQ,-20395.2,Rent - HQ
+1579,2024-12-10,6100,HQ,-55493.03,Rent - HQ
+1580,2024-12-10,6200,HQ,-56546.07,Marketing - HQ
+1581,2024-12-10,6200,HQ,-43005.26,Marketing - HQ
+1582,2024-12-10,6300,HQ,-26112.0,Logistics - HQ
+1583,2024-12-10,6300,Online,-78965.88,Logistics - Online
+1584,2024-12-10,6400,Online,-17806.12,Software & Cloud - Online
+1585,2024-12-11,6100,Online,-82006.06,Rent - Online
+1586,2024-12-11,6200,Retail,-126120.12,Marketing - Retail
+1587,2024-12-12,4000,HQ,518053.06,Product Revenue - HQ
+1588,2024-12-12,4000,Online,1182649.16,Product Revenue - Online
+1589,2024-12-12,6000,Retail,-480769.05,Salaries - Retail
+1590,2024-12-12,6300,HQ,-37071.96,Logistics - HQ
+1591,2024-12-12,6600,HQ,-2583.88,Utilities - HQ
+1592,2024-12-13,4000,Retail,3007351.5,Product Revenue - Retail
+1593,2024-12-13,6000,Online,-232528.54,Salaries - Online
+1594,2024-12-13,6000,Warehouse,-44296.19,Salaries - Warehouse
+1595,2024-12-13,6300,Warehouse,-17785.55,Logistics - Warehouse
+1596,2024-12-13,6600,HQ,-4913.25,Utilities - HQ
+1597,2024-12-13,6600,Retail,-11651.61,Utilities - Retail
+1598,2024-12-13,6600,Online,-14711.31,Utilities - Online
+1599,2024-12-14,5000,HQ,-524800.8,Cost of Goods Sold - HQ
+1600,2024-12-14,6000,HQ,-190829.59,Salaries - HQ
+1601,2024-12-14,6000,Warehouse,-9735.56,Salaries - Warehouse
+1602,2024-12-14,6100,Online,-78553.72,Rent - Online
+1603,2024-12-14,6400,Retail,-32660.36,Software & Cloud - Retail
+1604,2024-12-15,6200,Online,-192097.16,Marketing - Online
+1605,2024-12-15,6300,Online,-60867.14,Logistics - Online
+1606,2024-12-15,6500,Retail,-11416.47,Travel - Retail
+1607,2024-12-15,6500,Retail,-1720.4,Travel - Retail
+1608,2024-12-15,6600,Warehouse,-3649.54,Utilities - Warehouse
+1609,2024-12-16,4000,HQ,497169.63,Product Revenue - HQ
+1610,2024-12-16,4100,Warehouse,17686.01,Membership Revenue - Warehouse
+1611,2024-12-16,6100,Retail,-49446.47,Rent - Retail
+1612,2024-12-16,6100,Warehouse,-12081.3,Rent - Warehouse
+1613,2024-12-16,6300,Warehouse,-26114.88,Logistics - Warehouse
+1614,2024-12-16,6400,Retail,-15714.2,Software & Cloud - Retail
+1615,2024-12-16,6400,Online,-10440.45,Software & Cloud - Online
+1616,2024-12-16,6600,Warehouse,-51.03,Utilities - Warehouse
+1617,2024-12-17,4000,Online,2532546.87,Product Revenue - Online
+1618,2024-12-17,4100,HQ,1068.8,Membership Revenue - HQ
+1619,2024-12-17,6000,HQ,-113119.83,Salaries - HQ
+1620,2024-12-17,6000,Retail,-58073.11,Salaries - Retail
+1621,2024-12-17,6000,Online,-175544.48,Salaries - Online
+1622,2024-12-17,6200,Retail,-148193.04,Marketing - Retail
+1623,2024-12-17,6300,Online,-71511.49,Logistics - Online
+1624,2024-12-17,6400,Warehouse,-5427.41,Software & Cloud - Warehouse
+1625,2024-12-17,6500,Retail,-13878.11,Travel - Retail
+1626,2024-12-17,6500,Warehouse,-2159.04,Travel - Warehouse
+1627,2024-12-17,6600,HQ,-6519.73,Utilities - HQ
+1628,2024-12-17,6600,Online,-16889.45,Utilities - Online
+1629,2024-12-18,5000,Online,-148856.23,Cost of Goods Sold - Online
+1630,2024-12-18,6000,Warehouse,-77746.63,Salaries - Warehouse
+1631,2024-12-18,6200,Retail,-46387.07,Marketing - Retail
+1632,2024-12-18,6300,Retail,-57555.1,Logistics - Retail
+1633,2024-12-18,6400,Online,-28380.16,Software & Cloud - Online
+1634,2024-12-19,4000,Warehouse,79951.88,Product Revenue - Warehouse
+1635,2024-12-19,4100,HQ,39794.46,Membership Revenue - HQ
+1636,2024-12-19,5000,Retail,-689268.29,Cost of Goods Sold - Retail
+1637,2024-12-19,6100,Retail,-39229.6,Rent - Retail
+1638,2024-12-20,6000,Online,-47858.67,Salaries - Online
+1639,2024-12-20,6100,Retail,-53996.54,Rent - Retail
+1640,2024-12-20,6300,Online,-50321.52,Logistics - Online
+1641,2024-12-20,6300,Warehouse,-3877.54,Logistics - Warehouse
+1642,2024-12-20,6400,Online,-28322.2,Software & Cloud - Online
+1643,2024-12-21,4100,Warehouse,11165.76,Membership Revenue - Warehouse
+1644,2024-12-21,6200,HQ,-3732.56,Marketing - HQ
+1645,2024-12-21,6200,Warehouse,-14146.23,Marketing - Warehouse
+1646,2024-12-21,6400,HQ,-33740.86,Software & Cloud - HQ
+1647,2024-12-21,6400,Warehouse,-7493.45,Software & Cloud - Warehouse
+1648,2024-12-22,4100,Warehouse,14930.77,Membership Revenue - Warehouse
+1649,2024-12-22,5000,Retail,-1100757.83,Cost of Goods Sold - Retail
+1650,2024-12-22,6000,HQ,-179071.15,Salaries - HQ
+1651,2024-12-22,6300,Online,-34561.22,Logistics - Online
+1652,2024-12-22,6300,Warehouse,-18188.71,Logistics - Warehouse
+1653,2024-12-23,4100,Retail,77441.86,Membership Revenue - Retail
+1654,2024-12-23,5000,Warehouse,-295098.58,Cost of Goods Sold - Warehouse
+1655,2024-12-23,5000,Warehouse,-216618.24,Cost of Goods Sold - Warehouse
+1656,2024-12-23,6000,Online,-748441.27,Salaries - Online
+1657,2024-12-23,6200,Online,-22982.64,Marketing - Online
+1658,2024-12-23,6300,HQ,-33223.89,Logistics - HQ
+1659,2024-12-23,6300,Retail,-51879.19,Logistics - Retail
+1660,2024-12-23,6400,Warehouse,-6446.76,Software & Cloud - Warehouse
+1661,2024-12-24,5000,Online,-2889223.52,Cost of Goods Sold - Online
+1662,2024-12-24,6200,HQ,-105378.28,Marketing - HQ
+1663,2024-12-24,6300,Retail,-40435.0,Logistics - Retail
+1664,2024-12-24,6400,Online,-28816.19,Software & Cloud - Online
+1665,2024-12-24,6500,Warehouse,-1988.77,Travel - Warehouse
+1666,2024-12-24,6500,Warehouse,-2077.79,Travel - Warehouse
+1667,2024-12-24,6600,Online,-14247.47,Utilities - Online
+1668,2024-12-24,6600,Warehouse,-6506.17,Utilities - Warehouse
+1669,2024-12-25,4000,HQ,184099.35,Product Revenue - HQ
+1670,2024-12-25,5000,HQ,-379027.72,Cost of Goods Sold - HQ
+1671,2024-12-25,5000,Retail,-296717.87,Cost of Goods Sold - Retail
+1672,2024-12-25,6400,Warehouse,-5315.52,Software & Cloud - Warehouse
+1673,2024-12-25,6500,Online,-31504.08,Travel - Online
+1674,2024-12-26,5000,HQ,-10213.16,Cost of Goods Sold - HQ
+1675,2024-12-26,6200,Warehouse,-106825.01,Marketing - Warehouse
+1676,2024-12-26,6500,Retail,-6460.42,Travel - Retail
+1677,2024-12-27,6200,Retail,-53941.87,Marketing - Retail
+1678,2024-12-27,6300,HQ,-12110.06,Logistics - HQ
+1679,2024-12-27,6600,Online,-15189.96,Utilities - Online
+1680,2024-12-28,4000,HQ,105725.45,Product Revenue - HQ
+1681,2024-12-28,6100,Online,-56135.33,Rent - Online
+1682,2024-12-28,6100,Online,-49378.02,Rent - Online
+1683,2024-12-28,6400,Retail,-29669.16,Software & Cloud - Retail
+1684,2025-01-01,4100,Retail,65805.27,Membership Revenue - Retail
+1685,2025-01-01,4100,Online,15995.47,Membership Revenue - Online
+1686,2025-01-01,5000,Warehouse,-144255.64,Cost of Goods Sold - Warehouse
+1687,2025-01-01,6200,Retail,-33027.37,Marketing - Retail
+1688,2025-01-01,6400,Retail,-33353.35,Software & Cloud - Retail
+1689,2025-01-01,6600,Online,-24210.56,Utilities - Online
+1690,2025-01-02,6000,Online,-971957.11,Salaries - Online
+1691,2025-01-02,6000,Warehouse,-34494.41,Salaries - Warehouse
+1692,2025-01-02,6200,Online,-78578.58,Marketing - Online
+1693,2025-01-02,6300,Retail,-57787.44,Logistics - Retail
+1694,2025-01-02,6400,Retail,-58979.37,Software & Cloud - Retail
+1695,2025-01-02,6400,Online,-18672.41,Software & Cloud - Online
+1696,2025-01-02,6400,Online,-40872.5,Software & Cloud - Online
+1697,2025-01-02,6500,HQ,-5888.76,Travel - HQ
+1698,2025-01-03,4000,HQ,451659.33,Product Revenue - HQ
+1699,2025-01-03,4100,Retail,22964.4,Membership Revenue - Retail
+1700,2025-01-03,6400,Retail,-10653.62,Software & Cloud - Retail
+1701,2025-01-03,6600,Warehouse,-545.27,Utilities - Warehouse
+1702,2025-01-04,4000,Retail,861864.57,Product Revenue - Retail
+1703,2025-01-05,4100,Retail,12573.3,Membership Revenue - Retail
+1704,2025-01-05,6000,HQ,-139578.8,Salaries - HQ
+1705,2025-01-05,6100,HQ,-128296.72,Rent - HQ
+1706,2025-01-05,6300,Retail,-44471.5,Logistics - Retail
+1707,2025-01-05,6600,HQ,-2141.86,Utilities - HQ
+1708,2025-01-06,4100,Warehouse,43107.47,Membership Revenue - Warehouse
+1709,2025-01-06,6000,Retail,-145189.96,Salaries - Retail
+1710,2025-01-07,5000,HQ,-238911.18,Cost of Goods Sold - HQ
+1711,2025-01-07,5000,HQ,-361763.79,Cost of Goods Sold - HQ
+1712,2025-01-07,5000,Online,-822812.43,Cost of Goods Sold - Online
+1713,2025-01-07,6300,Retail,-68529.85,Logistics - Retail
+1714,2025-01-07,6500,Online,-16053.94,Travel - Online
+1715,2025-01-08,4000,Online,1121545.15,Product Revenue - Online
+1716,2025-01-08,6100,Retail,-155417.38,Rent - Retail
+1717,2025-01-08,6100,Retail,-33812.75,Rent - Retail
+1718,2025-01-08,6600,Retail,-40398.13,Utilities - Retail
+1719,2025-01-09,6300,HQ,-31919.87,Logistics - HQ
+1720,2025-01-09,6400,Warehouse,-870.06,Software & Cloud - Warehouse
+1721,2025-01-10,6000,Warehouse,-154971.32,Salaries - Warehouse
+1722,2025-01-10,6200,Warehouse,-29296.98,Marketing - Warehouse
+1723,2025-01-10,6300,Online,-1039.49,Logistics - Online
+1724,2025-01-10,6400,Online,-21446.02,Software & Cloud - Online
+1725,2025-01-10,6400,Warehouse,-1075.34,Software & Cloud - Warehouse
+1726,2025-01-10,6600,HQ,-3600.02,Utilities - HQ
+1727,2025-01-11,5000,Warehouse,-103173.93,Cost of Goods Sold - Warehouse
+1728,2025-01-11,6100,Retail,-101943.14,Rent - Retail
+1729,2025-01-11,6200,HQ,-13769.18,Marketing - HQ
+1730,2025-01-11,6300,Warehouse,-30628.29,Logistics - Warehouse
+1731,2025-01-12,4000,Retail,97127.38,Product Revenue - Retail
+1732,2025-01-12,5000,Online,-790115.99,Cost of Goods Sold - Online
+1733,2025-01-12,6100,Online,-73637.69,Rent - Online
+1734,2025-01-12,6200,Warehouse,-13801.28,Marketing - Warehouse
+1735,2025-01-13,4000,HQ,442638.33,Product Revenue - HQ
+1736,2025-01-13,4100,Online,44886.82,Membership Revenue - Online
+1737,2025-01-13,6100,Online,-9232.37,Rent - Online
+1738,2025-01-13,6300,HQ,-56163.72,Logistics - HQ
+1739,2025-01-13,6400,Online,-41630.85,Software & Cloud - Online
+1740,2025-01-13,6500,Retail,-19365.37,Travel - Retail
+1741,2025-01-13,6600,Retail,-7503.3,Utilities - Retail
+1742,2025-01-14,4000,Retail,1402419.69,Product Revenue - Retail
+1743,2025-01-14,4100,Online,55338.12,Membership Revenue - Online
+1744,2025-01-14,5000,Retail,-456929.35,Cost of Goods Sold - Retail
+1745,2025-01-14,6100,Warehouse,-37191.93,Rent - Warehouse
+1746,2025-01-14,6300,Online,-137698.22,Logistics - Online
+1747,2025-01-14,6300,Warehouse,-34967.91,Logistics - Warehouse
+1748,2025-01-14,6400,HQ,-11824.02,Software & Cloud - HQ
+1749,2025-01-14,6400,Warehouse,-17092.07,Software & Cloud - Warehouse
+1750,2025-01-14,6500,HQ,-150.48,Travel - HQ
+1751,2025-01-15,4000,Online,1032662.36,Product Revenue - Online
+1752,2025-01-15,4100,HQ,15316.03,Membership Revenue - HQ
+1753,2025-01-15,5000,HQ,-40368.79,Cost of Goods Sold - HQ
+1754,2025-01-15,5000,Warehouse,-36261.94,Cost of Goods Sold - Warehouse
+1755,2025-01-15,6100,Warehouse,-15724.57,Rent - Warehouse
+1756,2025-01-15,6300,Online,-142830.0,Logistics - Online
+1757,2025-01-15,6400,HQ,-13395.72,Software & Cloud - HQ
+1758,2025-01-15,6500,HQ,-10.96,Travel - HQ
+1759,2025-01-16,4000,Warehouse,428798.36,Product Revenue - Warehouse
+1760,2025-01-16,4100,HQ,20345.77,Membership Revenue - HQ
+1761,2025-01-16,5000,HQ,-313240.81,Cost of Goods Sold - HQ
+1762,2025-01-16,6000,Warehouse,-60534.39,Salaries - Warehouse
+1763,2025-01-16,6300,Retail,-22286.87,Logistics - Retail
+1764,2025-01-16,6500,Warehouse,-1276.91,Travel - Warehouse
+1765,2025-01-17,4000,Warehouse,480389.42,Product Revenue - Warehouse
+1766,2025-01-17,4100,Retail,46166.55,Membership Revenue - Retail
+1767,2025-01-17,4100,Online,73947.24,Membership Revenue - Online
+1768,2025-01-17,5000,Retail,-822788.85,Cost of Goods Sold - Retail
+1769,2025-01-17,6400,HQ,-6135.96,Software & Cloud - HQ
+1770,2025-01-17,6400,HQ,-14556.24,Software & Cloud - HQ
+1771,2025-01-18,4100,Warehouse,4593.5,Membership Revenue - Warehouse
+1772,2025-01-18,5000,Retail,-358642.89,Cost of Goods Sold - Retail
+1773,2025-01-18,6000,Retail,-411702.7,Salaries - Retail
+1774,2025-01-18,6200,HQ,-63911.41,Marketing - HQ
+1775,2025-01-18,6600,Online,-32041.75,Utilities - Online
+1776,2025-01-19,4000,Online,1748115.13,Product Revenue - Online
+1777,2025-01-19,4000,Warehouse,99742.65,Product Revenue - Warehouse
+1778,2025-01-19,4100,Retail,14271.16,Membership Revenue - Retail
+1779,2025-01-19,5000,Warehouse,-236942.98,Cost of Goods Sold - Warehouse
+1780,2025-01-19,6100,Online,-176663.2,Rent - Online
+1781,2025-01-19,6200,HQ,-12668.53,Marketing - HQ
+1782,2025-01-20,4000,HQ,403605.87,Product Revenue - HQ
+1783,2025-01-20,6000,Warehouse,-73724.69,Salaries - Warehouse
+1784,2025-01-20,6400,Warehouse,-4383.81,Software & Cloud - Warehouse
+1785,2025-01-20,6600,Warehouse,-5496.29,Utilities - Warehouse
+1786,2025-01-20,6600,Warehouse,-5351.59,Utilities - Warehouse
+1787,2025-01-21,4100,Online,38121.21,Membership Revenue - Online
+1788,2025-01-21,5000,Online,-930936.78,Cost of Goods Sold - Online
+1789,2025-01-21,6000,HQ,-234783.02,Salaries - HQ
+1790,2025-01-22,6100,HQ,-7430.34,Rent - HQ
+1791,2025-01-22,6500,HQ,-2525.05,Travel - HQ
+1792,2025-01-23,4100,HQ,11846.6,Membership Revenue - HQ
+1793,2025-01-23,6100,Online,-126231.99,Rent - Online
+1794,2025-01-23,6400,Warehouse,-16243.07,Software & Cloud - Warehouse
+1795,2025-01-23,6500,Retail,-6911.12,Travel - Retail
+1796,2025-01-23,6500,Warehouse,-11001.08,Travel - Warehouse
+1797,2025-01-23,6600,HQ,-3905.64,Utilities - HQ
+1798,2025-01-23,6600,HQ,-3705.43,Utilities - HQ
+1799,2025-01-23,6600,HQ,-8432.99,Utilities - HQ
+1800,2025-01-24,5000,Retail,-37032.94,Cost of Goods Sold - Retail
+1801,2025-01-24,6000,Retail,-328430.02,Salaries - Retail
+1802,2025-01-24,6200,HQ,-59263.89,Marketing - HQ
+1803,2025-01-24,6200,Retail,-258659.15,Marketing - Retail
+1804,2025-01-25,4100,HQ,19899.2,Membership Revenue - HQ
+1805,2025-01-25,6000,HQ,-17813.02,Salaries - HQ
+1806,2025-01-25,6100,Warehouse,-25010.42,Rent - Warehouse
+1807,2025-01-25,6600,Warehouse,-4250.49,Utilities - Warehouse
+1808,2025-01-26,4000,HQ,188305.74,Product Revenue - HQ
+1809,2025-01-26,6000,HQ,-82485.77,Salaries - HQ
+1810,2025-01-26,6000,Retail,-209511.04,Salaries - Retail
+1811,2025-01-26,6300,Retail,-16602.67,Logistics - Retail
+1812,2025-01-27,4000,Online,810026.72,Product Revenue - Online
+1813,2025-01-27,5000,Retail,-367364.05,Cost of Goods Sold - Retail
+1814,2025-01-27,6100,Retail,-32595.26,Rent - Retail
+1815,2025-01-27,6200,Online,-188189.68,Marketing - Online
+1816,2025-01-27,6200,Online,-68294.04,Marketing - Online
+1817,2025-01-27,6500,Online,-19853.74,Travel - Online
+1818,2025-01-27,6500,Online,-10949.6,Travel - Online
+1819,2025-01-28,4000,Retail,972540.4,Product Revenue - Retail
+1820,2025-01-28,5000,Warehouse,-47227.42,Cost of Goods Sold - Warehouse
+1821,2025-01-28,6000,Online,-188371.31,Salaries - Online
+1822,2025-01-28,6100,Warehouse,-21726.23,Rent - Warehouse
+1823,2025-01-28,6200,Warehouse,-45254.46,Marketing - Warehouse
+1824,2025-01-28,6400,HQ,-11860.07,Software & Cloud - HQ
+1825,2025-01-28,6400,Retail,-12592.58,Software & Cloud - Retail
+1826,2025-01-28,6500,HQ,-7210.21,Travel - HQ
+1827,2025-01-28,6500,Retail,-17918.28,Travel - Retail
+1828,2025-02-01,5000,Retail,-502498.21,Cost of Goods Sold - Retail
+1829,2025-02-01,6200,Online,-12431.85,Marketing - Online
+1830,2025-02-01,6400,HQ,-1046.54,Software & Cloud - HQ
+1831,2025-02-01,6400,Online,-20733.03,Software & Cloud - Online
+1832,2025-02-02,6100,Retail,-267759.63,Rent - Retail
+1833,2025-02-02,6100,Warehouse,-25820.22,Rent - Warehouse
+1834,2025-02-02,6300,HQ,-9857.68,Logistics - HQ
+1835,2025-02-02,6400,HQ,-14984.68,Software & Cloud - HQ
+1836,2025-02-02,6500,Retail,-20560.21,Travel - Retail
+1837,2025-02-03,5000,Warehouse,-43250.85,Cost of Goods Sold - Warehouse
+1838,2025-02-03,6300,HQ,-10674.22,Logistics - HQ
+1839,2025-02-04,4000,Retail,2352279.42,Product Revenue - Retail
+1840,2025-02-04,4100,Retail,39610.22,Membership Revenue - Retail
+1841,2025-02-05,4100,Online,64173.23,Membership Revenue - Online
+1842,2025-02-05,6000,HQ,-147783.83,Salaries - HQ
+1843,2025-02-05,6000,Warehouse,-106478.06,Salaries - Warehouse
+1844,2025-02-05,6500,Retail,-10682.35,Travel - Retail
+1845,2025-02-05,6600,Warehouse,-10387.92,Utilities - Warehouse
+1846,2025-02-06,6200,Retail,-63468.24,Marketing - Retail
+1847,2025-02-06,6300,Retail,-105524.41,Logistics - Retail
+1848,2025-02-06,6300,Warehouse,-12147.63,Logistics - Warehouse
+1849,2025-02-06,6300,Warehouse,-9015.22,Logistics - Warehouse
+1850,2025-02-07,4000,Online,3184163.94,Product Revenue - Online
+1851,2025-02-07,6100,Retail,-43369.76,Rent - Retail
+1852,2025-02-07,6300,Warehouse,-12203.2,Logistics - Warehouse
+1853,2025-02-08,4000,HQ,107042.04,Product Revenue - HQ
+1854,2025-02-08,6000,HQ,-128442.94,Salaries - HQ
+1855,2025-02-08,6000,Online,-1356728.04,Salaries - Online
+1856,2025-02-08,6200,Retail,-94682.97,Marketing - Retail
+1857,2025-02-08,6200,Online,-101071.68,Marketing - Online
+1858,2025-02-08,6300,Warehouse,-8523.36,Logistics - Warehouse
+1859,2025-02-08,6600,Retail,-2525.06,Utilities - Retail
+1860,2025-02-09,5000,HQ,-329435.91,Cost of Goods Sold - HQ
+1861,2025-02-09,5000,Online,-653271.28,Cost of Goods Sold - Online
+1862,2025-02-09,6100,Online,-155334.22,Rent - Online
+1863,2025-02-09,6400,Warehouse,-5798.12,Software & Cloud - Warehouse
+1864,2025-02-09,6500,Retail,-1598.5,Travel - Retail
+1865,2025-02-10,4000,HQ,1384789.27,Product Revenue - HQ
+1866,2025-02-10,5000,Warehouse,-180739.33,Cost of Goods Sold - Warehouse
+1867,2025-02-10,6200,HQ,-30645.58,Marketing - HQ
+1868,2025-02-10,6300,Online,-115721.59,Logistics - Online
+1869,2025-02-10,6400,HQ,-17622.32,Software & Cloud - HQ
+1870,2025-02-10,6500,Online,-14699.64,Travel - Online
+1871,2025-02-11,4000,Warehouse,325380.51,Product Revenue - Warehouse
+1872,2025-02-11,4000,Warehouse,403880.39,Product Revenue - Warehouse
+1873,2025-02-11,4100,Retail,33200.36,Membership Revenue - Retail
+1874,2025-02-11,4100,Retail,51133.15,Membership Revenue - Retail
+1875,2025-02-11,4100,Warehouse,14556.76,Membership Revenue - Warehouse
+1876,2025-02-11,6000,Retail,-310803.48,Salaries - Retail
+1877,2025-02-11,6200,Warehouse,-22042.65,Marketing - Warehouse
+1878,2025-02-11,6400,Retail,-44150.77,Software & Cloud - Retail
+1879,2025-02-11,6500,HQ,-6350.62,Travel - HQ
+1880,2025-02-11,6500,Warehouse,-3939.93,Travel - Warehouse
+1881,2025-02-11,6600,Online,-20477.58,Utilities - Online
+1882,2025-02-12,4000,HQ,232607.87,Product Revenue - HQ
+1883,2025-02-12,5000,Online,-1736969.45,Cost of Goods Sold - Online
+1884,2025-02-12,6000,Online,-127951.49,Salaries - Online
+1885,2025-02-12,6000,Warehouse,-88376.67,Salaries - Warehouse
+1886,2025-02-12,6200,Warehouse,-32382.12,Marketing - Warehouse
+1887,2025-02-12,6500,Retail,-11755.65,Travel - Retail
+1888,2025-02-13,5000,Retail,-67296.07,Cost of Goods Sold - Retail
+1889,2025-02-13,5000,Warehouse,-351679.84,Cost of Goods Sold - Warehouse
+1890,2025-02-13,6100,Online,-162680.79,Rent - Online
+1891,2025-02-13,6200,Retail,-16991.14,Marketing - Retail
+1892,2025-02-13,6300,Warehouse,-19742.92,Logistics - Warehouse
+1893,2025-02-13,6400,HQ,-9112.5,Software & Cloud - HQ
+1894,2025-02-13,6400,Warehouse,-16127.89,Software & Cloud - Warehouse
+1895,2025-02-14,4100,Online,35491.39,Membership Revenue - Online
+1896,2025-02-14,6200,Retail,-96714.94,Marketing - Retail
+1897,2025-02-14,6400,Online,-31237.53,Software & Cloud - Online
+1898,2025-02-14,6600,Online,-4824.16,Utilities - Online
+1899,2025-02-15,4000,Warehouse,137438.28,Product Revenue - Warehouse
+1900,2025-02-15,4100,HQ,10965.12,Membership Revenue - HQ
+1901,2025-02-15,5000,HQ,-780229.42,Cost of Goods Sold - HQ
+1902,2025-02-15,6000,Retail,-297276.93,Salaries - Retail
+1903,2025-02-15,6100,Warehouse,-39887.27,Rent - Warehouse
+1904,2025-02-16,4100,HQ,53284.46,Membership Revenue - HQ
+1905,2025-02-16,6100,Warehouse,-10617.71,Rent - Warehouse
+1906,2025-02-16,6200,Online,-24115.74,Marketing - Online
+1907,2025-02-16,6600,HQ,-5626.39,Utilities - HQ
+1908,2025-02-17,6000,Retail,-124672.7,Salaries - Retail
+1909,2025-02-17,6300,HQ,-34154.7,Logistics - HQ
+1910,2025-02-17,6600,Retail,-17993.85,Utilities - Retail
+1911,2025-02-18,4000,Online,1363991.32,Product Revenue - Online
+1912,2025-02-18,6000,Retail,-15298.23,Salaries - Retail
+1913,2025-02-18,6200,Warehouse,-29153.19,Marketing - Warehouse
+1914,2025-02-18,6500,HQ,-1732.2,Travel - HQ
+1915,2025-02-18,6500,Warehouse,-5985.85,Travel - Warehouse
+1916,2025-02-19,6000,Warehouse,-64576.39,Salaries - Warehouse
+1917,2025-02-19,6200,HQ,-35831.08,Marketing - HQ
+1918,2025-02-19,6200,Retail,-113962.67,Marketing - Retail
+1919,2025-02-19,6200,Online,-102934.45,Marketing - Online
+1920,2025-02-19,6300,HQ,-24885.94,Logistics - HQ
+1921,2025-02-19,6600,Online,-9996.84,Utilities - Online
+1922,2025-02-20,4000,Retail,1923182.04,Product Revenue - Retail
+1923,2025-02-20,5000,Retail,-1062160.05,Cost of Goods Sold - Retail
+1924,2025-02-21,4000,Warehouse,97274.38,Product Revenue - Warehouse
+1925,2025-02-21,4100,Retail,59669.3,Membership Revenue - Retail
+1926,2025-02-21,4100,Warehouse,27671.94,Membership Revenue - Warehouse
+1927,2025-02-21,6100,HQ,-59052.93,Rent - HQ
+1928,2025-02-21,6400,HQ,-14536.36,Software & Cloud - HQ
+1929,2025-02-21,6600,Retail,-13606.11,Utilities - Retail
+1930,2025-02-22,4100,Online,81090.61,Membership Revenue - Online
+1931,2025-02-22,6000,HQ,-52027.04,Salaries - HQ
+1932,2025-02-22,6400,Retail,-3780.01,Software & Cloud - Retail
+1933,2025-02-22,6400,Retail,-50585.15,Software & Cloud - Retail
+1934,2025-02-23,4100,Warehouse,14788.31,Membership Revenue - Warehouse
+1935,2025-02-23,6600,HQ,-1487.95,Utilities - HQ
+1936,2025-02-23,6600,HQ,-11509.58,Utilities - HQ
+1937,2025-02-23,6600,Warehouse,-3770.55,Utilities - Warehouse
+1938,2025-02-24,6200,HQ,-48640.51,Marketing - HQ
+1939,2025-02-24,6300,HQ,-21770.12,Logistics - HQ
+1940,2025-02-24,6400,Retail,-18208.29,Software & Cloud - Retail
+1941,2025-02-24,6500,Warehouse,-2086.24,Travel - Warehouse
+1942,2025-02-24,6600,Online,-26201.71,Utilities - Online
+1943,2025-02-25,5000,Retail,-898499.15,Cost of Goods Sold - Retail
+1944,2025-02-25,6200,Online,-109342.53,Marketing - Online
+1945,2025-02-25,6200,Warehouse,-16281.12,Marketing - Warehouse
+1946,2025-02-25,6300,Retail,-117097.79,Logistics - Retail
+1947,2025-02-25,6500,HQ,-6081.55,Travel - HQ
+1948,2025-02-26,6100,HQ,-38485.64,Rent - HQ
+1949,2025-02-26,6400,Online,-57630.58,Software & Cloud - Online
+1950,2025-02-26,6500,HQ,-1789.09,Travel - HQ
+1951,2025-02-26,6500,Retail,-2564.02,Travel - Retail
+1952,2025-02-26,6500,Online,-6304.28,Travel - Online
+1953,2025-02-26,6500,Online,-10695.53,Travel - Online
+1954,2025-02-27,4100,HQ,19552.16,Membership Revenue - HQ
+1955,2025-02-27,6000,HQ,-166019.37,Salaries - HQ
+1956,2025-02-27,6000,Retail,-339081.51,Salaries - Retail
+1957,2025-02-27,6000,Warehouse,-90733.65,Salaries - Warehouse
+1958,2025-02-27,6200,HQ,-27644.11,Marketing - HQ
+1959,2025-02-27,6300,Online,-107829.51,Logistics - Online
+1960,2025-02-27,6400,Online,-29491.63,Software & Cloud - Online
+1961,2025-02-27,6400,Warehouse,-11087.54,Software & Cloud - Warehouse
+1962,2025-02-27,6500,Online,-19864.38,Travel - Online
+1963,2025-02-28,6100,HQ,-24763.02,Rent - HQ
+1964,2025-02-28,6300,Online,-58582.52,Logistics - Online
+1965,2025-02-28,6400,Online,-19960.94,Software & Cloud - Online
+1966,2025-02-28,6600,HQ,-828.88,Utilities - HQ
+1967,2025-02-28,6600,Retail,-17398.5,Utilities - Retail
+1968,2025-03-01,4000,Retail,1144709.62,Product Revenue - Retail
+1969,2025-03-01,5000,Retail,-444975.79,Cost of Goods Sold - Retail
+1970,2025-03-01,6200,HQ,-17562.49,Marketing - HQ
+1971,2025-03-01,6200,Warehouse,-34557.27,Marketing - Warehouse
+1972,2025-03-01,6300,Warehouse,-9011.11,Logistics - Warehouse
+1973,2025-03-02,4000,Retail,825441.37,Product Revenue - Retail
+1974,2025-03-02,6000,Retail,-486655.34,Salaries - Retail
+1975,2025-03-02,6100,HQ,-42501.39,Rent - HQ
+1976,2025-03-02,6100,Retail,-125631.48,Rent - Retail
+1977,2025-03-02,6200,Online,-95015.67,Marketing - Online
+1978,2025-03-02,6300,Online,-264.6,Logistics - Online
+1979,2025-03-02,6500,Retail,-11407.45,Travel - Retail
+1980,2025-03-02,6600,Online,-2463.16,Utilities - Online
+1981,2025-03-03,4000,Retail,1582321.42,Product Revenue - Retail
+1982,2025-03-03,6000,Warehouse,-42256.15,Salaries - Warehouse
+1983,2025-03-03,6300,Retail,-151314.14,Logistics - Retail
+1984,2025-03-03,6400,Retail,-5478.29,Software & Cloud - Retail
+1985,2025-03-03,6600,Retail,-8294.12,Utilities - Retail
+1986,2025-03-04,4100,HQ,2681.94,Membership Revenue - HQ
+1987,2025-03-04,6100,Online,-96751.9,Rent - Online
+1988,2025-03-04,6300,Warehouse,-2857.43,Logistics - Warehouse
+1989,2025-03-04,6600,Online,-16456.57,Utilities - Online
+1990,2025-03-05,4000,HQ,670198.26,Product Revenue - HQ
+1991,2025-03-05,6200,Warehouse,-657.24,Marketing - Warehouse
+1992,2025-03-05,6400,Warehouse,-8177.38,Software & Cloud - Warehouse
+1993,2025-03-06,4000,Warehouse,763203.28,Product Revenue - Warehouse
+1994,2025-03-06,6000,HQ,-8578.03,Salaries - HQ
+1995,2025-03-06,6200,Warehouse,-15066.98,Marketing - Warehouse
+1996,2025-03-06,6400,Warehouse,-6749.45,Software & Cloud - Warehouse
+1997,2025-03-06,6500,Online,-23717.74,Travel - Online
+1998,2025-03-06,6600,Online,-11273.62,Utilities - Online
+1999,2025-03-07,6100,Warehouse,-19943.97,Rent - Warehouse
+2000,2025-03-07,6300,Online,-72601.86,Logistics - Online
+2001,2025-03-08,4100,Online,69052.26,Membership Revenue - Online
+2002,2025-03-08,6600,Retail,-14811.17,Utilities - Retail
+2003,2025-03-09,4000,HQ,227382.06,Product Revenue - HQ
+2004,2025-03-09,4100,Online,76845.69,Membership Revenue - Online
+2005,2025-03-09,5000,Retail,-537239.29,Cost of Goods Sold - Retail
+2006,2025-03-09,6200,Online,-61558.14,Marketing - Online
+2007,2025-03-09,6300,Retail,-27701.92,Logistics - Retail
+2008,2025-03-10,4000,HQ,372500.57,Product Revenue - HQ
+2009,2025-03-10,6000,Online,-206948.83,Salaries - Online
+2010,2025-03-10,6000,Warehouse,-144481.27,Salaries - Warehouse
+2011,2025-03-10,6400,Online,-168.46,Software & Cloud - Online
+2012,2025-03-10,6500,HQ,-13285.65,Travel - HQ
+2013,2025-03-10,6500,Warehouse,-6498.83,Travel - Warehouse
+2014,2025-03-11,4000,HQ,461118.75,Product Revenue - HQ
+2015,2025-03-11,5000,Retail,-973479.98,Cost of Goods Sold - Retail
+2016,2025-03-11,6000,HQ,-118513.66,Salaries - HQ
+2017,2025-03-11,6100,Warehouse,-7954.35,Rent - Warehouse
+2018,2025-03-11,6300,Online,-57338.06,Logistics - Online
+2019,2025-03-11,6300,Warehouse,-21529.04,Logistics - Warehouse
+2020,2025-03-11,6500,Online,-12842.33,Travel - Online
+2021,2025-03-11,6500,Warehouse,-3662.36,Travel - Warehouse
+2022,2025-03-11,6600,Online,-19762.26,Utilities - Online
+2023,2025-03-12,6100,Retail,-24698.84,Rent - Retail
+2024,2025-03-12,6300,HQ,-59526.45,Logistics - HQ
+2025,2025-03-13,4100,Retail,7334.4,Membership Revenue - Retail
+2026,2025-03-13,6000,Online,-275850.99,Salaries - Online
+2027,2025-03-13,6100,Online,-104129.05,Rent - Online
+2028,2025-03-13,6100,Warehouse,-26800.04,Rent - Warehouse
+2029,2025-03-14,4100,Online,36254.54,Membership Revenue - Online
+2030,2025-03-14,5000,Warehouse,-401105.63,Cost of Goods Sold - Warehouse
+2031,2025-03-14,6200,Warehouse,-43144.95,Marketing - Warehouse
+2032,2025-03-14,6400,HQ,-58389.34,Software & Cloud - HQ
+2033,2025-03-15,6200,Online,-78254.14,Marketing - Online
+2034,2025-03-15,6400,Online,-67658.84,Software & Cloud - Online
+2035,2025-03-15,6600,HQ,-6109.08,Utilities - HQ
+2036,2025-03-16,4000,Online,129338.74,Product Revenue - Online
+2037,2025-03-16,5000,Retail,-530104.32,Cost of Goods Sold - Retail
+2038,2025-03-16,6000,Warehouse,-46492.45,Salaries - Warehouse
+2039,2025-03-16,6100,Warehouse,-9763.58,Rent - Warehouse
+2040,2025-03-16,6300,Warehouse,-13917.85,Logistics - Warehouse
+2041,2025-03-16,6400,HQ,-1853.38,Software & Cloud - HQ
+2042,2025-03-16,6400,Retail,-2655.25,Software & Cloud - Retail
+2043,2025-03-16,6400,Online,-32416.42,Software & Cloud - Online
+2044,2025-03-17,6100,Online,-50723.95,Rent - Online
+2045,2025-03-17,6500,Retail,-8152.53,Travel - Retail
+2046,2025-03-17,6600,HQ,-5898.0,Utilities - HQ
+2047,2025-03-17,6600,Retail,-8739.85,Utilities - Retail
+2048,2025-03-18,6000,Online,-773084.93,Salaries - Online
+2049,2025-03-18,6100,Online,-31928.15,Rent - Online
+2050,2025-03-18,6200,HQ,-39463.84,Marketing - HQ
+2051,2025-03-18,6200,Retail,-55990.75,Marketing - Retail
+2052,2025-03-18,6300,Online,-87585.88,Logistics - Online
+2053,2025-03-18,6600,Retail,-1535.89,Utilities - Retail
+2054,2025-03-19,4000,HQ,123670.99,Product Revenue - HQ
+2055,2025-03-19,4000,Warehouse,511723.41,Product Revenue - Warehouse
+2056,2025-03-19,6200,Online,-98195.97,Marketing - Online
+2057,2025-03-19,6400,Online,-47788.48,Software & Cloud - Online
+2058,2025-03-19,6600,Warehouse,-11693.86,Utilities - Warehouse
+2059,2025-03-20,4100,Retail,81562.23,Membership Revenue - Retail
+2060,2025-03-20,5000,Retail,-43026.63,Cost of Goods Sold - Retail
+2061,2025-03-20,6100,Retail,-33750.92,Rent - Retail
+2062,2025-03-20,6100,Warehouse,-13413.52,Rent - Warehouse
+2063,2025-03-20,6200,Retail,-157754.15,Marketing - Retail
+2064,2025-03-20,6300,HQ,-34500.08,Logistics - HQ
+2065,2025-03-20,6300,Online,-70853.5,Logistics - Online
+2066,2025-03-20,6300,Warehouse,-14033.03,Logistics - Warehouse
+2067,2025-03-21,5000,HQ,-439065.44,Cost of Goods Sold - HQ
+2068,2025-03-21,6200,Retail,-6250.67,Marketing - Retail
+2069,2025-03-21,6500,HQ,-6508.16,Travel - HQ
+2070,2025-03-21,6500,Retail,-12836.19,Travel - Retail
+2071,2025-03-21,6600,Warehouse,-1465.55,Utilities - Warehouse
+2072,2025-03-22,4100,Retail,134645.71,Membership Revenue - Retail
+2073,2025-03-22,4100,Warehouse,23759.47,Membership Revenue - Warehouse
+2074,2025-03-22,5000,Warehouse,-281212.65,Cost of Goods Sold - Warehouse
+2075,2025-03-22,6000,HQ,-196858.84,Salaries - HQ
+2076,2025-03-22,6000,Retail,-347225.71,Salaries - Retail
+2077,2025-03-22,6000,Warehouse,-75162.81,Salaries - Warehouse
+2078,2025-03-22,6100,HQ,-2191.16,Rent - HQ
+2079,2025-03-22,6100,HQ,-54187.92,Rent - HQ
+2080,2025-03-22,6100,Retail,-30865.08,Rent - Retail
+2081,2025-03-22,6100,Retail,-52097.73,Rent - Retail
+2082,2025-03-22,6200,Retail,-57453.83,Marketing - Retail
+2083,2025-03-22,6400,Retail,-101717.74,Software & Cloud - Retail
+2084,2025-03-22,6600,Retail,-18217.99,Utilities - Retail
+2085,2025-03-23,6000,HQ,-168413.75,Salaries - HQ
+2086,2025-03-24,4100,Warehouse,23649.71,Membership Revenue - Warehouse
+2087,2025-03-24,6000,Retail,-338765.93,Salaries - Retail
+2088,2025-03-24,6100,Online,-88877.69,Rent - Online
+2089,2025-03-24,6200,Retail,-117511.45,Marketing - Retail
+2090,2025-03-24,6500,Retail,-12266.91,Travel - Retail
+2091,2025-03-24,6500,Online,-10300.85,Travel - Online
+2092,2025-03-24,6600,HQ,-7502.52,Utilities - HQ
+2093,2025-03-25,4000,Online,4312616.3,Product Revenue - Online
+2094,2025-03-25,4100,HQ,60414.26,Membership Revenue - HQ
+2095,2025-03-25,6200,Online,-91075.77,Marketing - Online
+2096,2025-03-25,6300,Retail,-25893.93,Logistics - Retail
+2097,2025-03-25,6400,Warehouse,-16043.99,Software & Cloud - Warehouse
+2098,2025-03-26,5000,HQ,-453890.23,Cost of Goods Sold - HQ
+2099,2025-03-26,5000,Online,-892607.94,Cost of Goods Sold - Online
+2100,2025-03-26,6400,Retail,-33480.67,Software & Cloud - Retail
+2101,2025-03-27,4100,HQ,28494.16,Membership Revenue - HQ
+2102,2025-03-27,4100,Online,46680.38,Membership Revenue - Online
+2103,2025-03-27,5000,HQ,-342613.04,Cost of Goods Sold - HQ
+2104,2025-03-27,5000,Online,-1207788.23,Cost of Goods Sold - Online
+2105,2025-03-27,5000,Online,-1249564.53,Cost of Goods Sold - Online
+2106,2025-03-27,6100,HQ,-23627.48,Rent - HQ
+2107,2025-03-27,6200,HQ,-34520.29,Marketing - HQ
+2108,2025-03-27,6600,Online,-10529.73,Utilities - Online
+2109,2025-03-28,6200,HQ,-82794.38,Marketing - HQ
+2110,2025-03-28,6400,Online,-15994.04,Software & Cloud - Online
+2111,2025-03-28,6500,Online,-8560.59,Travel - Online
+2112,2025-03-28,6500,Warehouse,-3032.12,Travel - Warehouse
+2113,2025-04-01,4100,Online,70351.72,Membership Revenue - Online
+2114,2025-04-01,4100,Warehouse,9040.07,Membership Revenue - Warehouse
+2115,2025-04-01,6000,Online,-57831.06,Salaries - Online
+2116,2025-04-01,6200,Online,-126993.42,Marketing - Online
+2117,2025-04-01,6500,Retail,-22043.2,Travel - Retail
+2118,2025-04-01,6500,Warehouse,-2823.11,Travel - Warehouse
+2119,2025-04-02,4000,Retail,3171632.58,Product Revenue - Retail
+2120,2025-04-02,5000,HQ,-416918.94,Cost of Goods Sold - HQ
+2121,2025-04-02,6100,Online,-21054.6,Rent - Online
+2122,2025-04-02,6300,Retail,-63503.75,Logistics - Retail
+2123,2025-04-03,4000,Online,299523.53,Product Revenue - Online
+2124,2025-04-03,4100,HQ,18613.2,Membership Revenue - HQ
+2125,2025-04-03,6300,Retail,-58500.78,Logistics - Retail
+2126,2025-04-03,6600,HQ,-6055.99,Utilities - HQ
+2127,2025-04-04,4100,Warehouse,13827.52,Membership Revenue - Warehouse
+2128,2025-04-04,5000,HQ,-320078.2,Cost of Goods Sold - HQ
+2129,2025-04-04,6100,Retail,-44596.23,Rent - Retail
+2130,2025-04-04,6100,Warehouse,-32040.59,Rent - Warehouse
+2131,2025-04-04,6200,Online,-151624.59,Marketing - Online
+2132,2025-04-05,5000,HQ,-153891.63,Cost of Goods Sold - HQ
+2133,2025-04-05,5000,Online,-671632.69,Cost of Goods Sold - Online
+2134,2025-04-05,6000,Retail,-47422.75,Salaries - Retail
+2135,2025-04-05,6200,HQ,-22879.91,Marketing - HQ
+2136,2025-04-05,6200,Warehouse,-19394.43,Marketing - Warehouse
+2137,2025-04-05,6300,Retail,-43748.37,Logistics - Retail
+2138,2025-04-05,6300,Warehouse,-270.99,Logistics - Warehouse
+2139,2025-04-05,6400,Online,-29669.87,Software & Cloud - Online
+2140,2025-04-06,4000,HQ,90730.6,Product Revenue - HQ
+2141,2025-04-06,4000,Warehouse,213050.12,Product Revenue - Warehouse
+2142,2025-04-06,4100,HQ,9948.63,Membership Revenue - HQ
+2143,2025-04-06,5000,Warehouse,-254129.97,Cost of Goods Sold - Warehouse
+2144,2025-04-06,6000,Retail,-346568.87,Salaries - Retail
+2145,2025-04-06,6100,HQ,-86671.25,Rent - HQ
+2146,2025-04-06,6600,Warehouse,-1198.8,Utilities - Warehouse
+2147,2025-04-07,4100,Retail,51254.79,Membership Revenue - Retail
+2148,2025-04-07,5000,Retail,-219327.11,Cost of Goods Sold - Retail
+2149,2025-04-07,6000,HQ,-59348.1,Salaries - HQ
+2150,2025-04-07,6100,Retail,-159025.08,Rent - Retail
+2151,2025-04-07,6300,Online,-81360.05,Logistics - Online
+2152,2025-04-07,6500,Online,-5017.86,Travel - Online
+2153,2025-04-08,4100,HQ,17235.32,Membership Revenue - HQ
+2154,2025-04-08,6200,Retail,-242511.35,Marketing - Retail
+2155,2025-04-08,6300,Retail,-54632.43,Logistics - Retail
+2156,2025-04-08,6400,HQ,-26743.04,Software & Cloud - HQ
+2157,2025-04-08,6400,Online,-584.74,Software & Cloud - Online
+2158,2025-04-08,6500,HQ,-13861.9,Travel - HQ
+2159,2025-04-08,6600,Retail,-70.17,Utilities - Retail
+2160,2025-04-09,6300,HQ,-33987.7,Logistics - HQ
+2161,2025-04-09,6500,Online,-12789.34,Travel - Online
+2162,2025-04-10,4100,HQ,17252.06,Membership Revenue - HQ
+2163,2025-04-10,5000,Retail,-418059.85,Cost of Goods Sold - Retail
+2164,2025-04-10,6000,HQ,-87129.49,Salaries - HQ
+2165,2025-04-10,6000,Retail,-385017.19,Salaries - Retail
+2166,2025-04-10,6000,Warehouse,-224428.44,Salaries - Warehouse
+2167,2025-04-10,6500,Warehouse,-2663.39,Travel - Warehouse
+2168,2025-04-11,4100,Retail,49110.58,Membership Revenue - Retail
+2169,2025-04-11,6300,Warehouse,-30413.14,Logistics - Warehouse
+2170,2025-04-11,6300,Warehouse,-30516.44,Logistics - Warehouse
+2171,2025-04-12,4100,HQ,1103.78,Membership Revenue - HQ
+2172,2025-04-12,4100,Retail,58505.66,Membership Revenue - Retail
+2173,2025-04-12,4100,Warehouse,9058.01,Membership Revenue - Warehouse
+2174,2025-04-12,6000,Retail,-32352.64,Salaries - Retail
+2175,2025-04-13,4100,Online,77259.51,Membership Revenue - Online
+2176,2025-04-13,6100,Warehouse,-33143.68,Rent - Warehouse
+2177,2025-04-13,6200,HQ,-73582.66,Marketing - HQ
+2178,2025-04-13,6200,Retail,-158668.8,Marketing - Retail
+2179,2025-04-13,6600,Warehouse,-3894.92,Utilities - Warehouse
+2180,2025-04-14,4000,Online,1876926.47,Product Revenue - Online
+2181,2025-04-14,5000,HQ,-76569.7,Cost of Goods Sold - HQ
+2182,2025-04-14,5000,Online,-408162.04,Cost of Goods Sold - Online
+2183,2025-04-14,6100,Online,-217708.91,Rent - Online
+2184,2025-04-14,6400,Warehouse,-2446.78,Software & Cloud - Warehouse
+2185,2025-04-14,6600,HQ,-10330.3,Utilities - HQ
+2186,2025-04-15,4000,Online,509692.74,Product Revenue - Online
+2187,2025-04-15,4000,Warehouse,293909.37,Product Revenue - Warehouse
+2188,2025-04-15,4100,Warehouse,13869.77,Membership Revenue - Warehouse
+2189,2025-04-15,6000,Online,-794973.59,Salaries - Online
+2190,2025-04-16,6100,Online,-86541.93,Rent - Online
+2191,2025-04-16,6200,Online,-96406.81,Marketing - Online
+2192,2025-04-16,6400,Online,-26530.65,Software & Cloud - Online
+2193,2025-04-16,6500,Online,-3973.0,Travel - Online
+2194,2025-04-16,6600,Warehouse,-2364.28,Utilities - Warehouse
+2195,2025-04-17,4000,Warehouse,429969.54,Product Revenue - Warehouse
+2196,2025-04-17,6000,HQ,-131308.97,Salaries - HQ
+2197,2025-04-17,6300,HQ,-66820.61,Logistics - HQ
+2198,2025-04-17,6400,Retail,-16867.87,Software & Cloud - Retail
+2199,2025-04-17,6400,Online,-35492.46,Software & Cloud - Online
+2200,2025-04-17,6500,Online,-17390.41,Travel - Online
+2201,2025-04-17,6600,Retail,-24312.86,Utilities - Retail
+2202,2025-04-18,4100,Online,54227.39,Membership Revenue - Online
+2203,2025-04-18,5000,Online,-817656.08,Cost of Goods Sold - Online
+2204,2025-04-18,6000,Retail,-169361.49,Salaries - Retail
+2205,2025-04-18,6200,Warehouse,-66159.66,Marketing - Warehouse
+2206,2025-04-18,6500,HQ,-1753.73,Travel - HQ
+2207,2025-04-19,6100,Retail,-58654.37,Rent - Retail
+2208,2025-04-19,6100,Online,-17814.02,Rent - Online
+2209,2025-04-19,6500,Retail,-25367.83,Travel - Retail
+2210,2025-04-19,6500,Warehouse,-1696.71,Travel - Warehouse
+2211,2025-04-19,6600,Online,-28611.75,Utilities - Online
+2212,2025-04-20,6200,HQ,-35156.68,Marketing - HQ
+2213,2025-04-20,6600,HQ,-9021.13,Utilities - HQ
+2214,2025-04-21,4000,HQ,791173.56,Product Revenue - HQ
+2215,2025-04-21,4000,Retail,632356.93,Product Revenue - Retail
+2216,2025-04-21,5000,Retail,-690411.06,Cost of Goods Sold - Retail
+2217,2025-04-21,5000,Online,-160064.25,Cost of Goods Sold - Online
+2218,2025-04-21,6400,HQ,-11039.91,Software & Cloud - HQ
+2219,2025-04-21,6400,HQ,-18015.1,Software & Cloud - HQ
+2220,2025-04-21,6400,Online,-33762.78,Software & Cloud - Online
+2221,2025-04-21,6400,Warehouse,-13215.86,Software & Cloud - Warehouse
+2222,2025-04-21,6600,Online,-21933.13,Utilities - Online
+2223,2025-04-21,6600,Online,-20131.77,Utilities - Online
+2224,2025-04-22,6100,Warehouse,-37230.36,Rent - Warehouse
+2225,2025-04-22,6300,Online,-140977.35,Logistics - Online
+2226,2025-04-22,6400,Warehouse,-11199.84,Software & Cloud - Warehouse
+2227,2025-04-22,6400,Warehouse,-13082.75,Software & Cloud - Warehouse
+2228,2025-04-22,6600,Retail,-26659.63,Utilities - Retail
+2229,2025-04-22,6600,Online,-802.79,Utilities - Online
+2230,2025-04-23,4100,Retail,13913.46,Membership Revenue - Retail
+2231,2025-04-23,5000,Warehouse,-465251.25,Cost of Goods Sold - Warehouse
+2232,2025-04-24,4000,Online,1253182.15,Product Revenue - Online
+2233,2025-04-24,6000,Warehouse,-70268.29,Salaries - Warehouse
+2234,2025-04-24,6100,HQ,-65556.44,Rent - HQ
+2235,2025-04-24,6500,Warehouse,-2819.02,Travel - Warehouse
+2236,2025-04-25,4100,Warehouse,5744.62,Membership Revenue - Warehouse
+2237,2025-04-25,5000,Retail,-866377.01,Cost of Goods Sold - Retail
+2238,2025-04-25,6000,HQ,-25002.17,Salaries - HQ
+2239,2025-04-25,6000,Online,-150775.42,Salaries - Online
+2240,2025-04-25,6200,HQ,-17959.59,Marketing - HQ
+2241,2025-04-25,6300,Retail,-3587.93,Logistics - Retail
+2242,2025-04-25,6600,Warehouse,-4486.57,Utilities - Warehouse
+2243,2025-04-26,4000,HQ,429586.65,Product Revenue - HQ
+2244,2025-04-26,6000,HQ,-112089.81,Salaries - HQ
+2245,2025-04-26,6400,Retail,-26555.97,Software & Cloud - Retail
+2246,2025-04-26,6400,Retail,-34638.49,Software & Cloud - Retail
+2247,2025-04-26,6400,Retail,-19771.46,Software & Cloud - Retail
+2248,2025-04-26,6600,Warehouse,-3431.49,Utilities - Warehouse
+2249,2025-04-27,5000,Online,-748729.63,Cost of Goods Sold - Online
+2250,2025-04-27,6400,Retail,-32506.16,Software & Cloud - Retail
+2251,2025-04-27,6500,Online,-4793.0,Travel - Online
+2252,2025-04-27,6500,Warehouse,-2205.84,Travel - Warehouse
+2253,2025-04-28,6000,Online,-370417.66,Salaries - Online
+2254,2025-05-01,4000,Warehouse,997073.77,Product Revenue - Warehouse
+2255,2025-05-01,6100,Online,-39486.92,Rent - Online
+2256,2025-05-01,6300,HQ,-31474.03,Logistics - HQ
+2257,2025-05-01,6600,HQ,-18006.67,Utilities - HQ
+2258,2025-05-02,4000,Online,955166.38,Product Revenue - Online
+2259,2025-05-02,5000,HQ,-322327.19,Cost of Goods Sold - HQ
+2260,2025-05-02,5000,Online,-487993.62,Cost of Goods Sold - Online
+2261,2025-05-02,6000,Retail,-545408.43,Salaries - Retail
+2262,2025-05-02,6200,HQ,-45763.23,Marketing - HQ
+2263,2025-05-02,6400,Warehouse,-14841.01,Software & Cloud - Warehouse
+2264,2025-05-03,4000,Retail,1170312.79,Product Revenue - Retail
+2265,2025-05-03,4000,Online,727499.95,Product Revenue - Online
+2266,2025-05-03,4100,Warehouse,843.63,Membership Revenue - Warehouse
+2267,2025-05-03,6100,Retail,-225718.53,Rent - Retail
+2268,2025-05-03,6300,Retail,-6455.79,Logistics - Retail
+2269,2025-05-03,6400,HQ,-32127.31,Software & Cloud - HQ
+2270,2025-05-03,6500,Online,-21078.84,Travel - Online
+2271,2025-05-04,5000,Warehouse,-604449.49,Cost of Goods Sold - Warehouse
+2272,2025-05-04,6000,Online,-337138.04,Salaries - Online
+2273,2025-05-04,6500,Online,-9548.41,Travel - Online
+2274,2025-05-04,6600,Warehouse,-2985.7,Utilities - Warehouse
+2275,2025-05-05,4000,Retail,1034432.65,Product Revenue - Retail
+2276,2025-05-05,4100,HQ,34322.09,Membership Revenue - HQ
+2277,2025-05-05,5000,Retail,-1171207.61,Cost of Goods Sold - Retail
+2278,2025-05-05,6000,HQ,-114149.56,Salaries - HQ
+2279,2025-05-05,6100,HQ,-41976.11,Rent - HQ
+2280,2025-05-05,6300,HQ,-55606.98,Logistics - HQ
+2281,2025-05-06,6300,Retail,-105118.85,Logistics - Retail
+2282,2025-05-06,6400,Retail,-9121.01,Software & Cloud - Retail
+2283,2025-05-07,4000,Retail,399796.04,Product Revenue - Retail
+2284,2025-05-07,4100,HQ,7358.81,Membership Revenue - HQ
+2285,2025-05-07,4100,Retail,9412.39,Membership Revenue - Retail
+2286,2025-05-07,6200,HQ,-34631.23,Marketing - HQ
+2287,2025-05-07,6200,Online,-3450.14,Marketing - Online
+2288,2025-05-07,6500,Warehouse,-1493.76,Travel - Warehouse
+2289,2025-05-07,6600,Warehouse,-7432.94,Utilities - Warehouse
+2290,2025-05-08,5000,Retail,-1104674.04,Cost of Goods Sold - Retail
+2291,2025-05-08,6000,Online,-141953.82,Salaries - Online
+2292,2025-05-08,6300,Retail,-30089.65,Logistics - Retail
+2293,2025-05-08,6500,Warehouse,-1748.1,Travel - Warehouse
+2294,2025-05-08,6600,Retail,-21586.91,Utilities - Retail
+2295,2025-05-09,6000,Retail,-769543.47,Salaries - Retail
+2296,2025-05-09,6100,Retail,-25227.61,Rent - Retail
+2297,2025-05-09,6400,Online,-46315.81,Software & Cloud - Online
+2298,2025-05-10,4000,Retail,760263.8,Product Revenue - Retail
+2299,2025-05-10,6100,Warehouse,-49652.86,Rent - Warehouse
+2300,2025-05-10,6200,Online,-83529.9,Marketing - Online
+2301,2025-05-10,6200,Warehouse,-75249.82,Marketing - Warehouse
+2302,2025-05-10,6300,Retail,-70347.54,Logistics - Retail
+2303,2025-05-10,6400,Warehouse,-4013.14,Software & Cloud - Warehouse
+2304,2025-05-11,4000,Online,670763.14,Product Revenue - Online
+2305,2025-05-11,6200,Warehouse,-39972.03,Marketing - Warehouse
+2306,2025-05-11,6600,Online,-7501.8,Utilities - Online
+2307,2025-05-12,4100,Warehouse,24059.37,Membership Revenue - Warehouse
+2308,2025-05-12,5000,Online,-505392.11,Cost of Goods Sold - Online
+2309,2025-05-12,6000,HQ,-183009.94,Salaries - HQ
+2310,2025-05-12,6000,Online,-331656.93,Salaries - Online
+2311,2025-05-12,6400,Warehouse,-7992.3,Software & Cloud - Warehouse
+2312,2025-05-12,6500,Retail,-20725.5,Travel - Retail
+2313,2025-05-13,5000,Warehouse,-98964.67,Cost of Goods Sold - Warehouse
+2314,2025-05-13,6200,Online,-283976.53,Marketing - Online
+2315,2025-05-13,6400,Online,-29340.42,Software & Cloud - Online
+2316,2025-05-14,6500,Online,-20810.1,Travel - Online
+2317,2025-05-14,6500,Warehouse,-1174.61,Travel - Warehouse
+2318,2025-05-14,6600,Online,-2345.11,Utilities - Online
+2319,2025-05-15,6000,Warehouse,-334693.4,Salaries - Warehouse
+2320,2025-05-15,6100,Retail,-84665.54,Rent - Retail
+2321,2025-05-15,6500,HQ,-12827.46,Travel - HQ
+2322,2025-05-15,6500,Warehouse,-3067.83,Travel - Warehouse
+2323,2025-05-15,6600,Retail,-9986.62,Utilities - Retail
+2324,2025-05-16,4000,Retail,848212.14,Product Revenue - Retail
+2325,2025-05-16,4100,Online,37647.15,Membership Revenue - Online
+2326,2025-05-16,6000,Online,-372834.0,Salaries - Online
+2327,2025-05-16,6200,HQ,-27574.71,Marketing - HQ
+2328,2025-05-16,6200,Retail,-22123.85,Marketing - Retail
+2329,2025-05-17,4000,Online,1322359.68,Product Revenue - Online
+2330,2025-05-17,5000,HQ,-697387.21,Cost of Goods Sold - HQ
+2331,2025-05-17,6400,Online,-52041.24,Software & Cloud - Online
+2332,2025-05-17,6500,Retail,-16129.11,Travel - Retail
+2333,2025-05-18,4000,Online,199274.48,Product Revenue - Online
+2334,2025-05-18,6000,HQ,-108719.72,Salaries - HQ
+2335,2025-05-18,6300,Retail,-13687.05,Logistics - Retail
+2336,2025-05-18,6300,Online,-198642.61,Logistics - Online
+2337,2025-05-18,6500,HQ,-1654.01,Travel - HQ
+2338,2025-05-19,5000,Online,-1280448.44,Cost of Goods Sold - Online
+2339,2025-05-19,6100,Online,-89800.05,Rent - Online
+2340,2025-05-19,6300,Warehouse,-14772.1,Logistics - Warehouse
+2341,2025-05-20,4000,HQ,626326.82,Product Revenue - HQ
+2342,2025-05-20,6100,Online,-2897.14,Rent - Online
+2343,2025-05-21,5000,Online,-222086.15,Cost of Goods Sold - Online
+2344,2025-05-21,6100,Online,-157982.78,Rent - Online
+2345,2025-05-21,6200,HQ,-35243.57,Marketing - HQ
+2346,2025-05-21,6400,Warehouse,-1699.44,Software & Cloud - Warehouse
+2347,2025-05-21,6500,HQ,-1105.79,Travel - HQ
+2348,2025-05-22,4100,Online,173798.38,Membership Revenue - Online
+2349,2025-05-22,6000,HQ,-88110.32,Salaries - HQ
+2350,2025-05-22,6300,Warehouse,-16384.06,Logistics - Warehouse
+2351,2025-05-22,6600,Online,-28148.4,Utilities - Online
+2352,2025-05-23,6000,Warehouse,-15049.35,Salaries - Warehouse
+2353,2025-05-23,6200,Retail,-291978.46,Marketing - Retail
+2354,2025-05-23,6400,Retail,-104005.72,Software & Cloud - Retail
+2355,2025-05-24,4000,HQ,700789.23,Product Revenue - HQ
+2356,2025-05-24,4100,HQ,38925.84,Membership Revenue - HQ
+2357,2025-05-24,5000,Retail,-309833.74,Cost of Goods Sold - Retail
+2358,2025-05-24,6100,Online,-64061.44,Rent - Online
+2359,2025-05-24,6300,Online,-51249.92,Logistics - Online
+2360,2025-05-24,6400,HQ,-25409.08,Software & Cloud - HQ
+2361,2025-05-24,6600,Online,-20658.55,Utilities - Online
+2362,2025-05-25,6100,Retail,-27998.56,Rent - Retail
+2363,2025-05-25,6300,Warehouse,-16491.17,Logistics - Warehouse
+2364,2025-05-26,4100,Retail,183065.32,Membership Revenue - Retail
+2365,2025-05-26,4100,Warehouse,16426.66,Membership Revenue - Warehouse
+2366,2025-05-26,6100,Warehouse,-46160.09,Rent - Warehouse
+2367,2025-05-26,6400,Warehouse,-3450.78,Software & Cloud - Warehouse
+2368,2025-05-26,6500,Warehouse,-3798.82,Travel - Warehouse
+2369,2025-05-26,6600,HQ,-6523.4,Utilities - HQ
+2370,2025-05-26,6600,Retail,-28482.52,Utilities - Retail
+2371,2025-05-26,6600,Online,-1498.86,Utilities - Online
+2372,2025-05-27,4000,Warehouse,19197.11,Product Revenue - Warehouse
+2373,2025-05-27,5000,Online,-589546.75,Cost of Goods Sold - Online
+2374,2025-05-27,6300,Online,-27118.73,Logistics - Online
+2375,2025-05-27,6300,Warehouse,-21181.29,Logistics - Warehouse
+2376,2025-05-28,6100,HQ,-111349.83,Rent - HQ
+2377,2025-05-28,6600,Warehouse,-5111.69,Utilities - Warehouse
+2378,2025-06-01,4100,Online,65836.14,Membership Revenue - Online
+2379,2025-06-01,6100,Online,-32878.83,Rent - Online
+2380,2025-06-01,6200,Retail,-60743.58,Marketing - Retail
+2381,2025-06-01,6200,Online,-212147.69,Marketing - Online
+2382,2025-06-01,6300,Warehouse,-3951.24,Logistics - Warehouse
+2383,2025-06-01,6400,HQ,-6781.94,Software & Cloud - HQ
+2384,2025-06-01,6500,Online,-18432.11,Travel - Online
+2385,2025-06-01,6600,Warehouse,-3075.39,Utilities - Warehouse
+2386,2025-06-02,4000,Retail,1686990.11,Product Revenue - Retail
+2387,2025-06-02,4100,Retail,111128.35,Membership Revenue - Retail
+2388,2025-06-02,6100,Online,-115890.9,Rent - Online
+2389,2025-06-02,6200,Retail,-70195.17,Marketing - Retail
+2390,2025-06-02,6600,Warehouse,-5225.81,Utilities - Warehouse
+2391,2025-06-03,6200,Warehouse,-8071.52,Marketing - Warehouse
+2392,2025-06-03,6400,HQ,-38793.35,Software & Cloud - HQ
+2393,2025-06-03,6400,Warehouse,-8193.96,Software & Cloud - Warehouse
+2394,2025-06-04,6000,HQ,-112808.32,Salaries - HQ
+2395,2025-06-04,6000,Retail,-229622.46,Salaries - Retail
+2396,2025-06-04,6000,Retail,-222203.03,Salaries - Retail
+2397,2025-06-04,6000,Retail,-299305.37,Salaries - Retail
+2398,2025-06-04,6500,Retail,-38838.76,Travel - Retail
+2399,2025-06-05,4000,Online,1999968.68,Product Revenue - Online
+2400,2025-06-05,4100,Online,102878.22,Membership Revenue - Online
+2401,2025-06-05,6100,HQ,-4775.91,Rent - HQ
+2402,2025-06-05,6400,HQ,-15061.02,Software & Cloud - HQ
+2403,2025-06-05,6500,Warehouse,-5238.83,Travel - Warehouse
+2404,2025-06-05,6600,Retail,-186.8,Utilities - Retail
+2405,2025-06-06,5000,Retail,-293581.24,Cost of Goods Sold - Retail
+2406,2025-06-06,6100,Online,-73510.39,Rent - Online
+2407,2025-06-06,6300,Online,-65685.98,Logistics - Online
+2408,2025-06-06,6600,Online,-7413.07,Utilities - Online
+2409,2025-06-07,4000,Retail,301534.48,Product Revenue - Retail
+2410,2025-06-07,4000,Retail,481631.87,Product Revenue - Retail
+2411,2025-06-07,4000,Warehouse,423164.77,Product Revenue - Warehouse
+2412,2025-06-07,6100,Warehouse,-23238.07,Rent - Warehouse
+2413,2025-06-07,6200,HQ,-51961.72,Marketing - HQ
+2414,2025-06-07,6300,HQ,-45074.42,Logistics - HQ
+2415,2025-06-07,6300,Warehouse,-11498.03,Logistics - Warehouse
+2416,2025-06-07,6600,Retail,-11438.11,Utilities - Retail
+2417,2025-06-08,4000,HQ,43906.92,Product Revenue - HQ
+2418,2025-06-08,4000,Warehouse,516032.49,Product Revenue - Warehouse
+2419,2025-06-08,4100,Online,41650.7,Membership Revenue - Online
+2420,2025-06-08,5000,HQ,-35642.49,Cost of Goods Sold - HQ
+2421,2025-06-08,6000,Warehouse,-71987.12,Salaries - Warehouse
+2422,2025-06-08,6100,HQ,-16410.15,Rent - HQ
+2423,2025-06-08,6200,HQ,-3700.07,Marketing - HQ
+2424,2025-06-08,6300,HQ,-34827.14,Logistics - HQ
+2425,2025-06-08,6300,Retail,-104518.57,Logistics - Retail
+2426,2025-06-08,6400,Retail,-54073.03,Software & Cloud - Retail
+2427,2025-06-08,6500,HQ,-17595.98,Travel - HQ
+2428,2025-06-08,6600,Retail,-7426.2,Utilities - Retail
+2429,2025-06-09,4000,Online,1632288.6,Product Revenue - Online
+2430,2025-06-09,6000,HQ,-174173.92,Salaries - HQ
+2431,2025-06-09,6000,Online,-73624.34,Salaries - Online
+2432,2025-06-09,6100,Retail,-60918.68,Rent - Retail
+2433,2025-06-09,6600,Online,-2937.86,Utilities - Online
+2434,2025-06-10,5000,Retail,-505377.72,Cost of Goods Sold - Retail
+2435,2025-06-10,5000,Retail,-452489.98,Cost of Goods Sold - Retail
+2436,2025-06-10,6100,HQ,-43574.68,Rent - HQ
+2437,2025-06-10,6500,Online,-26547.35,Travel - Online
+2438,2025-06-10,6600,HQ,-19139.76,Utilities - HQ
+2439,2025-06-11,4100,Online,3866.89,Membership Revenue - Online
+2440,2025-06-11,5000,Warehouse,-312364.49,Cost of Goods Sold - Warehouse
+2441,2025-06-11,6300,Online,-3298.71,Logistics - Online
+2442,2025-06-11,6400,Online,-23314.58,Software & Cloud - Online
+2443,2025-06-11,6600,Online,-10486.82,Utilities - Online
+2444,2025-06-12,4100,HQ,10953.43,Membership Revenue - HQ
+2445,2025-06-12,6200,Retail,-7095.16,Marketing - Retail
+2446,2025-06-13,4000,Retail,1247313.38,Product Revenue - Retail
+2447,2025-06-13,6000,Online,-1363198.37,Salaries - Online
+2448,2025-06-13,6100,HQ,-45044.75,Rent - HQ
+2449,2025-06-13,6600,Online,-33778.26,Utilities - Online
+2450,2025-06-13,6600,Warehouse,-6448.34,Utilities - Warehouse
+2451,2025-06-14,4100,Retail,10449.46,Membership Revenue - Retail
+2452,2025-06-14,4100,Warehouse,7375.9,Membership Revenue - Warehouse
+2453,2025-06-14,5000,Online,-962450.65,Cost of Goods Sold - Online
+2454,2025-06-14,6000,HQ,-136622.16,Salaries - HQ
+2455,2025-06-14,6400,Retail,-31168.83,Software & Cloud - Retail
+2456,2025-06-15,6200,Online,-138030.88,Marketing - Online
+2457,2025-06-16,6100,Warehouse,-7158.44,Rent - Warehouse
+2458,2025-06-16,6200,Online,-26350.81,Marketing - Online
+2459,2025-06-16,6400,Retail,-4359.22,Software & Cloud - Retail
+2460,2025-06-17,4100,HQ,28273.6,Membership Revenue - HQ
+2461,2025-06-17,6000,Retail,-305963.52,Salaries - Retail
+2462,2025-06-17,6100,Online,-190976.09,Rent - Online
+2463,2025-06-17,6400,Retail,-46068.88,Software & Cloud - Retail
+2464,2025-06-18,4000,HQ,1212668.72,Product Revenue - HQ
+2465,2025-06-18,4000,Retail,126234.82,Product Revenue - Retail
+2466,2025-06-18,5000,Online,-758472.96,Cost of Goods Sold - Online
+2467,2025-06-18,6300,Warehouse,-16305.31,Logistics - Warehouse
+2468,2025-06-19,4000,Online,568043.48,Product Revenue - Online
+2469,2025-06-19,4100,HQ,10406.68,Membership Revenue - HQ
+2470,2025-06-19,5000,Online,-1044506.59,Cost of Goods Sold - Online
+2471,2025-06-19,5000,Warehouse,-238584.96,Cost of Goods Sold - Warehouse
+2472,2025-06-19,6000,Warehouse,-148892.14,Salaries - Warehouse
+2473,2025-06-19,6400,Online,-26791.22,Software & Cloud - Online
+2474,2025-06-19,6500,HQ,-220.88,Travel - HQ
+2475,2025-06-20,4000,HQ,529975.09,Product Revenue - HQ
+2476,2025-06-20,4100,Warehouse,34632.44,Membership Revenue - Warehouse
+2477,2025-06-20,6100,Retail,-135931.6,Rent - Retail
+2478,2025-06-20,6100,Warehouse,-25740.67,Rent - Warehouse
+2479,2025-06-20,6400,Online,-16235.61,Software & Cloud - Online
+2480,2025-06-20,6400,Warehouse,-7719.56,Software & Cloud - Warehouse
+2481,2025-06-21,5000,HQ,-188920.42,Cost of Goods Sold - HQ
+2482,2025-06-21,5000,Retail,-530451.69,Cost of Goods Sold - Retail
+2483,2025-06-21,6200,HQ,-99070.15,Marketing - HQ
+2484,2025-06-21,6200,Online,-19581.67,Marketing - Online
+2485,2025-06-21,6400,Warehouse,-4980.73,Software & Cloud - Warehouse
+2486,2025-06-21,6500,Retail,-4755.75,Travel - Retail
+2487,2025-06-22,5000,Online,-120769.3,Cost of Goods Sold - Online
+2488,2025-06-22,6100,Retail,-31887.43,Rent - Retail
+2489,2025-06-22,6100,Warehouse,-39469.8,Rent - Warehouse
+2490,2025-06-22,6200,Warehouse,-22403.42,Marketing - Warehouse
+2491,2025-06-22,6400,Online,-47981.51,Software & Cloud - Online
+2492,2025-06-22,6500,Warehouse,-3642.53,Travel - Warehouse
+2493,2025-06-23,5000,Warehouse,-79006.93,Cost of Goods Sold - Warehouse
+2494,2025-06-23,6200,Retail,-71204.58,Marketing - Retail
+2495,2025-06-23,6400,Warehouse,-9445.1,Software & Cloud - Warehouse
+2496,2025-06-23,6500,Online,-4681.13,Travel - Online
+2497,2025-06-23,6500,Warehouse,-766.73,Travel - Warehouse
+2498,2025-06-24,5000,HQ,-765970.59,Cost of Goods Sold - HQ
+2499,2025-06-24,6100,HQ,-40551.34,Rent - HQ
+2500,2025-06-24,6600,HQ,-1511.94,Utilities - HQ
+2501,2025-06-25,4100,HQ,26479.68,Membership Revenue - HQ
+2502,2025-06-25,4100,Retail,37054.27,Membership Revenue - Retail
+2503,2025-06-25,5000,Retail,-224553.22,Cost of Goods Sold - Retail
+2504,2025-06-25,6100,Retail,-79495.84,Rent - Retail
+2505,2025-06-25,6300,Online,-117709.41,Logistics - Online
+2506,2025-06-25,6300,Warehouse,-10628.12,Logistics - Warehouse
+2507,2025-06-25,6400,Warehouse,-8114.08,Software & Cloud - Warehouse
+2508,2025-06-25,6500,Warehouse,-734.98,Travel - Warehouse
+2509,2025-06-26,6200,Warehouse,-66954.33,Marketing - Warehouse
+2510,2025-06-26,6300,Retail,-141402.81,Logistics - Retail
+2511,2025-06-26,6400,Online,-17663.09,Software & Cloud - Online
+2512,2025-06-27,4100,Retail,42798.22,Membership Revenue - Retail
+2513,2025-06-27,6000,Warehouse,-69816.92,Salaries - Warehouse
+2514,2025-06-27,6200,Retail,-123039.39,Marketing - Retail
+2515,2025-06-28,6100,Online,-2240.47,Rent - Online
+2516,2025-06-28,6300,Online,-81336.92,Logistics - Online
+2517,2025-06-28,6300,Warehouse,-20849.32,Logistics - Warehouse
+2518,2025-06-28,6600,Retail,-36668.13,Utilities - Retail
+2519,2025-07-01,4000,Retail,393877.1,Product Revenue - Retail
+2520,2025-07-01,4100,Retail,47917.12,Membership Revenue - Retail
+2521,2025-07-01,4100,Warehouse,5155.11,Membership Revenue - Warehouse
+2522,2025-07-01,6200,Warehouse,-25094.97,Marketing - Warehouse
+2523,2025-07-01,6500,HQ,-7254.98,Travel - HQ
+2524,2025-07-02,5000,Retail,-392619.4,Cost of Goods Sold - Retail
+2525,2025-07-02,6000,HQ,-187688.5,Salaries - HQ
+2526,2025-07-02,6000,Warehouse,-147987.0,Salaries - Warehouse
+2527,2025-07-02,6500,Warehouse,-3754.48,Travel - Warehouse
+2528,2025-07-03,4000,HQ,203365.86,Product Revenue - HQ
+2529,2025-07-03,4100,Online,75399.75,Membership Revenue - Online
+2530,2025-07-03,5000,HQ,-158527.86,Cost of Goods Sold - HQ
+2531,2025-07-03,5000,Retail,-506869.87,Cost of Goods Sold - Retail
+2532,2025-07-03,6200,HQ,-47367.32,Marketing - HQ
+2533,2025-07-03,6200,Online,-63170.7,Marketing - Online
+2534,2025-07-03,6200,Online,-157686.78,Marketing - Online
+2535,2025-07-03,6300,Warehouse,-30823.67,Logistics - Warehouse
+2536,2025-07-03,6500,Warehouse,-1791.98,Travel - Warehouse
+2537,2025-07-03,6600,Retail,-10267.79,Utilities - Retail
+2538,2025-07-04,4100,Retail,48648.12,Membership Revenue - Retail
+2539,2025-07-04,6200,Retail,-126269.65,Marketing - Retail
+2540,2025-07-04,6400,Warehouse,-1293.55,Software & Cloud - Warehouse
+2541,2025-07-04,6500,Retail,-9343.23,Travel - Retail
+2542,2025-07-04,6600,Online,-8493.53,Utilities - Online
+2543,2025-07-05,5000,Online,-423590.92,Cost of Goods Sold - Online
+2544,2025-07-05,5000,Warehouse,-34892.13,Cost of Goods Sold - Warehouse
+2545,2025-07-05,6500,Retail,-10630.54,Travel - Retail
+2546,2025-07-06,5000,Retail,-364711.68,Cost of Goods Sold - Retail
+2547,2025-07-06,5000,Retail,-426911.65,Cost of Goods Sold - Retail
+2548,2025-07-06,5000,Retail,-596845.28,Cost of Goods Sold - Retail
+2549,2025-07-06,5000,Online,-134809.41,Cost of Goods Sold - Online
+2550,2025-07-06,6000,Online,-327108.69,Salaries - Online
+2551,2025-07-06,6400,Retail,-74014.72,Software & Cloud - Retail
+2552,2025-07-06,6600,Retail,-14138.89,Utilities - Retail
+2553,2025-07-07,4100,HQ,19239.18,Membership Revenue - HQ
+2554,2025-07-07,5000,Warehouse,-369286.55,Cost of Goods Sold - Warehouse
+2555,2025-07-07,6400,Online,-32308.36,Software & Cloud - Online
+2556,2025-07-07,6400,Online,-44785.71,Software & Cloud - Online
+2557,2025-07-08,6000,HQ,-114593.85,Salaries - HQ
+2558,2025-07-08,6000,HQ,-115619.37,Salaries - HQ
+2559,2025-07-08,6000,Retail,-126761.21,Salaries - Retail
+2560,2025-07-08,6000,Warehouse,-105903.69,Salaries - Warehouse
+2561,2025-07-08,6200,Online,-69008.88,Marketing - Online
+2562,2025-07-09,5000,Warehouse,-43938.93,Cost of Goods Sold - Warehouse
+2563,2025-07-09,6100,Warehouse,-31553.87,Rent - Warehouse
+2564,2025-07-09,6200,HQ,-11061.48,Marketing - HQ
+2565,2025-07-09,6200,Retail,-90480.23,Marketing - Retail
+2566,2025-07-09,6400,HQ,-10167.58,Software & Cloud - HQ
+2567,2025-07-09,6600,HQ,-302.15,Utilities - HQ
+2568,2025-07-10,6400,Warehouse,-11375.9,Software & Cloud - Warehouse
+2569,2025-07-10,6400,Warehouse,-11315.71,Software & Cloud - Warehouse
+2570,2025-07-10,6500,Warehouse,-2235.19,Travel - Warehouse
+2571,2025-07-10,6600,Retail,-22319.19,Utilities - Retail
+2572,2025-07-10,6600,Online,-3310.98,Utilities - Online
+2573,2025-07-11,4100,Online,12147.3,Membership Revenue - Online
+2574,2025-07-11,6000,Online,-656029.86,Salaries - Online
+2575,2025-07-11,6200,Online,-98927.04,Marketing - Online
+2576,2025-07-11,6400,Online,-42283.2,Software & Cloud - Online
+2577,2025-07-11,6500,Retail,-7645.34,Travel - Retail
+2578,2025-07-11,6600,HQ,-4455.53,Utilities - HQ
+2579,2025-07-12,6000,Warehouse,-65260.89,Salaries - Warehouse
+2580,2025-07-12,6200,HQ,-11784.28,Marketing - HQ
+2581,2025-07-12,6300,Online,-24295.22,Logistics - Online
+2582,2025-07-13,5000,Warehouse,-150311.07,Cost of Goods Sold - Warehouse
+2583,2025-07-13,6300,HQ,-2711.73,Logistics - HQ
+2584,2025-07-13,6300,Online,-93363.08,Logistics - Online
+2585,2025-07-13,6600,Retail,-4579.64,Utilities - Retail
+2586,2025-07-14,4100,Online,55775.37,Membership Revenue - Online
+2587,2025-07-14,4100,Warehouse,16886.94,Membership Revenue - Warehouse
+2588,2025-07-14,6000,Retail,-177528.92,Salaries - Retail
+2589,2025-07-14,6100,Warehouse,-28377.02,Rent - Warehouse
+2590,2025-07-14,6600,Warehouse,-6368.45,Utilities - Warehouse
+2591,2025-07-15,4000,Retail,1685069.19,Product Revenue - Retail
+2592,2025-07-15,4000,Online,1916201.82,Product Revenue - Online
+2593,2025-07-15,6000,Retail,-134441.18,Salaries - Retail
+2594,2025-07-15,6300,Online,-34539.61,Logistics - Online
+2595,2025-07-15,6400,HQ,-11765.99,Software & Cloud - HQ
+2596,2025-07-16,4000,Warehouse,146034.31,Product Revenue - Warehouse
+2597,2025-07-16,5000,Online,-694706.26,Cost of Goods Sold - Online
+2598,2025-07-16,6200,Retail,-102763.43,Marketing - Retail
+2599,2025-07-16,6200,Warehouse,-4796.69,Marketing - Warehouse
+2600,2025-07-16,6400,Retail,-28746.56,Software & Cloud - Retail
+2601,2025-07-16,6500,Online,-15755.19,Travel - Online
+2602,2025-07-16,6600,Warehouse,-2866.21,Utilities - Warehouse
+2603,2025-07-17,4100,Retail,72853.04,Membership Revenue - Retail
+2604,2025-07-17,4100,Warehouse,9937.62,Membership Revenue - Warehouse
+2605,2025-07-17,4100,Warehouse,5255.57,Membership Revenue - Warehouse
+2606,2025-07-17,6000,Retail,-357945.68,Salaries - Retail
+2607,2025-07-17,6300,Warehouse,-17028.08,Logistics - Warehouse
+2608,2025-07-17,6600,Online,-1429.51,Utilities - Online
+2609,2025-07-18,6100,Warehouse,-31429.59,Rent - Warehouse
+2610,2025-07-18,6300,Retail,-119327.26,Logistics - Retail
+2611,2025-07-18,6400,Online,-10784.84,Software & Cloud - Online
+2612,2025-07-19,4000,HQ,174849.25,Product Revenue - HQ
+2613,2025-07-19,4000,HQ,490578.55,Product Revenue - HQ
+2614,2025-07-19,6100,HQ,-58058.18,Rent - HQ
+2615,2025-07-19,6100,Retail,-105404.19,Rent - Retail
+2616,2025-07-19,6100,Retail,-70608.54,Rent - Retail
+2617,2025-07-19,6200,Retail,-77885.12,Marketing - Retail
+2618,2025-07-19,6300,HQ,-31614.23,Logistics - HQ
+2619,2025-07-19,6400,Retail,-37252.38,Software & Cloud - Retail
+2620,2025-07-19,6600,HQ,-2014.41,Utilities - HQ
+2621,2025-07-20,4000,HQ,290872.19,Product Revenue - HQ
+2622,2025-07-20,4000,HQ,149188.12,Product Revenue - HQ
+2623,2025-07-20,4000,Warehouse,899932.25,Product Revenue - Warehouse
+2624,2025-07-20,6000,Online,-297658.07,Salaries - Online
+2625,2025-07-20,6100,HQ,-71195.19,Rent - HQ
+2626,2025-07-20,6200,HQ,-44236.72,Marketing - HQ
+2627,2025-07-20,6200,Warehouse,-38844.71,Marketing - Warehouse
+2628,2025-07-20,6500,Retail,-6374.02,Travel - Retail
+2629,2025-07-21,5000,Warehouse,-93413.13,Cost of Goods Sold - Warehouse
+2630,2025-07-21,6200,Online,-24401.19,Marketing - Online
+2631,2025-07-21,6300,Warehouse,-8656.71,Logistics - Warehouse
+2632,2025-07-21,6400,HQ,-16227.79,Software & Cloud - HQ
+2633,2025-07-21,6500,Warehouse,-3734.8,Travel - Warehouse
+2634,2025-07-22,4100,Online,60900.5,Membership Revenue - Online
+2635,2025-07-22,5000,HQ,-1488.53,Cost of Goods Sold - HQ
+2636,2025-07-22,6000,Retail,-289881.97,Salaries - Retail
+2637,2025-07-22,6300,Online,-102193.38,Logistics - Online
+2638,2025-07-22,6400,Warehouse,-7534.59,Software & Cloud - Warehouse
+2639,2025-07-22,6600,Warehouse,-8068.07,Utilities - Warehouse
+2640,2025-07-23,4000,Retail,874696.91,Product Revenue - Retail
+2641,2025-07-23,4100,HQ,16536.85,Membership Revenue - HQ
+2642,2025-07-23,6300,HQ,-47863.02,Logistics - HQ
+2643,2025-07-23,6400,Warehouse,-4748.22,Software & Cloud - Warehouse
+2644,2025-07-23,6600,Online,-29449.19,Utilities - Online
+2645,2025-07-23,6600,Online,-22252.9,Utilities - Online
+2646,2025-07-23,6600,Warehouse,-480.22,Utilities - Warehouse
+2647,2025-07-24,4000,Online,769198.78,Product Revenue - Online
+2648,2025-07-24,4000,Online,1859571.09,Product Revenue - Online
+2649,2025-07-24,4000,Warehouse,67592.76,Product Revenue - Warehouse
+2650,2025-07-24,6400,HQ,-16629.7,Software & Cloud - HQ
+2651,2025-07-26,4100,HQ,50243.98,Membership Revenue - HQ
+2652,2025-07-26,5000,HQ,-912776.77,Cost of Goods Sold - HQ
+2653,2025-07-26,5000,Online,-1502604.18,Cost of Goods Sold - Online
+2654,2025-07-26,6100,Online,-139556.73,Rent - Online
+2655,2025-07-26,6500,HQ,-11713.91,Travel - HQ
+2656,2025-07-26,6500,Retail,-6705.89,Travel - Retail
+2657,2025-07-26,6600,HQ,-8050.91,Utilities - HQ
+2658,2025-07-27,4000,Retail,394005.2,Product Revenue - Retail
+2659,2025-07-27,6100,Retail,-102020.99,Rent - Retail
+2660,2025-07-27,6100,Online,-52501.53,Rent - Online
+2661,2025-07-27,6500,Online,-21430.41,Travel - Online
+2662,2025-07-28,4100,Warehouse,16786.51,Membership Revenue - Warehouse
+2663,2025-07-28,6100,Online,-188008.41,Rent - Online
+2664,2025-07-28,6200,HQ,-12267.83,Marketing - HQ
+2665,2025-07-28,6200,Warehouse,-18224.79,Marketing - Warehouse
+2666,2025-07-28,6300,Retail,-83805.7,Logistics - Retail
+2667,2025-07-28,6500,Online,-18709.26,Travel - Online
+2668,2025-07-28,6500,Warehouse,-729.56,Travel - Warehouse
+2669,2025-07-28,6600,HQ,-6030.84,Utilities - HQ
+2670,2025-08-01,4000,Online,654691.92,Product Revenue - Online
+2671,2025-08-01,4000,Warehouse,962722.44,Product Revenue - Warehouse
+2672,2025-08-01,5000,HQ,-406407.74,Cost of Goods Sold - HQ
+2673,2025-08-01,6000,Online,-405060.81,Salaries - Online
+2674,2025-08-01,6200,Retail,-86423.46,Marketing - Retail
+2675,2025-08-01,6300,Online,-10105.94,Logistics - Online
+2676,2025-08-01,6400,Online,-56967.73,Software & Cloud - Online
+2677,2025-08-02,4100,HQ,50133.18,Membership Revenue - HQ
+2678,2025-08-02,4100,Online,64685.15,Membership Revenue - Online
+2679,2025-08-02,5000,Retail,-927702.79,Cost of Goods Sold - Retail
+2680,2025-08-02,6300,Warehouse,-10445.59,Logistics - Warehouse
+2681,2025-08-02,6500,Retail,-3453.61,Travel - Retail
+2682,2025-08-03,4000,Retail,223656.4,Product Revenue - Retail
+2683,2025-08-03,5000,Warehouse,-366745.08,Cost of Goods Sold - Warehouse
+2684,2025-08-03,6100,Online,-84398.61,Rent - Online
+2685,2025-08-04,4000,Online,1121202.92,Product Revenue - Online
+2686,2025-08-04,4100,HQ,45414.85,Membership Revenue - HQ
+2687,2025-08-04,6000,HQ,-223876.62,Salaries - HQ
+2688,2025-08-04,6000,Retail,-158202.18,Salaries - Retail
+2689,2025-08-04,6100,HQ,-29454.08,Rent - HQ
+2690,2025-08-04,6200,Warehouse,-30629.08,Marketing - Warehouse
+2691,2025-08-04,6300,Online,-3476.4,Logistics - Online
+2692,2025-08-04,6500,Warehouse,-4961.83,Travel - Warehouse
+2693,2025-08-05,4100,Retail,31202.74,Membership Revenue - Retail
+2694,2025-08-05,4100,Online,91092.63,Membership Revenue - Online
+2695,2025-08-05,6200,Warehouse,-62282.89,Marketing - Warehouse
+2696,2025-08-05,6300,Online,-112482.76,Logistics - Online
+2697,2025-08-05,6500,Warehouse,-5288.62,Travel - Warehouse
+2698,2025-08-05,6600,Online,-21727.87,Utilities - Online
+2699,2025-08-05,6600,Warehouse,-4681.67,Utilities - Warehouse
+2700,2025-08-06,4100,Warehouse,2155.38,Membership Revenue - Warehouse
+2701,2025-08-06,5000,Online,-1055157.15,Cost of Goods Sold - Online
+2702,2025-08-06,6100,Retail,-97698.05,Rent - Retail
+2703,2025-08-06,6200,HQ,-56253.73,Marketing - HQ
+2704,2025-08-06,6200,Retail,-59220.19,Marketing - Retail
+2705,2025-08-06,6400,Retail,-40223.14,Software & Cloud - Retail
+2706,2025-08-06,6400,Warehouse,-25576.91,Software & Cloud - Warehouse
+2707,2025-08-07,5000,HQ,-411917.36,Cost of Goods Sold - HQ
+2708,2025-08-07,6000,Warehouse,-31581.17,Salaries - Warehouse
+2709,2025-08-07,6200,Retail,-69774.11,Marketing - Retail
+2710,2025-08-07,6500,Retail,-4980.47,Travel - Retail
+2711,2025-08-07,6600,HQ,-3225.5,Utilities - HQ
+2712,2025-08-08,5000,HQ,-276545.49,Cost of Goods Sold - HQ
+2713,2025-08-08,6000,HQ,-22857.01,Salaries - HQ
+2714,2025-08-08,6000,Warehouse,-36153.45,Salaries - Warehouse
+2715,2025-08-08,6200,Online,-98509.37,Marketing - Online
+2716,2025-08-08,6400,HQ,-45508.17,Software & Cloud - HQ
+2717,2025-08-09,6100,Retail,-173639.93,Rent - Retail
+2718,2025-08-09,6100,Online,-30055.22,Rent - Online
+2719,2025-08-09,6300,Online,-86970.12,Logistics - Online
+2720,2025-08-09,6300,Warehouse,-23346.15,Logistics - Warehouse
+2721,2025-08-09,6500,Retail,-9821.75,Travel - Retail
+2722,2025-08-09,6600,Online,-8939.19,Utilities - Online
+2723,2025-08-10,6000,Warehouse,-81329.54,Salaries - Warehouse
+2724,2025-08-10,6500,HQ,-7398.66,Travel - HQ
+2725,2025-08-10,6600,Online,-25668.47,Utilities - Online
+2726,2025-08-11,4000,Online,1590231.96,Product Revenue - Online
+2727,2025-08-11,4100,Online,50170.4,Membership Revenue - Online
+2728,2025-08-11,6400,Retail,-53073.26,Software & Cloud - Retail
+2729,2025-08-11,6400,Online,-42628.07,Software & Cloud - Online
+2730,2025-08-11,6400,Online,-9134.4,Software & Cloud - Online
+2731,2025-08-11,6600,Retail,-20310.26,Utilities - Retail
+2732,2025-08-13,6100,HQ,-11982.58,Rent - HQ
+2733,2025-08-13,6400,HQ,-3687.81,Software & Cloud - HQ
+2734,2025-08-13,6600,Warehouse,-6057.03,Utilities - Warehouse
+2735,2025-08-14,6000,Retail,-1170731.08,Salaries - Retail
+2736,2025-08-14,6200,Warehouse,-24048.94,Marketing - Warehouse
+2737,2025-08-15,6000,Online,-1129181.02,Salaries - Online
+2738,2025-08-16,4000,HQ,264551.7,Product Revenue - HQ
+2739,2025-08-16,6000,HQ,-311958.04,Salaries - HQ
+2740,2025-08-16,6600,HQ,-6861.1,Utilities - HQ
+2741,2025-08-16,6600,Retail,-17753.11,Utilities - Retail
+2742,2025-08-17,4000,Retail,2578838.11,Product Revenue - Retail
+2743,2025-08-17,4100,Warehouse,23695.63,Membership Revenue - Warehouse
+2744,2025-08-17,6100,Warehouse,-67814.07,Rent - Warehouse
+2745,2025-08-17,6200,HQ,-50200.95,Marketing - HQ
+2746,2025-08-17,6500,Online,-2263.45,Travel - Online
+2747,2025-08-18,4000,Warehouse,151907.2,Product Revenue - Warehouse
+2748,2025-08-18,6100,HQ,-19018.57,Rent - HQ
+2749,2025-08-18,6600,HQ,-4228.74,Utilities - HQ
+2750,2025-08-19,4000,Online,1527702.89,Product Revenue - Online
+2751,2025-08-19,5000,Online,-537000.99,Cost of Goods Sold - Online
+2752,2025-08-19,5000,Online,-1013838.35,Cost of Goods Sold - Online
+2753,2025-08-19,6200,Online,-176210.38,Marketing - Online
+2754,2025-08-19,6300,Online,-53991.0,Logistics - Online
+2755,2025-08-19,6500,HQ,-6191.68,Travel - HQ
+2756,2025-08-19,6500,Retail,-16234.22,Travel - Retail
+2757,2025-08-19,6500,Online,-7855.2,Travel - Online
+2758,2025-08-19,6600,HQ,-7319.76,Utilities - HQ
+2759,2025-08-19,6600,Online,-3817.91,Utilities - Online
+2760,2025-08-20,5000,Warehouse,-398778.96,Cost of Goods Sold - Warehouse
+2761,2025-08-20,6100,Online,-34633.88,Rent - Online
+2762,2025-08-20,6200,Online,-181632.86,Marketing - Online
+2763,2025-08-20,6400,Online,-40328.87,Software & Cloud - Online
+2764,2025-08-20,6500,Online,-15530.48,Travel - Online
+2765,2025-08-20,6600,Warehouse,-5753.79,Utilities - Warehouse
+2766,2025-08-21,4100,Retail,26573.95,Membership Revenue - Retail
+2767,2025-08-21,4100,Warehouse,31921.9,Membership Revenue - Warehouse
+2768,2025-08-21,5000,Retail,-888913.37,Cost of Goods Sold - Retail
+2769,2025-08-21,6300,HQ,-61075.56,Logistics - HQ
+2770,2025-08-21,6400,Retail,-36784.29,Software & Cloud - Retail
+2771,2025-08-22,6300,Retail,-143223.43,Logistics - Retail
+2772,2025-08-22,6300,Warehouse,-27634.48,Logistics - Warehouse
+2773,2025-08-23,4000,HQ,432515.5,Product Revenue - HQ
+2774,2025-08-23,4100,Retail,45662.94,Membership Revenue - Retail
+2775,2025-08-24,4000,Retail,960250.39,Product Revenue - Retail
+2776,2025-08-24,5000,Warehouse,-127605.92,Cost of Goods Sold - Warehouse
+2777,2025-08-24,6000,Warehouse,-83681.66,Salaries - Warehouse
+2778,2025-08-24,6000,Warehouse,-70975.55,Salaries - Warehouse
+2779,2025-08-24,6100,Online,-226226.75,Rent - Online
+2780,2025-08-24,6300,HQ,-43542.58,Logistics - HQ
+2781,2025-08-24,6500,HQ,-5854.89,Travel - HQ
+2782,2025-08-25,4000,HQ,635740.82,Product Revenue - HQ
+2783,2025-08-25,6100,Warehouse,-31899.0,Rent - Warehouse
+2784,2025-08-26,5000,Retail,-908355.17,Cost of Goods Sold - Retail
+2785,2025-08-26,6100,HQ,-39517.31,Rent - HQ
+2786,2025-08-26,6200,HQ,-81626.87,Marketing - HQ
+2787,2025-08-26,6200,Online,-30481.99,Marketing - Online
+2788,2025-08-26,6300,Retail,-139990.52,Logistics - Retail
+2789,2025-08-26,6600,Retail,-12526.45,Utilities - Retail
+2790,2025-08-27,4100,Retail,15484.9,Membership Revenue - Retail
+2791,2025-08-27,5000,Online,-495136.05,Cost of Goods Sold - Online
+2792,2025-08-27,6100,HQ,-36836.81,Rent - HQ
+2793,2025-08-27,6200,Retail,-104110.25,Marketing - Retail
+2794,2025-08-27,6500,Retail,-11576.64,Travel - Retail
+2795,2025-08-27,6500,Online,-7221.13,Travel - Online
+2796,2025-08-27,6500,Online,-12626.73,Travel - Online
+2797,2025-08-27,6600,HQ,-5064.55,Utilities - HQ
+2798,2025-08-28,4000,HQ,537498.75,Product Revenue - HQ
+2799,2025-08-28,4000,Warehouse,193802.38,Product Revenue - Warehouse
+2800,2025-08-28,4100,Retail,63990.49,Membership Revenue - Retail
+2801,2025-08-28,6200,Retail,-102568.69,Marketing - Retail
+2802,2025-08-28,6400,Warehouse,-4601.29,Software & Cloud - Warehouse
+2803,2025-09-01,4100,Retail,138946.86,Membership Revenue - Retail
+2804,2025-09-01,6000,HQ,-266077.05,Salaries - HQ
+2805,2025-09-01,6400,Warehouse,-8543.48,Software & Cloud - Warehouse
+2806,2025-09-01,6600,Retail,-24659.43,Utilities - Retail
+2807,2025-09-02,6200,Warehouse,-51293.04,Marketing - Warehouse
+2808,2025-09-02,6300,Retail,-25063.21,Logistics - Retail
+2809,2025-09-03,6100,Retail,-94374.46,Rent - Retail
+2810,2025-09-03,6200,Online,-34326.99,Marketing - Online
+2811,2025-09-03,6500,HQ,-10735.98,Travel - HQ
+2812,2025-09-03,6500,HQ,-5413.53,Travel - HQ
+2813,2025-09-03,6600,Warehouse,-14190.05,Utilities - Warehouse
+2814,2025-09-04,4000,Warehouse,442201.22,Product Revenue - Warehouse
+2815,2025-09-04,4100,HQ,12311.82,Membership Revenue - HQ
+2816,2025-09-04,5000,Retail,-1238065.06,Cost of Goods Sold - Retail
+2817,2025-09-04,6000,Online,-348767.69,Salaries - Online
+2818,2025-09-04,6300,Online,-120228.03,Logistics - Online
+2819,2025-09-04,6300,Warehouse,-34678.35,Logistics - Warehouse
+2820,2025-09-04,6400,Retail,-30603.75,Software & Cloud - Retail
+2821,2025-09-04,6400,Online,-30511.29,Software & Cloud - Online
+2822,2025-09-04,6500,Warehouse,-261.9,Travel - Warehouse
+2823,2025-09-04,6600,Online,-32978.1,Utilities - Online
+2824,2025-09-04,6600,Online,-25499.29,Utilities - Online
+2825,2025-09-05,6200,HQ,-3872.54,Marketing - HQ
+2826,2025-09-05,6200,Retail,-82366.18,Marketing - Retail
+2827,2025-09-05,6300,Online,-19793.51,Logistics - Online
+2828,2025-09-06,6000,Warehouse,-125590.82,Salaries - Warehouse
+2829,2025-09-06,6100,Online,-91546.3,Rent - Online
+2830,2025-09-07,4000,Online,767607.67,Product Revenue - Online
+2831,2025-09-07,6100,HQ,-41944.7,Rent - HQ
+2832,2025-09-07,6200,Online,-83115.04,Marketing - Online
+2833,2025-09-07,6500,Online,-12521.15,Travel - Online
+2834,2025-09-08,5000,HQ,-252395.67,Cost of Goods Sold - HQ
+2835,2025-09-08,6300,Retail,-108290.83,Logistics - Retail
+2836,2025-09-08,6400,HQ,-9512.51,Software & Cloud - HQ
+2837,2025-09-09,5000,HQ,-144055.33,Cost of Goods Sold - HQ
+2838,2025-09-09,6200,HQ,-40656.76,Marketing - HQ
+2839,2025-09-09,6500,Warehouse,-4583.91,Travel - Warehouse
+2840,2025-09-09,6600,HQ,-6120.13,Utilities - HQ
+2841,2025-09-10,4000,Online,936871.97,Product Revenue - Online
+2842,2025-09-10,4000,Warehouse,649274.55,Product Revenue - Warehouse
+2843,2025-09-10,6100,Online,-91249.88,Rent - Online
+2844,2025-09-10,6300,HQ,-43609.07,Logistics - HQ
+2845,2025-09-10,6400,Retail,-34517.64,Software & Cloud - Retail
+2846,2025-09-10,6600,Warehouse,-974.82,Utilities - Warehouse
+2847,2025-09-11,5000,Online,-702660.51,Cost of Goods Sold - Online
+2848,2025-09-11,6200,Online,-105701.07,Marketing - Online
+2849,2025-09-11,6600,Retail,-1490.96,Utilities - Retail
+2850,2025-09-12,4000,HQ,415922.42,Product Revenue - HQ
+2851,2025-09-12,4100,HQ,206.58,Membership Revenue - HQ
+2852,2025-09-12,4100,Warehouse,6777.08,Membership Revenue - Warehouse
+2853,2025-09-12,5000,HQ,-197857.88,Cost of Goods Sold - HQ
+2854,2025-09-12,6100,Retail,-106577.91,Rent - Retail
+2855,2025-09-12,6500,HQ,-1565.99,Travel - HQ
+2856,2025-09-12,6500,Warehouse,-1687.99,Travel - Warehouse
+2857,2025-09-12,6500,Warehouse,-2207.62,Travel - Warehouse
+2858,2025-09-13,4000,HQ,481951.2,Product Revenue - HQ
+2859,2025-09-13,4100,Online,34398.52,Membership Revenue - Online
+2860,2025-09-13,6000,Retail,-194206.57,Salaries - Retail
+2861,2025-09-13,6300,HQ,-29377.77,Logistics - HQ
+2862,2025-09-13,6300,Warehouse,-22979.31,Logistics - Warehouse
+2863,2025-09-13,6500,HQ,-2108.17,Travel - HQ
+2864,2025-09-13,6600,Retail,-30510.05,Utilities - Retail
+2865,2025-09-14,6200,HQ,-73694.82,Marketing - HQ
+2866,2025-09-14,6400,Retail,-11589.34,Software & Cloud - Retail
+2867,2025-09-15,4000,HQ,417557.92,Product Revenue - HQ
+2868,2025-09-15,6100,Online,-98715.55,Rent - Online
+2869,2025-09-15,6100,Warehouse,-45295.83,Rent - Warehouse
+2870,2025-09-15,6200,Online,-134431.11,Marketing - Online
+2871,2025-09-15,6300,Retail,-46959.42,Logistics - Retail
+2872,2025-09-15,6400,HQ,-25922.54,Software & Cloud - HQ
+2873,2025-09-15,6400,HQ,-26599.68,Software & Cloud - HQ
+2874,2025-09-15,6400,Online,-16672.81,Software & Cloud - Online
+2875,2025-09-16,5000,Warehouse,-256594.66,Cost of Goods Sold - Warehouse
+2876,2025-09-16,6000,HQ,-303911.51,Salaries - HQ
+2877,2025-09-16,6100,Retail,-45865.49,Rent - Retail
+2878,2025-09-16,6300,Online,-80843.62,Logistics - Online
+2879,2025-09-17,4100,HQ,22446.61,Membership Revenue - HQ
+2880,2025-09-17,4100,Retail,12528.52,Membership Revenue - Retail
+2881,2025-09-17,4100,Online,65023.92,Membership Revenue - Online
+2882,2025-09-17,5000,Retail,-823917.66,Cost of Goods Sold - Retail
+2883,2025-09-17,6500,Retail,-15081.59,Travel - Retail
+2884,2025-09-17,6500,Online,-11706.19,Travel - Online
+2885,2025-09-18,6100,HQ,-65757.48,Rent - HQ
+2886,2025-09-18,6500,Warehouse,-3162.6,Travel - Warehouse
+2887,2025-09-19,4000,Warehouse,24580.05,Product Revenue - Warehouse
+2888,2025-09-19,4100,HQ,13208.97,Membership Revenue - HQ
+2889,2025-09-19,6100,Warehouse,-8035.27,Rent - Warehouse
+2890,2025-09-19,6200,HQ,-25349.59,Marketing - HQ
+2891,2025-09-19,6200,Retail,-229523.3,Marketing - Retail
+2892,2025-09-19,6300,HQ,-28211.05,Logistics - HQ
+2893,2025-09-19,6400,Online,-72054.71,Software & Cloud - Online
+2894,2025-09-19,6400,Warehouse,-10598.49,Software & Cloud - Warehouse
+2895,2025-09-20,4000,HQ,362193.52,Product Revenue - HQ
+2896,2025-09-20,4000,Retail,1871322.15,Product Revenue - Retail
+2897,2025-09-20,4100,Online,32302.88,Membership Revenue - Online
+2898,2025-09-20,5000,HQ,-45983.44,Cost of Goods Sold - HQ
+2899,2025-09-20,6000,Online,-1060692.76,Salaries - Online
+2900,2025-09-20,6500,Retail,-23407.31,Travel - Retail
+2901,2025-09-20,6600,HQ,-19876.84,Utilities - HQ
+2902,2025-09-21,5000,Online,-798364.46,Cost of Goods Sold - Online
+2903,2025-09-21,6000,Warehouse,-95716.46,Salaries - Warehouse
+2904,2025-09-21,6000,Warehouse,-10064.78,Salaries - Warehouse
+2905,2025-09-22,4000,Retail,1259630.32,Product Revenue - Retail
+2906,2025-09-22,6000,Warehouse,-146817.55,Salaries - Warehouse
+2907,2025-09-22,6100,HQ,-13970.88,Rent - HQ
+2908,2025-09-22,6100,Online,-35068.81,Rent - Online
+2909,2025-09-22,6200,Warehouse,-36749.07,Marketing - Warehouse
+2910,2025-09-22,6300,Retail,-55626.07,Logistics - Retail
+2911,2025-09-22,6400,Online,-20665.65,Software & Cloud - Online
+2912,2025-09-23,4000,Online,1049487.25,Product Revenue - Online
+2913,2025-09-23,4100,HQ,16667.94,Membership Revenue - HQ
+2914,2025-09-23,5000,HQ,-296634.15,Cost of Goods Sold - HQ
+2915,2025-09-23,5000,Warehouse,-2840.26,Cost of Goods Sold - Warehouse
+2916,2025-09-23,6100,Retail,-81671.19,Rent - Retail
+2917,2025-09-23,6200,Online,-13733.77,Marketing - Online
+2918,2025-09-23,6400,Warehouse,-11610.01,Software & Cloud - Warehouse
+2919,2025-09-24,5000,Online,-510831.41,Cost of Goods Sold - Online
+2920,2025-09-24,6100,Warehouse,-23715.45,Rent - Warehouse
+2921,2025-09-24,6100,Warehouse,-6223.53,Rent - Warehouse
+2922,2025-09-24,6400,Retail,-35109.59,Software & Cloud - Retail
+2923,2025-09-25,5000,Warehouse,-175400.94,Cost of Goods Sold - Warehouse
+2924,2025-09-26,4100,Retail,7409.01,Membership Revenue - Retail
+2925,2025-09-26,4100,Warehouse,49077.16,Membership Revenue - Warehouse
+2926,2025-09-26,5000,Online,-852103.89,Cost of Goods Sold - Online
+2927,2025-09-26,5000,Warehouse,-339219.11,Cost of Goods Sold - Warehouse
+2928,2025-09-26,6000,Retail,-343275.15,Salaries - Retail
+2929,2025-09-26,6400,Warehouse,-921.13,Software & Cloud - Warehouse
+2930,2025-09-26,6500,Online,-9886.26,Travel - Online
+2931,2025-09-27,4000,Online,1302419.62,Product Revenue - Online
+2932,2025-09-27,6000,Retail,-491082.38,Salaries - Retail
+2933,2025-09-28,4100,Online,42404.22,Membership Revenue - Online
+2934,2025-09-28,6500,Online,-14881.1,Travel - Online
+2935,2025-10-01,6000,HQ,-99473.21,Salaries - HQ
+2936,2025-10-01,6200,Online,-108739.51,Marketing - Online
+2937,2025-10-01,6600,Warehouse,-5448.5,Utilities - Warehouse
+2938,2025-10-01,6600,Warehouse,-2271.8,Utilities - Warehouse
+2939,2025-10-02,5000,Warehouse,-529882.51,Cost of Goods Sold - Warehouse
+2940,2025-10-02,6000,HQ,-93331.42,Salaries - HQ
+2941,2025-10-02,6000,Retail,-210915.98,Salaries - Retail
+2942,2025-10-02,6500,Online,-8136.61,Travel - Online
+2943,2025-10-02,6600,Online,-51127.85,Utilities - Online
+2944,2025-10-03,4000,Online,2326360.35,Product Revenue - Online
+2945,2025-10-03,5000,HQ,-534689.2,Cost of Goods Sold - HQ
+2946,2025-10-03,6000,HQ,-43105.92,Salaries - HQ
+2947,2025-10-03,6400,Online,-63830.3,Software & Cloud - Online
+2948,2025-10-03,6400,Online,-7079.3,Software & Cloud - Online
+2949,2025-10-03,6400,Warehouse,-14538.55,Software & Cloud - Warehouse
+2950,2025-10-04,4100,Online,6087.56,Membership Revenue - Online
+2951,2025-10-04,5000,HQ,-28927.22,Cost of Goods Sold - HQ
+2952,2025-10-04,6300,Retail,-46919.38,Logistics - Retail
+2953,2025-10-04,6300,Retail,-111836.28,Logistics - Retail
+2954,2025-10-04,6300,Warehouse,-32371.87,Logistics - Warehouse
+2955,2025-10-04,6400,Online,-5783.44,Software & Cloud - Online
+2956,2025-10-05,4000,HQ,1296570.02,Product Revenue - HQ
+2957,2025-10-05,4000,Retail,3865439.67,Product Revenue - Retail
+2958,2025-10-05,4100,Warehouse,9485.56,Membership Revenue - Warehouse
+2959,2025-10-05,6000,HQ,-112944.61,Salaries - HQ
+2960,2025-10-05,6100,Retail,-2290.35,Rent - Retail
+2961,2025-10-05,6100,Online,-166903.73,Rent - Online
+2962,2025-10-05,6500,Warehouse,-2889.81,Travel - Warehouse
+2963,2025-10-06,6300,Warehouse,-21584.07,Logistics - Warehouse
+2964,2025-10-06,6400,HQ,-16555.2,Software & Cloud - HQ
+2965,2025-10-06,6400,Warehouse,-5788.97,Software & Cloud - Warehouse
+2966,2025-10-06,6400,Warehouse,-5137.8,Software & Cloud - Warehouse
+2967,2025-10-06,6500,HQ,-5187.74,Travel - HQ
+2968,2025-10-07,4100,Online,76955.42,Membership Revenue - Online
+2969,2025-10-07,6000,Warehouse,-140424.35,Salaries - Warehouse
+2970,2025-10-07,6200,Retail,-187478.87,Marketing - Retail
+2971,2025-10-07,6300,HQ,-44891.73,Logistics - HQ
+2972,2025-10-07,6300,Warehouse,-29329.2,Logistics - Warehouse
+2973,2025-10-07,6400,HQ,-10362.58,Software & Cloud - HQ
+2974,2025-10-07,6500,HQ,-1564.55,Travel - HQ
+2975,2025-10-08,4000,Retail,1637926.28,Product Revenue - Retail
+2976,2025-10-08,6000,HQ,-66689.93,Salaries - HQ
+2977,2025-10-08,6100,HQ,-41497.38,Rent - HQ
+2978,2025-10-08,6100,Retail,-117727.8,Rent - Retail
+2979,2025-10-08,6100,Warehouse,-36249.88,Rent - Warehouse
+2980,2025-10-09,4100,HQ,37367.86,Membership Revenue - HQ
+2981,2025-10-09,4100,Retail,118995.51,Membership Revenue - Retail
+2982,2025-10-09,6000,Retail,-422865.4,Salaries - Retail
+2983,2025-10-09,6300,HQ,-113944.67,Logistics - HQ
+2984,2025-10-09,6600,Online,-14175.64,Utilities - Online
+2985,2025-10-10,6000,Retail,-100766.68,Salaries - Retail
+2986,2025-10-10,6200,Retail,-159724.5,Marketing - Retail
+2987,2025-10-10,6400,HQ,-8548.83,Software & Cloud - HQ
+2988,2025-10-10,6500,HQ,-2828.15,Travel - HQ
+2989,2025-10-11,4100,HQ,40200.76,Membership Revenue - HQ
+2990,2025-10-11,6000,Retail,-91084.56,Salaries - Retail
+2991,2025-10-11,6000,Warehouse,-125394.4,Salaries - Warehouse
+2992,2025-10-11,6400,Retail,-32343.08,Software & Cloud - Retail
+2993,2025-10-11,6500,HQ,-10271.86,Travel - HQ
+2994,2025-10-11,6600,HQ,-1665.56,Utilities - HQ
+2995,2025-10-13,4100,Online,89988.69,Membership Revenue - Online
+2996,2025-10-13,5000,Retail,-880899.1,Cost of Goods Sold - Retail
+2997,2025-10-13,5000,Warehouse,-216276.52,Cost of Goods Sold - Warehouse
+2998,2025-10-13,6000,Warehouse,-54808.59,Salaries - Warehouse
+2999,2025-10-13,6300,Retail,-123318.3,Logistics - Retail
+3000,2025-10-14,6200,Retail,-120222.25,Marketing - Retail
+3001,2025-10-14,6200,Retail,-107385.38,Marketing - Retail
+3002,2025-10-14,6300,Online,-237327.03,Logistics - Online
+3003,2025-10-14,6400,Warehouse,-825.28,Software & Cloud - Warehouse
+3004,2025-10-14,6600,HQ,-9361.03,Utilities - HQ
+3005,2025-10-15,4100,Online,50471.15,Membership Revenue - Online
+3006,2025-10-15,5000,Retail,-161186.55,Cost of Goods Sold - Retail
+3007,2025-10-15,6100,Retail,-115344.45,Rent - Retail
+3008,2025-10-15,6400,Retail,-36473.33,Software & Cloud - Retail
+3009,2025-10-16,4000,Online,2391320.56,Product Revenue - Online
+3010,2025-10-16,6200,Warehouse,-137116.67,Marketing - Warehouse
+3011,2025-10-17,4100,HQ,11206.22,Membership Revenue - HQ
+3012,2025-10-17,5000,Online,-1294950.13,Cost of Goods Sold - Online
+3013,2025-10-17,5000,Warehouse,-264994.93,Cost of Goods Sold - Warehouse
+3014,2025-10-17,6400,Retail,-30688.58,Software & Cloud - Retail
+3015,2025-10-17,6600,HQ,-3218.26,Utilities - HQ
+3016,2025-10-17,6600,HQ,-5736.63,Utilities - HQ
+3017,2025-10-18,4000,Warehouse,854983.76,Product Revenue - Warehouse
+3018,2025-10-18,4100,Online,45260.43,Membership Revenue - Online
+3019,2025-10-18,6200,Retail,-201268.45,Marketing - Retail
+3020,2025-10-18,6200,Warehouse,-41541.8,Marketing - Warehouse
+3021,2025-10-18,6400,Online,-53138.7,Software & Cloud - Online
+3022,2025-10-18,6500,Warehouse,-1590.62,Travel - Warehouse
+3023,2025-10-18,6600,Retail,-33724.93,Utilities - Retail
+3024,2025-10-18,6600,Warehouse,-840.39,Utilities - Warehouse
+3025,2025-10-19,5000,Retail,-453591.13,Cost of Goods Sold - Retail
+3026,2025-10-19,6400,Retail,-39791.15,Software & Cloud - Retail
+3027,2025-10-20,5000,Retail,-1200514.01,Cost of Goods Sold - Retail
+3028,2025-10-20,6100,Retail,-116404.69,Rent - Retail
+3029,2025-10-20,6500,Retail,-15818.53,Travel - Retail
+3030,2025-10-20,6500,Warehouse,-5481.59,Travel - Warehouse
+3031,2025-10-21,4000,Warehouse,853745.74,Product Revenue - Warehouse
+3032,2025-10-21,6200,Online,-768295.08,Marketing - Online
+3033,2025-10-21,6500,Retail,-21282.12,Travel - Retail
+3034,2025-10-22,5000,HQ,-43636.11,Cost of Goods Sold - HQ
+3035,2025-10-22,6100,HQ,-86730.34,Rent - HQ
+3036,2025-10-22,6100,Warehouse,-44666.43,Rent - Warehouse
+3037,2025-10-22,6400,Online,-24071.16,Software & Cloud - Online
+3038,2025-10-23,5000,HQ,-716143.23,Cost of Goods Sold - HQ
+3039,2025-10-23,6000,Online,-810422.85,Salaries - Online
+3040,2025-10-23,6100,Online,-133101.48,Rent - Online
+3041,2025-10-23,6200,HQ,-94595.81,Marketing - HQ
+3042,2025-10-23,6300,Retail,-35436.63,Logistics - Retail
+3043,2025-10-23,6300,Warehouse,-338.2,Logistics - Warehouse
+3044,2025-10-23,6500,Warehouse,-3899.38,Travel - Warehouse
+3045,2025-10-24,6200,HQ,-87837.25,Marketing - HQ
+3046,2025-10-24,6500,HQ,-865.44,Travel - HQ
+3047,2025-10-25,4000,Retail,916597.32,Product Revenue - Retail
+3048,2025-10-25,4100,Retail,159598.83,Membership Revenue - Retail
+3049,2025-10-25,5000,Online,-2568815.89,Cost of Goods Sold - Online
+3050,2025-10-25,5000,Warehouse,-69414.71,Cost of Goods Sold - Warehouse
+3051,2025-10-25,6000,Online,-697940.1,Salaries - Online
+3052,2025-10-25,6500,Online,-12004.18,Travel - Online
+3053,2025-10-26,4000,HQ,1394479.06,Product Revenue - HQ
+3054,2025-10-26,4100,HQ,13120.38,Membership Revenue - HQ
+3055,2025-10-26,5000,Retail,-726776.97,Cost of Goods Sold - Retail
+3056,2025-10-26,6000,Retail,-401894.11,Salaries - Retail
+3057,2025-10-26,6300,Online,-208869.26,Logistics - Online
+3058,2025-10-26,6300,Warehouse,-15782.05,Logistics - Warehouse
+3059,2025-10-26,6400,HQ,-16113.39,Software & Cloud - HQ
+3060,2025-10-26,6400,Retail,-5840.7,Software & Cloud - Retail
+3061,2025-10-27,4000,Online,2455528.24,Product Revenue - Online
+3062,2025-10-27,4100,Warehouse,68728.04,Membership Revenue - Warehouse
+3063,2025-10-27,5000,Online,-598055.71,Cost of Goods Sold - Online
+3064,2025-10-27,6100,Online,-77575.34,Rent - Online
+3065,2025-10-27,6200,HQ,-85988.01,Marketing - HQ
+3066,2025-10-27,6400,Warehouse,-6633.51,Software & Cloud - Warehouse
+3067,2025-10-27,6600,Warehouse,-5248.44,Utilities - Warehouse
+3068,2025-10-28,4100,HQ,31454.16,Membership Revenue - HQ
+3069,2025-10-28,5000,HQ,-378954.05,Cost of Goods Sold - HQ
+3070,2025-10-28,6200,HQ,-51553.65,Marketing - HQ
+3071,2025-10-28,6500,Online,-22242.57,Travel - Online
+3072,2025-10-28,6600,HQ,-1152.13,Utilities - HQ
+3073,2025-10-28,6600,Retail,-14634.38,Utilities - Retail
+3074,2025-11-01,4000,Retail,1702838.44,Product Revenue - Retail
+3075,2025-11-01,4100,Online,63584.07,Membership Revenue - Online
+3076,2025-11-01,6200,Retail,-145939.51,Marketing - Retail
+3077,2025-11-01,6500,HQ,-6473.11,Travel - HQ
+3078,2025-11-02,4000,Retail,885839.72,Product Revenue - Retail
+3079,2025-11-02,6000,Retail,-223683.22,Salaries - Retail
+3080,2025-11-02,6300,Online,-13117.3,Logistics - Online
+3081,2025-11-02,6300,Online,-65488.62,Logistics - Online
+3082,2025-11-02,6500,Retail,-3109.37,Travel - Retail
+3083,2025-11-03,4000,Warehouse,592235.22,Product Revenue - Warehouse
+3084,2025-11-03,4100,Retail,138721.28,Membership Revenue - Retail
+3085,2025-11-03,5000,HQ,-65666.91,Cost of Goods Sold - HQ
+3086,2025-11-03,5000,Retail,-245138.67,Cost of Goods Sold - Retail
+3087,2025-11-03,6100,Online,-38170.06,Rent - Online
+3088,2025-11-03,6200,Online,-197009.57,Marketing - Online
+3089,2025-11-03,6400,Retail,-48736.39,Software & Cloud - Retail
+3090,2025-11-04,5000,Warehouse,-703671.52,Cost of Goods Sold - Warehouse
+3091,2025-11-04,6000,Retail,-355153.4,Salaries - Retail
+3092,2025-11-04,6100,Warehouse,-44634.6,Rent - Warehouse
+3093,2025-11-04,6300,Warehouse,-25129.72,Logistics - Warehouse
+3094,2025-11-05,6000,Warehouse,-21623.5,Salaries - Warehouse
+3095,2025-11-05,6300,HQ,-51069.97,Logistics - HQ
+3096,2025-11-05,6400,Online,-2742.9,Software & Cloud - Online
+3097,2025-11-05,6500,Retail,-4466.63,Travel - Retail
+3098,2025-11-05,6500,Warehouse,-61.02,Travel - Warehouse
+3099,2025-11-06,4000,Retail,1277136.71,Product Revenue - Retail
+3100,2025-11-06,4000,Warehouse,576982.78,Product Revenue - Warehouse
+3101,2025-11-06,4100,HQ,22414.39,Membership Revenue - HQ
+3102,2025-11-06,5000,HQ,-188286.83,Cost of Goods Sold - HQ
+3103,2025-11-06,6500,Online,-3443.51,Travel - Online
+3104,2025-11-06,6600,Warehouse,-3374.74,Utilities - Warehouse
+3105,2025-11-07,6200,Retail,-489163.73,Marketing - Retail
+3106,2025-11-07,6300,Retail,-33514.41,Logistics - Retail
+3107,2025-11-07,6300,Warehouse,-25273.49,Logistics - Warehouse
+3108,2025-11-07,6400,Online,-39102.5,Software & Cloud - Online
+3109,2025-11-08,4000,HQ,867728.9,Product Revenue - HQ
+3110,2025-11-08,6200,Retail,-149028.87,Marketing - Retail
+3111,2025-11-08,6300,Online,-11130.57,Logistics - Online
+3112,2025-11-08,6500,Online,-23021.97,Travel - Online
+3113,2025-11-09,4100,HQ,9024.43,Membership Revenue - HQ
+3114,2025-11-09,6200,HQ,-125645.34,Marketing - HQ
+3115,2025-11-09,6200,Online,-183343.19,Marketing - Online
+3116,2025-11-10,4000,HQ,183347.17,Product Revenue - HQ
+3117,2025-11-10,6600,HQ,-15395.09,Utilities - HQ
+3118,2025-11-11,6000,Warehouse,-78668.43,Salaries - Warehouse
+3119,2025-11-11,6400,HQ,-25781.15,Software & Cloud - HQ
+3120,2025-11-11,6600,Retail,-17554.78,Utilities - Retail
+3121,2025-11-12,4000,Online,4056127.56,Product Revenue - Online
+3122,2025-11-12,4100,Warehouse,22293.36,Membership Revenue - Warehouse
+3123,2025-11-12,5000,HQ,-1115316.14,Cost of Goods Sold - HQ
+3124,2025-11-12,6000,Warehouse,-85824.02,Salaries - Warehouse
+3125,2025-11-12,6300,HQ,-50046.76,Logistics - HQ
+3126,2025-11-12,6300,Online,-230984.75,Logistics - Online
+3127,2025-11-13,4000,Online,2883702.45,Product Revenue - Online
+3128,2025-11-13,4100,HQ,71884.18,Membership Revenue - HQ
+3129,2025-11-13,5000,Retail,-682376.15,Cost of Goods Sold - Retail
+3130,2025-11-13,6000,Warehouse,-56456.32,Salaries - Warehouse
+3131,2025-11-13,6100,Online,-175614.29,Rent - Online
+3132,2025-11-13,6200,Online,-143035.89,Marketing - Online
+3133,2025-11-13,6400,Retail,-37332.65,Software & Cloud - Retail
+3134,2025-11-14,4100,Online,103852.72,Membership Revenue - Online
+3135,2025-11-14,4100,Warehouse,15526.02,Membership Revenue - Warehouse
+3136,2025-11-14,6000,HQ,-42301.79,Salaries - HQ
+3137,2025-11-14,6000,Online,-451095.21,Salaries - Online
+3138,2025-11-14,6300,Retail,-11365.16,Logistics - Retail
+3139,2025-11-15,4000,Retail,3547073.69,Product Revenue - Retail
+3140,2025-11-15,5000,Online,-801321.8,Cost of Goods Sold - Online
+3141,2025-11-15,6000,Online,-3382.89,Salaries - Online
+3142,2025-11-15,6100,HQ,-18516.54,Rent - HQ
+3143,2025-11-15,6100,Retail,-4885.13,Rent - Retail
+3144,2025-11-15,6100,Online,-103188.78,Rent - Online
+3145,2025-11-15,6100,Warehouse,-18739.07,Rent - Warehouse
+3146,2025-11-15,6100,Warehouse,-21774.74,Rent - Warehouse
+3147,2025-11-15,6300,Retail,-125824.67,Logistics - Retail
+3148,2025-11-15,6400,Warehouse,-18437.61,Software & Cloud - Warehouse
+3149,2025-11-15,6500,HQ,-4550.67,Travel - HQ
+3150,2025-11-15,6500,HQ,-6357.06,Travel - HQ
+3151,2025-11-15,6500,Online,-11931.64,Travel - Online
+3152,2025-11-15,6500,Online,-15801.03,Travel - Online
+3153,2025-11-16,6000,HQ,-52252.41,Salaries - HQ
+3154,2025-11-16,6300,Online,-189755.21,Logistics - Online
+3155,2025-11-16,6600,Online,-51193.8,Utilities - Online
+3156,2025-11-16,6600,Online,-8744.46,Utilities - Online
+3157,2025-11-16,6600,Warehouse,-12628.37,Utilities - Warehouse
+3158,2025-11-17,4100,Retail,174201.59,Membership Revenue - Retail
+3159,2025-11-17,5000,Retail,-1148028.61,Cost of Goods Sold - Retail
+3160,2025-11-17,5000,Online,-2008606.33,Cost of Goods Sold - Online
+3161,2025-11-17,6100,HQ,-6644.17,Rent - HQ
+3162,2025-11-17,6200,HQ,-38440.92,Marketing - HQ
+3163,2025-11-17,6200,Online,-210517.8,Marketing - Online
+3164,2025-11-17,6300,Warehouse,-26320.09,Logistics - Warehouse
+3165,2025-11-17,6500,Warehouse,-3915.11,Travel - Warehouse
+3166,2025-11-18,4000,HQ,178515.42,Product Revenue - HQ
+3167,2025-11-18,4000,Online,1730237.17,Product Revenue - Online
+3168,2025-11-18,6300,Retail,-152620.67,Logistics - Retail
+3169,2025-11-18,6500,Warehouse,-6429.46,Travel - Warehouse
+3170,2025-11-19,6000,HQ,-130619.76,Salaries - HQ
+3171,2025-11-19,6200,Warehouse,-198997.75,Marketing - Warehouse
+3172,2025-11-19,6300,HQ,-33954.97,Logistics - HQ
+3173,2025-11-19,6300,Warehouse,-26958.06,Logistics - Warehouse
+3174,2025-11-19,6600,HQ,-8693.49,Utilities - HQ
+3175,2025-11-20,4000,HQ,617521.33,Product Revenue - HQ
+3176,2025-11-20,4100,HQ,37777.95,Membership Revenue - HQ
+3177,2025-11-20,5000,Warehouse,-568348.58,Cost of Goods Sold - Warehouse
+3178,2025-11-20,6000,Online,-1016987.52,Salaries - Online
+3179,2025-11-20,6500,Retail,-13809.55,Travel - Retail
+3180,2025-11-21,5000,Online,-1533609.97,Cost of Goods Sold - Online
+3181,2025-11-21,6000,HQ,-76241.9,Salaries - HQ
+3182,2025-11-22,4100,Warehouse,6294.34,Membership Revenue - Warehouse
+3183,2025-11-22,5000,Retail,-841391.92,Cost of Goods Sold - Retail
+3184,2025-11-22,5000,Retail,-1473478.38,Cost of Goods Sold - Retail
+3185,2025-11-22,6100,HQ,-85636.02,Rent - HQ
+3186,2025-11-22,6200,Online,-213518.42,Marketing - Online
+3187,2025-11-22,6200,Warehouse,-46968.08,Marketing - Warehouse
+3188,2025-11-22,6400,HQ,-24818.26,Software & Cloud - HQ
+3189,2025-11-22,6600,Retail,-17075.04,Utilities - Retail
+3190,2025-11-23,4100,Warehouse,26292.45,Membership Revenue - Warehouse
+3191,2025-11-23,6000,HQ,-121225.31,Salaries - HQ
+3192,2025-11-23,6000,Retail,-330544.1,Salaries - Retail
+3193,2025-11-23,6100,Warehouse,-459.36,Rent - Warehouse
+3194,2025-11-23,6400,Online,-39686.11,Software & Cloud - Online
+3195,2025-11-23,6500,Retail,-14828.93,Travel - Retail
+3196,2025-11-24,4100,Online,122246.13,Membership Revenue - Online
+3197,2025-11-24,6000,Warehouse,-117660.92,Salaries - Warehouse
+3198,2025-11-24,6400,Online,-40633.67,Software & Cloud - Online
+3199,2025-11-24,6400,Warehouse,-14608.39,Software & Cloud - Warehouse
+3200,2025-11-25,6100,Retail,-349775.79,Rent - Retail
+3201,2025-11-25,6200,HQ,-130281.4,Marketing - HQ
+3202,2025-11-25,6600,HQ,-2599.46,Utilities - HQ
+3203,2025-11-26,4000,Warehouse,551113.7,Product Revenue - Warehouse
+3204,2025-11-26,4100,Warehouse,11646.86,Membership Revenue - Warehouse
+3205,2025-11-26,6100,Warehouse,-1213.01,Rent - Warehouse
+3206,2025-11-26,6400,Retail,-53712.24,Software & Cloud - Retail
+3207,2025-11-26,6400,Online,-29136.41,Software & Cloud - Online
+3208,2025-11-27,4000,HQ,628887.3,Product Revenue - HQ
+3209,2025-11-27,4000,Warehouse,439874.59,Product Revenue - Warehouse
+3210,2025-11-27,4100,Online,8138.31,Membership Revenue - Online
+3211,2025-11-27,6200,HQ,-69530.04,Marketing - HQ
+3212,2025-11-27,6500,Retail,-11178.31,Travel - Retail
+3213,2025-11-27,6600,Retail,-14232.36,Utilities - Retail
+3214,2025-11-28,5000,HQ,-734877.57,Cost of Goods Sold - HQ
+3215,2025-11-28,6000,Retail,-327654.96,Salaries - Retail
+3216,2025-11-28,6300,HQ,-6298.35,Logistics - HQ
+3217,2025-12-01,4000,Online,1183519.03,Product Revenue - Online
+3218,2025-12-01,4100,Online,11847.28,Membership Revenue - Online
+3219,2025-12-01,6100,HQ,-39758.35,Rent - HQ
+3220,2025-12-01,6300,HQ,-80698.4,Logistics - HQ
+3221,2025-12-01,6500,Online,-2949.52,Travel - Online
+3222,2025-12-01,6600,HQ,-7289.95,Utilities - HQ
+3223,2025-12-02,4000,HQ,641195.0,Product Revenue - HQ
+3224,2025-12-02,4100,HQ,39516.06,Membership Revenue - HQ
+3225,2025-12-02,6000,Online,-936979.98,Salaries - Online
+3226,2025-12-02,6100,Online,-27294.63,Rent - Online
+3227,2025-12-02,6200,Retail,-199915.37,Marketing - Retail
+3228,2025-12-02,6200,Warehouse,-68315.25,Marketing - Warehouse
+3229,2025-12-02,6500,Warehouse,-2096.31,Travel - Warehouse
+3230,2025-12-02,6600,Retail,-20722.47,Utilities - Retail
+3231,2025-12-03,6200,HQ,-55076.29,Marketing - HQ
+3232,2025-12-03,6300,Retail,-47313.88,Logistics - Retail
+3233,2025-12-04,4100,Retail,60643.39,Membership Revenue - Retail
+3234,2025-12-04,4100,Retail,53555.0,Membership Revenue - Retail
+3235,2025-12-04,4100,Warehouse,23501.38,Membership Revenue - Warehouse
+3236,2025-12-04,6000,Online,-614936.9,Salaries - Online
+3237,2025-12-04,6500,Online,-21000.21,Travel - Online
+3238,2025-12-05,4000,Retail,1617549.6,Product Revenue - Retail
+3239,2025-12-05,4000,Warehouse,589231.09,Product Revenue - Warehouse
+3240,2025-12-05,4100,HQ,20607.22,Membership Revenue - HQ
+3241,2025-12-05,4100,HQ,14601.09,Membership Revenue - HQ
+3242,2025-12-05,6200,HQ,-64335.51,Marketing - HQ
+3243,2025-12-05,6400,Warehouse,-14277.94,Software & Cloud - Warehouse
+3244,2025-12-05,6600,Warehouse,-8955.33,Utilities - Warehouse
+3245,2025-12-06,4000,Warehouse,450307.84,Product Revenue - Warehouse
+3246,2025-12-06,6000,Warehouse,-66134.2,Salaries - Warehouse
+3247,2025-12-06,6100,Warehouse,-22260.73,Rent - Warehouse
+3248,2025-12-06,6200,Warehouse,-56942.14,Marketing - Warehouse
+3249,2025-12-06,6400,Warehouse,-10297.45,Software & Cloud - Warehouse
+3250,2025-12-06,6600,Online,-6138.63,Utilities - Online
+3251,2025-12-07,4000,Online,2079833.89,Product Revenue - Online
+3252,2025-12-07,4100,Retail,53414.63,Membership Revenue - Retail
+3253,2025-12-07,4100,Warehouse,25027.95,Membership Revenue - Warehouse
+3254,2025-12-07,5000,Retail,-488068.61,Cost of Goods Sold - Retail
+3255,2025-12-07,6000,Warehouse,-109984.46,Salaries - Warehouse
+3256,2025-12-08,6000,Warehouse,-141582.45,Salaries - Warehouse
+3257,2025-12-08,6100,Online,-113566.89,Rent - Online
+3258,2025-12-08,6300,Retail,-15039.19,Logistics - Retail
+3259,2025-12-08,6500,HQ,-3587.71,Travel - HQ
+3260,2025-12-08,6600,HQ,-6718.72,Utilities - HQ
+3261,2025-12-08,6600,Online,-13960.59,Utilities - Online
+3262,2025-12-09,4000,HQ,165686.75,Product Revenue - HQ
+3263,2025-12-09,5000,Online,-814333.97,Cost of Goods Sold - Online
+3264,2025-12-09,6200,HQ,-43415.05,Marketing - HQ
+3265,2025-12-09,6600,Warehouse,-1151.06,Utilities - Warehouse
+3266,2025-12-10,6300,HQ,-29650.3,Logistics - HQ
+3267,2025-12-10,6400,Retail,-47206.38,Software & Cloud - Retail
+3268,2025-12-10,6500,Retail,-18300.71,Travel - Retail
+3269,2025-12-11,4100,Online,73252.5,Membership Revenue - Online
+3270,2025-12-11,5000,Warehouse,-315622.4,Cost of Goods Sold - Warehouse
+3271,2025-12-11,6000,Warehouse,-22628.41,Salaries - Warehouse
+3272,2025-12-11,6100,Online,-60415.74,Rent - Online
+3273,2025-12-11,6400,Retail,-49316.99,Software & Cloud - Retail
+3274,2025-12-11,6500,HQ,-1174.57,Travel - HQ
+3275,2025-12-12,4000,Retail,1592811.64,Product Revenue - Retail
+3276,2025-12-12,6400,Online,-22095.23,Software & Cloud - Online
+3277,2025-12-12,6400,Online,-38468.55,Software & Cloud - Online
+3278,2025-12-12,6600,HQ,-3514.96,Utilities - HQ
+3279,2025-12-12,6600,Online,-22643.58,Utilities - Online
+3280,2025-12-13,4000,HQ,893824.88,Product Revenue - HQ
+3281,2025-12-13,4000,Online,1051374.88,Product Revenue - Online
+3282,2025-12-13,6200,HQ,-13851.14,Marketing - HQ
+3283,2025-12-13,6400,Retail,-11351.47,Software & Cloud - Retail
+3284,2025-12-13,6600,HQ,-1908.75,Utilities - HQ
+3285,2025-12-14,4100,Retail,26443.55,Membership Revenue - Retail
+3286,2025-12-14,5000,Retail,-1200349.23,Cost of Goods Sold - Retail
+3287,2025-12-14,6000,HQ,-200083.46,Salaries - HQ
+3288,2025-12-14,6100,Retail,-19757.63,Rent - Retail
+3289,2025-12-14,6500,HQ,-6738.63,Travel - HQ
+3290,2025-12-15,5000,Warehouse,-37157.37,Cost of Goods Sold - Warehouse
+3291,2025-12-15,6100,Online,-77207.56,Rent - Online
+3292,2025-12-15,6300,HQ,-32174.78,Logistics - HQ
+3293,2025-12-15,6400,Online,-27109.94,Software & Cloud - Online
+3294,2025-12-15,6400,Warehouse,-8751.15,Software & Cloud - Warehouse
+3295,2025-12-15,6500,Online,-9353.06,Travel - Online
+3296,2025-12-16,5000,HQ,-472664.65,Cost of Goods Sold - HQ
+3297,2025-12-16,5000,Online,-1239444.82,Cost of Goods Sold - Online
+3298,2025-12-16,5000,Warehouse,-164027.39,Cost of Goods Sold - Warehouse
+3299,2025-12-16,6100,HQ,-53499.87,Rent - HQ
+3300,2025-12-16,6100,Retail,-113500.81,Rent - Retail
+3301,2025-12-16,6300,Online,-120861.92,Logistics - Online
+3302,2025-12-16,6500,Warehouse,-2163.18,Travel - Warehouse
+3303,2025-12-17,4000,Retail,1470844.38,Product Revenue - Retail
+3304,2025-12-17,6400,Online,-27583.6,Software & Cloud - Online
+3305,2025-12-18,4000,Online,309923.01,Product Revenue - Online
+3306,2025-12-18,4100,HQ,15491.78,Membership Revenue - HQ
+3307,2025-12-18,4100,Warehouse,25583.99,Membership Revenue - Warehouse
+3308,2025-12-18,5000,HQ,-691302.3,Cost of Goods Sold - HQ
+3309,2025-12-18,6000,HQ,-28348.07,Salaries - HQ
+3310,2025-12-18,6000,HQ,-194126.78,Salaries - HQ
+3311,2025-12-18,6000,Retail,-417626.95,Salaries - Retail
+3312,2025-12-18,6100,Retail,-101640.37,Rent - Retail
+3313,2025-12-18,6300,Online,-124162.38,Logistics - Online
+3314,2025-12-18,6300,Warehouse,-12096.89,Logistics - Warehouse
+3315,2025-12-18,6500,HQ,-2231.79,Travel - HQ
+3316,2025-12-18,6500,Online,-14727.83,Travel - Online
+3317,2025-12-18,6600,HQ,-2119.21,Utilities - HQ
+3318,2025-12-19,5000,Retail,-1339796.95,Cost of Goods Sold - Retail
+3319,2025-12-19,5000,Online,-644868.86,Cost of Goods Sold - Online
+3320,2025-12-19,6000,HQ,-8543.8,Salaries - HQ
+3321,2025-12-19,6000,Retail,-273738.16,Salaries - Retail
+3322,2025-12-19,6400,Online,-50749.4,Software & Cloud - Online
+3323,2025-12-20,6100,HQ,-485.32,Rent - HQ
+3324,2025-12-20,6100,Warehouse,-56208.03,Rent - Warehouse
+3325,2025-12-20,6200,Retail,-79121.89,Marketing - Retail
+3326,2025-12-20,6200,Online,-198249.48,Marketing - Online
+3327,2025-12-20,6500,Warehouse,-8640.03,Travel - Warehouse
+3328,2025-12-21,4000,HQ,493695.89,Product Revenue - HQ
+3329,2025-12-21,6100,HQ,-41392.92,Rent - HQ
+3330,2025-12-21,6100,Retail,-105212.26,Rent - Retail
+3331,2025-12-21,6300,Online,-37397.56,Logistics - Online
+3332,2025-12-22,4000,Retail,828491.43,Product Revenue - Retail
+3333,2025-12-22,5000,Retail,-709307.0,Cost of Goods Sold - Retail
+3334,2025-12-22,6000,Retail,-389427.31,Salaries - Retail
+3335,2025-12-22,6300,Retail,-89557.75,Logistics - Retail
+3336,2025-12-22,6300,Online,-57835.4,Logistics - Online
+3337,2025-12-23,5000,Warehouse,-325078.21,Cost of Goods Sold - Warehouse
+3338,2025-12-23,6000,HQ,-78067.6,Salaries - HQ
+3339,2025-12-23,6100,Online,-60785.66,Rent - Online
+3340,2025-12-23,6200,HQ,-7682.74,Marketing - HQ
+3341,2025-12-24,6200,Online,-360929.94,Marketing - Online
+3342,2025-12-24,6300,Warehouse,-30319.37,Logistics - Warehouse
+3343,2025-12-24,6500,HQ,-7448.39,Travel - HQ
+3344,2025-12-24,6500,Online,-6804.95,Travel - Online
+3345,2025-12-24,6600,Retail,-35486.16,Utilities - Retail
+3346,2025-12-25,4000,Warehouse,463763.81,Product Revenue - Warehouse
+3347,2025-12-25,4100,Online,40889.13,Membership Revenue - Online
+3348,2025-12-25,5000,HQ,-322169.17,Cost of Goods Sold - HQ
+3349,2025-12-25,6200,Retail,-18926.38,Marketing - Retail
+3350,2025-12-25,6200,Retail,-122309.34,Marketing - Retail
+3351,2025-12-25,6300,Retail,-109816.22,Logistics - Retail
+3352,2025-12-25,6600,Warehouse,-7801.24,Utilities - Warehouse
+3353,2025-12-26,5000,Online,-1136368.51,Cost of Goods Sold - Online
+3354,2025-12-26,6300,Retail,-57299.13,Logistics - Retail
+3355,2025-12-26,6300,Warehouse,-37541.14,Logistics - Warehouse
+3356,2025-12-26,6300,Warehouse,-814.81,Logistics - Warehouse
+3357,2025-12-26,6400,HQ,-24156.73,Software & Cloud - HQ
+3358,2025-12-26,6400,Retail,-17519.44,Software & Cloud - Retail
+3359,2025-12-26,6500,Retail,-25849.83,Travel - Retail
+3360,2025-12-27,4000,Online,1459022.36,Product Revenue - Online
+3361,2025-12-27,4100,Online,77506.54,Membership Revenue - Online
+3362,2025-12-27,6400,HQ,-32967.21,Software & Cloud - HQ
+3363,2025-12-27,6600,Online,-29328.62,Utilities - Online
+3364,2025-12-28,4100,Retail,50035.56,Membership Revenue - Retail
+3365,2025-12-28,4100,Online,40646.71,Membership Revenue - Online
+3366,2025-12-28,6200,Warehouse,-8268.74,Marketing - Warehouse
+3367,2025-12-28,6400,Warehouse,-4739.31,Software & Cloud - Warehouse

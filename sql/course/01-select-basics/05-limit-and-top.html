@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIMIT, OFFSET and TOP | SQL for Data Analysts</title>
+<meta name="description" content="LIMIT, OFFSET and TOP: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Requests for the top 10 products, the five biggest customers or a quick sample of a huge table come every week, and each one needs a row limit written for your database&#x27;s dialect.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/01-select-basics/05-limit-and-top.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LIMIT, OFFSET and TOP | SQL for Data Analysts">
+<meta property="og:description" content="LIMIT, OFFSET and TOP: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Requests for the top 10 products, the five biggest customers or a quick sample of a huge table come every week, and each one needs a row limit written for your database&#x27;s dialect.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/01-select-basics/05-limit-and-top.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/01-select-basics/index.html">01 Querying with SELECT</a></li><li aria-current="page">LIMIT, OFFSET and TOP</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 01</span><span class="ln-title">Querying with SELECT</span></summary><ol><li><a href="../../course/01-select-basics/01-select-from.html" data-lesson="01-select-basics/01-select-from"><span class="ls-n">1</span><span class="ls-t">SELECT and FROM</span></a></li><li><a href="../../course/01-select-basics/02-expressions-and-aliases.html" data-lesson="01-select-basics/02-expressions-and-aliases"><span class="ls-n">2</span><span class="ls-t">Calculated columns and aliases</span></a></li><li><a href="../../course/01-select-basics/03-distinct.html" data-lesson="01-select-basics/03-distinct"><span class="ls-n">3</span><span class="ls-t">Unique values with DISTINCT</span></a></li><li><a href="../../course/01-select-basics/04-order-by.html" data-lesson="01-select-basics/04-order-by"><span class="ls-n">4</span><span class="ls-t">Sorting with ORDER BY</span></a></li><li><a href="../../course/01-select-basics/05-limit-and-top.html" aria-current="page" data-lesson="01-select-basics/05-limit-and-top"><span class="ls-n">5</span><span class="ls-t">LIMIT, OFFSET and TOP</span></a></li><li><a href="../../course/01-select-basics/06-style-and-comments.html" data-lesson="01-select-basics/06-style-and-comments"><span class="ls-n">6</span><span class="ls-t">Readable SQL, comments and style</span></a></li><li><a href="../../course/01-select-basics/quiz.html" class="ls-quiz" data-quiz="01-select-basics"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="01-select-basics/05-limit-and-top"><header class="lesson-head"><p class="kicker">Module 01 · Lesson 5 of 6 · 25 min</p><h1>LIMIT, OFFSET and TOP</h1><p class="job"><span class="job-label">On the job</span> Requests for the top 10 products, the five biggest customers or a quick sample of a huge table come every week, and each one needs a row limit written for your database's dialect.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Return the top N rows of a sorted result with LIMIT</li><li>Skip rows with OFFSET to fetch a page of results</li><li>Write the same row limit in SQL Server (TOP, OFFSET FETCH), PostgreSQL and MySQL</li><li>Explain why pagination needs a unique sort order and when OFFSET becomes slow</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The head of merchandising asks: "What are our five most expensive products?" You already know how to sort. Now you
+need to keep only the first five rows of the sorted result. Every database can do this, but the syntax is one of the
+most visible differences between dialects.</p>
+<h2 id="limit-at-most-n-rows">LIMIT: at most n rows</h2>
+<p><code>LIMIT n</code> goes at the very end of the query and returns at most <code>n</code> rows:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Five most expensive products</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Five most expensive products</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, category, unit_price
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT product_name, category, unit_price
+FROM products
+ORDER BY unit_price DESC
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The database sorts first, then keeps the first five rows. <code>LIMIT</code> always applies last, after filtering and sorting,
+whatever its position suggests.</p>
+<p>If the table has fewer rows than the limit, you simply get them all: <code>LIMIT 100</code> on <code>departments</code> returns 9 rows.</p>
+<h2 id="limit-without-order-by-is-a-sample-not-a-top">LIMIT without ORDER BY is a sample, not a "top"</h2>
+<p>Without <code>ORDER BY</code>, <code>LIMIT</code> returns <em>some</em> rows, not any particular ones:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Any ten orders: fine for a quick look</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Any ten orders: fine for a quick look</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, order_date, status
+<span class="k">FROM</span> orders
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT order_id, order_date, status
+FROM orders
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>This is perfect for peeking at a table's columns, which is how this course has used <code>LIMIT</code> so far. It is wrong for
+any question with "top", "first", "latest" or "biggest" in it.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">"Top 10" without ORDER BY</span></p><p><code>SELECT * FROM orders LIMIT 10</code> is not "the 10 latest orders". It is ten rows the database found convenient. On
+a small SQLite table they may happen to be the oldest; on a cloud warehouse they can be different on every run.
+Every "top N" query needs <code>ORDER BY</code> on the measure, plus a tie-breaker.</p></aside>
+<h2 id="ties-at-the-cut-off">Ties at the cut-off</h2>
+<p>If the 5th and 6th rows tie on the sort column, <code>LIMIT 5</code> keeps one of them and drops the other arbitrarily. Add a
+unique tie-breaker so the result is repeatable:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Cheapest three products, repeatable</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Cheapest three products, repeatable</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_id, product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price, product_id
+<span class="k">LIMIT</span> <span class="m">3</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT product_id, product_name, unit_price
+FROM products
+ORDER BY unit_price, product_id
+LIMIT 3;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Three products cost 179, so without <code>product_id</code> the database could return any of them in any order.
+Sometimes you want <em>all</em> tied rows instead ("everyone tied for third place"). SQL Server, PostgreSQL 13+ and Oracle
+offer <code>WITH TIES</code> for that; in SQLite you will use <code>RANK()</code> (module 8).</p>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="k">TOP</span> (<span class="m">3</span>) <span class="k">WITH</span> <span class="k">TIES</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price;</code></pre></figure>
+<h2 id="offset-skipping-rows-to-build-pages">OFFSET: skipping rows to build pages</h2>
+<p><code>OFFSET m</code> skips the first <code>m</code> rows before <code>LIMIT</code> starts counting. Apps and exports use it to show results one page
+at a time. With 10 rows per page, page <em>p</em> starts at <code>OFFSET (p - 1) * 10</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Page 2 of the customer list (rows 11 to 20)</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Page 2 of the customer list (rows 11 to 20)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> customer_id, first_name, last_name
+<span class="k">FROM</span> customers
+<span class="k">ORDER</span> <span class="k">BY</span> customer_id
+<span class="k">LIMIT</span> <span class="m">10</span> <span class="k">OFFSET</span> <span class="m">10</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT customer_id, first_name, last_name
+FROM customers
+ORDER BY customer_id
+LIMIT 10 OFFSET 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Customers 11 to 20 come back. Page 3 would be <code>LIMIT 10 OFFSET 20</code>.</p>
+<aside class="callout co-note"><p class="co-head"><span class="co-icon" aria-hidden="true">i</span><span class="co-kind">Note</span><span class="co-title">The comma form</span></p><p>SQLite and MySQL also accept <code>LIMIT 10, 20</code>, which means "skip 10, return 20": the offset comes <strong>first</strong>. It is
+easy to misread, so prefer <code>LIMIT 20 OFFSET 10</code>, which works in SQLite, PostgreSQL and MySQL.</p></aside>
+<h2 id="pagination-caveats">Pagination caveats</h2>
+<p>Paging with <code>OFFSET</code> looks simple but has three traps that show up in real reports and APIs:</p>
+<ol>
+<li><strong>The order must be fully determined.</strong> If rows tie on the sort columns, the database may order the ties
+   differently on each request, so a row can appear on two pages or on none. Always end the <code>ORDER BY</code> with a unique
+   column.</li>
+<li><strong>Data changes between pages.</strong> If new orders arrive while someone is paging, every later row shifts down, and the
+   reader sees duplicates or misses rows.</li>
+<li><strong>Large offsets are slow.</strong> <code>OFFSET 100000</code> makes the database produce and throw away 100,000 rows before
+   returning anything.</li>
+</ol>
+<p>For large or changing tables, <strong>keyset pagination</strong> avoids all three: remember the last key you showed and ask for
+rows after it.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Keyset pagination: the 10 orders after order 2940</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Keyset pagination: the 10 orders after order 2940</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, order_date, status
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_id &gt; <span class="m">2940</span>
+<span class="k">ORDER</span> <span class="k">BY</span> order_id
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT order_id, order_date, status
+FROM orders
+WHERE order_id &gt; 2940
+ORDER BY order_id
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The database can jump straight to <code>order_id</code> 2941 using the primary key, however deep into the table you are.</p>
+<h2 id="dialects-top-fetch-first-and-friends">Dialects: TOP, FETCH FIRST and friends</h2>
+<p>SQLite, PostgreSQL, MySQL, BigQuery and Snowflake support <code>LIMIT</code>. SQL Server does not: it uses <code>TOP</code> right after
+<code>SELECT</code>, and the SQL-standard <code>OFFSET ... FETCH</code> for paging. SQLite, in turn, does not understand <code>TOP</code>:</p>
+<figure class="sql-run expect-error" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">This query fails on purpose</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: example query</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">TOP</span> <span class="m">5</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT TOP 5 product_name, unit_price
+FROM products
+ORDER BY unit_price DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The same "five most expensive products" and "page 2" in other dialects:</p>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="c">-- Top N: TOP goes right after SELECT (parentheses recommended)</span>
+<span class="k">SELECT</span> <span class="k">TOP</span> (<span class="m">5</span>) product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>;
+
+<span class="c">-- Paging: OFFSET ... FETCH requires an ORDER BY</span>
+<span class="k">SELECT</span> customer_id, first_name, last_name
+<span class="k">FROM</span> customers
+<span class="k">ORDER</span> <span class="k">BY</span> customer_id
+<span class="k">OFFSET</span> <span class="m">10</span> <span class="k">ROWS</span> <span class="k">FETCH</span> <span class="k">NEXT</span> <span class="m">10</span> <span class="k">ROWS</span> <span class="k">ONLY</span>;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="c">-- LIMIT ... OFFSET, or the SQL-standard form</span>
+<span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>
+<span class="k">FETCH</span> <span class="k">FIRST</span> <span class="m">5</span> <span class="k">ROWS</span> <span class="k">ONLY</span>;
+
+<span class="k">SELECT</span> customer_id, first_name, last_name
+<span class="k">FROM</span> customers
+<span class="k">ORDER</span> <span class="k">BY</span> customer_id
+<span class="k">OFFSET</span> <span class="m">10</span> <span class="k">ROWS</span> <span class="k">FETCH</span> <span class="k">NEXT</span> <span class="m">10</span> <span class="k">ROWS</span> <span class="k">ONLY</span>;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> customer_id, first_name, last_name
+<span class="k">FROM</span> customers
+<span class="k">ORDER</span> <span class="k">BY</span> customer_id
+<span class="k">LIMIT</span> <span class="m">10</span> <span class="k">OFFSET</span> <span class="m">10</span>;    <span class="c">-- or LIMIT 10, 10 (offset first)</span></code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">Oracle</span><button type="button" class="btn-copy" aria-label="Copy Oracle code">Copy</button></figcaption><pre tabindex="0"><code><span class="c">-- Oracle 12c and later; older versions filter on ROWNUM</span>
+<span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>
+<span class="k">FETCH</span> <span class="k">FIRST</span> <span class="m">5</span> <span class="k">ROWS</span> <span class="k">ONLY</span>;</code></pre></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Database</th>
+<th>Top N</th>
+<th>Skip m, take n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQLite (this site)</td>
+<td><code>LIMIT n</code></td>
+<td><code>LIMIT n OFFSET m</code></td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td><code>LIMIT n</code> or <code>FETCH FIRST n ROWS ONLY</code></td>
+<td><code>LIMIT n OFFSET m</code> or <code>OFFSET m ROWS FETCH NEXT n ROWS ONLY</code></td>
+</tr>
+<tr>
+<td>MySQL</td>
+<td><code>LIMIT n</code></td>
+<td><code>LIMIT n OFFSET m</code> or <code>LIMIT m, n</code></td>
+</tr>
+<tr>
+<td>SQL Server</td>
+<td><code>TOP (n)</code></td>
+<td><code>OFFSET m ROWS FETCH NEXT n ROWS ONLY</code> (needs <code>ORDER BY</code>)</td>
+</tr>
+<tr>
+<td>Oracle 12c+</td>
+<td><code>FETCH FIRST n ROWS ONLY</code></td>
+<td><code>OFFSET m ROWS FETCH NEXT n ROWS ONLY</code></td>
+</tr>
+<tr>
+<td>BigQuery, Snowflake</td>
+<td><code>LIMIT n</code></td>
+<td><code>LIMIT n OFFSET m</code></td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">TOP without ORDER BY</span></p><p>SQL Server lets you write <code>SELECT TOP (10) * FROM orders</code> without <code>ORDER BY</code>, and it has the same problem as <code>LIMIT</code>
+without <code>ORDER BY</code>: you get an arbitrary 10 rows. <code>OFFSET ... FETCH</code> refuses to run without <code>ORDER BY</code>.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="01-select-basics/05-limit-and-top#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>The five latest orders</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return the <code>order_id</code>, <code>order_date</code> and <code>status</code> of the <strong>5 most recent</strong> orders, newest first. Break ties on
+<code>order_date</code> by <code>order_id</code>, highest first.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: The five latest orders</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> order_id, order_date, status
+<span class="k">FROM</span> orders
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT order_id, order_date, status
+FROM orders
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Sort by <code>order_date DESC, order_id DESC</code>, then <code>LIMIT 5</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> order_id, order_date, status
+<span class="k">FROM</span> orders
+<span class="k">ORDER</span> <span class="k">BY</span> order_date <span class="k">DESC</span>, order_id <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">5</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Without <code>ORDER BY</code>, <code>LIMIT 5</code> returns any five rows. Sorting newest first and then limiting gives the latest five.</p></details><template class="sol-src">SELECT order_id, order_date, status
+FROM orders
+ORDER BY order_date DESC, order_id DESC
+LIMIT 5;</template></section>
+<section class="ex" id="ex-2" data-ex="01-select-basics/05-limit-and-top#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Three highest salaries</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return the <code>first_name</code>, <code>last_name</code> and <code>salary</code> of the <strong>3 highest-paid</strong> employees, highest salary first. Break
+ties by <code>employee_id</code> ascending.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Three highest salaries</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>ORDER BY salary DESC, employee_id</code>, then limit to 3 rows.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> first_name, last_name, salary
+<span class="k">FROM</span> employees
+<span class="k">ORDER</span> <span class="k">BY</span> salary <span class="k">DESC</span>, employee_id
+<span class="k">LIMIT</span> <span class="m">3</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The sort puts the biggest salaries on top and <code>LIMIT 3</code> keeps them. The tie-breaker makes the cut-off repeatable.</p></details><template class="sol-src">SELECT first_name, last_name, salary
+FROM employees
+ORDER BY salary DESC, employee_id
+LIMIT 3;</template></section>
+<section class="ex" id="ex-3" data-ex="01-select-basics/05-limit-and-top#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Page 3 of the catalog</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>The website lists products alphabetically by <code>product_name</code>, 10 per page. Return the <code>product_id</code> and <code>product_name</code>
+of the products on <strong>page 3</strong> (positions 21 to 30), in the same alphabetical order.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Page 3 of the catalog</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_id, product_name
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> product_name
+<span class="k">LIMIT</span> <span class="m">10</span>;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT product_id, product_name
+FROM products
+ORDER BY product_name
+LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Page 3 skips the first 20 rows: <code>LIMIT 10 OFFSET 20</code>. Product names are unique, so they are a safe sort key.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> product_id, product_name
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> product_name
+<span class="k">LIMIT</span> <span class="m">10</span> <span class="k">OFFSET</span> <span class="m">20</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Page <em>p</em> with 10 rows per page skips <code>(p - 1) * 10</code> rows. Because product names are unique, every product appears on
+exactly one page.</p></details><template class="sol-src">SELECT product_id, product_name
+FROM products
+ORDER BY product_name
+LIMIT 10 OFFSET 20;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="01-select-basics/05-limit-and-top#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>What does <code>SELECT customer_id FROM customers ORDER BY customer_id LIMIT 5 OFFSET 15;</code> return?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>Customers 15 to 20</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>Customers 16 to 20</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>Customers 5 to 15</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>Customers 1 to 5 and 15</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">OFFSET 15 skips the first 15 rows (customers 1 to 15), then LIMIT 5 returns the next five: 16, 17, 18, 19 and 20.</p></div></div>
+<div class="chk" data-chk="01-select-basics/05-limit-and-top#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Which query returns the 10 highest-salary employees in SQL Server?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>SELECT * FROM employees ORDER BY salary DESC LIMIT 10;</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>SELECT TOP (10) * FROM employees ORDER BY salary DESC;</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>SELECT * FROM employees TOP 10 ORDER BY salary DESC;</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span><code>SELECT TOP (10) * FROM employees;</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">SQL Server uses <code>TOP (n)</code> immediately after <code>SELECT</code>. Without <code>ORDER BY</code>, <code>TOP</code> returns an arbitrary 10 rows.</p></div></div>
+<div class="chk" data-chk="01-select-basics/05-limit-and-top#c3" data-a="1"><div class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span><p>An app pages through orders with <code>ORDER BY order_date LIMIT 50 OFFSET ...</code>. Users report seeing some orders on two
+pages. What is the most likely cause?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>OFFSET is not supported in SQLite</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Orders that tie on <code>order_date</code> can come back in a different order on each request; add a unique tie-breaker such as <code>order_id</code></span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>LIMIT 50 is too large</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>Pages must be requested in reverse order</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Paging needs a fully determined order. Ending the sort with a unique column (or switching to keyset pagination) fixes it.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>LIMIT n</code> returns at most n rows; with <code>ORDER BY</code> it means "top n", without it just "some rows".</li>
+<li><code>OFFSET m</code> skips rows; page p of size n is <code>LIMIT n OFFSET (p - 1) * n</code>.</li>
+<li>Paging needs a unique sort order; for big or changing tables, prefer keyset pagination (<code>WHERE id &gt; last_id</code>).</li>
+<li>SQL Server uses <code>TOP (n)</code> and <code>OFFSET ... FETCH</code>; PostgreSQL and Oracle also support <code>FETCH FIRST n ROWS ONLY</code>.</li>
+</ul><div class="lesson-done" data-lesson="01-select-basics/05-limit-and-top" data-review="LIMIT n returns at most n rows and only means &quot;top n&quot; together with ORDER BY; SQL Server uses TOP (n) or OFFSET ... FETCH instead."><p class="ld-review"><strong>Key idea:</strong> LIMIT n returns at most n rows and only means "top n" together with ORDER BY; SQL Server uses TOP (n) or OFFSET ... FETCH instead.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/01-select-basics/04-order-by.html"><span>Previous</span>Sorting with ORDER BY</a><a class="pg-next" href="../../course/01-select-basics/06-style-and-comments.html"><span>Next</span>Readable SQL, comments and style</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

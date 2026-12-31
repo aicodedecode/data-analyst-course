@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing index-friendly queries | SQL for Data Analysts</title>
+<meta name="description" content="Writing index-friendly queries: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. The most common reason an analyst&#x27;s query ignores a perfectly good index is a function or calculation wrapped around the filtered column; rewriting the filter is free and often m">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/13-performance/03-sargable-queries.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Writing index-friendly queries | SQL for Data Analysts">
+<meta property="og:description" content="Writing index-friendly queries: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. The most common reason an analyst&#x27;s query ignores a perfectly good index is a function or calculation wrapped around the filtered column; rewriting the filter is free and often m">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/13-performance/03-sargable-queries.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/13-performance/index.html">13 Query performance</a></li><li aria-current="page">Writing index-friendly queries</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 13</span><span class="ln-title">Query performance</span></summary><ol><li><a href="../../course/13-performance/01-how-queries-run.html" data-lesson="13-performance/01-how-queries-run"><span class="ls-n">1</span><span class="ls-t">How a database runs your query</span></a></li><li><a href="../../course/13-performance/02-explain.html" data-lesson="13-performance/02-explain"><span class="ls-n">2</span><span class="ls-t">Reading EXPLAIN plans</span></a></li><li><a href="../../course/13-performance/03-sargable-queries.html" aria-current="page" data-lesson="13-performance/03-sargable-queries"><span class="ls-n">3</span><span class="ls-t">Writing index-friendly queries</span></a></li><li><a href="../../course/13-performance/04-efficient-patterns.html" data-lesson="13-performance/04-efficient-patterns"><span class="ls-n">4</span><span class="ls-t">Efficient query patterns</span></a></li><li><a href="../../course/13-performance/quiz.html" class="ls-quiz" data-quiz="13-performance"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="13-performance/03-sargable-queries"><header class="lesson-head"><p class="kicker">Module 13 · Lesson 3 of 4 · 35 min</p><h1>Writing index-friendly queries</h1><p class="job"><span class="job-label">On the job</span> The most common reason an analyst's query ignores a perfectly good index is a function or calculation wrapped around the filtered column; rewriting the filter is free and often makes a query 100 times faster.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Define a sargable predicate and recognize filters that prevent index use</li><li>Rewrite date functions on columns as half-open ranges</li><li>Move arithmetic and functions from the column to the constant side</li><li>Explain why leading wildcards and implicit type conversions cause scans</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The web team's "events this month" query takes 40 seconds on the production clickstream, even though
+<code>event_time</code> has an index. The filter is <code>WHERE strftime('%Y-%m', event_time) = '2025-11'</code>. The index is fine;
+the filter hides the column from it. This lesson shows how to write filters that indexes can use.</p>
+<h2 id="sargable-predicates">Sargable predicates</h2>
+<p>A predicate (a condition in <code>WHERE</code> or <code>JOIN ... ON</code>) is <strong>sargable</strong>, from "Search ARGument ABLE", when the
+database can use an index to find the matching rows. The rule behind it is simple: an index stores the column's
+<strong>raw values</strong> in sorted order. If your condition compares the raw column with a value, the database can jump
+to that value in the index. If it compares <code>some_function(column)</code>, the index is sorted by the wrong thing, so
+the database must compute the function for every row: a scan.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Not sargable</th>
+<th>Sargable rewrite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WHERE date(event_time) = '2025-11-15'</code></td>
+<td><code>WHERE event_time &gt;= '2025-11-15' AND event_time &lt; '2025-11-16'</code></td>
+</tr>
+<tr>
+<td><code>WHERE strftime('%Y', order_date) = '2025'</code></td>
+<td><code>WHERE order_date &gt;= '2025-01-01' AND order_date &lt; '2026-01-01'</code></td>
+</tr>
+<tr>
+<td><code>WHERE customer_id + 1 = 43</code></td>
+<td><code>WHERE customer_id = 42</code></td>
+</tr>
+<tr>
+<td><code>WHERE unit_price * 1.18 &gt; 25000</code></td>
+<td><code>WHERE unit_price &gt; 25000 / 1.18</code></td>
+</tr>
+<tr>
+<td><code>WHERE COALESCE(region, 'Unknown') = 'West'</code></td>
+<td><code>WHERE region = 'West'</code></td>
+</tr>
+<tr>
+<td><code>WHERE LOWER(email) = 'a@b.com'</code></td>
+<td>store emails normalized, or index <code>LOWER(email)</code></td>
+</tr>
+<tr>
+<td><code>WHERE name LIKE '%shah'</code></td>
+<td>no simple rewrite: see below</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="functions-on-date-columns">Functions on date columns</h2>
+<p>Truncating a date column to a month or year is the classic case. Compare the two plans:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Function on the column: the whole index is scanned</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Function on the column: the whole index is scanned</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*)
+<span class="k">FROM</span> web_events
+<span class="k">WHERE</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, event_time) = <span class="s">&#x27;2025-11&#x27;</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">EXPLAIN QUERY PLAN
+SELECT COUNT(*)
+FROM web_events
+WHERE strftime(&#x27;%Y-%m&#x27;, event_time) = &#x27;2025-11&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Half-open range on the raw column: a SEARCH</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Half-open range on the raw column: a SEARCH</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*)
+<span class="k">FROM</span> web_events
+<span class="k">WHERE</span> event_time &gt;= <span class="s">&#x27;2025-11-01&#x27;</span>
+  <span class="k">AND</span> event_time &lt;  <span class="s">&#x27;2025-12-01&#x27;</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">EXPLAIN QUERY PLAN
+SELECT COUNT(*)
+FROM web_events
+WHERE event_time &gt;= &#x27;2025-11-01&#x27;
+  AND event_time &lt;  &#x27;2025-12-01&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The first plan reads <code>SCAN web_events USING COVERING INDEX</code>: it walks every entry of the index and computes
+<code>strftime</code> on each one, because the index is smaller than the table. The second reads <code>SEARCH ... (event_time&gt;?
+AND event_time&lt;?)</code>: it jumps to 1 November and stops at 1 December. Both return the same count:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Same answer, different amount of work</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Same answer, different amount of work</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span>
+  (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> web_events
+   <span class="k">WHERE</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, event_time) = <span class="s">&#x27;2025-11&#x27;</span>)              <span class="k">AS</span> with_function,
+  (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> web_events
+   <span class="k">WHERE</span> event_time &gt;= <span class="s">&#x27;2025-11-01&#x27;</span> <span class="k">AND</span> event_time &lt; <span class="s">&#x27;2025-12-01&#x27;</span>) <span class="k">AS</span> with_range;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT
+  (SELECT COUNT(*) FROM web_events
+   WHERE strftime(&#x27;%Y-%m&#x27;, event_time) = &#x27;2025-11&#x27;)              AS with_function,
+  (SELECT COUNT(*) FROM web_events
+   WHERE event_time &gt;= &#x27;2025-11-01&#x27; AND event_time &lt; &#x27;2025-12-01&#x27;) AS with_range;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The half-open range (<code>&gt;=</code> the first moment, <code>&lt;</code> the first moment of the next period) also handles time parts
+correctly, which <code>BETWEEN '2025-11-01' AND '2025-11-30'</code> does not.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">The same rule in other databases</span></p><p><code>YEAR(order_date) = 2025</code> (SQL Server, MySQL), <code>EXTRACT(YEAR FROM order_date) = 2025</code> and
+<code>date_trunc('month', order_date) = '2025-11-01'</code> (PostgreSQL) all hide the column. Use the range. One exception
+worth knowing: SQL Server can still seek on <code>CAST(order_datetime AS DATE) = '2025-11-15'</code>, but the range is
+portable and never wrong.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="c">-- Not sargable</span>
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> dbo.orders <span class="k">WHERE</span> <span class="f">YEAR</span>(order_date) = <span class="m">2025</span>;
+<span class="c">-- Sargable</span>
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> dbo.orders <span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>;</code></pre></figure>
+<h2 id="arithmetic-on-the-column">Arithmetic on the column</h2>
+<p>Do the arithmetic on the constant side instead. The two queries below are equivalent, but only the second can
+use <code>idx_orders_customer</code>:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Arithmetic on the column: SCAN</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Arithmetic on the column: SCAN</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> order_id <span class="k">FROM</span> orders <span class="k">WHERE</span> customer_id + <span class="m">1</span> = <span class="m">43</span>;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">EXPLAIN QUERY PLAN
+SELECT order_id FROM orders WHERE customer_id + 1 = 43;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Arithmetic on the constant: SEARCH</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Arithmetic on the constant: SEARCH</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> order_id <span class="k">FROM</span> orders <span class="k">WHERE</span> customer_id = <span class="m">43</span> - <span class="m">1</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">EXPLAIN QUERY PLAN
+SELECT order_id FROM orders WHERE customer_id = 43 - 1;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The same applies to <code>COALESCE(customer_id, 0) = 42</code> or <code>customer_id * 1 = 42</code>. Optimizers do not solve
+equations for you, so a column wrapped in anything is treated as a new, unindexed expression.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Wrapping the column "to be safe"</span></p><p><code>WHERE TRIM(UPPER(status)) = 'CANCELLED'</code> feels defensive, but it disables the index on every run. Clean the
+data once (or in a view or staging table), then filter on the raw column. If you truly need the expression,
+create an index on that exact expression, as shown in <a href="../12-ddl-dml/06-indexes.html">Indexes</a>.</p></aside>
+<h2 id="text-patterns-and-leading-wildcards">Text patterns and leading wildcards</h2>
+<p>An index on <code>last_name</code> is sorted alphabetically, like a dictionary. <code>LIKE 'Sh%'</code> (a fixed prefix) can jump to
+"Sh" in the dictionary. <code>LIKE '%ah'</code> (a leading wildcard) could be anywhere, so it must check every row.</p>
+<p>SQLite adds a twist: its <code>LIKE</code> is case-insensitive, so an ordinary (case-sensitive) index cannot serve it. An
+index declared <code>COLLATE NOCASE</code> can:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Prefix LIKE with a NOCASE index: SEARCH</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Prefix LIKE with a NOCASE index: SEARCH</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">INDEX</span> idx_customers_last_nocase <span class="k">ON</span> customers (last_name COLLATE NOCASE);
+
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> customer_id, first_name, last_name
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> last_name <span class="k">LIKE</span> <span class="s">&#x27;Sh%&#x27;</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">CREATE INDEX idx_customers_last_nocase ON customers (last_name COLLATE NOCASE);
+
+EXPLAIN QUERY PLAN
+SELECT customer_id, first_name, last_name
+FROM customers
+WHERE last_name LIKE &#x27;Sh%&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Leading wildcard: SCAN, whatever the index</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Leading wildcard: SCAN, whatever the index</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">INDEX</span> idx_customers_last_nocase <span class="k">ON</span> customers (last_name COLLATE NOCASE);
+
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> customer_id, first_name, last_name
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> last_name <span class="k">LIKE</span> <span class="s">&#x27;%ah&#x27;</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">CREATE INDEX idx_customers_last_nocase ON customers (last_name COLLATE NOCASE);
+
+EXPLAIN QUERY PLAN
+SELECT customer_id, first_name, last_name
+FROM customers
+WHERE last_name LIKE &#x27;%ah&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>When you must search inside text often (for example by email domain), the fix is in the data design: store the
+part you search in its own column and index it, or use the database's full-text search (<code>FTS5</code> in SQLite,
+<code>tsvector</code> and GIN indexes or <code>pg_trgm</code> in PostgreSQL, full-text indexes in SQL Server and MySQL).</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Prefix searches elsewhere</span></p><p>SQL Server and MySQL use an index for <code>LIKE 'Sh%'</code> directly. PostgreSQL can, but only when the index uses the
+<code>C</code> collation or the <code>text_pattern_ops</code> operator class; <code>ILIKE</code> needs a trigram index (<code>pg_trgm</code>).</p></aside>
+<h2 id="implicit-type-conversions">Implicit type conversions</h2>
+<p>When the two sides of a comparison have different types, the database converts one of them. If it converts the
+<strong>column</strong>, the index cannot be used, and the meaning can change too.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A cast on the column changes both the plan and the result</span></figcaption><div class="ed "><label class="sr-only" for="ed8">SQL editor: A cast on the column changes both the plan and the result</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">TABLE</span> sku_codes (code <span class="k">TEXT</span>);
+<span class="k">CREATE</span> <span class="k">INDEX</span> idx_sku_codes_code <span class="k">ON</span> sku_codes (code);
+<span class="k">INSERT</span> <span class="k">INTO</span> sku_codes <span class="k">VALUES</span> (<span class="s">&#x27;123&#x27;</span>), (<span class="s">&#x27;0123&#x27;</span>), (<span class="s">&#x27;456&#x27;</span>);
+
+<span class="k">SELECT</span> <span class="s">&#x27;code = 123&#x27;</span> <span class="k">AS</span> <span class="k">filter</span>, <span class="f">COUNT</span>(*) <span class="k">AS</span> matches
+<span class="k">FROM</span> sku_codes <span class="k">WHERE</span> code = <span class="m">123</span>
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="s">&#x27;CAST(code AS INTEGER) = 123&#x27;</span>, <span class="f">COUNT</span>(*)
+<span class="k">FROM</span> sku_codes <span class="k">WHERE</span> <span class="f">CAST</span>(code <span class="k">AS</span> <span class="k">INTEGER</span>) = <span class="m">123</span>;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">CREATE TABLE sku_codes (code TEXT);
+CREATE INDEX idx_sku_codes_code ON sku_codes (code);
+INSERT INTO sku_codes VALUES (&#x27;123&#x27;), (&#x27;0123&#x27;), (&#x27;456&#x27;);
+
+SELECT &#x27;code = 123&#x27; AS filter, COUNT(*) AS matches
+FROM sku_codes WHERE code = 123
+UNION ALL
+SELECT &#x27;CAST(code AS INTEGER) = 123&#x27;, COUNT(*)
+FROM sku_codes WHERE CAST(code AS INTEGER) = 123;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>With <code>code = 123</code>, SQLite converts the <strong>constant</strong> to text (the column's affinity wins), uses the index and
+matches only <code>'123'</code>. With the cast on the column, every row is converted, the index is skipped and <code>'0123'</code>
+matches as well. Write the constant in the column's own type: <code>WHERE code = '123'</code>.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Implicit conversions in server databases</span></p><p><strong>SQL Server</strong>: comparing a <code>VARCHAR</code> column with an <code>NVARCHAR</code> value (<code>N'...'</code>, or a parameter typed as
+nvarchar by an application or BI tool) or with a number converts the column; the plan shows
+<code>CONVERT_IMPLICIT</code> and a warning, and often a scan. Comparing a <code>VARCHAR</code> column with an <code>INT</code> also fails with
+a conversion error if any value is not numeric. <strong>MySQL</strong>: a string column compared with a number is converted
+row by row and cannot use its index. <strong>PostgreSQL</strong> refuses <code>text = integer</code> outright with an error, which
+forces you to fix the type.</p></aside>
+<h2 id="other-patterns-worth-knowing">Other patterns worth knowing</h2>
+<ul>
+<li><code>OR</code> across <strong>different</strong> columns (<code>WHERE event_time &gt;= '2025-11-01' OR customer_id = 5</code>) often forces a scan,
+  because no single index serves both. A <code>UNION ALL</code> of two sargable queries can help when each side is
+  selective (careful with rows matching both).</li>
+<li><code>IN (list)</code> and <code>OR</code> on the <strong>same</strong> column are sargable: <code>customer_id IN (42, 99)</code> uses the index.</li>
+<li><code>IS NULL</code> can use an index in SQLite, PostgreSQL, SQL Server and MySQL.</li>
+<li><code>&lt;&gt;</code> and <code>NOT IN</code> match most of the table, so a scan is usually right anyway.</li>
+</ul>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="13-performance/03-sargable-queries#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Orders in 2024 by channel</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>A colleague counts 2024 orders per channel with <code>WHERE strftime('%Y', order_date) = '2024'</code>, which cannot use an
+index on <code>order_date</code>. Write the filter as a half-open range on the raw column instead. Return <code>channel</code> and
+<code>orders</code> (the number of orders placed in 2024), one row per channel, ordered by <code>channel</code>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Orders in 2024 by channel</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> channel, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="c">-- WHERE: a half-open range on order_date for 2024</span>
+<span class="k">GROUP</span> <span class="k">BY</span> channel
+<span class="k">ORDER</span> <span class="k">BY</span> channel;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT channel, COUNT(*) AS orders
+FROM orders
+-- WHERE: a half-open range on order_date for 2024
+GROUP BY channel
+ORDER BY channel;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>The year 2024 is <code>order_date &gt;= '2024-01-01' AND order_date &lt; '2025-01-01'</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> channel, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span>
+  <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2025-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> channel
+<span class="k">ORDER</span> <span class="k">BY</span> channel;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The counts are the same as with <code>strftime</code>, but an index on <code>order_date</code> can now jump straight to 2024. The range
+also stays correct because <code>order_date</code> has a time part.</p></details><template class="sol-src">SELECT channel, COUNT(*) AS orders
+FROM orders
+WHERE order_date &gt;= &#x27;2024-01-01&#x27;
+  AND order_date &lt;  &#x27;2025-01-01&#x27;
+GROUP BY channel
+ORDER BY channel;</template></section>
+<section class="ex" id="ex-2" data-ex="13-performance/03-sargable-queries#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Price including GST</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return <code>product_name</code> and <code>unit_price</code> for products whose price <strong>including 18% GST</strong> is above 25000, highest
+price first. Write the filter so that <code>unit_price</code> stands alone on one side of the comparison.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Price including GST</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> unit_price * <span class="m">1.18</span> &gt; <span class="m">25000</span>
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price;
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT product_name, unit_price
+FROM products
+WHERE unit_price * 1.18 &gt; 25000
+ORDER BY unit_price;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>unit_price * 1.18 &gt; 25000</code> is the same condition as <code>unit_price &gt; 25000 / 1.18</code>, with the arithmetic moved to
+the constant.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> product_name, unit_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> unit_price &gt; <span class="m">25000</span> / <span class="m">1.18</span>
+<span class="k">ORDER</span> <span class="k">BY</span> unit_price <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>25000 / 1.18</code> is computed once, and an index on <code>unit_price</code> could then be searched for the range. <code>1.18</code> makes
+the division a decimal division; <code>25000 / 118 * 100</code> would truncate in SQLite.</p></details><template class="sol-src">SELECT product_name, unit_price
+FROM products
+WHERE unit_price &gt; 25000 / 1.18
+ORDER BY unit_price DESC;</template></section>
+<section class="ex" id="ex-3" data-ex="13-performance/03-sargable-queries#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Case-insensitive name lookup</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Support agents type last names in lowercase. Create an index named <code>idx_customers_last_nocase</code> on
+<code>customers (last_name COLLATE NOCASE)</code>, then return <code>customer_id</code>, <code>first_name</code> and <code>last_name</code> for customers whose
+last name starts with <code>'sh'</code> (typed in lowercase, using LIKE), ordered by <code>customer_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Case-insensitive name lookup</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>WHERE last_name LIKE 'sh%'</code> is case-insensitive in SQLite, and the NOCASE index lets it SEARCH. Check with
+<code>EXPLAIN QUERY PLAN</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">CREATE</span> <span class="k">INDEX</span> idx_customers_last_nocase <span class="k">ON</span> customers (last_name COLLATE NOCASE);
+
+<span class="k">SELECT</span> customer_id, first_name, last_name
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> last_name <span class="k">LIKE</span> <span class="s">&#x27;sh%&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> customer_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>A prefix pattern is sargable; the NOCASE collation makes the index sort letters regardless of case, matching how
+SQLite's LIKE compares. A pattern starting with <code>%</code> could not use this index.</p></details><template class="sol-src">CREATE INDEX idx_customers_last_nocase ON customers (last_name COLLATE NOCASE);
+
+SELECT customer_id, first_name, last_name
+FROM customers
+WHERE last_name LIKE &#x27;sh%&#x27;
+ORDER BY customer_id;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="13-performance/03-sargable-queries#c1" data-a="2"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span><code>orders.order_date</code> is indexed. Which filter can use the index?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code>WHERE strftime('%Y-%m', order_date) = '2025-03'</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>WHERE date(order_date) = '2025-03-14'</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span><code>WHERE order_date &gt;= '2025-03-01' AND order_date &lt; '2025-04-01'</code></span></label><label class="opt"><input type="radio" name="chk1" value="3"><span><code>WHERE substr(order_date, 1, 7) = '2025-03'</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Only the range compares the raw column with constants. The other three compute a new expression from every row, which the index on <code>order_date</code> does not store.</p></div></div>
+<div class="chk" data-chk="13-performance/03-sargable-queries#c2" data-a="2"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Which filter on an indexed <code>email</code> column is <strong>not</strong> sargable, even in SQL Server where LIKE prefixes use indexes?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span><code>WHERE email = 'pari.das@example.com'</code></span></label><label class="opt"><input type="radio" name="chk2" value="1"><span><code>WHERE email LIKE 'pari%'</code></span></label><label class="opt"><input type="radio" name="chk2" value="2"><span><code>WHERE email LIKE '%@yahoo.in'</code></span></label><label class="opt"><input type="radio" name="chk2" value="3"><span><code>WHERE email IS NULL</code></span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">A leading wildcard means the match could start anywhere in the sorted list, so every entry must be checked. Equality, a fixed prefix and IS NULL can all use the index.</p></div></div>
+<div class="chk" data-chk="13-performance/03-sargable-queries#c3" data-a="1"><div class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span><p>In SQL Server, <code>customer_code</code> is <code>VARCHAR(20)</code> and indexed. A BI tool sends <code>WHERE customer_code = N'C1042'</code>. The
+plan shows <code>CONVERT_IMPLICIT</code> and an index scan. Why?</p></div><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>VARCHAR columns cannot be indexed</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>The NVARCHAR value forces the VARCHAR column to be converted, which can prevent a seek</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>The N prefix makes the comparison case-insensitive</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>Statistics are out of date</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">When types differ, the lower-precedence side (VARCHAR) is converted to the higher one (NVARCHAR). Converting the column hides its raw values from the index. Match the parameter type to the column.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>A predicate is sargable when the indexed column appears bare, compared with a constant or parameter.</li>
+<li>Replace date functions on columns with half-open ranges; move arithmetic to the constant side.</li>
+<li>Prefix patterns can use an index; leading wildcards cannot, so redesign or use full-text search.</li>
+<li>Match constant and parameter types to the column, so the database converts the constant, not the column.</li>
+</ul><div class="lesson-done" data-lesson="13-performance/03-sargable-queries" data-review="Keep the indexed column bare on one side of the comparison (no functions, arithmetic or casts on it) so the database can search the index instead of scanning."><p class="ld-review"><strong>Key idea:</strong> Keep the indexed column bare on one side of the comparison (no functions, arithmetic or casts on it) so the database can search the index instead of scanning.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/13-performance/02-explain.html"><span>Previous</span>Reading EXPLAIN plans</a><a class="pg-next" href="../../course/13-performance/04-efficient-patterns.html"><span>Next</span>Efficient query patterns</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parsing messy dates | SQL for Data Analysts</title>
+<meta name="description" content="Parsing messy dates: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Exports from CRMs, spreadsheets and vendors arrive with dates as text in whatever format the source used, and you convert them to ISO dates before any monthly trend or date filter can work.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/09-data-cleaning/03-parsing-dates.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Parsing messy dates | SQL for Data Analysts">
+<meta property="og:description" content="Parsing messy dates: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Exports from CRMs, spreadsheets and vendors arrive with dates as text in whatever format the source used, and you convert them to ISO dates before any monthly trend or date filter can work.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/09-data-cleaning/03-parsing-dates.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/09-data-cleaning/index.html">09 Data cleaning</a></li><li aria-current="page">Parsing messy dates</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 09</span><span class="ln-title">Data cleaning</span></summary><ol><li><a href="../../course/09-data-cleaning/01-profiling.html" data-lesson="09-data-cleaning/01-profiling"><span class="ls-n">1</span><span class="ls-t">Profiling a new dataset</span></a></li><li><a href="../../course/09-data-cleaning/02-cleaning-text.html" data-lesson="09-data-cleaning/02-cleaning-text"><span class="ls-n">2</span><span class="ls-t">Cleaning and standardizing text</span></a></li><li><a href="../../course/09-data-cleaning/03-parsing-dates.html" aria-current="page" data-lesson="09-data-cleaning/03-parsing-dates"><span class="ls-n">3</span><span class="ls-t">Parsing messy dates</span></a></li><li><a href="../../course/09-data-cleaning/04-numbers-from-text.html" data-lesson="09-data-cleaning/04-numbers-from-text"><span class="ls-n">4</span><span class="ls-t">Numbers stored as text</span></a></li><li><a href="../../course/09-data-cleaning/05-deduplication.html" data-lesson="09-data-cleaning/05-deduplication"><span class="ls-n">5</span><span class="ls-t">Finding and removing duplicates</span></a></li><li><a href="../../course/09-data-cleaning/06-data-quality-checks.html" data-lesson="09-data-cleaning/06-data-quality-checks"><span class="ls-n">6</span><span class="ls-t">Data quality checks</span></a></li><li><a href="../../course/09-data-cleaning/quiz.html" class="ls-quiz" data-quiz="09-data-cleaning"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="09-data-cleaning/03-parsing-dates"><header class="lesson-head"><p class="kicker">Module 09 · Lesson 3 of 6 · 35 min</p><h1>Parsing messy dates</h1><p class="job"><span class="job-label">On the job</span> Exports from CRMs, spreadsheets and vendors arrive with dates as text in whatever format the source used, and you convert them to ISO dates before any monthly trend or date filter can work.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Explain why non-ISO date text breaks sorting, filtering and date functions</li><li>Detect each date format with GLOB patterns</li><li>Convert DD/MM/YYYY, YYYY/MM/DD and DD-Mon-YYYY text to ISO YYYY-MM-DD with CASE, substr and a month-name mapping</li><li>Validate parsed dates and decide day-first versus month-first from the data</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Sales operations wants leads per month for 2025. <code>raw_leads.created_at</code> is text in four formats: <code>2025-05-18</code>,
+<code>2025/03/22</code>, <code>24/11/2025</code> and <code>02-May-2025</code>. Date functions understand only the first one, so a monthly count on
+the raw column quietly drops most of the table. This lesson converts every row to one ISO date.</p>
+<h2 id="why-the-raw-column-fails">Why the raw column fails</h2>
+<p>SQLite's date functions accept ISO text (<code>YYYY-MM-DD</code>, optionally with a time). Anything else returns NULL:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">What strftime does with each format</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: What strftime does with each format</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> created_at,
+       <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, created_at) <span class="k">AS</span> month
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> lead_id <span class="k">IN</span> (<span class="m">1</span>, <span class="m">4</span>, <span class="m">8</span>, <span class="m">12</span>);
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT created_at,
+       strftime(&#x27;%Y-%m&#x27;, created_at) AS month
+FROM raw_leads
+WHERE lead_id IN (1, 4, 8, 12);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Only <code>2025-12-20</code> produces a month. Count how much a naive monthly report would lose:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Rows a naive monthly report drops</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Rows a naive monthly report drops</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*)                                  <span class="k">AS</span> total_rows,
+       <span class="f">COUNT</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, created_at))      <span class="k">AS</span> rows_with_month,
+       <span class="f">COUNT</span>(*) - <span class="f">COUNT</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, created_at)) <span class="k">AS</span> rows_lost
+<span class="k">FROM</span> raw_leads;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT COUNT(*)                                  AS total_rows,
+       COUNT(strftime(&#x27;%Y-%m&#x27;, created_at))      AS rows_with_month,
+       COUNT(*) - COUNT(strftime(&#x27;%Y-%m&#x27;, created_at)) AS rows_lost
+FROM raw_leads;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>211 of 296 leads would vanish from the report without any error. Sorting and range filters fail the same way,
+because text compares character by character: with <code>created_at &gt;= '2025-06-01'</code>, <code>'01/08/2025'</code> (1 August) counts
+as before June because <code>'0'</code> sorts before <code>'2'</code>, while <code>'31/01/2025'</code> (31 January) counts as after it.</p>
+<h2 id="step-1-detect-the-formats">Step 1: detect the formats</h2>
+<p>The profiling lesson classified the column with <code>GLOB</code>. In a <code>GLOB</code> pattern, <code>[0-9]</code> matches one digit and <code>[A-Z]</code>
+one uppercase letter; the match is case-sensitive and must cover the whole value.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Pattern</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2025-05-18</code></td>
+<td><code>[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]</code></td>
+<td>YYYY-MM-DD (already ISO)</td>
+</tr>
+<tr>
+<td><code>2025/03/22</code></td>
+<td><code>[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]</code></td>
+<td>YYYY/MM/DD</td>
+</tr>
+<tr>
+<td><code>24/11/2025</code></td>
+<td><code>[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]</code></td>
+<td>DD/MM/YYYY (to be confirmed)</td>
+</tr>
+<tr>
+<td><code>02-May-2025</code></td>
+<td><code>[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]</code></td>
+<td>DD-Mon-YYYY</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="step-2-day-first-or-month-first">Step 2: day first or month first?</h2>
+<p><code>01/08/2025</code> could be 1 August (Indian and British style) or 8 January (US style). Do not guess; ask the data. If
+the first part ever exceeds 12, it must be the day.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Which part of NN/NN/YYYY is the day?</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Which part of NN/NN/YYYY is the day?</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">MAX</span>(<span class="f">CAST</span>(<span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>) <span class="k">AS</span> <span class="k">INTEGER</span>)) <span class="k">AS</span> max_first_part,
+       <span class="f">MAX</span>(<span class="f">CAST</span>(<span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">2</span>) <span class="k">AS</span> <span class="k">INTEGER</span>)) <span class="k">AS</span> max_second_part
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT MAX(CAST(substr(created_at, 1, 2) AS INTEGER)) AS max_first_part,
+       MAX(CAST(substr(created_at, 4, 2) AS INTEGER)) AS max_second_part
+FROM raw_leads
+WHERE created_at GLOB &#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The first part reaches 31 and the second never exceeds 12, so the format is DD/MM/YYYY. If both stayed at or below
+12, the data could not settle it, and you would ask the system owner which format the export uses.</p>
+<h2 id="step-3-rearrange-with-substr">Step 3: rearrange with substr</h2>
+<p><code>substr(text, start, length)</code> cuts out a piece (positions start at 1). For <code>24/11/2025</code>: the year is
+<code>substr(x, 7, 4)</code>, the month <code>substr(x, 4, 2)</code> and the day <code>substr(x, 1, 2)</code>. Join them with <code>||</code> in ISO order.
+For <code>2025/03/22</code> only the separators differ, so <code>REPLACE(x, '/', '-')</code> is enough.</p>
+<p>Month names need a lookup. A <code>CASE</code> on the three letters is the clearest:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Parsing one example of each format</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Parsing one example of each format</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> created_at,
+       <span class="k">CASE</span>
+         <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27;</span> <span class="k">THEN</span> created_at
+         <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27;</span> <span class="k">THEN</span> <span class="f">REPLACE</span>(created_at, <span class="s">&#x27;/&#x27;</span>, <span class="s">&#x27;-&#x27;</span>)
+         <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;</span>
+           <span class="k">THEN</span> <span class="f">substr</span>(created_at, <span class="m">7</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">2</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>)
+         <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;</span>
+           <span class="k">THEN</span> <span class="f">substr</span>(created_at, <span class="m">8</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span> ||
+                <span class="k">CASE</span> <span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">3</span>)
+                  <span class="k">WHEN</span> <span class="s">&#x27;Jan&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;01&#x27;</span> <span class="k">WHEN</span> <span class="s">&#x27;Feb&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;02&#x27;</span> <span class="k">WHEN</span> <span class="s">&#x27;Mar&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;03&#x27;</span>
+                  <span class="k">WHEN</span> <span class="s">&#x27;Apr&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;04&#x27;</span> <span class="k">WHEN</span> <span class="s">&#x27;May&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;05&#x27;</span> <span class="k">WHEN</span> <span class="s">&#x27;Jun&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;06&#x27;</span>
+                  <span class="k">WHEN</span> <span class="s">&#x27;Jul&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;07&#x27;</span> <span class="k">WHEN</span> <span class="s">&#x27;Aug&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;08&#x27;</span> <span class="k">WHEN</span> <span class="s">&#x27;Sep&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;09&#x27;</span>
+                  <span class="k">WHEN</span> <span class="s">&#x27;Oct&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;10&#x27;</span> <span class="k">WHEN</span> <span class="s">&#x27;Nov&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;11&#x27;</span> <span class="k">WHEN</span> <span class="s">&#x27;Dec&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;12&#x27;</span>
+                <span class="k">END</span> || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>)
+       <span class="k">END</span> <span class="k">AS</span> created_date
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> lead_id <span class="k">IN</span> (<span class="m">1</span>, <span class="m">4</span>, <span class="m">8</span>, <span class="m">12</span>);
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">SELECT created_at,
+       CASE
+         WHEN created_at GLOB &#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27; THEN created_at
+         WHEN created_at GLOB &#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27; THEN REPLACE(created_at, &#x27;/&#x27;, &#x27;-&#x27;)
+         WHEN created_at GLOB &#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;
+           THEN substr(created_at, 7, 4) || &#x27;-&#x27; || substr(created_at, 4, 2) || &#x27;-&#x27; || substr(created_at, 1, 2)
+         WHEN created_at GLOB &#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;
+           THEN substr(created_at, 8, 4) || &#x27;-&#x27; ||
+                CASE substr(created_at, 4, 3)
+                  WHEN &#x27;Jan&#x27; THEN &#x27;01&#x27; WHEN &#x27;Feb&#x27; THEN &#x27;02&#x27; WHEN &#x27;Mar&#x27; THEN &#x27;03&#x27;
+                  WHEN &#x27;Apr&#x27; THEN &#x27;04&#x27; WHEN &#x27;May&#x27; THEN &#x27;05&#x27; WHEN &#x27;Jun&#x27; THEN &#x27;06&#x27;
+                  WHEN &#x27;Jul&#x27; THEN &#x27;07&#x27; WHEN &#x27;Aug&#x27; THEN &#x27;08&#x27; WHEN &#x27;Sep&#x27; THEN &#x27;09&#x27;
+                  WHEN &#x27;Oct&#x27; THEN &#x27;10&#x27; WHEN &#x27;Nov&#x27; THEN &#x27;11&#x27; WHEN &#x27;Dec&#x27; THEN &#x27;12&#x27;
+                END || &#x27;-&#x27; || substr(created_at, 1, 2)
+       END AS created_date
+FROM raw_leads
+WHERE lead_id IN (1, 4, 8, 12);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Rows that match no pattern get NULL from the outer <code>CASE</code>, which is what you want: a value you could not parse
+should be visibly missing, not silently wrong.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">A compact month lookup</span></p><p><code>instr('JanFebMarAprMayJunJulAugSepOctNovDec', m)</code> returns 1 for <code>'Jan'</code>, 4 for <code>'Feb'</code>, 7 for <code>'Mar'</code> and so on.
+<code>(instr(...) + 2) / 3</code> turns that into 1 to 12 (integer division), and <code>printf('%02d', ...)</code> pads it to two
+digits. It is shorter than the 12-branch <code>CASE</code>, but harder to read; pick the one your team will maintain.</p></aside>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The instr month lookup</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: The instr month lookup</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> m,
+       <span class="f">printf</span>(<span class="s">&#x27;%02d&#x27;</span>, (<span class="f">instr</span>(<span class="s">&#x27;JanFebMarAprMayJunJulAugSepOctNovDec&#x27;</span>, m) + <span class="m">2</span>) / <span class="m">3</span>) <span class="k">AS</span> month_number
+<span class="k">FROM</span> (<span class="k">SELECT</span> <span class="s">&#x27;Jan&#x27;</span> <span class="k">AS</span> m <span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="s">&#x27;May&#x27;</span> <span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="s">&#x27;Oct&#x27;</span> <span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="s">&#x27;Dec&#x27;</span>);
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT m,
+       printf(&#x27;%02d&#x27;, (instr(&#x27;JanFebMarAprMayJunJulAugSepOctNovDec&#x27;, m) + 2) / 3) AS month_number
+FROM (SELECT &#x27;Jan&#x27; AS m UNION ALL SELECT &#x27;May&#x27; UNION ALL SELECT &#x27;Oct&#x27; UNION ALL SELECT &#x27;Dec&#x27;);</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="step-4-validate-every-row">Step 4: validate every row</h2>
+<p>Parsing can produce text that looks like a date but is not one, such as <code>2025-02-30</code>. SQLite's <code>date()</code> returns NULL
+for malformed text but rolls impossible days forward (<code>date('2025-02-30')</code> is <code>'2025-03-02'</code>), so the reliable
+test is <code>date(x) = x</code>: true only for a real date in exact ISO form.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Parse the whole column and check it</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Parse the whole column and check it</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> parsed <span class="k">AS</span> (
+  <span class="k">SELECT</span> lead_id, created_at,
+         <span class="k">CASE</span>
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27;</span> <span class="k">THEN</span> created_at
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27;</span> <span class="k">THEN</span> <span class="f">REPLACE</span>(created_at, <span class="s">&#x27;/&#x27;</span>, <span class="s">&#x27;-&#x27;</span>)
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;</span>
+             <span class="k">THEN</span> <span class="f">substr</span>(created_at, <span class="m">7</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">2</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>)
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;</span>
+             <span class="k">THEN</span> <span class="f">substr</span>(created_at, <span class="m">8</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span> ||
+                  <span class="f">printf</span>(<span class="s">&#x27;%02d&#x27;</span>, (<span class="f">instr</span>(<span class="s">&#x27;JanFebMarAprMayJunJulAugSepOctNovDec&#x27;</span>, <span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">3</span>)) + <span class="m">2</span>) / <span class="m">3</span>)
+                  || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>)
+         <span class="k">END</span> <span class="k">AS</span> created_date
+  <span class="k">FROM</span> raw_leads
+)
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*)                                 <span class="k">AS</span> total_rows,
+       <span class="f">COUNT</span>(created_date)                      <span class="k">AS</span> parsed_rows,
+       <span class="f">SUM</span>(<span class="f">date</span>(created_date) = created_date)   <span class="k">AS</span> valid_dates,
+       <span class="f">MIN</span>(created_date)                        <span class="k">AS</span> first_lead,
+       <span class="f">MAX</span>(created_date)                        <span class="k">AS</span> last_lead
+<span class="k">FROM</span> parsed;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH parsed AS (
+  SELECT lead_id, created_at,
+         CASE
+           WHEN created_at GLOB &#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27; THEN created_at
+           WHEN created_at GLOB &#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27; THEN REPLACE(created_at, &#x27;/&#x27;, &#x27;-&#x27;)
+           WHEN created_at GLOB &#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;
+             THEN substr(created_at, 7, 4) || &#x27;-&#x27; || substr(created_at, 4, 2) || &#x27;-&#x27; || substr(created_at, 1, 2)
+           WHEN created_at GLOB &#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;
+             THEN substr(created_at, 8, 4) || &#x27;-&#x27; ||
+                  printf(&#x27;%02d&#x27;, (instr(&#x27;JanFebMarAprMayJunJulAugSepOctNovDec&#x27;, substr(created_at, 4, 3)) + 2) / 3)
+                  || &#x27;-&#x27; || substr(created_at, 1, 2)
+         END AS created_date
+  FROM raw_leads
+)
+SELECT COUNT(*)                                 AS total_rows,
+       COUNT(created_date)                      AS parsed_rows,
+       SUM(date(created_date) = created_date)   AS valid_dates,
+       MIN(created_date)                        AS first_lead,
+       MAX(created_date)                        AS last_lead
+FROM parsed;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>All 296 rows parse to valid dates between 1 January and 20 December 2025. Now <code>MIN</code> and <code>MAX</code> mean something,
+and every date function works on <code>created_date</code>.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Parsing ambiguous dates with the wrong day order</span></p><p>Reading <code>01/08/2025</code> as January 8 instead of 1 August produces valid-looking dates, so no check fails, and every
+monthly figure is wrong. Establish the order from the data (a part above 12 must be the day) or from the source
+system's documentation before writing the <code>substr</code> rule, and write the decision in a comment next to it.</p>
+<p>[!dialect] Parsing functions in other databases
+Other databases have format-driven parsers, but the detect-then-convert pattern stays the same. Use the "try"
+versions in SQL Server and Snowflake (<code>TRY_CONVERT</code>, <code>TRY_TO_DATE</code>) so one bad value returns NULL instead of
+failing the whole query. SQL Server style 103 is dd/mm/yyyy, 111 is yyyy/mm/dd and 106 is "dd mon yyyy" (with
+spaces).</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="k">CASE</span>
+         <span class="k">WHEN</span> created_at ~ <span class="s">&#x27;^\d{4}-\d{2}-\d{2}$&#x27;</span> <span class="k">THEN</span> <span class="f">TO_DATE</span>(created_at, <span class="s">&#x27;YYYY-MM-DD&#x27;</span>)
+         <span class="k">WHEN</span> created_at ~ <span class="s">&#x27;^\d{4}/\d{2}/\d{2}$&#x27;</span> <span class="k">THEN</span> <span class="f">TO_DATE</span>(created_at, <span class="s">&#x27;YYYY/MM/DD&#x27;</span>)
+         <span class="k">WHEN</span> created_at ~ <span class="s">&#x27;^\d{2}/\d{2}/\d{4}$&#x27;</span> <span class="k">THEN</span> <span class="f">TO_DATE</span>(created_at, <span class="s">&#x27;DD/MM/YYYY&#x27;</span>)
+         <span class="k">WHEN</span> created_at ~ <span class="s">&#x27;^\d{2}-[A-Za-z]{3}-\d{4}$&#x27;</span> <span class="k">THEN</span> <span class="f">TO_DATE</span>(created_at, <span class="s">&#x27;DD-Mon-YYYY&#x27;</span>)
+       <span class="k">END</span> <span class="k">AS</span> created_date
+<span class="k">FROM</span> raw_leads;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="k">CASE</span>
+         <span class="k">WHEN</span> created_at <span class="k">LIKE</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27;</span>
+           <span class="k">THEN</span> <span class="f">TRY_CONVERT</span>(<span class="k">date</span>, created_at, <span class="m">23</span>)                        <span class="c">-- yyyy-mm-dd</span>
+         <span class="k">WHEN</span> created_at <span class="k">LIKE</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27;</span>
+           <span class="k">THEN</span> <span class="f">TRY_CONVERT</span>(<span class="k">date</span>, created_at, <span class="m">111</span>)                       <span class="c">-- yyyy/mm/dd</span>
+         <span class="k">WHEN</span> created_at <span class="k">LIKE</span> <span class="s">&#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;</span>
+           <span class="k">THEN</span> <span class="f">TRY_CONVERT</span>(<span class="k">date</span>, created_at, <span class="m">103</span>)                       <span class="c">-- dd/mm/yyyy</span>
+         <span class="k">WHEN</span> created_at <span class="k">LIKE</span> <span class="s">&#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;</span>
+           <span class="k">THEN</span> <span class="f">TRY_CONVERT</span>(<span class="k">date</span>, <span class="f">REPLACE</span>(created_at, <span class="s">&#x27;-&#x27;</span>, <span class="s">&#x27; &#x27;</span>), <span class="m">106</span>)    <span class="c">-- dd mon yyyy</span>
+       <span class="k">END</span> <span class="k">AS</span> created_date
+<span class="k">FROM</span> raw_leads;</code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="k">CASE</span>
+         <span class="k">WHEN</span> created_at REGEXP <span class="s">&#x27;^[0-9]{4}-[0-9]{2}-[0-9]{2}$&#x27;</span> <span class="k">THEN</span> <span class="f">STR_TO_DATE</span>(created_at, <span class="s">&#x27;%Y-%m-%d&#x27;</span>)
+         <span class="k">WHEN</span> created_at REGEXP <span class="s">&#x27;^[0-9]{4}/[0-9]{2}/[0-9]{2}$&#x27;</span> <span class="k">THEN</span> <span class="f">STR_TO_DATE</span>(created_at, <span class="s">&#x27;%Y/%m/%d&#x27;</span>)
+         <span class="k">WHEN</span> created_at REGEXP <span class="s">&#x27;^[0-9]{2}/[0-9]{2}/[0-9]{4}$&#x27;</span> <span class="k">THEN</span> <span class="f">STR_TO_DATE</span>(created_at, <span class="s">&#x27;%d/%m/%Y&#x27;</span>)
+         <span class="k">WHEN</span> created_at REGEXP <span class="s">&#x27;^[0-9]{2}-[A-Za-z]{3}-[0-9]{4}$&#x27;</span> <span class="k">THEN</span> <span class="f">STR_TO_DATE</span>(created_at, <span class="s">&#x27;%d-%b-%Y&#x27;</span>)
+       <span class="k">END</span> <span class="k">AS</span> created_date
+<span class="k">FROM</span> raw_leads;</code></pre></figure>
+<p>Every branch tests the pattern before it parses. A shorter-looking alternative chains the parsers with
+<code>COALESCE</code>, trying one format after another, but that is only safe when no value can be read in two formats: a
+chain that tried <code>%m/%d/%Y</code> before <code>%d/%m/%Y</code> would happily read <code>01/08/2025</code> as 8 January, and lenient parsers
+such as MySQL's <code>STR_TO_DATE</code> can accept part of a value in the wrong format instead of returning NULL. Keep one
+explicit pattern test per branch.</p>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="09-data-cleaning/03-parsing-dates#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Convert DD/MM/YYYY dates</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For leads whose <code>created_at</code> matches the pattern <code>NN/NN/YYYY</code> (two digits, slash, two digits, slash, four digits),
+return <code>lead_id</code>, <code>created_at</code> and <code>created_date</code> in ISO format <code>YYYY-MM-DD</code>. The format is day first.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Convert DD/MM/YYYY dates</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Filter with <code>GLOB '[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]'</code> and build
+<code>substr(created_at, 7, 4) || '-' || substr(created_at, 4, 2) || '-' || substr(created_at, 1, 2)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> lead_id, created_at,
+       <span class="f">substr</span>(created_at, <span class="m">7</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">2</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>) <span class="k">AS</span> created_date
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Positions 7 to 10 hold the year, 4 to 5 the month and 1 to 2 the day. Note that the pattern for YYYY/MM/DD starts
+with four digits, so it does not match this GLOB.</p></details><template class="sol-src">SELECT lead_id, created_at,
+       substr(created_at, 7, 4) || &#x27;-&#x27; || substr(created_at, 4, 2) || &#x27;-&#x27; || substr(created_at, 1, 2) AS created_date
+FROM raw_leads
+WHERE created_at GLOB &#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;;</template></section>
+<section class="ex" id="ex-2" data-ex="09-data-cleaning/03-parsing-dates#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Convert DD-Mon-YYYY dates</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For leads whose <code>created_at</code> looks like <code>02-May-2025</code>, return <code>lead_id</code>, <code>created_at</code> and <code>created_date</code> in ISO
+format <code>YYYY-MM-DD</code>.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Convert DD-Mon-YYYY dates</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Filter with <code>GLOB '[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]'</code>. The year is <code>substr(created_at, 8, 4)</code>, the
+month name <code>substr(created_at, 4, 3)</code> (map it with CASE or the instr trick) and the day <code>substr(created_at, 1, 2)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> lead_id, created_at,
+       <span class="f">substr</span>(created_at, <span class="m">8</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span> ||
+       <span class="k">CASE</span> <span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">3</span>)
+         <span class="k">WHEN</span> <span class="s">&#x27;Jan&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;01&#x27;</span> <span class="k">WHEN</span> <span class="s">&#x27;Feb&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;02&#x27;</span> <span class="k">WHEN</span> <span class="s">&#x27;Mar&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;03&#x27;</span>
+         <span class="k">WHEN</span> <span class="s">&#x27;Apr&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;04&#x27;</span> <span class="k">WHEN</span> <span class="s">&#x27;May&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;05&#x27;</span> <span class="k">WHEN</span> <span class="s">&#x27;Jun&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;06&#x27;</span>
+         <span class="k">WHEN</span> <span class="s">&#x27;Jul&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;07&#x27;</span> <span class="k">WHEN</span> <span class="s">&#x27;Aug&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;08&#x27;</span> <span class="k">WHEN</span> <span class="s">&#x27;Sep&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;09&#x27;</span>
+         <span class="k">WHEN</span> <span class="s">&#x27;Oct&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;10&#x27;</span> <span class="k">WHEN</span> <span class="s">&#x27;Nov&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;11&#x27;</span> <span class="k">WHEN</span> <span class="s">&#x27;Dec&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;12&#x27;</span>
+       <span class="k">END</span> || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>) <span class="k">AS</span> created_date
+<span class="k">FROM</span> raw_leads
+<span class="k">WHERE</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The month name is mapped to a two-digit number, so the result sorts and works with date functions. Any month
+abbreviation outside the list would make the whole expression NULL, which a validation check would catch.</p></details><template class="sol-src">SELECT lead_id, created_at,
+       substr(created_at, 8, 4) || &#x27;-&#x27; ||
+       CASE substr(created_at, 4, 3)
+         WHEN &#x27;Jan&#x27; THEN &#x27;01&#x27; WHEN &#x27;Feb&#x27; THEN &#x27;02&#x27; WHEN &#x27;Mar&#x27; THEN &#x27;03&#x27;
+         WHEN &#x27;Apr&#x27; THEN &#x27;04&#x27; WHEN &#x27;May&#x27; THEN &#x27;05&#x27; WHEN &#x27;Jun&#x27; THEN &#x27;06&#x27;
+         WHEN &#x27;Jul&#x27; THEN &#x27;07&#x27; WHEN &#x27;Aug&#x27; THEN &#x27;08&#x27; WHEN &#x27;Sep&#x27; THEN &#x27;09&#x27;
+         WHEN &#x27;Oct&#x27; THEN &#x27;10&#x27; WHEN &#x27;Nov&#x27; THEN &#x27;11&#x27; WHEN &#x27;Dec&#x27; THEN &#x27;12&#x27;
+       END || &#x27;-&#x27; || substr(created_at, 1, 2) AS created_date
+FROM raw_leads
+WHERE created_at GLOB &#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;;</template></section>
+<section class="ex" id="ex-3" data-ex="09-data-cleaning/03-parsing-dates#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Leads per month, all formats</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Parse all four <code>created_at</code> formats to ISO dates and return one row per month with <code>month</code> (<code>YYYY-MM</code>) and <code>leads</code>,
+sorted by month. Every one of the 296 leads must be counted.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Leads per month, all formats</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Put the four-branch CASE from the lesson in a CTE as <code>created_date</code>, then <code>GROUP BY strftime('%Y-%m', created_date)</code>.
+Check that the leads add up to 296.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> parsed <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">CASE</span>
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27;</span> <span class="k">THEN</span> created_at
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27;</span> <span class="k">THEN</span> <span class="f">REPLACE</span>(created_at, <span class="s">&#x27;/&#x27;</span>, <span class="s">&#x27;-&#x27;</span>)
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;</span>
+             <span class="k">THEN</span> <span class="f">substr</span>(created_at, <span class="m">7</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">2</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>)
+           <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;</span>
+             <span class="k">THEN</span> <span class="f">substr</span>(created_at, <span class="m">8</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span> ||
+                  <span class="f">printf</span>(<span class="s">&#x27;%02d&#x27;</span>, (<span class="f">instr</span>(<span class="s">&#x27;JanFebMarAprMayJunJulAugSepOctNovDec&#x27;</span>, <span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">3</span>)) + <span class="m">2</span>) / <span class="m">3</span>)
+                  || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>)
+         <span class="k">END</span> <span class="k">AS</span> created_date
+  <span class="k">FROM</span> raw_leads
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, created_date) <span class="k">AS</span> month,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> leads
+<span class="k">FROM</span> parsed
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, created_date)
+<span class="k">ORDER</span> <span class="k">BY</span> month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Twelve months, adding up to 296. September 2025 has the most leads (32). On the raw column, <code>strftime</code> would have
+returned NULL for 211 rows and put them in a single NULL group.</p></details><template class="sol-src">WITH parsed AS (
+  SELECT CASE
+           WHEN created_at GLOB &#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27; THEN created_at
+           WHEN created_at GLOB &#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27; THEN REPLACE(created_at, &#x27;/&#x27;, &#x27;-&#x27;)
+           WHEN created_at GLOB &#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;
+             THEN substr(created_at, 7, 4) || &#x27;-&#x27; || substr(created_at, 4, 2) || &#x27;-&#x27; || substr(created_at, 1, 2)
+           WHEN created_at GLOB &#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;
+             THEN substr(created_at, 8, 4) || &#x27;-&#x27; ||
+                  printf(&#x27;%02d&#x27;, (instr(&#x27;JanFebMarAprMayJunJulAugSepOctNovDec&#x27;, substr(created_at, 4, 3)) + 2) / 3)
+                  || &#x27;-&#x27; || substr(created_at, 1, 2)
+         END AS created_date
+  FROM raw_leads
+)
+SELECT strftime(&#x27;%Y-%m&#x27;, created_date) AS month,
+       COUNT(*) AS leads
+FROM parsed
+GROUP BY strftime(&#x27;%Y-%m&#x27;, created_date)
+ORDER BY month;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="09-data-cleaning/03-parsing-dates#c1" data-a="2"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>In SQLite, what does <code>strftime('%Y-%m', '24/11/2025')</code> return?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span><code>'2025-11'</code></span></label><label class="opt"><input type="radio" name="chk1" value="1"><span><code>'2025-24'</code></span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>NULL</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>An error</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">SQLite date functions only understand ISO-style text. Anything else returns NULL without an error, which is why unparsed dates silently drop out of reports.</p></div></div>
+<div class="chk" data-chk="09-data-cleaning/03-parsing-dates#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Values in a <code>NN/NN/YYYY</code> column have a first part between 01 and 12 and a second part between 01 and 31. What format is it most likely?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>DD/MM/YYYY</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>MM/DD/YYYY</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>YYYY/MM/DD</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>It is impossible to say anything</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">A second part above 12 cannot be a month, so the second part is the day: month first. If both parts stayed at 12 or below, the data alone could not decide.</p></div></div>
+<div class="chk" data-chk="09-data-cleaning/03-parsing-dates#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Why is <code>date(created_date) = created_date</code> a better validity check than <code>date(created_date) IS NOT NULL</code> in SQLite?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>They are equivalent</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span><code>date()</code> rolls an impossible day like <code>2025-02-30</code> forward to <code>2025-03-02</code> instead of returning NULL, and the equality catches that</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span><code>IS NOT NULL</code> does not work on text</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>The equality is faster</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">date() returns NULL only for text it cannot read at all. For an out-of-range day it returns a different, normalized date, so comparing it with the input catches both cases.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Non-ISO date text breaks sorting, range filters and date functions, usually without an error.</li>
+<li>Detect formats with patterns, then write one CASE branch per format.</li>
+<li>Rearrange with <code>substr</code> and <code>||</code>; map month names with CASE or an <code>instr</code> lookup.</li>
+<li>Settle day-first versus month-first from the data, and validate with <code>date(x) = x</code>.</li>
+</ul><div class="lesson-done" data-lesson="09-data-cleaning/03-parsing-dates" data-review="Convert every date format to ISO YYYY-MM-DD with one CASE branch per detected pattern (substr to rearrange, a CASE or instr lookup for month names), then check that date(x) = x for every row."><p class="ld-review"><strong>Key idea:</strong> Convert every date format to ISO YYYY-MM-DD with one CASE branch per detected pattern (substr to rearrange, a CASE or instr lookup for month names), then check that date(x) = x for every row.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/09-data-cleaning/02-cleaning-text.html"><span>Previous</span>Cleaning and standardizing text</a><a class="pg-next" href="../../course/09-data-cleaning/04-numbers-from-text.html"><span>Next</span>Numbers stored as text</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+account_id,account_name,account_type
+4000,Product Revenue,Revenue
+4100,Membership Revenue,Revenue
+5000,Cost of Goods Sold,COGS
+6000,Salaries,Expense
+6100,Rent,Expense
+6200,Marketing,Expense
+6300,Logistics,Expense
+6400,Software & Cloud,Expense
+6500,Travel,Expense
+6600,Utilities,Expense

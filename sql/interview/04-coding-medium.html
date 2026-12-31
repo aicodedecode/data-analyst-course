@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding problems: medium | SQL for Data Analysts</title>
+<meta name="description" content="Twenty problems at the level of a typical analyst technical round, built on window functions, CTEs, conditional aggregation and multi-step logic such as top-N per group, growth rates, streaks and percentiles.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/interview/04-coding-medium.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Coding problems: medium | SQL for Data Analysts">
+<meta property="og:description" content="Twenty problems at the level of a typical analyst technical round, built on window functions, CTEs, conditional aggregation and multi-step logic such as top-N per group, growth rates, streaks and percentiles.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/interview/04-coding-medium.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../index.html">Learning path</a></li><li><a href="../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../powerbi/index.html">Power BI</a></li><li><a href="../../glossary.html">Glossary</a></li><li><a href="../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../index.html">SQL track</a><ul><li><a href="../course/index.html">Course</a></li><li><a href="../projects/index.html">Case studies</a></li><li><a href="../interview/index.html" aria-current="page">Interview prep</a></li><li><a href="../reference/index.html">Reference</a></li><li><a href="../playground.html">Playground</a></li><li><a href="../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../interview/index.html">Interview prep</a></li><li aria-current="page">Coding problems: medium</li></ol></nav>
+<div class="wrap narrow"><article class="prose page-interview" data-page="interview/04-coding-medium"><header class="page-head"><h1>Coding problems: medium</h1><p class="lede">Twenty problems at the level of a typical analyst technical round, built on window functions, CTEs, conditional aggregation and multi-step logic such as top-N per group, growth rates, streaks and percentiles.</p><p class="db-note">Queries here run in your browser on the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Medium problems are where most analyst interviews are decided. Each one needs two or three steps, usually a CTE
+that builds an intermediate table and a window function or conditional aggregate on top. Before you write code,
+state the grain of each step ("one row per customer per month") and how you will handle ties and NULLs. That
+narration is half of what the interviewer is scoring.</p>
+<p>Unless a problem says otherwise, revenue is <code>quantity * unit_price * (1 - discount)</code> from <code>order_items</code>, and
+cancelled orders are excluded. A current employee has <code>termination_date IS NULL</code>.</p>
+<section class="ex" id="ex-1" data-ex="interview/04-coding-medium#e1" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Top three products per category</h2><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">Window functions</span><span class="tag">E-commerce</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For 2025 (orders placed in 2025, cancelled excluded), find the <strong>three highest-revenue products in each
+category</strong>. Return <code>category</code>, <code>product_name</code>, <code>revenue</code> (rounded to 2 decimals) and <code>rank_in_category</code> (1 =
+highest). Use <code>ROW_NUMBER()</code> so each category has exactly three rows, breaking revenue ties by <code>product_id</code>.
+Sort by <code>category</code>, then <code>rank_in_category</code>.</p></div><div class="ed "><label class="sr-only" for="ed1">Your answer for: Top three products per category</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Aggregate revenue per product in a CTE, number the products within each category, then keep numbers 1 to 3.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> product_revenue <span class="k">AS</span> (
+  <span class="k">SELECT</span> p.product_id, p.category, p.product_name,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> order_items <span class="k">AS</span> oi
+  <span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> p.product_id, p.category, p.product_name
+),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> *,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> category <span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>, product_id) <span class="k">AS</span> rank_in_category
+  <span class="k">FROM</span> product_revenue
+)
+<span class="k">SELECT</span> category, product_name, <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue, rank_in_category
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rank_in_category &lt;= <span class="m">3</span>
+<span class="k">ORDER</span> <span class="k">BY</span> category, rank_in_category;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Top-N per group is always: aggregate, rank within a partition, filter the rank in an outer query. You cannot
+filter a window function in the same SELECT's WHERE, because WHERE runs before window functions; hence the CTE.
+(Snowflake, BigQuery and DuckDB offer <code>QUALIFY</code> for this; SQLite, PostgreSQL, SQL Server and MySQL do not.)</p>
+<p><code>RANK()</code> or <code>DENSE_RANK()</code> would return more than three rows when products tie, which is sometimes what the
+business wants; say which you chose. <code>GROUP BY category ... LIMIT 3</code> returns three rows in total, not per category.</p></details><template class="sol-src">WITH product_revenue AS (
+  SELECT p.product_id, p.category, p.product_name,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM order_items AS oi
+  JOIN orders AS o ON o.order_id = oi.order_id
+  JOIN products AS p ON p.product_id = oi.product_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY p.product_id, p.category, p.product_name
+),
+ranked AS (
+  SELECT *,
+         ROW_NUMBER() OVER (PARTITION BY category ORDER BY revenue DESC, product_id) AS rank_in_category
+  FROM product_revenue
+)
+SELECT category, product_name, ROUND(revenue, 2) AS revenue, rank_in_category
+FROM ranked
+WHERE rank_in_category &lt;= 3
+ORDER BY category, rank_in_category;</template></section>
+<section class="ex" id="ex-2" data-ex="interview/04-coding-medium#e2" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Month-over-month revenue growth</h2><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">Window functions</span><span class="tag">E-commerce</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each month of <strong>2025</strong>, return <code>month</code> (<code>YYYY-MM</code>), <code>revenue</code>, <code>prev_revenue</code> (the previous month's revenue)
+and <code>mom_growth_pct</code> (percentage change from the previous month). Round all money and percentages to 2 decimals.
+January's <code>prev_revenue</code> and <code>mom_growth_pct</code> are NULL. Sort by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed2">Your answer for: Month-over-month revenue growth</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Build monthly revenue in a CTE, then use <code>LAG(revenue) OVER (ORDER BY month)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date) <span class="k">AS</span> month,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date)
+)
+<span class="k">SELECT</span> month,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="f">LAG</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> month), <span class="m">2</span>) <span class="k">AS</span> prev_revenue,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (revenue - <span class="f">LAG</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> month))
+             / <span class="f">LAG</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> month), <span class="m">2</span>) <span class="k">AS</span> mom_growth_pct
+<span class="k">FROM</span> monthly
+<span class="k">ORDER</span> <span class="k">BY</span> month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>LAG</code> reads the previous row in the window order, so growth is <code>(current - previous) / previous</code>. Round only at
+the end: computing growth from already-rounded values introduces small errors.</p>
+<p>Two traps: if a month had no sales it would be missing, and <code>LAG</code> would silently compare to two months back (fill
+a calendar first when gaps are possible); and filtering the CTE to 2025 makes January's previous value NULL even
+though December 2024 exists. That is what this prompt asks for, but in a real report you would compute over
+2024-2025 and filter afterwards.</p></details><template class="sol-src">WITH monthly AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, o.order_date) AS month,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY strftime(&#x27;%Y-%m&#x27;, o.order_date)
+)
+SELECT month,
+       ROUND(revenue, 2) AS revenue,
+       ROUND(LAG(revenue) OVER (ORDER BY month), 2) AS prev_revenue,
+       ROUND(100.0 * (revenue - LAG(revenue) OVER (ORDER BY month))
+             / LAG(revenue) OVER (ORDER BY month), 2) AS mom_growth_pct
+FROM monthly
+ORDER BY month;</template></section>
+<section class="ex" id="ex-3" data-ex="interview/04-coding-medium#e3" data-ordered="0"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Ten days in a row</h2><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">Window functions</span><span class="tag">Consumer apps</span></div></div><div class="ex-prompt"><p><code>app_logins</code> has one row per customer per day they opened the app. Return the <code>customer_id</code> of every customer who
+logged in on <strong>at least ten consecutive days</strong> at some point. Each customer appears once.</p></div><div class="ed "><label class="sr-only" for="ed3">Your answer for: Ten days in a row</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Within each customer's dates in order, if the login nine rows ahead is exactly nine days later, the ten days from
+here to there are all present (there is at most one row per day).</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> nxt <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, login_date,
+         <span class="f">LEAD</span>(login_date, <span class="m">9</span>) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> login_date) <span class="k">AS</span> login_plus_9
+  <span class="k">FROM</span> app_logins
+)
+<span class="k">SELECT</span> <span class="k">DISTINCT</span> customer_id
+<span class="k">FROM</span> nxt
+<span class="k">WHERE</span> login_plus_9 = <span class="f">date</span>(login_date, <span class="s">&#x27;+9 days&#x27;</span>);</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Because the primary key guarantees one row per customer per day, "nine rows later is nine days later" can only
+happen if every day in between is also present. <code>LEAD(x, 9)</code> looks nine rows ahead within the partition. If
+duplicates per day were possible, you would deduplicate first (<code>SELECT DISTINCT customer_id, login_date</code>).</p>
+<p>Chaining self joins (<code>b.login_date = date(a.login_date, '+1 day')</code>, and so on) works for three days but not for
+ten. Comparing <code>LEAD(login_date, 9)</code> to <code>login_date + 9</code> fails in SQLite because dates are text; use
+<code>date(..., '+9 days')</code>.
+For streaks of any length, use the gaps-and-islands technique from the hard set.</p></details><template class="sol-src">WITH nxt AS (
+  SELECT customer_id, login_date,
+         LEAD(login_date, 9) OVER (PARTITION BY customer_id ORDER BY login_date) AS login_plus_9
+  FROM app_logins
+)
+SELECT DISTINCT customer_id
+FROM nxt
+WHERE login_plus_9 = date(login_date, &#x27;+9 days&#x27;);</template></section>
+<section class="ex" id="ex-4" data-ex="interview/04-coding-medium#e4" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Running revenue total</h2><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">Window functions</span><span class="tag">Fintech</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each month of <strong>2025</strong>, return <code>month</code> (<code>YYYY-MM</code>), <code>revenue</code> and <code>running_revenue</code> (cumulative revenue from
+January through that month), both rounded to 2 decimals. Sort by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: Running revenue total</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>SUM(revenue) OVER (ORDER BY month)</code> over a monthly CTE.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date) <span class="k">AS</span> month,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date)
+)
+<span class="k">SELECT</span> month,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> month <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>), <span class="m">2</span>) <span class="k">AS</span> running_revenue
+<span class="k">FROM</span> monthly
+<span class="k">ORDER</span> <span class="k">BY</span> month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>With an <code>ORDER BY</code> and no frame, the default frame is <code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>, which
+treats rows with equal sort values as peers and adds them all at once. Months are unique here so the result is
+the same, but writing <code>ROWS</code> explicitly avoids surprises when the sort key has duplicates (for example, a running
+total over order dates with several orders per day).</p></details><template class="sol-src">WITH monthly AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, o.order_date) AS month,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY strftime(&#x27;%Y-%m&#x27;, o.order_date)
+)
+SELECT month,
+       ROUND(revenue, 2) AS revenue,
+       ROUND(SUM(revenue) OVER (ORDER BY month ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW), 2) AS running_revenue
+FROM monthly
+ORDER BY month;</template></section>
+<section class="ex" id="ex-5" data-ex="interview/04-coding-medium#e5" data-ordered="0"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Top two salaries in each department</h2><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">Window functions</span><span class="tag">HR tech</span></div></div><div class="ex-prompt"><p>For <strong>current</strong> employees, return everyone whose salary is among the <strong>two highest distinct salaries</strong> in their
+department. Return <code>department_name</code>, <code>first_name</code>, <code>last_name</code>, <code>salary</code> and <code>salary_rank</code> (1 = highest; people
+with the same salary share a rank, and the next distinct salary gets the next number).</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: Top two salaries in each department</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>That ranking rule is <code>DENSE_RANK()</code>. Partition by department, order by salary descending.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> d.department_name, e.first_name, e.last_name, e.salary,
+         <span class="f">DENSE_RANK</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> e.department_id <span class="k">ORDER</span> <span class="k">BY</span> e.salary <span class="k">DESC</span>) <span class="k">AS</span> salary_rank
+  <span class="k">FROM</span> employees <span class="k">AS</span> e
+  <span class="k">JOIN</span> departments <span class="k">AS</span> d <span class="k">ON</span> d.department_id = e.department_id
+  <span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+)
+<span class="k">SELECT</span> department_name, first_name, last_name, salary, salary_rank
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> salary_rank &lt;= <span class="m">2</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>DENSE_RANK</code> gives 1, 1, 2 for salaries 50, 50, 40, so "top two distinct salaries" keeps all three people.
+<code>RANK</code> would give 1, 1, 3 and drop the 40; <code>ROW_NUMBER</code> would keep only two people and pick one of the tied
+pair arbitrarily. Departments with one current employee (Executive) return one row.</p></details><template class="sol-src">WITH ranked AS (
+  SELECT d.department_name, e.first_name, e.last_name, e.salary,
+         DENSE_RANK() OVER (PARTITION BY e.department_id ORDER BY e.salary DESC) AS salary_rank
+  FROM employees AS e
+  JOIN departments AS d ON d.department_id = e.department_id
+  WHERE e.termination_date IS NULL
+)
+SELECT department_name, first_name, last_name, salary, salary_rank
+FROM ranked
+WHERE salary_rank &lt;= 2;</template></section>
+<section class="ex" id="ex-6" data-ex="interview/04-coding-medium#e6" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Products bought together</h2><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">Self joins</span><span class="tag">E-commerce</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Find pairs of different products that appear in the <strong>same non-cancelled order</strong> at least <strong>7</strong> times. Return
+<code>product_a</code> and <code>product_b</code> (product names, where <code>product_a</code> is the product with the smaller <code>product_id</code>) and
+<code>orders_together</code> (the number of orders containing both). Sort by <code>orders_together</code> descending, then
+<code>product_a</code>, then <code>product_b</code>.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: Products bought together</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join <code>order_items</code> to itself on <code>order_id</code> with <code>a.product_id &lt; b.product_id</code> so each pair is counted once.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> pa.product_name <span class="k">AS</span> product_a,
+       pb.product_name <span class="k">AS</span> product_b,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> a.order_id) <span class="k">AS</span> orders_together
+<span class="k">FROM</span> order_items <span class="k">AS</span> a
+<span class="k">JOIN</span> order_items <span class="k">AS</span> b
+  <span class="k">ON</span> b.order_id = a.order_id
+ <span class="k">AND</span> a.product_id &lt; b.product_id
+<span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.order_id = a.order_id
+<span class="k">JOIN</span> products <span class="k">AS</span> pa <span class="k">ON</span> pa.product_id = a.product_id
+<span class="k">JOIN</span> products <span class="k">AS</span> pb <span class="k">ON</span> pb.product_id = b.product_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> a.product_id, b.product_id, pa.product_name, pb.product_name
+<span class="k">HAVING</span> <span class="f">COUNT</span>(<span class="k">DISTINCT</span> a.order_id) &gt;= <span class="m">7</span>
+<span class="k">ORDER</span> <span class="k">BY</span> orders_together <span class="k">DESC</span>, product_a, product_b;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The <code>&lt;</code> condition removes self-pairs (A, A) and mirror pairs (B, A), so each unordered pair is counted once.
+With <code>&lt;&gt;</code> instead, every pair appears twice. <code>COUNT(DISTINCT order_id)</code> protects against an order that lists the
+same product on two lines. This is the basis of market-basket analysis; the next step is support and lift
+(pair count relative to each product's own order count).</p></details><template class="sol-src">SELECT pa.product_name AS product_a,
+       pb.product_name AS product_b,
+       COUNT(DISTINCT a.order_id) AS orders_together
+FROM order_items AS a
+JOIN order_items AS b
+  ON b.order_id = a.order_id
+ AND a.product_id &lt; b.product_id
+JOIN orders AS o ON o.order_id = a.order_id
+JOIN products AS pa ON pa.product_id = a.product_id
+JOIN products AS pb ON pb.product_id = b.product_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY a.product_id, b.product_id, pa.product_name, pb.product_name
+HAVING COUNT(DISTINCT a.order_id) &gt;= 7
+ORDER BY orders_together DESC, product_a, product_b;</template></section>
+<section class="ex" id="ex-7" data-ex="interview/04-coding-medium#e7" data-ordered="0"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Repeat purchase rate</h2><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">CTEs</span><span class="tag">E-commerce</span></div></div><div class="ex-prompt"><p>Among customers with at least one non-cancelled order, what share placed <strong>two or more</strong> non-cancelled orders?
+Return one row with <code>customers_with_orders</code>, <code>repeat_customers</code> and <code>repeat_rate_pct</code> (rounded to 2 decimals).</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Repeat purchase rate</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Count orders per customer in a CTE, then aggregate over that CTE with a conditional count.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> per_customer <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+)
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> customers_with_orders,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> orders &gt;= <span class="m">2</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> repeat_customers,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> orders &gt;= <span class="m">2</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) / <span class="f">COUNT</span>(*), <span class="m">2</span>) <span class="k">AS</span> repeat_rate_pct
+<span class="k">FROM</span> per_customer;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Two levels of aggregation need two steps: orders per customer, then customers by order count. Doing it in one
+GROUP BY is not possible.</p>
+<p>The denominator matters: this is "of customers who bought". Using all 600 customers (including those who never
+ordered) gives a different metric; clarify which one the stakeholder means.</p></details><template class="sol-src">WITH per_customer AS (
+  SELECT customer_id, COUNT(*) AS orders
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY customer_id
+)
+SELECT COUNT(*) AS customers_with_orders,
+       SUM(CASE WHEN orders &gt;= 2 THEN 1 ELSE 0 END) AS repeat_customers,
+       ROUND(100.0 * SUM(CASE WHEN orders &gt;= 2 THEN 1 ELSE 0 END) / COUNT(*), 2) AS repeat_rate_pct
+FROM per_customer;</template></section>
+<section class="ex" id="ex-8" data-ex="interview/04-coding-medium#e8" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Managers with five or more reports</h2><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">Self joins</span><span class="tag">HR tech</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return every manager with at least <strong>5 current direct reports</strong>. Return <code>manager_id</code>, <code>manager_name</code> (first and
+last name separated by a space) and <code>direct_reports</code>, sorted by <code>direct_reports</code> descending, then <code>manager_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Managers with five or more reports</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Group current employees by <code>manager_id</code>, keep groups of 5 or more, and join back to <code>employees</code> for the name.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> m.employee_id <span class="k">AS</span> manager_id,
+       m.first_name || <span class="s">&#x27; &#x27;</span> || m.last_name <span class="k">AS</span> manager_name,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> direct_reports
+<span class="k">FROM</span> employees <span class="k">AS</span> e
+<span class="k">JOIN</span> employees <span class="k">AS</span> m <span class="k">ON</span> m.employee_id = e.manager_id
+<span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> m.employee_id, m.first_name, m.last_name
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt;= <span class="m">5</span>
+<span class="k">ORDER</span> <span class="k">BY</span> direct_reports <span class="k">DESC</span>, m.employee_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The filter applies to the reports (<code>e</code>), not the manager. "Direct" means one level down; counting the whole
+subtree needs a recursive CTE (see the hard set).</p></details><template class="sol-src">SELECT m.employee_id AS manager_id,
+       m.first_name || &#x27; &#x27; || m.last_name AS manager_name,
+       COUNT(*) AS direct_reports
+FROM employees AS e
+JOIN employees AS m ON m.employee_id = e.manager_id
+WHERE e.termination_date IS NULL
+GROUP BY m.employee_id, m.first_name, m.last_name
+HAVING COUNT(*) &gt;= 5
+ORDER BY direct_reports DESC, m.employee_id;</template></section>
+<section class="ex" id="ex-9" data-ex="interview/04-coding-medium#e9" data-ordered="0"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>90th percentile order value by channel</h2><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">Window functions</span><span class="tag">E-commerce</span></div></div><div class="ex-prompt"><p>For non-cancelled orders placed in 2025, compute each order's value (sum of its line revenue). Then, for each
+<code>channel</code>, return <code>p90_order_value</code>: the <strong>smallest order value whose cumulative distribution within the channel is
+at least 0.9</strong> (the nearest-rank 90th percentile), rounded to 2 decimals. Return <code>channel</code> and <code>p90_order_value</code>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: 90th percentile order value by channel</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>CUME_DIST() OVER (PARTITION BY channel ORDER BY order_value)</code> gives the share of orders at or below each value.
+Keep values with <code>cume_dist &gt;= 0.9</code> and take the minimum per channel.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> order_values <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.order_id, o.channel,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> order_value
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.order_id, o.channel
+),
+dist <span class="k">AS</span> (
+  <span class="k">SELECT</span> channel, order_value,
+         <span class="f">CUME_DIST</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> channel <span class="k">ORDER</span> <span class="k">BY</span> order_value) <span class="k">AS</span> cd
+  <span class="k">FROM</span> order_values
+)
+<span class="k">SELECT</span> channel, <span class="f">ROUND</span>(<span class="f">MIN</span>(order_value), <span class="m">2</span>) <span class="k">AS</span> p90_order_value
+<span class="k">FROM</span> dist
+<span class="k">WHERE</span> cd &gt;= <span class="m">0.9</span>
+<span class="k">GROUP</span> <span class="k">BY</span> channel;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>CUME_DIST</code> is the fraction of rows with a value less than or equal to the current one, so the first value
+reaching 0.9 is the nearest-rank percentile. <code>PERCENTILE_CONT(0.9)</code> (PostgreSQL, SQL Server, Snowflake) would
+interpolate between neighbors and can return a value that is not an actual order; <code>PERCENTILE_DISC(0.9)</code> matches
+this approach. MySQL and SQLite have neither, which is why interviewers ask for this pattern.</p>
+<p><code>NTILE(10)</code> is a common wrong answer: it splits rows into ten equal-count buckets, and the bucket boundary is not
+the percentile when values tie or the row count does not divide by ten.</p></details><template class="sol-src">WITH order_values AS (
+  SELECT o.order_id, o.channel,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS order_value
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY o.order_id, o.channel
+),
+dist AS (
+  SELECT channel, order_value,
+         CUME_DIST() OVER (PARTITION BY channel ORDER BY order_value) AS cd
+  FROM order_values
+)
+SELECT channel, ROUND(MIN(order_value), 2) AS p90_order_value
+FROM dist
+WHERE cd &gt;= 0.9
+GROUP BY channel;</template></section>
+<section class="ex" id="ex-10" data-ex="interview/04-coding-medium#e10" data-ordered="0"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Departments paid above the company average</h2><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">Subqueries</span><span class="tag">HR tech</span></div></div><div class="ex-prompt"><p>Using <strong>current</strong> employees only, return the departments whose average salary is higher than the company-wide
+average salary. Return <code>department_name</code>, <code>dept_avg_salary</code> and <code>company_avg_salary</code>, both rounded to 0 decimals.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Departments paid above the company average</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Compute the company average once (scalar subquery or CTE) and compare each department's average to it in HAVING.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> current_staff <span class="k">AS</span> (
+  <span class="k">SELECT</span> * <span class="k">FROM</span> employees <span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+),
+company <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">AVG</span>(salary) <span class="k">AS</span> company_avg <span class="k">FROM</span> current_staff
+)
+<span class="k">SELECT</span> d.department_name,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(e.salary), <span class="m">0</span>) <span class="k">AS</span> dept_avg_salary,
+       <span class="f">ROUND</span>((<span class="k">SELECT</span> company_avg <span class="k">FROM</span> company), <span class="m">0</span>) <span class="k">AS</span> company_avg_salary
+<span class="k">FROM</span> current_staff <span class="k">AS</span> e
+<span class="k">JOIN</span> departments <span class="k">AS</span> d <span class="k">ON</span> d.department_id = e.department_id
+<span class="k">GROUP</span> <span class="k">BY</span> d.department_name
+<span class="k">HAVING</span> <span class="f">AVG</span>(e.salary) &gt; (<span class="k">SELECT</span> company_avg <span class="k">FROM</span> company);</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The company average is the average over employees, not the average of department averages; those differ when
+departments have different sizes. Interviewers often ask which one you computed and why.</p></details><template class="sol-src">WITH current_staff AS (
+  SELECT * FROM employees WHERE termination_date IS NULL
+),
+company AS (
+  SELECT AVG(salary) AS company_avg FROM current_staff
+)
+SELECT d.department_name,
+       ROUND(AVG(e.salary), 0) AS dept_avg_salary,
+       ROUND((SELECT company_avg FROM company), 0) AS company_avg_salary
+FROM current_staff AS e
+JOIN departments AS d ON d.department_id = e.department_id
+GROUP BY d.department_name
+HAVING AVG(e.salary) &gt; (SELECT company_avg FROM company);</template></section>
+<section class="ex" id="ex-11" data-ex="interview/04-coding-medium#e11" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>First-order channel</h2><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">Window functions</span><span class="tag">E-commerce</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each customer's <strong>first order</strong> (earliest <code>order_date</code>, any status; break ties by the lower <code>order_id</code>), find
+the channel it came through. Return <code>channel</code> and <code>customers</code> (how many customers placed their first order there),
+sorted by <code>customers</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: First-order channel</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date, order_id)</code> and keep row 1.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> firsts <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, channel,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> order_date, order_id) <span class="k">AS</span> rn
+  <span class="k">FROM</span> orders
+)
+<span class="k">SELECT</span> channel, <span class="f">COUNT</span>(*) <span class="k">AS</span> customers
+<span class="k">FROM</span> firsts
+<span class="k">WHERE</span> rn = <span class="m">1</span>
+<span class="k">GROUP</span> <span class="k">BY</span> channel
+<span class="k">ORDER</span> <span class="k">BY</span> customers <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>MIN(order_date)</code> per customer finds the first date but not the channel on that row; joining back on the date can
+duplicate customers who placed two orders at the same moment. <code>ROW_NUMBER</code> with a tie-breaker picks exactly one
+row per customer.</p></details><template class="sol-src">WITH firsts AS (
+  SELECT customer_id, channel,
+         ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date, order_id) AS rn
+  FROM orders
+)
+SELECT channel, COUNT(*) AS customers
+FROM firsts
+WHERE rn = 1
+GROUP BY channel
+ORDER BY customers DESC;</template></section>
+<section class="ex" id="ex-12" data-ex="interview/04-coding-medium#e12" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Average gap between orders</h2><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">Window functions</span><span class="tag">E-commerce</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For customers with <strong>at least 5 non-cancelled orders</strong>, compute the average number of days between consecutive
+orders (using the full timestamps, so gaps can be fractional). Return the 10 customers with the <strong>shortest</strong>
+average gap: <code>customer_id</code>, <code>orders</code> and <code>avg_days_between</code> (rounded to 1 decimal), sorted by the unrounded average
+gap ascending, then <code>customer_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed12">Your answer for: Average gap between orders</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>julianday(order_date) - julianday(LAG(order_date) OVER (...))</code> gives the gap in days. AVG ignores the NULL on
+each customer's first order.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> gaps <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id,
+         <span class="f">julianday</span>(order_date)
+           - <span class="f">julianday</span>(<span class="f">LAG</span>(order_date) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> order_date, order_id)) <span class="k">AS</span> gap_days
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+)
+<span class="k">SELECT</span> customer_id,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(gap_days), <span class="m">1</span>) <span class="k">AS</span> avg_days_between
+<span class="k">FROM</span> gaps
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id
+<span class="k">HAVING</span> <span class="f">COUNT</span>(*) &gt;= <span class="m">5</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="f">AVG</span>(gap_days), customer_id
+<span class="k">LIMIT</span> <span class="m">10</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>COUNT(*)</code> counts all orders (including the first, whose gap is NULL), while <code>AVG(gap_days)</code> skips that NULL, so
+the average is over n - 1 gaps, as it should be. A shortcut gives the same number: (last order - first order) /
+(orders - 1).</p>
+<p>Filtering with <code>WHERE gap_days IS NOT NULL</code> before counting would make the order count one too low and change who
+passes the "at least 5" rule.</p></details><template class="sol-src">WITH gaps AS (
+  SELECT customer_id,
+         julianday(order_date)
+           - julianday(LAG(order_date) OVER (PARTITION BY customer_id ORDER BY order_date, order_id)) AS gap_days
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+)
+SELECT customer_id,
+       COUNT(*) AS orders,
+       ROUND(AVG(gap_days), 1) AS avg_days_between
+FROM gaps
+GROUP BY customer_id
+HAVING COUNT(*) &gt;= 5
+ORDER BY AVG(gap_days), customer_id
+LIMIT 10;</template></section>
+<section class="ex" id="ex-13" data-ex="interview/04-coding-medium#e13" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Category revenue, 2024 versus 2025</h2><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">Conditional aggregation</span><span class="tag">Retail</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per product <code>category</code> with <code>revenue_2024</code>, <code>revenue_2025</code> (both rounded to 2 decimals) and
+<code>yoy_growth_pct</code> (percentage change from 2024 to 2025, rounded to 2 decimals). Sort by <code>yoy_growth_pct</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed13">Your answer for: Category revenue, 2024 versus 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed13" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Filter to 2024-2025 once, then use <code>SUM(CASE WHEN year = '2024' THEN line_revenue END)</code> and the same for 2025.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> lines <span class="k">AS</span> (
+  <span class="k">SELECT</span> p.category,
+         <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) <span class="k">AS</span> yr,
+         oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">AS</span> line_revenue
+  <span class="k">FROM</span> order_items <span class="k">AS</span> oi
+  <span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span>
+    <span class="k">AND</span> o.order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+),
+pivoted <span class="k">AS</span> (
+  <span class="k">SELECT</span> category,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> yr = <span class="s">&#x27;2024&#x27;</span> <span class="k">THEN</span> line_revenue <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> r24,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> yr = <span class="s">&#x27;2025&#x27;</span> <span class="k">THEN</span> line_revenue <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> r25
+  <span class="k">FROM</span> lines
+  <span class="k">GROUP</span> <span class="k">BY</span> category
+)
+<span class="k">SELECT</span> category,
+       <span class="f">ROUND</span>(r24, <span class="m">2</span>) <span class="k">AS</span> revenue_2024,
+       <span class="f">ROUND</span>(r25, <span class="m">2</span>) <span class="k">AS</span> revenue_2025,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (r25 - r24) / r24, <span class="m">2</span>) <span class="k">AS</span> yoy_growth_pct
+<span class="k">FROM</span> pivoted
+<span class="k">ORDER</span> <span class="k">BY</span> yoy_growth_pct <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Conditional aggregation pivots years into columns in one pass. <code>strftime('%Y', ...)</code> returns text, so compare to
+<code>'2024'</code>, not the number 2024: in SQLite, <code>'2024' = 2024</code> is false for a text expression. In PostgreSQL use
+<code>EXTRACT(YEAR FROM order_date) = 2024</code> or <code>SUM(...) FILTER (WHERE ...)</code>.</p>
+<p>Guard the division with <code>NULLIF(r24, 0)</code> when a category might be new in 2025.</p></details><template class="sol-src">WITH lines AS (
+  SELECT p.category,
+         strftime(&#x27;%Y&#x27;, o.order_date) AS yr,
+         oi.quantity * oi.unit_price * (1 - oi.discount) AS line_revenue
+  FROM order_items AS oi
+  JOIN orders AS o ON o.order_id = oi.order_id
+  JOIN products AS p ON p.product_id = oi.product_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2024-01-01&#x27;
+    AND o.order_date &lt;  &#x27;2026-01-01&#x27;
+),
+pivoted AS (
+  SELECT category,
+         SUM(CASE WHEN yr = &#x27;2024&#x27; THEN line_revenue ELSE 0 END) AS r24,
+         SUM(CASE WHEN yr = &#x27;2025&#x27; THEN line_revenue ELSE 0 END) AS r25
+  FROM lines
+  GROUP BY category
+)
+SELECT category,
+       ROUND(r24, 2) AS revenue_2024,
+       ROUND(r25, 2) AS revenue_2025,
+       ROUND(100.0 * (r25 - r24) / r24, 2) AS yoy_growth_pct
+FROM pivoted
+ORDER BY yoy_growth_pct DESC;</template></section>
+<section class="ex" id="ex-14" data-ex="interview/04-coding-medium#e14" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Return rate by category</h2><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">Joins and aggregation</span><span class="tag">E-commerce</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For non-cancelled orders (all years), compute each category's return rate as returned order lines divided by order
+lines sold. Return <code>category</code>, <code>lines_sold</code>, <code>lines_returned</code> and <code>return_rate_pct</code> (rounded to 2 decimals), sorted
+by <code>return_rate_pct</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed14">Your answer for: Return rate by category</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed14" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>LEFT JOIN <code>returns</code> on <code>order_item_id</code> so lines without a return are kept, then count the matches.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> p.category,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> lines_sold,
+       <span class="f">COUNT</span>(r.return_id) <span class="k">AS</span> lines_returned,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(r.return_id) / <span class="f">COUNT</span>(*), <span class="m">2</span>) <span class="k">AS</span> return_rate_pct
+<span class="k">FROM</span> order_items <span class="k">AS</span> oi
+<span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.order_id = oi.order_id
+<span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.product_id = oi.product_id
+<span class="k">LEFT</span> <span class="k">JOIN</span> <span class="k">returns</span> <span class="k">AS</span> r <span class="k">ON</span> r.order_item_id = oi.order_item_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> p.category
+<span class="k">ORDER</span> <span class="k">BY</span> return_rate_pct <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>COUNT(r.return_id)</code> counts only lines with a matching return. An inner join to <code>returns</code> would leave only returned
+lines, making every rate 100%. If a line could be returned twice, the LEFT JOIN would also inflate <code>lines_sold</code>; in
+that case count <code>DISTINCT oi.order_item_id</code> for both. Each returned line appears once in this data.</p></details><template class="sol-src">SELECT p.category,
+       COUNT(*) AS lines_sold,
+       COUNT(r.return_id) AS lines_returned,
+       ROUND(100.0 * COUNT(r.return_id) / COUNT(*), 2) AS return_rate_pct
+FROM order_items AS oi
+JOIN orders AS o ON o.order_id = oi.order_id
+JOIN products AS p ON p.product_id = oi.product_id
+LEFT JOIN returns AS r ON r.order_item_id = oi.order_item_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY p.category
+ORDER BY return_rate_pct DESC;</template></section>
+<section class="ex" id="ex-15" data-ex="interview/04-coding-medium#e15" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Rolling seven-day active users</h2><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">Window functions</span><span class="tag">Consumer apps</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each day in <strong>December 2025</strong>, return <code>login_date</code>, <code>dau</code> (distinct customers who logged in that day) and
+<code>rolling_7d_avg</code>, the average of <code>dau</code> over that day and the six days before it, rounded to 2 decimals. The window
+for 1 December must include the last six days of November. Every day from October to December has logins. Sort by
+<code>login_date</code>.</p></div><div class="ed "><label class="sr-only" for="ed15">Your answer for: Rolling seven-day active users</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed15" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Compute daily counts over all the data, apply <code>AVG(dau) OVER (ORDER BY login_date ROWS BETWEEN 6 PRECEDING AND
+CURRENT ROW)</code>, and only then filter to December.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> daily <span class="k">AS</span> (
+  <span class="k">SELECT</span> login_date, <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id) <span class="k">AS</span> dau
+  <span class="k">FROM</span> app_logins
+  <span class="k">GROUP</span> <span class="k">BY</span> login_date
+),
+rolled <span class="k">AS</span> (
+  <span class="k">SELECT</span> login_date, dau,
+         <span class="f">AVG</span>(dau) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> login_date <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="m">6</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>) <span class="k">AS</span> rolling_7d_avg
+  <span class="k">FROM</span> daily
+)
+<span class="k">SELECT</span> login_date, dau, <span class="f">ROUND</span>(rolling_7d_avg, <span class="m">2</span>) <span class="k">AS</span> rolling_7d_avg
+<span class="k">FROM</span> rolled
+<span class="k">WHERE</span> login_date &gt;= <span class="s">&#x27;2025-12-01&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> login_date;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Window functions run after WHERE. Filtering to December inside <code>daily</code> would leave the first six December days
+with shorter windows. Compute first, filter in the outer query.</p>
+<p><code>ROWS BETWEEN 6 PRECEDING</code> means six rows, which equals six days only because no day is missing. With gaps, build a
+calendar (recursive CTE) and LEFT JOIN to it first, or use a <code>RANGE</code> frame on a numeric day value.</p></details><template class="sol-src">WITH daily AS (
+  SELECT login_date, COUNT(DISTINCT customer_id) AS dau
+  FROM app_logins
+  GROUP BY login_date
+),
+rolled AS (
+  SELECT login_date, dau,
+         AVG(dau) OVER (ORDER BY login_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS rolling_7d_avg
+  FROM daily
+)
+SELECT login_date, dau, ROUND(rolling_7d_avg, 2) AS rolling_7d_avg
+FROM rolled
+WHERE login_date &gt;= &#x27;2025-12-01&#x27;
+ORDER BY login_date;</template></section>
+<section class="ex" id="ex-16" data-ex="interview/04-coding-medium#e16" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Customers growing every year</h2><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">Conditional aggregation</span><span class="tag">E-commerce</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return customers whose revenue <strong>strictly increased</strong> each year: 2023 &lt; 2024 &lt; 2025, with revenue above zero in
+2023. Return <code>customer_id</code>, <code>rev_2023</code>, <code>rev_2024</code> and <code>rev_2025</code> (rounded to 2 decimals), sorted by <code>rev_2025</code>
+descending, then <code>customer_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed16">Your answer for: Customers growing every year</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed16" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Pivot revenue per customer into three columns, then compare them in the outer WHERE.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> yearly <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.customer_id,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) = <span class="s">&#x27;2023&#x27;</span>
+                  <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> r23,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) = <span class="s">&#x27;2024&#x27;</span>
+                  <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> r24,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) = <span class="s">&#x27;2025&#x27;</span>
+                  <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> r25
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.customer_id
+)
+<span class="k">SELECT</span> customer_id,
+       <span class="f">ROUND</span>(r23, <span class="m">2</span>) <span class="k">AS</span> rev_2023,
+       <span class="f">ROUND</span>(r24, <span class="m">2</span>) <span class="k">AS</span> rev_2024,
+       <span class="f">ROUND</span>(r25, <span class="m">2</span>) <span class="k">AS</span> rev_2025
+<span class="k">FROM</span> yearly
+<span class="k">WHERE</span> r23 &gt; <span class="m">0</span> <span class="k">AND</span> r24 &gt; r23 <span class="k">AND</span> r25 &gt; r24
+<span class="k">ORDER</span> <span class="k">BY</span> r25 <span class="k">DESC</span>, customer_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>ELSE 0</code> matters: without it a missing year is NULL, and <code>r24 &gt; NULL</code> is unknown, which silently drops the row
+(here that is the correct outcome, but only by luck). Making the zero explicit and requiring <code>r23 &gt; 0</code> states the
+rule out loud. Comparing unrounded values avoids two years that round to the same number.</p></details><template class="sol-src">WITH yearly AS (
+  SELECT o.customer_id,
+         SUM(CASE WHEN strftime(&#x27;%Y&#x27;, o.order_date) = &#x27;2023&#x27;
+                  THEN oi.quantity * oi.unit_price * (1 - oi.discount) ELSE 0 END) AS r23,
+         SUM(CASE WHEN strftime(&#x27;%Y&#x27;, o.order_date) = &#x27;2024&#x27;
+                  THEN oi.quantity * oi.unit_price * (1 - oi.discount) ELSE 0 END) AS r24,
+         SUM(CASE WHEN strftime(&#x27;%Y&#x27;, o.order_date) = &#x27;2025&#x27;
+                  THEN oi.quantity * oi.unit_price * (1 - oi.discount) ELSE 0 END) AS r25
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.customer_id
+)
+SELECT customer_id,
+       ROUND(r23, 2) AS rev_2023,
+       ROUND(r24, 2) AS rev_2024,
+       ROUND(r25, 2) AS rev_2025
+FROM yearly
+WHERE r23 &gt; 0 AND r24 &gt; r23 AND r25 &gt; r24
+ORDER BY r25 DESC, customer_id;</template></section>
+<section class="ex" id="ex-17" data-ex="interview/04-coding-medium#e17" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Channel share of revenue by year</h2><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">Window functions</span><span class="tag">E-commerce</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each year and <code>channel</code>, return <code>year</code> (<code>YYYY</code> text), <code>channel</code>, <code>revenue</code> (rounded to 2 decimals) and
+<code>share_pct</code>, the channel's share of that year's total revenue (rounded to 2 decimals). Sort by <code>year</code>, then
+<code>revenue</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed17">Your answer for: Channel share of revenue by year</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed17" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Aggregate by year and channel, then divide by <code>SUM(revenue) OVER (PARTITION BY year)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> yc <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) <span class="k">AS</span> year,
+         o.channel,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date), o.channel
+)
+<span class="k">SELECT</span> year, channel,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * revenue / <span class="f">SUM</span>(revenue) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> year), <span class="m">2</span>) <span class="k">AS</span> share_pct
+<span class="k">FROM</span> yc
+<span class="k">ORDER</span> <span class="k">BY</span> year, revenue <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>A window aggregate over the grouped result adds the year total to every row without collapsing them. It runs after
+GROUP BY, which is why <code>SUM(revenue) OVER (...)</code> can refer to the grouped column. The alternative is joining to a
+yearly-totals CTE, which is longer and easier to get wrong.</p></details><template class="sol-src">WITH yc AS (
+  SELECT strftime(&#x27;%Y&#x27;, o.order_date) AS year,
+         o.channel,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY strftime(&#x27;%Y&#x27;, o.order_date), o.channel
+)
+SELECT year, channel,
+       ROUND(revenue, 2) AS revenue,
+       ROUND(100.0 * revenue / SUM(revenue) OVER (PARTITION BY year), 2) AS share_pct
+FROM yc
+ORDER BY year, revenue DESC;</template></section>
+<section class="ex" id="ex-18" data-ex="interview/04-coding-medium#e18" data-ordered="0"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Paid above their department average</h2><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">Window functions</span><span class="tag">HR tech</span></div></div><div class="ex-prompt"><p>Return <strong>current</strong> employees whose salary is above the average salary of current employees in their own
+department. Return <code>employee_id</code>, <code>department_name</code>, <code>salary</code> and <code>dept_avg_salary</code> (rounded to 0 decimals).</p></div><div class="ed "><label class="sr-only" for="ed18">Your answer for: Paid above their department average</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed18" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>AVG(salary) OVER (PARTITION BY department_id)</code> puts the department average on every row.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> s <span class="k">AS</span> (
+  <span class="k">SELECT</span> e.employee_id, d.department_name, e.salary,
+         <span class="f">AVG</span>(e.salary) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> e.department_id) <span class="k">AS</span> dept_avg
+  <span class="k">FROM</span> employees <span class="k">AS</span> e
+  <span class="k">JOIN</span> departments <span class="k">AS</span> d <span class="k">ON</span> d.department_id = e.department_id
+  <span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+)
+<span class="k">SELECT</span> employee_id, department_name, salary, <span class="f">ROUND</span>(dept_avg, <span class="m">0</span>) <span class="k">AS</span> dept_avg_salary
+<span class="k">FROM</span> s
+<span class="k">WHERE</span> salary &gt; dept_avg;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The window version reads the table once; a correlated subquery (<code>salary &gt; (SELECT AVG(...) WHERE department_id =
+e.department_id AND termination_date IS NULL)</code>) is also correct. Forgetting the current-staff filter inside the
+subquery version is the usual bug: the average then includes people who have left.</p></details><template class="sol-src">WITH s AS (
+  SELECT e.employee_id, d.department_name, e.salary,
+         AVG(e.salary) OVER (PARTITION BY e.department_id) AS dept_avg
+  FROM employees AS e
+  JOIN departments AS d ON d.department_id = e.department_id
+  WHERE e.termination_date IS NULL
+)
+SELECT employee_id, department_name, salary, ROUND(dept_avg, 0) AS dept_avg_salary
+FROM s
+WHERE salary &gt; dept_avg;</template></section>
+<section class="ex" id="ex-19" data-ex="interview/04-coding-medium#e19" data-ordered="0"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Customers who ordered every year</h2><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">GROUP BY and HAVING</span><span class="tag">E-commerce</span></div></div><div class="ex-prompt"><p>Count, by customer <code>segment</code>, the customers who placed at least one non-cancelled order in <strong>each</strong> of 2023, 2024
+and 2025. Return <code>segment</code> and <code>loyal_customers</code>.</p></div><div class="ed "><label class="sr-only" for="ed19">Your answer for: Customers who ordered every year</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed19" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Per customer, count the distinct order years and keep those with 3. Then count those customers per segment.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> loyal <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2023-01-01&#x27;</span>
+    <span class="k">AND</span> order_date &lt;  <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+  <span class="k">HAVING</span> <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, order_date)) = <span class="m">3</span>
+)
+<span class="k">SELECT</span> c.segment, <span class="f">COUNT</span>(*) <span class="k">AS</span> loyal_customers
+<span class="k">FROM</span> loyal <span class="k">AS</span> l
+<span class="k">JOIN</span> customers <span class="k">AS</span> c <span class="k">ON</span> c.customer_id = l.customer_id
+<span class="k">GROUP</span> <span class="k">BY</span> c.segment;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>COUNT(DISTINCT year) = 3</code>, with the date range fixed to the three years, is relational division again. Counting
+orders (<code>COUNT(*) &gt;= 3</code>) is the wrong answer: three orders in one year pass.</p></details><template class="sol-src">WITH loyal AS (
+  SELECT customer_id
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+    AND order_date &gt;= &#x27;2023-01-01&#x27;
+    AND order_date &lt;  &#x27;2026-01-01&#x27;
+  GROUP BY customer_id
+  HAVING COUNT(DISTINCT strftime(&#x27;%Y&#x27;, order_date)) = 3
+)
+SELECT c.segment, COUNT(*) AS loyal_customers
+FROM loyal AS l
+JOIN customers AS c ON c.customer_id = l.customer_id
+GROUP BY c.segment;</template></section>
+<section class="ex" id="ex-20" data-ex="interview/04-coding-medium#e20" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Best month of each year</h2><div class="ex-meta"><span class="tag tag-medium">Medium</span><span class="tag">Window functions</span><span class="tag">Retail</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each year, return the month with the highest revenue: <code>year</code> (<code>YYYY</code>), <code>month</code> (<code>YYYY-MM</code>) and <code>revenue</code>
+(rounded to 2 decimals). Sort by <code>year</code>.</p></div><div class="ed "><label class="sr-only" for="ed20">Your answer for: Best month of each year</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed20" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Monthly revenue in a CTE, <code>ROW_NUMBER() OVER (PARTITION BY year ORDER BY revenue DESC)</code>, keep row 1.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) <span class="k">AS</span> year,
+         <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date) <span class="k">AS</span> month,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date), <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date)
+),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> *, <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> year <span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>, month) <span class="k">AS</span> rn
+  <span class="k">FROM</span> monthly
+)
+<span class="k">SELECT</span> year, month, <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> rn = <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> year;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>This is top-1 per group. <code>SELECT year, month, MAX(revenue) ... GROUP BY year</code> is invalid in PostgreSQL and SQL
+Server and only works in SQLite through a special rule for bare columns with MAX; do not rely on it in an
+interview. A ranking function states the intent clearly in every dialect.</p></details><template class="sol-src">WITH monthly AS (
+  SELECT strftime(&#x27;%Y&#x27;, o.order_date) AS year,
+         strftime(&#x27;%Y-%m&#x27;, o.order_date) AS month,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY strftime(&#x27;%Y&#x27;, o.order_date), strftime(&#x27;%Y-%m&#x27;, o.order_date)
+),
+ranked AS (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY year ORDER BY revenue DESC, month) AS rn
+  FROM monthly
+)
+SELECT year, month, ROUND(revenue, 2) AS revenue
+FROM ranked
+WHERE rn = 1
+ORDER BY year;</template></section></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../assets/js/app.js?v=1" defer></script><script src="../assets/js/sqlcheck.js?v=1" defer></script><script src="../assets/js/sqlrunner.js?v=1" defer></script><script src="../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

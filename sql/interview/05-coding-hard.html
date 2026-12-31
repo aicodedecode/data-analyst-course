@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding problems: hard | SQL for Data Analysts</title>
+<meta name="description" content="Sixteen problems at the level of senior analyst rounds and take-home tests, covering gaps and islands, sessionization, ordered funnels, cohort retention, budget variance, point-in-time joins, Pareto cutoffs, interval overlap, medians, recursive hierarchies, attribution and messy-data deduplication.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/interview/05-coding-hard.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Coding problems: hard | SQL for Data Analysts">
+<meta property="og:description" content="Sixteen problems at the level of senior analyst rounds and take-home tests, covering gaps and islands, sessionization, ordered funnels, cohort retention, budget variance, point-in-time joins, Pareto cutoffs, interval overlap, medians, recursive hierarchies, attribution and messy-data deduplication.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/interview/05-coding-hard.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../index.html">Learning path</a></li><li><a href="../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../powerbi/index.html">Power BI</a></li><li><a href="../../glossary.html">Glossary</a></li><li><a href="../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../index.html">SQL track</a><ul><li><a href="../course/index.html">Course</a></li><li><a href="../projects/index.html">Case studies</a></li><li><a href="../interview/index.html" aria-current="page">Interview prep</a></li><li><a href="../reference/index.html">Reference</a></li><li><a href="../playground.html">Playground</a></li><li><a href="../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../interview/index.html">Interview prep</a></li><li aria-current="page">Coding problems: hard</li></ol></nav>
+<div class="wrap narrow"><article class="prose page-interview" data-page="interview/05-coding-hard"><header class="page-head"><h1>Coding problems: hard</h1><p class="lede">Sixteen problems at the level of senior analyst rounds and take-home tests, covering gaps and islands, sessionization, ordered funnels, cohort retention, budget variance, point-in-time joins, Pareto cutoffs, interval overlap, medians, recursive hierarchies, attribution and messy-data deduplication.</p><p class="db-note">Queries here run in your browser on the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Hard problems are rarely about obscure syntax. They test whether you can break a business question into a chain of
+small, checkable steps, and whether you know the handful of patterns that keep recurring: gaps and islands,
+sessionization, "as of" lookups, cumulative shares, interval overlap and recursive walks. Write one CTE per step,
+run each step on its own, and check its row count before you build the next one. In an interview, saying "let me
+check the grain here" is a strength, not a delay.</p>
+<p>Unless a problem says otherwise, revenue is <code>quantity * unit_price * (1 - discount)</code> from <code>order_items</code>, and
+cancelled orders are excluded. A current employee has <code>termination_date IS NULL</code>.</p>
+<section class="ex" id="ex-1" data-ex="interview/05-coding-hard#e1" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Longest login streak</h2><div class="ex-meta"><span class="tag tag-hard">Hard</span><span class="tag">Gaps and islands</span><span class="tag">Consumer apps</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Using <code>app_logins</code> (one row per customer per day), find each customer's <strong>longest run of consecutive login days</strong>.
+If a customer has two runs of the same length, keep the earlier one. Return the 10 customers with the longest
+streaks: <code>customer_id</code>, <code>streak_start</code>, <code>streak_end</code> (dates as <code>YYYY-MM-DD</code>) and <code>streak_days</code>, sorted by
+<code>streak_days</code> descending, then <code>customer_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed1">Your answer for: Longest login streak</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Within a customer, <code>julianday(login_date) - ROW_NUMBER()</code> is constant across consecutive days. Group by that value
+to get one row per streak.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> numbered <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, login_date,
+         <span class="f">julianday</span>(login_date)
+           - <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> login_date) <span class="k">AS</span> island
+  <span class="k">FROM</span> app_logins
+),
+streaks <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id,
+         <span class="f">MIN</span>(login_date) <span class="k">AS</span> streak_start,
+         <span class="f">MAX</span>(login_date) <span class="k">AS</span> streak_end,
+         <span class="f">COUNT</span>(*) <span class="k">AS</span> streak_days
+  <span class="k">FROM</span> numbered
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id, island
+),
+best <span class="k">AS</span> (
+  <span class="k">SELECT</span> *,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> customer_id <span class="k">ORDER</span> <span class="k">BY</span> streak_days <span class="k">DESC</span>, streak_start) <span class="k">AS</span> rn
+  <span class="k">FROM</span> streaks
+)
+<span class="k">SELECT</span> customer_id, streak_start, streak_end, streak_days
+<span class="k">FROM</span> best
+<span class="k">WHERE</span> rn = <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> streak_days <span class="k">DESC</span>, customer_id
+<span class="k">LIMIT</span> <span class="m">10</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>This is the gaps-and-islands pattern. Dates rise by one per day and row numbers rise by one per row, so their
+difference stays the same while the days are consecutive and jumps after a gap. Each distinct difference is one
+island (streak). In PostgreSQL you would write <code>login_date - ROW_NUMBER() OVER (...) * INTERVAL '1 day'</code>; in SQL
+Server, <code>DATEADD(day, -ROW_NUMBER() OVER (...), login_date)</code>.</p>
+<p>Common wrong answers: using <code>RANK()</code> with duplicate dates (deduplicate first if the table allows duplicates),
+returning every customer's streaks instead of the longest one, and taking <code>MAX(streak_days)</code> per customer without
+a way to report which dates it covered.</p></details><template class="sol-src">WITH numbered AS (
+  SELECT customer_id, login_date,
+         julianday(login_date)
+           - ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY login_date) AS island
+  FROM app_logins
+),
+streaks AS (
+  SELECT customer_id,
+         MIN(login_date) AS streak_start,
+         MAX(login_date) AS streak_end,
+         COUNT(*) AS streak_days
+  FROM numbered
+  GROUP BY customer_id, island
+),
+best AS (
+  SELECT *,
+         ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY streak_days DESC, streak_start) AS rn
+  FROM streaks
+)
+SELECT customer_id, streak_start, streak_end, streak_days
+FROM best
+WHERE rn = 1
+ORDER BY streak_days DESC, customer_id
+LIMIT 10;</template></section>
+<section class="ex" id="ex-2" data-ex="interview/05-coding-hard#e2" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Sessionize the clickstream</h2><div class="ex-meta"><span class="tag tag-hard">Hard</span><span class="tag">Sessionization</span><span class="tag">E-commerce</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p><code>web_events</code> has no session id. Define a session per <code>anonymous_id</code>: a new session starts at a visitor's first event
+and whenever more than <strong>30 minutes</strong> pass since that visitor's previous event (order events by <code>event_time</code>, then
+<code>event_id</code>). A session's device is the device of its first event. Return, per <code>device</code>: <code>sessions</code>,
+<code>avg_events_per_session</code> and <code>avg_session_minutes</code> (last event time minus first event time, in minutes), both
+averages rounded to 2 decimals. Sort by <code>sessions</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed2">Your answer for: Sessionize the clickstream</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Flag each event that starts a session (no previous event, or a gap over 30 minutes), turn the flags into a session
+number with a running <code>SUM</code>, then aggregate per visitor and session number.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> ordered <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, event_id, event_time, device,
+         <span class="f">LAG</span>(event_time) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> event_time, event_id) <span class="k">AS</span> prev_time
+  <span class="k">FROM</span> web_events
+),
+flagged <span class="k">AS</span> (
+  <span class="k">SELECT</span> *,
+         <span class="k">CASE</span> <span class="k">WHEN</span> prev_time <span class="k">IS</span> <span class="k">NULL</span>
+                <span class="k">OR</span> <span class="f">unixepoch</span>(event_time) - <span class="f">unixepoch</span>(prev_time) &gt; <span class="m">30</span> * <span class="m">60</span>
+              <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span> <span class="k">AS</span> is_new_session
+  <span class="k">FROM</span> ordered
+),
+numbered <span class="k">AS</span> (
+  <span class="k">SELECT</span> *,
+         <span class="f">SUM</span>(is_new_session) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> event_time, event_id
+                                   <span class="k">ROWS</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span>) <span class="k">AS</span> session_no
+  <span class="k">FROM</span> flagged
+),
+with_device <span class="k">AS</span> (
+  <span class="k">SELECT</span> n.*,
+         <span class="f">FIRST_VALUE</span>(device) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id, session_no <span class="k">ORDER</span> <span class="k">BY</span> event_time, event_id) <span class="k">AS</span> session_device
+  <span class="k">FROM</span> numbered <span class="k">AS</span> n
+),
+sessions <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, session_no,
+         <span class="f">MIN</span>(session_device) <span class="k">AS</span> device,
+         <span class="f">COUNT</span>(*) <span class="k">AS</span> events,
+         (<span class="f">unixepoch</span>(<span class="f">MAX</span>(event_time)) - <span class="f">unixepoch</span>(<span class="f">MIN</span>(event_time))) / <span class="m">60.0</span> <span class="k">AS</span> minutes
+  <span class="k">FROM</span> with_device
+  <span class="k">GROUP</span> <span class="k">BY</span> anonymous_id, session_no
+)
+<span class="k">SELECT</span> device,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> sessions,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(events), <span class="m">2</span>) <span class="k">AS</span> avg_events_per_session,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(minutes), <span class="m">2</span>) <span class="k">AS</span> avg_session_minutes
+<span class="k">FROM</span> sessions
+<span class="k">GROUP</span> <span class="k">BY</span> device
+<span class="k">ORDER</span> <span class="k">BY</span> sessions <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Sessionization is "flag the boundaries, then running-sum the flags". The running <code>SUM</code> of the 1/0 flag numbers the
+sessions 1, 2, 3 within each visitor. <code>FIRST_VALUE</code> over the session partition gives every row its session's first
+device, so <code>MIN(session_device)</code> simply picks that one value.</p>
+<p>Wrong answers: partitioning by <code>customer_id</code> (NULL for logged-out visitors, so they merge into one giant visitor),
+using <code>&gt;=</code> instead of <code>&gt;</code> for the 30-minute rule, computing minutes as <code>julianday</code> differences without multiplying by
+1440, and grouping sessions by the device of each event, which counts a session twice when the device changes.</p></details><template class="sol-src">WITH ordered AS (
+  SELECT anonymous_id, event_id, event_time, device,
+         LAG(event_time) OVER (PARTITION BY anonymous_id ORDER BY event_time, event_id) AS prev_time
+  FROM web_events
+),
+flagged AS (
+  SELECT *,
+         CASE WHEN prev_time IS NULL
+                OR unixepoch(event_time) - unixepoch(prev_time) &gt; 30 * 60
+              THEN 1 ELSE 0 END AS is_new_session
+  FROM ordered
+),
+numbered AS (
+  SELECT *,
+         SUM(is_new_session) OVER (PARTITION BY anonymous_id ORDER BY event_time, event_id
+                                   ROWS UNBOUNDED PRECEDING) AS session_no
+  FROM flagged
+),
+with_device AS (
+  SELECT n.*,
+         FIRST_VALUE(device) OVER (PARTITION BY anonymous_id, session_no ORDER BY event_time, event_id) AS session_device
+  FROM numbered AS n
+),
+sessions AS (
+  SELECT anonymous_id, session_no,
+         MIN(session_device) AS device,
+         COUNT(*) AS events,
+         (unixepoch(MAX(event_time)) - unixepoch(MIN(event_time))) / 60.0 AS minutes
+  FROM with_device
+  GROUP BY anonymous_id, session_no
+)
+SELECT device,
+       COUNT(*) AS sessions,
+       ROUND(AVG(events), 2) AS avg_events_per_session,
+       ROUND(AVG(minutes), 2) AS avg_session_minutes
+FROM sessions
+GROUP BY device
+ORDER BY sessions DESC;</template></section>
+<section class="ex" id="ex-3" data-ex="interview/05-coding-hard#e3" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Ordered checkout funnel</h2><div class="ex-meta"><span class="tag tag-hard">Hard</span><span class="tag">Funnels</span><span class="tag">E-commerce</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Build a funnel of visitors (<code>anonymous_id</code>) in <code>web_events</code> where each step must happen <strong>strictly after</strong> the
+previous step: first <code>product_view</code>; then an <code>add_to_cart</code> later than that first product view; then a <code>checkout</code>
+later than that first qualifying add-to-cart; then a <code>purchase</code> later than that first qualifying checkout. Return
+<code>step_order</code> (1 to 4), <code>step</code> (the event type), <code>visitors</code> and <code>pct_of_previous</code> (visitors as a percentage of the
+previous step, rounded to 2 decimals; NULL for step 1). Sort by <code>step_order</code>.</p></div><div class="ed "><label class="sr-only" for="ed3">Your answer for: Ordered checkout funnel</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>One CTE per step: the first time each visitor did the step after their time for the previous step. Join each step
+to the previous step's CTE on <code>anonymous_id</code> and <code>event_time &gt;</code> the earlier time.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> s1 <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, <span class="f">MIN</span>(event_time) <span class="k">AS</span> t
+  <span class="k">FROM</span> web_events
+  <span class="k">WHERE</span> event_type = <span class="s">&#x27;product_view&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> anonymous_id
+),
+s2 <span class="k">AS</span> (
+  <span class="k">SELECT</span> w.anonymous_id, <span class="f">MIN</span>(w.event_time) <span class="k">AS</span> t
+  <span class="k">FROM</span> web_events <span class="k">AS</span> w
+  <span class="k">JOIN</span> s1 <span class="k">ON</span> s1.anonymous_id = w.anonymous_id <span class="k">AND</span> w.event_time &gt; s1.t
+  <span class="k">WHERE</span> w.event_type = <span class="s">&#x27;add_to_cart&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> w.anonymous_id
+),
+s3 <span class="k">AS</span> (
+  <span class="k">SELECT</span> w.anonymous_id, <span class="f">MIN</span>(w.event_time) <span class="k">AS</span> t
+  <span class="k">FROM</span> web_events <span class="k">AS</span> w
+  <span class="k">JOIN</span> s2 <span class="k">ON</span> s2.anonymous_id = w.anonymous_id <span class="k">AND</span> w.event_time &gt; s2.t
+  <span class="k">WHERE</span> w.event_type = <span class="s">&#x27;checkout&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> w.anonymous_id
+),
+s4 <span class="k">AS</span> (
+  <span class="k">SELECT</span> w.anonymous_id, <span class="f">MIN</span>(w.event_time) <span class="k">AS</span> t
+  <span class="k">FROM</span> web_events <span class="k">AS</span> w
+  <span class="k">JOIN</span> s3 <span class="k">ON</span> s3.anonymous_id = w.anonymous_id <span class="k">AND</span> w.event_time &gt; s3.t
+  <span class="k">WHERE</span> w.event_type = <span class="s">&#x27;purchase&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> w.anonymous_id
+),
+steps <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="m">1</span> <span class="k">AS</span> step_order, <span class="s">&#x27;product_view&#x27;</span> <span class="k">AS</span> step, <span class="f">COUNT</span>(*) <span class="k">AS</span> visitors <span class="k">FROM</span> s1
+  <span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="m">2</span>, <span class="s">&#x27;add_to_cart&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> s2
+  <span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="m">3</span>, <span class="s">&#x27;checkout&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> s3
+  <span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> <span class="m">4</span>, <span class="s">&#x27;purchase&#x27;</span>, <span class="f">COUNT</span>(*) <span class="k">FROM</span> s4
+)
+<span class="k">SELECT</span> step_order, step, visitors,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * visitors / <span class="f">LAG</span>(visitors) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> step_order), <span class="m">2</span>) <span class="k">AS</span> pct_of_previous
+<span class="k">FROM</span> steps
+<span class="k">ORDER</span> <span class="k">BY</span> step_order;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Chaining each step to the previous step's time enforces the sequence. Taking the first qualifying time at each step
+(the <code>MIN</code>) gives every visitor the best chance to complete the next step, which is the usual funnel convention.</p>
+<p>The tempting shortcut, <code>COUNT(DISTINCT CASE WHEN event_type = 'checkout' THEN anonymous_id END)</code> per step, counts
+visitors who did the step in any order, so a checkout before any add-to-cart still counts. Funnels built that way
+can even show a later step larger than an earlier one. Also decide the unit (visitor, session or customer) before
+writing code: it changes every number.</p></details><template class="sol-src">WITH s1 AS (
+  SELECT anonymous_id, MIN(event_time) AS t
+  FROM web_events
+  WHERE event_type = &#x27;product_view&#x27;
+  GROUP BY anonymous_id
+),
+s2 AS (
+  SELECT w.anonymous_id, MIN(w.event_time) AS t
+  FROM web_events AS w
+  JOIN s1 ON s1.anonymous_id = w.anonymous_id AND w.event_time &gt; s1.t
+  WHERE w.event_type = &#x27;add_to_cart&#x27;
+  GROUP BY w.anonymous_id
+),
+s3 AS (
+  SELECT w.anonymous_id, MIN(w.event_time) AS t
+  FROM web_events AS w
+  JOIN s2 ON s2.anonymous_id = w.anonymous_id AND w.event_time &gt; s2.t
+  WHERE w.event_type = &#x27;checkout&#x27;
+  GROUP BY w.anonymous_id
+),
+s4 AS (
+  SELECT w.anonymous_id, MIN(w.event_time) AS t
+  FROM web_events AS w
+  JOIN s3 ON s3.anonymous_id = w.anonymous_id AND w.event_time &gt; s3.t
+  WHERE w.event_type = &#x27;purchase&#x27;
+  GROUP BY w.anonymous_id
+),
+steps AS (
+  SELECT 1 AS step_order, &#x27;product_view&#x27; AS step, COUNT(*) AS visitors FROM s1
+  UNION ALL SELECT 2, &#x27;add_to_cart&#x27;, COUNT(*) FROM s2
+  UNION ALL SELECT 3, &#x27;checkout&#x27;, COUNT(*) FROM s3
+  UNION ALL SELECT 4, &#x27;purchase&#x27;, COUNT(*) FROM s4
+)
+SELECT step_order, step, visitors,
+       ROUND(100.0 * visitors / LAG(visitors) OVER (ORDER BY step_order), 2) AS pct_of_previous
+FROM steps
+ORDER BY step_order;</template></section>
+<section class="ex" id="ex-4" data-ex="interview/05-coding-hard#e4" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Cohort retention, months 1 to 3</h2><div class="ex-meta"><span class="tag tag-hard">Hard</span><span class="tag">Cohorts</span><span class="tag">E-commerce</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Assign each customer to a <strong>cohort</strong>: the calendar month of their first non-cancelled order. For the cohorts from
+<strong>2024-01 to 2024-12</strong>, return <code>cohort_month</code> (<code>YYYY-MM</code>), <code>cohort_size</code>, and <code>m1_pct</code>, <code>m2_pct</code>, <code>m3_pct</code>: the
+percentage of the cohort with at least one non-cancelled order in the 1st, 2nd and 3rd calendar month after the
+cohort month (rounded to 1 decimal). Sort by <code>cohort_month</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: Cohort retention, months 1 to 3</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Turn each month into a number (<code>year * 12 + month</code>) so "months since cohort" is a subtraction. Then count distinct
+customers per offset with conditional aggregation.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> activity <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">DISTINCT</span> customer_id,
+         <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, order_date) <span class="k">AS</span> <span class="k">INTEGER</span>) * <span class="m">12</span>
+           + <span class="f">CAST</span>(<span class="f">strftime</span>(<span class="s">&#x27;%m&#x27;</span>, order_date) <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> month_index
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+),
+cohorts <span class="k">AS</span> (
+  <span class="k">SELECT</span> customer_id, <span class="f">MIN</span>(month_index) <span class="k">AS</span> cohort_index
+  <span class="k">FROM</span> activity
+  <span class="k">GROUP</span> <span class="k">BY</span> customer_id
+),
+joined <span class="k">AS</span> (
+  <span class="k">SELECT</span> c.customer_id, c.cohort_index, a.month_index - c.cohort_index <span class="k">AS</span> <span class="k">offset</span>
+  <span class="k">FROM</span> cohorts <span class="k">AS</span> c
+  <span class="k">JOIN</span> activity <span class="k">AS</span> a <span class="k">ON</span> a.customer_id = c.customer_id
+)
+<span class="k">SELECT</span> <span class="f">printf</span>(<span class="s">&#x27;%04d-%02d&#x27;</span>, (cohort_index - <span class="m">1</span>) / <span class="m">12</span>, (cohort_index - <span class="m">1</span>) % <span class="m">12</span> + <span class="m">1</span>) <span class="k">AS</span> cohort_month,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id) <span class="k">AS</span> cohort_size,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> <span class="k">offset</span> = <span class="m">1</span> <span class="k">THEN</span> customer_id <span class="k">END</span>) / <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id), <span class="m">1</span>) <span class="k">AS</span> m1_pct,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> <span class="k">offset</span> = <span class="m">2</span> <span class="k">THEN</span> customer_id <span class="k">END</span>) / <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id), <span class="m">1</span>) <span class="k">AS</span> m2_pct,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="k">CASE</span> <span class="k">WHEN</span> <span class="k">offset</span> = <span class="m">3</span> <span class="k">THEN</span> customer_id <span class="k">END</span>) / <span class="f">COUNT</span>(<span class="k">DISTINCT</span> customer_id), <span class="m">1</span>) <span class="k">AS</span> m3_pct
+<span class="k">FROM</span> joined
+<span class="k">WHERE</span> cohort_index <span class="k">BETWEEN</span> <span class="m">2024</span> * <span class="m">12</span> + <span class="m">1</span> <span class="k">AND</span> <span class="m">2024</span> * <span class="m">12</span> + <span class="m">12</span>
+<span class="k">GROUP</span> <span class="k">BY</span> cohort_index
+<span class="k">ORDER</span> <span class="k">BY</span> cohort_month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The month index turns calendar arithmetic into integer arithmetic, so December to January is +1 like any other
+month. Converting back uses <code>(index - 1) / 12</code> for the year and <code>(index - 1) % 12 + 1</code> for the month. Every
+customer has an offset-0 row (their first month), so <code>COUNT(DISTINCT customer_id)</code> over the joined rows is the
+cohort size.</p>
+<p>Wrong answers: defining the cohort by <code>signup_date</code> when the question says first order; using 30-day windows
+instead of calendar months (a different, also valid, definition, so state yours); and dividing by the number of
+active customers in the later month instead of the cohort size. Cohorts late in the data need enough months of
+follow-up, which is why this question stops at 2024-12.</p></details><template class="sol-src">WITH activity AS (
+  SELECT DISTINCT customer_id,
+         CAST(strftime(&#x27;%Y&#x27;, order_date) AS INTEGER) * 12
+           + CAST(strftime(&#x27;%m&#x27;, order_date) AS INTEGER) AS month_index
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+),
+cohorts AS (
+  SELECT customer_id, MIN(month_index) AS cohort_index
+  FROM activity
+  GROUP BY customer_id
+),
+joined AS (
+  SELECT c.customer_id, c.cohort_index, a.month_index - c.cohort_index AS offset
+  FROM cohorts AS c
+  JOIN activity AS a ON a.customer_id = c.customer_id
+)
+SELECT printf(&#x27;%04d-%02d&#x27;, (cohort_index - 1) / 12, (cohort_index - 1) % 12 + 1) AS cohort_month,
+       COUNT(DISTINCT customer_id) AS cohort_size,
+       ROUND(100.0 * COUNT(DISTINCT CASE WHEN offset = 1 THEN customer_id END) / COUNT(DISTINCT customer_id), 1) AS m1_pct,
+       ROUND(100.0 * COUNT(DISTINCT CASE WHEN offset = 2 THEN customer_id END) / COUNT(DISTINCT customer_id), 1) AS m2_pct,
+       ROUND(100.0 * COUNT(DISTINCT CASE WHEN offset = 3 THEN customer_id END) / COUNT(DISTINCT customer_id), 1) AS m3_pct
+FROM joined
+WHERE cohort_index BETWEEN 2024 * 12 + 1 AND 2024 * 12 + 12
+GROUP BY cohort_index
+ORDER BY cohort_month;</template></section>
+<section class="ex" id="ex-5" data-ex="interview/05-coding-hard#e5" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Budget versus actual, 2025</h2><div class="ex-meta"><span class="tag tag-hard">Hard</span><span class="tag">Finance</span><span class="tag">Fintech</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Compare 2025 actuals to budget for every general-ledger account (all cost centers combined). <code>gl_transactions</code>
+stores revenue as positive and costs as negative amounts; <code>budgets</code> stores every account as a positive number.
+Express actuals on the budget's sign convention (revenue as is, COGS and Expense flipped to positive). Return
+<code>account_name</code>, <code>account_type</code>, <code>budget</code>, <code>actual</code>, <code>variance</code> (actual minus budget), all rounded to 2 decimals,
+<code>variance_pct</code> (variance as a percentage of budget, rounded to 2 decimals), <code>assessment</code> (<code>Favorable</code> when revenue is
+at or above budget or a cost is at or below budget, otherwise <code>Unfavorable</code>) and <code>variance_rank</code> (1 = largest
+absolute <code>variance_pct</code>, ranked on the unrounded value with <code>RANK()</code>). Sort by <code>variance_rank</code>, then <code>account_name</code>.</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: Budget versus actual, 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Aggregate actuals and budgets separately to one row per account, then join the two summaries. Flip the sign with a
+CASE on <code>account_type</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> actuals <span class="k">AS</span> (
+  <span class="k">SELECT</span> t.account_id,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> a.account_type = <span class="s">&#x27;Revenue&#x27;</span> <span class="k">THEN</span> t.amount <span class="k">ELSE</span> -t.amount <span class="k">END</span>) <span class="k">AS</span> actual
+  <span class="k">FROM</span> gl_transactions <span class="k">AS</span> t
+  <span class="k">JOIN</span> gl_accounts <span class="k">AS</span> a <span class="k">ON</span> a.account_id = t.account_id
+  <span class="k">WHERE</span> t.txn_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> t.txn_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> t.account_id
+),
+budget <span class="k">AS</span> (
+  <span class="k">SELECT</span> account_id, <span class="f">SUM</span>(budget_amount) <span class="k">AS</span> budget
+  <span class="k">FROM</span> budgets
+  <span class="k">WHERE</span> budget_month <span class="k">BETWEEN</span> <span class="s">&#x27;2025-01&#x27;</span> <span class="k">AND</span> <span class="s">&#x27;2025-12&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> account_id
+),
+combined <span class="k">AS</span> (
+  <span class="k">SELECT</span> a.account_name, a.account_type, b.budget, ac.actual,
+         ac.actual - b.budget <span class="k">AS</span> variance,
+         <span class="m">100.0</span> * (ac.actual - b.budget) / b.budget <span class="k">AS</span> variance_pct
+  <span class="k">FROM</span> gl_accounts <span class="k">AS</span> a
+  <span class="k">JOIN</span> budget <span class="k">AS</span> b <span class="k">ON</span> b.account_id = a.account_id
+  <span class="k">JOIN</span> actuals <span class="k">AS</span> ac <span class="k">ON</span> ac.account_id = a.account_id
+)
+<span class="k">SELECT</span> account_name, account_type,
+       <span class="f">ROUND</span>(budget, <span class="m">2</span>) <span class="k">AS</span> budget,
+       <span class="f">ROUND</span>(actual, <span class="m">2</span>) <span class="k">AS</span> actual,
+       <span class="f">ROUND</span>(variance, <span class="m">2</span>) <span class="k">AS</span> variance,
+       <span class="f">ROUND</span>(variance_pct, <span class="m">2</span>) <span class="k">AS</span> variance_pct,
+       <span class="k">CASE</span> <span class="k">WHEN</span> (account_type = <span class="s">&#x27;Revenue&#x27;</span> <span class="k">AND</span> variance &gt;= <span class="m">0</span>)
+              <span class="k">OR</span> (account_type &lt;&gt; <span class="s">&#x27;Revenue&#x27;</span> <span class="k">AND</span> variance &lt;= <span class="m">0</span>)
+            <span class="k">THEN</span> <span class="s">&#x27;Favorable&#x27;</span> <span class="k">ELSE</span> <span class="s">&#x27;Unfavorable&#x27;</span> <span class="k">END</span> <span class="k">AS</span> assessment,
+       <span class="f">RANK</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> <span class="f">ABS</span>(variance_pct) <span class="k">DESC</span>) <span class="k">AS</span> variance_rank
+<span class="k">FROM</span> combined
+<span class="k">ORDER</span> <span class="k">BY</span> variance_rank, account_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The key step is aggregating each side to the account grain before joining. Joining raw transactions to monthly
+budget rows first multiplies each budget row by the number of matching transactions and inflates the budget many
+times over: the classic fan-out bug.</p>
+<p>Sign conventions are the second trap. Without flipping, every cost account shows a huge negative "variance".
+"Favorable" depends on the account type: spending less than budget is good, earning less than budget is bad.</p></details><template class="sol-src">WITH actuals AS (
+  SELECT t.account_id,
+         SUM(CASE WHEN a.account_type = &#x27;Revenue&#x27; THEN t.amount ELSE -t.amount END) AS actual
+  FROM gl_transactions AS t
+  JOIN gl_accounts AS a ON a.account_id = t.account_id
+  WHERE t.txn_date &gt;= &#x27;2025-01-01&#x27; AND t.txn_date &lt; &#x27;2026-01-01&#x27;
+  GROUP BY t.account_id
+),
+budget AS (
+  SELECT account_id, SUM(budget_amount) AS budget
+  FROM budgets
+  WHERE budget_month BETWEEN &#x27;2025-01&#x27; AND &#x27;2025-12&#x27;
+  GROUP BY account_id
+),
+combined AS (
+  SELECT a.account_name, a.account_type, b.budget, ac.actual,
+         ac.actual - b.budget AS variance,
+         100.0 * (ac.actual - b.budget) / b.budget AS variance_pct
+  FROM gl_accounts AS a
+  JOIN budget AS b ON b.account_id = a.account_id
+  JOIN actuals AS ac ON ac.account_id = a.account_id
+)
+SELECT account_name, account_type,
+       ROUND(budget, 2) AS budget,
+       ROUND(actual, 2) AS actual,
+       ROUND(variance, 2) AS variance,
+       ROUND(variance_pct, 2) AS variance_pct,
+       CASE WHEN (account_type = &#x27;Revenue&#x27; AND variance &gt;= 0)
+              OR (account_type &lt;&gt; &#x27;Revenue&#x27; AND variance &lt;= 0)
+            THEN &#x27;Favorable&#x27; ELSE &#x27;Unfavorable&#x27; END AS assessment,
+       RANK() OVER (ORDER BY ABS(variance_pct) DESC) AS variance_rank
+FROM combined
+ORDER BY variance_rank, account_name;</template></section>
+<section class="ex" id="ex-6" data-ex="interview/05-coding-hard#e6" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Longest gap without store orders</h2><div class="ex-meta"><span class="tag tag-hard">Hard</span><span class="tag">Gaps and islands</span><span class="tag">Retail</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each store, look at the distinct days in <strong>2025</strong> on which it received at least one order (any status). Find
+the <strong>longest stretch of days with no orders</strong> between two order days. If two stretches tie, keep the earlier one.
+Return <code>store_name</code>, <code>gap_start</code> (first day with no orders), <code>gap_end</code> (last day with no orders), both as
+<code>YYYY-MM-DD</code>, and <code>days_without_orders</code>. Sort by <code>days_without_orders</code> descending, then <code>store_name</code>.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: Longest gap without store orders</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>List order days per store, use <code>LEAD</code> to get the next order day, and the gap is the days strictly between them.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> days <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">DISTINCT</span> store_id, <span class="f">date</span>(order_date) <span class="k">AS</span> d
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> store_id <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+    <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+),
+gaps <span class="k">AS</span> (
+  <span class="k">SELECT</span> store_id, d,
+         <span class="f">LEAD</span>(d) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> store_id <span class="k">ORDER</span> <span class="k">BY</span> d) <span class="k">AS</span> next_d
+  <span class="k">FROM</span> days
+),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> store_id,
+         <span class="f">date</span>(d, <span class="s">&#x27;+1 day&#x27;</span>) <span class="k">AS</span> gap_start,
+         <span class="f">date</span>(next_d, <span class="s">&#x27;-1 day&#x27;</span>) <span class="k">AS</span> gap_end,
+         <span class="f">CAST</span>(<span class="f">julianday</span>(next_d) - <span class="f">julianday</span>(d) - <span class="m">1</span> <span class="k">AS</span> <span class="k">INTEGER</span>) <span class="k">AS</span> days_without_orders,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> store_id
+                            <span class="k">ORDER</span> <span class="k">BY</span> <span class="f">julianday</span>(next_d) - <span class="f">julianday</span>(d) <span class="k">DESC</span>, d) <span class="k">AS</span> rn
+  <span class="k">FROM</span> gaps
+  <span class="k">WHERE</span> next_d <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+    <span class="k">AND</span> <span class="f">julianday</span>(next_d) - <span class="f">julianday</span>(d) &gt; <span class="m">1</span>
+)
+<span class="k">SELECT</span> s.store_name, r.gap_start, r.gap_end, r.days_without_orders
+<span class="k">FROM</span> ranked <span class="k">AS</span> r
+<span class="k">JOIN</span> stores <span class="k">AS</span> s <span class="k">ON</span> s.store_id = r.store_id
+<span class="k">WHERE</span> r.rn = <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> r.days_without_orders <span class="k">DESC</span>, s.store_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Gaps are the mirror image of islands: compare each order day to the next one, and any difference above one day is a
+gap of <code>difference - 1</code> empty days. <code>DISTINCT</code> on the day first is essential, because several orders on one day
+would otherwise create zero-length "gaps".</p>
+<p>Common slips: forgetting <code>date()</code> on the timestamp (so <code>LEAD</code> compares times, not days), reporting the order days
+themselves as the gap boundaries (off by one on both ends), and including the stretch before the first or after the
+last order of the year, which the prompt excludes.</p></details><template class="sol-src">WITH days AS (
+  SELECT DISTINCT store_id, date(order_date) AS d
+  FROM orders
+  WHERE store_id IS NOT NULL
+    AND order_date &gt;= &#x27;2025-01-01&#x27; AND order_date &lt; &#x27;2026-01-01&#x27;
+),
+gaps AS (
+  SELECT store_id, d,
+         LEAD(d) OVER (PARTITION BY store_id ORDER BY d) AS next_d
+  FROM days
+),
+ranked AS (
+  SELECT store_id,
+         date(d, &#x27;+1 day&#x27;) AS gap_start,
+         date(next_d, &#x27;-1 day&#x27;) AS gap_end,
+         CAST(julianday(next_d) - julianday(d) - 1 AS INTEGER) AS days_without_orders,
+         ROW_NUMBER() OVER (PARTITION BY store_id
+                            ORDER BY julianday(next_d) - julianday(d) DESC, d) AS rn
+  FROM gaps
+  WHERE next_d IS NOT NULL
+    AND julianday(next_d) - julianday(d) &gt; 1
+)
+SELECT s.store_name, r.gap_start, r.gap_end, r.days_without_orders
+FROM ranked AS r
+JOIN stores AS s ON s.store_id = r.store_id
+WHERE r.rn = 1
+ORDER BY r.days_without_orders DESC, s.store_name;</template></section>
+<section class="ex" id="ex-7" data-ex="interview/05-coding-hard#e7" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Point-in-time payroll</h2><div class="ex-meta"><span class="tag tag-hard">Hard</span><span class="tag">Slowly changing data</span><span class="tag">HR tech</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Rebuild payroll <strong>as of 30 June 2024</strong>. An employee counts if <code>hire_date</code> is on or before <code>2024-06-30</code> and they had
+not left by then (<code>termination_date</code> is NULL or later than <code>2024-06-30</code>). Their salary is the <code>salary_history</code> row
+with the latest <code>effective_date</code> on or before <code>2024-06-30</code>. Return per department: <code>department_name</code>, <code>headcount</code>
+and <code>payroll</code> (sum of those salaries, rounded to 0 decimals), sorted by <code>payroll</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Point-in-time payroll</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Filter <code>salary_history</code> to rows effective on or before the date, then keep the latest row per employee with
+<code>ROW_NUMBER()</code>. Join that to the employees employed on the date.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> employed <span class="k">AS</span> (
+  <span class="k">SELECT</span> employee_id, department_id
+  <span class="k">FROM</span> employees
+  <span class="k">WHERE</span> hire_date &lt;= <span class="s">&#x27;2024-06-30&#x27;</span>
+    <span class="k">AND</span> (termination_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> termination_date &gt; <span class="s">&#x27;2024-06-30&#x27;</span>)
+),
+salary_then <span class="k">AS</span> (
+  <span class="k">SELECT</span> employee_id, salary,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> employee_id <span class="k">ORDER</span> <span class="k">BY</span> effective_date <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> salary_history
+  <span class="k">WHERE</span> effective_date &lt;= <span class="s">&#x27;2024-06-30&#x27;</span>
+)
+<span class="k">SELECT</span> d.department_name,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> headcount,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(s.salary), <span class="m">0</span>) <span class="k">AS</span> payroll
+<span class="k">FROM</span> employed <span class="k">AS</span> e
+<span class="k">JOIN</span> salary_then <span class="k">AS</span> s <span class="k">ON</span> s.employee_id = e.employee_id <span class="k">AND</span> s.rn = <span class="m">1</span>
+<span class="k">JOIN</span> departments <span class="k">AS</span> d <span class="k">ON</span> d.department_id = e.department_id
+<span class="k">GROUP</span> <span class="k">BY</span> d.department_name
+<span class="k">ORDER</span> <span class="k">BY</span> payroll <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>salary_history</code> is a type 2 slowly changing record: each row is valid from its <code>effective_date</code> until the next
+row. An "as of" lookup filters to rows that had started by the date and keeps the newest. Using
+<code>employees.salary</code> (today's value) is the most common wrong answer, followed by forgetting that people who have
+since left were still on payroll on that date. This also assumes employees did not change department, since
+<code>employees</code> keeps only the current department; say so in an interview.</p></details><template class="sol-src">WITH employed AS (
+  SELECT employee_id, department_id
+  FROM employees
+  WHERE hire_date &lt;= &#x27;2024-06-30&#x27;
+    AND (termination_date IS NULL OR termination_date &gt; &#x27;2024-06-30&#x27;)
+),
+salary_then AS (
+  SELECT employee_id, salary,
+         ROW_NUMBER() OVER (PARTITION BY employee_id ORDER BY effective_date DESC) AS rn
+  FROM salary_history
+  WHERE effective_date &lt;= &#x27;2024-06-30&#x27;
+)
+SELECT d.department_name,
+       COUNT(*) AS headcount,
+       ROUND(SUM(s.salary), 0) AS payroll
+FROM employed AS e
+JOIN salary_then AS s ON s.employee_id = e.employee_id AND s.rn = 1
+JOIN departments AS d ON d.department_id = e.department_id
+GROUP BY d.department_name
+ORDER BY payroll DESC;</template></section>
+<section class="ex" id="ex-8" data-ex="interview/05-coding-hard#e8" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Pareto cutoff</h2><div class="ex-meta"><span class="tag tag-hard">Hard</span><span class="tag">Window functions</span><span class="tag">Retail</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Which products make up the first <strong>80% of 2025 revenue</strong>? Rank products by 2025 revenue (highest first, ties by
+<code>product_id</code>) and return every product up to and including the one whose cumulative share first reaches or passes
+80%. Return <code>product_name</code>, <code>revenue</code> and <code>cumulative_pct</code> (cumulative revenue as a percentage of total 2025
+revenue), both rounded to 2 decimals, in that rank order.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Pareto cutoff</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Compute a running SUM and the grand total with window functions. A product belongs in the list if the cumulative
+revenue <strong>before</strong> it is still below 80% of the total.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> product_revenue <span class="k">AS</span> (
+  <span class="k">SELECT</span> p.product_id, p.product_name,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> order_items <span class="k">AS</span> oi
+  <span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.order_id = oi.order_id
+  <span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.product_id = oi.product_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> p.product_id, p.product_name
+),
+cumulative <span class="k">AS</span> (
+  <span class="k">SELECT</span> product_id, product_name, revenue,
+         <span class="f">SUM</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>, product_id <span class="k">ROWS</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span>) <span class="k">AS</span> running,
+         <span class="f">SUM</span>(revenue) <span class="k">OVER</span> () <span class="k">AS</span> total
+  <span class="k">FROM</span> product_revenue
+)
+<span class="k">SELECT</span> product_name,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * running / total, <span class="m">2</span>) <span class="k">AS</span> cumulative_pct
+<span class="k">FROM</span> cumulative
+<span class="k">WHERE</span> running - revenue &lt; <span class="m">0.8</span> * total
+<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>, product_id;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p><code>running - revenue</code> is the cumulative total before the current product. Keeping rows where that is below 80%
+includes the product that crosses the line, which is what "the products that make up 80%" means. Filtering on
+<code>running &lt;= 0.8 * total</code> stops one product short.</p>
+<p>Use <code>ROWS</code> in the running sum: with the default <code>RANGE</code> frame, products with identical revenue would share one
+cumulative value. Present the answer as "N of 46 products drive 80% of revenue", which is the sentence a
+stakeholder remembers.</p></details><template class="sol-src">WITH product_revenue AS (
+  SELECT p.product_id, p.product_name,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM order_items AS oi
+  JOIN orders AS o ON o.order_id = oi.order_id
+  JOIN products AS p ON p.product_id = oi.product_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27; AND o.order_date &lt; &#x27;2026-01-01&#x27;
+  GROUP BY p.product_id, p.product_name
+),
+cumulative AS (
+  SELECT product_id, product_name, revenue,
+         SUM(revenue) OVER (ORDER BY revenue DESC, product_id ROWS UNBOUNDED PRECEDING) AS running,
+         SUM(revenue) OVER () AS total
+  FROM product_revenue
+)
+SELECT product_name,
+       ROUND(revenue, 2) AS revenue,
+       ROUND(100.0 * running / total, 2) AS cumulative_pct
+FROM cumulative
+WHERE running - revenue &lt; 0.8 * total
+ORDER BY revenue DESC, product_id;</template></section>
+<section class="ex" id="ex-9" data-ex="interview/05-coding-hard#e9" data-ordered="0"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Peak concurrent memberships</h2><div class="ex-meta"><span class="tag tag-hard">Hard</span><span class="tag">Interval overlap</span><span class="tag">Subscription</span></div></div><div class="ex-prompt"><p>A subscription is active from its <code>start_date</code> up to but <strong>not including</strong> its <code>end_date</code> (NULL means still active).
+What is the highest number of subscriptions active at the same time, and on which date was that peak first reached?
+Count the active subscriptions at the end of each date. Return one row with <code>peak_active</code> and <code>first_peak_date</code>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Peak concurrent memberships</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Turn every interval into events: +1 on <code>start_date</code>, -1 on <code>end_date</code>. Sum the events per date, then take a running
+total in date order.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> events <span class="k">AS</span> (
+  <span class="k">SELECT</span> start_date <span class="k">AS</span> d, <span class="m">1</span> <span class="k">AS</span> delta <span class="k">FROM</span> subscriptions
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> end_date, -<span class="m">1</span> <span class="k">FROM</span> subscriptions <span class="k">WHERE</span> end_date <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+),
+per_day <span class="k">AS</span> (
+  <span class="k">SELECT</span> d, <span class="f">SUM</span>(delta) <span class="k">AS</span> net <span class="k">FROM</span> events <span class="k">GROUP</span> <span class="k">BY</span> d
+),
+running <span class="k">AS</span> (
+  <span class="k">SELECT</span> d, <span class="f">SUM</span>(net) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> d <span class="k">ROWS</span> <span class="k">UNBOUNDED</span> <span class="k">PRECEDING</span>) <span class="k">AS</span> active
+  <span class="k">FROM</span> per_day
+)
+<span class="k">SELECT</span> active <span class="k">AS</span> peak_active, <span class="f">MIN</span>(d) <span class="k">AS</span> first_peak_date
+<span class="k">FROM</span> running
+<span class="k">WHERE</span> active = (<span class="k">SELECT</span> <span class="f">MAX</span>(active) <span class="k">FROM</span> running);</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The event (sweep-line) method answers overlap questions in one pass: each start adds one, each end removes one, and
+the running total is the number of open intervals. Netting per date before the running sum means a subscription
+ending and another starting on the same day are handled together, matching the "end date not included" rule.</p>
+<p>The self-join alternative, counting pairs where <code>a.start_date &lt; COALESCE(b.end_date, '9999-12-31') AND b.start_date &lt;
+COALESCE(a.end_date, '9999-12-31')</code>, finds which intervals overlap but not the peak, and it grows with the square of
+the row count. The same overlap condition is how you check whether one customer has two memberships at once (in this
+data, none do).</p></details><template class="sol-src">WITH events AS (
+  SELECT start_date AS d, 1 AS delta FROM subscriptions
+  UNION ALL
+  SELECT end_date, -1 FROM subscriptions WHERE end_date IS NOT NULL
+),
+per_day AS (
+  SELECT d, SUM(delta) AS net FROM events GROUP BY d
+),
+running AS (
+  SELECT d, SUM(net) OVER (ORDER BY d ROWS UNBOUNDED PRECEDING) AS active
+  FROM per_day
+)
+SELECT active AS peak_active, MIN(d) AS first_peak_date
+FROM running
+WHERE active = (SELECT MAX(active) FROM running);</template></section>
+<section class="ex" id="ex-10" data-ex="interview/05-coding-hard#e10" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Median order value by region</h2><div class="ex-meta"><span class="tag tag-hard">Hard</span><span class="tag">Window functions</span><span class="tag">E-commerce</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For non-cancelled orders placed in 2025, compute each order's value (sum of its line revenue). Return, per <code>region</code>,
+<code>orders</code> and <code>median_order_value</code>, rounded to 2 decimals. Use the standard median: the middle value for an odd
+count, the average of the two middle values for an even count. Do not use a MEDIAN or PERCENTILE function. Sort by
+<code>median_order_value</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Median order value by region</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Number the orders within each region by value and count them. The middle positions are <code>(n + 1) / 2</code> and
+<code>(n + 2) / 2</code> with integer division; for odd <code>n</code> both are the same row.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> order_values <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.order_id, o.region,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> order_value
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.order_id, o.region
+),
+positioned <span class="k">AS</span> (
+  <span class="k">SELECT</span> region, order_value,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> region <span class="k">ORDER</span> <span class="k">BY</span> order_value, order_id) <span class="k">AS</span> rn,
+         <span class="f">COUNT</span>(*) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> region) <span class="k">AS</span> n
+  <span class="k">FROM</span> order_values
+)
+<span class="k">SELECT</span> region,
+       <span class="f">MAX</span>(n) <span class="k">AS</span> orders,
+       <span class="f">ROUND</span>(<span class="f">AVG</span>(order_value), <span class="m">2</span>) <span class="k">AS</span> median_order_value
+<span class="k">FROM</span> positioned
+<span class="k">WHERE</span> rn <span class="k">IN</span> ((n + <span class="m">1</span>) / <span class="m">2</span>, (n + <span class="m">2</span>) / <span class="m">2</span>)
+<span class="k">GROUP</span> <span class="k">BY</span> region
+<span class="k">ORDER</span> <span class="k">BY</span> median_order_value <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>With n = 7, both expressions give 4 (one middle row). With n = 8, they give 4 and 5, and AVG of those two rows is
+the median. This relies on integer division, which SQLite, PostgreSQL and SQL Server use for integers; in MySQL <code>/</code>
+returns a decimal, so write <code>DIV</code> or use <code>FLOOR</code>.</p>
+<p>In PostgreSQL, SQL Server and Snowflake, <code>PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY order_value)</code> returns the same
+result; it is an ordinary aggregate in PostgreSQL and a window function in SQL Server. Remember that the median is
+computed per order, so building order values first (one row per order) is required: a median over order lines
+answers a different question.</p></details><template class="sol-src">WITH order_values AS (
+  SELECT o.order_id, o.region,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS order_value
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2025-01-01&#x27; AND o.order_date &lt; &#x27;2026-01-01&#x27;
+  GROUP BY o.order_id, o.region
+),
+positioned AS (
+  SELECT region, order_value,
+         ROW_NUMBER() OVER (PARTITION BY region ORDER BY order_value, order_id) AS rn,
+         COUNT(*) OVER (PARTITION BY region) AS n
+  FROM order_values
+)
+SELECT region,
+       MAX(n) AS orders,
+       ROUND(AVG(order_value), 2) AS median_order_value
+FROM positioned
+WHERE rn IN ((n + 1) / 2, (n + 2) / 2)
+GROUP BY region
+ORDER BY median_order_value DESC;</template></section>
+<section class="ex" id="ex-11" data-ex="interview/05-coding-hard#e11" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Month-end subscribers and MRR</h2><div class="ex-meta"><span class="tag tag-hard">Hard</span><span class="tag">Recursive CTEs</span><span class="tag">Subscription</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each month of <strong>2025</strong>, count the subscriptions active on the <strong>last day of the month</strong> (<code>start_date</code> on or
+before that day, and <code>end_date</code> NULL or later than that day) and their total <code>monthly_fee</code>. Return <code>month</code>
+(<code>YYYY-MM</code>), <code>active_subscriptions</code> and <code>mrr</code> (rounded to 2 decimals) for all 12 months, sorted by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: Month-end subscribers and MRR</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Generate the 12 months with a recursive CTE, compute each month's last day with <code>date(m, '+1 month', '-1 day')</code>, and
+LEFT JOIN subscriptions on the "active on that day" condition.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(m) <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="s">&#x27;2025-01-01&#x27;</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> <span class="f">date</span>(m, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">FROM</span> months <span class="k">WHERE</span> m &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
+),
+month_ends <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, m) <span class="k">AS</span> month, <span class="f">date</span>(m, <span class="s">&#x27;+1 month&#x27;</span>, <span class="s">&#x27;-1 day&#x27;</span>) <span class="k">AS</span> month_end
+  <span class="k">FROM</span> months
+)
+<span class="k">SELECT</span> me.month,
+       <span class="f">COUNT</span>(s.subscription_id) <span class="k">AS</span> active_subscriptions,
+       <span class="f">ROUND</span>(<span class="f">COALESCE</span>(<span class="f">SUM</span>(s.monthly_fee), <span class="m">0</span>), <span class="m">2</span>) <span class="k">AS</span> mrr
+<span class="k">FROM</span> month_ends <span class="k">AS</span> me
+<span class="k">LEFT</span> <span class="k">JOIN</span> subscriptions <span class="k">AS</span> s
+  <span class="k">ON</span> s.start_date &lt;= me.month_end
+ <span class="k">AND</span> (s.end_date <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> s.end_date &gt; me.month_end)
+<span class="k">GROUP</span> <span class="k">BY</span> me.month
+<span class="k">ORDER</span> <span class="k">BY</span> me.month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>A snapshot metric needs a calendar to drive it: you join each month-end to every interval that covers it (a range
+join). Driving from <code>subscriptions</code> instead would skip any month in which nothing started or ended. <code>COUNT(s.
+subscription_id)</code> and <code>COALESCE</code> keep months with no active subscriptions at 0 rather than dropping them.</p>
+<p>Using <code>status = 'Active'</code> is wrong here: status reflects today, not each month-end. In PostgreSQL the calendar is
+<code>generate_series('2025-01-01'::date, '2025-12-01', interval '1 month')</code>; SQL Server 2022 has <code>GENERATE_SERIES</code> for
+integers, and older versions use a recursive CTE as here.</p></details><template class="sol-src">WITH RECURSIVE months(m) AS (
+  SELECT &#x27;2025-01-01&#x27;
+  UNION ALL
+  SELECT date(m, &#x27;+1 month&#x27;) FROM months WHERE m &lt; &#x27;2025-12-01&#x27;
+),
+month_ends AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, m) AS month, date(m, &#x27;+1 month&#x27;, &#x27;-1 day&#x27;) AS month_end
+  FROM months
+)
+SELECT me.month,
+       COUNT(s.subscription_id) AS active_subscriptions,
+       ROUND(COALESCE(SUM(s.monthly_fee), 0), 2) AS mrr
+FROM month_ends AS me
+LEFT JOIN subscriptions AS s
+  ON s.start_date &lt;= me.month_end
+ AND (s.end_date IS NULL OR s.end_date &gt; me.month_end)
+GROUP BY me.month
+ORDER BY me.month;</template></section>
+<section class="ex" id="ex-12" data-ex="interview/05-coding-hard#e12" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Org size under each executive</h2><div class="ex-meta"><span class="tag tag-hard">Hard</span><span class="tag">Recursive CTEs</span><span class="tag">HR tech</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each <strong>current</strong> employee who reports directly to the CEO (<code>employee_id = 1</code>), count everyone in their part of
+the organization: themselves plus all current employees below them at any depth. Return <code>head_name</code> (first and last
+name), <code>job_title</code>, <code>org_size</code> and <code>org_payroll</code> (sum of current salaries in that part of the organization, rounded
+to 0 decimals). Sort by <code>org_size</code> descending, then <code>head_name</code>.</p></div><div class="ed "><label class="sr-only" for="ed12">Your answer for: Org size under each executive</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed12" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Seed a recursive CTE with the CEO's direct reports, carrying their id as <code>root_id</code>. The recursive step adds current
+employees whose <code>manager_id</code> is already in the tree, keeping the same <code>root_id</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">tree</span>(root_id, employee_id) <span class="k">AS</span> (
+  <span class="k">SELECT</span> employee_id, employee_id
+  <span class="k">FROM</span> employees
+  <span class="k">WHERE</span> manager_id = <span class="m">1</span> <span class="k">AND</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> t.root_id, e.employee_id
+  <span class="k">FROM</span> employees <span class="k">AS</span> e
+  <span class="k">JOIN</span> tree <span class="k">AS</span> t <span class="k">ON</span> e.manager_id = t.employee_id
+  <span class="k">WHERE</span> e.termination_date <span class="k">IS</span> <span class="k">NULL</span>
+)
+<span class="k">SELECT</span> h.first_name || <span class="s">&#x27; &#x27;</span> || h.last_name <span class="k">AS</span> head_name,
+       h.job_title,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> org_size,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(e.salary), <span class="m">0</span>) <span class="k">AS</span> org_payroll
+<span class="k">FROM</span> tree <span class="k">AS</span> t
+<span class="k">JOIN</span> employees <span class="k">AS</span> e <span class="k">ON</span> e.employee_id = t.employee_id
+<span class="k">JOIN</span> employees <span class="k">AS</span> h <span class="k">ON</span> h.employee_id = t.root_id
+<span class="k">GROUP</span> <span class="k">BY</span> t.root_id, h.first_name, h.last_name, h.job_title
+<span class="k">ORDER</span> <span class="k">BY</span> org_size <span class="k">DESC</span>, head_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The anchor member picks the starting rows; the recursive member joins the table to the rows found so far, until no
+new rows appear. Carrying <code>root_id</code> through every level is what lets you aggregate per executive at the end.</p>
+<p>Counting <code>manager_id = root</code> gives direct reports only, a different number. Real hierarchies can contain cycles from
+bad data; PostgreSQL 14+ has a <code>CYCLE</code> clause, and elsewhere you carry a path string or a depth limit. SQL Server
+writes the same query without the <code>RECURSIVE</code> keyword and stops at 100 levels unless you set <code>OPTION (MAXRECURSION
+n)</code>.</p></details><template class="sol-src">WITH RECURSIVE tree(root_id, employee_id) AS (
+  SELECT employee_id, employee_id
+  FROM employees
+  WHERE manager_id = 1 AND termination_date IS NULL
+  UNION ALL
+  SELECT t.root_id, e.employee_id
+  FROM employees AS e
+  JOIN tree AS t ON e.manager_id = t.employee_id
+  WHERE e.termination_date IS NULL
+)
+SELECT h.first_name || &#x27; &#x27; || h.last_name AS head_name,
+       h.job_title,
+       COUNT(*) AS org_size,
+       ROUND(SUM(e.salary), 0) AS org_payroll
+FROM tree AS t
+JOIN employees AS e ON e.employee_id = t.employee_id
+JOIN employees AS h ON h.employee_id = t.root_id
+GROUP BY t.root_id, h.first_name, h.last_name, h.job_title
+ORDER BY org_size DESC, head_name;</template></section>
+<section class="ex" id="ex-13" data-ex="interview/05-coding-hard#e13" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Customer churn by segment</h2><div class="ex-meta"><span class="tag tag-hard">Hard</span><span class="tag">Anti-joins</span><span class="tag">E-commerce</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>A customer is <strong>active in 2024</strong> if they placed at least one non-cancelled order in 2024. An active-2024 customer has
+<strong>churned</strong> if they placed no non-cancelled order in 2025. Return per <code>segment</code>: <code>active_2024</code>, <code>churned</code> and
+<code>churn_pct</code> (churned as a percentage of active_2024, rounded to 2 decimals), sorted by <code>churn_pct</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed13">Your answer for: Customer churn by segment</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed13" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Build two sets of customer ids (2024 buyers, 2025 buyers), LEFT JOIN the first to the second, and count the
+non-matches per segment.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> buyers_2024 <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">DISTINCT</span> customer_id
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2025-01-01&#x27;</span>
+),
+buyers_2025 <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">DISTINCT</span> customer_id
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+)
+<span class="k">SELECT</span> c.segment,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> active_2024,
+       <span class="f">COUNT</span>(*) - <span class="f">COUNT</span>(b25.customer_id) <span class="k">AS</span> churned,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (<span class="f">COUNT</span>(*) - <span class="f">COUNT</span>(b25.customer_id)) / <span class="f">COUNT</span>(*), <span class="m">2</span>) <span class="k">AS</span> churn_pct
+<span class="k">FROM</span> buyers_2024 <span class="k">AS</span> b24
+<span class="k">JOIN</span> customers <span class="k">AS</span> c <span class="k">ON</span> c.customer_id = b24.customer_id
+<span class="k">LEFT</span> <span class="k">JOIN</span> buyers_2025 <span class="k">AS</span> b25 <span class="k">ON</span> b25.customer_id = b24.customer_id
+<span class="k">GROUP</span> <span class="k">BY</span> c.segment
+<span class="k">ORDER</span> <span class="k">BY</span> churn_pct <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Deduplicating each year to one row per customer before joining keeps the counts at the customer grain. Joining raw
+orders to raw orders multiplies rows (every 2024 order times every 2025 order) and wrecks both counts.</p>
+<p>The denominator is the 2024 base, not all customers. Interviewers often follow up with "what about customers who
+first bought in 2025?": they are new, not retained, and belong in a separate acquisition metric.</p></details><template class="sol-src">WITH buyers_2024 AS (
+  SELECT DISTINCT customer_id
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+    AND order_date &gt;= &#x27;2024-01-01&#x27; AND order_date &lt; &#x27;2025-01-01&#x27;
+),
+buyers_2025 AS (
+  SELECT DISTINCT customer_id
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+    AND order_date &gt;= &#x27;2025-01-01&#x27; AND order_date &lt; &#x27;2026-01-01&#x27;
+)
+SELECT c.segment,
+       COUNT(*) AS active_2024,
+       COUNT(*) - COUNT(b25.customer_id) AS churned,
+       ROUND(100.0 * (COUNT(*) - COUNT(b25.customer_id)) / COUNT(*), 2) AS churn_pct
+FROM buyers_2024 AS b24
+JOIN customers AS c ON c.customer_id = b24.customer_id
+LEFT JOIN buyers_2025 AS b25 ON b25.customer_id = b24.customer_id
+GROUP BY c.segment
+ORDER BY churn_pct DESC;</template></section>
+<section class="ex" id="ex-14" data-ex="interview/05-coding-hard#e14" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>First-touch versus last-touch attribution</h2><div class="ex-meta"><span class="tag tag-hard">Hard</span><span class="tag">Attribution</span><span class="tag">Marketing tech</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For every visitor (<code>anonymous_id</code>) in <code>web_events</code> who made at least one purchase, find two sources: <strong>first touch</strong>,
+the <code>utm_source</code> of the visitor's earliest event, and <strong>last touch</strong>, the <code>utm_source</code> on the visitor's first
+<code>purchase</code> event (for both, order by <code>event_time</code>, then <code>event_id</code>; show NULL as <code>unknown</code>). Return one row per
+source that appears in either model: <code>source</code>, <code>first_touch_purchasers</code> and <code>last_touch_purchasers</code>. Sort by
+<code>first_touch_purchasers</code> descending, then <code>source</code>.</p></div><div class="ed "><label class="sr-only" for="ed14">Your answer for: First-touch versus last-touch attribution</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed14" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Rank each visitor's events twice: once over all events, once over purchases only. Then stack the two results with
+UNION ALL and count per source and model with conditional aggregation.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> purchasers <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="k">DISTINCT</span> anonymous_id <span class="k">FROM</span> web_events <span class="k">WHERE</span> event_type = <span class="s">&#x27;purchase&#x27;</span>
+),
+first_touch <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, <span class="f">COALESCE</span>(utm_source, <span class="s">&#x27;unknown&#x27;</span>) <span class="k">AS</span> source
+  <span class="k">FROM</span> (
+    <span class="k">SELECT</span> w.anonymous_id, w.utm_source,
+           <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> w.anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> w.event_time, w.event_id) <span class="k">AS</span> rn
+    <span class="k">FROM</span> web_events <span class="k">AS</span> w
+    <span class="k">JOIN</span> purchasers <span class="k">AS</span> p <span class="k">ON</span> p.anonymous_id = w.anonymous_id
+  ) <span class="k">AS</span> x
+  <span class="k">WHERE</span> rn = <span class="m">1</span>
+),
+last_touch <span class="k">AS</span> (
+  <span class="k">SELECT</span> anonymous_id, <span class="f">COALESCE</span>(utm_source, <span class="s">&#x27;unknown&#x27;</span>) <span class="k">AS</span> source
+  <span class="k">FROM</span> (
+    <span class="k">SELECT</span> anonymous_id, utm_source,
+           <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> anonymous_id <span class="k">ORDER</span> <span class="k">BY</span> event_time, event_id) <span class="k">AS</span> rn
+    <span class="k">FROM</span> web_events
+    <span class="k">WHERE</span> event_type = <span class="s">&#x27;purchase&#x27;</span>
+  ) <span class="k">AS</span> y
+  <span class="k">WHERE</span> rn = <span class="m">1</span>
+),
+stacked <span class="k">AS</span> (
+  <span class="k">SELECT</span> source, <span class="s">&#x27;first&#x27;</span> <span class="k">AS</span> model <span class="k">FROM</span> first_touch
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> source, <span class="s">&#x27;last&#x27;</span> <span class="k">FROM</span> last_touch
+)
+<span class="k">SELECT</span> source,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> model = <span class="s">&#x27;first&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> first_touch_purchasers,
+       <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> model = <span class="s">&#x27;last&#x27;</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> last_touch_purchasers
+<span class="k">FROM</span> stacked
+<span class="k">GROUP</span> <span class="k">BY</span> source
+<span class="k">ORDER</span> <span class="k">BY</span> first_touch_purchasers <span class="k">DESC</span>, source;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Stacking with <code>UNION ALL</code> and pivoting with conditional aggregation guarantees every source appears once, even if it
+shows up in only one model. Joining the two models on <code>source</code> would lose sources missing from one side unless you
+used a FULL OUTER JOIN, and joining them per visitor and then grouping is easy to double count.</p>
+<p><code>UNION</code> instead of <code>UNION ALL</code> would collapse identical (source, model) rows and destroy the counts. Both columns
+sum to the number of purchasing visitors; checking that is a quick sanity test.</p></details><template class="sol-src">WITH purchasers AS (
+  SELECT DISTINCT anonymous_id FROM web_events WHERE event_type = &#x27;purchase&#x27;
+),
+first_touch AS (
+  SELECT anonymous_id, COALESCE(utm_source, &#x27;unknown&#x27;) AS source
+  FROM (
+    SELECT w.anonymous_id, w.utm_source,
+           ROW_NUMBER() OVER (PARTITION BY w.anonymous_id ORDER BY w.event_time, w.event_id) AS rn
+    FROM web_events AS w
+    JOIN purchasers AS p ON p.anonymous_id = w.anonymous_id
+  ) AS x
+  WHERE rn = 1
+),
+last_touch AS (
+  SELECT anonymous_id, COALESCE(utm_source, &#x27;unknown&#x27;) AS source
+  FROM (
+    SELECT anonymous_id, utm_source,
+           ROW_NUMBER() OVER (PARTITION BY anonymous_id ORDER BY event_time, event_id) AS rn
+    FROM web_events
+    WHERE event_type = &#x27;purchase&#x27;
+  ) AS y
+  WHERE rn = 1
+),
+stacked AS (
+  SELECT source, &#x27;first&#x27; AS model FROM first_touch
+  UNION ALL
+  SELECT source, &#x27;last&#x27; FROM last_touch
+)
+SELECT source,
+       SUM(CASE WHEN model = &#x27;first&#x27; THEN 1 ELSE 0 END) AS first_touch_purchasers,
+       SUM(CASE WHEN model = &#x27;last&#x27; THEN 1 ELSE 0 END) AS last_touch_purchasers
+FROM stacked
+GROUP BY source
+ORDER BY first_touch_purchasers DESC, source;</template></section>
+<section class="ex" id="ex-15" data-ex="interview/05-coding-hard#e15" data-ordered="1"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Same-store sales growth</h2><div class="ex-meta"><span class="tag tag-hard">Hard</span><span class="tag">Window functions</span><span class="tag">Retail</span><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Same-store sales compare only stores that traded for the whole of both periods. For stores opened <strong>before
+2024-01-01</strong>, return <code>store_name</code>, <code>revenue_2024</code>, <code>revenue_2025</code> (rounded to 2 decimals), <code>growth_pct</code> (rounded to
+2 decimals) and <code>growth_rank</code> (1 = highest growth, using <code>RANK()</code>). Count only non-cancelled orders with that
+<code>store_id</code>. Sort by <code>growth_rank</code>, then <code>store_name</code>.</p></div><div class="ed "><label class="sr-only" for="ed15">Your answer for: Same-store sales growth</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed15" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Pivot revenue per store into two year columns with conditional aggregation, filter stores by <code>opened_date</code>, then
+rank the growth.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> store_rev <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.store_id,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2025-01-01&#x27;</span>
+                  <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> r24,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+                  <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> r25
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span> <span class="k">AND</span> o.store_id <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.store_id
+),
+growth <span class="k">AS</span> (
+  <span class="k">SELECT</span> s.store_name, r.r24, r.r25,
+         <span class="m">100.0</span> * (r.r25 - r.r24) / <span class="f">NULLIF</span>(r.r24, <span class="m">0</span>) <span class="k">AS</span> growth
+  <span class="k">FROM</span> store_rev <span class="k">AS</span> r
+  <span class="k">JOIN</span> stores <span class="k">AS</span> s <span class="k">ON</span> s.store_id = r.store_id
+  <span class="k">WHERE</span> s.opened_date &lt; <span class="s">&#x27;2024-01-01&#x27;</span>
+)
+<span class="k">SELECT</span> store_name,
+       <span class="f">ROUND</span>(r24, <span class="m">2</span>) <span class="k">AS</span> revenue_2024,
+       <span class="f">ROUND</span>(r25, <span class="m">2</span>) <span class="k">AS</span> revenue_2025,
+       <span class="f">ROUND</span>(growth, <span class="m">2</span>) <span class="k">AS</span> growth_pct,
+       <span class="f">RANK</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> growth <span class="k">DESC</span>) <span class="k">AS</span> growth_rank
+<span class="k">FROM</span> growth
+<span class="k">ORDER</span> <span class="k">BY</span> growth_rank, store_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The comparable-store filter is the point of the metric: a store that opened mid-2024 shows huge "growth" just from
+trading a full year. All ten Brightcart stores opened before 2024, so none is excluded here, but the filter must be
+in the query so the report stays right when a new store opens.</p>
+<p><code>NULLIF(r24, 0)</code> turns a zero base into NULL instead of a division error (SQL Server and PostgreSQL raise one;
+SQLite and MySQL return NULL). Ranking on the unrounded growth avoids false ties.</p></details><template class="sol-src">WITH store_rev AS (
+  SELECT o.store_id,
+         SUM(CASE WHEN o.order_date &gt;= &#x27;2024-01-01&#x27; AND o.order_date &lt; &#x27;2025-01-01&#x27;
+                  THEN oi.quantity * oi.unit_price * (1 - oi.discount) ELSE 0 END) AS r24,
+         SUM(CASE WHEN o.order_date &gt;= &#x27;2025-01-01&#x27; AND o.order_date &lt; &#x27;2026-01-01&#x27;
+                  THEN oi.quantity * oi.unit_price * (1 - oi.discount) ELSE 0 END) AS r25
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27; AND o.store_id IS NOT NULL
+  GROUP BY o.store_id
+),
+growth AS (
+  SELECT s.store_name, r.r24, r.r25,
+         100.0 * (r.r25 - r.r24) / NULLIF(r.r24, 0) AS growth
+  FROM store_rev AS r
+  JOIN stores AS s ON s.store_id = r.store_id
+  WHERE s.opened_date &lt; &#x27;2024-01-01&#x27;
+)
+SELECT store_name,
+       ROUND(r24, 2) AS revenue_2024,
+       ROUND(r25, 2) AS revenue_2025,
+       ROUND(growth, 2) AS growth_pct,
+       RANK() OVER (ORDER BY growth DESC) AS growth_rank
+FROM growth
+ORDER BY growth_rank, store_name;</template></section>
+<section class="ex" id="ex-16" data-ex="interview/05-coding-hard#e16" data-ordered="0"><div class="ex-head"><h2 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Deduplicate leads with messy dates</h2><div class="ex-meta"><span class="tag tag-hard">Hard</span><span class="tag">Data cleaning</span><span class="tag">SaaS</span></div></div><div class="ex-prompt"><p>In <code>raw_leads</code>, <code>created_at</code> arrives in four formats: <code>YYYY-MM-DD</code>, <code>YYYY/MM/DD</code>, <code>DD/MM/YYYY</code> and <code>DD-Mon-YYYY</code>
+(for example <code>02-May-2025</code>). Normalize email as <code>LOWER(TRIM(email))</code>. For every normalized email that appears on
+<strong>more than one</strong> lead, keep the single lead with the <strong>latest</strong> created date (if two share that date, keep the
+higher <code>lead_id</code>). Return <code>lead_id</code>, <code>email</code> (normalized) and <code>created_date</code> (the parsed date as <code>YYYY-MM-DD</code>).</p></div><div class="ed "><label class="sr-only" for="ed16">Your answer for: Deduplicate leads with messy dates</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed16" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Parse with a CASE on the pattern (<code>LIKE '____-__-__'</code>, <code>LIKE '____/__/__'</code>, <code>LIKE '__/__/____'</code>,
+<code>LIKE '__-___-____'</code>) and rebuild each as <code>YYYY-MM-DD</code> with <code>substr</code>. For the month name, the position of the
+three letters in <code>'JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC'</code> gives the month number.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> parsed <span class="k">AS</span> (
+  <span class="k">SELECT</span> lead_id,
+         <span class="f">LOWER</span>(<span class="f">TRIM</span>(email)) <span class="k">AS</span> email,
+         <span class="k">CASE</span>
+           <span class="k">WHEN</span> created_at <span class="k">LIKE</span> <span class="s">&#x27;____-__-__&#x27;</span> <span class="k">THEN</span> created_at
+           <span class="k">WHEN</span> created_at <span class="k">LIKE</span> <span class="s">&#x27;____/__/__&#x27;</span> <span class="k">THEN</span> <span class="f">replace</span>(created_at, <span class="s">&#x27;/&#x27;</span>, <span class="s">&#x27;-&#x27;</span>)
+           <span class="k">WHEN</span> created_at <span class="k">LIKE</span> <span class="s">&#x27;__/__/____&#x27;</span>
+             <span class="k">THEN</span> <span class="f">substr</span>(created_at, <span class="m">7</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">2</span>) || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>)
+           <span class="k">WHEN</span> created_at <span class="k">LIKE</span> <span class="s">&#x27;__-___-____&#x27;</span>
+             <span class="k">THEN</span> <span class="f">substr</span>(created_at, <span class="m">8</span>, <span class="m">4</span>) || <span class="s">&#x27;-&#x27;</span>
+                  || <span class="f">printf</span>(<span class="s">&#x27;%02d&#x27;</span>, (<span class="f">instr</span>(<span class="s">&#x27;JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC&#x27;</span>, <span class="f">upper</span>(<span class="f">substr</span>(created_at, <span class="m">4</span>, <span class="m">3</span>))) + <span class="m">2</span>) / <span class="m">3</span>)
+                  || <span class="s">&#x27;-&#x27;</span> || <span class="f">substr</span>(created_at, <span class="m">1</span>, <span class="m">2</span>)
+         <span class="k">END</span> <span class="k">AS</span> created_date
+  <span class="k">FROM</span> raw_leads
+  <span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">AND</span> <span class="f">TRIM</span>(email) &lt;&gt; <span class="s">&#x27;&#x27;</span>
+),
+ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> *,
+         <span class="f">COUNT</span>(*) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> email) <span class="k">AS</span> copies,
+         <span class="f">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> email <span class="k">ORDER</span> <span class="k">BY</span> created_date <span class="k">DESC</span>, lead_id <span class="k">DESC</span>) <span class="k">AS</span> rn
+  <span class="k">FROM</span> parsed
+)
+<span class="k">SELECT</span> lead_id, email, created_date
+<span class="k">FROM</span> ranked
+<span class="k">WHERE</span> copies &gt; <span class="m">1</span> <span class="k">AND</span> rn = <span class="m">1</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Sorting by the raw <code>created_at</code> text is the trap: <code>'31/01/2025'</code> sorts after <code>'2025-12-01'</code> because <code>'3'</code> is greater
+than <code>'2'</code>. Parse every format to ISO first; then text order is date order. <code>LIKE</code> patterns with <code>_</code> (exactly one
+character) separate the formats by shape. The month lookup works because each abbreviation starts at position
+1, 4, 7, ..., so <code>(position + 2) / 3</code> is the month number.</p>
+<p><code>DD/MM/YYYY</code> versus <code>MM/DD/YYYY</code> cannot be told apart from the data alone when the day is 12 or less; confirm the
+source system's convention, as this prompt does. In PostgreSQL you would use <code>TO_DATE(created_at, 'DD-Mon-YYYY')</code>,
+in SQL Server <code>TRY_CONVERT(date, created_at, 103)</code> for <code>DD/MM/YYYY</code>, and in MySQL <code>STR_TO_DATE</code>.</p></details><template class="sol-src">WITH parsed AS (
+  SELECT lead_id,
+         LOWER(TRIM(email)) AS email,
+         CASE
+           WHEN created_at LIKE &#x27;____-__-__&#x27; THEN created_at
+           WHEN created_at LIKE &#x27;____/__/__&#x27; THEN replace(created_at, &#x27;/&#x27;, &#x27;-&#x27;)
+           WHEN created_at LIKE &#x27;__/__/____&#x27;
+             THEN substr(created_at, 7, 4) || &#x27;-&#x27; || substr(created_at, 4, 2) || &#x27;-&#x27; || substr(created_at, 1, 2)
+           WHEN created_at LIKE &#x27;__-___-____&#x27;
+             THEN substr(created_at, 8, 4) || &#x27;-&#x27;
+                  || printf(&#x27;%02d&#x27;, (instr(&#x27;JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC&#x27;, upper(substr(created_at, 4, 3))) + 2) / 3)
+                  || &#x27;-&#x27; || substr(created_at, 1, 2)
+         END AS created_date
+  FROM raw_leads
+  WHERE email IS NOT NULL AND TRIM(email) &lt;&gt; &#x27;&#x27;
+),
+ranked AS (
+  SELECT *,
+         COUNT(*) OVER (PARTITION BY email) AS copies,
+         ROW_NUMBER() OVER (PARTITION BY email ORDER BY created_date DESC, lead_id DESC) AS rn
+  FROM parsed
+)
+SELECT lead_id, email, created_date
+FROM ranked
+WHERE copies &gt; 1 AND rn = 1;</template></section></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../assets/js/app.js?v=1" defer></script><script src="../assets/js/sqlcheck.js?v=1" defer></script><script src="../assets/js/sqlrunner.js?v=1" defer></script><script src="../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

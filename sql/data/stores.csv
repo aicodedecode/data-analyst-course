@@ -1,0 +1,11 @@
+store_id,store_name,city,region,opened_date,manager_employee_id
+1,Brightcart Mumbai,Mumbai,West,2019-04-23,16
+2,Brightcart Pune,Pune,West,2018-12-10,25
+3,Brightcart Delhi,Delhi,North,2019-04-03,29
+4,Brightcart Bengaluru,Bengaluru,South,2019-09-26,30
+5,Brightcart Chennai,Chennai,South,2021-06-14,36
+6,Brightcart Hyderabad,Hyderabad,South,2018-12-21,37
+7,Brightcart Kolkata,Kolkata,East,2022-12-11,49
+8,Brightcart Ahmedabad,Ahmedabad,West,2022-07-13,63
+9,Brightcart Jaipur,Jaipur,North,2020-07-01,64
+10,Brightcart Kochi,Kochi,South,2022-10-31,72

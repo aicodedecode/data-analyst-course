@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading EXPLAIN plans | SQL for Data Analysts</title>
+<meta name="description" content="Reading EXPLAIN plans: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Before you ask an engineer for help with a slow query, or propose an index, you attach its plan; reading it yourself often finds the problem in minutes.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/13-performance/02-explain.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reading EXPLAIN plans | SQL for Data Analysts">
+<meta property="og:description" content="Reading EXPLAIN plans: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Before you ask an engineer for help with a slow query, or propose an index, you attach its plan; reading it yourself often finds the problem in minutes.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/13-performance/02-explain.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/13-performance/index.html">13 Query performance</a></li><li aria-current="page">Reading EXPLAIN plans</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 13</span><span class="ln-title">Query performance</span></summary><ol><li><a href="../../course/13-performance/01-how-queries-run.html" data-lesson="13-performance/01-how-queries-run"><span class="ls-n">1</span><span class="ls-t">How a database runs your query</span></a></li><li><a href="../../course/13-performance/02-explain.html" aria-current="page" data-lesson="13-performance/02-explain"><span class="ls-n">2</span><span class="ls-t">Reading EXPLAIN plans</span></a></li><li><a href="../../course/13-performance/03-sargable-queries.html" data-lesson="13-performance/03-sargable-queries"><span class="ls-n">3</span><span class="ls-t">Writing index-friendly queries</span></a></li><li><a href="../../course/13-performance/04-efficient-patterns.html" data-lesson="13-performance/04-efficient-patterns"><span class="ls-n">4</span><span class="ls-t">Efficient query patterns</span></a></li><li><a href="../../course/13-performance/quiz.html" class="ls-quiz" data-quiz="13-performance"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="13-performance/02-explain"><header class="lesson-head"><p class="kicker">Module 13 · Lesson 2 of 4 · 35 min</p><h1>Reading EXPLAIN plans</h1><p class="job"><span class="job-label">On the job</span> Before you ask an engineer for help with a slow query, or propose an index, you attach its plan; reading it yourself often finds the problem in minutes.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Get a query plan with EXPLAIN QUERY PLAN in SQLite and read SCAN, SEARCH, COVERING INDEX and TEMP B-TREE lines</li><li>Use a plan to decide which index would help, and confirm the change with a second plan</li><li>Read estimated versus actual rows in PostgreSQL EXPLAIN ANALYZE and SQL Server actual execution plans</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The customer service team says their "order history" screen query is slow. You could guess, or you could ask
+the database how it runs the query. Every database has an <code>EXPLAIN</code> command that returns the <strong>execution
+plan</strong>: the access method for each table, the join order, and any sorting or temporary structures. Reading plans
+is the core skill of query tuning.</p>
+<h2 id="explain-query-plan-in-sqlite">EXPLAIN QUERY PLAN in SQLite</h2>
+<p>Put <code>EXPLAIN QUERY PLAN</code> in front of any <code>SELECT</code>. SQLite returns the plan instead of running the query. The
+<code>detail</code> column is the part to read; <code>id</code> and <code>parent</code> arrange the lines into a tree.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">One customer&#x27;s order history</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: One customer&#x27;s order history</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> o.order_id, o.order_date, p.product_name, oi.quantity
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">JOIN</span> products p    <span class="k">ON</span> p.product_id = oi.product_id
+<span class="k">WHERE</span> o.customer_id = <span class="m">126</span>
+<span class="k">ORDER</span> <span class="k">BY</span> o.order_date;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">EXPLAIN QUERY PLAN
+SELECT o.order_id, o.order_date, p.product_name, oi.quantity
+FROM orders o
+JOIN order_items oi ON oi.order_id = o.order_id
+JOIN products p    ON p.product_id = oi.product_id
+WHERE o.customer_id = 126
+ORDER BY o.order_date;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Read it top to bottom as nested loops, outermost first:</p>
+<ol>
+<li><code>SEARCH o USING INDEX idx_orders_customer (customer_id=?)</code>: find customer 126's orders through the index.</li>
+<li><code>SEARCH oi USING INDEX idx_order_items_order (order_id=?)</code>: for each order, find its lines.</li>
+<li><code>SEARCH p USING INTEGER PRIMARY KEY (rowid=?)</code>: for each line, fetch the product by its key.</li>
+<li><code>USE TEMP B-TREE FOR ORDER BY</code>: collect the rows and sort them by date at the end.</li>
+</ol>
+<p>Every table is reached by a search, so this query is in good shape. The final sort is cheap because one customer
+has only a few dozen rows.</p>
+<aside class="callout co-note"><p class="co-head"><span class="co-icon" aria-hidden="true">i</span><span class="co-kind">Note</span><span class="co-title">Plain EXPLAIN is something else</span></p><p>In SQLite, <code>EXPLAIN</code> without <code>QUERY PLAN</code> prints the low-level bytecode program, which is rarely useful for
+analysts. Always use <code>EXPLAIN QUERY PLAN</code>.</p></aside>
+<h2 id="the-phrases-to-recognize">The phrases to recognize</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Plan text</th>
+<th>Meaning</th>
+<th>Good or bad?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SCAN t</code></td>
+<td>reads every row of <code>t</code></td>
+<td>fine for small tables or when you need most rows; a warning sign on big tables with selective filters</td>
+</tr>
+<tr>
+<td><code>SEARCH t USING INDEX i (col=?)</code></td>
+<td>jumps into index <code>i</code>, then fetches matching rows</td>
+<td>usually good</td>
+</tr>
+<tr>
+<td><code>USING COVERING INDEX i</code></td>
+<td>the index holds every needed column; table not read</td>
+<td>best case</td>
+</tr>
+<tr>
+<td><code>USING INTEGER PRIMARY KEY (rowid=?)</code></td>
+<td>direct lookup by primary key</td>
+<td>best case</td>
+</tr>
+<tr>
+<td><code>USE TEMP B-TREE FOR ORDER BY</code> / <code>GROUP BY</code> / <code>DISTINCT</code></td>
+<td>builds a temporary sorted structure</td>
+<td>costs memory and time on large inputs</td>
+</tr>
+<tr>
+<td><code>AUTOMATIC COVERING INDEX</code></td>
+<td>SQLite builds a throwaway index for this query</td>
+<td>a real index may help if the query is frequent</td>
+</tr>
+<tr>
+<td><code>CORRELATED SCALAR SUBQUERY</code></td>
+<td>a subquery rerun for each outer row</td>
+<td>check that its inner lookup is a SEARCH</td>
+</tr>
+<tr>
+<td><code>CO-ROUTINE</code> / <code>MATERIALIZE</code></td>
+<td>a subquery or CTE computed as a stream or stored as a temporary table</td>
+<td>normal for CTEs and derived tables</td>
+</tr>
+<tr>
+<td><code>UNION USING TEMP B-TREE</code></td>
+<td>duplicates removed for <code>UNION</code></td>
+<td><code>UNION ALL</code> avoids it</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="from-a-scan-to-a-search">From a SCAN to a SEARCH</h2>
+<p>The web team wants every event for one logged-in customer:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Before: a full scan of web_events</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Before: a full scan of web_events</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> event_time, event_type, page
+<span class="k">FROM</span> web_events
+<span class="k">WHERE</span> customer_id = <span class="m">112</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">EXPLAIN QUERY PLAN
+SELECT event_time, event_type, page
+FROM web_events
+WHERE customer_id = 112;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>SCAN web_events</code> means all 7,315 rows are read to find a handful. With millions of events this is the query
+that times out. An index on the filter column turns it into a search:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">After: a search through a new index</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: After: a search through a new index</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">INDEX</span> idx_web_events_customer <span class="k">ON</span> web_events (customer_id);
+
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> event_time, event_type, page
+<span class="k">FROM</span> web_events
+<span class="k">WHERE</span> customer_id = <span class="m">112</span>;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">CREATE INDEX idx_web_events_customer ON web_events (customer_id);
+
+EXPLAIN QUERY PLAN
+SELECT event_time, event_type, page
+FROM web_events
+WHERE customer_id = 112;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The workflow is always the same: read the plan, form a hypothesis (an index, a rewrite), change one thing, read
+the plan again.</p>
+<h2 id="removing-a-sort">Removing a sort</h2>
+<p>Sorting is often the most expensive step after reading. An index already stores values in order, so a composite
+index can return rows presorted:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">The sort disappears with an index on (customer_id, order_date)</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: The sort disappears with an index on (customer_id, order_date)</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">INDEX</span> idx_orders_customer_date <span class="k">ON</span> orders (customer_id, order_date);
+
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> order_id, order_date
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> customer_id = <span class="m">126</span>
+<span class="k">ORDER</span> <span class="k">BY</span> order_date;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">CREATE INDEX idx_orders_customer_date ON orders (customer_id, order_date);
+
+EXPLAIN QUERY PLAN
+SELECT order_id, order_date
+FROM orders
+WHERE customer_id = 126
+ORDER BY order_date;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Without the new index the plan has a <code>USE TEMP B-TREE FOR ORDER BY</code> line; with it, there is a single
+<code>SEARCH ... USING COVERING INDEX</code> line. Within customer 126 the index entries are already in date order, and
+<code>order_id</code> (the rowid) is in every index entry, so the table is never touched.</p>
+<p>A sort on the primary key needs no index at all. This returns the five newest orders by scanning the table
+backwards and stopping after five rows, with no sort step:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Newest five orders: no TEMP B-TREE</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Newest five orders: no TEMP B-TREE</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> order_id, order_date, status
+<span class="k">FROM</span> orders
+<span class="k">ORDER</span> <span class="k">BY</span> order_id <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="m">5</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">EXPLAIN QUERY PLAN
+SELECT order_id, order_date, status
+FROM orders
+ORDER BY order_id DESC
+LIMIT 5;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<h2 id="plans-for-subqueries-ctes-and-set-operations">Plans for subqueries, CTEs and set operations</h2>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A correlated subquery runs once per customer</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: A correlated subquery runs once per customer</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> c.customer_id,
+       c.first_name,
+       (<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">FROM</span> orders o <span class="k">WHERE</span> o.customer_id = c.customer_id) <span class="k">AS</span> orders
+<span class="k">FROM</span> customers c;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">EXPLAIN QUERY PLAN
+SELECT c.customer_id,
+       c.first_name,
+       (SELECT COUNT(*) FROM orders o WHERE o.customer_id = c.customer_id) AS orders
+FROM customers c;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>CORRELATED SCALAR SUBQUERY</code> with a child <code>SEARCH o USING COVERING INDEX</code> means 600 quick index lookups, which
+is fine. If the child line said <code>SCAN o</code>, the database would read all 2,957 orders 600 times.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">UNION removes duplicates with a temporary structure</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: UNION removes duplicates with a temporary structure</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> customer_id <span class="k">FROM</span> orders <span class="k">WHERE</span> channel = <span class="s">&#x27;Store&#x27;</span>
+<span class="k">UNION</span>
+<span class="k">SELECT</span> customer_id <span class="k">FROM</span> subscriptions;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">EXPLAIN QUERY PLAN
+SELECT customer_id FROM orders WHERE channel = &#x27;Store&#x27;
+UNION
+SELECT customer_id FROM subscriptions;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Treating EXPLAIN QUERY PLAN as a measurement</span></p><p>SQLite's plan shows the chosen strategy, not how long it took or how many rows each step produced. Two plans can
+look equally good and differ a lot in time. Measure as well: in PostgreSQL and SQL Server, use the actual plan
+(below); in any tool, compare elapsed times on realistic data, running each query more than once because the
+first run also loads data into memory.</p></aside>
+<h2 id="postgresql-explain-and-explain-analyze">PostgreSQL: EXPLAIN and EXPLAIN ANALYZE</h2>
+<p><code>EXPLAIN</code> shows the estimated plan. <code>EXPLAIN ANALYZE</code> <strong>runs</strong> the query and adds actual times and row counts;
+<code>EXPLAIN (ANALYZE, BUFFERS)</code> also reports how many pages were read from memory or disk. Because it runs the query, wrap an <code>UPDATE</code> or <code>DELETE</code> in a
+transaction you roll back.</p>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">EXPLAIN</span> <span class="k">ANALYZE</span>
+<span class="k">SELECT</span> o.region, <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> o.region;</code></pre></figure>
+<figure class="code"><figcaption><span class="lang">Text</span><button type="button" class="btn-copy" aria-label="Copy Text code">Copy</button></figcaption><pre tabindex="0"><code>HashAggregate  (cost=245.10..245.16 rows=5 width=40) (actual time=6.91..6.92 rows=5 loops=1)
+  Group Key: o.region
+  -&gt;  Hash Join  (cost=97.53..206.35 rows=4830 width=30) (actual time=1.23..4.80 rows=4806 loops=1)
+        Hash Cond: (oi.order_id = o.order_id)
+        -&gt;  Seq Scan on order_items oi  (cost=0.00..95.67 rows=5167 width=26) (actual time=0.01..0.91 rows=5167 loops=1)
+        -&gt;  Hash  (cost=60.96..60.96 rows=2746 width=12) (actual time=1.19..1.19 rows=2746 loops=1)
+              -&gt;  Seq Scan on orders o  (cost=0.00..60.96 rows=2746 width=12) (actual time=0.01..0.70 rows=2746 loops=1)
+                    Filter: (status &lt;&gt; &#x27;Cancelled&#x27;::text)
+                    Rows Removed by Filter: 211
+Planning Time: 0.41 ms
+Execution Time: 7.01 ms</code></pre></figure>
+<p>This output is illustrative; your numbers will differ. How to read it:</p>
+<ul>
+<li>The plan is a tree read <strong>from the innermost (most indented) node outwards</strong>: scan <code>orders</code>, build a hash
+  table, scan <code>order_items</code> and probe the hash, then aggregate.</li>
+<li><code>cost=start..total</code> is in arbitrary planner units, useful only for comparing plans of the same query.</li>
+<li><code>rows=</code> in the first parentheses is the <strong>estimate</strong>; <code>rows=</code> in <code>actual</code> is the truth. Multiply actual rows by
+  <code>loops</code> for the total.</li>
+<li>A large mismatch between estimated and actual rows (10x or more) is the most common root cause of a bad plan;
+  refresh statistics with <code>ANALYZE</code> first.</li>
+<li><code>Seq Scan</code> is PostgreSQL's full scan; <code>Index Scan</code>, <code>Index Only Scan</code> and <code>Bitmap Heap Scan</code> use indexes.</li>
+</ul>
+<h2 id="sql-server-estimated-and-actual-execution-plans">SQL Server: estimated and actual execution plans</h2>
+<p>In SQL Server Management Studio, <strong>Display Estimated Execution Plan</strong> (Ctrl+L) shows the plan without running
+the query; <strong>Include Actual Execution Plan</strong> (Ctrl+M) runs it and shows actual rows per operator. Read the
+graphical plan <strong>right to left</strong>: data flows from the operators on the right (table and index access) to the
+<code>SELECT</code> on the left. Look for:</p>
+<ul>
+<li><code>Table Scan</code> or <code>Clustered Index Scan</code> on a large table where you expected <code>Index Seek</code>.</li>
+<li><code>Key Lookup</code> repeated thousands of times: the index found the rows but lacked columns, so add them with <code>INCLUDE</code>.</li>
+<li>Thick arrows (many rows) and big gaps between estimated and actual rows.</li>
+<li>Yellow warning triangles: spills to tempdb, implicit conversions, missing index suggestions.</li>
+</ul>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SET</span> STATISTICS IO <span class="k">ON</span>;    <span class="c">-- logical reads per table, in the Messages tab</span>
+<span class="k">SET</span> STATISTICS TIME <span class="k">ON</span>;  <span class="c">-- CPU and elapsed time</span>
+<span class="k">SELECT</span> region, <span class="f">COUNT</span>(*) <span class="k">FROM</span> dbo.orders <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span> <span class="k">GROUP</span> <span class="k">BY</span> region;</code></pre></figure>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">MySQL</span></p><p><code>EXPLAIN SELECT ...</code> returns one row per table; the <code>type</code> column shows the access method (<code>ALL</code> = full scan,
+<code>range</code>, <code>ref</code>, <code>eq_ref</code> and <code>const</code> use indexes), <code>key</code> the index chosen and <code>rows</code> the estimate.
+MySQL 8.0.18+ adds <code>EXPLAIN ANALYZE</code>, which runs the query and prints a tree with actual times and rows, and
+<code>EXPLAIN FORMAT=TREE</code> shows the estimated tree without running it.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">EXPLAIN</span> <span class="k">ANALYZE</span>
+<span class="k">SELECT</span> region, <span class="f">COUNT</span>(*) <span class="k">FROM</span> orders <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span> <span class="k">GROUP</span> <span class="k">BY</span> region;</code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="13-performance/02-explain#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Index the customer lookup</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Create an index named <code>idx_web_events_customer</code> on <code>web_events (customer_id)</code>, then run <code>EXPLAIN QUERY PLAN</code> on
+exactly this query: <code>SELECT event_time, event_type, page FROM web_events WHERE customer_id = 112;</code></p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Index the customer lookup</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> event_time, event_type, page <span class="k">FROM</span> web_events <span class="k">WHERE</span> customer_id = <span class="m">112</span>;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">EXPLAIN QUERY PLAN
+SELECT event_time, event_type, page FROM web_events WHERE customer_id = 112;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>CREATE INDEX idx_web_events_customer ON web_events (customer_id);</code> before the EXPLAIN line, in the same run.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">CREATE</span> <span class="k">INDEX</span> idx_web_events_customer <span class="k">ON</span> web_events (customer_id);
+
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> event_time, event_type, page <span class="k">FROM</span> web_events <span class="k">WHERE</span> customer_id = <span class="m">112</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The plan changes from <code>SCAN web_events</code> to <code>SEARCH web_events USING INDEX idx_web_events_customer (customer_id=?)</code>.</p></details><template class="sol-src">CREATE INDEX idx_web_events_customer ON web_events (customer_id);
+
+EXPLAIN QUERY PLAN
+SELECT event_time, event_type, page FROM web_events WHERE customer_id = 112;</template></section>
+<section class="ex" id="ex-2" data-ex="13-performance/02-explain#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Get rid of the sort</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>The order history query <code>SELECT order_id, order_date FROM orders WHERE customer_id = 126 ORDER BY order_date;</code>
+shows <code>USE TEMP B-TREE FOR ORDER BY</code>. Create an index named <code>idx_orders_customer_date</code> that removes the sort step,
+then run <code>EXPLAIN QUERY PLAN</code> on exactly that query.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Get rid of the sort</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">INDEX</span> idx_orders_customer_date <span class="k">ON</span> orders (order_date);
+
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> order_id, order_date <span class="k">FROM</span> orders <span class="k">WHERE</span> customer_id = <span class="m">126</span> <span class="k">ORDER</span> <span class="k">BY</span> order_date;
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">CREATE INDEX idx_orders_customer_date ON orders (order_date);
+
+EXPLAIN QUERY PLAN
+SELECT order_id, order_date FROM orders WHERE customer_id = 126 ORDER BY order_date;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>The index must start with the equality column, followed by the column you sort by.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">CREATE</span> <span class="k">INDEX</span> idx_orders_customer_date <span class="k">ON</span> orders (customer_id, order_date);
+
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> order_id, order_date <span class="k">FROM</span> orders <span class="k">WHERE</span> customer_id = <span class="m">126</span> <span class="k">ORDER</span> <span class="k">BY</span> order_date;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>With <code>(customer_id, order_date)</code>, the rows for one customer are stored in date order inside the index, so no sort
+is needed, and the index covers both selected columns. An index on <code>order_date</code> alone cannot find customer 126
+quickly.</p></details><template class="sol-src">CREATE INDEX idx_orders_customer_date ON orders (customer_id, order_date);
+
+EXPLAIN QUERY PLAN
+SELECT order_id, order_date FROM orders WHERE customer_id = 126 ORDER BY order_date;</template></section>
+<section class="ex" id="ex-3" data-ex="13-performance/02-explain#e3" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Events on one day, index-friendly</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row with the number of web events on <strong>15 November 2025</strong> as <code>events</code>. Write the filter so that SQLite
+can use <code>idx_web_events_time</code> (check with <code>EXPLAIN QUERY PLAN</code>: you want a SEARCH, not a SCAN).</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Events on one day, index-friendly</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Compare the raw <code>event_time</code> column with a half-open range, from <code>'2025-11-15'</code> up to but not including
+<code>'2025-11-16'</code>. Wrapping the column in <code>date()</code> would force a scan.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> events
+<span class="k">FROM</span> web_events
+<span class="k">WHERE</span> event_time &gt;= <span class="s">&#x27;2025-11-15&#x27;</span>
+  <span class="k">AND</span> event_time &lt;  <span class="s">&#x27;2025-11-16&#x27;</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The plan reads <code>SEARCH web_events USING COVERING INDEX idx_web_events_time (event_time&gt;? AND event_time&lt;?)</code>.
+<code>WHERE date(event_time) = '2025-11-15'</code> returns the same count but scans every row; the next lesson explains why.</p></details><template class="sol-src">SELECT COUNT(*) AS events
+FROM web_events
+WHERE event_time &gt;= &#x27;2025-11-15&#x27;
+  AND event_time &lt;  &#x27;2025-11-16&#x27;;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="13-performance/02-explain#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>A plan line says <code>SEARCH orders USING COVERING INDEX idx_orders_customer (customer_id=?)</code>. What does it mean?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>Every row of orders is read and filtered by customer_id</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>The index finds the matching customer_id entries, and every needed column is in the index, so the table is not read</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>SQLite created a temporary index for this query</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>The query will return rows in customer_id order without ORDER BY, guaranteed</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">SEARCH means the index narrows the rows; COVERING means no trip to the table. Row order is still guaranteed only by ORDER BY.</p></div></div>
+<div class="chk" data-chk="13-performance/02-explain#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>In PostgreSQL <code>EXPLAIN ANALYZE</code>, a node shows <code>rows=12</code> estimated and <code>actual ... rows=480000</code>. What does this suggest?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>The query is fast, because the estimate was low</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>The optimizer's estimate was badly wrong, so the chosen plan may be poor; check statistics first</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>480,000 rows were removed by the filter</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>EXPLAIN ANALYZE did not run the query</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">A plan built for 12 rows (for example a nested loop) can be a disaster for 480,000. Large estimate errors are the classic root cause; refreshing statistics with ANALYZE is the first fix to try.</p></div></div>
+<div class="chk" data-chk="13-performance/02-explain#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>You want to see actual row counts per operator for a slow SQL Server query. What do you use?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>Display Estimated Execution Plan (Ctrl+L)</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Include Actual Execution Plan (Ctrl+M), then run the query</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span><code>EXPLAIN QUERY PLAN</code></span></label><label class="opt"><input type="radio" name="chk3" value="3"><span><code>SET SHOWPLAN_TEXT ON</code>, which runs the query and reports times</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">The estimated plan and SHOWPLAN options do not run the query, so they have no actual rows. The actual plan runs it and records rows per operator. EXPLAIN QUERY PLAN is SQLite syntax.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>EXPLAIN QUERY PLAN</code> (SQLite) shows how each table is reached: <code>SCAN</code>, <code>SEARCH</code>, <code>COVERING INDEX</code>, temp B-trees.</li>
+<li>Change one thing at a time and compare plans before and after.</li>
+<li>Composite indexes can remove sorts as well as scans.</li>
+<li>PostgreSQL <code>EXPLAIN ANALYZE</code>, MySQL <code>EXPLAIN ANALYZE</code> and SQL Server actual plans add real rows and times; big estimate errors point to the cause.</li>
+</ul><div class="lesson-done" data-lesson="13-performance/02-explain" data-review="EXPLAIN shows the plan the optimizer chose; look for full scans of big tables, temporary sorts, and estimates that differ wildly from actual rows."><p class="ld-review"><strong>Key idea:</strong> EXPLAIN shows the plan the optimizer chose; look for full scans of big tables, temporary sorts, and estimates that differ wildly from actual rows.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/13-performance/01-how-queries-run.html"><span>Previous</span>How a database runs your query</a><a class="pg-next" href="../../course/13-performance/03-sargable-queries.html"><span>Next</span>Writing index-friendly queries</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Views | SQL for Data Analysts</title>
+<meta name="description" content="Views: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Analysts publish views such as &quot;order revenue&quot; or &quot;active employees&quot; so every report and dashboard uses one agreed definition instead of copying the logic.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/12-ddl-dml/05-views.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Views | SQL for Data Analysts">
+<meta property="og:description" content="Views: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Analysts publish views such as &quot;order revenue&quot; or &quot;active employees&quot; so every report and dashboard uses one agreed definition instead of copying the logic.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/12-ddl-dml/05-views.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/12-ddl-dml/index.html">12 Creating and changing data</a></li><li aria-current="page">Views</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 12</span><span class="ln-title">Creating and changing data</span></summary><ol><li><a href="../../course/12-ddl-dml/01-create-table.html" data-lesson="12-ddl-dml/01-create-table"><span class="ls-n">1</span><span class="ls-t">CREATE TABLE and data types</span></a></li><li><a href="../../course/12-ddl-dml/02-constraints.html" data-lesson="12-ddl-dml/02-constraints"><span class="ls-n">2</span><span class="ls-t">Constraints</span></a></li><li><a href="../../course/12-ddl-dml/03-insert-update-delete.html" data-lesson="12-ddl-dml/03-insert-update-delete"><span class="ls-n">3</span><span class="ls-t">INSERT, UPDATE, DELETE and UPSERT</span></a></li><li><a href="../../course/12-ddl-dml/04-transactions.html" data-lesson="12-ddl-dml/04-transactions"><span class="ls-n">4</span><span class="ls-t">Transactions</span></a></li><li><a href="../../course/12-ddl-dml/05-views.html" aria-current="page" data-lesson="12-ddl-dml/05-views"><span class="ls-n">5</span><span class="ls-t">Views</span></a></li><li><a href="../../course/12-ddl-dml/06-indexes.html" data-lesson="12-ddl-dml/06-indexes"><span class="ls-n">6</span><span class="ls-t">Indexes</span></a></li><li><a href="../../course/12-ddl-dml/quiz.html" class="ls-quiz" data-quiz="12-ddl-dml"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="12-ddl-dml/05-views"><header class="lesson-head"><p class="kicker">Module 12 · Lesson 5 of 6 · 30 min</p><h1>Views</h1><p class="job"><span class="job-label">On the job</span> Analysts publish views such as "order revenue" or "active employees" so every report and dashboard uses one agreed definition instead of copying the logic.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Create, query, replace and drop a view</li><li>Explain why a view always shows current data and stores no rows</li><li>Decide when to use a view, a table built with CREATE TABLE AS, or a materialized view</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Three dashboards at Brightcart show three different revenue numbers for October. One forgot to exclude
+cancelled orders, one ignored discounts, one counted returns twice. The fix is not a fourth query: it is one
+agreed definition of revenue that everybody reads. A <strong>view</strong> is a query saved in the database under a name,
+which you then use like a table.</p>
+<h2 id="create-view">CREATE VIEW</h2>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">One row per order with its revenue</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: One row per order with its revenue</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">VIEW</span> v_order_revenue <span class="k">AS</span>
+<span class="k">SELECT</span> o.order_id,
+       o.customer_id,
+       <span class="f">date</span>(o.order_date) <span class="k">AS</span> order_day,
+       o.channel,
+       o.region,
+       <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> o.order_id, o.customer_id, <span class="f">date</span>(o.order_date), o.channel, o.region;
+
+<span class="k">SELECT</span> region,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(revenue), <span class="m">2</span>) <span class="k">AS</span> revenue_2025
+<span class="k">FROM</span> v_order_revenue
+<span class="k">WHERE</span> order_day &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> order_day &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> region
+<span class="k">ORDER</span> <span class="k">BY</span> revenue_2025 <span class="k">DESC</span>;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">CREATE VIEW v_order_revenue AS
+SELECT o.order_id,
+       o.customer_id,
+       date(o.order_date) AS order_day,
+       o.channel,
+       o.region,
+       SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+FROM orders o
+JOIN order_items oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY o.order_id, o.customer_id, date(o.order_date), o.channel, o.region;
+
+SELECT region,
+       ROUND(SUM(revenue), 2) AS revenue_2025
+FROM v_order_revenue
+WHERE order_day &gt;= &#x27;2025-01-01&#x27; AND order_day &lt; &#x27;2026-01-01&#x27;
+GROUP BY region
+ORDER BY revenue_2025 DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The second query reads like a query on a simple table. The join, the revenue formula and the cancellation rule
+live in one place. If finance decides tomorrow that returned orders must also be excluded, you change the view
+once and every report that uses it changes with it.</p>
+<p>Document the grain in the view's name or a comment: <code>v_order_revenue</code> has <strong>one row per non-cancelled order</strong>.
+Anyone summing <code>revenue</code> from it knows they cannot also join <code>order_items</code> without double counting.</p>
+<h2 id="a-view-stores-the-query-not-the-rows">A view stores the query, not the rows</h2>
+<p>When you select from a view, the database substitutes the view's query and runs it against the current tables.
+Nothing is copied, so a view is always up to date:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A new order appears in the view immediately</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: A new order appears in the view immediately</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">VIEW</span> v_order_revenue <span class="k">AS</span>
+<span class="k">SELECT</span> o.order_id, o.order_date,
+       <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> o.order_id, o.order_date;
+
+<span class="k">INSERT</span> <span class="k">INTO</span> orders (order_id, customer_id, order_date, status, channel, region)
+<span class="k">VALUES</span> (<span class="m">5000</span>, <span class="m">452</span>, <span class="s">&#x27;2026-01-02 11:00:00&#x27;</span>, <span class="s">&#x27;Processing&#x27;</span>, <span class="s">&#x27;Online&#x27;</span>, <span class="s">&#x27;West&#x27;</span>);
+<span class="k">INSERT</span> <span class="k">INTO</span> order_items (order_id, product_id, quantity, unit_price, discount)
+<span class="k">VALUES</span> (<span class="m">5000</span>, <span class="m">28</span>, <span class="m">2</span>, <span class="m">2584</span>, <span class="m">0.10</span>);
+
+<span class="k">SELECT</span> order_id, order_date, <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> v_order_revenue
+<span class="k">WHERE</span> order_id = <span class="m">5000</span>;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="17">CREATE VIEW v_order_revenue AS
+SELECT o.order_id, o.order_date,
+       SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+FROM orders o
+JOIN order_items oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY o.order_id, o.order_date;
+
+INSERT INTO orders (order_id, customer_id, order_date, status, channel, region)
+VALUES (5000, 452, &#x27;2026-01-02 11:00:00&#x27;, &#x27;Processing&#x27;, &#x27;Online&#x27;, &#x27;West&#x27;);
+INSERT INTO order_items (order_id, product_id, quantity, unit_price, discount)
+VALUES (5000, 28, 2, 2584, 0.10);
+
+SELECT order_id, order_date, ROUND(revenue, 2) AS revenue
+FROM v_order_revenue
+WHERE order_id = 5000;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The view was created before the order existed, yet it returns it. The trade-off: the work runs every time
+someone queries the view. A view over a slow query is just as slow.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Treating a view as a snapshot</span></p><p>A view is not a saved result. If you need numbers frozen as of month-end (for a board pack, or to compare
+with last month's report), save them in a table with <code>CREATE TABLE ... AS SELECT</code> and a date in its name or
+columns. Querying the view next month gives next month's data.</p></aside>
+<h2 id="why-analysts-build-views">Why analysts build views</h2>
+<ul>
+<li><strong>One definition</strong>: revenue, active customer and gross margin are defined once and reused.</li>
+<li><strong>Simpler queries</strong>: report writers select from <code>v_order_revenue</code> instead of writing a three-table join.</li>
+<li><strong>A stable interface</strong>: a BI tool connected to a view keeps working when the underlying tables are
+  restructured, as long as the view keeps its columns.</li>
+<li><strong>Access control</strong>: a view can expose only some columns (no salaries, no phone numbers) or rows (one region),
+  and users can be granted access to the view without access to the base tables.</li>
+</ul>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">A view that hides personal data</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: A view that hides personal data</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">VIEW</span> v_customer_profile <span class="k">AS</span>
+<span class="k">SELECT</span> customer_id,
+       city,
+       state,
+       country,
+       segment,
+       signup_date,
+       email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">AS</span> has_email
+<span class="k">FROM</span> customers;
+
+<span class="k">SELECT</span> segment, <span class="f">COUNT</span>(*) <span class="k">AS</span> customers, <span class="f">SUM</span>(has_email) <span class="k">AS</span> with_email
+<span class="k">FROM</span> v_customer_profile
+<span class="k">GROUP</span> <span class="k">BY</span> segment
+<span class="k">ORDER</span> <span class="k">BY</span> segment;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">CREATE VIEW v_customer_profile AS
+SELECT customer_id,
+       city,
+       state,
+       country,
+       segment,
+       signup_date,
+       email IS NOT NULL AS has_email
+FROM customers;
+
+SELECT segment, COUNT(*) AS customers, SUM(has_email) AS with_email
+FROM v_customer_profile
+GROUP BY segment
+ORDER BY segment;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Analysts can study segments from this view without ever seeing a name, email address or phone number.</p>
+<h2 id="views-on-views">Views on views</h2>
+<p>A view can select from another view. That lets you build in layers: a cleaned layer, then a business layer.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Monthly revenue built on top of the order view</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Monthly revenue built on top of the order view</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">VIEW</span> v_order_revenue <span class="k">AS</span>
+<span class="k">SELECT</span> o.order_id, o.order_date,
+       <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> o.order_id, o.order_date;
+
+<span class="k">CREATE</span> <span class="k">VIEW</span> v_monthly_revenue <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, order_date) <span class="k">AS</span> month,
+       <span class="f">COUNT</span>(*)                      <span class="k">AS</span> orders,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(revenue), <span class="m">2</span>)        <span class="k">AS</span> revenue
+<span class="k">FROM</span> v_order_revenue
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, order_date);
+
+<span class="k">SELECT</span> month, orders, revenue
+<span class="k">FROM</span> v_monthly_revenue
+<span class="k">WHERE</span> month &gt;= <span class="s">&#x27;2025-07&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> month;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">CREATE VIEW v_order_revenue AS
+SELECT o.order_id, o.order_date,
+       SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+FROM orders o
+JOIN order_items oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY o.order_id, o.order_date;
+
+CREATE VIEW v_monthly_revenue AS
+SELECT strftime(&#x27;%Y-%m&#x27;, order_date) AS month,
+       COUNT(*)                      AS orders,
+       ROUND(SUM(revenue), 2)        AS revenue
+FROM v_order_revenue
+GROUP BY strftime(&#x27;%Y-%m&#x27;, order_date);
+
+SELECT month, orders, revenue
+FROM v_monthly_revenue
+WHERE month &gt;= &#x27;2025-07&#x27;
+ORDER BY month;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Two or three layers are fine. Ten layers of views on views become hard to debug and can confuse the optimizer,
+so when a stack gets deep, flatten it or materialize the middle layer.</p>
+<h2 id="changing-and-dropping-views">Changing and dropping views</h2>
+<p>SQLite has no <code>CREATE OR REPLACE VIEW</code>. To change a view, drop it and create it again:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Replace a view in SQLite</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Replace a view in SQLite</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">CREATE</span> <span class="k">VIEW</span> v_active_employees <span class="k">AS</span>
+<span class="k">SELECT</span> employee_id, first_name, last_name, department_id
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>;
+
+<span class="k">DROP</span> <span class="k">VIEW</span> <span class="k">IF</span> <span class="k">EXISTS</span> v_active_employees;
+
+<span class="k">CREATE</span> <span class="k">VIEW</span> v_active_employees <span class="k">AS</span>
+<span class="k">SELECT</span> employee_id, first_name, last_name, department_id, job_title, hire_date
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>;
+
+<span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> active_employees, <span class="f">COUNT</span>(job_title) <span class="k">AS</span> with_title
+<span class="k">FROM</span> v_active_employees;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15">CREATE VIEW v_active_employees AS
+SELECT employee_id, first_name, last_name, department_id
+FROM employees
+WHERE termination_date IS NULL;
+
+DROP VIEW IF EXISTS v_active_employees;
+
+CREATE VIEW v_active_employees AS
+SELECT employee_id, first_name, last_name, department_id, job_title, hire_date
+FROM employees
+WHERE termination_date IS NULL;
+
+SELECT COUNT(*) AS active_employees, COUNT(job_title) AS with_title
+FROM v_active_employees;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>DROP VIEW</code> removes only the definition; the underlying tables and their rows are untouched.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Replacing views, and ORDER BY inside a view</span></p><p>PostgreSQL and MySQL support <code>CREATE OR REPLACE VIEW</code> (PostgreSQL only lets you add columns at the end, not
+remove or retype them). SQL Server 2016 SP1 and later use <code>CREATE OR ALTER VIEW</code>, and <code>ALTER VIEW</code> everywhere.
+SQL Server rejects <code>ORDER BY</code> in a view unless <code>TOP</code> or <code>OFFSET</code> is also used, and in every database the order of rows from
+a view is not guaranteed: sort in the query that reads the view.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">OR</span> <span class="k">ALTER</span> <span class="k">VIEW</span> dbo.v_active_employees <span class="k">AS</span>
+<span class="k">SELECT</span> employee_id, first_name, last_name, department_id, job_title, hire_date
+<span class="k">FROM</span> dbo.employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>;</code></pre></figure>
+<h2 id="materialized-views">Materialized views</h2>
+<p>A <strong>materialized view</strong> stores the result of its query, like a table, and remembers the query so the database
+can refresh it. Reading it is fast; the data is as fresh as the last refresh. Dashboards over large fact tables
+often read materialized views refreshed nightly.</p>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">MATERIALIZED</span> <span class="k">VIEW</span> mv_monthly_revenue <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="f">date_trunc</span>(<span class="s">&#x27;month&#x27;</span>, o.order_date) <span class="k">AS</span> month,
+       <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="m">1</span>;
+
+REFRESH <span class="k">MATERIALIZED</span> <span class="k">VIEW</span> mv_monthly_revenue;   <span class="c">-- rerun the query, replace the stored rows</span></code></pre></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Database</th>
+<th>Materialized option</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PostgreSQL</td>
+<td><code>CREATE MATERIALIZED VIEW</code>, refreshed manually with <code>REFRESH MATERIALIZED VIEW</code> (<code>CONCURRENTLY</code> needs a unique index)</td>
+</tr>
+<tr>
+<td>SQL Server</td>
+<td>indexed views: <code>WITH SCHEMABINDING</code> plus a unique clustered index; kept up to date automatically, with strict rules on what the query may contain</td>
+</tr>
+<tr>
+<td>MySQL, SQLite</td>
+<td>none; build a summary table with <code>CREATE TABLE ... AS</code> and rebuild it on a schedule</td>
+</tr>
+<tr>
+<td>Snowflake, BigQuery</td>
+<td><code>CREATE MATERIALIZED VIEW</code>, maintained automatically, with limits on the query (Snowflake allows no joins; BigQuery allows only some)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="12-ddl-dml/05-views#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>An active employees view</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Create a view <code>v_active_employees</code> with <code>employee_id</code>, <code>department_id</code> and <code>salary</code> for employees whose
+<code>termination_date</code> is NULL. Then, using the view joined to <code>departments</code>, return <code>department_name</code> and the
+number of active employees as <code>headcount</code>, one row per department, largest <code>headcount</code> first, ties broken by
+<code>department_name</code>.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: An active employees view</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>CREATE VIEW v_active_employees AS SELECT ... FROM employees WHERE termination_date IS NULL;</code> then join the view
+to <code>departments</code> on <code>department_id</code> and <code>GROUP BY department_name</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">CREATE</span> <span class="k">VIEW</span> v_active_employees <span class="k">AS</span>
+<span class="k">SELECT</span> employee_id, department_id, salary
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> termination_date <span class="k">IS</span> <span class="k">NULL</span>;
+
+<span class="k">SELECT</span> d.department_name, <span class="f">COUNT</span>(*) <span class="k">AS</span> headcount
+<span class="k">FROM</span> v_active_employees e
+<span class="k">JOIN</span> departments d <span class="k">ON</span> d.department_id = e.department_id
+<span class="k">GROUP</span> <span class="k">BY</span> d.department_name
+<span class="k">ORDER</span> <span class="k">BY</span> headcount <span class="k">DESC</span>, d.department_name;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>The view holds the definition of "active" so later queries cannot forget the <code>termination_date IS NULL</code> rule.
+You join a view exactly like a table.</p></details><template class="sol-src">CREATE VIEW v_active_employees AS
+SELECT employee_id, department_id, salary
+FROM employees
+WHERE termination_date IS NULL;
+
+SELECT d.department_name, COUNT(*) AS headcount
+FROM v_active_employees e
+JOIN departments d ON d.department_id = e.department_id
+GROUP BY d.department_name
+ORDER BY headcount DESC, d.department_name;</template></section>
+<section class="ex" id="ex-2" data-ex="12-ddl-dml/05-views#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Customer spend view</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Create a view <code>v_customer_spend</code> with one row per customer who has at least one non-cancelled order:
+<code>customer_id</code>, <code>orders</code> (number of distinct non-cancelled orders) and <code>revenue</code> (sum of line revenue). Then
+return the top 5 customers from the view: <code>customer_id</code>, <code>orders</code> and <code>revenue</code> rounded to 2 decimals, highest
+revenue first.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Customer spend view</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join <code>orders</code> to <code>order_items</code>, filter <code>status &lt;&gt; 'Cancelled'</code>, <code>GROUP BY o.customer_id</code>, and use
+<code>COUNT(DISTINCT o.order_id)</code> because the join has one row per order line. Round in the final query.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">CREATE</span> <span class="k">VIEW</span> v_customer_spend <span class="k">AS</span>
+<span class="k">SELECT</span> o.customer_id,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> o.order_id) <span class="k">AS</span> orders,
+       <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> o.customer_id;
+
+<span class="k">SELECT</span> customer_id, orders, <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> v_customer_spend
+<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>, customer_id
+<span class="k">LIMIT</span> <span class="m">5</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Rounding in the reading query rather than the view keeps full precision for anyone who sums the view later.
+<code>COUNT(DISTINCT ...)</code> avoids counting an order once per line.</p></details><template class="sol-src">CREATE VIEW v_customer_spend AS
+SELECT o.customer_id,
+       COUNT(DISTINCT o.order_id) AS orders,
+       SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+FROM orders o
+JOIN order_items oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY o.customer_id;
+
+SELECT customer_id, orders, ROUND(revenue, 2) AS revenue
+FROM v_customer_spend
+ORDER BY revenue DESC, customer_id
+LIMIT 5;</template></section>
+<section class="ex" id="ex-3" data-ex="12-ddl-dml/05-views#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Best months from a layered view</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Create a view <code>v_order_revenue</code> (one row per non-cancelled order: <code>order_id</code>, <code>order_date</code>, <code>revenue</code>), then a
+second view <code>v_monthly_revenue</code> on top of it with <code>month</code> (<code>strftime('%Y-%m', order_date)</code>) and <code>revenue</code> (sum).
+Using <code>v_monthly_revenue</code>, return the three months of <strong>2025</strong> with the highest revenue: <code>month</code> and <code>revenue</code>
+rounded to 2 decimals, highest first.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Best months from a layered view</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>The second view selects from the first and groups by the month expression. Filter with
+<code>WHERE month &gt;= '2025-01' AND month &lt;= '2025-12'</code> (month is text like <code>'2025-10'</code>).</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">CREATE</span> <span class="k">VIEW</span> v_order_revenue <span class="k">AS</span>
+<span class="k">SELECT</span> o.order_id, o.order_date,
+       <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> order_items oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> o.order_id, o.order_date;
+
+<span class="k">CREATE</span> <span class="k">VIEW</span> v_monthly_revenue <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, order_date) <span class="k">AS</span> month,
+       <span class="f">SUM</span>(revenue) <span class="k">AS</span> revenue
+<span class="k">FROM</span> v_order_revenue
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, order_date);
+
+<span class="k">SELECT</span> month, <span class="f">ROUND</span>(revenue, <span class="m">2</span>) <span class="k">AS</span> revenue
+<span class="k">FROM</span> v_monthly_revenue
+<span class="k">WHERE</span> month &gt;= <span class="s">&#x27;2025-01&#x27;</span> <span class="k">AND</span> month &lt;= <span class="s">&#x27;2025-12&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> revenue <span class="k">DESC</span>, month
+<span class="k">LIMIT</span> <span class="m">3</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Each view does one job: the first defines order revenue, the second rolls it up by month. The final query only
+filters and ranks.</p></details><template class="sol-src">CREATE VIEW v_order_revenue AS
+SELECT o.order_id, o.order_date,
+       SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+FROM orders o
+JOIN order_items oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY o.order_id, o.order_date;
+
+CREATE VIEW v_monthly_revenue AS
+SELECT strftime(&#x27;%Y-%m&#x27;, order_date) AS month,
+       SUM(revenue) AS revenue
+FROM v_order_revenue
+GROUP BY strftime(&#x27;%Y-%m&#x27;, order_date);
+
+SELECT month, ROUND(revenue, 2) AS revenue
+FROM v_monthly_revenue
+WHERE month &gt;= &#x27;2025-01&#x27; AND month &lt;= &#x27;2025-12&#x27;
+ORDER BY revenue DESC, month
+LIMIT 3;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="12-ddl-dml/05-views#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>You create <code>v_order_revenue</code> on Monday. On Tuesday 50 new orders are inserted. What does the view return on Wednesday?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>Only Monday's orders, because the view stored them when it was created</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>All orders including Tuesday's, because the view reruns its query each time</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>An error until you run REFRESH VIEW</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>Tuesday's orders only</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">A regular view stores only the query. Materialized views, not regular views, need a refresh.</p></div></div>
+<div class="chk" data-chk="12-ddl-dml/05-views#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Finance wants October's revenue figures frozen exactly as reported at month-end. What should you build?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>A view, so the numbers stay current</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>A table created with CREATE TABLE ... AS SELECT at month-end</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>A view with ORDER BY</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>Nothing; rerun the query next year</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">A view would change as late orders, returns and corrections arrive. A table created at month-end keeps the numbers exactly as they were.</p></div></div>
+<div class="chk" data-chk="12-ddl-dml/05-views#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>Which is a good reason to give the BI team a view instead of access to the base tables?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>Views always run faster than the same query</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>Views store a copy of the data, so the base tables are protected from load</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>Views can expose only the columns and rows the team should see, with agreed definitions built in</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>Views let users update data without constraints</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">A plain view runs its query each time, so it is not automatically faster and stores no copy. Its value is one agreed definition and control over what is exposed.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><code>CREATE VIEW name AS SELECT ...</code> saves a query you can select from like a table.</li>
+<li>A view stores no rows: it always shows current data and costs the same as its query.</li>
+<li>Use views for one shared definition, simpler queries, a stable BI interface and column-level privacy.</li>
+<li>For frozen numbers use a table; for fast reads of heavy queries use a materialized view or a summary table.</li>
+</ul><div class="lesson-done" data-lesson="12-ddl-dml/05-views" data-review="A view is a saved query that you select from like a table; it stores the definition, not the rows, so it always reflects the current data."><p class="ld-review"><strong>Key idea:</strong> A view is a saved query that you select from like a table; it stores the definition, not the rows, so it always reflects the current data.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/12-ddl-dml/04-transactions.html"><span>Previous</span>Transactions</a><a class="pg-next" href="../../course/12-ddl-dml/06-indexes.html"><span>Next</span>Indexes</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

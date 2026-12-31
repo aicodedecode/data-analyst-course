@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profiling a new dataset | SQL for Data Analysts</title>
+<meta name="description" content="Profiling a new dataset: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Before you build anything on a new extract, such as a CRM export, a vendor file or a table someone just added, you spend twenty minutes profiling it so its problems surface before they ">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/09-data-cleaning/01-profiling.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Profiling a new dataset | SQL for Data Analysts">
+<meta property="og:description" content="Profiling a new dataset: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Before you build anything on a new extract, such as a CRM export, a vendor file or a table someone just added, you spend twenty minutes profiling it so its problems surface before they ">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/09-data-cleaning/01-profiling.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/09-data-cleaning/index.html">09 Data cleaning</a></li><li aria-current="page">Profiling a new dataset</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 09</span><span class="ln-title">Data cleaning</span></summary><ol><li><a href="../../course/09-data-cleaning/01-profiling.html" aria-current="page" data-lesson="09-data-cleaning/01-profiling"><span class="ls-n">1</span><span class="ls-t">Profiling a new dataset</span></a></li><li><a href="../../course/09-data-cleaning/02-cleaning-text.html" data-lesson="09-data-cleaning/02-cleaning-text"><span class="ls-n">2</span><span class="ls-t">Cleaning and standardizing text</span></a></li><li><a href="../../course/09-data-cleaning/03-parsing-dates.html" data-lesson="09-data-cleaning/03-parsing-dates"><span class="ls-n">3</span><span class="ls-t">Parsing messy dates</span></a></li><li><a href="../../course/09-data-cleaning/04-numbers-from-text.html" data-lesson="09-data-cleaning/04-numbers-from-text"><span class="ls-n">4</span><span class="ls-t">Numbers stored as text</span></a></li><li><a href="../../course/09-data-cleaning/05-deduplication.html" data-lesson="09-data-cleaning/05-deduplication"><span class="ls-n">5</span><span class="ls-t">Finding and removing duplicates</span></a></li><li><a href="../../course/09-data-cleaning/06-data-quality-checks.html" data-lesson="09-data-cleaning/06-data-quality-checks"><span class="ls-n">6</span><span class="ls-t">Data quality checks</span></a></li><li><a href="../../course/09-data-cleaning/quiz.html" class="ls-quiz" data-quiz="09-data-cleaning"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="09-data-cleaning/01-profiling"><header class="lesson-head"><p class="kicker">Module 09 · Lesson 1 of 6 · 30 min</p><h1>Profiling a new dataset</h1><p class="job"><span class="job-label">On the job</span> Before you build anything on a new extract, such as a CRM export, a vendor file or a table someone just added, you spend twenty minutes profiling it so its problems surface before they reach a dashboard.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Measure row counts, key uniqueness and missing values (NULL and empty string) per column</li><li>Use distinct counts and normalized distinct counts to reveal spelling variants</li><li>Read MIN, MAX and LENGTH profiles to spot mixed formats in text columns</li><li>Build value-frequency tables with counts and percentages</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>Sales operations sends you a CRM export, <code>raw_leads</code>, and asks: "How many leads did we get per city and source
+this year, and what is the pipeline worth?" You could write that query in two minutes. It would be wrong, because
+you have not yet looked at what is in the table. Profiling is the short, systematic look that tells you what needs
+cleaning before any number leaves your desk.</p>
+<h2 id="step-1-size-and-key">Step 1: size and key</h2>
+<p>Start with how many rows there are and whether the supposed key is unique.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Row count and key uniqueness</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Row count and key uniqueness</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*)                <span class="k">AS</span> total_rows,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> lead_id) <span class="k">AS</span> distinct_lead_ids,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> email)   <span class="k">AS</span> distinct_emails_as_stored
+<span class="k">FROM</span> raw_leads;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5">SELECT COUNT(*)                AS total_rows,
+       COUNT(DISTINCT lead_id) AS distinct_lead_ids,
+       COUNT(DISTINCT email)   AS distinct_emails_as_stored
+FROM raw_leads;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>296 rows and 296 distinct <code>lead_id</code> values, so the technical key is unique. But only 227 distinct emails: either
+many leads have no email, or the same person appears more than once. Both turn out to be true, and the next steps
+separate them.</p>
+<h2 id="step-2-missing-values-null-and-empty">Step 2: missing values, NULL and empty</h2>
+<p><code>COUNT(column)</code> counts non-NULL values, so <code>COUNT(*) - COUNT(column)</code> is the number of NULLs. Exports also use the
+<strong>empty string</strong> <code>''</code> for "missing", and <code>COUNT</code> counts those as present. Check both.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Missing values per column</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: Missing values per column</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*)                         <span class="k">AS</span> total_rows,
+       <span class="f">COUNT</span>(*) - <span class="f">COUNT</span>(email)          <span class="k">AS</span> email_null,
+       <span class="f">COUNT</span>(*) - <span class="f">COUNT</span>(phone)          <span class="k">AS</span> phone_null,
+       <span class="f">SUM</span>(phone = <span class="s">&#x27;&#x27;</span>)                  <span class="k">AS</span> phone_empty,
+       <span class="f">COUNT</span>(*) - <span class="f">COUNT</span>(source)         <span class="k">AS</span> source_null,
+       <span class="f">COUNT</span>(*) - <span class="f">COUNT</span>(deal_value)     <span class="k">AS</span> deal_value_null,
+       <span class="f">SUM</span>(deal_value = <span class="s">&#x27;&#x27;</span>)             <span class="k">AS</span> deal_value_empty,
+       <span class="f">SUM</span>(deal_value = <span class="s">&#x27;N/A&#x27;</span>)          <span class="k">AS</span> deal_value_na
+<span class="k">FROM</span> raw_leads;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="10">SELECT COUNT(*)                         AS total_rows,
+       COUNT(*) - COUNT(email)          AS email_null,
+       COUNT(*) - COUNT(phone)          AS phone_null,
+       SUM(phone = &#x27;&#x27;)                  AS phone_empty,
+       COUNT(*) - COUNT(source)         AS source_null,
+       COUNT(*) - COUNT(deal_value)     AS deal_value_null,
+       SUM(deal_value = &#x27;&#x27;)             AS deal_value_empty,
+       SUM(deal_value = &#x27;N/A&#x27;)          AS deal_value_na
+FROM raw_leads;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>SUM(condition)</code> works because a comparison returns 1 or 0 in SQLite (a NULL comparison gives NULL, which <code>SUM</code>
+skips). The phone column has no NULLs at all, yet 32 phones are empty. And <code>deal_value</code> has three different
+spellings of "missing": NULL, <code>''</code> and <code>'N/A'</code>, 154 rows in total, more than half the table.</p>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">Trusting COUNT(column) to measure completeness</span></p><p><code>COUNT(phone)</code> returns 296 here, which reads as "every lead has a phone". Thirty-two of those values are <code>''</code>.
+Always check for empty strings, whitespace-only strings (<code>TRIM(col) = ''</code>) and placeholder text such as <code>'N/A'</code>,
+<code>'-'</code> or <code>'unknown'</code> next to the NULL count.</p></aside>
+<h2 id="step-3-distinct-counts-reveal-variants">Step 3: distinct counts reveal variants</h2>
+<p>Comparing the raw distinct count with the count after normalizing case and spaces shows how much inconsistency a
+column holds.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Raw versus normalized distinct values</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: Raw versus normalized distinct values</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(<span class="k">DISTINCT</span> city)               <span class="k">AS</span> cities_as_stored,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(city)))   <span class="k">AS</span> cities_normalized,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> source)              <span class="k">AS</span> sources_as_stored,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(source))) <span class="k">AS</span> sources_normalized
+<span class="k">FROM</span> raw_leads;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="6">SELECT COUNT(DISTINCT city)               AS cities_as_stored,
+       COUNT(DISTINCT LOWER(TRIM(city)))   AS cities_normalized,
+       COUNT(DISTINCT source)              AS sources_as_stored,
+       COUNT(DISTINCT LOWER(TRIM(source))) AS sources_normalized
+FROM raw_leads;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>52 stored spellings collapse to 18 once case and spaces are removed, and the 18 still include both <code>bangalore</code> and
+<code>bengaluru</code>, <code>bombay</code> and <code>mumbai</code>. A "leads per city" chart on the raw column would have 52 bars.
+<code>COUNT(DISTINCT ...)</code> ignores NULL, so <code>source</code> also has a NULL group not counted here.</p>
+<h2 id="step-4-min-max-and-length-expose-formats">Step 4: MIN, MAX and LENGTH expose formats</h2>
+<p>On a text column, <code>MIN</code> and <code>MAX</code> sort alphabetically. For ISO dates that is chronological, so a strange minimum
+is a strong hint that the formats are mixed. <code>LENGTH</code> profiles do the same for codes and phone numbers.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Range and length profile</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Range and length profile</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">MIN</span>(created_at)          <span class="k">AS</span> min_created_at,
+       <span class="f">MAX</span>(created_at)          <span class="k">AS</span> max_created_at,
+       <span class="f">MIN</span>(<span class="f">LENGTH</span>(created_at))  <span class="k">AS</span> min_len_created_at,
+       <span class="f">MAX</span>(<span class="f">LENGTH</span>(created_at))  <span class="k">AS</span> max_len_created_at,
+       <span class="f">MIN</span>(<span class="f">LENGTH</span>(phone))       <span class="k">AS</span> min_len_phone,
+       <span class="f">MAX</span>(<span class="f">LENGTH</span>(phone))       <span class="k">AS</span> max_len_phone
+<span class="k">FROM</span> raw_leads;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT MIN(created_at)          AS min_created_at,
+       MAX(created_at)          AS max_created_at,
+       MIN(LENGTH(created_at))  AS min_len_created_at,
+       MAX(LENGTH(created_at))  AS max_len_created_at,
+       MIN(LENGTH(phone))       AS min_len_phone,
+       MAX(LENGTH(phone))       AS max_len_phone
+FROM raw_leads;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The "earliest" date is <code>'01-Apr-2025'</code> and the "latest" <code>'31/10/2025'</code>: neither is a real boundary, so <code>created_at</code>
+holds several formats. Phone lengths run from 0 to 17 characters for what should be a 10-digit number.</p>
+<p>Grouping by length shows the patterns behind those numbers, with one example of each:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Phone formats by length</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: Phone formats by length</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">LENGTH</span>(phone) <span class="k">AS</span> phone_length,
+       <span class="f">COUNT</span>(*)      <span class="k">AS</span> leads,
+       <span class="f">MIN</span>(phone)    <span class="k">AS</span> example
+<span class="k">FROM</span> raw_leads
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">LENGTH</span>(phone)
+<span class="k">ORDER</span> <span class="k">BY</span> phone_length;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT LENGTH(phone) AS phone_length,
+       COUNT(*)      AS leads,
+       MIN(phone)    AS example
+FROM raw_leads
+GROUP BY LENGTH(phone)
+ORDER BY phone_length;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Five shapes: empty, 10 digits, <code>98451-49479</code>, <code>+91 9998337444</code> and <code>(+91) 98451 49479</code>. Each needs a rule in the
+text cleaning lesson.</p>
+<h2 id="step-5-value-frequencies">Step 5: value frequencies</h2>
+<p>For any low-cardinality column, a frequency table with percentages is the single most useful profile. It shows
+the variants, the NULLs and how much each matters.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Frequency of source labels</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Frequency of source labels</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> source,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> leads,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * <span class="f">COUNT</span>(*) / <span class="f">SUM</span>(<span class="f">COUNT</span>(*)) <span class="k">OVER</span> (), <span class="m">1</span>) <span class="k">AS</span> pct
+<span class="k">FROM</span> raw_leads
+<span class="k">GROUP</span> <span class="k">BY</span> source
+<span class="k">ORDER</span> <span class="k">BY</span> leads <span class="k">DESC</span>;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="7">SELECT source,
+       COUNT(*) AS leads,
+       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS pct
+FROM raw_leads
+GROUP BY source
+ORDER BY leads DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p><code>'LinkedIn'</code> and <code>'linkedin '</code> (with a trailing space) are the same channel split in two, as are <code>'Website'</code> and
+<code>'website'</code>, and 19% of leads have no source. Run the same query on <code>city</code>, and on any status or category column
+you meet.</p>
+<p>You can also classify values by pattern to profile a column you cannot simply list. SQLite's <code>GLOB</code> is
+case-sensitive and uses <code>*</code>, <code>?</code> and <code>[0-9]</code>-style character classes:</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Date formats in created_at</span></figcaption><div class="ed "><label class="sr-only" for="ed7">SQL editor: Date formats in created_at</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">CASE</span>
+         <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;YYYY-MM-DD&#x27;</span>
+         <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;YYYY/MM/DD&#x27;</span>
+         <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;DD/MM/YYYY or MM/DD/YYYY&#x27;</span>
+         <span class="k">WHEN</span> created_at <span class="k">GLOB</span> <span class="s">&#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;DD-Mon-YYYY&#x27;</span>
+         <span class="k">ELSE</span> <span class="s">&#x27;other&#x27;</span>
+       <span class="k">END</span> <span class="k">AS</span> date_format,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> leads,
+       <span class="f">MIN</span>(created_at) <span class="k">AS</span> example
+<span class="k">FROM</span> raw_leads
+<span class="k">GROUP</span> <span class="k">BY</span> date_format
+<span class="k">ORDER</span> <span class="k">BY</span> leads <span class="k">DESC</span>;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="13">SELECT CASE
+         WHEN created_at GLOB &#x27;[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]&#x27; THEN &#x27;YYYY-MM-DD&#x27;
+         WHEN created_at GLOB &#x27;[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]&#x27; THEN &#x27;YYYY/MM/DD&#x27;
+         WHEN created_at GLOB &#x27;[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]&#x27; THEN &#x27;DD/MM/YYYY or MM/DD/YYYY&#x27;
+         WHEN created_at GLOB &#x27;[0-9][0-9]-[A-Z][a-z][a-z]-[0-9][0-9][0-9][0-9]&#x27; THEN &#x27;DD-Mon-YYYY&#x27;
+         ELSE &#x27;other&#x27;
+       END AS date_format,
+       COUNT(*) AS leads,
+       MIN(created_at) AS example
+FROM raw_leads
+GROUP BY date_format
+ORDER BY leads DESC;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Four formats and no <code>'other'</code> rows, which means the parsing lesson can handle every row with four rules.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Listing columns and types</span></p><p>In SQLite, <code>SELECT name, type FROM pragma_table_info('raw_leads');</code> lists the columns and <code>typeof(col)</code> shows the
+storage type of each value. PostgreSQL and SQL Server use <code>information_schema.columns</code>, and PostgreSQL's
+<code>pg_typeof(col)</code> is the closest match to <code>typeof</code>. In SQL Server, <code>GLOB</code> does not exist; <code>LIKE '[0-9][0-9]%'</code>
+supports character classes there, while PostgreSQL uses regular expressions (<code>created_at ~ '^\d{4}-\d{2}-\d{2}$'</code>).</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> column_name, data_type, is_nullable
+<span class="k">FROM</span> information_schema.columns
+<span class="k">WHERE</span> table_name = <span class="s">&#x27;raw_leads&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> ordinal_position;</code></pre></figure>
+<aside class="callout co-job"><p class="co-head"><span class="co-icon" aria-hidden="true">◆</span><span class="co-kind">On the job</span><span class="co-title">Write the profile down</span></p><p>Keep the profile queries and a few lines of findings ("deal_value: 52% missing in three spellings") with the
+analysis. When a stakeholder asks why your lead count differs from the CRM screen, that note is your answer.</p></aside>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="09-data-cleaning/01-profiling#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Completeness of contact fields</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row with <code>total_rows</code>, <code>email_missing</code> (rows where <code>email</code> is NULL), <code>phone_missing</code> (rows where
+<code>phone</code> is NULL or an empty string) and <code>contactable</code> (rows with a non-NULL email <strong>or</strong> a non-empty phone).</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Completeness of contact fields</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> total_rows
+<span class="k">FROM</span> raw_leads;
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT COUNT(*) AS total_rows
+FROM raw_leads;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>COUNT(*) - COUNT(email)</code> counts NULLs. For phone use <code>SUM(phone IS NULL OR phone = '')</code>. For <code>contactable</code>, sum
+a condition combining both with OR.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">COUNT</span>(*)                                        <span class="k">AS</span> total_rows,
+       <span class="f">COUNT</span>(*) - <span class="f">COUNT</span>(email)                         <span class="k">AS</span> email_missing,
+       <span class="f">SUM</span>(phone <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> phone = <span class="s">&#x27;&#x27;</span>)                <span class="k">AS</span> phone_missing,
+       <span class="f">SUM</span>(email <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">OR</span> (phone <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">AND</span> phone &lt;&gt; <span class="s">&#x27;&#x27;</span>)) <span class="k">AS</span> contactable
+<span class="k">FROM</span> raw_leads;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Empty strings must be treated as missing for phone. A lead is contactable if either channel is usable, so the
+conditions are combined with OR inside one SUM.</p></details><template class="sol-src">SELECT COUNT(*)                                        AS total_rows,
+       COUNT(*) - COUNT(email)                         AS email_missing,
+       SUM(phone IS NULL OR phone = &#x27;&#x27;)                AS phone_missing,
+       SUM(email IS NOT NULL OR (phone IS NOT NULL AND phone &lt;&gt; &#x27;&#x27;)) AS contactable
+FROM raw_leads;</template></section>
+<section class="ex" id="ex-2" data-ex="09-data-cleaning/01-profiling#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>City spelling variants</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each normalized city (<code>LOWER(TRIM(city))</code>), return <code>city_key</code>, <code>variants</code> (the number of distinct raw
+spellings of <code>city</code>) and <code>leads</code>. Return only city keys with <strong>more than one</strong> raw spelling, sorted by <code>variants</code>
+descending, then <code>city_key</code>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: City spelling variants</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Group by <code>LOWER(TRIM(city))</code>, count <code>DISTINCT city</code>, and filter groups with <code>HAVING</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(city))    <span class="k">AS</span> city_key,
+       <span class="f">COUNT</span>(<span class="k">DISTINCT</span> city) <span class="k">AS</span> variants,
+       <span class="f">COUNT</span>(*)             <span class="k">AS</span> leads
+<span class="k">FROM</span> raw_leads
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">LOWER</span>(<span class="f">TRIM</span>(city))
+<span class="k">HAVING</span> <span class="f">COUNT</span>(<span class="k">DISTINCT</span> city) &gt; <span class="m">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> variants <span class="k">DESC</span>, city_key;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Grouping by the normalized value and counting raw spellings shows which cities are split by case and stray spaces.
+Bangalore and Bengaluru still appear as separate keys; mapping synonyms needs a CASE rule, covered next lesson.</p></details><template class="sol-src">SELECT LOWER(TRIM(city))    AS city_key,
+       COUNT(DISTINCT city) AS variants,
+       COUNT(*)             AS leads
+FROM raw_leads
+GROUP BY LOWER(TRIM(city))
+HAVING COUNT(DISTINCT city) &gt; 1
+ORDER BY variants DESC, city_key;</template></section>
+<section class="ex" id="ex-3" data-ex="09-data-cleaning/01-profiling#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Deal value shapes</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Classify every <code>deal_value</code> into one of these labels and count the rows in each: <code>'null'</code> (NULL), <code>'empty'</code> (<code>''</code>),
+<code>'n/a'</code> (exactly <code>'N/A'</code>), <code>'rupee'</code> (starts with <code>₹</code>), <code>'k suffix'</code> (ends with <code>k</code>), and <code>'digits'</code> (anything else).
+Return <code>shape</code> and <code>leads</code>, sorted by <code>leads</code> descending, then <code>shape</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: Deal value shapes</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>A <code>CASE</code> with the NULL test first (<code>WHEN deal_value IS NULL</code>), then <code>= ''</code>, <code>= 'N/A'</code>, <code>LIKE '₹%'</code>, <code>LIKE '%k'</code>, and
+<code>ELSE 'digits'</code>. Group by the CASE result.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> <span class="k">CASE</span>
+         <span class="k">WHEN</span> deal_value <span class="k">IS</span> <span class="k">NULL</span>  <span class="k">THEN</span> <span class="s">&#x27;null&#x27;</span>
+         <span class="k">WHEN</span> deal_value = <span class="s">&#x27;&#x27;</span>     <span class="k">THEN</span> <span class="s">&#x27;empty&#x27;</span>
+         <span class="k">WHEN</span> deal_value = <span class="s">&#x27;N/A&#x27;</span>  <span class="k">THEN</span> <span class="s">&#x27;n/a&#x27;</span>
+         <span class="k">WHEN</span> deal_value <span class="k">LIKE</span> <span class="s">&#x27;₹%&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;rupee&#x27;</span>
+         <span class="k">WHEN</span> deal_value <span class="k">LIKE</span> <span class="s">&#x27;%k&#x27;</span> <span class="k">THEN</span> <span class="s">&#x27;k suffix&#x27;</span>
+         <span class="k">ELSE</span> <span class="s">&#x27;digits&#x27;</span>
+       <span class="k">END</span> <span class="k">AS</span> shape,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> leads
+<span class="k">FROM</span> raw_leads
+<span class="k">GROUP</span> <span class="k">BY</span> shape
+<span class="k">ORDER</span> <span class="k">BY</span> leads <span class="k">DESC</span>, shape;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Six shapes of roughly 50 rows each. Only the 'digits' rows can be cast to a number as they are, which is why the
+numbers-from-text lesson needs a rule per shape.</p></details><template class="sol-src">SELECT CASE
+         WHEN deal_value IS NULL  THEN &#x27;null&#x27;
+         WHEN deal_value = &#x27;&#x27;     THEN &#x27;empty&#x27;
+         WHEN deal_value = &#x27;N/A&#x27;  THEN &#x27;n/a&#x27;
+         WHEN deal_value LIKE &#x27;₹%&#x27; THEN &#x27;rupee&#x27;
+         WHEN deal_value LIKE &#x27;%k&#x27; THEN &#x27;k suffix&#x27;
+         ELSE &#x27;digits&#x27;
+       END AS shape,
+       COUNT(*) AS leads
+FROM raw_leads
+GROUP BY shape
+ORDER BY leads DESC, shape;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="09-data-cleaning/01-profiling#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>A column has 300 rows: 20 NULL, 30 <code>''</code> and 250 real values. What does <code>COUNT(column)</code> return?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>250</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>280</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>300</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>270</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">COUNT(column) skips only NULL. The 30 empty strings are non-NULL values and are counted, which is why you check <code>= ''</code> separately.</p></div></div>
+<div class="chk" data-chk="09-data-cleaning/01-profiling#c2" data-a="1"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span><code>COUNT(DISTINCT city)</code> is 52 and <code>COUNT(DISTINCT LOWER(TRIM(city)))</code> is 18. What does that tell you?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>There are 52 different cities</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>Many cities are stored in several spellings that differ only by case or surrounding spaces</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>34 rows have a NULL city</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>The column needs to be cast to a number</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Normalizing case and spaces merged 52 spellings into 18 keys, so the raw column would split each city into several groups. Synonyms like Bombay and Mumbai can remain even after this step.</p></div></div>
+<div class="chk" data-chk="09-data-cleaning/01-profiling#c3" data-a="1"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span><code>MIN(created_at)</code> on a text column returns <code>'01-Apr-2025'</code>. What is the most likely explanation?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>The first lead was created on 1 April 2025</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>The column holds dates in more than one format, and text sorts character by character</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>MIN does not work on text columns</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>The column contains NULLs</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">MIN on text compares character by character, so '01-...' sorts before '2025-...'. A minimum that is not a plausible earliest date is a sign of mixed formats.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Count rows and distinct keys first; then NULLs, empty strings and placeholders per column.</li>
+<li>Compare raw and normalized distinct counts to measure inconsistency.</li>
+<li><code>MIN</code>, <code>MAX</code> and <code>LENGTH</code> on text quickly expose mixed formats.</li>
+<li>Frequency tables with percentages show variants and how much each one matters.</li>
+</ul><div class="lesson-done" data-lesson="09-data-cleaning/01-profiling" data-review="Profile before you analyze. Count rows and distinct keys, count NULLs and empty strings per column, compare COUNT(DISTINCT col) with COUNT(DISTINCT LOWER(TRIM(col))), and look at MIN, MAX, LENGTH and value frequencies."><p class="ld-review"><strong>Key idea:</strong> Profile before you analyze. Count rows and distinct keys, count NULLs and empty strings per column, compare COUNT(DISTINCT col) with COUNT(DISTINCT LOWER(TRIM(col))), and look at MIN, MAX, LENGTH and value frequencies.</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/08-window-functions/06-distribution-functions.html"><span>Previous</span>Percentiles, FIRST_VALUE and distributions</a><a class="pg-next" href="../../course/09-data-cleaning/02-cleaning-text.html"><span>Next</span>Cleaning and standardizing text</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>

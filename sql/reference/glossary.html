@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary | SQL for Data Analysts</title>
+<meta name="description" content="Plain definitions of the SQL, data modeling and analytics terms used in this course, each linked to the lesson that teaches it.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/reference/glossary.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Glossary | SQL for Data Analysts">
+<meta property="og:description" content="Plain definitions of the SQL, data modeling and analytics terms used in this course, each linked to the lesson that teaches it.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/reference/glossary.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../index.html">Learning path</a></li><li><a href="../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../powerbi/index.html">Power BI</a></li><li><a href="../../glossary.html">Glossary</a></li><li><a href="../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../index.html">SQL track</a><ul><li><a href="../course/index.html">Course</a></li><li><a href="../projects/index.html">Case studies</a></li><li><a href="../interview/index.html">Interview prep</a></li><li><a href="../reference/index.html" aria-current="page">Reference</a></li><li><a href="../playground.html">Playground</a></li><li><a href="../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../reference/index.html">Reference</a></li><li aria-current="page">Glossary</li></ol></nav>
+<div class="wrap narrow"><article class="prose page-reference" data-page="reference/glossary"><header class="page-head"><h1>Glossary</h1><p class="lede">Plain definitions of the SQL, data modeling and analytics terms used in this course, each linked to the lesson that teaches it.</p></header><p>Every term used in the course, in alphabetical order, with a short definition and a link to the lesson where it is taught. Definitions describe standard SQL first and name the dialect when behavior differs between SQLite, PostgreSQL, SQL Server and MySQL.</p>
+<h2 id="1nf-first-normal-form">1NF (first normal form)</h2>
+<p>A table is in first normal form when every column holds one atomic value per row and there are no repeating groups, such as <code>phone1</code>, <code>phone2</code>, <code>phone3</code> columns or a comma-separated list in one cell. <a href="../course/11-data-modeling/01-normalization.html">Normalization</a></p>
+<h2 id="2nf-second-normal-form">2NF (second normal form)</h2>
+<p>A table in 1NF is in second normal form when every non-key column depends on the whole primary key, not on part of a composite key. In an order-line table keyed by <code>(order_id, product_id)</code>, a <code>product_name</code> column breaks 2NF because it depends on <code>product_id</code> alone. <a href="../course/11-data-modeling/01-normalization.html">Normalization</a></p>
+<h2 id="3nf-third-normal-form">3NF (third normal form)</h2>
+<p>A table in 2NF is in third normal form when no non-key column depends on another non-key column (no transitive dependency). Storing <code>department_name</code> on every employee row breaks 3NF, because it depends on <code>department_id</code>, not on the employee. <a href="../course/11-data-modeling/01-normalization.html">Normalization</a></p>
+<h2 id="abc-analysis">ABC analysis</h2>
+<p>A Pareto-style segmentation that sorts items by their share of revenue and labels the top slice A, the middle B and the long tail C, often at 80% and 95% of cumulative revenue. It tells a buyer which few products deserve the most attention. <a href="../course/14-analytics-patterns/06-pareto-and-rfm.html">Pareto and RFM</a></p>
+<h2 id="acid">ACID</h2>
+<p>The four guarantees of a database transaction: Atomicity (all or nothing), Consistency (constraints hold before and after), Isolation (concurrent transactions do not see each other's half-finished work) and Durability (committed changes survive a crash). <a href="../course/12-ddl-dml/04-transactions.html">Transactions</a></p>
+<h2 id="aggregate-function">Aggregate function</h2>
+<p>A function that turns many rows into one value, such as <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code> and <code>MAX</code>. Without <code>GROUP BY</code> it returns one row for the whole table; with <code>GROUP BY</code> it returns one row per group. <a href="../course/04-aggregation/01-aggregate-functions.html">Aggregate functions</a></p>
+<h2 id="alias">Alias</h2>
+<p>A temporary name for a column or table inside one query, written with <code>AS</code>: <code>quantity * unit_price AS gross_amount</code> or <code>FROM orders AS o</code>. Column aliases name output columns; table aliases shorten references in joins. <a href="../course/01-select-basics/02-expressions-and-aliases.html">Calculated columns and aliases</a></p>
+<h2 id="and">AND</h2>
+<p>A logical operator that keeps a row only when both conditions are true. <code>AND</code> binds more tightly than <code>OR</code>, so mix them with parentheses. <a href="../course/02-filtering/02-and-or-not.html">AND, OR and NOT</a></p>
+<h2 id="anti-join">Anti join</h2>
+<p>A query that returns rows from one table that have no match in another, such as customers who never ordered. Write it with <code>NOT EXISTS</code> or with <code>LEFT JOIN ... WHERE right_key IS NULL</code>; avoid <code>NOT IN</code> when the subquery can return NULL. <a href="../course/05-joins/05-semi-and-anti-joins.html">Semi joins and anti joins</a></p>
+<h2 id="average-order-value-aov">Average order value (AOV)</h2>
+<p>Revenue divided by the number of orders in the same period and scope. Count distinct orders, not order lines, or the denominator is inflated. <a href="../course/11-data-modeling/04-grain.html">Grain</a></p>
+<h2 id="avg">AVG</h2>
+<p>An aggregate that returns the arithmetic mean of the non-NULL values in a column. Rows where the value is NULL are left out of both the sum and the count. <a href="../course/04-aggregation/01-aggregate-functions.html">Aggregate functions</a></p>
+<h2 id="between">BETWEEN</h2>
+<p>A shorthand for an inclusive range: <code>x BETWEEN a AND b</code> means <code>x &gt;= a AND x &lt;= b</code>. On columns with a time part, <code>BETWEEN '2025-01-01' AND '2025-01-31'</code> misses most of 31 January, so prefer <code>&gt;= start AND &lt; next_start</code>. <a href="../course/02-filtering/03-in-and-between.html">IN and BETWEEN</a></p>
+<h2 id="bi-tool">BI tool</h2>
+<p>Software such as Power BI, Tableau or Looker that connects to a database and turns query results into dashboards. Analysts often write the SQL views or queries that feed these tools. <a href="../course/15-sql-in-the-stack/01-sql-for-power-bi.html">SQL for Power BI</a></p>
+<h2 id="bridge-table">Bridge table</h2>
+<p>A table that resolves a many-to-many relationship by holding one row per pair of keys, such as <code>order_items</code> linking orders to products. Also called a junction or associative table. <a href="../course/11-data-modeling/02-keys-and-relationships.html">Keys and relationships</a></p>
+<h2 id="cardinality">Cardinality</h2>
+<p>In data modeling, how many rows on one side of a relationship can match the other side: one-to-one, one-to-many or many-to-many. In query tuning, it also means the number of distinct values in a column or the estimated number of rows a step returns. <a href="../course/11-data-modeling/02-keys-and-relationships.html">Keys and relationships</a></p>
+<h2 id="cartesian-product">Cartesian product</h2>
+<p>Every row of one table paired with every row of another, so 10 stores and 12 months give 120 rows. A <code>CROSS JOIN</code> produces it on purpose; a missing or wrong join condition produces it by accident. <a href="../course/05-joins/06-cross-joins.html">CROSS JOIN</a></p>
+<h2 id="case-expression">CASE expression</h2>
+<p>SQL's if-then-else: <code>CASE WHEN condition THEN value ... ELSE value END</code> returns the value of the first true branch, or NULL when no branch matches and there is no <code>ELSE</code>. It works anywhere an expression is allowed, including inside aggregates. <a href="../course/03-functions/05-case-expressions.html">CASE expressions</a></p>
+<h2 id="cast">CAST</h2>
+<p>Converts a value to another data type: <code>CAST(deal_value AS REAL)</code>, <code>CAST(order_id AS TEXT)</code>. Type names and failure behavior differ by database; SQL Server's <code>TRY_CAST</code> returns NULL instead of an error. <a href="../course/03-functions/06-type-casting.html">Data types and CAST</a></p>
+<h2 id="check-constraint">CHECK constraint</h2>
+<p>A rule a row must satisfy before the database accepts it, such as <code>CHECK (quantity &gt; 0)</code>. It blocks bad data at the door instead of cleaning it later. <a href="../course/12-ddl-dml/02-constraints.html">Constraints</a></p>
+<h2 id="churn">Churn</h2>
+<p>The share of customers or subscribers active at the start of a period who are no longer active at its end. Define the denominator (who was at risk) before you count who left. <a href="../course/10-time-analysis/04-retention-and-churn.html">Retention and churn</a></p>
+<h2 id="coalesce">COALESCE</h2>
+<p>Returns the first non-NULL argument: <code>COALESCE(email, 'not provided')</code>. It is standard SQL and works in every major database. <a href="../course/03-functions/04-null-functions.html">COALESCE and NULLIF</a></p>
+<h2 id="cohort">Cohort</h2>
+<p>A group of customers who share a starting event in the same period, such as everyone whose first order was in March 2025. Cohort analysis tracks each group over the months that follow. <a href="../course/10-time-analysis/03-cohorts.html">Cohort analysis</a></p>
+<h2 id="column">Column</h2>
+<p>A named attribute of a table with one data type, such as <code>order_date</code> in <code>orders</code>. Every row has a value (or NULL) in every column. <a href="../course/00-start-here/03-relational-databases.html">Tables, rows and keys</a></p>
+<h2 id="comment">Comment</h2>
+<p>Text in a query that the database ignores: <code>--</code> to the end of the line, or <code>/* ... */</code> for a block. Use comments to explain why a filter or join exists, not what each keyword does. <a href="../course/01-select-basics/06-style-and-comments.html">Readable SQL</a></p>
+<h2 id="commit">COMMIT</h2>
+<p>Ends a transaction and makes all its changes permanent and visible to other sessions. <a href="../course/12-ddl-dml/04-transactions.html">Transactions</a></p>
+<h2 id="common-table-expression-cte">Common table expression (CTE)</h2>
+<p>A named subquery defined with <code>WITH name AS (...)</code> before the main query. CTEs let you build a query in readable steps and refer to each step by name. <a href="../course/06-subqueries-ctes/04-ctes.html">CTEs</a></p>
+<h2 id="composite-index">Composite index</h2>
+<p>An index on more than one column, such as <code>(customer_id, order_date)</code>. It helps queries that filter on the leading column, or on the leading columns together, but usually not on the second column alone. <a href="../course/12-ddl-dml/06-indexes.html">Indexes</a></p>
+<h2 id="composite-key">Composite key</h2>
+<p>A primary key made of two or more columns, such as <code>(employee_id, effective_date)</code> in <code>salary_history</code>. Only the combination must be unique. <a href="../course/11-data-modeling/02-keys-and-relationships.html">Keys and relationships</a></p>
+<h2 id="concatenation">Concatenation</h2>
+<p>Joining strings end to end. SQLite and PostgreSQL use <code>first_name || ' ' || last_name</code>; SQL Server uses <code>+</code> or <code>CONCAT</code> (and <code>||</code> from SQL Server 2025); MySQL uses <code>CONCAT</code>. With <code>||</code>, a NULL input makes the whole result NULL. <a href="../course/03-functions/01-string-functions.html">String functions</a></p>
+<h2 id="conditional-aggregation">Conditional aggregation</h2>
+<p>Putting a condition inside an aggregate to compute several filtered totals in one pass, such as <code>SUM(CASE WHEN status = 'Cancelled' THEN 1 ELSE 0 END)</code>. It is how you build one row per group with a column per category. <a href="../course/04-aggregation/04-conditional-aggregation.html">Conditional aggregation</a></p>
+<h2 id="constraint">Constraint</h2>
+<p>A rule stored with a table that the database enforces on every insert and update: <code>PRIMARY KEY</code>, <code>FOREIGN KEY</code>, <code>UNIQUE</code>, <code>NOT NULL</code>, <code>CHECK</code> and <code>DEFAULT</code>. <a href="../course/12-ddl-dml/02-constraints.html">Constraints</a></p>
+<h2 id="contribution">Contribution</h2>
+<p>The share of a total, or of a change in the total, that one part accounts for. "Electronics drove 60% of this year's revenue growth" is a contribution-to-growth statement. <a href="../course/14-analytics-patterns/05-share-and-growth.html">Share and growth</a></p>
+<h2 id="conversion-rate">Conversion rate</h2>
+<p>The share of units at one step that reach a later step, such as sessions with a purchase divided by sessions with a product view. State the unit (visitor, session, order) and the window. <a href="../course/10-time-analysis/05-funnels.html">Conversion funnels</a></p>
+<h2 id="correlated-subquery">Correlated subquery</h2>
+<p>A subquery that refers to a column of the outer query, so it is logically evaluated once per outer row. Example: products priced above the average of their own category. <a href="../course/06-subqueries-ctes/03-correlated-subqueries.html">Correlated subqueries</a></p>
+<h2 id="count">COUNT</h2>
+<p>An aggregate that counts rows. <code>COUNT(*)</code> counts every row; <code>COUNT(column)</code> counts rows where that column is not NULL; <code>COUNT(DISTINCT column)</code> counts unique non-NULL values. <a href="../course/04-aggregation/01-aggregate-functions.html">Aggregate functions</a></p>
+<h2 id="covering-index">Covering index</h2>
+<p>An index that contains every column a query needs, so the database can answer from the index without reading the table rows. <a href="../course/13-performance/04-efficient-patterns.html">Efficient query patterns</a></p>
+<h2 id="create-table">CREATE TABLE</h2>
+<p>The DDL statement that defines a new table, its columns, their data types and its constraints. <a href="../course/12-ddl-dml/01-create-table.html">CREATE TABLE</a></p>
+<h2 id="cross-join">CROSS JOIN</h2>
+<p>A join with no condition that pairs every row of one table with every row of the other. Analysts use it on purpose to build complete grids, such as every store for every month. <a href="../course/05-joins/06-cross-joins.html">CROSS JOIN</a></p>
+<h2 id="cume_dist">CUME_DIST</h2>
+<p>A window function that returns the fraction of rows in the partition whose value is less than or equal to the current row's value, between 0 and 1. <a href="../course/08-window-functions/06-distribution-functions.html">Distribution functions</a></p>
+<h2 id="data-profiling">Data profiling</h2>
+<p>The first look at a new dataset: row counts, NULL counts, distinct values, minimum and maximum, and odd formats, before any analysis. <a href="../course/09-data-cleaning/01-profiling.html">Profiling a new dataset</a></p>
+<h2 id="data-quality-check">Data quality check</h2>
+<p>A query that should return zero rows (or an expected number) when the data is healthy, such as orders with no matching customer or negative quantities. Run them before you trust a result. <a href="../course/09-data-cleaning/06-data-quality-checks.html">Data quality checks</a></p>
+<h2 id="data-type">Data type</h2>
+<p>The kind of value a column holds, such as integer, decimal, text, date or boolean. SQLite stores values with flexible type affinity; PostgreSQL, SQL Server and MySQL enforce declared types strictly. <a href="../course/03-functions/06-type-casting.html">Data types and CAST</a></p>
+<h2 id="database">Database</h2>
+<p>An organized collection of data managed by software (a database management system) that lets many users store, query and change it safely. <a href="../course/00-start-here/03-relational-databases.html">Tables, rows and keys</a></p>
+<h2 id="date-spine">Date spine</h2>
+<p>A table or CTE with one row per day, week or month in a range, used as the left side of a join so periods with no activity still appear with zero. <a href="../course/10-time-analysis/01-date-spines.html">Date spines</a></p>
+<h2 id="ddl">DDL</h2>
+<p>Data Definition Language: statements that define structure, such as <code>CREATE</code>, <code>ALTER</code> and <code>DROP</code>. <a href="../course/12-ddl-dml/01-create-table.html">CREATE TABLE</a></p>
+<h2 id="deduplication">Deduplication</h2>
+<p>Finding rows that describe the same real-world thing and keeping one. A common pattern ranks duplicates with <code>ROW_NUMBER()</code> over a normalized key and keeps row number 1. <a href="../course/09-data-cleaning/05-deduplication.html">Finding and removing duplicates</a></p>
+<h2 id="default">DEFAULT</h2>
+<p>A column setting that supplies a value when an <code>INSERT</code> does not give one, such as <code>discount REAL NOT NULL DEFAULT 0</code>. <a href="../course/12-ddl-dml/02-constraints.html">Constraints</a></p>
+<h2 id="delete">DELETE</h2>
+<p>The DML statement that removes rows: <code>DELETE FROM t WHERE ...</code>. Without <code>WHERE</code> it removes every row, so run the same <code>WHERE</code> in a <code>SELECT</code> first. <a href="../course/12-ddl-dml/03-insert-update-delete.html">INSERT, UPDATE, DELETE</a></p>
+<h2 id="denormalization">Denormalization</h2>
+<p>Deliberately storing redundant data, such as a category name on every sales row, to make reads simpler or faster. Common in reporting tables and star schemas. <a href="../course/11-data-modeling/01-normalization.html">Normalization</a></p>
+<h2 id="dense_rank">DENSE_RANK</h2>
+<p>A ranking window function that gives tied rows the same rank and leaves no gaps: 1, 2, 2, 3. <a href="../course/08-window-functions/02-ranking.html">Ranking functions</a></p>
+<h2 id="derived-table">Derived table</h2>
+<p>A subquery in the <code>FROM</code> clause that acts as a temporary table for the outer query. PostgreSQL before version 16, SQL Server and MySQL require it to have an alias. <a href="../course/06-subqueries-ctes/02-subqueries-in-from-and-in.html">Subqueries in FROM and IN</a></p>
+<h2 id="dialect">Dialect</h2>
+<p>One database's version of SQL. The core is shared, but functions for dates, strings, row limits and upserts differ between SQLite, PostgreSQL, SQL Server and MySQL. <a href="../course/00-start-here/05-setup-and-dialects.html">Know your dialect</a></p>
+<h2 id="dimension-table">Dimension table</h2>
+<p>A table in a star schema that describes the who, what, where and when of facts, such as customers, products, stores and dates. It has one row per member and many descriptive columns. <a href="../course/11-data-modeling/03-star-schema.html">Star schema</a></p>
+<h2 id="distinct">DISTINCT</h2>
+<p>Removes duplicate rows from a result: <code>SELECT DISTINCT city FROM customers</code>. It applies to the whole selected row, not to one column. <a href="../course/01-select-basics/03-distinct.html">DISTINCT</a></p>
+<h2 id="dml">DML</h2>
+<p>Data Manipulation Language: statements that read or change rows, such as <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code> and <code>DELETE</code>. <a href="../course/12-ddl-dml/03-insert-update-delete.html">INSERT, UPDATE, DELETE</a></p>
+<h2 id="double-counting">Double counting</h2>
+<p>Inflated totals caused by joining a table to one with several matching rows, then summing a column from the first table. Aggregate each table to the same grain before joining. <a href="../course/05-joins/07-join-pitfalls.html">Join pitfalls</a></p>
+<h2 id="er-diagram">ER diagram</h2>
+<p>An entity-relationship diagram: boxes for tables and lines for the relationships between them, usually marked with their cardinality. <a href="../course/11-data-modeling/02-keys-and-relationships.html">Keys and relationships</a></p>
+<h2 id="except">EXCEPT</h2>
+<p>A set operation that returns distinct rows from the first query that do not appear in the second. Oracle calls it <code>MINUS</code>. <a href="../course/07-set-operations/02-intersect-except.html">INTERSECT and EXCEPT</a></p>
+<h2 id="exists">EXISTS</h2>
+<p>A predicate that is true when its subquery returns at least one row. <code>WHERE EXISTS (...)</code> is the usual way to write a semi join. <a href="../course/05-joins/05-semi-and-anti-joins.html">Semi joins and anti joins</a></p>
+<h2 id="explain">EXPLAIN</h2>
+<p>A command that shows the plan the database will use to run a query, such as which indexes it uses and where it scans whole tables. SQLite uses <code>EXPLAIN QUERY PLAN</code>. <a href="../course/13-performance/02-explain.html">Reading EXPLAIN plans</a></p>
+<h2 id="expression">Expression</h2>
+<p>Any combination of columns, values, operators and functions that produces a value, such as <code>quantity * unit_price * (1 - discount)</code>. <a href="../course/01-select-basics/02-expressions-and-aliases.html">Calculated columns and aliases</a></p>
+<h2 id="fact-table">Fact table</h2>
+<p>The central table in a star schema with one row per measurable event, such as an order line, holding numeric measures and foreign keys to dimensions. <a href="../course/11-data-modeling/03-star-schema.html">Star schema</a></p>
+<h2 id="fan-out">Fan-out</h2>
+<p>The growth in row count when a join matches one row to several rows on the other side. Fan-out is expected; summing columns from the "one" side after it is the bug. <a href="../course/05-joins/07-join-pitfalls.html">Join pitfalls</a></p>
+<h2 id="filter-clause">FILTER clause</h2>
+<p>Standard syntax for conditional aggregation: <code>COUNT(*) FILTER (WHERE status = 'Cancelled')</code>. SQLite and PostgreSQL support it; SQL Server and MySQL do not, so use <code>CASE</code> there. <a href="../course/04-aggregation/04-conditional-aggregation.html">Conditional aggregation</a></p>
+<h2 id="first_value">FIRST_VALUE</h2>
+<p>A window function that returns the value from the first row of the window frame, such as each customer's first order channel. <a href="../course/08-window-functions/06-distribution-functions.html">FIRST_VALUE and distributions</a></p>
+<h2 id="foreign-key">Foreign key</h2>
+<p>A column whose values must match a primary key in another table, such as <code>orders.customer_id</code> pointing to <code>customers.customer_id</code>. It defines the relationship you join on. <a href="../course/00-start-here/03-relational-databases.html">Tables, rows and keys</a></p>
+<h2 id="from">FROM</h2>
+<p>The clause that names the table or tables a query reads. Logically it runs first, before <code>WHERE</code> and <code>SELECT</code>. <a href="../course/01-select-basics/01-select-from.html">SELECT and FROM</a></p>
+<h2 id="full-outer-join">FULL OUTER JOIN</h2>
+<p>A join that keeps every row from both tables, matching where possible and filling NULLs on the side with no match. Useful for reconciling two lists, such as budget lines against actuals. <a href="../course/05-joins/02-outer-joins.html">Outer joins</a></p>
+<h2 id="funnel">Funnel</h2>
+<p>An ordered sequence of steps, such as product view, add to cart, checkout and purchase, with the count and conversion rate at each step. <a href="../course/10-time-analysis/05-funnels.html">Conversion funnels</a></p>
+<h2 id="gaps-and-islands">Gaps and islands</h2>
+<p>A family of problems about runs of consecutive values, such as login streaks (islands) or missing days (gaps). The classic solution subtracts a <code>ROW_NUMBER()</code> from the date so each run shares a constant group key. <a href="../course/14-analytics-patterns/02-gaps-and-islands.html">Gaps and islands</a></p>
+<h2 id="grain">Grain</h2>
+<p>What one row of a table or result represents, such as "one row per order line" or "one row per customer per month". State the grain before you join or aggregate. <a href="../course/11-data-modeling/04-grain.html">Grain</a></p>
+<h2 id="group-by">GROUP BY</h2>
+<p>Groups rows that share values in the listed columns so aggregates return one row per group. Every selected column must be grouped or aggregated. <a href="../course/04-aggregation/02-group-by.html">GROUP BY</a></p>
+<h2 id="having">HAVING</h2>
+<p>Filters groups after <code>GROUP BY</code>, using aggregates: <code>HAVING COUNT(*) &gt;= 5</code>. Use <code>WHERE</code> for conditions on individual rows. <a href="../course/04-aggregation/03-having.html">HAVING</a></p>
+<h2 id="hierarchy">Hierarchy</h2>
+<p>Data where rows point to a parent row in the same table, such as employees and their managers. Walk one level with a self join and any depth with a recursive CTE. <a href="../course/05-joins/04-self-joins.html">Self joins and hierarchies</a></p>
+<h2 id="in">IN</h2>
+<p>Tests whether a value matches any item in a list or subquery: <code>region IN ('North', 'South')</code>. <a href="../course/02-filtering/03-in-and-between.html">IN and BETWEEN</a></p>
+<h2 id="index">Index</h2>
+<p>A separate, sorted structure that lets the database find rows by a column's value without reading the whole table. Indexes speed up reads and slow down writes slightly. <a href="../course/12-ddl-dml/06-indexes.html">Indexes</a></p>
+<h2 id="inner-join">INNER JOIN</h2>
+<p>A join that returns only the pairs of rows that satisfy the <code>ON</code> condition; rows with no match on either side are dropped. Plain <code>JOIN</code> means <code>INNER JOIN</code>. <a href="../course/05-joins/01-inner-join.html">INNER JOIN</a></p>
+<h2 id="insert">INSERT</h2>
+<p>The DML statement that adds rows: <code>INSERT INTO t (col1, col2) VALUES (...)</code> or <code>INSERT INTO t SELECT ...</code>. <a href="../course/12-ddl-dml/03-insert-update-delete.html">INSERT, UPDATE, DELETE</a></p>
+<h2 id="integer-division">Integer division</h2>
+<p>Dividing one integer by another returns a truncated integer in SQLite, PostgreSQL and SQL Server, so <code>7 / 2</code> is <code>3</code>. Multiply by <code>1.0</code> or cast first. MySQL's <code>/</code> returns a decimal. <a href="../course/03-functions/02-numeric-functions.html">Numbers and division</a></p>
+<h2 id="intersect">INTERSECT</h2>
+<p>A set operation that returns distinct rows that appear in both queries. <a href="../course/07-set-operations/02-intersect-except.html">INTERSECT and EXCEPT</a></p>
+<h2 id="is-null">IS NULL</h2>
+<p>The only correct test for a missing value: <code>WHERE email IS NULL</code>. Comparing with <code>= NULL</code> is never true. <a href="../course/02-filtering/05-null-logic.html">NULL logic</a></p>
+<h2 id="join">Join</h2>
+<p>Combining rows from two tables by a condition, usually a foreign key matching a primary key. The join type decides what happens to rows with no match. <a href="../course/05-joins/01-inner-join.html">INNER JOIN</a></p>
+<h2 id="julianday">julianday</h2>
+<p>A SQLite function that turns a date into a fractional day number, so <code>julianday(b) - julianday(a)</code> is the number of days between two dates. <a href="../course/03-functions/03-date-functions.html">Dates and times</a></p>
+<h2 id="lag">LAG</h2>
+<p>A window function that returns a value from an earlier row in the partition, such as last month's revenue, without a self join. <a href="../course/08-window-functions/04-lag-lead.html">LAG and LEAD</a></p>
+<h2 id="last_value">LAST_VALUE</h2>
+<p>A window function that returns the value from the last row of the frame. With the default frame it returns the current row, so add <code>ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING</code>. <a href="../course/08-window-functions/06-distribution-functions.html">FIRST_VALUE and distributions</a></p>
+<h2 id="latest-record-per-key">Latest record per key</h2>
+<p>The pattern of keeping only the newest row for each entity, such as each employee's current salary from <code>salary_history</code>, usually with <code>ROW_NUMBER()</code> ordered by date descending. <a href="../course/14-analytics-patterns/04-latest-record-dedup.html">Latest record per key</a></p>
+<h2 id="lead">LEAD</h2>
+<p>A window function that returns a value from a later row in the partition, such as the date of a customer's next order. <a href="../course/08-window-functions/04-lag-lead.html">LAG and LEAD</a></p>
+<h2 id="left-join">LEFT JOIN</h2>
+<p>A join that keeps every row of the left table and fills the right table's columns with NULL where there is no match. A filter on the right table in <code>WHERE</code> silently turns it back into an inner join; put such filters in <code>ON</code>. <a href="../course/05-joins/02-outer-joins.html">Outer joins</a></p>
+<h2 id="like">LIKE</h2>
+<p>Pattern matching on text with <code>%</code> (any run of characters) and <code>_</code> (one character): <code>email LIKE '%@gmail.com'</code>. It is case-insensitive for ASCII in SQLite and case-sensitive in PostgreSQL. <a href="../course/02-filtering/04-like-patterns.html">LIKE</a></p>
+<h2 id="limit">LIMIT</h2>
+<p>Caps how many rows a query returns: <code>LIMIT 10</code>. Used in SQLite, PostgreSQL and MySQL; SQL Server uses <code>TOP</code> or <code>OFFSET ... FETCH</code>. Without <code>ORDER BY</code>, which rows you get is not defined. <a href="../course/01-select-basics/05-limit-and-top.html">LIMIT, OFFSET and TOP</a></p>
+<h2 id="logical-order-of-execution">Logical order of execution</h2>
+<p>The order in which a query's clauses are evaluated: <code>FROM</code> and joins, <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>SELECT</code>, <code>DISTINCT</code>, <code>ORDER BY</code>, <code>LIMIT</code>. It explains why a <code>SELECT</code> alias cannot be used in <code>WHERE</code>. <a href="../course/04-aggregation/06-order-of-execution.html">How a query is evaluated</a></p>
+<h2 id="many-to-many-relationship">Many-to-many relationship</h2>
+<p>A relationship where each row on either side can match many rows on the other, such as orders and products. It is stored through a bridge table. <a href="../course/11-data-modeling/02-keys-and-relationships.html">Keys and relationships</a></p>
+<h2 id="market-share">Market share</h2>
+<p>One part's share of a total in the same period, such as a channel's revenue divided by all revenue, often computed with <code>SUM(...) OVER ()</code> as the denominator. <a href="../course/14-analytics-patterns/05-share-and-growth.html">Share and growth</a></p>
+<h2 id="materialized-view">Materialized view</h2>
+<p>A view whose result is stored and refreshed on demand or on a schedule. PostgreSQL supports <code>CREATE MATERIALIZED VIEW</code>; SQL Server's equivalent is an indexed view; SQLite and MySQL have none. <a href="../course/12-ddl-dml/05-views.html">Views</a></p>
+<h2 id="max">MAX</h2>
+<p>An aggregate that returns the largest non-NULL value; on text it returns the last value in sort order, on ISO dates the latest date. <a href="../course/04-aggregation/01-aggregate-functions.html">Aggregate functions</a></p>
+<h2 id="median">Median</h2>
+<p>The middle value of a sorted list, or the average of the two middle values. It resists outliers better than the mean. SQLite has no standard median function, so you compute it with <code>ROW_NUMBER()</code> and <code>COUNT(*)</code>. <a href="../course/14-analytics-patterns/07-medians-and-percentiles.html">Medians and percentiles</a></p>
+<h2 id="min">MIN</h2>
+<p>An aggregate that returns the smallest non-NULL value, such as the first order date. <a href="../course/04-aggregation/01-aggregate-functions.html">Aggregate functions</a></p>
+<h2 id="modulo">Modulo</h2>
+<p>The remainder after division, written <code>%</code> in SQLite, PostgreSQL, SQL Server and MySQL: <code>17 % 5</code> is <code>2</code>. PostgreSQL and MySQL also offer <code>MOD()</code>. <a href="../course/03-functions/02-numeric-functions.html">Numbers and division</a></p>
+<h2 id="month-over-month-mom">Month-over-month (MoM)</h2>
+<p>The change from one month to the previous month, as a difference or a percentage: <code>(this_month - last_month) / last_month</code>. <a href="../course/10-time-analysis/02-period-over-period.html">Period over period</a></p>
+<h2 id="moving-average">Moving average</h2>
+<p>The average over a sliding window of recent rows, such as the last seven days, written with <code>AVG(...) OVER (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)</code>. It smooths noisy daily data. <a href="../course/08-window-functions/05-moving-averages.html">Moving averages</a></p>
+<h2 id="natural-key">Natural key</h2>
+<p>A key that comes from the business data itself, such as an email address or a tax ID. Natural keys can change, so warehouses often add a surrogate key. <a href="../course/11-data-modeling/02-keys-and-relationships.html">Keys and relationships</a></p>
+<h2 id="normalization">Normalization</h2>
+<p>Organizing tables so each fact is stored once, which prevents update anomalies. The usual steps are first, second and third normal form. <a href="../course/11-data-modeling/01-normalization.html">Normalization</a></p>
+<h2 id="not">NOT</h2>
+<p>A logical operator that reverses a condition. <code>NOT</code> of an unknown (NULL) result is still unknown, so <code>NOT (email = 'x')</code> does not return rows where <code>email</code> is NULL. <a href="../course/02-filtering/02-and-or-not.html">AND, OR and NOT</a></p>
+<h2 id="not-null">NOT NULL</h2>
+<p>A constraint that forbids missing values in a column. <a href="../course/12-ddl-dml/02-constraints.html">Constraints</a></p>
+<h2 id="ntile">NTILE</h2>
+<p>A window function that splits ordered rows into a given number of roughly equal buckets and returns the bucket number, such as quartiles with <code>NTILE(4)</code>. <a href="../course/08-window-functions/02-ranking.html">Ranking functions</a></p>
+<h2 id="null">NULL</h2>
+<p>A marker for a missing or unknown value. It is not zero and not an empty string; any comparison with NULL is unknown, and most functions return NULL when an input is NULL. <a href="../course/02-filtering/05-null-logic.html">NULL logic</a></p>
+<h2 id="nullif">NULLIF</h2>
+<p>Returns NULL when its two arguments are equal, otherwise the first argument. <code>x / NULLIF(y, 0)</code> avoids division-by-zero errors. <a href="../course/03-functions/04-null-functions.html">COALESCE and NULLIF</a></p>
+<h2 id="offset">OFFSET</h2>
+<p>Skips a number of rows before returning results, used with <code>LIMIT</code> for paging. Paging with large offsets is slow because the skipped rows are still read. <a href="../course/01-select-basics/05-limit-and-top.html">LIMIT, OFFSET and TOP</a></p>
+<h2 id="one-to-many-relationship">One-to-many relationship</h2>
+<p>A relationship where one row on one side matches many rows on the other, such as one customer with many orders. The foreign key sits on the "many" side. <a href="../course/11-data-modeling/02-keys-and-relationships.html">Keys and relationships</a></p>
+<h2 id="operator-precedence">Operator precedence</h2>
+<p>The order in which operators are applied when there are no parentheses. <code>AND</code> is evaluated before <code>OR</code>, and <code>*</code> before <code>+</code>. <a href="../course/02-filtering/02-and-or-not.html">AND, OR and NOT</a></p>
+<h2 id="or">OR</h2>
+<p>A logical operator that keeps a row when at least one condition is true. Wrap <code>OR</code> groups in parentheses when they sit next to <code>AND</code>. <a href="../course/02-filtering/02-and-or-not.html">AND, OR and NOT</a></p>
+<h2 id="order-by">ORDER BY</h2>
+<p>Sorts the result by one or more columns or expressions, ascending by default; add <code>DESC</code> to reverse. Without it, row order is not guaranteed. <a href="../course/01-select-basics/04-order-by.html">ORDER BY</a></p>
+<h2 id="over">OVER</h2>
+<p>The clause that turns a function into a window function and defines its window: <code>SUM(amount) OVER (PARTITION BY region ORDER BY month)</code>. <a href="../course/08-window-functions/01-over-and-partition.html">OVER and PARTITION BY</a></p>
+<h2 id="pandas">Pandas</h2>
+<p>A Python library for tables in memory (DataFrames). Analysts often pull data with SQL through <code>pandas.read_sql</code> and continue in Python. <a href="../course/15-sql-in-the-stack/02-sql-and-python.html">SQL and Python</a></p>
+<h2 id="parameterized-query">Parameterized query</h2>
+<p>A query whose values are passed separately from the SQL text, with placeholders such as <code>?</code>. It prevents SQL injection and lets the database reuse the plan. <a href="../course/15-sql-in-the-stack/02-sql-and-python.html">SQL and Python</a></p>
+<h2 id="pareto-principle">Pareto principle</h2>
+<p>The observation that a small share of causes often drives a large share of results, such as 20% of customers bringing 80% of revenue. Test it with a cumulative share computed by a running total. <a href="../course/14-analytics-patterns/06-pareto-and-rfm.html">Pareto and RFM</a></p>
+<h2 id="parsing">Parsing</h2>
+<p>Turning text into a typed value, such as reading <code>'02-May-2025'</code> as the date <code>2025-05-02</code>. Messy sources often need a <code>CASE</code> per format. <a href="../course/09-data-cleaning/03-parsing-dates.html">Parsing messy dates</a></p>
+<h2 id="partition-by">PARTITION BY</h2>
+<p>Splits rows into groups for a window function without collapsing them; the function restarts in each partition. <a href="../course/08-window-functions/01-over-and-partition.html">OVER and PARTITION BY</a></p>
+<h2 id="percent_rank">PERCENT_RANK</h2>
+<p>A window function that returns <code>(rank - 1) / (rows in partition - 1)</code>, from 0 for the first row to 1 for the last. <a href="../course/08-window-functions/06-distribution-functions.html">Distribution functions</a></p>
+<h2 id="percentile">Percentile</h2>
+<p>The value below which a given percentage of observations fall; the median is the 50th percentile. PostgreSQL and SQL Server have <code>PERCENTILE_CONT</code>; in SQLite you compute it from row numbers. <a href="../course/14-analytics-patterns/07-medians-and-percentiles.html">Medians and percentiles</a></p>
+<h2 id="period-over-period">Period-over-period</h2>
+<p>Comparing a metric with the same metric in an earlier period, such as month-over-month or year-over-year, usually with <code>LAG</code> or a self join on the period. <a href="../course/10-time-analysis/02-period-over-period.html">Period over period</a></p>
+<h2 id="pivot">Pivot</h2>
+<p>Turning row values into columns, such as one column per year. In portable SQL you pivot with conditional aggregation. <a href="../course/14-analytics-patterns/03-pivot-unpivot.html">Pivoting and unpivoting</a></p>
+<h2 id="predicate">Predicate</h2>
+<p>A condition that evaluates to true, false or unknown, such as <code>status = 'Cancelled'</code>. <code>WHERE</code>, <code>HAVING</code> and <code>ON</code> keep rows whose predicate is true. <a href="../course/02-filtering/01-where.html">WHERE</a></p>
+<h2 id="primary-key">Primary key</h2>
+<p>A column, or set of columns, that uniquely identifies each row and cannot be NULL, such as <code>orders.order_id</code>. <a href="../course/00-start-here/03-relational-databases.html">Tables, rows and keys</a></p>
+<h2 id="query">Query</h2>
+<p>A statement that asks the database for data, usually a <code>SELECT</code>. <a href="../course/01-select-basics/01-select-from.html">SELECT and FROM</a></p>
+<h2 id="query-optimizer">Query optimizer</h2>
+<p>The part of the database that chooses how to run a query, such as which index to use and which join method and order to apply, based on statistics about the data. <a href="../course/13-performance/01-how-queries-run.html">How a database runs your query</a></p>
+<h2 id="query-plan">Query plan</h2>
+<p>The step-by-step method the optimizer picked for a query, shown by <code>EXPLAIN</code>. <a href="../course/13-performance/02-explain.html">Reading EXPLAIN plans</a></p>
+<h2 id="rank">RANK</h2>
+<p>A ranking window function that gives tied rows the same rank and skips the following ranks: 1, 2, 2, 4. <a href="../course/08-window-functions/02-ranking.html">Ranking functions</a></p>
+<h2 id="recursive-cte">Recursive CTE</h2>
+<p>A CTE that refers to itself, with an anchor query and a recursive query joined by <code>UNION ALL</code>. Use it to walk hierarchies or generate series such as a date spine. <a href="../course/06-subqueries-ctes/05-recursive-ctes.html">Recursive CTEs</a></p>
+<h2 id="relational-database">Relational database</h2>
+<p>A database that stores data in tables linked by keys and is queried with SQL. Examples are PostgreSQL, SQL Server, MySQL and SQLite. <a href="../course/00-start-here/03-relational-databases.html">Tables, rows and keys</a></p>
+<h2 id="result-set">Result set</h2>
+<p>The table of rows and columns a query returns. It is computed when the query runs and is not stored. <a href="../course/01-select-basics/01-select-from.html">SELECT and FROM</a></p>
+<h2 id="retention">Retention</h2>
+<p>The share of a starting group that is still active after a given period, such as customers from the January cohort who ordered again in month 3. <a href="../course/10-time-analysis/04-retention-and-churn.html">Retention and churn</a></p>
+<h2 id="rfm">RFM</h2>
+<p>Recency, Frequency, Monetary: a customer segmentation by how recently they bought, how often and how much, often scored 1 to 5 with <code>NTILE(5)</code>. <a href="../course/14-analytics-patterns/06-pareto-and-rfm.html">Pareto and RFM</a></p>
+<h2 id="right-join">RIGHT JOIN</h2>
+<p>The mirror of <code>LEFT JOIN</code>: it keeps every row of the right table. Most teams rewrite it as a <code>LEFT JOIN</code> with the tables swapped for readability. <a href="../course/05-joins/02-outer-joins.html">Outer joins</a></p>
+<h2 id="rollback">ROLLBACK</h2>
+<p>Ends a transaction and undoes every change made since it began. <a href="../course/12-ddl-dml/04-transactions.html">Transactions</a></p>
+<h2 id="round">ROUND</h2>
+<p>Rounds a number to a given number of decimal places: <code>ROUND(123.456, 2)</code> gives <code>123.46</code>. Round at the end of a calculation, not in the middle. <a href="../course/03-functions/02-numeric-functions.html">Numbers and division</a></p>
+<h2 id="row">Row</h2>
+<p>One record in a table, such as one order in <code>orders</code>. <a href="../course/00-start-here/03-relational-databases.html">Tables, rows and keys</a></p>
+<h2 id="row_number">ROW_NUMBER</h2>
+<p>A window function that numbers rows 1, 2, 3 within each partition in the given order, with no ties. Add a unique tie-breaker to <code>ORDER BY</code> so the numbering is repeatable. <a href="../course/08-window-functions/02-ranking.html">Ranking functions</a></p>
+<h2 id="rows-and-range-frames">ROWS and RANGE frames</h2>
+<p>Two ways to define a window frame. <code>ROWS</code> counts physical rows; <code>RANGE</code> groups rows with equal <code>ORDER BY</code> values (peers). The default frame with <code>ORDER BY</code> is <code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>, which includes ties. <a href="../course/08-window-functions/03-running-totals-and-frames.html">Running totals and frames</a></p>
+<h2 id="running-total">Running total</h2>
+<p>A cumulative sum up to each row, written <code>SUM(x) OVER (ORDER BY ...)</code>. Use a <code>ROWS</code> frame or a unique sort key so ties do not jump together. <a href="../course/08-window-functions/03-running-totals-and-frames.html">Running totals and frames</a></p>
+<h2 id="sargable">Sargable</h2>
+<p>Short for Search ARGument ABLE: a condition written so an index can be used, such as <code>order_date &gt;= '2025-01-01'</code> instead of <code>strftime('%Y', order_date) = '2025'</code>. Wrapping the column in a function usually prevents index use. <a href="../course/13-performance/03-sargable-queries.html">Index-friendly queries</a></p>
+<h2 id="scalar-subquery">Scalar subquery</h2>
+<p>A subquery that returns exactly one value (one row, one column) and can be used wherever a single value is expected, such as <code>WHERE unit_price &gt; (SELECT AVG(unit_price) FROM products)</code>. <a href="../course/06-subqueries-ctes/01-scalar-subqueries.html">Scalar subqueries</a></p>
+<h2 id="schema">Schema</h2>
+<p>The structure of a database: its tables, columns, types and relationships. In PostgreSQL and SQL Server, a schema is also a named container for tables, such as <code>sales.orders</code>. <a href="../course/00-start-here/04-meet-the-data.html">Meet the datasets</a></p>
+<h2 id="select">SELECT</h2>
+<p>The clause that lists the columns and expressions a query returns, and the name of the read statement as a whole. <a href="../course/01-select-basics/01-select-from.html">SELECT and FROM</a></p>
+<h2 id="self-join">Self join</h2>
+<p>Joining a table to itself under two aliases, such as matching each employee to their manager in <code>employees</code>. <a href="../course/05-joins/04-self-joins.html">Self joins and hierarchies</a></p>
+<h2 id="semi-join">Semi join</h2>
+<p>A query that returns rows from one table that have at least one match in another, without duplicating them, written with <code>EXISTS</code> or <code>IN</code>. <a href="../course/05-joins/05-semi-and-anti-joins.html">Semi joins and anti joins</a></p>
+<h2 id="session">Session</h2>
+<p>A run of activity by one visitor with no gap longer than an inactivity limit, commonly 30 minutes. <a href="../course/10-time-analysis/06-sessionization.html">Sessionization</a></p>
+<h2 id="sessionization">Sessionization</h2>
+<p>Building session ids from raw events: flag an event as a new session when the gap from the visitor's previous event exceeds the limit, then take a running sum of the flags. <a href="../course/10-time-analysis/06-sessionization.html">Sessionization</a></p>
+<h2 id="set-operation">Set operation</h2>
+<p>Combining the results of two queries with the same number of columns and compatible types: <code>UNION</code>, <code>UNION ALL</code>, <code>INTERSECT</code> and <code>EXCEPT</code>. Columns are matched by position, not by name. <a href="../course/07-set-operations/01-union.html">UNION and UNION ALL</a></p>
+<h2 id="slowly-changing-dimension-scd">Slowly changing dimension (SCD)</h2>
+<p>A dimension whose attributes change over time, such as a customer's city. Type 1 overwrites the old value, Type 2 adds a new row with valid-from and valid-to dates, Type 3 keeps the previous value in an extra column. <a href="../course/11-data-modeling/05-slowly-changing-dimensions.html">Slowly changing dimensions</a></p>
+<h2 id="snowflake-schema">Snowflake schema</h2>
+<p>A star schema whose dimensions are further normalized into sub-tables, such as products linked to a separate category table. Not to be confused with the Snowflake database product. <a href="../course/11-data-modeling/03-star-schema.html">Star schema</a></p>
+<h2 id="sql">SQL</h2>
+<p>Structured Query Language, the standard language for defining, querying and changing data in relational databases. <a href="../course/00-start-here/02-sql-in-the-analyst-job.html">SQL in the analyst job</a></p>
+<h2 id="sql-injection">SQL injection</h2>
+<p>An attack where user input is pasted into SQL text and changes the query. Parameterized queries prevent it. <a href="../course/15-sql-in-the-stack/02-sql-and-python.html">SQL and Python</a></p>
+<h2 id="star-schema">Star schema</h2>
+<p>A warehouse design with a central fact table joined to several dimension tables, named for its shape on a diagram. <a href="../course/11-data-modeling/03-star-schema.html">Star schema</a></p>
+<h2 id="strftime">strftime</h2>
+<p>A SQLite function that formats a date as text: <code>strftime('%Y-%m', order_date)</code> returns the year and month. Other databases use <code>DATE_TRUNC</code>, <code>DATETRUNC</code>, <code>FORMAT</code> or <code>DATE_FORMAT</code>. <a href="../course/03-functions/03-date-functions.html">Dates and times</a></p>
+<h2 id="string-function">String function</h2>
+<p>A function that works on text, such as <code>UPPER</code>, <code>LOWER</code>, <code>TRIM</code>, <code>SUBSTR</code>, <code>REPLACE</code>, <code>INSTR</code> and <code>LENGTH</code>. Names and argument orders vary by dialect. <a href="../course/03-functions/01-string-functions.html">String functions</a></p>
+<h2 id="subquery">Subquery</h2>
+<p>A query nested inside another, in <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code> or <code>HAVING</code>. <a href="../course/06-subqueries-ctes/01-scalar-subqueries.html">Scalar subqueries</a></p>
+<h2 id="sum">SUM</h2>
+<p>An aggregate that adds the non-NULL values in a column. Over zero rows, or only NULLs, it returns NULL, not 0. <a href="../course/04-aggregation/01-aggregate-functions.html">Aggregate functions</a></p>
+<h2 id="surrogate-key">Surrogate key</h2>
+<p>A meaningless identifier the database generates, such as an auto-incrementing integer, used as the primary key instead of a natural key. <a href="../course/11-data-modeling/02-keys-and-relationships.html">Keys and relationships</a></p>
+<h2 id="table">Table</h2>
+<p>A named set of rows that all share the same columns, such as <code>customers</code>. <a href="../course/00-start-here/03-relational-databases.html">Tables, rows and keys</a></p>
+<h2 id="take-home-test">Take-home test</h2>
+<p>A SQL or analysis assignment that hiring teams send to do on your own time, judged on correctness, clarity and how you explain assumptions. <a href="../course/15-sql-in-the-stack/04-take-home-and-interviews.html">Take-home tests and interviews</a></p>
+<h2 id="three-valued-logic">Three-valued logic</h2>
+<p>SQL conditions evaluate to true, false or unknown; any comparison involving NULL is unknown. <code>WHERE</code> keeps only rows where the condition is true. <a href="../course/02-filtering/05-null-logic.html">NULL logic</a></p>
+<h2 id="top">TOP</h2>
+<p>SQL Server's way to limit rows: <code>SELECT TOP (10) ...</code>. Pair it with <code>ORDER BY</code> so the result is defined. <a href="../course/01-select-basics/05-limit-and-top.html">LIMIT, OFFSET and TOP</a></p>
+<h2 id="top-n-per-group">Top N per group</h2>
+<p>Returning the best few rows within each group, such as the three best-selling products per category, by ranking with <code>ROW_NUMBER()</code> or <code>DENSE_RANK()</code> in a CTE and filtering on the rank. <a href="../course/14-analytics-patterns/01-top-n-per-group.html">Top N per group</a></p>
+<h2 id="transaction">Transaction</h2>
+<p>A group of statements that succeed or fail as one unit, started with <code>BEGIN</code> and ended with <code>COMMIT</code> or <code>ROLLBACK</code>. <a href="../course/12-ddl-dml/04-transactions.html">Transactions</a></p>
+<h2 id="trim">TRIM</h2>
+<p>Removes leading and trailing spaces (or given characters) from text: <code>TRIM(full_name)</code>. <a href="../course/09-data-cleaning/02-cleaning-text.html">Cleaning text</a></p>
+<h2 id="type-affinity">Type affinity</h2>
+<p>SQLite's flexible typing: a column's declared type is a preference, and a value of another type can still be stored. Check with <code>typeof(x)</code>. <a href="../course/03-functions/06-type-casting.html">Data types and CAST</a></p>
+<h2 id="union">UNION</h2>
+<p>Stacks the rows of two queries and removes duplicates. <a href="../course/07-set-operations/01-union.html">UNION and UNION ALL</a></p>
+<h2 id="union-all">UNION ALL</h2>
+<p>Stacks the rows of two queries and keeps duplicates. It is faster than <code>UNION</code> and is the right choice when the parts cannot overlap or duplicates matter. <a href="../course/07-set-operations/01-union.html">UNION and UNION ALL</a></p>
+<h2 id="unique-constraint">UNIQUE constraint</h2>
+<p>A constraint that forbids two rows from having the same value (or combination of values) in the listed columns. Most databases allow several NULLs in a unique column; SQL Server allows only one. <a href="../course/12-ddl-dml/02-constraints.html">Constraints</a></p>
+<h2 id="unpivot">Unpivot</h2>
+<p>Turning columns into rows, such as <code>q1</code>, <code>q2</code>, <code>q3</code>, <code>q4</code> columns into one row per quarter, written portably with <code>UNION ALL</code>. <a href="../course/14-analytics-patterns/03-pivot-unpivot.html">Pivoting and unpivoting</a></p>
+<h2 id="update">UPDATE</h2>
+<p>The DML statement that changes values in existing rows: <code>UPDATE t SET col = value WHERE ...</code>. Without <code>WHERE</code> it changes every row. <a href="../course/12-ddl-dml/03-insert-update-delete.html">INSERT, UPDATE, DELETE</a></p>
+<h2 id="upsert">Upsert</h2>
+<p>Insert a row, or update it if a row with the same key already exists. SQLite and PostgreSQL use <code>INSERT ... ON CONFLICT ... DO UPDATE</code>, MySQL uses <code>ON DUPLICATE KEY UPDATE</code>, and SQL Server uses <code>MERGE</code>. <a href="../course/12-ddl-dml/03-insert-update-delete.html">INSERT, UPDATE, DELETE and UPSERT</a></p>
+<h2 id="version-control">Version control</h2>
+<p>Tracking changes to files over time, usually with Git, so SQL used in reports can be reviewed, compared and rolled back. <a href="../course/15-sql-in-the-stack/03-documenting-and-version-control.html">Documenting and versioning SQL</a></p>
+<h2 id="view">View</h2>
+<p>A saved query that you can select from like a table. It stores the SQL, not the data, so it always reflects the current rows. <a href="../course/12-ddl-dml/05-views.html">Views</a></p>
+<h2 id="where">WHERE</h2>
+<p>Filters individual rows before grouping, keeping rows whose condition is true. It cannot contain aggregates. <a href="../course/02-filtering/01-where.html">WHERE</a></p>
+<h2 id="wildcard">Wildcard</h2>
+<p>A placeholder character in a <code>LIKE</code> pattern: <code>%</code> matches any number of characters, <code>_</code> matches exactly one. <a href="../course/02-filtering/04-like-patterns.html">LIKE</a></p>
+<h2 id="window-frame">Window frame</h2>
+<p>The subset of a partition a window function looks at for each row, such as <code>ROWS BETWEEN 6 PRECEDING AND CURRENT ROW</code>. <a href="../course/08-window-functions/03-running-totals-and-frames.html">Running totals and frames</a></p>
+<h2 id="window-function">Window function</h2>
+<p>A function that computes a value for each row from a set of related rows (its window) without collapsing them, such as ranks, running totals and <code>LAG</code>. Written with <code>OVER (...)</code>. <a href="../course/08-window-functions/01-over-and-partition.html">OVER and PARTITION BY</a></p>
+<h2 id="year-over-year-yoy">Year-over-year (YoY)</h2>
+<p>The change from the same period one year earlier, such as March 2025 against March 2024. It removes seasonality that month-over-month comparisons include. <a href="../course/10-time-analysis/02-period-over-period.html">Period over period</a></p></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../assets/js/app.js?v=1" defer></script>
+</body>
+</html>

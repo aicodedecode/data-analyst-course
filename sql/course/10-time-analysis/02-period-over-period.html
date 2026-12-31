@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Month-over-month and year-over-year | SQL for Data Analysts</title>
+<meta name="description" content="Month-over-month and year-over-year: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Monthly business reviews open with &quot;revenue was X, up Y% on last month and Z% on last year&quot;, and you are the one who produces those numbers.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/sql/course/10-time-analysis/02-period-over-period.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Month-over-month and year-over-year | SQL for Data Analysts">
+<meta property="og:description" content="Month-over-month and year-over-year: a hands-on SQL lesson for data analysts with runnable queries and auto-checked exercises. Monthly business reviews open with &quot;revenue was X, up Y% on last month and Z% on last year&quot;, and you are the one who produces those numbers.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/sql/course/10-time-analysis/02-period-over-period.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/sql/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=1">
+<script>try{var t=localStorage.getItem('dac-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="is-lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">&gt;_</span><span class="brand-text">Data Analyst Course</span></a>
+    <nav class="main-nav" aria-label="Main"><ul id="nav-list"><li><a href="../../../index.html">Learning path</a></li><li><a href="../../../sql/index.html" aria-current="page">SQL</a></li><li><a href="../../../powerbi/index.html">Power BI</a></li><li><a href="../../../glossary.html">Glossary</a></li><li><a href="../../../certificate/index.html">Certificate</a></li></ul></nav>
+    <div class="head-tools">
+      <a class="icon-btn" href="../../../search.html" aria-label="Search the course (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="track-bar" aria-label="SQL track"><div class="tb-in"><a class="tb-name" href="../../index.html">SQL track</a><ul><li><a href="../../course/index.html" aria-current="page">Course</a></li><li><a href="../../projects/index.html">Case studies</a></li><li><a href="../../interview/index.html">Interview prep</a></li><li><a href="../../reference/index.html">Reference</a></li><li><a href="../../playground.html">Playground</a></li><li><a href="../../exam/index.html">Final exam</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../course/index.html">Course</a></li><li><a href="../../course/10-time-analysis/index.html">10 Time-based analysis</a></li><li aria-current="page">Month-over-month and year-over-year</li></ol></nav>
+<div class="lesson-grid"><nav class="lesson-nav" aria-label="Lessons in this module"><details open class="ln-details"><summary><span class="ln-kicker">Module 10</span><span class="ln-title">Time-based analysis</span></summary><ol><li><a href="../../course/10-time-analysis/01-date-spines.html" data-lesson="10-time-analysis/01-date-spines"><span class="ls-n">1</span><span class="ls-t">Date spines and filling gaps</span></a></li><li><a href="../../course/10-time-analysis/02-period-over-period.html" aria-current="page" data-lesson="10-time-analysis/02-period-over-period"><span class="ls-n">2</span><span class="ls-t">Month-over-month and year-over-year</span></a></li><li><a href="../../course/10-time-analysis/03-cohorts.html" data-lesson="10-time-analysis/03-cohorts"><span class="ls-n">3</span><span class="ls-t">Cohort analysis</span></a></li><li><a href="../../course/10-time-analysis/04-retention-and-churn.html" data-lesson="10-time-analysis/04-retention-and-churn"><span class="ls-n">4</span><span class="ls-t">Retention and churn</span></a></li><li><a href="../../course/10-time-analysis/05-funnels.html" data-lesson="10-time-analysis/05-funnels"><span class="ls-n">5</span><span class="ls-t">Conversion funnels</span></a></li><li><a href="../../course/10-time-analysis/06-sessionization.html" data-lesson="10-time-analysis/06-sessionization"><span class="ls-n">6</span><span class="ls-t">Sessionization</span></a></li><li><a href="../../course/10-time-analysis/quiz.html" class="ls-quiz" data-quiz="10-time-analysis"><span class="ls-n">Q</span><span class="ls-t">Module quiz</span></a></li></ol></details></nav><article class="lesson prose" data-page="10-time-analysis/02-period-over-period"><header class="lesson-head"><p class="kicker">Module 10 · Lesson 2 of 6 · 35 min</p><h1>Month-over-month and year-over-year</h1><p class="job"><span class="job-label">On the job</span> Monthly business reviews open with "revenue was X, up Y% on last month and Z% on last year", and you are the one who produces those numbers.</p><div class="objectives"><h2 class="obj-h">By the end you can</h2><ul><li>Calculate month-over-month change and growth % with LAG and NULLIF</li><li>Calculate year-over-year growth with a self join on the month twelve months earlier</li><li>Compare a partial period fairly with the same period last year</li><li>Build year-to-date totals with a running SUM partitioned by year</li></ul></div><p class="db-note">Every query on this page runs in your browser on a fresh copy of the Brightcart database. <button type="button" class="link-btn" data-open-schema>See the tables</button></p></header><p>The finance lead's monthly review asks three questions: "How did revenue move against last month? Against the
+same month last year? And where are we for the year so far?" Each needs the current number placed next to a
+comparison number on the same row. This lesson shows the reliable ways to get the comparison onto that row.</p>
+<p>All examples use monthly revenue: <code>quantity * unit_price * (1 - discount)</code> from non-cancelled orders.</p>
+<h2 id="month-over-month-with-lag">Month-over-month with LAG</h2>
+<p>Start from one row per month, then let <code>LAG</code> fetch the previous row's value. Growth % is
+<code>(current - previous) / previous * 100</code>.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Revenue and MoM growth, 2024-2025</span></figcaption><div class="ed "><label class="sr-only" for="ed1">SQL editor: Revenue and MoM growth, 2024-2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">date</span>(o.order_date, <span class="s">&#x27;start of month&#x27;</span>) <span class="k">AS</span> month_start,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> o.order_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> month_start
+),
+with_prev <span class="k">AS</span> (
+  <span class="k">SELECT</span> month_start,
+         revenue,
+         <span class="f">LAG</span>(revenue) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> month_start) <span class="k">AS</span> prev_revenue
+  <span class="k">FROM</span> monthly
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, month_start) <span class="k">AS</span> month,
+       <span class="f">ROUND</span>(revenue, <span class="m">2</span>)                 <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(prev_revenue, <span class="m">2</span>)            <span class="k">AS</span> prev_revenue,
+       <span class="f">ROUND</span>(revenue - prev_revenue, <span class="m">2</span>)  <span class="k">AS</span> change,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (revenue - prev_revenue) / <span class="f">NULLIF</span>(prev_revenue, <span class="m">0</span>), <span class="m">1</span>) <span class="k">AS</span> mom_pct
+<span class="k">FROM</span> with_prev
+<span class="k">ORDER</span> <span class="k">BY</span> month_start;
+</code></pre><textarea id="ed1" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH monthly AS (
+  SELECT date(o.order_date, &#x27;start of month&#x27;) AS month_start,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+    AND o.order_date &gt;= &#x27;2024-01-01&#x27;
+  GROUP BY month_start
+),
+with_prev AS (
+  SELECT month_start,
+         revenue,
+         LAG(revenue) OVER (ORDER BY month_start) AS prev_revenue
+  FROM monthly
+)
+SELECT strftime(&#x27;%Y-%m&#x27;, month_start) AS month,
+       ROUND(revenue, 2)                 AS revenue,
+       ROUND(prev_revenue, 2)            AS prev_revenue,
+       ROUND(revenue - prev_revenue, 2)  AS change,
+       ROUND(100.0 * (revenue - prev_revenue) / NULLIF(prev_revenue, 0), 1) AS mom_pct
+FROM with_prev
+ORDER BY month_start;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>One row per month. January 2024 has no previous row, so its comparison columns are <code>NULL</code>, which is honest:
+there is no comparison inside this result. October jumps by roughly 95-105% in both years and December drops by
+about 41%: that is the festive season, not a sudden change in the business. Month-over-month numbers swing with
+seasonality, which is why reviews also show year-over-year.</p>
+<p>Computing <code>LAG</code> once in a CTE keeps the final <code>SELECT</code> readable; repeating the same <code>LAG(...) OVER (...)</code> three
+times works but invites typos.</p>
+<h2 id="guarding-the-division-with-nullif">Guarding the division with NULLIF</h2>
+<p><code>NULLIF(x, 0)</code> returns <code>NULL</code> when <code>x</code> is 0 and <code>x</code> otherwise. Dividing by <code>NULL</code> gives <code>NULL</code>, so a month that
+follows a zero month shows "no growth figure" instead of failing.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">What NULLIF does</span></figcaption><div class="ed "><label class="sr-only" for="ed2">SQL editor: What NULLIF does</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">NULLIF</span>(<span class="m">0</span>, <span class="m">0</span>)            <span class="k">AS</span> zero_becomes_null,
+       <span class="f">NULLIF</span>(<span class="m">250</span>, <span class="m">0</span>)          <span class="k">AS</span> other_values_pass,
+       <span class="m">100.0</span> * <span class="m">50</span> / <span class="f">NULLIF</span>(<span class="m">0</span>, <span class="m">0</span>) <span class="k">AS</span> safe_division;
+</code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT NULLIF(0, 0)            AS zero_becomes_null,
+       NULLIF(250, 0)          AS other_values_pass,
+       100.0 * 50 / NULLIF(0, 0) AS safe_division;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Division by zero is not the same everywhere</span></p><p>SQLite returns <code>NULL</code> for <code>x / 0</code>. MySQL also returns <code>NULL</code> by default (with a warning). PostgreSQL and SQL
+Server stop the query with a "division by zero" error. Writing <code>NULLIF(denominator, 0)</code> every time makes your
+query behave the same in all four.</p></aside>
+<p>Also keep the <code>100.0</code>: with two integers, <code>100 * 3 / 7</code> is integer division in SQLite, PostgreSQL and SQL Server
+and returns 42 instead of 42.86.</p>
+<h2 id="year-over-year-with-a-self-join">Year-over-year with a self join</h2>
+<p>For YoY you could write <code>LAG(revenue, 12)</code>, but that means "12 rows back", not "12 months back". If any month is
+missing, every later comparison is silently shifted. Joining each month to the row dated exactly 12 months earlier
+is safer, because it matches on the date itself.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">2025 revenue vs the same month in 2024</span></figcaption><div class="ed "><label class="sr-only" for="ed3">SQL editor: 2025 revenue vs the same month in 2024</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">date</span>(o.order_date, <span class="s">&#x27;start of month&#x27;</span>) <span class="k">AS</span> month_start,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> month_start
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, cur.month_start)  <span class="k">AS</span> month,
+       <span class="f">ROUND</span>(cur.revenue, <span class="m">2</span>)               <span class="k">AS</span> revenue,
+       <span class="f">ROUND</span>(ly.revenue, <span class="m">2</span>)                <span class="k">AS</span> revenue_last_year,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (cur.revenue - ly.revenue) / <span class="f">NULLIF</span>(ly.revenue, <span class="m">0</span>), <span class="m">1</span>) <span class="k">AS</span> yoy_pct
+<span class="k">FROM</span> monthly <span class="k">AS</span> cur
+<span class="k">LEFT</span> <span class="k">JOIN</span> monthly <span class="k">AS</span> ly
+       <span class="k">ON</span> ly.month_start = <span class="f">date</span>(cur.month_start, <span class="s">&#x27;-12 months&#x27;</span>)
+<span class="k">WHERE</span> cur.month_start &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> cur.month_start;
+</code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH monthly AS (
+  SELECT date(o.order_date, &#x27;start of month&#x27;) AS month_start,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY month_start
+)
+SELECT strftime(&#x27;%Y-%m&#x27;, cur.month_start)  AS month,
+       ROUND(cur.revenue, 2)               AS revenue,
+       ROUND(ly.revenue, 2)                AS revenue_last_year,
+       ROUND(100.0 * (cur.revenue - ly.revenue) / NULLIF(ly.revenue, 0), 1) AS yoy_pct
+FROM monthly AS cur
+LEFT JOIN monthly AS ly
+       ON ly.month_start = date(cur.month_start, &#x27;-12 months&#x27;)
+WHERE cur.month_start &gt;= &#x27;2025-01-01&#x27;
+ORDER BY cur.month_start;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Each 2025 month sits next to its 2024 twin. The <code>LEFT JOIN</code> keeps a month even if last year had no sales, and the
+YoY figure is then <code>NULL</code>. October 2025 is up about 71% on October 2024: a much more useful signal than the
+104% MoM jump, because both Octobers include the festive peak.</p>
+<aside class="callout co-tip"><p class="co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">LAG is fine on a complete series</span></p><p>If the monthly CTE is built on a <a href="01-date-spines.html">date spine</a>, every month is present and
+<code>LAG(revenue, 12) OVER (ORDER BY month_start)</code> is correct. The self join is the safer default when you are not
+sure the series is complete.</p></aside>
+<h2 id="comparing-several-categories-at-once">Comparing several categories at once</h2>
+<p>Add <code>PARTITION BY</code> when the series has more than one category, so <code>LAG</code> never reaches into a different category's
+rows. For a simple two-year comparison, conditional aggregation is often clearer still: one row per category, one
+column per year.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Revenue by channel, 2024 vs 2025</span></figcaption><div class="ed "><label class="sr-only" for="ed4">SQL editor: Revenue by channel, 2024 vs 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> o.channel,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2025-01-01&#x27;</span>
+                      <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> revenue_2024,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+                      <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> revenue_2025
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> o.channel
+<span class="k">ORDER</span> <span class="k">BY</span> o.channel;
+</code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11">SELECT o.channel,
+       ROUND(SUM(CASE WHEN o.order_date &gt;= &#x27;2024-01-01&#x27; AND o.order_date &lt; &#x27;2025-01-01&#x27;
+                      THEN oi.quantity * oi.unit_price * (1 - oi.discount) END), 2) AS revenue_2024,
+       ROUND(SUM(CASE WHEN o.order_date &gt;= &#x27;2025-01-01&#x27; AND o.order_date &lt; &#x27;2026-01-01&#x27;
+                      THEN oi.quantity * oi.unit_price * (1 - oi.discount) END), 2) AS revenue_2025
+FROM orders AS o
+JOIN order_items AS oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+GROUP BY o.channel
+ORDER BY o.channel;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<aside class="callout co-mistake"><p class="co-head"><span class="co-icon" aria-hidden="true">!</span><span class="co-kind">Common mistake</span><span class="co-title">LAG without PARTITION BY on a multi-category series</span></p><p><code>LAG(revenue) OVER (ORDER BY month_start)</code> on a table with one row per channel per month compares Marketplace
+January with Online January, and so on, depending on how ties are ordered. Use
+<code>LAG(revenue) OVER (PARTITION BY channel ORDER BY month_start)</code> so each channel is compared only with itself.</p></aside>
+<h2 id="same-period-last-year">Same period last year</h2>
+<p>On 20 November, November is only two-thirds over. Comparing November-to-date with the whole of October or the
+whole of last November makes this month look terrible. Compare the same date range instead: 1 to 20 November this
+year against 1 to 20 November last year.</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">November 1-20, 2025 vs the same days in 2024</span></figcaption><div class="ed "><label class="sr-only" for="ed5">SQL editor: November 1-20, 2025 vs the same days in 2024</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2025-11-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2025-11-21&#x27;</span>
+                      <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> mtd_2025,
+       <span class="f">ROUND</span>(<span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2024-11-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2024-11-21&#x27;</span>
+                      <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">END</span>), <span class="m">2</span>) <span class="k">AS</span> same_days_2024
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+<span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>;
+</code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT ROUND(SUM(CASE WHEN o.order_date &gt;= &#x27;2025-11-01&#x27; AND o.order_date &lt; &#x27;2025-11-21&#x27;
+                      THEN oi.quantity * oi.unit_price * (1 - oi.discount) END), 2) AS mtd_2025,
+       ROUND(SUM(CASE WHEN o.order_date &gt;= &#x27;2024-11-01&#x27; AND o.order_date &lt; &#x27;2024-11-21&#x27;
+                      THEN oi.quantity * oi.unit_price * (1 - oi.discount) END), 2) AS same_days_2024
+FROM orders AS o
+JOIN order_items AS oi ON oi.order_id = o.order_id
+WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>Both ranges are half-open (<code>&gt;=</code> the first day, <code>&lt;</code> the day after the last), so the time part of <code>order_date</code> never
+cuts off the last day. In production you would compute the boundaries from today's date, for example
+<code>date('now', 'start of month')</code> and <code>date('now', '-1 year')</code>, instead of typing them.</p>
+<h2 id="year-to-date-with-a-running-total">Year-to-date with a running total</h2>
+<p>Year-to-date (YTD) is a running sum that restarts every January. That is <code>SUM(...) OVER (PARTITION BY year ORDER
+BY month)</code>. Combine it with the self join to get "YTD vs last year's YTD at the same point".</p>
+<figure class="sql-run" data-kind="sample"><figcaption><span class="lang">SQL</span><span class="cap">Monthly and YTD revenue, with last year&#x27;s YTD at the same month</span></figcaption><div class="ed "><label class="sr-only" for="ed6">SQL editor: Monthly and YTD revenue, with last year&#x27;s YTD at the same month</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">date</span>(o.order_date, <span class="s">&#x27;start of month&#x27;</span>) <span class="k">AS</span> month_start,
+         <span class="f">SUM</span>(oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount)) <span class="k">AS</span> revenue
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> month_start
+),
+ytd <span class="k">AS</span> (
+  <span class="k">SELECT</span> month_start,
+         revenue,
+         <span class="f">SUM</span>(revenue) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, month_start)
+                            <span class="k">ORDER</span> <span class="k">BY</span> month_start) <span class="k">AS</span> ytd_revenue
+  <span class="k">FROM</span> monthly
+)
+<span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, cur.month_start) <span class="k">AS</span> month,
+       <span class="f">ROUND</span>(cur.ytd_revenue, <span class="m">2</span>)          <span class="k">AS</span> ytd_revenue,
+       <span class="f">ROUND</span>(ly.ytd_revenue, <span class="m">2</span>)           <span class="k">AS</span> ytd_last_year,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (cur.ytd_revenue - ly.ytd_revenue) / <span class="f">NULLIF</span>(ly.ytd_revenue, <span class="m">0</span>), <span class="m">1</span>) <span class="k">AS</span> ytd_growth_pct
+<span class="k">FROM</span> ytd <span class="k">AS</span> cur
+<span class="k">LEFT</span> <span class="k">JOIN</span> ytd <span class="k">AS</span> ly <span class="k">ON</span> ly.month_start = <span class="f">date</span>(cur.month_start, <span class="s">&#x27;-12 months&#x27;</span>)
+<span class="k">WHERE</span> cur.month_start &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> cur.month_start;
+</code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18">WITH monthly AS (
+  SELECT date(o.order_date, &#x27;start of month&#x27;) AS month_start,
+         SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) AS revenue
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY month_start
+),
+ytd AS (
+  SELECT month_start,
+         revenue,
+         SUM(revenue) OVER (PARTITION BY strftime(&#x27;%Y&#x27;, month_start)
+                            ORDER BY month_start) AS ytd_revenue
+  FROM monthly
+)
+SELECT strftime(&#x27;%Y-%m&#x27;, cur.month_start) AS month,
+       ROUND(cur.ytd_revenue, 2)          AS ytd_revenue,
+       ROUND(ly.ytd_revenue, 2)           AS ytd_last_year,
+       ROUND(100.0 * (cur.ytd_revenue - ly.ytd_revenue) / NULLIF(ly.ytd_revenue, 0), 1) AS ytd_growth_pct
+FROM ytd AS cur
+LEFT JOIN ytd AS ly ON ly.month_start = date(cur.month_start, &#x27;-12 months&#x27;)
+WHERE cur.month_start &gt;= &#x27;2025-01-01&#x27;
+ORDER BY cur.month_start;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
+<p>The December row shows the full-year total for both years. The window function runs inside the <code>ytd</code> CTE, before
+the self join and the <code>WHERE</code>, so filtering to 2025 does not break the 2024 running totals.</p>
+<aside class="callout co-dialect"><p class="co-head"><span class="co-icon" aria-hidden="true">≠</span><span class="co-kind">Dialect note</span><span class="co-title">Truncating dates in other databases</span></p><p>The patterns (LAG, NULLIF, self join on a shifted month, running SUM) are identical; only date truncation and
+date arithmetic change.</p></aside>
+<figure class="code dialect"><figcaption><span class="lang">PostgreSQL</span><button type="button" class="btn-copy" aria-label="Copy PostgreSQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">DATE_TRUNC</span>(<span class="s">&#x27;month&#x27;</span>, order_date)::<span class="k">date</span> <span class="k">AS</span> month_start, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="m">1</span>;
+<span class="c">-- shift a month: month_start - INTERVAL &#x27;12 months&#x27;</span></code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">SQL Server (T-SQL)</span><button type="button" class="btn-copy" aria-label="Copy SQL Server (T-SQL) code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">DATEFROMPARTS</span>(<span class="f">YEAR</span>(order_date), <span class="f">MONTH</span>(order_date), <span class="m">1</span>) <span class="k">AS</span> month_start, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="f">DATEFROMPARTS</span>(<span class="f">YEAR</span>(order_date), <span class="f">MONTH</span>(order_date), <span class="m">1</span>);
+<span class="c">-- SQL Server 2022+: DATETRUNC(month, order_date); shift with DATEADD(month, -12, month_start)</span></code></pre></figure>
+<figure class="code dialect"><figcaption><span class="lang">MySQL</span><button type="button" class="btn-copy" aria-label="Copy MySQL code">Copy</button></figcaption><pre tabindex="0"><code><span class="k">SELECT</span> <span class="f">DATE_FORMAT</span>(order_date, <span class="s">&#x27;%Y-%m-01&#x27;</span>) <span class="k">AS</span> month_start, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> month_start;
+<span class="c">-- shift: month_start - INTERVAL 12 MONTH</span></code></pre></figure>
+<h2 id="practice">Practice</h2>
+<section class="ex" id="ex-1" data-ex="10-time-analysis/02-period-over-period#e1" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Order count MoM growth in 2025</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each month of <strong>2025</strong>, count non-cancelled orders and compare with the previous month. Return <code>month</code> (text,
+<code>YYYY-MM</code>), <code>orders</code>, <code>prev_orders</code> (the previous month's count, with December 2024 as the comparison for January
+2025) and <code>mom_pct</code> (growth in percent, rounded to 1 decimal). One row per month, sorted by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: Order count MoM growth in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, order_date) <span class="k">AS</span> month,
+       <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span>
+<span class="k">GROUP</span> <span class="k">BY</span> month
+<span class="k">ORDER</span> <span class="k">BY</span> month;
+</code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="8">SELECT strftime(&#x27;%Y-%m&#x27;, order_date) AS month,
+       COUNT(*) AS orders
+FROM orders
+WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+  AND order_date &gt;= &#x27;2025-01-01&#x27;
+GROUP BY month
+ORDER BY month;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Count orders per month from December 2024 onward, apply <code>LAG(orders) OVER (ORDER BY month)</code> in a CTE, then keep
+only 2025 in the outer query. Use <code>100.0 * (orders - prev_orders) / NULLIF(prev_orders, 0)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, order_date) <span class="k">AS</span> month,
+         <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2024-12-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> month
+),
+with_prev <span class="k">AS</span> (
+  <span class="k">SELECT</span> month, orders,
+         <span class="f">LAG</span>(orders) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> month) <span class="k">AS</span> prev_orders
+  <span class="k">FROM</span> monthly
+)
+<span class="k">SELECT</span> month, orders, prev_orders,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (orders - prev_orders) / <span class="f">NULLIF</span>(prev_orders, <span class="m">0</span>), <span class="m">1</span>) <span class="k">AS</span> mom_pct
+<span class="k">FROM</span> with_prev
+<span class="k">WHERE</span> month &gt;= <span class="s">&#x27;2025-01&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Including December 2024 in the CTE gives January a comparison value. The filter to 2025 runs after LAG has
+looked back, because it is in the outer query. Filtering inside the CTE would leave January with NULL.</p></details><template class="sol-src">WITH monthly AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, order_date) AS month,
+         COUNT(*) AS orders
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+    AND order_date &gt;= &#x27;2024-12-01&#x27;
+  GROUP BY month
+),
+with_prev AS (
+  SELECT month, orders,
+         LAG(orders) OVER (ORDER BY month) AS prev_orders
+  FROM monthly
+)
+SELECT month, orders, prev_orders,
+       ROUND(100.0 * (orders - prev_orders) / NULLIF(prev_orders, 0), 1) AS mom_pct
+FROM with_prev
+WHERE month &gt;= &#x27;2025-01&#x27;
+ORDER BY month;</template></section>
+<section class="ex" id="ex-2" data-ex="10-time-analysis/02-period-over-period#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Regional YoY growth</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Compare each region's revenue in <strong>2025</strong> with <strong>2024</strong>. Return <code>region</code>, <code>revenue_2024</code>, <code>revenue_2025</code> (both the
+sum of <code>quantity * unit_price * (1 - discount)</code> for non-cancelled orders, rounded to 2 decimals) and <code>yoy_pct</code>
+(growth in percent, rounded to 1 decimal). One row per region, sorted by <code>yoy_pct</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: Regional YoY growth</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use two <code>SUM(CASE WHEN ... THEN line revenue END)</code> columns with half-open year ranges in a CTE, then compute the
+percentage from those columns with <code>NULLIF</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> by_year <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.region,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2025-01-01&#x27;</span>
+                  <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">END</span>) <span class="k">AS</span> rev_2024,
+         <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> o.order_date &gt;= <span class="s">&#x27;2025-01-01&#x27;</span> <span class="k">AND</span> o.order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+                  <span class="k">THEN</span> oi.quantity * oi.unit_price * (<span class="m">1</span> - oi.discount) <span class="k">END</span>) <span class="k">AS</span> rev_2025
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
+  <span class="k">WHERE</span> o.status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> o.region
+)
+<span class="k">SELECT</span> region,
+       <span class="f">ROUND</span>(rev_2024, <span class="m">2</span>) <span class="k">AS</span> revenue_2024,
+       <span class="f">ROUND</span>(rev_2025, <span class="m">2</span>) <span class="k">AS</span> revenue_2025,
+       <span class="f">ROUND</span>(<span class="m">100.0</span> * (rev_2025 - rev_2024) / <span class="f">NULLIF</span>(rev_2024, <span class="m">0</span>), <span class="m">1</span>) <span class="k">AS</span> yoy_pct
+<span class="k">FROM</span> by_year
+<span class="k">ORDER</span> <span class="k">BY</span> yoy_pct <span class="k">DESC</span>;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Conditional aggregation puts both years on one row, so growth is simple arithmetic. Compute the percentage from
+the unrounded sums, then round once at the end. International grows fastest in percentage terms from a small base,
+which is worth saying out loud in a review.</p></details><template class="sol-src">WITH by_year AS (
+  SELECT o.region,
+         SUM(CASE WHEN o.order_date &gt;= &#x27;2024-01-01&#x27; AND o.order_date &lt; &#x27;2025-01-01&#x27;
+                  THEN oi.quantity * oi.unit_price * (1 - oi.discount) END) AS rev_2024,
+         SUM(CASE WHEN o.order_date &gt;= &#x27;2025-01-01&#x27; AND o.order_date &lt; &#x27;2026-01-01&#x27;
+                  THEN oi.quantity * oi.unit_price * (1 - oi.discount) END) AS rev_2025
+  FROM orders AS o
+  JOIN order_items AS oi ON oi.order_id = o.order_id
+  WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
+  GROUP BY o.region
+)
+SELECT region,
+       ROUND(rev_2024, 2) AS revenue_2024,
+       ROUND(rev_2025, 2) AS revenue_2025,
+       ROUND(100.0 * (rev_2025 - rev_2024) / NULLIF(rev_2024, 0), 1) AS yoy_pct
+FROM by_year
+ORDER BY yoy_pct DESC;</template></section>
+<section class="ex" id="ex-3" data-ex="10-time-analysis/02-period-over-period#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>Year-to-date order count</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For every month of <strong>2024 and 2025</strong>, return <code>month</code> (text, <code>YYYY-MM</code>), <code>orders</code> (non-cancelled orders that month)
+and <code>ytd_orders</code> (the running total of non-cancelled orders since January of the same year). One row per month,
+sorted by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: Year-to-date order count</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+
+</code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
+</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Aggregate per month, then <code>SUM(orders) OVER (PARTITION BY substr(month, 1, 4) ORDER BY month)</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y-%m&#x27;</span>, order_date) <span class="k">AS</span> month,
+         <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status &lt;&gt; <span class="s">&#x27;Cancelled&#x27;</span>
+    <span class="k">AND</span> order_date &gt;= <span class="s">&#x27;2024-01-01&#x27;</span> <span class="k">AND</span> order_date &lt; <span class="s">&#x27;2026-01-01&#x27;</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> month
+)
+<span class="k">SELECT</span> month,
+       orders,
+       <span class="f">SUM</span>(orders) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> <span class="f">substr</span>(month, <span class="m">1</span>, <span class="m">4</span>) <span class="k">ORDER</span> <span class="k">BY</span> month) <span class="k">AS</span> ytd_orders
+<span class="k">FROM</span> monthly
+<span class="k">ORDER</span> <span class="k">BY</span> month;</code></pre><button type="button" class="btn btn-quiet" data-act="load-solution">Load solution into editor</button><p>Partitioning by the year restarts the running total every January. Without PARTITION BY you would get a running
+total since the start of 2024, which is a "cumulative" figure, not YTD.</p></details><template class="sol-src">WITH monthly AS (
+  SELECT strftime(&#x27;%Y-%m&#x27;, order_date) AS month,
+         COUNT(*) AS orders
+  FROM orders
+  WHERE status &lt;&gt; &#x27;Cancelled&#x27;
+    AND order_date &gt;= &#x27;2024-01-01&#x27; AND order_date &lt; &#x27;2026-01-01&#x27;
+  GROUP BY month
+)
+SELECT month,
+       orders,
+       SUM(orders) OVER (PARTITION BY substr(month, 1, 4) ORDER BY month) AS ytd_orders
+FROM monthly
+ORDER BY month;</template></section>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="chk" data-chk="10-time-analysis/02-period-over-period#c1" data-a="1"><p class="chk-q" id="chk1-q"><span class="chk-n">Question 1</span>Why is <code>LAG(revenue, 12) OVER (ORDER BY month_start)</code> risky for year-over-year comparisons?</p><div class="opts" role="radiogroup" aria-labelledby="chk1-q"><label class="opt"><input type="radio" name="chk1" value="0"><span>LAG cannot look back more than one row</span></label><label class="opt"><input type="radio" name="chk1" value="1"><span>It looks back 12 rows, which is 12 months only if no month is missing from the series</span></label><label class="opt"><input type="radio" name="chk1" value="2"><span>LAG ignores ORDER BY when an offset is given</span></label><label class="opt"><input type="radio" name="chk1" value="3"><span>It returns the next year's value instead of the previous year's</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">LAG counts rows. A missing month shifts every later comparison. A self join on <code>date(month_start, '-12 months')</code>, or a date spine that guarantees every month, avoids the problem.</p></div></div>
+<div class="chk" data-chk="10-time-analysis/02-period-over-period#c2" data-a="2"><p class="chk-q" id="chk2-q"><span class="chk-n">Question 2</span>Revenue last month was 0 and this month it is 5000. What does <code>100.0 * (5000 - 0) / NULLIF(0, 0)</code> return?</p><div class="opts" role="radiogroup" aria-labelledby="chk2-q"><label class="opt"><input type="radio" name="chk2" value="0"><span>0</span></label><label class="opt"><input type="radio" name="chk2" value="1"><span>An error in every database</span></label><label class="opt"><input type="radio" name="chk2" value="2"><span>NULL, because NULLIF turns the 0 into NULL and anything divided by NULL is NULL</span></label><label class="opt"><input type="radio" name="chk2" value="3"><span>100</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Growth from zero is undefined, and NULL says so. Without NULLIF, PostgreSQL and SQL Server would raise a division-by-zero error.</p></div></div>
+<div class="chk" data-chk="10-time-analysis/02-period-over-period#c3" data-a="2"><p class="chk-q" id="chk3-q"><span class="chk-n">Question 3</span>On 10 December, a manager wants to know whether December is on track. Which comparison is fair?</p><div class="opts" role="radiogroup" aria-labelledby="chk3-q"><label class="opt"><input type="radio" name="chk3" value="0"><span>December 1-10 this year vs all of November</span></label><label class="opt"><input type="radio" name="chk3" value="1"><span>December 1-10 this year vs all of December last year</span></label><label class="opt"><input type="radio" name="chk3" value="2"><span>December 1-10 this year vs December 1-10 last year</span></label><label class="opt"><input type="radio" name="chk3" value="3"><span>December 1-10 this year vs the average month of last year</span></label></div><div class="chk-bar"><button type="button" class="btn btn-check" data-act="answer">Check</button></div><div class="chk-fb" role="status" aria-live="polite" hidden><p class="chk-verdict"></p><p class="chk-why">Comparing a partial period with a full period always makes the current period look small. Same days of the same month last year also matches seasonality.</p></div></div>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Growth % = <code>100.0 * (current - previous) / NULLIF(previous, 0)</code>.</li>
+<li><code>LAG</code> works for MoM; for YoY prefer a self join on the month 12 months earlier, unless the series sits on a
+  complete date spine.</li>
+<li>Partition LAG by category on multi-category series.</li>
+<li>Compare partial periods with the same partial period last year, and build YTD with a running SUM partitioned by
+  year.</li>
+</ul><div class="lesson-done" data-lesson="10-time-analysis/02-period-over-period" data-review="Growth % is (current - previous) / previous; get &quot;previous&quot; with LAG or a self join on the shifted date, guard the division with NULLIF, and compare like with like (same months, same days)."><p class="ld-review"><strong>Key idea:</strong> Growth % is (current - previous) / previous; get "previous" with LAG or a self join on the shifted date, guard the division with NULLIF, and compare like with like (same months, same days).</p><button type="button" class="btn btn-primary" data-act="complete">Mark lesson complete</button><p class="ld-note" role="status" aria-live="polite"></p></div><nav class="pager" aria-label="Previous and next lesson"><a class="pg-prev" href="../../course/10-time-analysis/01-date-spines.html"><span>Previous</span>Date spines and filling gaps</a><a class="pg-next" href="../../course/10-time-analysis/03-cohorts.html"><span>Next</span>Cohort analysis</a></nav></article></div>
+</main>
+<footer class="site-foot">
+  <div class="foot-in">
+    <p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. Code under the <a href="https://github.com/aicodedecode/data-analyst-course/blob/main/LICENSE">MIT License</a>, lessons under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../../about.html">About the creators</a> · <a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></p>
+    <p>Brightcart, Contoso-style companies and every person in the datasets are fictional. Your progress is stored only in this browser.</p>
+  </div>
+</footer>
+<script src="../../assets/js/app.js?v=1" defer></script><script src="../../assets/js/sqlcheck.js?v=1" defer></script><script src="../../assets/js/sqlrunner.js?v=1" defer></script><script src="../../assets/js/learn.js?v=1" defer></script>
+</body>
+</html>
