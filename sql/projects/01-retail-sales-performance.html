@@ -118,10 +118,8 @@ WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
 LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <h2 id="tasks">Tasks</h2>
 <p>Work through the tasks in order. Each one adds a piece of the final review.</p>
-<section class="ex" id="ex-1" data-ex="projects/01-retail-sales-performance#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol>
-<li>Sanity-check order statuses</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Before measuring revenue, check what you are excluding. Return one row per order <code>status</code> with <code>orders</code> (the
-number of orders) and <code>pct_of_orders</code> (that count as a percentage of all orders, rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed2">Your answer for: 1. Sanity-check order statuses</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> status, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
+<section class="ex" id="ex-1" data-ex="projects/01-retail-sales-performance#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>1. Sanity-check order statuses</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Before measuring revenue, check what you are excluding. Return one row per order <code>status</code> with <code>orders</code> (the
+number of orders) and <code>pct_of_orders</code> (that count as a percentage of all orders, rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed2">Your answer for: 1\. Sanity-check order statuses</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> status, <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
 <span class="k">FROM</span> orders
 <span class="k">GROUP</span> <span class="k">BY</span> status;
 </code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT status, COUNT(*) AS orders
@@ -137,10 +135,8 @@ total without a second query. Cancelled orders are about 7% of all orders: worth
        ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS pct_of_orders
 FROM orders
 GROUP BY status;</template></section>
-<section class="ex" id="ex-2" data-ex="projects/01-retail-sales-performance#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="2">
-<li>Revenue, orders and AOV by year</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per calendar year with <code>year</code> (text such as <code>'2025'</code>), <code>orders</code> (distinct non-cancelled orders),
-<code>revenue</code> (rounded to 2 decimals) and <code>aov</code> (revenue / orders, rounded to 2 decimals).</p></div><div class="ed "><label class="sr-only" for="ed3">Your answer for: 2. Revenue, orders and AOV by year</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) <span class="k">AS</span> year,
+<section class="ex" id="ex-2" data-ex="projects/01-retail-sales-performance#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>2. Revenue, orders and AOV by year</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per calendar year with <code>year</code> (text such as <code>'2025'</code>), <code>orders</code> (distinct non-cancelled orders),
+<code>revenue</code> (rounded to 2 decimals) and <code>aov</code> (revenue / orders, rounded to 2 decimals).</p></div><div class="ed "><label class="sr-only" for="ed3">Your answer for: 2\. Revenue, orders and AOV by year</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">strftime</span>(<span class="s">&#x27;%Y&#x27;</span>, o.order_date) <span class="k">AS</span> year,
        <span class="f">COUNT</span>(*) <span class="k">AS</span> orders
 <span class="k">FROM</span> orders <span class="k">AS</span> o
 <span class="k">JOIN</span> order_items <span class="k">AS</span> oi <span class="k">ON</span> oi.order_id = o.order_id
@@ -166,11 +162,9 @@ FROM orders AS o
 JOIN order_items AS oi ON oi.order_id = o.order_id
 WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
 GROUP BY year;</template></section>
-<section class="ex" id="ex-3" data-ex="projects/01-retail-sales-performance#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="3">
-<li>Monthly revenue in 2025 against 2024</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Show seasonality and growth together. Return one row per month of 2025 with <code>month</code> (<code>'YYYY-MM'</code>), <code>revenue</code>
+<section class="ex" id="ex-3" data-ex="projects/01-retail-sales-performance#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>3. Monthly revenue in 2025 against 2024</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Show seasonality and growth together. Return one row per month of 2025 with <code>month</code> (<code>'YYYY-MM'</code>), <code>revenue</code>
 (rounded to 2 decimals), <code>revenue_prev_year</code> (the same month of 2024, rounded to 2 decimals) and <code>yoy_pct</code>
-(percentage change from the 2024 month to the 2025 month, rounded to 1 decimal). Sort by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: 3. Monthly revenue in 2025 against 2024</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+(percentage change from the 2024 month to the 2025 month, rounded to 1 decimal). Sort by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: 3\. Monthly revenue in 2025 against 2024</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Build monthly revenue for every month in a CTE, then use <code>LAG(revenue, 12) OVER (ORDER BY month)</code> to fetch the
@@ -215,11 +209,9 @@ SELECT month,
 FROM with_prev
 WHERE month &gt;= &#x27;2025-01&#x27;
 ORDER BY month;</template></section>
-<section class="ex" id="ex-4" data-ex="projects/01-retail-sales-performance#e4" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="4">
-<li>Category mix and margin in 2025</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For orders placed in 2025, return one row per product <code>category</code> with <code>revenue</code>, <code>gross_profit</code> (revenue minus
+<section class="ex" id="ex-4" data-ex="projects/01-retail-sales-performance#e4" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>4. Category mix and margin in 2025</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For orders placed in 2025, return one row per product <code>category</code> with <code>revenue</code>, <code>gross_profit</code> (revenue minus
 <code>unit_cost * quantity</code>), both rounded to 2 decimals, <code>margin_pct</code> (gross profit / revenue * 100, rounded to 1
-decimal) and <code>revenue_share_pct</code> (the category's share of 2025 revenue, rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: 4. Category mix and margin in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+decimal) and <code>revenue_share_pct</code> (the category's share of 2025 revenue, rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: 4\. Category mix and margin in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join <code>products</code> for <code>category</code> and <code>unit_cost</code>. Filter 2025 with a half-open range on <code>order_date</code>. The share
@@ -259,10 +251,8 @@ SELECT category,
        ROUND(100.0 * (revenue - cost) / revenue, 1) AS margin_pct,
        ROUND(100.0 * revenue / SUM(revenue) OVER (), 1) AS revenue_share_pct
 FROM cat;</template></section>
-<section class="ex" id="ex-5" data-ex="projects/01-retail-sales-performance#e5" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="5">
-<li>Regional growth from 2024 to 2025</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per <code>region</code> (from <code>orders.region</code>) with <code>revenue_2024</code> and <code>revenue_2025</code> (each rounded to 2
-decimals) and <code>growth_pct</code> (percentage change from 2024 to 2025, rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: 5. Regional growth from 2024 to 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+<section class="ex" id="ex-5" data-ex="projects/01-retail-sales-performance#e5" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>5. Regional growth from 2024 to 2025</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per <code>region</code> (from <code>orders.region</code>) with <code>revenue_2024</code> and <code>revenue_2025</code> (each rounded to 2
+decimals) and <code>growth_pct</code> (percentage change from 2024 to 2025, rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: 5\. Regional growth from 2024 to 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use conditional aggregation: <code>SUM(CASE WHEN o.order_date &gt;= '2025-01-01' AND o.order_date &lt; '2026-01-01' THEN
@@ -303,10 +293,8 @@ SELECT region,
        ROUND(revenue_2025, 2) AS revenue_2025,
        ROUND(100.0 * (revenue_2025 - revenue_2024) / revenue_2024, 1) AS growth_pct
 FROM r;</template></section>
-<section class="ex" id="ex-6" data-ex="projects/01-retail-sales-performance#e6" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="6">
-<li>Channel performance in 2025</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For orders placed in 2025, return one row per <code>channel</code> with <code>orders</code> (distinct non-cancelled orders), <code>revenue</code>
-(rounded to 2 decimals), <code>aov</code> (rounded to 2 decimals) and <code>revenue_share_pct</code> (rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: 6. Channel performance in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+<section class="ex" id="ex-6" data-ex="projects/01-retail-sales-performance#e6" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>6. Channel performance in 2025</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For orders placed in 2025, return one row per <code>channel</code> with <code>orders</code> (distinct non-cancelled orders), <code>revenue</code>
+(rounded to 2 decimals), <code>aov</code> (rounded to 2 decimals) and <code>revenue_share_pct</code> (rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: 6\. Channel performance in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Same pattern as task 2, grouped by <code>o.channel</code> and filtered to 2025. For the share, wrap the aggregates in a CTE
@@ -343,11 +331,9 @@ SELECT channel,
        ROUND(revenue / orders, 2) AS aov,
        ROUND(100.0 * revenue / SUM(revenue) OVER (), 1) AS revenue_share_pct
 FROM ch;</template></section>
-<section class="ex" id="ex-7" data-ex="projects/01-retail-sales-performance#e7" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="7">
-<li>What discounts cost in margin</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Using all non-cancelled orders (2023 to 2025), return one row per line-level <code>discount</code> value (0, 0.05, 0.1, 0.15,
+<section class="ex" id="ex-7" data-ex="projects/01-retail-sales-performance#e7" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>7. What discounts cost in margin</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Using all non-cancelled orders (2023 to 2025), return one row per line-level <code>discount</code> value (0, 0.05, 0.1, 0.15,
 0.2) with <code>lines</code> (number of order lines), <code>revenue</code> (rounded to 2 decimals), <code>discount_given</code> (the list value given
-away, <code>quantity * unit_price * discount</code>, rounded to 2 decimals) and <code>margin_pct</code> (gross margin %, rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: 7. What discounts cost in margin</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+away, <code>quantity * unit_price * discount</code>, rounded to 2 decimals) and <code>margin_pct</code> (gross margin %, rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: 7\. What discounts cost in margin</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Group by <code>oi.discount</code>. Gross profit is revenue minus <code>oi.quantity * p.unit_cost</code>, so you need <code>products</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> oi.discount,
@@ -372,11 +358,9 @@ JOIN order_items AS oi ON oi.order_id = o.order_id
 JOIN products AS p ON p.product_id = oi.product_id
 WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
 GROUP BY oi.discount;</template></section>
-<section class="ex" id="ex-8" data-ex="projects/01-retail-sales-performance#e8" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="8">
-<li>Return rate by category</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Using all non-cancelled orders, return one row per product <code>category</code> with <code>lines_sold</code> (order lines),
+<section class="ex" id="ex-8" data-ex="projects/01-retail-sales-performance#e8" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>8. Return rate by category</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Using all non-cancelled orders, return one row per product <code>category</code> with <code>lines_sold</code> (order lines),
 <code>lines_returned</code> (lines that appear in <code>returns</code>), <code>return_rate_pct</code> (returned / sold * 100, rounded to 2
-decimals) and <code>refunds</code> (total <code>refund_amount</code>, rounded to 2 decimals; 0 if none).</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: 8. Return rate by category</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+decimals) and <code>refunds</code> (total <code>refund_amount</code>, rounded to 2 decimals; 0 if none).</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: 8\. Return rate by category</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>LEFT JOIN <code>returns</code> on <code>order_item_id</code> so lines without a return stay in the count. <code>COUNT(r.return_id)</code> counts
@@ -402,12 +386,10 @@ JOIN products AS p ON p.product_id = oi.product_id
 LEFT JOIN returns AS r ON r.order_item_id = oi.order_item_id
 WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
 GROUP BY p.category;</template></section>
-<section class="ex" id="ex-9" data-ex="projects/01-retail-sales-performance#e9" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="9">
-<li>Top 10 customers by revenue</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return the ten customers with the highest revenue across 2023 to 2025: <code>customer_id</code>, <code>customer_name</code> (first and
+<section class="ex" id="ex-9" data-ex="projects/01-retail-sales-performance#e9" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>9. Top 10 customers by revenue</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return the ten customers with the highest revenue across 2023 to 2025: <code>customer_id</code>, <code>customer_name</code> (first and
 last name separated by one space), <code>segment</code>, <code>orders</code> (distinct non-cancelled orders), <code>revenue</code> (rounded to 2
 decimals) and <code>revenue_share_pct</code> (share of all customers' revenue, rounded to 2 decimals). Sort by revenue
-descending, then <code>customer_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: 9. Top 10 customers by revenue</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+descending, then <code>customer_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: 9\. Top 10 customers by revenue</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Aggregate per customer in a CTE, compute the share with <code>SUM(revenue) OVER ()</code> before you limit to ten rows
@@ -460,12 +442,10 @@ FROM shared AS s
 JOIN customers AS cu ON cu.customer_id = s.customer_id
 ORDER BY s.revenue DESC, s.customer_id
 LIMIT 10;</template></section>
-<section class="ex" id="ex-10" data-ex="projects/01-retail-sales-performance#e10" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="10">
-<li>Revenue concentration in the top 10% of customers</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Split buying customers into ten equal groups by total revenue (2023 to 2025, cancelled excluded) and return one
+<section class="ex" id="ex-10" data-ex="projects/01-retail-sales-performance#e10" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>10. Revenue concentration in the top 10% of customers</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Split buying customers into ten equal groups by total revenue (2023 to 2025, cancelled excluded) and return one
 row with <code>customers</code> (number of buying customers), <code>top_decile_customers</code> (customers in the highest group) and
 <code>top_decile_share_pct</code> (that group's share of revenue, rounded to 1 decimal). Use <code>NTILE(10)</code> ordered by revenue
-descending, then <code>customer_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: 10. Revenue concentration in the top 10% of customers</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+descending, then <code>customer_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: 10\. Revenue concentration in the top 10% of customers</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Aggregate revenue per customer, assign <code>NTILE(10) OVER (ORDER BY revenue DESC, customer_id)</code> in a second CTE, then

@@ -143,11 +143,9 @@ posting it matches, so a line with 30 postings counts its budget 30 times. Aggre
 month, account and cost center (or coarser) before you join, and compare totals on both sides as a check.</p></aside>
 <h2 id="tasks">Tasks</h2>
 <p>Work through the tasks in order. Each one adds a section to the variance commentary.</p>
-<section class="ex" id="ex-1" data-ex="projects/05-finance-budget-variance#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol>
-<li>Confirm the sign convention</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Before you rely on <code>SUM(amount)</code> as operating profit, prove the signs. Return one row per <code>account_type</code> with
+<section class="ex" id="ex-1" data-ex="projects/05-finance-budget-variance#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>1. Confirm the sign convention</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Before you rely on <code>SUM(amount)</code> as operating profit, prove the signs. Return one row per <code>account_type</code> with
 <code>postings</code> (number of ledger rows), <code>positive_postings</code> (rows with <code>amount &gt; 0</code>) and <code>negative_postings</code> (rows with
-<code>amount &lt; 0</code>).</p></div><div class="ed "><label class="sr-only" for="ed2">Your answer for: 1. Confirm the sign convention</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> a.account_type, <span class="f">COUNT</span>(*) <span class="k">AS</span> postings
+<code>amount &lt; 0</code>).</p></div><div class="ed "><label class="sr-only" for="ed2">Your answer for: 1\. Confirm the sign convention</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> a.account_type, <span class="f">COUNT</span>(*) <span class="k">AS</span> postings
 <span class="k">FROM</span> gl_transactions <span class="k">AS</span> t
 <span class="k">JOIN</span> gl_accounts <span class="k">AS</span> a <span class="k">ON</span> a.account_id = t.account_id
 <span class="k">GROUP</span> <span class="k">BY</span> a.account_type;
@@ -170,11 +168,9 @@ credit notes break this pattern; this check is how you find them before they dis
 FROM gl_transactions AS t
 JOIN gl_accounts AS a ON a.account_id = t.account_id
 GROUP BY a.account_type;</template></section>
-<section class="ex" id="ex-2" data-ex="projects/05-finance-budget-variance#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="2">
-<li>Annual profit and loss</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per calendar <code>year</code> (text such as <code>'2025'</code>) with <code>revenue</code>, <code>cogs</code> and <code>opex</code> (each as a positive
+<section class="ex" id="ex-2" data-ex="projects/05-finance-budget-variance#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>2. Annual profit and loss</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per calendar <code>year</code> (text such as <code>'2025'</code>) with <code>revenue</code>, <code>cogs</code> and <code>opex</code> (each as a positive
 amount), <code>gross_profit</code>, <code>operating_profit</code> (negative means a loss), all rounded to 2 decimals, and
-<code>gross_margin_pct</code> (rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed3">Your answer for: 2. Annual profit and loss</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+<code>gross_margin_pct</code> (rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed3">Your answer for: 2\. Annual profit and loss</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use conditional aggregation on <code>account_type</code>: <code>SUM(CASE WHEN a.account_type = 'COGS' THEN -t.amount ELSE 0 END)</code>
@@ -214,11 +210,9 @@ SELECT year,
        ROUND(opex, 2) AS opex,
        ROUND(revenue - cogs - opex, 2) AS operating_profit
 FROM pnl;</template></section>
-<section class="ex" id="ex-3" data-ex="projects/05-finance-budget-variance#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="3">
-<li>Monthly P&amp;L for 2025</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per month of 2025 with <code>month</code> (<code>'YYYY-MM'</code>), <code>revenue</code> (rounded to 2 decimals), <code>gross_margin_pct</code>
+<section class="ex" id="ex-3" data-ex="projects/05-finance-budget-variance#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>3. Monthly P&amp;L for 2025</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per month of 2025 with <code>month</code> (<code>'YYYY-MM'</code>), <code>revenue</code> (rounded to 2 decimals), <code>gross_margin_pct</code>
 (rounded to 1 decimal), <code>opex</code> (positive, rounded to 2 decimals) and <code>operating_profit</code> (rounded to 2 decimals).
-Sort by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: 3. Monthly P&amp;L for 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+Sort by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: 3\. Monthly P&amp;L for 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Same conditional aggregation as task 2, grouped by <code>strftime('%Y-%m', t.txn_date)</code>. Filter with a half-open range:
@@ -262,11 +256,9 @@ SELECT month,
        ROUND(operating_profit, 2) AS operating_profit
 FROM m
 ORDER BY month;</template></section>
-<section class="ex" id="ex-4" data-ex="projects/05-finance-budget-variance#e4" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="4">
-<li>Cost growth by account, 2024 to 2025</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Compare each cost line's growth with revenue growth (+14.9%). For every COGS and Expense account, return
+<section class="ex" id="ex-4" data-ex="projects/05-finance-budget-variance#e4" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>4. Cost growth by account, 2024 to 2025</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Compare each cost line's growth with revenue growth (+14.9%). For every COGS and Expense account, return
 <code>account_name</code>, <code>spend_2024</code> and <code>spend_2025</code> (positive amounts, rounded to 2 decimals) and <code>growth_pct</code> (rounded to
-1 decimal). Sort by <code>growth_pct</code> descending, then <code>account_name</code>.</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: 4. Cost growth by account, 2024 to 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+1 decimal). Sort by <code>growth_pct</code> descending, then <code>account_name</code>.</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: 4\. Cost growth by account, 2024 to 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use conditional aggregation on the year: <code>SUM(CASE WHEN t.txn_date &lt; '2025-01-01' THEN -t.amount END)</code>. Exclude
@@ -300,12 +292,10 @@ SELECT account_name,
        ROUND(100.0 * (spend_2025 - spend_2024) / spend_2024, 1) AS growth_pct
 FROM spend
 ORDER BY growth_pct DESC, account_name;</template></section>
-<section class="ex" id="ex-5" data-ex="projects/05-finance-budget-variance#e5" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="5">
-<li>Full-year 2025 actual against budget by account</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per account for 2025 with <code>account_id</code>, <code>account_name</code>, <code>account_type</code>, <code>budget</code> and <code>actual</code> (both
+<section class="ex" id="ex-5" data-ex="projects/05-finance-budget-variance#e5" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>5. Full-year 2025 actual against budget by account</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per account for 2025 with <code>account_id</code>, <code>account_name</code>, <code>account_type</code>, <code>budget</code> and <code>actual</code> (both
 positive amounts, rounded to 2 decimals), <code>variance</code> (actual minus budget, rounded to 2 decimals), <code>variance_pct</code>
 (variance / budget * 100, rounded to 1 decimal) and <code>status</code> (<code>'Favorable'</code> or <code>'Unfavorable'</code> as defined in the
-brief). Sort by <code>account_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: 5. Full-year 2025 actual against budget by account</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+brief). Sort by <code>account_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: 5\. Full-year 2025 actual against budget by account</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Build two CTEs, one for 2025 actuals per account and one for 2025 budget per account (<code>budget_month &gt;= '2025-01' AND
@@ -376,12 +366,10 @@ FROM gl_accounts AS a
 JOIN budget AS b ON b.account_id = a.account_id
 JOIN actual AS x ON x.account_id = a.account_id
 ORDER BY a.account_id;</template></section>
-<section class="ex" id="ex-6" data-ex="projects/05-finance-budget-variance#e6" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="6">
-<li>Flag account-months more than 10% over budget</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Finance's rule is to explain any cost line that overruns its budget by more than 10% in a month. For 2025, return
+<section class="ex" id="ex-6" data-ex="projects/05-finance-budget-variance#e6" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>6. Flag account-months more than 10% over budget</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Finance's rule is to explain any cost line that overruns its budget by more than 10% in a month. For 2025, return
 one row per month and COGS or Expense account where actual spend is more than 10% above budget: <code>month</code>
 (<code>'YYYY-MM'</code>), <code>account_name</code>, <code>budget</code> and <code>actual</code> (positive, rounded to 2 decimals) and <code>over_pct</code> ((actual -
-budget) / budget * 100, rounded to 1 decimal). Aggregate across cost centers. Sort by <code>month</code>, then <code>account_name</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: 6. Flag account-months more than 10% over budget</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+budget) / budget * 100, rounded to 1 decimal). Aggregate across cost centers. Sort by <code>month</code>, then <code>account_name</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: 6\. Flag account-months more than 10% over budget</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Aggregate actuals to month and account, aggregate budgets to month and account, LEFT JOIN actuals onto the budget,
@@ -441,11 +429,9 @@ LEFT JOIN actual AS x ON x.month = b.month AND x.account_id = b.account_id
 WHERE a.account_type &lt;&gt; &#x27;Revenue&#x27;
   AND COALESCE(x.actual, 0) &gt; 1.1 * b.budget
 ORDER BY b.month, a.account_name;</template></section>
-<section class="ex" id="ex-7" data-ex="projects/05-finance-budget-variance#e7" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="7">
-<li>Drill into festive-season marketing by cost center</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Explain the marketing overrun. For account 6200 (Marketing) in October and November 2025 combined, return one row per
+<section class="ex" id="ex-7" data-ex="projects/05-finance-budget-variance#e7" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>7. Drill into festive-season marketing by cost center</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Explain the marketing overrun. For account 6200 (Marketing) in October and November 2025 combined, return one row per
 <code>cost_center</code> with <code>budget</code> and <code>actual</code> (positive, rounded to 2 decimals), <code>variance</code> (actual minus budget, rounded
-to 2 decimals) and <code>over_pct</code> (rounded to 1 decimal). Sort by <code>variance</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: 7. Drill into festive-season marketing by cost center</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+to 2 decimals) and <code>over_pct</code> (rounded to 1 decimal). Sort by <code>variance</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: 7\. Drill into festive-season marketing by cost center</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Filter postings with <code>t.txn_date &gt;= '2025-10-01' AND t.txn_date &lt; '2025-12-01'</code> and budgets with
@@ -496,11 +482,9 @@ SELECT b.cost_center,
 FROM budget AS b
 JOIN actual AS x ON x.cost_center = b.cost_center
 ORDER BY variance DESC;</template></section>
-<section class="ex" id="ex-8" data-ex="projects/05-finance-budget-variance#e8" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="8">
-<li>Operating expenses by cost center, 2025</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per <code>cost_center</code> for 2025 Expense accounts only (exclude COGS) with <code>budget</code> and <code>actual</code> (positive,
+<section class="ex" id="ex-8" data-ex="projects/05-finance-budget-variance#e8" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>8. Operating expenses by cost center, 2025</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per <code>cost_center</code> for 2025 Expense accounts only (exclude COGS) with <code>budget</code> and <code>actual</code> (positive,
 rounded to 2 decimals), <code>variance</code> (actual minus budget, rounded to 2 decimals) and <code>variance_pct</code> (rounded to 1
-decimal). Sort by <code>variance</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: 8. Operating expenses by cost center, 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+decimal). Sort by <code>variance</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: 8\. Operating expenses by cost center, 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Same two-CTE pattern as task 5, but group by <code>cost_center</code> and keep only <code>account_type = 'Expense'</code> on both sides
@@ -556,12 +540,10 @@ SELECT b.cost_center,
 FROM budget AS b
 JOIN actual AS x ON x.cost_center = b.cost_center
 ORDER BY variance DESC;</template></section>
-<section class="ex" id="ex-9" data-ex="projects/05-finance-budget-variance#e9" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="9">
-<li>Cumulative year-to-date operating profit against budget</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>The CFO wants to see when in 2025 the company got ahead of or behind budget. Return one row per month of 2025 with
+<section class="ex" id="ex-9" data-ex="projects/05-finance-budget-variance#e9" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>9. Cumulative year-to-date operating profit against budget</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>The CFO wants to see when in 2025 the company got ahead of or behind budget. Return one row per month of 2025 with
 <code>month</code>, <code>actual_op</code> and <code>budget_op</code> (that month's operating profit, actual and budgeted), <code>ytd_actual</code> and
 <code>ytd_budget</code> (running totals from January), and <code>ytd_variance</code> (ytd_actual minus ytd_budget), all rounded to 2
-decimals. Budgeted operating profit is revenue budget minus all cost budgets. Sort by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: 9. Cumulative year-to-date operating profit against budget</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+decimals. Budgeted operating profit is revenue budget minus all cost budgets. Sort by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: 9\. Cumulative year-to-date operating profit against budget</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Monthly actual operating profit is <code>SUM(amount)</code>. Monthly budget operating profit is
@@ -618,12 +600,10 @@ SELECT b.month,
 FROM budget AS b
 JOIN actual AS x ON x.month = b.month
 ORDER BY b.month;</template></section>
-<section class="ex" id="ex-10" data-ex="projects/05-finance-budget-variance#e10" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="10">
-<li>Budget-to-actual bridge</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Close the commentary with a bridge from budgeted to actual 2025 operating profit. Return one row per <code>account_type</code>
+<section class="ex" id="ex-10" data-ex="projects/05-finance-budget-variance#e10" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>10. Budget-to-actual bridge</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Close the commentary with a bridge from budgeted to actual 2025 operating profit. Return one row per <code>account_type</code>
 with <code>budget_impact</code> (budgeted contribution to operating profit: positive for revenue, negative for costs),
 <code>actual_impact</code> (actual contribution, which is <code>SUM(amount)</code>) and <code>profit_effect</code> (actual_impact minus
-budget_impact, so a positive number helped profit), all rounded to 2 decimals. Sort by <code>account_type</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: 10. Budget-to-actual bridge</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+budget_impact, so a positive number helped profit), all rounded to 2 decimals. Sort by <code>account_type</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: 10\. Budget-to-actual bridge</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Give budget amounts the ledger's sign with <code>CASE WHEN account_type = 'Revenue' THEN budget_amount ELSE

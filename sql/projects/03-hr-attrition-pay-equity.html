@@ -101,10 +101,8 @@ LEFT JOIN employees AS m ON m.employee_id = e.manager_id
 WHERE e.termination_date IS NULL
 LIMIT 10;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run <kbd>Ctrl Enter</kbd></button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ed-out"></div></figure>
 <h2 id="tasks">Tasks</h2>
-<section class="ex" id="ex-1" data-ex="projects/03-hr-attrition-pay-equity#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol>
-<li>Department snapshot</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per department with <code>department_name</code>, <code>active_headcount</code> (active employees), <code>leavers</code> (employees
-who have left, at any time) and <code>avg_active_salary</code> (average salary of active employees, rounded to 0 decimals).</p></div><div class="ed "><label class="sr-only" for="ed2">Your answer for: 1. Department snapshot</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> d.department_name, <span class="f">COUNT</span>(*) <span class="k">AS</span> employees
+<section class="ex" id="ex-1" data-ex="projects/03-hr-attrition-pay-equity#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>1. Department snapshot</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per department with <code>department_name</code>, <code>active_headcount</code> (active employees), <code>leavers</code> (employees
+who have left, at any time) and <code>avg_active_salary</code> (average salary of active employees, rounded to 0 decimals).</p></div><div class="ed "><label class="sr-only" for="ed2">Your answer for: 1\. Department snapshot</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> d.department_name, <span class="f">COUNT</span>(*) <span class="k">AS</span> employees
 <span class="k">FROM</span> employees <span class="k">AS</span> e
 <span class="k">JOIN</span> departments <span class="k">AS</span> d <span class="k">ON</span> d.department_id = e.department_id
 <span class="k">GROUP</span> <span class="k">BY</span> d.department_name;
@@ -126,11 +124,9 @@ leavers, and AVG ignores NULLs, so the average covers active staff only.</p></de
 FROM employees AS e
 JOIN departments AS d ON d.department_id = e.department_id
 GROUP BY d.department_name;</template></section>
-<section class="ex" id="ex-2" data-ex="projects/03-hr-attrition-pay-equity#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="2">
-<li>Hires, leavers and headcount by year</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each year from 2019 to 2025, return <code>year</code> (integer), <code>hires</code> (employees hired that year), <code>leavers</code>
+<section class="ex" id="ex-2" data-ex="projects/03-hr-attrition-pay-equity#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>2. Hires, leavers and headcount by year</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each year from 2019 to 2025, return <code>year</code> (integer), <code>hires</code> (employees hired that year), <code>leavers</code>
 (employees terminated that year) and <code>year_end_headcount</code> (employees hired on or before 31 December of that year
-and not terminated on or before that date). Sort by <code>year</code>.</p></div><div class="ed "><label class="sr-only" for="ed3">Your answer for: 2. Hires, leavers and headcount by year</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+and not terminated on or before that date). Sort by <code>year</code>.</p></div><div class="ed "><label class="sr-only" for="ed3">Your answer for: 2\. Hires, leavers and headcount by year</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Create the list of years with a recursive CTE or <code>VALUES</code>, then use scalar subqueries (or a join with conditional
@@ -163,11 +159,9 @@ FROM years AS y
 CROSS JOIN employees AS e
 GROUP BY y.year
 ORDER BY y.year;</template></section>
-<section class="ex" id="ex-3" data-ex="projects/03-hr-attrition-pay-equity#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="3">
-<li>Annual attrition rate</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For 2022 to 2025, return <code>year</code>, <code>start_headcount</code> (employees hired before 1 January and not terminated before 1
+<section class="ex" id="ex-3" data-ex="projects/03-hr-attrition-pay-equity#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>3. Annual attrition rate</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For 2022 to 2025, return <code>year</code>, <code>start_headcount</code> (employees hired before 1 January and not terminated before 1
 January), <code>end_headcount</code> (as in task 2), <code>leavers</code> and <code>attrition_pct</code> (leavers / average of start and end
-headcount * 100, rounded to 1 decimal). Sort by <code>year</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: 3. Annual attrition rate</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+headcount * 100, rounded to 1 decimal). Sort by <code>year</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: 3\. Annual attrition rate</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Reuse the years-by-employees pattern. Start headcount: <code>hire_date &lt; year || '-01-01'</code> and termination NULL or on or
@@ -213,11 +207,9 @@ SELECT year, start_headcount, end_headcount, leavers,
        ROUND(100.0 * leavers / ((start_headcount + end_headcount) / 2.0), 1) AS attrition_pct
 FROM counts
 ORDER BY year;</template></section>
-<section class="ex" id="ex-4" data-ex="projects/03-hr-attrition-pay-equity#e4" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="4">
-<li>Which departments lose people</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per department that has ever had a leaver, with <code>department_name</code>, <code>ever_employed</code> (all employees,
+<section class="ex" id="ex-4" data-ex="projects/03-hr-attrition-pay-equity#e4" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>4. Which departments lose people</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per department that has ever had a leaver, with <code>department_name</code>, <code>ever_employed</code> (all employees,
 past and present), <code>leavers</code> and <code>left_pct</code> (leavers / ever employed * 100, rounded to 1 decimal). Sort by
-<code>left_pct</code> descending, then <code>department_name</code>.</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: 4. Which departments lose people</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+<code>left_pct</code> descending, then <code>department_name</code>.</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: 4\. Which departments lose people</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Group by department and keep groups with <code>HAVING SUM(CASE WHEN termination_date IS NOT NULL THEN 1 ELSE 0 END) &gt; 0</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">SELECT</span> d.department_name,
@@ -239,12 +231,10 @@ JOIN departments AS d ON d.department_id = e.department_id
 GROUP BY d.department_name
 HAVING SUM(CASE WHEN e.termination_date IS NOT NULL THEN 1 ELSE 0 END) &gt; 0
 ORDER BY left_pct DESC, d.department_name;</template></section>
-<section class="ex" id="ex-5" data-ex="projects/03-hr-attrition-pay-equity#e5" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="5">
-<li>Attrition by tenure band</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Put every employee in a tenure band, <code>'Under 1 year'</code>, <code>'1 to 2 years'</code>, <code>'2 to 4 years'</code> or <code>'4 years or more'</code>
+<section class="ex" id="ex-5" data-ex="projects/03-hr-attrition-pay-equity#e5" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>5. Attrition by tenure band</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Put every employee in a tenure band, <code>'Under 1 year'</code>, <code>'1 to 2 years'</code>, <code>'2 to 4 years'</code> or <code>'4 years or more'</code>
 (lower bound inclusive), using tenure to <code>termination_date</code> or to <code>'2025-12-31'</code> for active staff. Return
 <code>tenure_band</code>, <code>employees</code>, <code>leavers</code> and <code>left_pct</code> (rounded to 1 decimal), sorted from the shortest band to the
-longest.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: 5. Attrition by tenure band</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+longest.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: 5\. Attrition by tenure band</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Compute tenure in years with <code>(julianday(COALESCE(termination_date, '2025-12-31')) - julianday(hire_date)) /
@@ -296,12 +286,10 @@ GROUP BY tenure_band
 ORDER BY CASE tenure_band
            WHEN &#x27;Under 1 year&#x27; THEN 1 WHEN &#x27;1 to 2 years&#x27; THEN 2
            WHEN &#x27;2 to 4 years&#x27; THEN 3 ELSE 4 END;</template></section>
-<section class="ex" id="ex-6" data-ex="projects/03-hr-attrition-pay-equity#e6" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="6">
-<li>Pay by gender within job title</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Compare like with like. For active employees, return one row per <code>job_title</code> that has at least 3 women and at
+<section class="ex" id="ex-6" data-ex="projects/03-hr-attrition-pay-equity#e6" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>6. Pay by gender within job title</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Compare like with like. For active employees, return one row per <code>job_title</code> that has at least 3 women and at
 least 3 men, with <code>job_title</code>, <code>women</code>, <code>men</code>, <code>avg_salary_women</code>, <code>avg_salary_men</code> (both rounded to 0 decimals)
 and <code>gap_pct</code> ((men's average - women's average) / men's average * 100, rounded to 1 decimal; positive means
-women are paid less). Sort by <code>gap_pct</code> descending, then <code>job_title</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: 6. Pay by gender within job title</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+women are paid less). Sort by <code>gap_pct</code> descending, then <code>job_title</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: 6\. Pay by gender within job title</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Group active employees by <code>job_title</code> with <code>SUM(CASE WHEN gender = 'F' THEN 1 ELSE 0 END)</code> and
@@ -342,12 +330,10 @@ SELECT job_title, women, men,
        ROUND(100.0 * (avg_m - avg_f) / avg_m, 1) AS gap_pct
 FROM t
 ORDER BY gap_pct DESC, job_title;</template></section>
-<section class="ex" id="ex-7" data-ex="projects/03-hr-attrition-pay-equity#e7" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="7">
-<li>Raw gap versus like-for-like gap</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row with <code>raw_gap_pct</code> (company-wide average salary of active men minus that of active women, divided
+<section class="ex" id="ex-7" data-ex="projects/03-hr-attrition-pay-equity#e7" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>7. Raw gap versus like-for-like gap</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row with <code>raw_gap_pct</code> (company-wide average salary of active men minus that of active women, divided
 by the men's average * 100, rounded to 1 decimal) and <code>adjusted_gap_pct</code>: for each active woman whose job title
 has at least one active man, divide her salary by the average salary of active men in her title; the adjusted gap
-is (1 - the average of those ratios) * 100, rounded to 1 decimal. Positive values mean women are paid less.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: 7. Raw gap versus like-for-like gap</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+is (1 - the average of those ratios) * 100, rounded to 1 decimal. Positive values mean women are paid less.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: 7\. Raw gap versus like-for-like gap</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Build a CTE of active employees with known gender and a second CTE with the men's average per <code>job_title</code>. Join
@@ -392,12 +378,10 @@ SELECT
    FROM active AS a
    JOIN men_by_title AS m ON m.job_title = a.job_title
    WHERE a.gender = &#x27;F&#x27;) AS adjusted_gap_pct;</template></section>
-<section class="ex" id="ex-8" data-ex="projects/03-hr-attrition-pay-equity#e8" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="8">
-<li>Raises by year</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Using <code>salary_history</code>, compute each raise as the percentage change from the previous salary row of the same
+<section class="ex" id="ex-8" data-ex="projects/03-hr-attrition-pay-equity#e8" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>8. Raises by year</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Using <code>salary_history</code>, compute each raise as the percentage change from the previous salary row of the same
 employee. Return one row per year of <code>effective_date</code> with <code>year</code> (text), <code>raises</code>, <code>avg_raise_pct</code>,
 <code>min_raise_pct</code> and <code>max_raise_pct</code> (each rounded to 2 decimals). Exclude hiring rows, which have no previous
-salary. Sort by <code>year</code>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: 8. Raises by year</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+salary. Sort by <code>year</code>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: 8\. Raises by year</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>LAG(salary) OVER (PARTITION BY employee_id ORDER BY effective_date)</code> gives the previous salary. Filter
@@ -429,11 +413,9 @@ FROM h
 WHERE previous_salary IS NOT NULL
 GROUP BY year
 ORDER BY year;</template></section>
-<section class="ex" id="ex-9" data-ex="projects/03-hr-attrition-pay-equity#e9" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="9">
-<li>Do raises follow performance?</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For the April 2025 revision, return one row per <code>performance_rating</code> (from <code>employees</code>) with <code>performance_rating</code>,
+<section class="ex" id="ex-9" data-ex="projects/03-hr-attrition-pay-equity#e9" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>9. Do raises follow performance?</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For the April 2025 revision, return one row per <code>performance_rating</code> (from <code>employees</code>) with <code>performance_rating</code>,
 <code>raises</code> (number of 2025 raises) and <code>avg_raise_pct</code> (rounded to 2 decimals). Sort by <code>performance_rating</code>
-ascending.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: 9. Do raises follow performance?</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+ascending.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: 9\. Do raises follow performance?</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Compute raises as in task 8, keep rows where <code>effective_date</code> starts with <code>'2025'</code>, then join <code>employees</code> for the
@@ -469,11 +451,9 @@ WHERE h.previous_salary IS NOT NULL
   AND h.effective_date &lt;  &#x27;2026-01-01&#x27;
 GROUP BY e.performance_rating
 ORDER BY e.performance_rating;</template></section>
-<section class="ex" id="ex-10" data-ex="projects/03-hr-attrition-pay-equity#e10" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="10">
-<li>Span of control</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per manager who has at least one active direct report, with <code>manager_id</code>, <code>manager_name</code> (first
+<section class="ex" id="ex-10" data-ex="projects/03-hr-attrition-pay-equity#e10" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>10. Span of control</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per manager who has at least one active direct report, with <code>manager_id</code>, <code>manager_name</code> (first
 and last name separated by a space), <code>job_title</code> (the manager's) and <code>direct_reports</code> (active employees whose
-<code>manager_id</code> is that manager). Sort by <code>direct_reports</code> descending, then <code>manager_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: 10. Span of control</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+<code>manager_id</code> is that manager). Sort by <code>direct_reports</code> descending, then <code>manager_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: 10\. Span of control</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Self join: <code>employees AS e JOIN employees AS m ON m.employee_id = e.manager_id</code>, filter <code>e.termination_date IS

@@ -12,7 +12,7 @@ import json, os, sys, urllib.request, urllib.error
 from playwright.sync_api import sync_playwright, expect
 
 BASE = next((a for a in sys.argv[1:] if a.startswith("http")), "http://127.0.0.1:8765/powerbi-analyst-course/")
-AXE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor", "axe.min.js")
+AXE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "vendor", "axe.min.js")
 results, console_problems = [], []
 
 
@@ -73,7 +73,7 @@ def run():
         with page.expect_navigation():
             page.keyboard.press("Enter")
         page.wait_for_load_state("networkidle")
-        check("arrow + Enter opens a search result", "/powerbi-analyst-course/" in page.url and page.url != BASE, page.url)
+        check("arrow + Enter opens a search result", "/data-analyst-course/powerbi/" in page.url and page.url != BASE, page.url)
 
         page.goto(BASE + "search.html?q=query%20folding", wait_until="networkidle")
         page.wait_for_selector("#search-page-results li")
@@ -254,7 +254,7 @@ def run():
         page2.on("pageerror", lambda e: console_problems.append(f"{page2.url} pageerror: {e}"))
         r = page2.goto(BASE + "this/does/not/exist.html", wait_until="networkidle")
         check("unknown URL returns 404 status", r.status == 404, str(r.status))
-        check("404 page renders its heading", "not in the report" in page2.inner_text("h1"))
+        check("404 page renders its heading", "Page not found" in page2.inner_text("h1"))
         font = page2.evaluate("getComputedStyle(document.querySelector('h1')).fontFamily")
         check("404 page loads site CSS from any depth", "Fraunces" in font, font)
         browser.close()

@@ -122,12 +122,10 @@ FROM months;</textarea></div><div class="ed-bar"><button type="button" class="bt
 <p>The result has one row per month of 2025. <code>date(month_start, '+1 month', '-1 day')</code> is the reliable way to get a
 month's last day in SQLite, because it handles 28, 30 and 31-day months for you.</p>
 <h2 id="tasks">Tasks</h2>
-<section class="ex" id="ex-1" data-ex="projects/04-subscription-retention#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol>
-<li>Check the data before you measure</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row with <code>subscriptions</code> (all rows), <code>customers</code> (distinct customers with a subscription), <code>active</code>
+<section class="ex" id="ex-1" data-ex="projects/04-subscription-retention#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>1. Check the data before you measure</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row with <code>subscriptions</code> (all rows), <code>customers</code> (distinct customers with a subscription), <code>active</code>
 (rows with <code>end_date IS NULL</code>), <code>status_mismatches</code> (rows where <code>status = 'Active'</code> does not agree with
 <code>end_date IS NULL</code>), <code>first_start</code> (earliest <code>start_date</code>), <code>last_start</code> (latest <code>start_date</code>) and <code>last_end</code>
-(latest <code>end_date</code>).</p></div><div class="ed "><label class="sr-only" for="ed2">Your answer for: 1. Check the data before you measure</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> subscriptions
+(latest <code>end_date</code>).</p></div><div class="ed "><label class="sr-only" for="ed2">Your answer for: 1\. Check the data before you measure</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> subscriptions
 <span class="k">FROM</span> subscriptions;
 </code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">SELECT COUNT(*) AS subscriptions
 FROM subscriptions;</textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Everything is one aggregate query over <code>subscriptions</code>. A mismatch is a row that is <code>'Active'</code> with an end date, or
@@ -152,11 +150,9 @@ December as a decline; this caveat goes in the memo.</p></details><template clas
        MAX(start_date) AS last_start,
        MAX(end_date) AS last_end
 FROM subscriptions;</template></section>
-<section class="ex" id="ex-2" data-ex="projects/04-subscription-retention#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="2">
-<li>Active subscribers and MRR at each month end</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each month from December 2024 to December 2025, return <code>month</code> (<code>'YYYY-MM'</code>), <code>active_subscribers</code>
+<section class="ex" id="ex-2" data-ex="projects/04-subscription-retention#e2" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>2. Active subscribers and MRR at each month end</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each month from December 2024 to December 2025, return <code>month</code> (<code>'YYYY-MM'</code>), <code>active_subscribers</code>
 (subscriptions active on the last day of the month, as defined in the brief) and <code>mrr</code> (sum of <code>monthly_fee</code> of
-those subscriptions). Sort by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed3">Your answer for: 2. Active subscribers and MRR at each month end</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
+those subscriptions). Sort by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed3">Your answer for: 2\. Active subscribers and MRR at each month end</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
   <span class="k">SELECT</span> <span class="s">&#x27;2024-12-01&#x27;</span>
   <span class="k">UNION</span> <span class="k">ALL</span>
   <span class="k">SELECT</span> <span class="f">date</span>(month_start, <span class="s">&#x27;+1 month&#x27;</span>) <span class="k">FROM</span> months <span class="k">WHERE</span> month_start &lt; <span class="s">&#x27;2025-12-01&#x27;</span>
@@ -207,11 +203,9 @@ FROM bounds AS b
 CROSS JOIN subscriptions AS s
 GROUP BY b.month_start
 ORDER BY b.month_start;</template></section>
-<section class="ex" id="ex-3" data-ex="projects/04-subscription-retention#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="3">
-<li>Monthly churn in 2025</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each month of 2025, return <code>month</code> (<code>'YYYY-MM'</code>), <code>start_active</code> (subscriptions active on the last day of the
+<section class="ex" id="ex-3" data-ex="projects/04-subscription-retention#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>3. Monthly churn in 2025</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For each month of 2025, return <code>month</code> (<code>'YYYY-MM'</code>), <code>start_active</code> (subscriptions active on the last day of the
 previous month), <code>churned</code> (those of them whose <code>end_date</code> falls in the month) and <code>churn_pct</code> (churned /
-start_active * 100, rounded to 2 decimals). Sort by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: 3. Monthly churn in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+start_active * 100, rounded to 2 decimals). Sort by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: 3\. Monthly churn in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Join each month to the subscriptions active at its start: <code>s.start_date &lt; month_start AND (s.end_date IS NULL OR
@@ -260,11 +254,9 @@ SELECT strftime(&#x27;%Y-%m&#x27;, month_start) AS month,
 FROM at_start
 GROUP BY month_start
 ORDER BY month_start;</template></section>
-<section class="ex" id="ex-4" data-ex="projects/04-subscription-retention#e4" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="4">
-<li>Pooled monthly churn, 2024 against 2025</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For 2024 and 2025, return <code>year</code> (text), <code>subscriber_months</code> (the sum over the year's twelve months of
+<section class="ex" id="ex-4" data-ex="projects/04-subscription-retention#e4" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>4. Pooled monthly churn, 2024 against 2025</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For 2024 and 2025, return <code>year</code> (text), <code>subscriber_months</code> (the sum over the year's twelve months of
 subscriptions active at the start of each month), <code>churned</code> (the sum of churned subscriptions, as in task 3) and
-<code>monthly_churn_pct</code> (churned / subscriber_months * 100, rounded to 2 decimals). Sort by <code>year</code>.</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: 4. Pooled monthly churn, 2024 against 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+<code>monthly_churn_pct</code> (churned / subscriber_months * 100, rounded to 2 decimals). Sort by <code>year</code>.</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: 4\. Pooled monthly churn, 2024 against 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Reuse task 3 with the month list starting at <code>'2024-01-01'</code>, and group by <code>strftime('%Y', month_start)</code> instead of
@@ -312,13 +304,11 @@ SELECT strftime(&#x27;%Y&#x27;, month_start) AS year,
 FROM at_start
 GROUP BY year
 ORDER BY year;</template></section>
-<section class="ex" id="ex-5" data-ex="projects/04-subscription-retention#e5" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="5">
-<li>Retention by start-quarter cohort</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Group subscriptions by the calendar quarter of <code>start_date</code>. Return one row per cohort with <code>cohort</code> (text such as
+<section class="ex" id="ex-5" data-ex="projects/04-subscription-retention#e5" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>5. Retention by start-quarter cohort</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Group subscriptions by the calendar quarter of <code>start_date</code>. Return one row per cohort with <code>cohort</code> (text such as
 <code>'2024-Q1'</code>), <code>subscriptions</code>, and <code>retained_m1_pct</code>, <code>retained_m3_pct</code> and <code>retained_m6_pct</code> (the percentage of
 the cohort still active 1, 3 and 6 months after their own <code>start_date</code>, as defined in the brief, each rounded to
 1 decimal). A cohort is fully observed at month N only when its latest <code>start_date</code> plus N months is on or before
-<code>'2025-12-31'</code>; return NULL for that column otherwise. Sort by <code>cohort</code>.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: 5. Retention by start-quarter cohort</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+<code>'2025-12-31'</code>; return NULL for that column otherwise. Sort by <code>cohort</code>.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: 5\. Retention by start-quarter cohort</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>The quarter number is <code>(CAST(strftime('%m', start_date) AS INTEGER) + 2) / 3</code> (integer division). For each
@@ -368,13 +358,11 @@ SELECT cohort,
 FROM c
 GROUP BY cohort
 ORDER BY cohort;</template></section>
-<section class="ex" id="ex-6" data-ex="projects/04-subscription-retention#e6" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="6">
-<li>Members who come back</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row describing resubscriptions (subscriptions that start after the same customer's previous
+<section class="ex" id="ex-6" data-ex="projects/04-subscription-retention#e6" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>6. Members who come back</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row describing resubscriptions (subscriptions that start after the same customer's previous
 subscription ended), with <code>resubscribers</code> (number of such subscriptions), <code>same_plan</code> (how many are on the same
 plan as the previous subscription), <code>avg_gap_days</code> (average days from the previous <code>end_date</code> to the new
 <code>start_date</code>, rounded to 1 decimal), <code>min_gap_days</code>, <code>max_gap_days</code> and <code>still_active</code> (how many of them have
-<code>end_date IS NULL</code>).</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: 6. Members who come back</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+<code>end_date IS NULL</code>).</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: 6\. Members who come back</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use <code>LAG(plan)</code> and <code>LAG(end_date)</code> over <code>PARTITION BY customer_id ORDER BY start_date, subscription_id</code>. A row is
@@ -407,11 +395,9 @@ SELECT COUNT(*) AS resubscribers,
        SUM(CASE WHEN end_date IS NULL THEN 1 ELSE 0 END) AS still_active
 FROM s
 WHERE previous_end IS NOT NULL;</template></section>
-<section class="ex" id="ex-7" data-ex="projects/04-subscription-retention#e7" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="7">
-<li>Plan mix of current MRR</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For subscriptions active at the end of the data (<code>end_date IS NULL</code>), return one row per <code>plan</code> with <code>plan</code>,
+<section class="ex" id="ex-7" data-ex="projects/04-subscription-retention#e7" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>7. Plan mix of current MRR</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For subscriptions active at the end of the data (<code>end_date IS NULL</code>), return one row per <code>plan</code> with <code>plan</code>,
 <code>active_subscribers</code>, <code>mrr</code> (sum of <code>monthly_fee</code>) and <code>mrr_share_pct</code> (the plan's MRR as a percentage of total
-active MRR, rounded to 1 decimal). Sort by <code>mrr</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: 7. Plan mix of current MRR</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">plan</span>, <span class="f">COUNT</span>(*) <span class="k">AS</span> active_subscribers
+active MRR, rounded to 1 decimal). Sort by <code>mrr</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: 7\. Plan mix of current MRR</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="k">plan</span>, <span class="f">COUNT</span>(*) <span class="k">AS</span> active_subscribers
 <span class="k">FROM</span> subscriptions
 <span class="k">WHERE</span> end_date <span class="k">IS</span> <span class="k">NULL</span>
 <span class="k">GROUP</span> <span class="k">BY</span> <span class="k">plan</span>;
@@ -434,11 +420,9 @@ FROM subscriptions
 WHERE end_date IS NULL
 GROUP BY plan
 ORDER BY mrr DESC;</template></section>
-<section class="ex" id="ex-8" data-ex="projects/04-subscription-retention#e8" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="8">
-<li>Churn by plan in 2025</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For 2025, return one row per <code>plan</code> with <code>plan</code>, <code>subscriber_months</code> (subscriptions of that plan active at the
+<section class="ex" id="ex-8" data-ex="projects/04-subscription-retention#e8" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>8. Churn by plan in 2025</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>For 2025, return one row per <code>plan</code> with <code>plan</code>, <code>subscriber_months</code> (subscriptions of that plan active at the
 start of each month, summed over the twelve months), <code>churned</code> (as in task 3) and <code>monthly_churn_pct</code> (churned /
-subscriber_months * 100, rounded to 2 decimals). Sort by <code>plan</code>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: 8. Churn by plan in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+subscriber_months * 100, rounded to 2 decimals). Sort by <code>plan</code>.</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: 8\. Churn by plan in 2025</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Take task 4, keep only the 2025 months, carry <code>s.plan</code> through the CTE, and group by plan.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> <span class="k">RECURSIVE</span> <span class="f">months</span>(month_start) <span class="k">AS</span> (
@@ -483,12 +467,10 @@ SELECT plan,
 FROM at_start
 GROUP BY plan
 ORDER BY plan;</template></section>
-<section class="ex" id="ex-9" data-ex="projects/04-subscription-retention#e9" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="9">
-<li>Find accounts that would distort an average</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Averages are sensitive to extreme values, so look before you compare. Return the 5 customers with the most
+<section class="ex" id="ex-9" data-ex="projects/04-subscription-retention#e9" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>9. Find accounts that would distort an average</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Averages are sensitive to extreme values, so look before you compare. Return the 5 customers with the most
 non-cancelled orders, with <code>customer_id</code>, <code>segment</code> (from <code>customers</code>), <code>orders</code> (non-cancelled orders) and
 <code>is_subscriber</code> (1 if the customer has ever had a subscription, otherwise 0). Sort by <code>orders</code> descending, then
-<code>customer_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: 9. Find accounts that would distort an average</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+<code>customer_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: 9\. Find accounts that would distort an average</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Count non-cancelled orders per customer, join <code>customers</code> for the segment, and use <code>EXISTS (SELECT 1 FROM
@@ -517,13 +499,11 @@ WHERE o.status &lt;&gt; &#x27;Cancelled&#x27;
 GROUP BY c.customer_id, c.segment
 ORDER BY orders DESC, c.customer_id
 LIMIT 5;</template></section>
-<section class="ex" id="ex-10" data-ex="projects/04-subscription-retention#e10" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="10">
-<li>Do subscribers order more?</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per group, <code>'Subscriber'</code> or <code>'Non-subscriber'</code> (as defined in the brief), with <code>customer_group</code>,
+<section class="ex" id="ex-10" data-ex="projects/04-subscription-retention#e10" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>10. Do subscribers order more?</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per group, <code>'Subscriber'</code> or <code>'Non-subscriber'</code> (as defined in the brief), with <code>customer_group</code>,
 <code>customers</code> (all customers in the group, including those with no orders), <code>orders</code> (non-cancelled orders),
 <code>orders_per_customer</code> (orders / customers, rounded to 2 decimals) and <code>orders_per_customer_excl_126</code> (the same
 ratio with customer 126 removed from both the orders and the customers, rounded to 2 decimals). Sort by
-<code>customer_group</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: 10. Do subscribers order more?</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+<code>customer_group</code>.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: 10\. Do subscribers order more?</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Start from <code>customers</code> and LEFT JOIN a CTE of non-cancelled order counts per customer, so customers with no orders

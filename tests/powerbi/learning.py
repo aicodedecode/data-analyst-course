@@ -14,7 +14,7 @@ import datetime, json, os, re, sys
 from playwright.sync_api import sync_playwright
 
 BASE = next((a for a in sys.argv[1:] if a.startswith("http")), "http://127.0.0.1:8765/powerbi-analyst-course/")
-AXE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor", "axe.min.js")
+AXE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "vendor", "axe.min.js")
 results, console_problems = [], []
 TODAY = datetime.date.today()
 D = lambda n: (TODAY + datetime.timedelta(days=n)).isoformat()

@@ -107,12 +107,10 @@ and test for all of them, or convert them to NULL first with <code>NULLIF(trim(c
 <h2 id="tasks">Tasks</h2>
 <p>Work through the tasks in order. Tasks 1 and 2 measure the problems, tasks 3 to 7 fix one column each, and tasks 8
 to 10 deduplicate and deliver.</p>
-<section class="ex" id="ex-1" data-ex="projects/06-crm-data-cleaning#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol>
-<li>Profile completeness</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row with <code>total_rows</code>, <code>missing_email</code> (NULL or blank after trimming), <code>missing_phone</code> (NULL or blank
+<section class="ex" id="ex-1" data-ex="projects/06-crm-data-cleaning#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>1. Profile completeness</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row with <code>total_rows</code>, <code>missing_email</code> (NULL or blank after trimming), <code>missing_phone</code> (NULL or blank
 after trimming), <code>missing_source</code> (NULL or blank after trimming), <code>missing_deal_value</code> (NULL, blank after trimming,
 or <code>'N/A'</code>), <code>distinct_emails_raw</code> (distinct <code>email</code> values exactly as stored) and <code>distinct_emails_normalized</code>
-(distinct emails after <code>lower(trim(email))</code>).</p></div><div class="ed "><label class="sr-only" for="ed2">Your answer for: 1. Profile completeness</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> total_rows,
+(distinct emails after <code>lower(trim(email))</code>).</p></div><div class="ed "><label class="sr-only" for="ed2">Your answer for: 1\. Profile completeness</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> <span class="f">COUNT</span>(*) <span class="k">AS</span> total_rows,
        <span class="f">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> email <span class="k">IS</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="m">1</span> <span class="k">ELSE</span> <span class="m">0</span> <span class="k">END</span>) <span class="k">AS</span> missing_email
 <span class="k">FROM</span> raw_leads;
 </code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT COUNT(*) AS total_rows,
@@ -135,12 +133,10 @@ the 268 rows with an email collapse to 216 people.</p></details><template class=
        COUNT(DISTINCT email) AS distinct_emails_raw,
        COUNT(DISTINCT lower(trim(email))) AS distinct_emails_normalized
 FROM raw_leads;</template></section>
-<section class="ex" id="ex-2" data-ex="projects/06-crm-data-cleaning#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="2">
-<li>Measure the formatting problems</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row counting each kind of formatting problem: <code>untrimmed_names</code> (rows where <code>full_name</code> differs from
+<section class="ex" id="ex-2" data-ex="projects/06-crm-data-cleaning#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>2. Measure the formatting problems</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row counting each kind of formatting problem: <code>untrimmed_names</code> (rows where <code>full_name</code> differs from
 <code>trim(full_name)</code>), <code>names_not_two_words</code> (rows whose trimmed name does not match the pattern word, one space,
 word), <code>mixed_case_emails</code> (non-NULL emails that differ from <code>lower(email)</code>), <code>untrimmed_cities</code> and
-<code>untrimmed_sources</code> (non-NULL values that differ from their trimmed version).</p></div><div class="ed "><label class="sr-only" for="ed3">Your answer for: 2. Measure the formatting problems</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+<code>untrimmed_sources</code> (non-NULL values that differ from their trimmed version).</p></div><div class="ed "><label class="sr-only" for="ed3">Your answer for: 2\. Measure the formatting problems</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>In SQLite <code>=</code> and <code>&lt;&gt;</code> on text are case-sensitive, so <code>email &lt;&gt; lower(email)</code> finds emails with any upper-case
@@ -160,11 +156,9 @@ for a three-word name. Profiling first tells you which shortcuts are safe.</p></
        SUM(CASE WHEN city &lt;&gt; trim(city) THEN 1 ELSE 0 END) AS untrimmed_cities,
        SUM(CASE WHEN source &lt;&gt; trim(source) THEN 1 ELSE 0 END) AS untrimmed_sources
 FROM raw_leads;</template></section>
-<section class="ex" id="ex-3" data-ex="projects/06-crm-data-cleaning#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="3">
-<li>Standardize cities</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Apply the city rule (trim, title case, <code>Bangalore</code> to <code>Bengaluru</code>, <code>Bombay</code> to <code>Mumbai</code>) to every raw row. Return
+<section class="ex" id="ex-3" data-ex="projects/06-crm-data-cleaning#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>3. Standardize cities</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Apply the city rule (trim, title case, <code>Bangalore</code> to <code>Bengaluru</code>, <code>Bombay</code> to <code>Mumbai</code>) to every raw row. Return
 one row per cleaned <code>city</code> with <code>raw_spellings</code> (the number of distinct raw <code>city</code> values that map to it) and
-<code>leads</code> (raw rows, before deduplication). Sort by <code>leads</code> descending, then <code>city</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: 3. Standardize cities</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+<code>leads</code> (raw rows, before deduplication). Sort by <code>leads</code> descending, then <code>city</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: 3\. Standardize cities</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Use <code>CASE lower(trim(city)) WHEN 'bangalore' THEN 'Bengaluru' WHEN 'bombay' THEN 'Mumbai' ELSE ... END</code>. Title case
@@ -200,11 +194,9 @@ SELECT city,
 FROM c
 GROUP BY city
 ORDER BY leads DESC, city;</template></section>
-<section class="ex" id="ex-4" data-ex="projects/06-crm-data-cleaning#e4" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="4">
-<li>Normalize and validate phone numbers</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Strip spaces, hyphens, brackets and <code>+</code> from <code>phone</code>, keep the last 10 digits, and classify each raw row: <code>'Missing'</code>
+<section class="ex" id="ex-4" data-ex="projects/06-crm-data-cleaning#e4" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>4. Normalize and validate phone numbers</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Strip spaces, hyphens, brackets and <code>+</code> from <code>phone</code>, keep the last 10 digits, and classify each raw row: <code>'Missing'</code>
 when nothing is left, <code>'Valid'</code> when the result is 10 digits starting with 6, 7, 8 or 9, otherwise <code>'Invalid'</code>.
-Return one row per <code>phone_status</code> with <code>leads</code> (raw rows).</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: 4. Normalize and validate phone numbers</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+Return one row per <code>phone_status</code> with <code>leads</code> (raw rows).</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: 4\. Normalize and validate phone numbers</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Nest <code>replace()</code>: <code>replace(replace(replace(replace(replace(phone, ' ', ''), '-', ''), '(', ''), ')', ''), '+', '')</code>.
@@ -247,11 +239,9 @@ SELECT CASE
        COUNT(*) AS leads
 FROM c
 GROUP BY phone_status;</template></section>
-<section class="ex" id="ex-5" data-ex="projects/06-crm-data-cleaning#e5" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="5">
-<li>Parse four date formats</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Convert <code>created_at</code> to an ISO date (<code>YYYY-MM-DD</code>) using the four formats in the brief. Return one row per
+<section class="ex" id="ex-5" data-ex="projects/06-crm-data-cleaning#e5" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>5. Parse four date formats</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Convert <code>created_at</code> to an ISO date (<code>YYYY-MM-DD</code>) using the four formats in the brief. Return one row per
 <code>created_month</code> (<code>'YYYY-MM'</code>, taken from the parsed date) with <code>leads</code> (raw rows) and <code>unparsed</code> (rows where the
-parsed date is NULL or not a real date). Sort by <code>created_month</code>.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: 5. Parse four date formats</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+parsed date is NULL or not a real date). Sort by <code>created_month</code>.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: 5\. Parse four date formats</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Detect each format with <code>GLOB</code>, for example <code>created_at GLOB '[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]'</code>, and
@@ -296,12 +286,10 @@ SELECT strftime(&#x27;%Y-%m&#x27;, created_date) AS created_month,
 FROM d
 GROUP BY created_month
 ORDER BY created_month;</template></section>
-<section class="ex" id="ex-6" data-ex="projects/06-crm-data-cleaning#e6" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="6">
-<li>Parse deal values</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Classify each raw <code>deal_value</code> as <code>'Missing'</code> (NULL, blank after trimming, or <code>'N/A'</code>), <code>'Thousands (k)'</code> (ends in
+<section class="ex" id="ex-6" data-ex="projects/06-crm-data-cleaning#e6" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>6. Parse deal values</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Classify each raw <code>deal_value</code> as <code>'Missing'</code> (NULL, blank after trimming, or <code>'N/A'</code>), <code>'Thousands (k)'</code> (ends in
 <code>k</code>), <code>'Rupee symbol'</code> (starts with <code>₹</code>) or <code>'Plain number'</code> (anything else), and parse it to a number with the rule
 in the brief. Return one row per <code>value_format</code> with <code>leads</code> (raw rows) and <code>total_value</code> (sum of parsed values,
-rounded to 2 decimals; NULL for Missing).</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: 6. Parse deal values</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+rounded to 2 decimals; NULL for Missing).</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: 6\. Parse deal values</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Test for missing first, then <code>deal_value LIKE '%k'</code>, then <code>deal_value LIKE '₹%'</code>. Parse with
@@ -345,11 +333,9 @@ SELECT value_format,
        ROUND(SUM(deal_value_num), 2) AS total_value
 FROM v
 GROUP BY value_format;</template></section>
-<section class="ex" id="ex-7" data-ex="projects/06-crm-data-cleaning#e7" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="7">
-<li>Map source labels</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Apply the source rule (trim, case-insensitive match to <code>LinkedIn</code>, <code>Website</code>, <code>Referral</code>, <code>Trade Show</code>, everything
+<section class="ex" id="ex-7" data-ex="projects/06-crm-data-cleaning#e7" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>7. Map source labels</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Apply the source rule (trim, case-insensitive match to <code>LinkedIn</code>, <code>Website</code>, <code>Referral</code>, <code>Trade Show</code>, everything
 else including NULL to <code>Unknown</code>). Return one row per cleaned <code>source</code> with <code>leads</code> (raw rows). Sort by <code>leads</code>
-descending, then <code>source</code>.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: 7. Map source labels</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+descending, then <code>source</code>.</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: 7\. Map source labels</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>CASE lower(trim(source)) WHEN 'linkedin' THEN 'LinkedIn' ... ELSE 'Unknown' END</code>. A NULL source does not match any
@@ -376,11 +362,9 @@ rather than just changing case, guarantees the new CRM's picklist accepts every 
 FROM raw_leads
 GROUP BY 1
 ORDER BY leads DESC, source;</template></section>
-<section class="ex" id="ex-8" data-ex="projects/06-crm-data-cleaning#e8" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="8">
-<li>Size the duplicate problem</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Using the normalized email (<code>lower(trim(email))</code>), return one row with <code>emails_with_duplicates</code> (emails that appear on
+<section class="ex" id="ex-8" data-ex="projects/06-crm-data-cleaning#e8" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>8. Size the duplicate problem</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Using the normalized email (<code>lower(trim(email))</code>), return one row with <code>emails_with_duplicates</code> (emails that appear on
 more than one row), <code>duplicate_rows_to_remove</code> (rows beyond the first for those emails), <code>max_copies</code> (the most rows
-any single email has) and <code>unique_leads_after_dedup</code> (unique emails plus rows with no email).</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: 8. Size the duplicate problem</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+any single email has) and <code>unique_leads_after_dedup</code> (unique emails plus rows with no email).</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: 8\. Size the duplicate problem</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Group by the normalized email in a CTE with <code>COUNT(*) AS copies</code>, excluding NULL emails. Rows to remove are
@@ -407,13 +391,11 @@ SELECT SUM(CASE WHEN copies &gt; 1 THEN 1 ELSE 0 END) AS emails_with_duplicates,
        MAX(copies) AS max_copies,
        COUNT(*) + (SELECT COUNT(*) FROM raw_leads WHERE email IS NULL) AS unique_leads_after_dedup
 FROM e;</template></section>
-<section class="ex" id="ex-9" data-ex="projects/06-crm-data-cleaning#e9" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="9">
-<li>Build the clean lead table</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Combine tasks 3 to 8 into the final table. Return one row per lead after deduplication with <code>lead_id</code>, <code>full_name</code>
+<section class="ex" id="ex-9" data-ex="projects/06-crm-data-cleaning#e9" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>9. Build the clean lead table</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Combine tasks 3 to 8 into the final table. Return one row per lead after deduplication with <code>lead_id</code>, <code>full_name</code>
 (trimmed, title case), <code>email</code> (lower case), <code>phone</code> (last 10 digits, NULL when missing), <code>city</code>, <code>created_date</code>
 (ISO text), <code>source</code>, <code>deal_value</code> (number or NULL), <code>has_valid_email</code> (1 when the email is not NULL and matches
 <code>LIKE '%_@_%._%'</code>, else 0) and <code>has_valid_phone</code> (1 when the phone is 10 digits starting with 6 to 9, else 0). Keep the
-row the brief's duplicate rule selects. Sort by <code>lead_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: 9. Build the clean lead table</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+row the brief's duplicate rule selects. Sort by <code>lead_id</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: 9\. Build the clean lead table</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Put every cleaned column in one CTE (<code>std</code>). In a second CTE add <code>ROW_NUMBER() OVER (PARTITION BY COALESCE(email,
@@ -523,12 +505,10 @@ SELECT lead_id, full_name, email, phone, city, created_date, source, deal_value,
 FROM ranked
 WHERE rn = 1
 ORDER BY lead_id;</template></section>
-<section class="ex" id="ex-10" data-ex="projects/06-crm-data-cleaning#e10" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="10">
-<li>Data-quality and pipeline summary by source</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Sales Ops wants one table for the handover note. Using the clean, deduplicated leads from task 9, return one row per
+<section class="ex" id="ex-10" data-ex="projects/06-crm-data-cleaning#e10" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>10. Data-quality and pipeline summary by source</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Sales Ops wants one table for the handover note. Using the clean, deduplicated leads from task 9, return one row per
 <code>source</code> with <code>leads</code>, <code>contactable</code> (leads with a valid email or a valid phone), <code>with_deal_value</code> (leads whose
 deal value is not NULL), <code>pipeline_value</code> (sum of deal values, rounded to 2 decimals) and <code>avg_deal_value</code> (average of
-known deal values, rounded to 2 decimals). Sort by <code>pipeline_value</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: 10. Data-quality and pipeline summary by source</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+known deal values, rounded to 2 decimals). Sort by <code>pipeline_value</code> descending.</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: 10\. Data-quality and pipeline summary by source</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Reuse the <code>std</code> and <code>ranked</code> CTEs from task 9 and add the two validity flags in a third CTE, then group by <code>source</code>.

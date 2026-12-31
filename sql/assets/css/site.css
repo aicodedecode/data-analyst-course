@@ -484,3 +484,6 @@ figure { margin: 1.5rem 0; }
 .cert-tracks li.ok { color: var(--ok); }
 @media (max-width: 900px) { .hub-hero .hero-in { grid-template-columns: 1fr; gap: 2rem; } }
 
+/* the hidden attribute always wins over component display rules (e.g. .cert-form) */
+[hidden] { display: none !important; }
+

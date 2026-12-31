@@ -167,6 +167,7 @@ def render_block(b, ctx, mode="lesson"):
         ctx.n_ex += 1
         xid = f"{ctx.page_id}#e{ctx.n_ex}"
         title = b["title"] or f"Exercise {ctx.n_ex}"
+        title = re.sub(r"^(\d+)\. ", r"\1\\. ", title)  # "1. Title" must not become a Markdown list inside the heading
         meta = []
         if b.get("level"):
             meta.append(f'<span class="tag tag-{esc(b["level"].lower())}">{esc(b["level"])}</span>')

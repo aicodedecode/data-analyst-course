@@ -119,10 +119,8 @@ LIMIT 15;</textarea></div><div class="ed-bar"><button type="button" class="btn b
 A running <code>SUM</code> of the new-session flags gives each event its session number within the visitor; the pair
 <code>(anonymous_id, session_number)</code> identifies a session.</p>
 <h2 id="tasks">Tasks</h2>
-<section class="ex" id="ex-1" data-ex="projects/02-ecommerce-funnel#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol>
-<li>Profile the event stream</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per <code>event_type</code> with <code>events</code> (number of events) and <code>visitors</code> (distinct <code>anonymous_id</code>s with at
-least one event of that type).</p></div><div class="ed "><label class="sr-only" for="ed2">Your answer for: 1. Profile the event stream</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> event_type, <span class="f">COUNT</span>(*) <span class="k">AS</span> events
+<section class="ex" id="ex-1" data-ex="projects/02-ecommerce-funnel#e1" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>1. Profile the event stream</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per <code>event_type</code> with <code>events</code> (number of events) and <code>visitors</code> (distinct <code>anonymous_id</code>s with at
+least one event of that type).</p></div><div class="ed "><label class="sr-only" for="ed2">Your answer for: 1\. Profile the event stream</label><pre class="ed-hl" aria-hidden="true"><code><span class="k">SELECT</span> event_type, <span class="f">COUNT</span>(*) <span class="k">AS</span> events
 <span class="k">FROM</span> web_events
 <span class="k">GROUP</span> <span class="k">BY</span> event_type;
 </code></pre><textarea id="ed2" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="4">SELECT event_type, COUNT(*) AS events
@@ -137,10 +135,8 @@ purchases. Event counts are not yet sessions, though; one session can contain se
        COUNT(DISTINCT anonymous_id) AS visitors
 FROM web_events
 GROUP BY event_type;</template></section>
-<section class="ex" id="ex-2" data-ex="projects/02-ecommerce-funnel#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="2">
-<li>Count sessions</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Apply the 30-minute rule and return one row with <code>visitors</code> (distinct <code>anonymous_id</code>s), <code>sessions</code> (number of
-sessions) and <code>sessions_per_visitor</code> (sessions / visitors, rounded to 2 decimals).</p></div><div class="ed "><label class="sr-only" for="ed3">Your answer for: 2. Count sessions</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+<section class="ex" id="ex-2" data-ex="projects/02-ecommerce-funnel#e2" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>2. Count sessions</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Apply the 30-minute rule and return one row with <code>visitors</code> (distinct <code>anonymous_id</code>s), <code>sessions</code> (number of
+sessions) and <code>sessions_per_visitor</code> (sessions / visitors, rounded to 2 decimals).</p></div><div class="ed "><label class="sr-only" for="ed3">Your answer for: 2\. Count sessions</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed3" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Flag new sessions with <code>LAG</code> as in the sessionization block. The number of sessions is simply the sum of the
@@ -172,12 +168,10 @@ SELECT COUNT(DISTINCT anonymous_id) AS visitors,
        SUM(is_new_session) AS sessions,
        ROUND(1.0 * SUM(is_new_session) / COUNT(DISTINCT anonymous_id), 2) AS sessions_per_visitor
 FROM flagged;</template></section>
-<section class="ex" id="ex-3" data-ex="projects/02-ecommerce-funnel#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="3">
-<li>Session summary by month</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Build one row per session, then return one row per month of the session's first event with <code>month</code>
+<section class="ex" id="ex-3" data-ex="projects/02-ecommerce-funnel#e3" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>3. Session summary by month</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Build one row per session, then return one row per month of the session's first event with <code>month</code>
 (<code>'YYYY-MM'</code>), <code>sessions</code>, <code>avg_events</code> (events per session, rounded to 2 decimals), <code>avg_minutes</code> (average
 minutes from a session's first to last event, rounded to 1 decimal) and <code>multi_device_sessions</code> (sessions whose
-events use more than one device; this checks the single-device assumption). Sort by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: 3. Session summary by month</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+events use more than one device; this checks the single-device assumption). Sort by <code>month</code>.</p></div><div class="ed "><label class="sr-only" for="ed4">Your answer for: 3\. Session summary by month</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed4" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>After numbering sessions, <code>GROUP BY anonymous_id, session_number</code> to get <code>MIN(event_time)</code>, <code>MAX(event_time)</code>,
@@ -243,12 +237,10 @@ SELECT strftime(&#x27;%Y-%m&#x27;, session_start) AS month,
 FROM sessions
 GROUP BY month
 ORDER BY month;</template></section>
-<section class="ex" id="ex-4" data-ex="projects/02-ecommerce-funnel#e4" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="4">
-<li>The overall funnel</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per funnel step with <code>step_order</code> (1 = product_view, 2 = add_to_cart, 3 = checkout, 4 = purchase),
+<section class="ex" id="ex-4" data-ex="projects/02-ecommerce-funnel#e4" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>4. The overall funnel</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per funnel step with <code>step_order</code> (1 = product_view, 2 = add_to_cart, 3 = checkout, 4 = purchase),
 <code>step</code> (the event type), <code>sessions</code> (sessions reaching that step), <code>pct_of_sessions</code> (sessions reaching the step /
 all sessions * 100, rounded to 1 decimal) and <code>pct_of_previous</code> (sessions reaching the step / sessions reaching
-the previous step * 100, rounded to 1 decimal; NULL for step 1). Sort by <code>step_order</code>.</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: 4. The overall funnel</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+the previous step * 100, rounded to 1 decimal; NULL for step 1). Sort by <code>step_order</code>.</p></div><div class="ed "><label class="sr-only" for="ed5">Your answer for: 4\. The overall funnel</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed5" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Collapse to one row per session with flags such as <code>MAX(event_type = 'add_to_cart')</code>. Count each flag once, turn
@@ -321,12 +313,10 @@ SELECT step_order, step, sessions,
        ROUND(100.0 * sessions / LAG(sessions) OVER (ORDER BY step_order), 1) AS pct_of_previous
 FROM steps
 ORDER BY step_order;</template></section>
-<section class="ex" id="ex-5" data-ex="projects/02-ecommerce-funnel#e5" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="5">
-<li>Funnel by device</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per <code>device</code> with <code>sessions</code>, <code>view_to_cart_pct</code> (sessions with add_to_cart / sessions with
+<section class="ex" id="ex-5" data-ex="projects/02-ecommerce-funnel#e5" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>5. Funnel by device</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per <code>device</code> with <code>sessions</code>, <code>view_to_cart_pct</code> (sessions with add_to_cart / sessions with
 product_view * 100), <code>cart_to_checkout_pct</code> (checkout sessions / add_to_cart sessions * 100),
 <code>checkout_to_purchase_pct</code> (purchase sessions / checkout sessions * 100) and <code>conversion_pct</code> (purchase sessions /
-all sessions * 100). Round every percentage to 1 decimal.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: 5. Funnel by device</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+all sessions * 100). Round every percentage to 1 decimal.</p></div><div class="ed "><label class="sr-only" for="ed6">Your answer for: 5\. Funnel by device</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed6" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Add <code>MIN(device) AS device</code> to the one-row-per-session CTE, then group the sessions by device and divide the flag sums.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> flagged <span class="k">AS</span> (
@@ -393,11 +383,9 @@ SELECT device,
        ROUND(100.0 * SUM(purchased) / COUNT(*), 1) AS conversion_pct
 FROM sessions
 GROUP BY device;</template></section>
-<section class="ex" id="ex-6" data-ex="projects/02-ecommerce-funnel#e6" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="6">
-<li>Conversion by traffic source</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per traffic source with <code>source</code> (<code>utm_source</code>, with NULL shown as <code>'unknown'</code>), <code>sessions</code>,
+<section class="ex" id="ex-6" data-ex="projects/02-ecommerce-funnel#e6" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>6. Conversion by traffic source</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>Return one row per traffic source with <code>source</code> (<code>utm_source</code>, with NULL shown as <code>'unknown'</code>), <code>sessions</code>,
 <code>purchases</code> (sessions with a purchase) and <code>conversion_pct</code> (rounded to 2 decimals). Sort by <code>conversion_pct</code>
-descending, then <code>source</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: 6. Conversion by traffic source</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+descending, then <code>source</code>.</p></div><div class="ed "><label class="sr-only" for="ed7">Your answer for: 6\. Conversion by traffic source</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed7" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Take <code>COALESCE(MIN(utm_source), 'unknown')</code> per session. <code>MIN</code> ignores NULLs, so a session whose events all have a
@@ -457,10 +445,8 @@ SELECT source,
 FROM sessions
 GROUP BY source
 ORDER BY conversion_pct DESC, source;</template></section>
-<section class="ex" id="ex-7" data-ex="projects/02-ecommerce-funnel#e7" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="7">
-<li>Cart abandonment by device</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>A cart is abandoned when a session has an <code>add_to_cart</code> event but no <code>purchase</code>. Return one row per <code>device</code> with
-<code>cart_sessions</code>, <code>abandoned_sessions</code> and <code>abandonment_pct</code> (abandoned / cart sessions * 100, rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: 7. Cart abandonment by device</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+<section class="ex" id="ex-7" data-ex="projects/02-ecommerce-funnel#e7" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>7. Cart abandonment by device</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>A cart is abandoned when a session has an <code>add_to_cart</code> event but no <code>purchase</code>. Return one row per <code>device</code> with
+<code>cart_sessions</code>, <code>abandoned_sessions</code> and <code>abandonment_pct</code> (abandoned / cart sessions * 100, rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed8">Your answer for: 7\. Cart abandonment by device</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed8" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>From the one-row-per-session CTE, keep sessions with <code>carted = 1</code>, then count those with <code>purchased = 0</code>.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> flagged <span class="k">AS</span> (
@@ -521,11 +507,9 @@ SELECT device,
 FROM sessions
 WHERE carted = 1
 GROUP BY device;</template></section>
-<section class="ex" id="ex-8" data-ex="projects/02-ecommerce-funnel#e8" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="8">
-<li>Time from session start to purchase</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For sessions that end in a purchase, return one row per <code>device</code> with <code>purchases</code> (purchase sessions),
+<section class="ex" id="ex-8" data-ex="projects/02-ecommerce-funnel#e8" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>8. Time from session start to purchase</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>For sessions that end in a purchase, return one row per <code>device</code> with <code>purchases</code> (purchase sessions),
 <code>avg_minutes</code> (average minutes from the session's first event to its purchase event, rounded to 1 decimal),
-<code>min_minutes</code> and <code>max_minutes</code> (each rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: 8. Time from session start to purchase</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+<code>min_minutes</code> and <code>max_minutes</code> (each rounded to 1 decimal).</p></div><div class="ed "><label class="sr-only" for="ed9">Your answer for: 8\. Time from session start to purchase</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed9" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Per session, take <code>MIN(event_time)</code> and <code>MIN(CASE WHEN event_type = 'purchase' THEN event_time END)</code>. Convert the
@@ -597,12 +581,10 @@ SELECT device,
        ROUND(MAX(minutes), 1) AS max_minutes
 FROM timed
 GROUP BY device;</template></section>
-<section class="ex" id="ex-9" data-ex="projects/02-ecommerce-funnel#e9" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="9">
-<li>Days from first visit to first purchase</li>
-</ol></h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>At visitor level (not session level), measure how long buyers take. For each visitor who ever purchased, compute
+<section class="ex" id="ex-9" data-ex="projects/02-ecommerce-funnel#e9" data-ordered="1"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>9. Days from first visit to first purchase</h3><div class="ex-meta"><span class="tag tag-order">Row order is checked</span></div></div><div class="ex-prompt"><p>At visitor level (not session level), measure how long buyers take. For each visitor who ever purchased, compute
 days from their first event to their first purchase. Return one row per bucket with <code>bucket</code> (<code>'Under 1 day'</code>,
 <code>'1 to 6 days'</code>, <code>'7 days or more'</code>), <code>buyers</code> (visitors in the bucket) and <code>pct_of_buyers</code> (rounded to 1
-decimal). Sort the rows in bucket order: <code>'Under 1 day'</code>, then <code>'1 to 6 days'</code>, then <code>'7 days or more'</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: 9. Days from first visit to first purchase</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+decimal). Sort the rows in bucket order: <code>'Under 1 day'</code>, then <code>'1 to 6 days'</code>, then <code>'7 days or more'</code>.</p></div><div class="ed "><label class="sr-only" for="ed10">Your answer for: 9\. Days from first visit to first purchase</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed10" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p>Group <code>web_events</code> by <code>anonymous_id</code> with <code>MIN(event_time)</code> and <code>MIN(CASE WHEN event_type = 'purchase' THEN
@@ -651,10 +633,8 @@ SELECT bucket,
 FROM buyers
 GROUP BY bucket
 ORDER BY CASE bucket WHEN &#x27;Under 1 day&#x27; THEN 1 WHEN &#x27;1 to 6 days&#x27; THEN 2 ELSE 3 END;</template></section>
-<section class="ex" id="ex-10" data-ex="projects/02-ecommerce-funnel#e10" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span><ol start="10">
-<li>Logged-in versus anonymous sessions</li>
-</ol></h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per login state with <code>login_state</code> (<code>'Logged in'</code> when any event in the session has a
-<code>customer_id</code>, otherwise <code>'Anonymous'</code>), <code>sessions</code>, <code>purchases</code> and <code>conversion_pct</code> (rounded to 2 decimals).</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: 10. Logged-in versus anonymous sessions</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
+<section class="ex" id="ex-10" data-ex="projects/02-ecommerce-funnel#e10" data-ordered="0"><div class="ex-head"><h3 class="ex-title"><span class="ex-badge" aria-hidden="true">✓</span>10. Logged-in versus anonymous sessions</h3><div class="ex-meta"></div></div><div class="ex-prompt"><p>Return one row per login state with <code>login_state</code> (<code>'Logged in'</code> when any event in the session has a
+<code>customer_id</code>, otherwise <code>'Anonymous'</code>), <code>sessions</code>, <code>purchases</code> and <code>conversion_pct</code> (rounded to 2 decimals).</p></div><div class="ed "><label class="sr-only" for="ed11">Your answer for: 10\. Logged-in versus anonymous sessions</label><pre class="ed-hl" aria-hidden="true"><code><span class="c">-- Write your query here</span>
 
 </code></pre><textarea id="ed11" class="ed-ta" spellcheck="false" autocapitalize="off" autocomplete="off" rows="3">-- Write your query here
 </textarea></div><div class="ed-bar"><button type="button" class="btn btn-run" data-act="run">Run</button><button type="button" class="btn btn-check" data-act="check">Check answer</button><button type="button" class="btn btn-quiet" data-act="reset">Reset</button><span class="ed-status" role="status" aria-live="polite"></span></div><div class="ex-verdict" role="status" aria-live="polite"></div><div class="ed-out"></div><details class="ex-hint"><summary>Hint</summary><p><code>MAX(customer_id)</code> per session is NULL only when no event in the session was logged in.</p></details><details class="ex-sol"><summary>Solution</summary><pre tabindex="0"><code class="sol-code"><span class="k">WITH</span> flagged <span class="k">AS</span> (
