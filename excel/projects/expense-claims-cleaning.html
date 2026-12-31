@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean a messy expense-claims export | Excel for Data Analysts</title>
+<meta name="description" content="Turn a messy finance export (mixed date formats, ₹ symbols, stray spaces, inconsistent case, duplicates) into a clean table and an approvals summary, first with formulas and then with a refreshable Power Query.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/excel/projects/expense-claims-cleaning.html">
+<meta name="theme-color" content="#11161c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Excel for Data Analysts">
+<meta property="og:title" content="Clean a messy expense-claims export | Excel for Data Analysts">
+<meta property="og:description" content="Turn a messy finance export (mixed date formats, ₹ symbols, stray spaces, inconsistent case, duplicates) into a clean table and an approvals summary, first with formulas and then with a refreshable Power Query.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/excel/projects/expense-claims-cleaning.html">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/excel/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("dac-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}d.setAttribute("data-theme",t);}catch(e){d.setAttribute("data-theme","dark");}var r=false;try{var p=JSON.parse(localStorage.getItem("xl-course-v1")||"{}"),l=JSON.parse(localStorage.getItem("xl-learn-v1")||"{}");r=!!((p.done&&Object.keys(p.done).length)||(p.quiz&&Object.keys(p.quiz).length)||l.plan||(l.review&&Object.keys(l.review).length));}catch(e){}d.setAttribute("data-learner",r?"returning":"new");})();</script>
+</head>
+<body data-track data-path="projects/expense-claims-cleaning.html" data-title="Clean a messy expense-claims export">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="2" fill="none" stroke="#e8e3d7" stroke-width="1.6"/><path d="M2 8h16M2 13h16M8 2v16" stroke="#e8e3d7" stroke-width="1.4"/><rect x="8.7" y="8.7" width="8.6" height="3.6" fill="#5ec8bc"/></svg></span><span class="brand-name">Data Analyst Course</span></a>
+<nav class="main-nav" aria-label="Main"><ul><li><a href="../../">Learning path</a></li><li><a href="../../excel/" aria-current="true">Excel</a></li><li><a href="../../sql/">SQL</a></li><li><a href="../../powerbi/">Power BI</a></li><li><a href="../../glossary.html">Glossary</a></li><li><a href="../../certificate/">Certificate</a></li></ul></nav>
+<div class="header-tools">
+<form class="search-form" role="search" aria-label="Site search" action="../../search.html" method="get">
+<label class="sr-only" for="site-search">Search the course</label>
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="site-search" type="search" name="q" placeholder="Search…" autocomplete="off" spellcheck="false">
+</form>
+<a class="icon-btn search-link" href="../../search.html" aria-label="Search the course"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+<button type="button" class="icon-btn theme-toggle" aria-label="Dark theme" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+<button type="button" class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+</header>
+<nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+<form class="mobile-search" role="search" aria-label="Mobile site search" action="../../search.html" method="get">
+<label class="sr-only" for="mobile-search-input">Search the course</label>
+<input id="mobile-search-input" type="search" name="q" placeholder="Search lessons…" autocomplete="off" spellcheck="false">
+<button class="btn btn-primary" type="submit">Search</button>
+</form>
+<ul><li><a href="../../">Learning path</a></li><li><a href="../../excel/">Excel</a></li><li><a href="../../sql/">SQL</a></li><li><a href="../../powerbi/">Power BI</a></li><li><a href="../../glossary.html">Glossary</a></li><li><a href="../../certificate/">Certificate</a></li></ul>
+</nav>
+<nav class="track-bar" aria-label="Excel track"><div class="tb-in"><a class="tb-name" href="../">Excel track</a><ul><li><a href="../course/">Course</a></li><li><a href="../projects/" aria-current="true">Projects</a></li><li><a href="../exam/">Final exam</a></li><li><a href="../interview.html">Interview prep</a></li><li><a href="../reference/">Reference</a></li></ul></div></nav>
+<main id="main" tabindex="-1" class="page-narrow page-project">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../projects/">Projects</a></li><li><span aria-current="page">Clean a messy expense-claims export</span></li></ol></nav>
+<div class="lesson-head lesson-head-wide">
+<p class="kicker">Portfolio project</p>
+<h1>Clean a messy expense-claims export</h1>
+<p class="lede">Turn a messy finance export (mixed date formats, ₹ symbols, stray spaces, inconsistent case, duplicates) into a clean table and an approvals summary, first with formulas and then with a refreshable Power Query.</p>
+<dl class="facts"><div><dt>Level</dt><dd>Beginner</dd></div><div><dt>Time</dt><dd>About 4–6 hours</dd></div><div class="facts-wide"><dt>Skills</dt><dd>TRIM, PROPER, VALUE, SUBSTITUTE, date conversion, Remove Duplicates, Power Query, SUMIFS</dd></div></dl>
+</div>
+<article class="prose prose-wide">
+<h2 id="business-problem">Business problem</h2>
+<p>The finance team of a mid-sized company exports employee expense claims every month from its claims portal. The export is messy, and every month someone spends half a day fixing it by hand before they can report approved spend by category. Your job: clean it once, report the numbers, and hand over a Power Query that does the cleaning on refresh.</p>
+<h2 id="the-data">The data</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Dataset files"><table><thead><tr><th scope="col">File</th><th scope="col" class="num">Rows</th><th scope="col" class="num">Size</th><th scope="col">Columns</th></tr></thead><tbody><tr><td><a href="../data/expense_claims_raw.csv" download>expense_claims_raw.csv</a></td><td class="num">294</td><td class="num">19 KB</td><td>ClaimID, ClaimDate, Employee, Category, Amount, Status</td></tr><tr><td><a href="../data/expense_claims_raw.xlsx" download>expense_claims_raw.xlsx</a></td><td class="num">Workbook</td><td class="num">18 KB</td><td>Excel Tables: Claims (294 rows)</td></tr></tbody></table></div>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Table 1 (scrolls sideways on small screens)"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>What is wrong with it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ClaimID</td>
+<td>Fine, but some rows appear twice (exact duplicates)</td>
+</tr>
+<tr>
+<td>ClaimDate</td>
+<td>Four formats mixed: <code>2025-06-14</code>, <code>14-06-2025</code>, <code>14 Jun 2025</code>, <code>14/06/2025</code> (all day first)</td>
+</tr>
+<tr>
+<td>Employee</td>
+<td>Extra spaces, UPPER and lower case</td>
+</tr>
+<tr>
+<td>Category</td>
+<td>Extra spaces and mixed case</td>
+</tr>
+<tr>
+<td>Amount</td>
+<td>Text such as <code>₹1,234.50</code>, <code>Rs. 1,234.50</code> and <code>1,234.50</code></td>
+</tr>
+<tr>
+<td>Status</td>
+<td><code>Approved</code>, <code>approved</code>, <code>Pending</code>, <code>Rejected</code> in mixed case</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tasks">Tasks</h2>
+<ol>
+<li><strong>Profile.</strong> Load the CSV, count rows, and list the problems you see (use <code>UNIQUE</code> on Category and Status, and <code>ISNUMBER</code> on the date column).</li>
+<li><strong>Remove duplicates</strong> on all columns and record how many rows went.</li>
+<li><strong>Clean with formulas</strong> in helper columns: <code>=PROPER(TRIM(C2))</code> for names and categories, <code>=PROPER(F2)</code> for status, and for amounts <code>=VALUE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(E2,"Rs.",""),"₹",""),",",""))</code>.</li>
+<li><strong>Convert dates.</strong> Text to Columns with <em>Date: DMY</em> handles <code>14-06-2025</code> and <code>14/06/2025</code>; for the other formats use Power Query (step 6) or <code>DATEVALUE</code> after checking your regional settings.</li>
+<li><strong>Report</strong> approved spend by category with SUMIFS or a PivotTable, plus counts of Approved, Pending and Rejected claims.</li>
+<li><strong>Rebuild it in Power Query</strong>: Remove Duplicates, Trim and Capitalize Each Word on text, Replace Values for &ldquo;Rs.&rdquo; &ldquo;₹&rdquo; and &ldquo;,&rdquo;, type Decimal Number on Amount, type Date <em>Using Locale</em> English (India) on ClaimDate. Load as a table and build the PivotTable on it.</li>
+</ol>
+<h2 id="your-numbers-should-match">Your numbers should match</h2>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Table 2 (scrolls sideways on small screens)"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rows in the raw export</td>
+<td>294</td>
+</tr>
+<tr>
+<td>Exact duplicate rows removed</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Clean claims</td>
+<td>280</td>
+</tr>
+<tr>
+<td>Total claimed (all statuses)</td>
+<td>₹15,57,923.44</td>
+</tr>
+<tr>
+<td>Approved claims</td>
+<td>166, totalling ₹9,28,852.65</td>
+</tr>
+<tr>
+<td>Pending / Rejected claims</td>
+<td>55 / 59</td>
+</tr>
+</tbody>
+</table></div>
+<p>Approved spend by category:</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Category and Approved amount"><table><thead><tr><th scope="col">Category</th><th scope="col" class="num">Approved amount</th></tr></thead><tbody><tr><td>Hotel</td><td class="num">₹2,71,331.38</td></tr><tr><td>Meals</td><td class="num">₹1,64,697.23</td></tr><tr><td>Client Entertainment</td><td class="num">₹1,37,313.12</td></tr><tr><td>Software</td><td class="num">₹1,30,753.15</td></tr><tr><td>Travel</td><td class="num">₹1,17,140.71</td></tr><tr><td>Office Supplies</td><td class="num">₹1,07,617.06</td></tr></tbody></table></div>
+<div class="callout callout-tip">
+<p class="callout-title co-head"><span class="co-icon" aria-hidden="true">→</span><span class="co-kind">Tip</span><span class="co-title">If your totals are a little off</span></p>
+<p>Check that every amount converted (no <code>#VALUE!</code> left), that Status was standardised before counting, and that duplicates were removed before summing.</p>
+</div>
+<h2 id="present-it">Present it</h2>
+<p>Three bullet points for the finance manager: rows cleaned and duplicates removed, approved spend and its biggest categories, and how many claims are still pending. Add one recommendation, such as making the claims portal export dates and amounts in one fixed format.</p>
+<h2 id="readme-template-for-your-portfolio">README template for your portfolio</h2>
+<div class="code-block"><span class="code-lang" aria-hidden="true">Markdown</span><pre tabindex="0"><code class="language-markdown" translate="no"># Expense claims cleaning (Excel, Power Query)
+**Problem:** Monthly claims export with mixed date formats, currency text, inconsistent case and duplicates.
+**What I did:** Profiled the data, removed 14 duplicate rows, standardised text, converted amounts and dates, and built a refreshable Power Query.
+**Result:** Approved spend by category in one click of Refresh; manual cleaning time cut from half a day to minutes.
+**Skills:** TRIM, PROPER, SUBSTITUTE, VALUE, Remove Duplicates, Power Query, PivotTables.</code></pre></div>
+</article>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div class="foot-about"><p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. This is the Excel for Data Analysts track. Code under the MIT License, lessons under CC BY 4.0.</p>
+<p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../about.html">About the creators</a></p><p>Not affiliated with or endorsed by Microsoft; Excel is a Microsoft trademark. Your progress is stored only in this browser.</p></div>
+<nav aria-label="Footer"><ul>
+<li><a href="../course/">Curriculum</a></li><li><a href="../projects/">Portfolio projects</a></li><li><a href="../exam/">Final exam</a></li>
+<li><a href="../certificate/">Certificate</a></li><li><a href="../interview.html">Interview prep</a></li><li><a href="../reference/glossary.html">Glossary</a></li>
+<li><a href="../reference/functions.html">Function cheat sheet</a></li><li><a href="../reference/shortcuts.html">Shortcuts</a></li>
+<li><a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></li>
+</ul></nav>
+</div>
+</footer>
+<div id="live-region" class="sr-only" aria-live="polite"></div>
+<script src="../assets/js/course-data.js"></script>
+<script src="../assets/js/charts.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/learn.js"></script>
+</body>
+</html>

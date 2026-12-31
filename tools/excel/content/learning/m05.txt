@@ -1,0 +1,72 @@
+@@ xlookup
+why: Combining data from two tables is one of the most common analyst tasks and the most asked Excel interview question.
+goals: Write exact-match XLOOKUP | Handle missing matches with if_not_found | Return several columns and look to the left
+hint: Lookup array and return array must be the same size and line up row for row.
+faded: Return the Price (C) for the SKU in G1 from the price list, or "Not found".
+```excel
+=XLOOKUP(G1, A2:A5, C2:C5, ___)
+```
+answer: The fourth argument is the if_not_found value.
+```excel
+=XLOOKUP(G1, A2:A5, C2:C5, "Not found")
+```
+Q: In the worked example, what does =XLOOKUP("E-102", A2:A5, C2:C5) return?
+- 52,000
+* 18,000
+- 2,500
+- #N/A
+E: E-102 is the Phone, priced at 18,000.
+Q: Which search_mode returns the last match in a list?
+- 1
+* -1
+- 2
+- 0
+E: -1 searches from last to first.
+@@ approximate-match
+why: Commission slabs, tax brackets and grade bands change often. A tier table with approximate match is easier to maintain than long IFS formulas.
+goals: Build a lower-limit tier table | Use XLOOKUP with match_mode -1 | Read VLOOKUP with TRUE and its sorting requirement
+hint: Each row of the tier table holds the lowest value of its band.
+faded: Commission rate for sales in B2 from the tier table A2:B5 (lower limits in A).
+```excel
+=XLOOKUP(B2, A2:A5, B2:B5, , ___)
+```
+answer: match_mode -1 finds the exact value or the next smaller one.
+```excel
+=XLOOKUP(B2, $A$2:$A$5, $B$2:$B$5, , -1)
+```
+Q: In the worked example, what rate applies to sales of exactly 2,50,000?
+- 2.0%
+* 3.5%
+- 5.0%
+- 0.0%
+E: The lower limit 2,50,000 matches exactly, giving 3.5%.
+Q: What must be true of the first column for VLOOKUP(..., TRUE) to work?
+* It must be sorted ascending
+- It must contain text
+- It must have no duplicates only
+- It must be the last column
+E: Approximate VLOOKUP assumes ascending order and returns wrong results otherwise.
+@@ index-match-vlookup
+why: Older workbooks and many interviewers still use VLOOKUP and INDEX/MATCH. You need to read, fix and convert them.
+goals: Write VLOOKUP with an exact match | Combine INDEX and MATCH, including two-way lookups | Convert VLOOKUP formulas to XLOOKUP
+hint: MATCH gives a position; INDEX turns a position into a value.
+faded: Two-way lookup of Mumbai in Q3 from the grid B2:E4.
+```excel
+=INDEX(B2:E4, MATCH("Mumbai", A2:A4, 0), ___)
+```
+answer: The column position comes from matching the quarter in the header row.
+```excel
+=INDEX(B2:E4, MATCH("Mumbai", A2:A4, 0), MATCH("Q3", B1:E1, 0))
+```
+Q: In the worked example, what does the two-way lookup for Mumbai in Q3 return?
+- 498
+* 560
+- 610
+- 470
+E: Row Mumbai, column Q3 holds 560.
+Q: Why does inserting a column inside a VLOOKUP table often break it?
+* The hard-coded column number now points at a different column
+- VLOOKUP cannot read new columns
+- It changes to approximate match
+- The lookup value moves
+E: col_index_num is a fixed number; XLOOKUP and INDEX/MATCH avoid this.

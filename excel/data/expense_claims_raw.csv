@@ -1,0 +1,295 @@
+ClaimID,ClaimDate,Employee,Category,Amount,Status
+EXP0003,10-12-2025,aditya verma, Software,"Rs. 2,416.80",Rejected
+EXP0072,13-09-2025,VIVAAN PILLAI,MEALS,4906.07,approved
+EXP0083,15-07-2025,  Ira Khan,CLIENT ENTERTAINMENT,"3,436.35",pending
+EXP0178,2025-09-16,Abhit Pillai  ,Office Supplies,"2,316.13",rejected
+EXP0228,2025-04-29,  Kabir Yadav, Software,"7,790.82",Rejected
+EXP0226,15-10-2025,vivaan tomar,OFFICE SUPPLIES,"Rs. 4,850.65",Approved
+EXP0215,22/11/2025,Ananya Singh  , Office Supplies,"Rs. 7,389.36",pending
+EXP0109,28/10/2025,ritika kulkarni,TRAVEL,"Rs. 1,585.96",Approved
+EXP0045,26-08-2025,Ritika Bose,TRAVEL,3886.23,Approved
+EXP0082,31/07/2025,Ritika Singh  ,Client Entertainment,"Rs. 8,528.56",Approved
+EXP0207,20-06-2025,aarav gupta,travel,"2,412.55",Pending
+EXP0166,16 Dec 2025,  Ananya Joshi,MEALS,"2,637.50",approved
+EXP0138,21/05/2025,Arjun Verma,meals,6668.79,Pending
+EXP0146,17-04-2025,Tanvi Kulkarni  ,MEALS,"7,380.70",Approved
+EXP0164,2025-06-23,ROHAN SHARMA, Software,156.04,approved
+EXP0268,14/04/2025,  Priya Yadav,Travel,₹662.25,Pending
+EXP0250,26 May 2025,Reyansh Sharma  ,Client Entertainment,"5,987.36",approved
+EXP0026,22 May 2025,Saanvi Bose  ,Hotel,"₹2,368.14",Rejected
+EXP0143,16-05-2025,Priya Verma,Hotel,"Rs. 17,471.51",rejected
+EXP0262,11/09/2025,  Vivaan Kulkarni,TRAVEL,"₹1,838.58",pending
+EXP0105,2025-06-01,Ira Yadav,Travel,7233.22,pending
+EXP0211,13-05-2025,AARAV KULKARNI,TRAVEL,2331.78,Rejected
+EXP0156,09 Jul 2025,POOJA SINGH,Meals,5455.51,rejected
+EXP0010,17/09/2025,Aadhya Iyer  ,Client Entertainment,6660.52,approved
+EXP0151,2025-04-14,Priya Pillai, Meals,"Rs. 5,020.35",approved
+EXP0081,03-12-2025,Pooja Tomar  ,travel,3910.67,approved
+EXP0216,19/04/2025,Kavya Das,Travel,"Rs. 2,179.15",approved
+EXP0025,12-10-2025,ADITYA SHARMA,hotel,"Rs. 16,455.97",approved
+EXP0255,2025-08-21,Krishna Joshi,CLIENT ENTERTAINMENT,"Rs. 2,482.75",approved
+EXP0120,2025-12-21,aadhya rao,TRAVEL,"₹3,850.50",pending
+EXP0185,2025-09-26,Pooja Joshi  ,Client Entertainment,Rs. 263.11,Approved
+EXP0069,05 Aug 2025,Pooja Mehta,MEALS,"₹3,413.51",Approved
+EXP0092,08 Jul 2025,AARAV NAIR,Travel,"₹5,690.17",pending
+EXP0165,2025-04-19,  Reyansh Singh,CLIENT ENTERTAINMENT,"5,745.60",Approved
+EXP0152,2025-11-16,  Priya Gupta,hotel,Rs. 995.72,Approved
+EXP0261,05/06/2025,vikram gupta,HOTEL,"11,760.99",Rejected
+EXP0119,27/06/2025,  Neha Chopra,OFFICE SUPPLIES,"6,984.48",approved
+EXP0129,25/11/2025,  Aditya Chopra,Software,"₹7,873.20",rejected
+EXP0134,29-10-2025,  Aditya Rao,Meals,"4,837.58",approved
+EXP0193,18-10-2025,  Rohan Sharma,HOTEL,"₹8,377.80",rejected
+EXP0170,2025-04-09,aadhya chopra,Hotel,"Rs. 2,115.14",Pending
+EXP0233,24/08/2025,HARSH YADAV, Software,"6,628.62",approved
+EXP0029,03 Dec 2025,varun singh,TRAVEL,₹693.15,Approved
+EXP0137,19 Dec 2025,  Ritika Joshi,office supplies,"Rs. 7,933.07",approved
+EXP0272,03 Aug 2025,myra malhotra,MEALS,4917.29,Approved
+EXP0108,05 Oct 2025,myra sharma,Meals,5958.75,Approved
+EXP0135,2025-10-13,Kavya Sharma  ,TRAVEL,"6,581.41",Approved
+EXP0039,10 Jul 2025,Krishna Iyer,MEALS,"₹6,267.72",approved
+EXP0099,07/07/2025,reyansh iyer,SOFTWARE,217.99,pending
+EXP0132,02/06/2025,Saanvi Reddy  ,client entertainment,3312.85,Pending
+EXP0209,2025-10-15,  Sneha Das,Software,"Rs. 4,637.41",Approved
+EXP0163,05 Sep 2025,ritika nair,Hotel,"Rs. 17,357.35",pending
+EXP0122,12/11/2025,SAI VERMA, Office Supplies,705.00,Pending
+EXP0104,31-08-2025,Ritika Mehta  ,Travel,991.57,rejected
+EXP0065,08 Apr 2025,TANVI KHAN,OFFICE SUPPLIES,"₹6,739.55",rejected
+EXP0182,2025-06-06,priya verma,Client Entertainment,"₹1,613.41",approved
+EXP0234,03/12/2025,Aditya Das  , Office Supplies,"₹8,541.50",rejected
+EXP0167,17 Jun 2025,  Neha Singh,Meals,"₹5,727.28",approved
+EXP0166,16 Dec 2025,  Ananya Joshi,MEALS,"2,637.50",approved
+EXP0050,19 Oct 2025,sneha das,Hotel,"9,451.37",Approved
+EXP0014,05-12-2025,Diya Reddy  ,MEALS,"Rs. 5,051.10",Approved
+EXP0218,09/09/2025,Saanvi Tomar  , Hotel,"₹9,751.05",Pending
+EXP0002,15 Apr 2025,NIKHIL GUPTA,MEALS,8097.43,rejected
+EXP0217,2025-06-26,ABHIT KHAN,office supplies,"₹5,798.35",Approved
+EXP0186,21-07-2025,  Tanvi Yadav, Office Supplies,"Rs. 5,009.87",approved
+EXP0061,30 Jun 2025,SAI SINGH,Office Supplies,"₹6,842.53",Pending
+EXP0093,04/11/2025,vikram kulkarni, Travel,"₹7,552.83",Pending
+EXP0199,2025-08-09,sneha sharma,OFFICE SUPPLIES,"₹7,132.93",Pending
+EXP0089,11 Nov 2025,  Aditya Sharma,Software,"Rs. 1,049.52",Pending
+EXP0245,05 Apr 2025,TANVI SINGH,Travel,"Rs. 7,834.74",Rejected
+EXP0021,2025-08-15,diya mehta, Client Entertainment,"1,173.42",pending
+EXP0067,05 May 2025,Arjun Chopra  , Client Entertainment,4078.36,Approved
+EXP0124,15 Jun 2025,  Aadhya Khan,TRAVEL,497.47,Rejected
+EXP0041,2025-11-26,Reyansh Chopra  ,SOFTWARE,"₹7,993.61",pending
+EXP0179,26/06/2025,meera nair,HOTEL,"6,467.44",pending
+EXP0204,12-04-2025,Neha Tomar  ,software,"₹6,504.28",Approved
+EXP0160,02-07-2025,  Arjun Verma, Client Entertainment,1926.18,approved
+EXP0042,05-05-2025,Tanvi Malhotra  ,travel,"₹4,414.84",Approved
+EXP0038,19-08-2025,  Ananya Rao,HOTEL,"Rs. 17,651.47",approved
+EXP0126,14 Sep 2025,abhit yadav,software,2352.60,rejected
+EXP0094,17-04-2025,SAI PATEL,travel,1641.39,rejected
+EXP0004,23-09-2025,Kabir Kulkarni  ,meals,Rs. 316.29,Approved
+EXP0030,2025-08-23,Vikram Sharma  , Office Supplies,996.07,approved
+EXP0090,13-09-2025,Harsh Khan  ,TRAVEL,7800.51,rejected
+EXP0253,03 Aug 2025,kavya tomar,OFFICE SUPPLIES,"Rs. 4,640.23",Approved
+EXP0181,19-10-2025,aadhya kulkarni, Hotel,Rs. 568.88,Pending
+EXP0007,04-11-2025,Arjun Khan,CLIENT ENTERTAINMENT,"₹8,201.04",approved
+EXP0113,2025-06-06,  Krishna Joshi,Software,7865.39,Approved
+EXP0190,23-12-2025,  Vivaan Chopra,Hotel,"12,921.54",Approved
+EXP0110,05/04/2025,  Ananya Rao,CLIENT ENTERTAINMENT,"Rs. 8,419.99",Pending
+EXP0176,2025-08-18,VIVAAN SINGH,travel,"₹3,907.90",Approved
+EXP0223,31 Jul 2025,Meera Patel,HOTEL,"13,554.40",rejected
+EXP0101,23-09-2025,varun gupta,MEALS,"Rs. 5,799.68",Approved
+EXP0219,01 Nov 2025,Ritika Patel  , Meals,"Rs. 5,571.32",Rejected
+EXP0018,13-08-2025,Ananya Tomar,MEALS,"Rs. 2,212.38",Approved
+EXP0208,2025-09-27,IRA SINGH,HOTEL,"Rs. 7,498.97",approved
+EXP0066,2025-05-30,Vikram Das  , Travel,"6,944.06",approved
+EXP0046,2025-10-06,POOJA DAS,client entertainment,"Rs. 2,829.92",Approved
+EXP0150,07 Jul 2025,ADITYA KHAN,Client Entertainment,"Rs. 6,570.48",approved
+EXP0154,08-08-2025,Harsh Gupta,Client Entertainment,"₹3,755.70",approved
+EXP0168,10-07-2025,TANVI DAS,office supplies,3752.45,Approved
+EXP0116,15 Aug 2025,  Arjun Mehta,Office Supplies,"Rs. 5,532.52",rejected
+EXP0201,05/04/2025,saanvi das,software,"8,032.12",approved
+EXP0047,2025-06-15,Neha Das  ,software,3623.07,Approved
+EXP0022,2025-07-31,PRIYA SINGH, Client Entertainment,8675.06,Approved
+EXP0057,11 Nov 2025,myra patel,meals,"Rs. 3,200.79",approved
+EXP0173,22 Dec 2025,  Vikram Patel,OFFICE SUPPLIES,4274.58,Approved
+EXP0020,26/10/2025,Sai Khan  ,client entertainment,7341.77,rejected
+EXP0214,2025-12-13,  Ira Pillai,software,"₹3,989.76",pending
+EXP0230,02/07/2025,vivaan chopra, Client Entertainment,"2,085.32",Approved
+EXP0062,21-10-2025,Pooja Verma  ,CLIENT ENTERTAINMENT,"5,257.91",Pending
+EXP0236,23/04/2025,rohan gupta,Meals,"₹3,969.55",rejected
+EXP0161,24 Apr 2025,  Ananya Yadav,OFFICE SUPPLIES,"Rs. 5,515.84",Approved
+EXP0192,12-07-2025,Myra Gupta  ,MEALS,"7,408.12",approved
+EXP0055,2025-07-23,  Ritika Rao,HOTEL,"₹14,052.21",Approved
+EXP0217,2025-06-26,ABHIT KHAN,office supplies,"₹5,798.35",Approved
+EXP0063,2025-06-05,reyansh mehta, Client Entertainment,"₹3,789.53",approved
+EXP0013,07-09-2025,Ananya Iyer  ,Client Entertainment,"Rs. 5,473.78",pending
+EXP0242,12 Oct 2025,Kabir Singh, Hotel,672.87,Approved
+EXP0238,2025-08-06,Varun Gupta  ,CLIENT ENTERTAINMENT,"1,046.25",Approved
+EXP0019,2025-06-01,reyansh iyer,Travel,3363.23,Approved
+EXP0012,03/07/2025,Diya Malhotra,MEALS,5474.98,Rejected
+EXP0056,22/05/2025,MEERA KULKARNI,MEALS,"6,008.29",approved
+EXP0024,09 Dec 2025,Ritika Iyer  ,MEALS,984.17,Pending
+EXP0125,28/06/2025,IRA SHARMA,Client Entertainment,750.17,approved
+EXP0238,2025-08-06,Varun Gupta  ,CLIENT ENTERTAINMENT,"1,046.25",Approved
+EXP0117,2025-10-10,meera khan, Hotel,"8,782.63",Approved
+EXP0145,2025-05-18,ANANYA CHOPRA,SOFTWARE,"1,876.41",Approved
+EXP0032,10 Jul 2025,TANVI KHAN, Software,"₹7,450.14",approved
+EXP0276,2025-07-28,Arjun Reddy  , Client Entertainment,"₹7,713.18",Approved
+EXP0270,22/10/2025,Meera Reddy  ,MEALS,6664.51,rejected
+EXP0260,29 Oct 2025,kabir tomar, Meals,"Rs. 2,097.95",approved
+EXP0140,18/07/2025,  Abhit Iyer,Hotel,"Rs. 2,537.59",Approved
+EXP0274,07/11/2025,myra khan, Meals,8033.48,Approved
+EXP0205,26 Apr 2025,diya bose,Travel,"Rs. 2,301.10",pending
+EXP0267,14/08/2025,abhit iyer,travel,"Rs. 8,640.41",approved
+EXP0144,25 Jun 2025,ROHAN JOSHI, Software,"3,445.79",Pending
+EXP0116,15 Aug 2025,  Arjun Mehta,Office Supplies,"Rs. 5,532.52",rejected
+EXP0278,25-08-2025,Saanvi Bose,CLIENT ENTERTAINMENT,"₹2,986.53",Pending
+EXP0115,28 Sep 2025,Vivaan Bose,meals,Rs. 201.06,approved
+EXP0258,14 Jun 2025,VIVAAN BOSE,Office Supplies,8162.61,rejected
+EXP0147,15-11-2025,Sneha Chopra,travel,"6,123.10",approved
+EXP0266,06 Jun 2025,RITIKA KHAN,Travel,8914.38,approved
+EXP0183,16 Aug 2025,KABIR SINGH,TRAVEL,2470.26,Approved
+EXP0139,03-08-2025,VARUN SHARMA,Office Supplies,"4,262.25",approved
+EXP0111,24/07/2025,HARSH KHAN, Client Entertainment,₹306.63,approved
+EXP0200,02/11/2025,Ira Kulkarni  , Travel,Rs. 502.29,Pending
+EXP0103,14 Nov 2025,nikhil mehta,Travel,"₹4,248.59",Rejected
+EXP0031,30-10-2025,HARSH KULKARNI,hotel,"15,241.40",Approved
+EXP0159,17/09/2025,KRISHNA CHOPRA,office supplies,"Rs. 6,896.54",Rejected
+EXP0127,28/08/2025,  Aadhya Sharma,HOTEL,9746.40,Approved
+EXP0225,2025-05-07,Neha Patel,Meals,"₹2,625.00",Rejected
+EXP0191,04-05-2025,vikram gupta,meals,"Rs. 8,702.73",approved
+EXP0005,22 Jul 2025,Meera Nair  ,travel,"Rs. 2,139.05",pending
+EXP0251,2025-06-30,Nikhil Mehta, Client Entertainment,Rs. 344.10,Rejected
+EXP0052,2025-12-01,kavya malhotra,meals,"Rs. 7,418.84",Approved
+EXP0114,20-08-2025,SNEHA PATEL, Hotel,"₹16,970.23",Approved
+EXP0271,05/08/2025,POOJA CHOPRA,Hotel,"Rs. 17,796.29",approved
+EXP0006,2025-11-12,aadhya malhotra,MEALS,2466.01,approved
+EXP0210,02 Sep 2025,AADHYA SHARMA,Travel,"1,293.35",Approved
+EXP0009,02 May 2025,ishaan chopra,office supplies,Rs. 950.71,Approved
+EXP0189,2025-04-22,Ritika Singh, Travel,"Rs. 8,210.70",approved
+EXP0035,23 Jul 2025,Aarav Yadav, Office Supplies,5151.59,Pending
+EXP0198,12-08-2025,Neha Tomar,meals,₹516.72,Pending
+EXP0085,02/11/2025,Aarav Bose  ,client entertainment,2094.11,Approved
+EXP0224,22 Dec 2025,Tanvi Reddy  ,hotel,"3,768.24",Approved
+EXP0194,2025-09-28,Sai Reddy  ,CLIENT ENTERTAINMENT,"8,773.45",Approved
+EXP0041,2025-11-26,Reyansh Chopra  ,SOFTWARE,"₹7,993.61",pending
+EXP0100,31/07/2025,Pooja Verma, Client Entertainment,"5,858.70",Approved
+EXP0118,09 Jul 2025,Rohan Joshi, Hotel,"Rs. 14,197.14",Approved
+EXP0033,24 Aug 2025,NEHA SINGH, Software,"Rs. 6,938.83",Pending
+EXP0043,19/12/2025,Krishna Pillai  , Software,"8,017.47",rejected
+EXP0087,2025-09-09,Krishna Tomar  ,office supplies,"Rs. 6,550.34",approved
+EXP0206,27/04/2025,Sneha Kulkarni, Meals,6775.62,pending
+EXP0074,28-08-2025,Ananya Bose  ,software,"₹3,218.46",rejected
+EXP0080,20-12-2025,Nikhil Nair, Client Entertainment,3172.20,Rejected
+EXP0243,22-10-2025,Vivaan Iyer  ,hotel,"₹8,641.55",Pending
+EXP0017,10-11-2025,Saanvi Das  ,HOTEL,"₹2,386.08",approved
+EXP0071,19 Apr 2025,Ritika Khan,Meals,"₹5,882.49",approved
+EXP0050,19 Oct 2025,sneha das,Hotel,"9,451.37",Approved
+EXP0136,2025-05-26,Kabir Gupta  , Hotel,12496.61,Pending
+EXP0044,30/07/2025,Harsh Singh,Software,3491.63,approved
+EXP0188,13/10/2025,Varun Sharma  ,Software,996.73,approved
+EXP0216,19/04/2025,Kavya Das,Travel,"Rs. 2,179.15",approved
+EXP0142,28-05-2025,HARSH MEHTA,Meals,7140.28,Pending
+EXP0265,23 Sep 2025,  Kabir Malhotra,MEALS,6720.91,rejected
+EXP0040,22/04/2025,rahul tomar,Software,Rs. 966.16,Rejected
+EXP0162,30 Oct 2025,Meera Yadav,HOTEL,"10,606.53",pending
+EXP0235,13 Jun 2025,ananya tomar,Meals,7935.03,Pending
+EXP0148,10/05/2025,Kabir Kulkarni  , Meals,"₹6,739.23",Approved
+EXP0084,05-11-2025,arjun verma, Hotel,"12,213.89",Approved
+EXP0280,21 Nov 2025,  Abhit Nair,Software,"₹4,695.58",approved
+EXP0001,2025-06-26,nikhil bose, Software,5868.84,Approved
+EXP0206,27/04/2025,Sneha Kulkarni, Meals,6775.62,pending
+EXP0102,2025-06-02,REYANSH MEHTA,travel,"Rs. 2,301.92",rejected
+EXP0107,2025-09-23,varun chopra, Meals,"5,062.49",rejected
+EXP0016,18/11/2025,Kabir Das,SOFTWARE,"4,660.23",pending
+EXP0184,04-08-2025,  Ananya Reddy,travel,"₹5,363.02",Approved
+EXP0133,23-10-2025,  Abhit Das,meals,"₹8,895.06",approved
+EXP0180,03 Aug 2025,  Sneha Reddy,TRAVEL,"1,036.11",approved
+EXP0058,2025-05-11,SAANVI DAS,HOTEL,"17,708.03",Pending
+EXP0171,03 Jun 2025,Ira Chopra,meals,"Rs. 7,218.13",pending
+EXP0048,27-05-2025,RITIKA MALHOTRA,CLIENT ENTERTAINMENT,7960.13,approved
+EXP0177,16/12/2025,ishaan verma,TRAVEL,5165.75,Rejected
+EXP0120,2025-12-21,aadhya rao,TRAVEL,"₹3,850.50",pending
+EXP0037,10-05-2025,Diya Joshi,OFFICE SUPPLIES,"₹4,272.01",rejected
+EXP0131,2025-10-05,ANANYA PILLAI,SOFTWARE,"₹5,812.90",Approved
+EXP0064,29-07-2025,vivaan pillai, Software,5510.06,rejected
+EXP0175,14 May 2025,Harsh Patel,software,"Rs. 8,942.28",approved
+EXP0213,2025-12-20,Priya Reddy,Hotel,"11,893.65",approved
+EXP0096,18-12-2025,Priya Nair,travel,"Rs. 5,842.42",Rejected
+EXP0008,2025-05-14,Pooja Iyer  ,software,"Rs. 6,600.13",Approved
+EXP0221,23 Sep 2025,KRISHNA PILLAI,meals,"Rs. 1,405.33",Approved
+EXP0248,09 Nov 2025,ira patel, Travel,"Rs. 5,360.79",rejected
+EXP0172,11-12-2025,NIKHIL TOMAR,Hotel,"15,624.58",Approved
+EXP0027,11 Jun 2025,Vivaan Chopra,hotel,"₹8,074.98",Approved
+EXP0239,30/04/2025,  Sneha Yadav,hotel,"Rs. 12,564.82",approved
+EXP0237,31-08-2025,Kavya Mehta,software,7626.33,Approved
+EXP0203,18 Jun 2025,diya singh, Office Supplies,"2,170.23",rejected
+EXP0220,2025-12-04,Vivaan Mehta,Hotel,"2,754.04",approved
+EXP0023,30 May 2025,Ishaan Kulkarni  ,MEALS,1001.54,Rejected
+EXP0059,18/11/2025,VIKRAM PATEL, Meals,8109.64,approved
+EXP0097,2025-10-02,  Ananya Mehta, Travel,4211.61,Approved
+EXP0263,23-05-2025,  Kabir Das,travel,"Rs. 4,588.84",rejected
+EXP0229,2025-12-15,  Vikram Patel,meals,"Rs. 1,510.60",Approved
+EXP0153,09-10-2025,Ananya Verma  , Hotel,"₹3,949.27",approved
+EXP0174,30/07/2025,SAI PATEL,Meals,Rs. 691.49,Approved
+EXP0240,2025-07-06,Priya Sharma  ,office supplies,"Rs. 8,717.54",Rejected
+EXP0076,12-05-2025,Tanvi Verma  ,TRAVEL,"Rs. 1,920.94",Approved
+EXP0197,2025-08-25,  Ishaan Joshi,Meals,2096.30,approved
+EXP0202,02-06-2025,SAI TOMAR,Office Supplies,1832.50,approved
+EXP0091,18-06-2025,SNEHA DAS,MEALS,1391.07,approved
+EXP0068,05-07-2025,Aditya Singh,office supplies,5697.08,approved
+EXP0086,2025-10-11,  Pooja Reddy,TRAVEL,"₹7,604.06",Approved
+EXP0112,15 Dec 2025,ARJUN PATEL,software,"1,038.34",approved
+EXP0222,2025-12-25,KRISHNA PATEL,Client Entertainment,"₹7,416.18",approved
+EXP0028,14 Dec 2025,  Reyansh Reddy, Meals,"7,110.29",pending
+EXP0158,2025-04-24,Ananya Reddy,office supplies,"Rs. 6,525.05",Approved
+EXP0149,04 Nov 2025,Aadhya Gupta  ,Client Entertainment,"₹5,241.32",Rejected
+EXP0256,10/04/2025,neha nair,CLIENT ENTERTAINMENT,Rs. 291.66,approved
+EXP0070,2025-08-05,Aditya Nair, Office Supplies,2732.26,Rejected
+EXP0036,2025-11-23,ROHAN NAIR, Office Supplies,"2,596.05",pending
+EXP0095,10/04/2025,Sai Gupta  ,SOFTWARE,"₹4,848.74",Approved
+EXP0244,04-04-2025,  Ishaan Mehta, Travel,"₹8,168.09",approved
+EXP0157,18 Oct 2025,neha khan, Client Entertainment,"3,009.44",Approved
+EXP0051,09 Jun 2025,Myra Nair,MEALS,4473.64,Approved
+EXP0269,09-04-2025,Rohan Iyer  ,Office Supplies,"Rs. 7,084.59",Pending
+EXP0155,02 Dec 2025,  Kavya Malhotra, Hotel,"Rs. 11,658.09",Approved
+EXP0187,12/12/2025,ADITYA KHAN,travel,518.22,rejected
+EXP0246,2025-05-28,Harsh Yadav  ,Meals,"Rs. 7,394.51",rejected
+EXP0212,30 Apr 2025,  Varun Kulkarni, Client Entertainment,"Rs. 1,991.52",approved
+EXP0277,2025-04-21,vikram bose,HOTEL,"Rs. 12,129.61",rejected
+EXP0054,28 Jul 2025,NIKHIL DAS,Meals,"₹4,972.21",Approved
+EXP0252,25-11-2025,Aditya Nair  ,travel,"Rs. 4,333.57",Rejected
+EXP0130,13-10-2025,AADHYA GUPTA,Office Supplies,"7,591.20",approved
+EXP0232,07/07/2025,Sneha Joshi,Hotel,"₹5,721.74",rejected
+EXP0275,29/06/2025,Krishna Gupta  , Office Supplies,"₹8,631.96",Approved
+EXP0060,19 Sep 2025,ISHAAN CHOPRA,HOTEL,"Rs. 8,852.18",Approved
+EXP0075,11-05-2025,Myra Singh,Meals,6525.55,approved
+EXP0227,07 Apr 2025,Rohan Malhotra  , Software,"₹5,237.86",approved
+EXP0073,2025-09-05,  Priya Verma,Client Entertainment,"6,307.31",Pending
+EXP0088,2025-09-06,rohan rao, Software,"Rs. 4,451.50",Approved
+EXP0141,19/09/2025,Kavya Verma,SOFTWARE,7043.86,approved
+EXP0196,11-10-2025,sai chopra,Client Entertainment,Rs. 735.36,approved
+EXP0241,02/06/2025,IRA PILLAI,CLIENT ENTERTAINMENT,356.86,Approved
+EXP0053,2025-07-31,abhit kulkarni,Software,"Rs. 2,724.43",rejected
+EXP0249,2025-11-19,KAVYA VERMA,OFFICE SUPPLIES,"Rs. 4,245.09",Approved
+EXP0079,20-05-2025,Ritika Nair  ,Hotel,"Rs. 7,517.03",Pending
+EXP0082,31/07/2025,Ritika Singh  ,Client Entertainment,"Rs. 8,528.56",Approved
+EXP0057,11 Nov 2025,myra patel,meals,"Rs. 3,200.79",approved
+EXP0231,2025-12-20,Abhit Verma,TRAVEL,"Rs. 8,293.38",Approved
+EXP0049,27-10-2025,rohan sharma, Travel,"6,997.65",rejected
+EXP0078,2025-07-28,  Tanvi Mehta,Software,"Rs. 4,073.06",Rejected
+EXP0254,2025-06-18,Tanvi Malhotra,SOFTWARE,7633.27,approved
+EXP0098,2025-07-25,Varun Kulkarni, Hotel,"₹7,195.45",Approved
+EXP0034,2025-04-05,ADITYA PATEL,Hotel,"₹13,724.52",Pending
+EXP0259,2025-10-13,Diya Rao, Hotel,"5,424.31",approved
+EXP0264,31-10-2025,  Tanvi Patel,CLIENT ENTERTAINMENT,"Rs. 8,558.40",Approved
+EXP0011,2025-10-21,Ira Gupta  , Meals,"3,317.18",Pending
+EXP0128,12/07/2025,Ishaan Pillai,Client Entertainment,7584.11,Pending
+EXP0156,09 Jul 2025,POOJA SINGH,Meals,5455.51,rejected
+EXP0257,21/09/2025,  Meera Gupta, Software,₹731.44,approved
+EXP0121,31-07-2025,  Rohan Das, Software,"Rs. 7,081.40",Rejected
+EXP0169,18 Apr 2025,aarav malhotra,office supplies,"4,730.86",Approved
+EXP0191,04-05-2025,vikram gupta,meals,"Rs. 8,702.73",approved
+EXP0279,2025-06-13,diya verma,SOFTWARE,"5,175.15",Rejected
+EXP0273,29/07/2025,ROHAN DAS,CLIENT ENTERTAINMENT,"Rs. 4,253.25",Pending
+EXP0106,11 Sep 2025,ritika patel,travel,"₹7,424.70",approved
+EXP0002,15 Apr 2025,NIKHIL GUPTA,MEALS,8097.43,rejected
+EXP0123,29/10/2025,meera nair,Client Entertainment,7607.59,Pending
+EXP0015,28 Nov 2025,nikhil bose,Meals,"Rs. 2,021.15",Approved
+EXP0195,07 Sep 2025,  Meera Bose,Office Supplies,"₹6,844.43",approved
+EXP0077,25 Aug 2025,NIKHIL PATEL,Software,"8,960.24",approved
+EXP0247,2025-08-28,RAHUL IYER,CLIENT ENTERTAINMENT,"7,258.18",Approved

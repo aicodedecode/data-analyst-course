@@ -1,0 +1,64 @@
+@@ pivottables
+why: PivotTables answer most summary questions in seconds and appear in almost every Excel test for analysts.
+goals: Build a PivotTable with Rows, Columns, Values and Filters | Change the aggregation and number format | Group dates and refresh after data changes
+hint: Verify one cell of every new PivotTable with SUMIFS before you share it.
+Q: In the worked example PivotTable, what is South's Laptop revenue?
+* 1,56,000
+- 1,04,000
+- 1,53,400
+- 90,000
+E: South has one Laptop order of 1,56,000.
+Q: How do you show months instead of individual dates in Rows?
+- Format the dates as mmm
+* Right-click a date > Group > Months (and Years)
+- Use a timeline only
+- Sort the dates
+E: Grouping buckets dates into months, quarters or years.
+@@ pivot-advanced
+why: Shares, running totals and connected slicers turn a summary into an analysis managers can explore.
+goals: Use Show Values As for % of total, differences and running totals | Add calculated fields | Connect slicers and timelines to several PivotTables, and use GETPIVOTDATA
+hint: Add a field to Values twice to show the amount and its percentage side by side.
+Q: Which Show Values As option shows each region's share of all revenue?
+* % of Grand Total
+- Running Total In
+- Rank Largest to Smallest
+- Difference From
+E: % of Grand Total divides each value by the overall total.
+Q: Why does GETPIVOTDATA keep returning the right number after the PivotTable layout changes?
+- It is a static value
+* It refers to field and item names, not cell positions
+- It recalculates the source data
+- It uses VLOOKUP internally
+E: GETPIVOTDATA addresses values by field and item.
+@@ charts
+why: A well-chosen chart with a takeaway title gets your point across in a meeting; a cluttered one gets ignored.
+goals: Match chart types to questions | Write takeaway titles and remove clutter | Build combo charts and sparklines
+hint: Decide the sentence you want the reader to remember, then pick the chart that shows it.
+Q: Which chart shows how revenue changed over 24 months?
+* Line
+- Pie
+- Scatter
+- Doughnut
+E: Lines show trends over many periods.
+Q: Which is the better chart title?
+- Revenue by region
+* South overtook North in Q3
+- Chart 1
+- Sum of Revenue
+E: A takeaway title tells the reader what to see.
+@@ dashboards
+why: A one-page dashboard is the most visible thing an analyst builds and a strong portfolio piece.
+goals: Plan a dashboard layout with KPIs, trend and breakdowns | Build it from PivotTables and PivotCharts on one source | Connect slicers so every element filters together
+hint: Build PivotTables on a hidden Calc sheet and keep the Dashboard sheet for visuals only.
+Q: What makes all charts on an Excel dashboard filter together?
+* Slicers connected to every PivotTable through Report Connections
+- Grouping the charts
+- Using the same colours
+- Protecting the sheet
+E: Connected slicers filter all PivotTables that share a source.
+Q: How many KPI cards suit the top row of a dashboard?
+- 1
+* 3 to 5
+- 10 or more
+- None; KPIs belong at the bottom
+E: A few headline numbers can be read at a glance.

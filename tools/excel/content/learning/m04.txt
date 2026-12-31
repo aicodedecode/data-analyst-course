@@ -1,0 +1,41 @@
+@@ if-ifs
+why: Business rules such as grades, bands and eligibility appear in every incentive and MIS sheet.
+goals: Write IF with a test and two outcomes | Use IFS with ordered conditions and a TRUE catch-all | Recognise and fix overlapping bands
+hint: Order bands from strictest to loosest so the first TRUE is the right one.
+mistake: Bands in the wrong order :: IFS stops at the first TRUE, so testing >=50 before >=85 gives every high score the lowest band.
+faded: Label orders of ₹1,00,000 or more as "Large", else "Small".
+```excel
+=IF(E2___100000, "Large", "Small")
+```
+answer: Use greater than or equal to.
+```excel
+=IF(E2>=100000, "Large", "Small")
+```
+Q: In the worked example, what grade does Diya get with 74?
+- A
+* B
+- C
+- Fail
+E: 74 is not >= 85 but is >= 70, so IFS returns B.
+Q: What does IFS return if no condition is TRUE and there is no catch-all?
+- 0
+- A blank
+* #N/A
+- FALSE
+E: Add TRUE, "..." at the end to avoid #N/A.
+@@ and-or-switch
+why: Real rules combine conditions ("target met and low returns"). AND, OR and SWITCH express them clearly.
+goals: Combine conditions with AND, OR and NOT | Convert TRUE/FALSE flags to 1/0 for counting | Map codes to labels with SWITCH
+hint: Read the rule aloud: "and" means AND(), "either" means OR().
+Q: Diya scored 74 with 70% attendance. Under =IF(AND(B2>=50, C2>=75%), "Pass", "Fail"), what is her result?
+* Fail
+- Pass
+- #VALUE!
+- Blank
+E: Attendance 70% fails the second condition, and AND needs both.
+Q: What does SWITCH return when no value matches and a default is given?
+* The default
+- #N/A
+- The first result
+- 0
+E: The last unpaired argument is the default.

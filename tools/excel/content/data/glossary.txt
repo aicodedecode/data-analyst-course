@@ -1,0 +1,69 @@
+Absolute reference :: A cell reference with dollar signs, such as `$H$1`, that does not change when the formula is copied.
+Mixed reference :: A reference with one part locked, such as `H$1` (row fixed) or `$H1` (column fixed).
+Relative reference :: A reference such as `B2` that shifts when the formula is copied.
+Range :: A rectangle of cells written as top-left:bottom-right, such as `A1:E9`.
+Workbook :: An Excel file; it contains one or more worksheets.
+Worksheet :: One tab (sheet) of a workbook: a grid of cells.
+Excel Table :: A range converted with Ctrl+T that grows automatically, has filters, banded rows and structured references.
+Structured reference :: A table-based reference such as `Sales[Revenue]` or `[@Units]` instead of cell addresses.
+Calculated column :: A table column whose formula fills down automatically for every row.
+Named range :: A name, such as `GST`, given to a cell or range in Name Manager and used in formulas.
+Serial number (dates) :: How Excel stores dates: the number of days since 1 January 1900, so dates can be added and subtracted.
+Number format :: How a value is displayed (₹, %, dates) without changing the stored value.
+Conditional formatting :: Formatting applied automatically when a rule is met, such as shading rows above a threshold.
+Data validation :: Rules that restrict what can be typed in a cell, including drop-down lists.
+Flash Fill :: Ctrl+E: fills a column by copying a pattern you type; produces values, not formulas.
+Fill Handle :: The small square at the bottom right of a selection; drag or double-click to fill.
+Operator precedence :: The order Excel calculates: brackets, ^, * and /, + and -, then comparisons.
+Criteria :: The condition in functions such as SUMIFS and COUNTIFS, such as `">50000"` or `"North"`.
+Wildcard :: `*` (any characters) or `?` (one character) in criteria and lookups.
+Lookup value :: The key you search for in a lookup, such as a SKU or employee ID.
+Exact match :: A lookup that only returns a result for an identical key.
+Approximate match :: A lookup that returns the closest smaller (or larger) value, used for tiers and slabs.
+Tier table :: A table of lower limits and results, such as commission slabs, used with approximate match.
+Two-way lookup :: Finding a value at the intersection of a row and a column, such as INDEX with two MATCHes.
+Spill :: When a formula returns several values that fill the cells below and to the right.
+Spill range reference :: The `#` after a cell, such as `G2#`, meaning the whole spilled result.
+#SPILL! :: The error when a dynamic array cannot spill because cells in its way are not empty.
+#N/A :: The error when a lookup finds no match.
+#REF! :: The error when a formula refers to a cell that no longer exists.
+#VALUE! :: The error when a formula uses the wrong type of value, such as text in arithmetic.
+#DIV/0! :: The error from dividing by zero or a blank cell.
+#NAME? :: The error for an unknown function name or unquoted text.
+Volatile function :: A function that recalculates on every change, such as TODAY, NOW, OFFSET and INDIRECT; many slow a workbook.
+Dynamic array :: A formula result that can contain many values, such as FILTER, SORT or UNIQUE.
+LET :: A function that names intermediate results inside a formula.
+LAMBDA :: A function that defines your own reusable function, saved in Name Manager.
+Power Query :: Excel's tool to import, clean and reshape data with recorded steps that replay on refresh (Get & Transform).
+Applied Steps :: The list of transformations recorded in a Power Query query.
+M language :: The formula language Power Query writes behind each step.
+Merge (Power Query) :: Joining two queries on a key column, like a lookup for whole tables.
+Append (Power Query) :: Stacking queries with the same columns into one.
+Unpivot :: Turning many columns (such as months) into rows of attribute and value.
+Join kind :: How a merge keeps rows: left outer, inner, left anti, full outer and others.
+Grain :: What one row of a table represents, such as one order or one employee per month.
+PivotTable :: An interactive summary that groups and aggregates data by dragging fields into Rows, Columns, Values and Filters.
+Pivot cache :: The copy of source data a PivotTable uses; refresh it to see new data.
+Slicer :: Clickable buttons that filter one or more PivotTables.
+Timeline :: A date slider that filters PivotTables by period.
+Calculated field :: A PivotTable field computed from other fields' sums.
+Show Values As :: PivotTable options that show values as percentages, differences, running totals or ranks.
+GETPIVOTDATA :: A function that returns a PivotTable value by field and item names.
+PivotChart :: A chart linked to a PivotTable that follows its filters and slicers.
+Sparkline :: A small chart inside a cell showing a trend.
+Combo chart :: A chart that mixes types, such as columns for actuals and a line for targets.
+Dashboard :: A one-page view of key numbers and charts that answers recurring questions.
+KPI :: Key performance indicator: a headline number such as revenue or % of target.
+Goal Seek :: A what-if tool that changes one input until a formula reaches a target value.
+Data table (what-if) :: A grid that shows a formula's result for a list of input values.
+Scenario Manager :: A what-if tool that saves and compares named sets of input values.
+Solver :: An add-in that finds the best values of several inputs subject to constraints.
+Break-even :: The volume at which revenue equals total cost: fixed cost ÷ (price − variable cost).
+Data Model :: An in-memory database inside a workbook that holds related tables for PivotTables.
+Relationship :: A link between two tables on a key column, such as Orders[CustomerID] to Customers[CustomerID].
+Power Pivot :: The Windows add-in to manage the Data Model and write DAX measures.
+DAX :: Data Analysis Expressions, the formula language for measures in the Data Model and Power BI.
+Measure :: A DAX calculation that aggregates according to the current filters, such as Total Amount.
+Financial year (India) :: The 12 months from 1 April to 31 March, written as FY 2025-26.
+MIS report :: A recurring management information report, often built in Excel.
+Reconciliation :: Checking that totals and counts match between source data and a report.

@@ -1,0 +1,210 @@
+Q: Prices are in B2:B100 and a discount rate is in F1. Which formula in C2 can be filled down to give each discounted price?
+D: Formulas and functions
+- =B2*(1-F1)
+* =B2*(1-$F$1)
+- =$B$2*(1-F1)
+- =B2*(1-F$2)
+E: Only the rate must stay fixed, so F1 needs both dollar signs; B2 stays relative.
+Q: Which formula totals Revenue (E) for the South region (A) in April 2025 (dates in B)?
+D: Formulas and functions
+* =SUMIFS(E:E, A:A, "South", B:B, ">="&DATE(2025,4,1), B:B, "<"&DATE(2025,5,1))
+- =SUMIFS(E:E, A:A, "South", B:B, "April")
+- =SUMIF(A:A, "South", E:E) - SUMIF(B:B, "<2025-05-01")
+- =SUMIFS(A:A, "South", B:B, 4, E:E)
+E: Use two conditions on the date column to define the month window.
+Q: What does =ROUND(1234.567, -2) return?
+D: Formulas and functions
+- 1234.57
+* 1200
+- 1235
+- 1300
+E: A negative number of digits rounds to the left of the decimal point: to the nearest hundred.
+Q: A cell shows #VALUE! for =B2+C2. What is the most likely cause?
+D: Formulas and functions
+- B2 was deleted
+* One of the cells contains text that is not a number
+- The column is too narrow
+- The function name is misspelled
+E: #VALUE! appears when arithmetic meets text.
+Q: Which formula counts the non-empty cells in an ID column, including IDs like "KK-00042"?
+D: Formulas and functions
+- =COUNT(A2:A1201)
+* =COUNTA(A2:A1201)
+- =SUM(A2:A1201)
+- =COUNTBLANK(A2:A1201)
+E: COUNT counts numbers only; IDs with letters are text.
+Q: Scores in B2: 85 and above is A, 70 to 84 is B, below 70 is C. Which formula is correct?
+D: Logic and lookups
+* =IFS(B2>=85, "A", B2>=70, "B", TRUE, "C")
+- =IFS(B2>=70, "B", B2>=85, "A", TRUE, "C")
+- =IF(B2>=70, "B", IF(B2>=85, "A", "C"))
+- =IFS(B2<70, "C", B2>=70, "B", B2>=85, "A")
+E: Test the strictest condition first; the others give a score of 90 a "B".
+Q: Which formula returns the City (column D) for the CustomerID in A2 from a Customers sheet, or "Unknown" if it is missing?
+D: Logic and lookups
+- =VLOOKUP(A2, Customers!A:D, 4)
+* =XLOOKUP(A2, Customers!A:A, Customers!D:D, "Unknown")
+- =XLOOKUP(Customers!A:A, A2, Customers!D:D)
+- =INDEX(Customers!D:D, A2)
+E: XLOOKUP with if_not_found returns the city or the message. The VLOOKUP lacks FALSE, so it would do an approximate match.
+Q: A commission table lists lower limits 0, 1,00,000, 2,50,000 and rates 0%, 2%, 3.5%. Which XLOOKUP gives the rate for sales of 1,80,000?
+D: Logic and lookups
+- =XLOOKUP(180000, A2:A4, B2:B4)
+* =XLOOKUP(180000, A2:A4, B2:B4, , -1)
+- =XLOOKUP(180000, A2:A4, B2:B4, , 1)
+- =XLOOKUP(180000, B2:B4, A2:A4, , -1)
+E: match_mode -1 returns the exact match or the next smaller lower limit: 1,00,000, so 2%.
+Q: Select the TWO reasons XLOOKUP is safer than VLOOKUP in shared workbooks.
+D: Logic and lookups
+* It defaults to exact match
+* Inserting a column does not change which column it returns
+- It is faster on every dataset
+- It works in Excel 2016
+E: VLOOKUP defaults to approximate match and uses a hard-coded column number. XLOOKUP needs Excel 2021 or later.
+Q: What does =INDEX(B2:E4, 2, 3) return?
+D: Logic and lookups
+* The value in row 2, column 3 of B2:E4, which is cell D3
+- The value in cell B2
+- The value in cell C4
+- The position of 2 and 3
+E: INDEX counts rows and columns within the range: row 2 is sheet row 3, column 3 is column D.
+Q: Which formula returns "Bonus" when sales (E2) meet target (F2) and returns (G2) are under 5% of sales?
+D: Logic and lookups
+* =IF(AND(E2>=F2, G2<5%*E2), "Bonus", "")
+- =IF(OR(E2>=F2, G2<5%*E2), "Bonus", "")
+- =AND(IF(E2>=F2, "Bonus"), G2<5%)
+- =IF(E2>=F2, "Bonus", G2<5%*E2)
+E: Both conditions must hold, so AND is required.
+Q: Which formula returns "kirana.in" from "priya.sharma@kirana.in" in A2?
+D: Text, dates and dynamic arrays
+- =TEXTBEFORE(A2, "@")
+* =TEXTAFTER(A2, "@")
+- =RIGHT(A2, FIND("@", A2))
+- =MID(A2, 1, FIND("@", A2))
+E: TEXTAFTER returns the part after the delimiter.
+Q: A2 holds 15-Feb-2026. Which formula returns 2025, the start year of its Indian financial year?
+D: Text, dates and dynamic arrays
+* =IF(MONTH(A2)>=4, YEAR(A2), YEAR(A2)-1)
+- =YEAR(A2)-1
+- =YEAR(EDATE(A2, 3))
+- =YEAR(A2)
+E: The general formula works for every month; YEAR(A2)-1 is only right for January to March.
+Q: Which formula returns the last day of the month two months after the date in A2?
+D: Text, dates and dynamic arrays
+- =EDATE(A2, 2)
+* =EOMONTH(A2, 2)
+- =A2+60
+- =DATE(YEAR(A2), MONTH(A2)+2, 1)
+E: EOMONTH returns month ends; EDATE keeps the same day.
+Q: Which formula lists each region once, sorted A to Z, and grows when regions are added to the Sales table?
+D: Text, dates and dynamic arrays
+* =SORT(UNIQUE(Sales[Region]))
+- =UNIQUE(SORT(Sales[Revenue]))
+- =SORT(Sales[Region])
+- =COUNTA(UNIQUE(Sales[Region]))
+E: UNIQUE removes duplicates and SORT orders them; both spill and resize.
+Q: G2 holds =SORT(UNIQUE(A2:A100)). Which formula in H2 totals revenue (E) for every region listed?
+D: Text, dates and dynamic arrays
+- =SUMIFS(E2:E100, A2:A100, G2)
+* =SUMIFS(E2:E100, A2:A100, G2#)
+- =SUM(G2#)
+- =SUMIFS(G2#, A2:A100, E2:E100)
+E: The spill reference G2# makes the SUMIFS spill alongside the list.
+Q: A FILTER formula shows #SPILL!. What should you do?
+D: Text, dates and dynamic arrays
+* Clear the cells in the area where the result needs to spill
+- Add IFERROR around it
+- Sort the source data
+- Convert the result area to an Excel Table
+E: Spills need empty cells and cannot go inside a table.
+Q: An export has amounts like "Rs. 1,250.00". Which Power Query steps turn the column into numbers?
+D: Data preparation
+* Replace "Rs." with nothing, replace "," with nothing, trim, then set type to Decimal Number
+- Set type to Whole Number only
+- Unpivot the column
+- Merge with another query
+E: Remove the text and separators before changing the type, or the conversion errors.
+Q: You must combine twelve monthly CSV files with the same columns, and next month's file should be included automatically. What do you use?
+D: Data preparation
+- Merge Queries
+* Get Data > From Folder, then Combine & Transform
+- Twelve VLOOKUPs
+- Copy and paste each month
+E: From Folder appends every file in the folder on each refresh.
+Q: Which merge join kind lists orders whose CustomerID is not in the Customers table?
+D: Data preparation
+- Inner
+- Left outer
+* Left anti
+- Full outer
+E: Left anti keeps rows of the first table with no match.
+Q: A budget sheet has one column per month. What do you do in Power Query to get one row per account per month?
+D: Data preparation
+- Transpose
+* Select the account columns and Unpivot Other Columns
+- Group By month
+- Append the months
+E: Unpivoting turns month columns into Attribute and Value rows.
+Q: Which formula flags the second and later copies of an ID in column A (data from row 2)?
+D: Data preparation
+* =IF(COUNTIF($A$2:A2, A2)>1, "Duplicate", "")
+- =IF(COUNTIF(A:A, A2)>1, "Duplicate", "")
+- =IF(A2=A1, "Duplicate", "")
+- =UNIQUE(A2)
+E: The expanding range counts only copies up to the current row, so the first copy is not flagged. COUNTIF(A:A, ...) flags every copy, including the first.
+Q: You add 300 rows to a table that feeds a PivotTable. What else must you do?
+D: Analysis and visualisation
+* Refresh the PivotTable
+- Rebuild the PivotTable
+- Nothing, it updates instantly
+- Change the source range manually because tables do not grow
+E: PivotTables update on refresh; a table source already includes the new rows.
+Q: Which Show Values As option gives year-to-date revenue by month?
+D: Analysis and visualisation
+- % of Column Total
+* Running Total In
+- Rank Largest to Smallest
+- Index
+E: Running Total In accumulates values along the month field.
+Q: Which chart best shows monthly revenue against target?
+D: Analysis and visualisation
+- Pie chart
+* Combo chart with columns for revenue and a line for target
+- 3-D stacked area chart
+- Scatter chart
+E: A combo chart compares actual and target month by month.
+Q: Select the TWO things that make a dashboard's charts filter together.
+D: Analysis and visualisation
+* PivotTables built on the same source
+* Slicers connected to all of them through Report Connections
+- The same chart colour palette
+- Grouped chart objects
+E: Shared source and connected slicers drive all visuals together.
+Q: Price ₹1,500, variable cost ₹900, fixed cost ₹3,00,000. What is break-even volume?
+D: Modelling and what-if
+- 200
+* 500
+- 333
+- 600
+E: 3,00,000 ÷ (1,500 − 900) = 500.
+Q: Which tool finds the best product mix given limited machine hours and a sales cap?
+D: Modelling and what-if
+- Goal Seek
+* Solver
+- Scenario Manager
+- A one-variable data table
+E: Solver optimises several inputs subject to constraints.
+Q: Why should margin % be a DAX measure rather than an average of a per-row margin column?
+D: Modelling and what-if
+* A measure calculates the ratio after aggregating, so totals are correct
+- Measures are faster to type
+- Columns cannot hold percentages
+- PivotTables cannot average columns
+E: Averaging row-level ratios weights every row equally and gives the wrong total.
+Q: What lets one PivotTable use City from Customers and Amount from Orders without a lookup column?
+D: Modelling and what-if
+- A calculated field
+* Adding both tables to the Data Model with a relationship on CustomerID
+- A slicer
+- Merging the cells
+E: Relationships in the Data Model connect the tables.

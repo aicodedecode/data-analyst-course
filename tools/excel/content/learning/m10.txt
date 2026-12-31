@@ -1,0 +1,64 @@
+@@ goal-seek-data-tables
+why: Managers ask "what would it take to hit the target?" Goal Seek and data tables answer that in minutes.
+goals: Build a small model with separated inputs | Use Goal Seek to reach a target | Build one- and two-variable data tables and use Scenario Manager
+hint: Inputs in one block, formulas elsewhere: what-if tools need formulas that depend on input cells.
+faded: Break-even units from price (B1), variable cost (B2) and fixed cost (B3).
+```excel
+=B3/(B1-___)
+```
+answer: Each unit contributes price minus variable cost toward fixed cost.
+```excel
+=B3/(B1-B2)
+```
+Q: In the worked example, what break-even volume does Goal Seek find?
+- 450
+* 600
+- 750
+- 225
+E: 2,70,000 ÷ (1,200 − 750) = 600.
+Q: In a one-variable data table with inputs listed down a column, which input cell do you set?
+* Column input cell
+- Row input cell
+- Both
+- Neither
+E: Inputs down a column feed the column input cell.
+@@ solver-scenarios
+why: Product mix, staffing and budget allocation are optimisation problems. Solver finds the best answer within the limits.
+goals: Install and open the Solver add-in | Set an objective, variable cells and constraints | Choose Simplex LP, GRG Nonlinear or Evolutionary
+hint: Write each business limit as a cell formula first, then add it as a constraint.
+Q: In the factory example, why does Solver make 120 chairs?
+* Chairs earn more profit per carpentry hour, and 120 is the sales limit
+- Chairs are cheaper to make
+- Tables are not allowed
+- Solver always picks the first variable
+E: ₹600 per hour for chairs beats ₹500 per hour for tables.
+Q: What prevents Solver from suggesting negative quantities?
+- Simplex LP
+* The non-negative constraint or option
+- The integer constraint
+- Goal Seek
+E: Tick Make Unconstrained Variables Non-Negative or add >= 0 constraints.
+@@ data-model
+why: The Data Model lets you analyse related tables with millions of rows, and it is the same engine as Power BI.
+goals: Load tables to the Data Model and create relationships | Use fields from several tables in one PivotTable | Write simple DAX measures with SUM, COUNTROWS and DIVIDE
+hint: Relate the fact table (orders) to each lookup table (customers, products) by their key.
+faded: A measure for average order value from two measures.
+```dax
+Avg Order Value := ___ ( [Total Amount], [Orders Count] )
+```
+answer: DIVIDE handles a zero denominator safely.
+```dax
+Avg Order Value := DIVIDE ( [Total Amount], [Orders Count] )
+```
+Q: In the worked example, what is total amount for Pune customers?
+- 1,200
+* 4,650
+- 5,450
+- 3,000
+E: Pune customers C1 and C3 placed orders of 1,200, 450 and 3,000.
+Q: Which tool is Windows-only?
+- PivotTables
+* Power Pivot
+- Power Query
+- XLOOKUP
+E: Power Pivot is not available on Mac.

@@ -1,0 +1,48 @@
+@@ text-functions
+why: Exports from CRMs, ERPs and web forms are full of messy text. Cleaning and splitting it is a daily task and a common test question.
+goals: Clean text with TRIM, PROPER, CLEAN and SUBSTITUTE | Extract parts with LEFT, RIGHT, MID, FIND, TEXTBEFORE and TEXTAFTER | Join text with & and TEXTJOIN, and convert text to numbers with VALUE
+hint: Nest cleaning functions from the inside out: TRIM first, then change case.
+faded: Clean "  priya SHARMA " in A2 into "Priya Sharma".
+```excel
+=PROPER(___(A2))
+```
+answer: TRIM removes the spaces; PROPER fixes the case.
+```excel
+=PROPER(TRIM(A2))
+```
+Q: Which function returns the user name part of "rahul.v@nimbus.co.in"?
+* TEXTBEFORE(B2, "@")
+- TEXTAFTER(B2, "@")
+- RIGHT(B2, 5)
+- PROPER(B2)
+E: TEXTBEFORE returns the text before the first @.
+Q: Which formula turns "₹1,250" in A2 into the number 1250?
+* =VALUE(SUBSTITUTE(SUBSTITUTE(A2, "₹", ""), ",", ""))
+- =TRIM(A2)
+- =NUMBER(A2)
+- =A2*1 without changes
+E: Remove the symbol and separators, then convert with VALUE.
+@@ date-functions
+why: Due dates, ageing, tenure and financial-year reporting all depend on date arithmetic.
+goals: Build and split dates with DATE, YEAR, MONTH and DAY | Use EOMONTH, EDATE, NETWORKDAYS, WORKDAY and DATEDIF | Derive the Indian financial year and quarter from a date
+hint: Dates are numbers: adding 30 to a date gives the date 30 days later.
+faded: Start year of the Indian financial year for the date in A2.
+```excel
+=IF(MONTH(A2)>=___, YEAR(A2), YEAR(A2)-1)
+```
+answer: The financial year starts in April, month 4.
+```excel
+=IF(MONTH(A2)>=4, YEAR(A2), YEAR(A2)-1)
+```
+Q: In the worked example, how many working days are there from 15 to 31 January 2026, excluding 26 January?
+- 12
+* 11
+- 13
+- 17
+E: There are 12 weekdays from Thursday 15 to Saturday 31 January; removing the Republic Day holiday leaves 11.
+Q: Which returns the first day of the month for a date in A2, as a real date?
+* =EOMONTH(A2, -1)+1
+- =TEXT(A2, "mmm-yy")
+- =DAY(A2)
+- =MONTH(A2)
+E: The last day of the previous month plus one is the first of this month.

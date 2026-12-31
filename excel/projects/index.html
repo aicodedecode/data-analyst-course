@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio projects | Excel for Data Analysts</title>
+<meta name="description" content="3 end-to-end Excel portfolio projects with realistic Indian datasets (CSV and XLSX), answers to check against and README templates.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/excel/projects/">
+<meta name="theme-color" content="#11161c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Excel for Data Analysts">
+<meta property="og:title" content="Portfolio projects | Excel for Data Analysts">
+<meta property="og:description" content="3 end-to-end Excel portfolio projects with realistic Indian datasets (CSV and XLSX), answers to check against and README templates.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/excel/projects/">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/excel/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("dac-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}d.setAttribute("data-theme",t);}catch(e){d.setAttribute("data-theme","dark");}var r=false;try{var p=JSON.parse(localStorage.getItem("xl-course-v1")||"{}"),l=JSON.parse(localStorage.getItem("xl-learn-v1")||"{}");r=!!((p.done&&Object.keys(p.done).length)||(p.quiz&&Object.keys(p.quiz).length)||l.plan||(l.review&&Object.keys(l.review).length));}catch(e){}d.setAttribute("data-learner",r?"returning":"new");})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="2" fill="none" stroke="#e8e3d7" stroke-width="1.6"/><path d="M2 8h16M2 13h16M8 2v16" stroke="#e8e3d7" stroke-width="1.4"/><rect x="8.7" y="8.7" width="8.6" height="3.6" fill="#5ec8bc"/></svg></span><span class="brand-name">Data Analyst Course</span></a>
+<nav class="main-nav" aria-label="Main"><ul><li><a href="../../">Learning path</a></li><li><a href="../../excel/" aria-current="true">Excel</a></li><li><a href="../../sql/">SQL</a></li><li><a href="../../powerbi/">Power BI</a></li><li><a href="../../glossary.html">Glossary</a></li><li><a href="../../certificate/">Certificate</a></li></ul></nav>
+<div class="header-tools">
+<form class="search-form" role="search" aria-label="Site search" action="../../search.html" method="get">
+<label class="sr-only" for="site-search">Search the course</label>
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="site-search" type="search" name="q" placeholder="Search…" autocomplete="off" spellcheck="false">
+</form>
+<a class="icon-btn search-link" href="../../search.html" aria-label="Search the course"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+<button type="button" class="icon-btn theme-toggle" aria-label="Dark theme" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+<button type="button" class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+</header>
+<nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+<form class="mobile-search" role="search" aria-label="Mobile site search" action="../../search.html" method="get">
+<label class="sr-only" for="mobile-search-input">Search the course</label>
+<input id="mobile-search-input" type="search" name="q" placeholder="Search lessons…" autocomplete="off" spellcheck="false">
+<button class="btn btn-primary" type="submit">Search</button>
+</form>
+<ul><li><a href="../../">Learning path</a></li><li><a href="../../excel/">Excel</a></li><li><a href="../../sql/">SQL</a></li><li><a href="../../powerbi/">Power BI</a></li><li><a href="../../glossary.html">Glossary</a></li><li><a href="../../certificate/">Certificate</a></li></ul>
+</nav>
+<nav class="track-bar" aria-label="Excel track"><div class="tb-in"><a class="tb-name" href="../">Excel track</a><ul><li><a href="../course/">Course</a></li><li><a href="../projects/" aria-current="true">Projects</a></li><li><a href="../exam/">Final exam</a></li><li><a href="../interview.html">Interview prep</a></li><li><a href="../reference/">Reference</a></li></ul></div></nav>
+<main id="main" tabindex="-1" class="page">
+<div class="page-head">
+<h1>Portfolio projects</h1>
+<p class="lede">3 end-to-end projects with realistic data you can download as CSV or XLSX. Each one gives you the business problem, a data dictionary, step-by-step tasks, the exact numbers your workbook should show, the insights to present and a README template for your portfolio.</p>
+<p>Do them in order: cleaning first, then analysis, then a dashboard.</p>
+</div>
+<div class="project-grid"><article class="project-card"><div class="pc-body"><span class="level level-beginner">Beginner</span><h2 class="pc-title"><a href="../projects/expense-claims-cleaning.html">Clean a messy expense-claims export</a></h2><p>Turn a messy finance export (mixed date formats, ₹ symbols, stray spaces, inconsistent case, duplicates) into a clean table and an approvals summary, first with formulas and then with a refreshable Power Query.</p><p class="pc-meta">About 4–6 hours · TRIM, PROPER, VALUE, SUBSTITUTE, date conversion, Remove Duplicates, Power Query, SUMIFS</p></div></article><article class="project-card"><div class="pc-body"><span class="level level-intermediate">Intermediate</span><h2 class="pc-title"><a href="../projects/sales-performance-dashboard.html">Sales performance dashboard for Kirana Kart</a></h2><p>Analyse a year of orders for an Indian consumer retailer and build a one-page interactive dashboard: revenue, orders and average order value, monthly trend, regions, top products and sales reps against target.</p><p class="pc-meta">About 8–10 hours · Excel Tables, SUMIFS, XLOOKUP, PivotTables, date grouping, Show Values As, combo charts, slicers, dashboard design</p></div></article><article class="project-card"><div class="pc-body"><span class="level level-advanced">Advanced</span><h2 class="pc-title"><a href="../projects/hr-headcount-attrition.html">HR headcount and attrition report for Nimbus Tech</a></h2><p>Calculate headcount, leavers and attrition rate for an Indian tech company&#x27;s financial year, break them down by department, and present salary and tenure insights with a what-if on retention.</p><p class="pc-meta">About 6–8 hours · Date logic, COUNTIFS with dates, AVERAGEIFS, dynamic arrays, PivotTables, LET, Goal Seek</p></div></article></div>
+<div class="section-head after-mods"><h2>All datasets</h2><p>Every CSV is generated by a deterministic script (<a href="https://github.com/aicodedecode/data-analyst-course/blob/main/tools/excel/gen_data.py">tools/gen_data.py</a>), so the numbers in each guide always match your results. The data is synthetic and contains no real people or companies.</p></div>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Dataset files"><table><thead><tr><th scope="col">File</th><th scope="col" class="num">Rows</th><th scope="col" class="num">Size</th><th scope="col">Columns</th></tr></thead><tbody><tr><td><a href="../data/expense_claims_raw.csv" download>expense_claims_raw.csv</a></td><td class="num">294</td><td class="num">19 KB</td><td>ClaimID, ClaimDate, Employee, Category, Amount, Status</td></tr><tr><td><a href="../data/expense_claims_raw.xlsx" download>expense_claims_raw.xlsx</a></td><td class="num">Workbook</td><td class="num">18 KB</td><td>Excel Tables: Claims (294 rows)</td></tr><tr><td><a href="../data/kirana_kart_sales.csv" download>kirana_kart_sales.csv</a></td><td class="num">1,200</td><td class="num">99 KB</td><td>OrderID, OrderDate, Region, City, SalesRep, Category, Product, Units, UnitPrice, Discount, Revenue</td></tr><tr><td><a href="../data/kirana_kart_sales.xlsx" download>kirana_kart_sales.xlsx</a></td><td class="num">Workbook</td><td class="num">72 KB</td><td>Excel Tables: Sales (1,200 rows), Targets (144 rows)</td></tr><tr><td><a href="../data/kirana_kart_targets.csv" download>kirana_kart_targets.csv</a></td><td class="num">144</td><td class="num">5 KB</td><td>SalesRep, Region, Month, Target</td></tr><tr><td><a href="../data/nimbus_hr.csv" download>nimbus_hr.csv</a></td><td class="num">420</td><td class="num">28 KB</td><td>EmpID, Name, Department, Gender, City, HireDate, ExitDate, AnnualSalary, Rating</td></tr><tr><td><a href="../data/nimbus_hr.xlsx" download>nimbus_hr.xlsx</a></td><td class="num">Workbook</td><td class="num">26 KB</td><td>Excel Tables: Employees (420 rows)</td></tr></tbody></table></div>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div class="foot-about"><p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. This is the Excel for Data Analysts track. Code under the MIT License, lessons under CC BY 4.0.</p>
+<p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="../../about.html">About the creators</a></p><p>Not affiliated with or endorsed by Microsoft; Excel is a Microsoft trademark. Your progress is stored only in this browser.</p></div>
+<nav aria-label="Footer"><ul>
+<li><a href="../course/">Curriculum</a></li><li><a href="../projects/">Portfolio projects</a></li><li><a href="../exam/">Final exam</a></li>
+<li><a href="../certificate/">Certificate</a></li><li><a href="../interview.html">Interview prep</a></li><li><a href="../reference/glossary.html">Glossary</a></li>
+<li><a href="../reference/functions.html">Function cheat sheet</a></li><li><a href="../reference/shortcuts.html">Shortcuts</a></li>
+<li><a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></li>
+</ul></nav>
+</div>
+</footer>
+<div id="live-region" class="sr-only" aria-live="polite"></div>
+<script src="../assets/js/course-data.js"></script>
+<script src="../assets/js/charts.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/learn.js"></script>
+</body>
+</html>

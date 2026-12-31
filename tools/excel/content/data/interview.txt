@@ -1,0 +1,102 @@
+## Formulas and functions
+Q: What is the difference between relative, absolute and mixed references?
+A: A **relative** reference (`B2`) shifts when copied. An **absolute** reference (`$B$2`) stays fixed. A **mixed** reference locks only the row (`B$2`) or only the column (`$B2`). Example: commission `=B2*$H$1` filled down keeps every row pointing at the one rate in H1. Press F4 to cycle through them.
+
+Q: SUMIF versus SUMIFS: what is the difference?
+A: SUMIF takes one condition and its sum range comes **last**: `SUMIF(range, criteria, [sum_range])`. SUMIFS takes one or more conditions and its sum range comes **first**: `SUMIFS(sum_range, criteria_range1, criteria1, ...)`. Use SUMIFS for everything; it handles one condition too and reads consistently with COUNTIFS and AVERAGEIFS.
+
+Q: How do you count orders above a target held in a cell?
+A: `=COUNTIFS(E2:E1201, ">"&H2)`. The operator is text and must be joined to the cell with `&`. Writing `">H2"` compares with the literal text H2.
+
+Q: What is the difference between COUNT, COUNTA and COUNTBLANK?
+A: COUNT counts numbers, COUNTA counts any non-empty cell (including text and formulas returning ""), COUNTBLANK counts empty cells and cells containing "". Use COUNTA on an ID column to count records.
+
+Q: How would you sum values that are visible after filtering?
+A: `=SUBTOTAL(109, E2:E1201)` or `=AGGREGATE(9, 5, E2:E1201)`. SUM includes hidden rows. An Excel Table's Total Row uses SUBTOTAL automatically.
+
+Q: Explain the error values you see most often and how you fix them.
+A: `#N/A`: lookup found no match (check spaces and types, use if_not_found). `#VALUE!`: wrong type, often text in arithmetic. `#REF!`: a referenced cell was deleted. `#DIV/0!`: divide by zero (guard with IF). `#NAME?`: misspelled function or missing quotes. `#SPILL!`: a dynamic array is blocked. I fix the cause and only wrap expected errors with IFNA or IF, never blanket IFERROR.
+
+## Lookups
+Q: XLOOKUP versus VLOOKUP: why prefer XLOOKUP?
+A: XLOOKUP defaults to exact match (VLOOKUP defaults to approximate, a common silent error), can look left, returns multiple columns, has a built-in if_not_found, can search from the bottom, and does not break when columns are inserted because it uses a return range instead of a column number. VLOOKUP still matters for older files and Excel 2019 users.
+
+Q: How does INDEX/MATCH work, and why did people use it over VLOOKUP?
+A: `MATCH(value, range, 0)` returns the position of the value; `INDEX(range, position)` returns the item at that position. `=INDEX(C:C, MATCH(A2, B:B, 0))` can look left, is robust to inserted columns and works in every version. With a second MATCH for the column it does two-way lookups.
+
+Q: How do you look up a commission slab or tax bracket?
+A: Put the lower limit of each band in a sorted table with its rate, then `=XLOOKUP(sales, limits, rates, , -1)` (exact or next smaller) or `=VLOOKUP(sales, table, 2, TRUE)` with the first column sorted ascending. Rules then live in a table that is easy to update and review.
+
+Q: A VLOOKUP returns #N/A although the ID is visible in both lists. What do you check?
+A: Trailing or non-breaking spaces (TRIM, SUBSTITUTE CHAR(160)), numbers stored as text in one list and as numbers in the other, the exact-match argument, and whether the lookup range covers all rows. `=LEN(A2)` and `=ISNUMBER(A2)` on both sides reveal the difference quickly.
+
+Q: How would you return the most recent price paid for each product from a purchase log sorted by date?
+A: `=XLOOKUP(product, Log[Product], Log[Price], , 0, -1)`; search_mode -1 searches from the bottom, so it returns the last (latest) match. Without XLOOKUP, sort descending by date and use INDEX/MATCH.
+
+## Dynamic arrays and text and dates
+Q: What are dynamic arrays? Give an example.
+A: Formulas that return many values which spill into neighbouring cells. `=SORT(UNIQUE(Sales[Region]))` lists distinct regions; `=SUMIFS(Sales[Revenue], Sales[Region], G2#)` totals each one, and the `#` reference resizes as regions are added. FILTER, SORT, SORTBY, UNIQUE, SEQUENCE, TAKE and VSTACK are the main functions.
+
+Q: How do you filter rows that meet two conditions with a formula?
+A: Multiply the conditions inside FILTER for AND: `=FILTER(A2:E9, (A2:A9="North")*(E2:E9>50000), "None")`. Add them for OR. The third argument is the value when nothing matches.
+
+Q: How do you split "Priya Sharma" into first and last names?
+A: `=TEXTBEFORE(A2, " ")` and `=TEXTAFTER(A2, " ", -1)` in Excel 365; in older versions `=LEFT(A2, FIND(" ", A2)-1)` and `=RIGHT(A2, LEN(A2)-FIND(" ", A2))`; or Flash Fill (Ctrl+E) for a one-off; or Power Query Split Column for a repeatable process.
+
+Q: How do you get the Indian financial year from a date?
+A: Start year: `=IF(MONTH(A2)>=4, YEAR(A2), YEAR(A2)-1)`; label: `="FY "&B2&"-"&RIGHT(B2+1, 2)`; quarter: `=INT(MOD(MONTH(A2)-4, 12)/3)+1`.
+
+Q: What does LET do and why use it?
+A: LET names intermediate results inside a formula: `=LET(s, SUMIFS(...), IF(s>500000, s*2%, 0))`. Each value is calculated once, so formulas are faster and much easier to read and audit.
+
+## Data cleaning and Power Query
+Q: Walk me through how you clean a messy export.
+A: Keep the raw data untouched. Check the grain and row count. Then: remove exact duplicates on the key (and record how many), trim spaces and fix case, convert text numbers and text dates to real types, standardise categories with a mapping table, handle blanks deliberately, and look for outliers. If it repeats monthly, I do it all in Power Query so the steps replay on refresh. I finish by reconciling totals with the source.
+
+Q: What is Power Query and when would you use it instead of formulas?
+A: Power Query (Get & Transform) imports and transforms data with recorded steps. Use it when the same cleaning happens every period, when combining files from a folder, when merging tables, when unpivoting, or when data is too large for comfortable formulas. Formulas suit small, ad-hoc or highly interactive calculations.
+
+Q: Explain merge versus append in Power Query.
+A: Append stacks rows of tables with the same columns (four regional files into one). Merge joins two tables side by side on a key column, like a lookup, with a join kind: left outer, inner, left anti (unmatched rows), full outer and so on.
+
+Q: How do you remove duplicates while keeping an audit trail?
+A: Flag first with `=IF(COUNTIF($A$2:A2, A2)>1, "Duplicate", "")` or count `=ROWS(A2:A1000)-ROWS(UNIQUE(A2:A1000))`, review the flagged rows, then use Remove Duplicates on the key columns (or Power Query Remove Duplicates). Report rows before, removed and after.
+
+## PivotTables, charts and dashboards
+Q: What is a PivotTable and what are its four areas?
+A: An interactive summary of a table. **Rows** and **Columns** list distinct values, **Values** aggregates fields (sum, count, average), **Filters** filter the whole report. It answers "revenue by region and month" in seconds; refresh it when data changes.
+
+Q: How do you show each item's percentage of the total in a PivotTable?
+A: Add the field to Values (twice if you want the amount too), then Value Field Settings > Show Values As > % of Grand Total (or % of Column/Row Total).
+
+Q: Your PivotTable does not show last week's new rows. Why?
+A: PivotTables only update on Refresh. If the source is a fixed range rather than an Excel Table, new rows outside the range are also excluded: convert the source to a table and refresh.
+
+Q: How do you make several PivotTables respond to one slicer?
+A: Build them on the same source (same pivot cache), insert the slicer from one, then right-click the slicer > Report Connections and tick every PivotTable.
+
+Q: How do you choose a chart type?
+A: From the question: comparisons use bars or columns, trends use lines, actual versus target uses a combo chart, parts of a whole use a 100% stacked bar (pie only for two or three parts), relationships use scatter, contributions to change use a waterfall. Then add a takeaway title and remove clutter.
+
+Q: Describe a dashboard you built.
+A: Structure the answer: audience and question ("regional managers wanted weekly sales against target"), data (source, size, cleaning in Power Query), build (PivotTables on a calc sheet, KPI cards with GETPIVOTDATA, combo trend chart, top-5 bar, connected slicers), and impact ("cut weekly reporting from 3 hours to 10 minutes; flagged two regions under target early"). Use the portfolio project in this track as your example if you have no work experience.
+
+## What-if and Data Model
+Q: Goal Seek versus Solver?
+A: Goal Seek changes **one** input to make one formula reach a target (break-even units). Solver changes **several** inputs to maximise, minimise or hit a target subject to **constraints** (product mix with limited hours), using Simplex LP, GRG Nonlinear or Evolutionary methods.
+
+Q: What is the Data Model and why use it?
+A: An in-memory database inside the workbook. You load related tables, create relationships on keys, and build PivotTables across tables without VLOOKUP columns, on millions of rows. Measures are written in DAX, the same language as Power BI.
+
+Q: What is the difference between a calculated column and a measure?
+A: A calculated column computes a value for each row and stores it (good for slicing, such as a price band). A measure computes an aggregate for whatever the PivotTable filters (good for totals and ratios). Ratios such as margin % must be measures, because averaging row-level percentages gives wrong totals.
+
+## Scenario and behavioural
+Q: A manager says your report total does not match finance's number. What do you do?
+A: Stay calm and reconcile: confirm both use the same period, definitions (gross or net, with or without GST, FY or calendar), filters and source extract time. Compare totals at a lower level (by month, then by region) to find where the gap appears, explain the cause, fix or document it, and agree one definition going forward.
+
+Q: How do you make sure your spreadsheet is correct before sending?
+A: Reconcile the report total and row count with the raw data, spot-check two numbers by hand, scan for hard-coded numbers in formulas (Ctrl+`, Go To Special > Constants), check for errors, confirm units and labels, and ask "does this make business sense?" A README sheet documents sources and logic.
+
+Q: How do you handle a file that is too slow?
+A: Replace whole-column references and volatile functions (OFFSET, INDIRECT, TODAY in many cells), swap repeated lookups for one Power Query merge or LET, convert finished calculations to values on copies, avoid huge conditional formatting ranges, and move large data into Power Query and the Data Model.

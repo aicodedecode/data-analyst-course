@@ -233,7 +233,7 @@ def render_body(md, blocks, ctx, mode="lesson"):
 
 
 # ================================================================ page shell
-GLOBAL_NAV = [("index.html", "Learning path", "home"), ("sql/index.html", "SQL", "sql"), ("powerbi/index.html", "Power BI", "powerbi"),
+GLOBAL_NAV = [("index.html", "Learning path", "home"), ("excel/index.html", "Excel", "excel"), ("sql/index.html", "SQL", "sql"), ("powerbi/index.html", "Power BI", "powerbi"),
               ("glossary.html", "Glossary", "glossary"), ("certificate/index.html", "Certificate", "certificate")]
 TRACK = "sql"
 NAV = [("course/index.html", "Course"), ("projects/index.html", "Case studies"), ("interview/index.html", "Interview prep"),

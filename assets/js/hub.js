@@ -1,5 +1,5 @@
 /* Data Analyst Course hub: progress across tracks, merged search, glossary filter, full certificate.
-   Reads the progress each track saves in this browser (SQL: sqlc-progress-v1, Power BI: pbi-course-v1). */
+   Reads the progress each track saves in this browser (Excel: xl-course-v1, SQL: sqlc-progress-v1, Power BI: pbi-course-v1). */
 (function () {
   'use strict';
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -12,22 +12,27 @@
     var H = window.HUB;
     if (!H) return null;
     var s = read('sqlc-progress-v1'), p = read('pbi-course-v1');
-    var sDone = s.done || {}, sQuiz = s.quiz || {}, pDone = p.done || {}, pQuiz = p.quiz || {};
+    var sDone = s.done || {}, sQuiz = s.quiz || {};
     var sqlDone = H.sql.lessons.filter(function (id) { return sDone[id]; }).length;
     var sqlQuizzes = H.sql.quizzes.filter(function (q) { return sQuiz[q] && sQuiz[q].best >= H.sql.quizPass; }).length;
     var sqlExam = s.exam && typeof s.exam.best === 'number' ? s.exam.best : null;
-    var pbiTotal = 0, pbiDone = 0, pbiMods = 0;
-    H.powerbi.modules.forEach(function (m) {
-      var d = m.lessons.filter(function (id) { return pDone[id]; }).length;
-      pbiTotal += m.lessons.length; pbiDone += d;
-      if (d === m.lessons.length && typeof pQuiz[m.id] === 'number' && pQuiz[m.id] >= H.powerbi.quizPass) pbiMods++;
-    });
-    var pbiExam = p.exam && typeof p.exam.best === 'number' ? p.exam.best : null;
+    function modTrack(store, T) {
+      var done = store.done || {}, quiz = store.quiz || {}, r = { done: 0, total: 0, mods: 0, modTotal: T.modules.length };
+      T.modules.forEach(function (m) {
+        var d = m.lessons.filter(function (id) { return done[id]; }).length;
+        r.total += m.lessons.length; r.done += d;
+        if (d === m.lessons.length && typeof quiz[m.id] === 'number' && quiz[m.id] >= T.quizPass) r.mods++;
+      });
+      r.exam = store.exam && typeof store.exam.best === 'number' ? store.exam.best : null;
+      r.cert = r.mods === r.modTotal && r.exam !== null && r.exam >= T.examPass;
+      return r;
+    }
+    var pb = modTrack(p, H.powerbi), xl = modTrack(read('xl-course-v1'), H.excel);
     return {
       sql: { done: sqlDone, total: H.sql.lessons.length, quizzes: sqlQuizzes, quizTotal: H.sql.quizzes.length, exam: sqlExam,
              cert: sqlQuizzes === H.sql.quizzes.length && sqlExam !== null && sqlExam >= H.sql.examPass },
-      powerbi: { done: pbiDone, total: pbiTotal, mods: pbiMods, modTotal: H.powerbi.modules.length, exam: pbiExam,
-                 cert: pbiMods === H.powerbi.modules.length && pbiExam !== null && pbiExam >= H.powerbi.examPass }
+      powerbi: pb,
+      excel: xl
     };
   }
   function pct(a, b) { return b ? Math.round(100 * a / b) : 0; }
@@ -38,10 +43,12 @@
     setText('[data-kpi="pbi-lessons"]', st.powerbi.done + ' / ' + st.powerbi.total);
     setText('[data-kpi="sql-exam"]', st.sql.exam === null ? 'Not taken' : 'Best ' + st.sql.exam + '%');
     setText('[data-kpi="pbi-exam"]', st.powerbi.exam === null ? 'Not taken' : 'Best ' + st.powerbi.exam + '%');
-    var all = pct(st.sql.done + st.powerbi.done, st.sql.total + st.powerbi.total);
+    setText('[data-kpi="xl-lessons"]', st.excel.done + ' / ' + st.excel.total);
+    setText('[data-kpi="xl-exam"]', st.excel.exam === null ? 'Not taken' : 'Best ' + st.excel.exam + '%');
+    var all = pct(st.excel.done + st.sql.done + st.powerbi.done, st.excel.total + st.sql.total + st.powerbi.total);
     setText('[data-kpi="overall"]', all + '%');
     var ob = $('[data-overall-bar]'); if (ob) ob.style.width = all + '%';
-    [['sql', st.sql], ['powerbi', st.powerbi]].forEach(function (t) {
+    [['excel', st.excel], ['sql', st.sql], ['powerbi', st.powerbi]].forEach(function (t) {
       var v = pct(t[1].done, t[1].total);
       setText('[data-track-pct="' + t[0] + '"]', v + '%');
       var b = $('[data-track-bar="' + t[0] + '"]'); if (b) b.style.width = v + '%';
@@ -52,11 +59,12 @@
   var certList = document.getElementById('hub-cert-list');
   if (certList && st) {
     var items = [
+      { ok: st.excel.cert, html: '<a href="../excel/certificate/index.html">Excel track certificate</a>: ' + st.excel.mods + ' of ' + st.excel.modTotal + ' modules complete, final exam ' + (st.excel.exam === null ? 'not taken' : 'best ' + st.excel.exam + '%') + ' (70% needed)' },
       { ok: st.sql.cert, html: '<a href="../sql/certificate/index.html">SQL track certificate</a>: ' + st.sql.quizzes + ' of ' + st.sql.quizTotal + ' module quizzes passed, final exam ' + (st.sql.exam === null ? 'not taken' : 'best ' + st.sql.exam + '%') + ' (75% needed)' },
       { ok: st.powerbi.cert, html: '<a href="../powerbi/certificate/index.html">Power BI track certificate</a>: ' + st.powerbi.mods + ' of ' + st.powerbi.modTotal + ' modules complete, mock exam ' + (st.powerbi.exam === null ? 'not taken' : 'best ' + st.powerbi.exam + '%') + ' (70% needed)' }
     ];
     certList.innerHTML = items.map(function (i) { return '<li class="' + (i.ok ? 'ok' : '') + '">' + (i.ok ? '✓ ' : '') + i.html + '<span class="sr-only">' + (i.ok ? ' earned' : ' not earned yet') + '</span></li>'; }).join('');
-    if (st.sql.cert && st.powerbi.cert) {
+    if (st.excel.cert && st.sql.cert && st.powerbi.cert) {
       var form = document.getElementById('hub-cert-form'); form.hidden = false;
       document.getElementById('hub-cert-make').addEventListener('click', function () {
         var inp = document.getElementById('hub-cert-name'), name = inp.value.trim();
@@ -78,8 +86,8 @@
       while (x.measureText(name).width > W - 300 && size > 40) { size -= 4; x.font = '700 ' + size + 'px Fraunces, Georgia, serif'; }
       x.fillStyle = '#0b5d57'; x.fillText(name, W / 2, 460);
       x.fillStyle = '#1d232b'; x.font = '400 34px "Source Sans 3", sans-serif';
-      x.fillText('completed the Data Analyst Course: the SQL for Data Analysts track', W / 2, 560);
-      x.fillText('(final exam ' + st.sql.exam + '%) and the Power BI Data Analyst track (mock exam ' + st.powerbi.exam + '%)', W / 2, 610);
+      x.fillText('completed the Data Analyst Course: the Excel track (exam ' + st.excel.exam + '%),', W / 2, 560);
+      x.fillText('the SQL track (exam ' + st.sql.exam + '%) and the Power BI track (mock exam ' + st.powerbi.exam + '%)', W / 2, 610);
       var d = new Date();
       x.font = '400 28px "Source Sans 3", sans-serif'; x.fillStyle = '#5b6470';
       x.fillText('Issued ' + d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), W / 2, 720);

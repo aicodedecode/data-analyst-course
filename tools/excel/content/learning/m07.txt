@@ -1,0 +1,48 @@
+@@ filter-sort-unique
+why: Dynamic arrays replace many helper columns and manual copy-paste reports with formulas that resize themselves.
+goals: Explain spilling and the # reference | Filter and sort with FILTER, SORT and SORTBY | Build summaries with UNIQUE and SUMIFS on a spilled range
+hint: Multiply conditions for AND, add them for OR inside FILTER.
+faded: List the orders of the North region from A2:E9.
+```excel
+=FILTER(A2:E9, ___="North")
+```
+answer: The include argument tests the Region column.
+```excel
+=FILTER(A2:E9, A2:A9="North")
+```
+Q: In the worked example, how many rows does =FILTER(A2:E9, E2:E9>=70000) return?
+- 3
+* 4
+- 5
+- 8
+E: Four orders have revenue of at least 70,000: 1,04,000; 90,000; 1,56,000 and 72,000.
+Q: What does FILTER return when nothing matches and no if_empty is given?
+- #N/A
+* #CALC!
+- 0
+- An empty string
+E: An empty FILTER result is the #CALC! error unless if_empty is provided.
+@@ let-lambda
+why: LET makes long formulas readable and faster; LAMBDA turns repeated logic into a named function your team can reuse.
+goals: Name intermediate results with LET | Write and test a LAMBDA, then save it in Name Manager | Recognise BYROW, MAP, VSTACK and SEQUENCE
+hint: In LET, names and values come in pairs and the last argument is the result.
+faded: Rewrite with LET so the SUMIFS runs once.
+```excel
+=LET(s, SUMIFS(E:E, A:A, G2), IF(___>500000, s*2%, 0))
+```
+answer: Use the name s wherever the SUMIFS appeared.
+```excel
+=LET(s, SUMIFS(E:E, A:A, G2), IF(s>500000, s*2%, 0))
+```
+Q: In LET, what is the last argument?
+* The calculation that returns the result
+- The first name
+- A required number format
+- The sheet name
+E: LET(name1, value1, ..., calculation).
+Q: What does =SEQUENCE(1, 5, 10, 10) return?
+- 1 to 5
+* 10, 20, 30, 40, 50 across one row
+- Five copies of 10
+- 10 to 50 down a column
+E: One row, five columns, starting at 10, stepping by 10.

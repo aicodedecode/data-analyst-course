@@ -1,0 +1,163 @@
+{
+ "p1": {
+  "orders": 1200,
+  "revenue": 25606080.0,
+  "units": 2301,
+  "aov": 21338.4,
+  "by_region": [
+   [
+    "North",
+    8186450.0
+   ],
+   [
+    "South",
+    7613335.0
+   ],
+   [
+    "West",
+    6194285.0
+   ],
+   [
+    "East",
+    3612010.0
+   ]
+  ],
+  "top_products": [
+   [
+    "Laptop",
+    11962600.0
+   ],
+   [
+    "Smartphone",
+    4130100.0
+   ],
+   [
+    "Water Purifier",
+    1888875.0
+   ],
+   [
+    "Smartwatch",
+    1823250.0
+   ],
+   [
+    "Office Chair",
+    1358140.0
+   ]
+  ],
+  "best_month": [
+   "2025-10",
+   3021670.0
+  ],
+  "worst_month": [
+   "2025-11",
+   1744175.0
+  ],
+  "attainment_top": [
+   [
+    "Varun Pillai",
+    110.0
+   ],
+   [
+    "Rahul Singh",
+    109.8
+   ],
+   [
+    "Arjun Das",
+    108.9
+   ]
+  ],
+  "attainment_bottom": [
+   [
+    "Pooja Tomar",
+    90.4
+   ],
+   [
+    "Aditya Singh",
+    88.2
+   ],
+   [
+    "Myra Iyer",
+    87.4
+   ]
+  ],
+  "reps_over_target": 6,
+  "reps": 12,
+  "discounted_share": 49.3
+ },
+ "p2": {
+  "employees_ever": 420,
+  "headcount_start": 327,
+  "headcount_end": 306,
+  "leavers_fy": 59,
+  "attrition_pct": 18.6,
+  "by_dept": {
+   "Engineering": {
+    "headcount": 98,
+    "leavers": 15,
+    "avg_salary": 1678357
+   },
+   "Sales": {
+    "headcount": 85,
+    "leavers": 16,
+    "avg_salary": 1010247
+   },
+   "Operations": {
+    "headcount": 61,
+    "leavers": 11,
+    "avg_salary": 763820
+   },
+   "Finance": {
+    "headcount": 22,
+    "leavers": 5,
+    "avg_salary": 1127136
+   },
+   "HR": {
+    "headcount": 15,
+    "leavers": 5,
+    "avg_salary": 908467
+   },
+   "Marketing": {
+    "headcount": 25,
+    "leavers": 7,
+    "avg_salary": 1016120
+   }
+  },
+  "avg_salary_active": 1178987
+ },
+ "p3": {
+  "raw_rows": 294,
+  "duplicates": 14,
+  "clean_rows": 280,
+  "total_claimed": 1557923.44,
+  "approved_total": 928852.65,
+  "approved_count": 166,
+  "approved_by_category": [
+   [
+    "Hotel",
+    271331.38
+   ],
+   [
+    "Meals",
+    164697.23
+   ],
+   [
+    "Client Entertainment",
+    137313.12
+   ],
+   [
+    "Software",
+    130753.15
+   ],
+   [
+    "Travel",
+    117140.71
+   ],
+   [
+    "Office Supplies",
+    107617.06
+   ]
+  ],
+  "pending": 55,
+  "rejected": 59
+ }
+}

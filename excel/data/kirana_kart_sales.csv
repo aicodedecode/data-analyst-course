@@ -1,0 +1,1201 @@
+OrderID,OrderDate,Region,City,SalesRep,Category,Product,Units,UnitPrice,Discount,Revenue
+KK-00547,2025-04-01,North,Lucknow,Rahul Singh,Home,Air Fryer,2,7800,0,15600
+KK-00201,2025-04-03,North,Jaipur,Rahul Singh,Electronics,Laptop,1,52000,0,52000
+KK-00202,2025-04-03,East,Kolkata,Saanvi Yadav,Electronics,Smartwatch,1,6500,0.05,6175.0
+KK-00718,2025-04-03,South,Hyderabad,Varun Pillai,Fashion,Sneakers,1,3200,0,3200
+KK-00848,2025-04-03,West,Indore,Myra Iyer,Electronics,Smartphone,2,18000,0,36000
+KK-00609,2025-04-04,South,Chennai,Varun Pillai,Fashion,Kurta Set,1,1800,0,1800
+KK-01176,2025-04-04,North,Chandigarh,Rahul Singh,Home,Mixer Grinder,3,4200,0.05,11970.0
+KK-00650,2025-04-05,South,Hyderabad,Varun Pillai,Electronics,Headphones,2,2500,0.15,4250.0
+KK-01189,2025-04-05,East,Kolkata,Saanvi Yadav,Fashion,Sneakers,1,3200,0,3200
+KK-00046,2025-04-06,East,Bhubaneswar,Priya Chopra,Electronics,Smartphone,2,18000,0,36000
+KK-00218,2025-04-06,North,Lucknow,Arjun Das,Home,Water Purifier,1,11500,0,11500
+KK-00679,2025-04-06,North,Delhi,Arjun Das,Home,Water Purifier,1,11500,0,11500
+KK-00296,2025-04-07,North,Delhi,Kavya Malhotra,Electronics,Smartphone,2,18000,0,36000
+KK-00449,2025-04-07,South,Hyderabad,Varun Pillai,Home,Mixer Grinder,3,4200,0,12600
+KK-00535,2025-04-07,West,Pune,Aditya Singh,Electronics,Laptop,1,52000,0,52000
+KK-01032,2025-04-07,South,Hyderabad,Varun Pillai,Electronics,Smartwatch,1,6500,0.1,5850.0
+KK-00661,2025-04-08,South,Bengaluru,Varun Iyer,Home,Air Fryer,2,7800,0.1,14040.0
+KK-00915,2025-04-08,South,Hyderabad,Varun Pillai,Electronics,Laptop,1,52000,0.15,44200.0
+KK-00618,2025-04-09,South,Chennai,Pooja Tomar,Electronics,Headphones,3,2500,0,7500
+KK-00709,2025-04-10,North,Lucknow,Kavya Malhotra,Electronics,Headphones,2,2500,0,5000
+KK-00851,2025-04-10,North,Jaipur,Rahul Singh,Home,Water Purifier,1,11500,0.1,10350.0
+KK-01190,2025-04-10,North,Delhi,Arjun Das,Electronics,Laptop,1,52000,0,52000
+KK-00126,2025-04-11,South,Hyderabad,Varun Iyer,Electronics,Laptop,1,52000,0,52000
+KK-00793,2025-04-11,South,Chennai,Varun Iyer,Fashion,Kurta Set,1,1800,0.15,1530.0
+KK-00966,2025-04-11,North,Lucknow,Kavya Malhotra,Electronics,Smartwatch,1,6500,0,6500
+KK-00712,2025-04-12,North,Jaipur,Arjun Das,Electronics,Smartwatch,2,6500,0,13000
+KK-00807,2025-04-12,West,Ahmedabad,Myra Iyer,Fashion,Backpack,1,1500,0,1500
+KK-00214,2025-04-13,West,Pune,Myra Iyer,Home,Water Purifier,4,11500,0.15,39100.0
+KK-00229,2025-04-13,North,Lucknow,Arjun Das,Electronics,Headphones,3,2500,0,7500
+KK-00310,2025-04-13,West,Ahmedabad,Aditya Singh,Electronics,Headphones,4,2500,0,10000
+KK-00361,2025-04-14,South,Kochi,Varun Pillai,Electronics,Headphones,2,2500,0,5000
+KK-01055,2025-04-14,South,Kochi,Pooja Tomar,Electronics,Smartphone,4,18000,0,72000
+KK-00138,2025-04-15,North,Jaipur,Arjun Das,Home,Air Fryer,1,7800,0,7800
+KK-00278,2025-04-15,East,Guwahati,Saanvi Yadav,Electronics,Smartwatch,3,6500,0,19500
+KK-00334,2025-04-15,West,Indore,Aarav Pillai,Electronics,Laptop,1,52000,0,52000
+KK-00677,2025-04-15,South,Chennai,Varun Pillai,Fashion,Sneakers,1,3200,0,3200
+KK-00855,2025-04-15,West,Ahmedabad,Myra Iyer,Electronics,Headphones,1,2500,0,2500
+KK-00095,2025-04-16,South,Chennai,Pooja Tomar,Fashion,Backpack,3,1500,0,4500
+KK-00249,2025-04-16,North,Jaipur,Arjun Das,Fashion,Sneakers,1,3200,0,3200
+KK-00396,2025-04-16,West,Ahmedabad,Aditya Singh,Furniture,Office Chair,5,8900,0,44500
+KK-00496,2025-04-16,North,Jaipur,Arjun Das,Electronics,Laptop,5,52000,0,260000
+KK-00835,2025-04-16,West,Ahmedabad,Aarav Pillai,Home,Mixer Grinder,3,4200,0.15,10710.0
+KK-00368,2025-04-17,South,Chennai,Pooja Tomar,Home,Water Purifier,5,11500,0.15,48875.0
+KK-00753,2025-04-17,South,Hyderabad,Pooja Tomar,Home,Mixer Grinder,3,4200,0,12600
+KK-00868,2025-04-17,North,Delhi,Rahul Singh,Electronics,Smartwatch,3,6500,0.05,18525.0
+KK-00962,2025-04-17,West,Ahmedabad,Aarav Pillai,Fashion,Sneakers,3,3200,0,9600
+KK-01105,2025-04-17,South,Chennai,Pooja Tomar,Electronics,Laptop,2,52000,0.05,98800.0
+KK-00262,2025-04-18,East,Patna,Priya Chopra,Electronics,Laptop,1,52000,0,52000
+KK-00520,2025-04-18,North,Jaipur,Rahul Singh,Furniture,Study Table,5,6400,0.1,28800.0
+KK-00881,2025-04-18,West,Mumbai,Myra Iyer,Furniture,Bookshelf,2,4800,0,9600
+KK-00408,2025-04-19,West,Indore,Myra Iyer,Electronics,Headphones,2,2500,0.05,4750.0
+KK-00045,2025-04-20,East,Patna,Priya Chopra,Home,Water Purifier,1,11500,0.15,9775.0
+KK-00271,2025-04-20,West,Pune,Aditya Singh,Fashion,Backpack,2,1500,0.1,2700.0
+KK-00551,2025-04-20,South,Kochi,Varun Iyer,Home,Air Fryer,1,7800,0,7800
+KK-00887,2025-04-20,South,Bengaluru,Pooja Tomar,Electronics,Headphones,1,2500,0,2500
+KK-00348,2025-04-21,North,Delhi,Arjun Das,Electronics,Smartphone,1,18000,0,18000
+KK-00590,2025-04-21,South,Chennai,Pooja Tomar,Electronics,Smartwatch,1,6500,0,6500
+KK-00984,2025-04-21,East,Patna,Saanvi Yadav,Furniture,Study Table,2,6400,0.1,11520.0
+KK-01165,2025-04-21,West,Pune,Aarav Pillai,Fashion,Kurta Set,1,1800,0.15,1530.0
+KK-01168,2025-04-21,North,Jaipur,Rahul Singh,Fashion,Sneakers,1,3200,0.05,3040.0
+KK-00911,2025-04-22,South,Hyderabad,Varun Pillai,Electronics,Smartphone,2,18000,0.1,32400.0
+KK-00052,2025-04-23,West,Indore,Aditya Singh,Fashion,Backpack,3,1500,0.15,3825.0
+KK-00339,2025-04-23,North,Jaipur,Kavya Malhotra,Electronics,Smartwatch,1,6500,0,6500
+KK-00359,2025-04-23,North,Chandigarh,Rahul Singh,Fashion,Kurta Set,1,1800,0.15,1530.0
+KK-00593,2025-04-23,East,Bhubaneswar,Saanvi Yadav,Fashion,Backpack,1,1500,0,1500
+KK-00725,2025-04-23,West,Mumbai,Aditya Singh,Furniture,Office Chair,1,8900,0,8900
+KK-00024,2025-04-24,East,Kolkata,Priya Chopra,Fashion,Backpack,1,1500,0.15,1275.0
+KK-00235,2025-04-24,North,Delhi,Kavya Malhotra,Electronics,Smartphone,1,18000,0.05,17100.0
+KK-00427,2025-04-24,West,Pune,Aarav Pillai,Home,Water Purifier,2,11500,0.05,21850.0
+KK-00579,2025-04-24,North,Jaipur,Arjun Das,Electronics,Smartwatch,1,6500,0.05,6175.0
+KK-00180,2025-04-27,East,Kolkata,Priya Chopra,Electronics,Smartwatch,1,6500,0.15,5525.0
+KK-00197,2025-04-27,West,Mumbai,Aarav Pillai,Furniture,Office Chair,3,8900,0.1,24030.0
+KK-00512,2025-04-27,North,Lucknow,Arjun Das,Fashion,Sneakers,1,3200,0,3200
+KK-00079,2025-04-28,West,Mumbai,Aditya Singh,Furniture,Bookshelf,2,4800,0.1,8640.0
+KK-00116,2025-04-28,South,Chennai,Pooja Tomar,Electronics,Laptop,1,52000,0,52000
+KK-00157,2025-04-28,North,Lucknow,Kavya Malhotra,Electronics,Headphones,4,2500,0.15,8500.0
+KK-00633,2025-04-28,North,Delhi,Rahul Singh,Furniture,Office Chair,2,8900,0,17800
+KK-00684,2025-04-28,South,Bengaluru,Varun Iyer,Home,Water Purifier,3,11500,0,34500
+KK-00196,2025-04-29,West,Mumbai,Aditya Singh,Electronics,Smartphone,1,18000,0.05,17100.0
+KK-00210,2025-04-29,South,Chennai,Varun Pillai,Electronics,Smartwatch,1,6500,0.1,5850.0
+KK-00260,2025-04-29,South,Chennai,Varun Pillai,Electronics,Headphones,1,2500,0.1,2250.0
+KK-00844,2025-04-29,East,Guwahati,Priya Chopra,Electronics,Laptop,1,52000,0,52000
+KK-01059,2025-04-29,North,Lucknow,Arjun Das,Fashion,Sneakers,2,3200,0,6400
+KK-00035,2025-04-30,North,Delhi,Kavya Malhotra,Electronics,Headphones,1,2500,0.05,2375.0
+KK-00038,2025-04-30,East,Guwahati,Saanvi Yadav,Electronics,Headphones,1,2500,0,2500
+KK-01145,2025-04-30,South,Hyderabad,Varun Iyer,Electronics,Smartphone,4,18000,0,72000
+KK-00272,2025-05-01,North,Lucknow,Arjun Das,Fashion,Sneakers,1,3200,0.05,3040.0
+KK-00584,2025-05-01,East,Guwahati,Priya Chopra,Home,Air Fryer,1,7800,0.15,6630.0
+KK-01065,2025-05-01,South,Chennai,Varun Pillai,Home,Water Purifier,5,11500,0.15,48875.0
+KK-00932,2025-05-02,South,Hyderabad,Pooja Tomar,Fashion,Backpack,2,1500,0.05,2850.0
+KK-00624,2025-05-03,West,Pune,Myra Iyer,Electronics,Smartphone,1,18000,0,18000
+KK-00711,2025-05-03,North,Lucknow,Arjun Das,Fashion,Kurta Set,2,1800,0,3600
+KK-00937,2025-05-03,East,Bhubaneswar,Priya Chopra,Electronics,Laptop,1,52000,0.1,46800.0
+KK-01036,2025-05-03,East,Kolkata,Saanvi Yadav,Furniture,Bookshelf,3,4800,0,14400
+KK-01164,2025-05-03,North,Lucknow,Rahul Singh,Fashion,Kurta Set,1,1800,0.05,1710.0
+KK-00171,2025-05-04,West,Pune,Aditya Singh,Fashion,Backpack,1,1500,0.1,1350.0
+KK-01027,2025-05-04,East,Bhubaneswar,Tanvi Yadav,Furniture,Bookshelf,1,4800,0,4800
+KK-00395,2025-05-05,West,Indore,Aditya Singh,Electronics,Smartphone,1,18000,0,18000
+KK-01100,2025-05-05,West,Mumbai,Aditya Singh,Furniture,Bookshelf,2,4800,0.1,8640.0
+KK-00294,2025-05-06,South,Chennai,Varun Pillai,Furniture,Bookshelf,1,4800,0.05,4560.0
+KK-00616,2025-05-06,South,Kochi,Pooja Tomar,Furniture,Office Chair,2,8900,0.05,16910.0
+KK-00818,2025-05-06,West,Mumbai,Myra Iyer,Electronics,Smartwatch,1,6500,0,6500
+KK-00824,2025-05-06,North,Chandigarh,Kavya Malhotra,Electronics,Smartphone,1,18000,0.05,17100.0
+KK-00115,2025-05-07,West,Pune,Aditya Singh,Home,Water Purifier,2,11500,0.05,21850.0
+KK-00174,2025-05-07,South,Hyderabad,Varun Pillai,Electronics,Laptop,4,52000,0,208000
+KK-00267,2025-05-07,East,Guwahati,Saanvi Yadav,Fashion,Kurta Set,1,1800,0,1800
+KK-00910,2025-05-07,South,Chennai,Varun Iyer,Electronics,Headphones,1,2500,0,2500
+KK-01182,2025-05-07,East,Patna,Saanvi Yadav,Electronics,Smartwatch,1,6500,0,6500
+KK-00682,2025-05-08,South,Bengaluru,Pooja Tomar,Home,Water Purifier,1,11500,0.1,10350.0
+KK-01160,2025-05-08,South,Hyderabad,Pooja Tomar,Home,Mixer Grinder,1,4200,0,4200
+KK-00109,2025-05-09,South,Kochi,Varun Pillai,Fashion,Kurta Set,3,1800,0.05,5130.0
+KK-00194,2025-05-09,West,Pune,Aarav Pillai,Fashion,Sneakers,1,3200,0.05,3040.0
+KK-00303,2025-05-09,South,Kochi,Varun Iyer,Electronics,Laptop,1,52000,0,52000
+KK-00608,2025-05-09,North,Delhi,Arjun Das,Electronics,Smartwatch,1,6500,0.05,6175.0
+KK-00094,2025-05-11,South,Chennai,Varun Iyer,Electronics,Smartwatch,1,6500,0.05,6175.0
+KK-00446,2025-05-11,West,Indore,Aarav Pillai,Electronics,Smartphone,1,18000,0,18000
+KK-00493,2025-05-11,East,Patna,Priya Chopra,Electronics,Smartwatch,1,6500,0,6500
+KK-00852,2025-05-11,South,Bengaluru,Varun Pillai,Electronics,Smartphone,1,18000,0.1,16200.0
+KK-01115,2025-05-11,West,Mumbai,Myra Iyer,Home,Water Purifier,1,11500,0,11500
+KK-00372,2025-05-12,North,Jaipur,Kavya Malhotra,Furniture,Office Chair,4,8900,0.1,32040.0
+KK-01010,2025-05-12,North,Jaipur,Rahul Singh,Electronics,Smartphone,4,18000,0.05,68400.0
+KK-00122,2025-05-13,East,Kolkata,Tanvi Yadav,Electronics,Laptop,1,52000,0,52000
+KK-00111,2025-05-14,North,Delhi,Arjun Das,Furniture,Bookshelf,3,4800,0.1,12960.0
+KK-00254,2025-05-14,North,Lucknow,Arjun Das,Fashion,Sneakers,1,3200,0.15,2720.0
+KK-00203,2025-05-15,West,Indore,Myra Iyer,Electronics,Headphones,1,2500,0.1,2250.0
+KK-00121,2025-05-16,West,Indore,Aditya Singh,Home,Water Purifier,1,11500,0,11500
+KK-00185,2025-05-16,South,Hyderabad,Varun Iyer,Home,Water Purifier,2,11500,0.15,19550.0
+KK-00837,2025-05-16,West,Mumbai,Myra Iyer,Electronics,Headphones,2,2500,0,5000
+KK-01184,2025-05-16,North,Chandigarh,Rahul Singh,Home,Air Fryer,1,7800,0,7800
+KK-00259,2025-05-17,South,Bengaluru,Pooja Tomar,Electronics,Headphones,1,2500,0,2500
+KK-00406,2025-05-17,North,Delhi,Arjun Das,Furniture,Bookshelf,1,4800,0,4800
+KK-00195,2025-05-18,East,Guwahati,Tanvi Yadav,Furniture,Bookshelf,2,4800,0,9600
+KK-00860,2025-05-18,South,Hyderabad,Varun Pillai,Electronics,Headphones,4,2500,0,10000
+KK-00931,2025-05-18,North,Jaipur,Rahul Singh,Fashion,Sneakers,2,3200,0.15,5440.0
+KK-01021,2025-05-18,East,Bhubaneswar,Tanvi Yadav,Home,Water Purifier,2,11500,0.05,21850.0
+KK-01126,2025-05-18,South,Hyderabad,Pooja Tomar,Furniture,Study Table,1,6400,0,6400
+KK-00127,2025-05-20,North,Lucknow,Kavya Malhotra,Fashion,Sneakers,5,3200,0.05,15200.0
+KK-00602,2025-05-20,South,Kochi,Varun Pillai,Furniture,Office Chair,3,8900,0.05,25365.0
+KK-00490,2025-05-21,West,Ahmedabad,Aarav Pillai,Electronics,Smartphone,4,18000,0,72000
+KK-00032,2025-05-22,West,Mumbai,Aarav Pillai,Electronics,Laptop,3,52000,0.15,132600.0
+KK-00148,2025-05-23,East,Patna,Saanvi Yadav,Home,Water Purifier,1,11500,0.1,10350.0
+KK-00330,2025-05-23,South,Kochi,Varun Iyer,Electronics,Smartphone,1,18000,0,18000
+KK-00983,2025-05-23,North,Lucknow,Arjun Das,Electronics,Smartphone,1,18000,0.1,16200.0
+KK-00999,2025-05-23,North,Jaipur,Arjun Das,Furniture,Bookshelf,1,4800,0,4800
+KK-00228,2025-05-24,South,Chennai,Varun Iyer,Electronics,Laptop,1,52000,0.15,44200.0
+KK-00430,2025-05-24,North,Lucknow,Arjun Das,Furniture,Study Table,2,6400,0,12800
+KK-00939,2025-05-24,East,Patna,Priya Chopra,Fashion,Backpack,1,1500,0,1500
+KK-00059,2025-05-25,West,Indore,Myra Iyer,Fashion,Backpack,1,1500,0,1500
+KK-00732,2025-05-25,East,Bhubaneswar,Tanvi Yadav,Home,Air Fryer,3,7800,0,23400
+KK-00790,2025-05-26,East,Guwahati,Saanvi Yadav,Fashion,Sneakers,3,3200,0.1,8640.0
+KK-00831,2025-05-26,East,Guwahati,Saanvi Yadav,Electronics,Smartwatch,2,6500,0,13000
+KK-01185,2025-05-26,North,Delhi,Kavya Malhotra,Electronics,Smartphone,2,18000,0,36000
+KK-00152,2025-05-27,West,Pune,Myra Iyer,Fashion,Backpack,2,1500,0.15,2550.0
+KK-00299,2025-05-27,West,Indore,Aditya Singh,Fashion,Kurta Set,4,1800,0,7200
+KK-00740,2025-05-27,East,Kolkata,Priya Chopra,Electronics,Headphones,1,2500,0,2500
+KK-01135,2025-05-27,South,Hyderabad,Pooja Tomar,Electronics,Laptop,1,52000,0.15,44200.0
+KK-01188,2025-05-27,East,Guwahati,Tanvi Yadav,Electronics,Smartphone,1,18000,0.05,17100.0
+KK-00575,2025-05-28,South,Bengaluru,Pooja Tomar,Electronics,Smartphone,1,18000,0,18000
+KK-00763,2025-05-28,North,Chandigarh,Arjun Das,Electronics,Smartwatch,1,6500,0,6500
+KK-00988,2025-05-28,West,Mumbai,Myra Iyer,Electronics,Smartphone,3,18000,0,54000
+KK-00233,2025-05-29,West,Pune,Myra Iyer,Electronics,Smartphone,2,18000,0.1,32400.0
+KK-00325,2025-05-29,West,Pune,Aditya Singh,Fashion,Sneakers,1,3200,0,3200
+KK-00354,2025-05-29,West,Ahmedabad,Aditya Singh,Fashion,Backpack,1,1500,0.1,1350.0
+KK-00640,2025-05-29,North,Jaipur,Arjun Das,Electronics,Laptop,1,52000,0,52000
+KK-00112,2025-05-30,West,Mumbai,Aarav Pillai,Fashion,Backpack,1,1500,0.1,1350.0
+KK-00231,2025-05-30,West,Pune,Aarav Pillai,Electronics,Laptop,3,52000,0,156000
+KK-00265,2025-05-30,West,Mumbai,Myra Iyer,Electronics,Smartphone,1,18000,0,18000
+KK-00391,2025-05-30,West,Indore,Aditya Singh,Electronics,Headphones,1,2500,0.15,2125.0
+KK-00468,2025-05-30,North,Delhi,Kavya Malhotra,Fashion,Backpack,1,1500,0.15,1275.0
+KK-00646,2025-05-31,North,Chandigarh,Rahul Singh,Electronics,Laptop,3,52000,0.05,148200.0
+KK-00874,2025-05-31,West,Indore,Myra Iyer,Electronics,Smartwatch,2,6500,0.1,11700.0
+KK-01048,2025-05-31,North,Jaipur,Kavya Malhotra,Electronics,Headphones,1,2500,0.1,2250.0
+KK-01102,2025-05-31,West,Pune,Aditya Singh,Furniture,Study Table,3,6400,0.1,17280.0
+KK-01196,2025-05-31,West,Ahmedabad,Aarav Pillai,Furniture,Office Chair,1,8900,0.15,7565.0
+KK-00103,2025-06-01,East,Patna,Tanvi Yadav,Electronics,Smartwatch,1,6500,0.15,5525.0
+KK-00170,2025-06-01,South,Kochi,Varun Pillai,Electronics,Smartphone,4,18000,0.05,68400.0
+KK-00385,2025-06-01,West,Ahmedabad,Aarav Pillai,Furniture,Office Chair,1,8900,0.1,8010.0
+KK-00660,2025-06-01,North,Lucknow,Arjun Das,Furniture,Study Table,2,6400,0,12800
+KK-00747,2025-06-01,West,Pune,Myra Iyer,Electronics,Smartwatch,1,6500,0.05,6175.0
+KK-00841,2025-06-01,East,Kolkata,Priya Chopra,Furniture,Office Chair,1,8900,0.1,8010.0
+KK-00441,2025-06-02,East,Kolkata,Saanvi Yadav,Electronics,Smartwatch,2,6500,0,13000
+KK-00451,2025-06-02,North,Delhi,Rahul Singh,Fashion,Sneakers,5,3200,0.1,14400.0
+KK-00694,2025-06-02,West,Indore,Myra Iyer,Electronics,Headphones,2,2500,0.1,4500.0
+KK-00743,2025-06-02,South,Chennai,Pooja Tomar,Home,Mixer Grinder,4,4200,0.15,14280.0
+KK-00784,2025-06-02,South,Hyderabad,Varun Iyer,Electronics,Smartwatch,1,6500,0.05,6175.0
+KK-00140,2025-06-03,South,Hyderabad,Pooja Tomar,Home,Water Purifier,1,11500,0,11500
+KK-00920,2025-06-03,North,Delhi,Arjun Das,Fashion,Kurta Set,1,1800,0.15,1530.0
+KK-00639,2025-06-04,West,Indore,Aarav Pillai,Electronics,Laptop,2,52000,0,104000
+KK-01023,2025-06-04,North,Lucknow,Arjun Das,Electronics,Smartwatch,1,6500,0,6500
+KK-00165,2025-06-05,South,Hyderabad,Pooja Tomar,Home,Water Purifier,1,11500,0,11500
+KK-00798,2025-06-05,West,Pune,Aditya Singh,Electronics,Laptop,1,52000,0,52000
+KK-00839,2025-06-05,West,Indore,Aditya Singh,Fashion,Backpack,2,1500,0.05,2850.0
+KK-01001,2025-06-05,North,Chandigarh,Kavya Malhotra,Electronics,Smartphone,3,18000,0.05,51300.0
+KK-00586,2025-06-06,East,Guwahati,Tanvi Yadav,Home,Mixer Grinder,4,4200,0,16800
+KK-00378,2025-06-07,South,Bengaluru,Varun Pillai,Furniture,Office Chair,1,8900,0.05,8455.0
+KK-00568,2025-06-07,North,Chandigarh,Kavya Malhotra,Furniture,Study Table,2,6400,0.05,12160.0
+KK-00663,2025-06-07,South,Hyderabad,Varun Pillai,Fashion,Backpack,1,1500,0,1500
+KK-00885,2025-06-07,West,Ahmedabad,Aarav Pillai,Home,Mixer Grinder,1,4200,0,4200
+KK-01068,2025-06-07,South,Bengaluru,Pooja Tomar,Fashion,Backpack,1,1500,0,1500
+KK-00055,2025-06-08,West,Pune,Aditya Singh,Home,Water Purifier,2,11500,0.05,21850.0
+KK-00360,2025-06-08,West,Pune,Aarav Pillai,Home,Mixer Grinder,2,4200,0.15,7140.0
+KK-00404,2025-06-08,West,Mumbai,Aarav Pillai,Electronics,Headphones,2,2500,0.1,4500.0
+KK-00813,2025-06-08,South,Chennai,Varun Pillai,Electronics,Smartphone,3,18000,0,54000
+KK-00714,2025-06-09,West,Pune,Aditya Singh,Furniture,Bookshelf,1,4800,0.1,4320.0
+KK-00097,2025-06-10,North,Jaipur,Rahul Singh,Electronics,Headphones,1,2500,0.1,2250.0
+KK-00212,2025-06-10,North,Chandigarh,Rahul Singh,Fashion,Backpack,1,1500,0,1500
+KK-00383,2025-06-11,South,Bengaluru,Varun Iyer,Fashion,Kurta Set,2,1800,0.15,3060.0
+KK-00431,2025-06-11,South,Hyderabad,Varun Iyer,Electronics,Smartwatch,5,6500,0,32500
+KK-00545,2025-06-11,South,Kochi,Varun Iyer,Electronics,Headphones,1,2500,0,2500
+KK-00552,2025-06-11,South,Hyderabad,Pooja Tomar,Electronics,Laptop,2,52000,0.15,88400.0
+KK-00873,2025-06-11,South,Kochi,Pooja Tomar,Home,Mixer Grinder,1,4200,0.15,3570.0
+KK-00876,2025-06-11,North,Delhi,Arjun Das,Fashion,Backpack,1,1500,0.15,1275.0
+KK-00458,2025-06-12,South,Hyderabad,Varun Iyer,Home,Mixer Grinder,2,4200,0,8400
+KK-00482,2025-06-12,East,Bhubaneswar,Saanvi Yadav,Furniture,Study Table,1,6400,0.05,6080.0
+KK-00703,2025-06-12,North,Lucknow,Arjun Das,Electronics,Laptop,1,52000,0.05,49400.0
+KK-00797,2025-06-12,North,Lucknow,Arjun Das,Home,Mixer Grinder,4,4200,0,16800
+KK-00820,2025-06-12,North,Delhi,Arjun Das,Home,Water Purifier,1,11500,0,11500
+KK-01013,2025-06-13,South,Kochi,Varun Pillai,Electronics,Smartwatch,1,6500,0.05,6175.0
+KK-01015,2025-06-13,South,Kochi,Pooja Tomar,Home,Mixer Grinder,1,4200,0.1,3780.0
+KK-01161,2025-06-13,South,Bengaluru,Varun Iyer,Home,Mixer Grinder,1,4200,0.15,3570.0
+KK-00089,2025-06-14,East,Kolkata,Priya Chopra,Electronics,Laptop,1,52000,0.15,44200.0
+KK-00313,2025-06-14,South,Kochi,Varun Pillai,Furniture,Study Table,1,6400,0,6400
+KK-00421,2025-06-14,South,Bengaluru,Pooja Tomar,Home,Mixer Grinder,1,4200,0.15,3570.0
+KK-00556,2025-06-14,East,Guwahati,Tanvi Yadav,Furniture,Office Chair,1,8900,0,8900
+KK-00742,2025-06-14,South,Hyderabad,Varun Iyer,Electronics,Headphones,3,2500,0,7500
+KK-00211,2025-06-15,West,Ahmedabad,Aditya Singh,Home,Air Fryer,2,7800,0,15600
+KK-00564,2025-06-15,North,Chandigarh,Rahul Singh,Fashion,Kurta Set,2,1800,0.1,3240.0
+KK-00699,2025-06-15,West,Ahmedabad,Aditya Singh,Furniture,Office Chair,3,8900,0.05,25365.0
+KK-00869,2025-06-15,South,Bengaluru,Varun Iyer,Electronics,Headphones,1,2500,0,2500
+KK-00953,2025-06-15,West,Indore,Aarav Pillai,Home,Water Purifier,1,11500,0.05,10925.0
+KK-01142,2025-06-15,West,Mumbai,Myra Iyer,Electronics,Headphones,2,2500,0,5000
+KK-00205,2025-06-16,West,Indore,Aarav Pillai,Electronics,Headphones,3,2500,0.1,6750.0
+KK-00479,2025-06-16,East,Bhubaneswar,Saanvi Yadav,Electronics,Headphones,1,2500,0.05,2375.0
+KK-00548,2025-06-16,West,Ahmedabad,Aditya Singh,Electronics,Headphones,5,2500,0.15,10625.0
+KK-00582,2025-06-16,North,Chandigarh,Arjun Das,Electronics,Headphones,1,2500,0,2500
+KK-00760,2025-06-16,North,Jaipur,Rahul Singh,Electronics,Laptop,1,52000,0,52000
+KK-00774,2025-06-16,South,Chennai,Varun Pillai,Electronics,Headphones,2,2500,0,5000
+KK-00976,2025-06-16,North,Chandigarh,Rahul Singh,Home,Air Fryer,1,7800,0.1,7020.0
+KK-00501,2025-06-18,West,Mumbai,Myra Iyer,Electronics,Laptop,1,52000,0,52000
+KK-00631,2025-06-18,South,Hyderabad,Varun Pillai,Home,Air Fryer,1,7800,0,7800
+KK-01140,2025-06-18,West,Pune,Aditya Singh,Home,Water Purifier,1,11500,0,11500
+KK-00017,2025-06-19,North,Chandigarh,Rahul Singh,Furniture,Office Chair,2,8900,0.05,16910.0
+KK-00198,2025-06-19,South,Chennai,Varun Iyer,Electronics,Laptop,1,52000,0,52000
+KK-00365,2025-06-19,West,Indore,Aditya Singh,Electronics,Headphones,1,2500,0,2500
+KK-00053,2025-06-20,West,Mumbai,Myra Iyer,Electronics,Smartwatch,1,6500,0,6500
+KK-00289,2025-06-20,East,Guwahati,Tanvi Yadav,Fashion,Sneakers,2,3200,0.05,6080.0
+KK-00689,2025-06-20,South,Kochi,Varun Iyer,Electronics,Laptop,1,52000,0.1,46800.0
+KK-00745,2025-06-20,East,Bhubaneswar,Priya Chopra,Electronics,Smartwatch,5,6500,0.1,29250.0
+KK-00814,2025-06-20,West,Mumbai,Aditya Singh,Furniture,Study Table,2,6400,0,12800
+KK-00049,2025-06-21,East,Bhubaneswar,Priya Chopra,Fashion,Sneakers,3,3200,0.1,8640.0
+KK-00166,2025-06-21,West,Ahmedabad,Myra Iyer,Fashion,Kurta Set,1,1800,0,1800
+KK-00649,2025-06-21,South,Chennai,Varun Pillai,Home,Air Fryer,1,7800,0.15,6630.0
+KK-00722,2025-06-21,North,Lucknow,Arjun Das,Electronics,Smartphone,1,18000,0.1,16200.0
+KK-00026,2025-06-22,East,Bhubaneswar,Priya Chopra,Electronics,Smartwatch,3,6500,0.05,18525.0
+KK-00034,2025-06-22,North,Delhi,Arjun Das,Home,Air Fryer,1,7800,0,7800
+KK-00355,2025-06-22,South,Hyderabad,Varun Pillai,Fashion,Sneakers,1,3200,0.05,3040.0
+KK-00484,2025-06-22,South,Chennai,Varun Pillai,Home,Water Purifier,1,11500,0,11500
+KK-00487,2025-06-22,North,Delhi,Arjun Das,Electronics,Laptop,3,52000,0,156000
+KK-01024,2025-06-22,South,Hyderabad,Pooja Tomar,Fashion,Sneakers,5,3200,0,16000
+KK-01056,2025-06-22,West,Ahmedabad,Aarav Pillai,Furniture,Office Chair,2,8900,0.05,16910.0
+KK-00057,2025-06-23,North,Delhi,Rahul Singh,Furniture,Bookshelf,2,4800,0,9600
+KK-00766,2025-06-23,North,Chandigarh,Rahul Singh,Electronics,Smartwatch,4,6500,0,26000
+KK-00795,2025-06-23,West,Mumbai,Myra Iyer,Home,Air Fryer,1,7800,0,7800
+KK-01195,2025-06-23,North,Delhi,Arjun Das,Electronics,Laptop,1,52000,0,52000
+KK-00781,2025-06-24,South,Bengaluru,Pooja Tomar,Electronics,Laptop,3,52000,0.15,132600.0
+KK-00880,2025-06-24,North,Jaipur,Arjun Das,Home,Air Fryer,3,7800,0.1,21060.0
+KK-00450,2025-06-25,East,Patna,Priya Chopra,Home,Water Purifier,2,11500,0,23000
+KK-00537,2025-06-25,North,Delhi,Arjun Das,Home,Water Purifier,1,11500,0.05,10925.0
+KK-00951,2025-06-25,East,Kolkata,Priya Chopra,Electronics,Headphones,1,2500,0.05,2375.0
+KK-00114,2025-06-26,East,Patna,Saanvi Yadav,Electronics,Laptop,1,52000,0,52000
+KK-00607,2025-06-26,North,Jaipur,Kavya Malhotra,Electronics,Headphones,1,2500,0.15,2125.0
+KK-00675,2025-06-26,East,Bhubaneswar,Tanvi Yadav,Electronics,Headphones,3,2500,0.15,6375.0
+KK-00070,2025-06-28,North,Lucknow,Arjun Das,Electronics,Smartwatch,3,6500,0.05,18525.0
+KK-00206,2025-06-28,East,Bhubaneswar,Saanvi Yadav,Home,Water Purifier,1,11500,0,11500
+KK-00938,2025-06-28,North,Jaipur,Kavya Malhotra,Furniture,Bookshelf,1,4800,0.1,4320.0
+KK-01154,2025-06-28,West,Ahmedabad,Myra Iyer,Electronics,Smartwatch,3,6500,0.05,18525.0
+KK-00124,2025-06-29,East,Kolkata,Saanvi Yadav,Furniture,Office Chair,2,8900,0.1,16020.0
+KK-00222,2025-06-29,North,Lucknow,Kavya Malhotra,Electronics,Laptop,1,52000,0,52000
+KK-00485,2025-06-29,North,Jaipur,Arjun Das,Electronics,Headphones,2,2500,0,5000
+KK-00630,2025-06-29,West,Ahmedabad,Myra Iyer,Home,Mixer Grinder,1,4200,0,4200
+KK-01153,2025-06-29,South,Chennai,Pooja Tomar,Home,Air Fryer,4,7800,0.1,28080.0
+KK-00563,2025-06-30,South,Hyderabad,Pooja Tomar,Furniture,Bookshelf,4,4800,0,19200
+KK-01170,2025-06-30,East,Guwahati,Saanvi Yadav,Furniture,Office Chair,5,8900,0.1,40050.0
+KK-00184,2025-07-01,South,Kochi,Varun Pillai,Home,Air Fryer,2,7800,0,15600
+KK-00614,2025-07-01,East,Bhubaneswar,Tanvi Yadav,Home,Water Purifier,2,11500,0.15,19550.0
+KK-00770,2025-07-01,South,Bengaluru,Pooja Tomar,Home,Mixer Grinder,2,4200,0,8400
+KK-00901,2025-07-01,East,Bhubaneswar,Tanvi Yadav,Electronics,Smartwatch,1,6500,0,6500
+KK-00903,2025-07-01,North,Delhi,Arjun Das,Fashion,Kurta Set,2,1800,0.1,3240.0
+KK-01030,2025-07-01,East,Kolkata,Priya Chopra,Electronics,Smartwatch,1,6500,0.15,5525.0
+KK-01098,2025-07-01,South,Bengaluru,Pooja Tomar,Home,Mixer Grinder,1,4200,0.05,3990.0
+KK-01120,2025-07-01,West,Ahmedabad,Myra Iyer,Furniture,Office Chair,3,8900,0.05,25365.0
+KK-00146,2025-07-02,South,Bengaluru,Varun Pillai,Furniture,Bookshelf,1,4800,0,4800
+KK-00247,2025-07-02,North,Chandigarh,Kavya Malhotra,Home,Mixer Grinder,2,4200,0.15,7140.0
+KK-00693,2025-07-02,East,Guwahati,Priya Chopra,Electronics,Headphones,2,2500,0,5000
+KK-00751,2025-07-02,West,Indore,Aditya Singh,Electronics,Smartwatch,1,6500,0.05,6175.0
+KK-00967,2025-07-02,East,Guwahati,Priya Chopra,Fashion,Sneakers,2,3200,0,6400
+KK-00030,2025-07-03,West,Ahmedabad,Myra Iyer,Electronics,Smartphone,1,18000,0.15,15300.0
+KK-00376,2025-07-03,West,Mumbai,Aditya Singh,Electronics,Smartwatch,1,6500,0,6500
+KK-00436,2025-07-03,South,Kochi,Pooja Tomar,Electronics,Headphones,2,2500,0.15,4250.0
+KK-00033,2025-07-04,East,Kolkata,Tanvi Yadav,Electronics,Laptop,1,52000,0,52000
+KK-00288,2025-07-04,South,Hyderabad,Pooja Tomar,Electronics,Headphones,3,2500,0,7500
+KK-00476,2025-07-04,East,Patna,Tanvi Yadav,Home,Mixer Grinder,2,4200,0.05,7980.0
+KK-00654,2025-07-04,West,Ahmedabad,Aarav Pillai,Electronics,Smartwatch,2,6500,0.15,11050.0
+KK-01031,2025-07-04,West,Pune,Aarav Pillai,Electronics,Smartphone,1,18000,0.15,15300.0
+KK-01177,2025-07-04,North,Delhi,Kavya Malhotra,Electronics,Laptop,2,52000,0,104000
+KK-00087,2025-07-05,East,Bhubaneswar,Tanvi Yadav,Electronics,Smartwatch,4,6500,0,26000
+KK-00791,2025-07-05,South,Kochi,Varun Pillai,Fashion,Backpack,1,1500,0,1500
+KK-01071,2025-07-05,South,Chennai,Varun Iyer,Electronics,Headphones,1,2500,0.1,2250.0
+KK-00261,2025-07-06,South,Kochi,Pooja Tomar,Home,Air Fryer,1,7800,0.05,7410.0
+KK-00338,2025-07-06,West,Pune,Myra Iyer,Electronics,Smartwatch,5,6500,0.05,30875.0
+KK-00416,2025-07-06,East,Kolkata,Priya Chopra,Electronics,Smartphone,1,18000,0.1,16200.0
+KK-00429,2025-07-06,East,Bhubaneswar,Tanvi Yadav,Electronics,Smartwatch,2,6500,0,13000
+KK-00423,2025-07-07,South,Kochi,Pooja Tomar,Electronics,Smartphone,1,18000,0,18000
+KK-00748,2025-07-07,East,Bhubaneswar,Saanvi Yadav,Electronics,Smartwatch,5,6500,0.15,27625.0
+KK-00168,2025-07-09,South,Bengaluru,Varun Pillai,Home,Mixer Grinder,3,4200,0,12600
+KK-00546,2025-07-09,West,Ahmedabad,Aarav Pillai,Fashion,Backpack,3,1500,0.05,4275.0
+KK-00594,2025-07-09,East,Kolkata,Priya Chopra,Furniture,Study Table,1,6400,0,6400
+KK-00207,2025-07-10,South,Chennai,Varun Pillai,Furniture,Office Chair,2,8900,0,17800
+KK-00511,2025-07-10,North,Jaipur,Rahul Singh,Electronics,Smartphone,2,18000,0,36000
+KK-00771,2025-07-10,East,Bhubaneswar,Priya Chopra,Fashion,Backpack,1,1500,0,1500
+KK-00375,2025-07-11,North,Chandigarh,Arjun Das,Electronics,Laptop,4,52000,0,208000
+KK-00578,2025-07-11,North,Lucknow,Kavya Malhotra,Electronics,Smartphone,2,18000,0,36000
+KK-00815,2025-07-11,West,Ahmedabad,Aditya Singh,Fashion,Kurta Set,1,1800,0.15,1530.0
+KK-00871,2025-07-11,West,Pune,Myra Iyer,Electronics,Headphones,1,2500,0,2500
+KK-00927,2025-07-11,North,Jaipur,Kavya Malhotra,Furniture,Office Chair,3,8900,0,26700
+KK-00943,2025-07-11,South,Hyderabad,Pooja Tomar,Fashion,Backpack,1,1500,0.15,1275.0
+KK-00517,2025-07-12,South,Chennai,Varun Pillai,Electronics,Smartwatch,1,6500,0,6500
+KK-01086,2025-07-12,South,Kochi,Varun Pillai,Electronics,Smartphone,2,18000,0,36000
+KK-00176,2025-07-13,North,Lucknow,Arjun Das,Electronics,Smartwatch,2,6500,0.1,11700.0
+KK-00374,2025-07-13,West,Mumbai,Aarav Pillai,Electronics,Laptop,1,52000,0,52000
+KK-00524,2025-07-13,North,Jaipur,Kavya Malhotra,Electronics,Headphones,3,2500,0.05,7125.0
+KK-00509,2025-07-14,South,Chennai,Varun Pillai,Furniture,Bookshelf,1,4800,0.1,4320.0
+KK-00792,2025-07-14,South,Hyderabad,Varun Iyer,Home,Air Fryer,4,7800,0,31200
+KK-00973,2025-07-14,West,Ahmedabad,Myra Iyer,Furniture,Office Chair,1,8900,0,8900
+KK-01171,2025-07-14,West,Ahmedabad,Myra Iyer,Electronics,Laptop,2,52000,0.05,98800.0
+KK-01174,2025-07-14,South,Kochi,Varun Iyer,Fashion,Backpack,3,1500,0.15,3825.0
+KK-00371,2025-07-15,North,Lucknow,Kavya Malhotra,Fashion,Sneakers,4,3200,0.05,12160.0
+KK-00894,2025-07-15,East,Patna,Tanvi Yadav,Fashion,Sneakers,2,3200,0.1,5760.0
+KK-00930,2025-07-15,East,Kolkata,Priya Chopra,Electronics,Headphones,1,2500,0,2500
+KK-01085,2025-07-15,South,Chennai,Pooja Tomar,Home,Mixer Grinder,1,4200,0.1,3780.0
+KK-01094,2025-07-15,North,Lucknow,Rahul Singh,Furniture,Office Chair,5,8900,0,44500
+KK-00151,2025-07-16,East,Guwahati,Saanvi Yadav,Electronics,Headphones,5,2500,0,12500
+KK-01151,2025-07-16,North,Delhi,Rahul Singh,Furniture,Study Table,1,6400,0,6400
+KK-00002,2025-07-17,South,Hyderabad,Varun Pillai,Fashion,Backpack,2,1500,0,3000
+KK-00827,2025-07-17,West,Indore,Myra Iyer,Fashion,Backpack,1,1500,0.05,1425.0
+KK-00307,2025-07-18,North,Delhi,Rahul Singh,Fashion,Kurta Set,4,1800,0,7200
+KK-00029,2025-07-19,North,Delhi,Kavya Malhotra,Home,Air Fryer,2,7800,0.15,13260.0
+KK-00223,2025-07-19,South,Kochi,Pooja Tomar,Fashion,Kurta Set,1,1800,0,1800
+KK-00232,2025-07-19,West,Indore,Aditya Singh,Home,Mixer Grinder,1,4200,0,4200
+KK-00489,2025-07-19,South,Chennai,Pooja Tomar,Home,Mixer Grinder,2,4200,0,8400
+KK-00543,2025-07-19,South,Bengaluru,Varun Pillai,Home,Mixer Grinder,1,4200,0,4200
+KK-00591,2025-07-19,South,Kochi,Varun Iyer,Electronics,Smartwatch,1,6500,0.05,6175.0
+KK-00904,2025-07-19,West,Indore,Aarav Pillai,Fashion,Backpack,3,1500,0,4500
+KK-01192,2025-07-19,East,Guwahati,Saanvi Yadav,Home,Water Purifier,1,11500,0,11500
+KK-00415,2025-07-20,South,Hyderabad,Pooja Tomar,Home,Water Purifier,2,11500,0,23000
+KK-00514,2025-07-20,South,Chennai,Varun Pillai,Electronics,Smartphone,3,18000,0.15,45900.0
+KK-00678,2025-07-20,West,Indore,Aditya Singh,Electronics,Laptop,1,52000,0,52000
+KK-00923,2025-07-20,East,Bhubaneswar,Priya Chopra,Fashion,Kurta Set,1,1800,0,1800
+KK-00252,2025-07-21,North,Chandigarh,Kavya Malhotra,Electronics,Smartwatch,1,6500,0,6500
+KK-00344,2025-07-21,North,Chandigarh,Rahul Singh,Home,Mixer Grinder,1,4200,0.15,3570.0
+KK-00567,2025-07-21,North,Lucknow,Kavya Malhotra,Furniture,Bookshelf,4,4800,0,19200
+KK-00733,2025-07-21,North,Delhi,Arjun Das,Electronics,Laptop,1,52000,0,52000
+KK-00749,2025-07-21,South,Kochi,Varun Pillai,Home,Air Fryer,1,7800,0.1,7020.0
+KK-00800,2025-07-21,West,Indore,Aditya Singh,Electronics,Smartwatch,1,6500,0,6500
+KK-00908,2025-07-21,North,Jaipur,Arjun Das,Fashion,Kurta Set,2,1800,0.15,3060.0
+KK-00928,2025-07-21,South,Kochi,Varun Pillai,Fashion,Backpack,1,1500,0.15,1275.0
+KK-00974,2025-07-21,South,Hyderabad,Varun Pillai,Electronics,Headphones,2,2500,0,5000
+KK-01066,2025-07-21,North,Lucknow,Arjun Das,Electronics,Smartphone,1,18000,0.1,16200.0
+KK-00258,2025-07-22,South,Bengaluru,Varun Iyer,Fashion,Sneakers,2,3200,0.05,6080.0
+KK-00700,2025-07-22,West,Indore,Aditya Singh,Furniture,Office Chair,3,8900,0.15,22695.0
+KK-01022,2025-07-22,West,Ahmedabad,Myra Iyer,Fashion,Sneakers,1,3200,0.15,2720.0
+KK-00861,2025-07-23,West,Pune,Aarav Pillai,Home,Water Purifier,2,11500,0,23000
+KK-00872,2025-07-23,North,Lucknow,Arjun Das,Fashion,Sneakers,1,3200,0.05,3040.0
+KK-00213,2025-07-24,West,Indore,Aarav Pillai,Fashion,Backpack,3,1500,0.1,4050.0
+KK-00216,2025-07-24,West,Mumbai,Aditya Singh,Furniture,Bookshelf,2,4800,0,9600
+KK-00846,2025-07-24,North,Lucknow,Arjun Das,Fashion,Backpack,1,1500,0.05,1425.0
+KK-00329,2025-07-25,South,Bengaluru,Varun Pillai,Electronics,Laptop,1,52000,0.15,44200.0
+KK-00477,2025-07-25,West,Pune,Myra Iyer,Home,Mixer Grinder,4,4200,0,16800
+KK-00666,2025-07-25,East,Bhubaneswar,Priya Chopra,Electronics,Laptop,3,52000,0,156000
+KK-00794,2025-07-25,East,Bhubaneswar,Saanvi Yadav,Fashion,Backpack,1,1500,0.15,1275.0
+KK-00131,2025-07-27,South,Hyderabad,Pooja Tomar,Home,Mixer Grinder,2,4200,0,8400
+KK-00467,2025-07-27,East,Bhubaneswar,Tanvi Yadav,Fashion,Kurta Set,1,1800,0,1800
+KK-00565,2025-07-28,South,Hyderabad,Varun Pillai,Furniture,Office Chair,4,8900,0.1,32040.0
+KK-01051,2025-07-28,West,Pune,Myra Iyer,Electronics,Headphones,1,2500,0.05,2375.0
+KK-00219,2025-07-29,North,Jaipur,Kavya Malhotra,Fashion,Sneakers,2,3200,0.15,5440.0
+KK-00341,2025-07-29,South,Kochi,Pooja Tomar,Fashion,Kurta Set,5,1800,0,9000
+KK-00605,2025-07-29,North,Chandigarh,Rahul Singh,Fashion,Kurta Set,1,1800,0,1800
+KK-01117,2025-07-29,North,Jaipur,Rahul Singh,Electronics,Smartwatch,1,6500,0.15,5525.0
+KK-00367,2025-07-30,West,Pune,Aarav Pillai,Home,Air Fryer,1,7800,0,7800
+KK-00576,2025-07-30,North,Delhi,Arjun Das,Electronics,Smartwatch,1,6500,0.1,5850.0
+KK-01089,2025-07-31,South,Bengaluru,Varun Pillai,Home,Air Fryer,2,7800,0.15,13260.0
+KK-01008,2025-08-01,South,Kochi,Varun Pillai,Electronics,Headphones,2,2500,0.15,4250.0
+KK-01084,2025-08-01,South,Bengaluru,Varun Iyer,Home,Air Fryer,2,7800,0,15600
+KK-01093,2025-08-01,North,Lucknow,Rahul Singh,Furniture,Study Table,1,6400,0,6400
+KK-00502,2025-08-02,North,Lucknow,Arjun Das,Electronics,Smartwatch,5,6500,0,32500
+KK-00662,2025-08-02,South,Bengaluru,Pooja Tomar,Furniture,Office Chair,1,8900,0.1,8010.0
+KK-00926,2025-08-02,North,Chandigarh,Kavya Malhotra,Electronics,Smartwatch,2,6500,0,13000
+KK-00386,2025-08-03,West,Ahmedabad,Aarav Pillai,Furniture,Bookshelf,3,4800,0.1,12960.0
+KK-00905,2025-08-03,North,Delhi,Arjun Das,Electronics,Smartwatch,3,6500,0.1,17550.0
+KK-00955,2025-08-03,North,Chandigarh,Arjun Das,Home,Mixer Grinder,1,4200,0.1,3780.0
+KK-00204,2025-08-04,West,Mumbai,Myra Iyer,Home,Mixer Grinder,2,4200,0,8400
+KK-00357,2025-08-04,South,Kochi,Varun Pillai,Electronics,Laptop,2,52000,0,104000
+KK-00641,2025-08-04,East,Guwahati,Saanvi Yadav,Home,Air Fryer,2,7800,0,15600
+KK-00810,2025-08-04,West,Ahmedabad,Aditya Singh,Furniture,Study Table,2,6400,0,12800
+KK-00849,2025-08-04,North,Lucknow,Kavya Malhotra,Furniture,Office Chair,4,8900,0.1,32040.0
+KK-00016,2025-08-05,North,Delhi,Rahul Singh,Fashion,Backpack,3,1500,0,4500
+KK-00061,2025-08-05,West,Indore,Aditya Singh,Electronics,Laptop,3,52000,0,156000
+KK-00538,2025-08-05,East,Bhubaneswar,Tanvi Yadav,Fashion,Kurta Set,5,1800,0,9000
+KK-00779,2025-08-05,North,Lucknow,Arjun Das,Home,Water Purifier,2,11500,0,23000
+KK-01044,2025-08-05,East,Guwahati,Tanvi Yadav,Electronics,Smartphone,4,18000,0,72000
+KK-00105,2025-08-06,East,Guwahati,Saanvi Yadav,Furniture,Bookshelf,1,4800,0.05,4560.0
+KK-00481,2025-08-06,North,Jaipur,Arjun Das,Electronics,Headphones,2,2500,0,5000
+KK-01026,2025-08-06,West,Pune,Aditya Singh,Electronics,Smartphone,4,18000,0.15,61200.0
+KK-00305,2025-08-07,West,Mumbai,Aarav Pillai,Electronics,Laptop,2,52000,0.05,98800.0
+KK-00380,2025-08-07,South,Chennai,Pooja Tomar,Furniture,Office Chair,1,8900,0.15,7565.0
+KK-00585,2025-08-07,North,Delhi,Arjun Das,Electronics,Smartwatch,4,6500,0.15,22100.0
+KK-01136,2025-08-07,South,Kochi,Pooja Tomar,Electronics,Headphones,2,2500,0.15,4250.0
+KK-00284,2025-08-08,North,Chandigarh,Rahul Singh,Home,Air Fryer,4,7800,0,31200
+KK-00356,2025-08-08,North,Jaipur,Kavya Malhotra,Electronics,Smartwatch,1,6500,0.05,6175.0
+KK-00673,2025-08-08,North,Jaipur,Rahul Singh,Electronics,Headphones,2,2500,0.15,4250.0
+KK-00768,2025-08-08,North,Lucknow,Kavya Malhotra,Electronics,Headphones,1,2500,0.15,2125.0
+KK-01173,2025-08-08,West,Indore,Aditya Singh,Fashion,Sneakers,1,3200,0.15,2720.0
+KK-01017,2025-08-09,East,Patna,Priya Chopra,Furniture,Study Table,2,6400,0,12800
+KK-01092,2025-08-09,West,Indore,Aarav Pillai,Fashion,Kurta Set,1,1800,0.1,1620.0
+KK-00158,2025-08-10,North,Jaipur,Arjun Das,Electronics,Smartphone,1,18000,0,18000
+KK-00342,2025-08-10,South,Bengaluru,Varun Iyer,Fashion,Kurta Set,1,1800,0.05,1710.0
+KK-00965,2025-08-10,North,Delhi,Kavya Malhotra,Fashion,Sneakers,2,3200,0,6400
+KK-01037,2025-08-10,South,Bengaluru,Pooja Tomar,Electronics,Smartwatch,3,6500,0,19500
+KK-01060,2025-08-10,West,Indore,Aarav Pillai,Furniture,Office Chair,3,8900,0,26700
+KK-00497,2025-08-11,East,Patna,Priya Chopra,Furniture,Bookshelf,2,4800,0,9600
+KK-00686,2025-08-11,East,Kolkata,Tanvi Yadav,Electronics,Smartphone,4,18000,0,72000
+KK-00991,2025-08-11,West,Mumbai,Aarav Pillai,Electronics,Smartwatch,1,6500,0.1,5850.0
+KK-00066,2025-08-13,North,Lucknow,Arjun Das,Electronics,Smartphone,2,18000,0,36000
+KK-00320,2025-08-13,North,Lucknow,Kavya Malhotra,Furniture,Office Chair,2,8900,0.1,16020.0
+KK-01119,2025-08-13,North,Lucknow,Rahul Singh,Electronics,Laptop,1,52000,0,52000
+KK-00051,2025-08-14,North,Delhi,Arjun Das,Home,Water Purifier,2,11500,0.1,20700.0
+KK-00149,2025-08-14,South,Hyderabad,Varun Iyer,Furniture,Bookshelf,2,4800,0.1,8640.0
+KK-00241,2025-08-14,East,Bhubaneswar,Saanvi Yadav,Home,Water Purifier,2,11500,0.05,21850.0
+KK-00668,2025-08-14,West,Ahmedabad,Aditya Singh,Home,Water Purifier,3,11500,0,34500
+KK-00822,2025-08-14,South,Bengaluru,Varun Iyer,Electronics,Smartwatch,1,6500,0.05,6175.0
+KK-00316,2025-08-15,South,Chennai,Varun Iyer,Fashion,Kurta Set,1,1800,0.15,1530.0
+KK-00318,2025-08-15,North,Lucknow,Rahul Singh,Furniture,Office Chair,2,8900,0,17800
+KK-00708,2025-08-15,North,Chandigarh,Rahul Singh,Fashion,Kurta Set,4,1800,0,7200
+KK-00067,2025-08-16,North,Chandigarh,Rahul Singh,Home,Mixer Grinder,2,4200,0,8400
+KK-00173,2025-08-16,South,Bengaluru,Varun Iyer,Electronics,Headphones,5,2500,0.05,11875.0
+KK-00187,2025-08-16,North,Chandigarh,Arjun Das,Electronics,Smartphone,4,18000,0.1,64800.0
+KK-00237,2025-08-16,West,Mumbai,Aditya Singh,Furniture,Bookshelf,3,4800,0.15,12240.0
+KK-00407,2025-08-16,North,Delhi,Rahul Singh,Home,Air Fryer,2,7800,0.05,14820.0
+KK-01103,2025-08-16,North,Lucknow,Rahul Singh,Fashion,Sneakers,5,3200,0,16000
+KK-00285,2025-08-17,North,Lucknow,Kavya Malhotra,Furniture,Office Chair,2,8900,0.15,15130.0
+KK-00432,2025-08-17,West,Indore,Myra Iyer,Electronics,Smartphone,2,18000,0.15,30600.0
+KK-00459,2025-08-17,South,Kochi,Varun Iyer,Electronics,Laptop,3,52000,0,156000
+KK-00461,2025-08-17,North,Delhi,Arjun Das,Electronics,Smartwatch,1,6500,0.1,5850.0
+KK-00697,2025-08-17,North,Chandigarh,Kavya Malhotra,Electronics,Smartphone,1,18000,0.1,16200.0
+KK-01193,2025-08-17,East,Guwahati,Saanvi Yadav,Electronics,Smartphone,4,18000,0,72000
+KK-00281,2025-08-18,North,Delhi,Kavya Malhotra,Electronics,Smartwatch,1,6500,0,6500
+KK-00550,2025-08-18,South,Chennai,Varun Pillai,Home,Mixer Grinder,1,4200,0,4200
+KK-00600,2025-08-18,West,Indore,Myra Iyer,Home,Mixer Grinder,1,4200,0,4200
+KK-00816,2025-08-18,East,Patna,Saanvi Yadav,Electronics,Headphones,1,2500,0.05,2375.0
+KK-01054,2025-08-18,West,Pune,Aarav Pillai,Home,Mixer Grinder,1,4200,0.1,3780.0
+KK-00301,2025-08-19,North,Delhi,Arjun Das,Electronics,Smartphone,1,18000,0.1,16200.0
+KK-00393,2025-08-19,West,Pune,Aditya Singh,Fashion,Sneakers,1,3200,0.1,2880.0
+KK-00719,2025-08-19,South,Hyderabad,Pooja Tomar,Electronics,Smartphone,3,18000,0.05,51300.0
+KK-00759,2025-08-19,West,Ahmedabad,Aarav Pillai,Fashion,Kurta Set,1,1800,0,1800
+KK-00829,2025-08-19,South,Bengaluru,Varun Iyer,Electronics,Smartphone,1,18000,0,18000
+KK-00924,2025-08-19,South,Chennai,Varun Iyer,Home,Water Purifier,1,11500,0,11500
+KK-00726,2025-08-20,West,Mumbai,Myra Iyer,Furniture,Office Chair,2,8900,0,17800
+KK-00957,2025-08-20,North,Chandigarh,Rahul Singh,Furniture,Bookshelf,5,4800,0.1,21600.0
+KK-00182,2025-08-21,West,Indore,Aditya Singh,Electronics,Laptop,2,52000,0.1,93600.0
+KK-00306,2025-08-21,North,Jaipur,Kavya Malhotra,Fashion,Kurta Set,3,1800,0,5400
+KK-00856,2025-08-21,East,Bhubaneswar,Saanvi Yadav,Home,Mixer Grinder,3,4200,0.15,10710.0
+KK-00895,2025-08-21,North,Delhi,Rahul Singh,Home,Mixer Grinder,1,4200,0,4200
+KK-00031,2025-08-22,South,Chennai,Pooja Tomar,Electronics,Headphones,2,2500,0,5000
+KK-00086,2025-08-22,West,Pune,Myra Iyer,Electronics,Headphones,1,2500,0,2500
+KK-00191,2025-08-22,North,Delhi,Rahul Singh,Fashion,Kurta Set,4,1800,0.1,6480.0
+KK-00456,2025-08-22,South,Kochi,Varun Pillai,Fashion,Sneakers,4,3200,0.15,10880.0
+KK-00891,2025-08-22,West,Indore,Aditya Singh,Electronics,Smartphone,1,18000,0.1,16200.0
+KK-00989,2025-08-22,West,Indore,Myra Iyer,Electronics,Smartwatch,2,6500,0,13000
+KK-00340,2025-08-23,South,Chennai,Varun Iyer,Home,Air Fryer,1,7800,0.15,6630.0
+KK-00240,2025-08-24,South,Hyderabad,Varun Pillai,Electronics,Smartwatch,1,6500,0.05,6175.0
+KK-00573,2025-08-24,South,Kochi,Varun Pillai,Fashion,Kurta Set,1,1800,0.1,1620.0
+KK-00706,2025-08-24,North,Lucknow,Rahul Singh,Electronics,Smartphone,1,18000,0,18000
+KK-00948,2025-08-24,East,Kolkata,Saanvi Yadav,Home,Water Purifier,2,11500,0.1,20700.0
+KK-01137,2025-08-24,North,Chandigarh,Kavya Malhotra,Home,Water Purifier,1,11500,0,11500
+KK-01183,2025-08-24,South,Chennai,Pooja Tomar,Fashion,Backpack,3,1500,0.05,4275.0
+KK-00580,2025-08-25,North,Lucknow,Arjun Das,Home,Water Purifier,5,11500,0,57500
+KK-00727,2025-08-25,East,Guwahati,Priya Chopra,Electronics,Smartwatch,1,6500,0.1,5850.0
+KK-00935,2025-08-25,West,Indore,Aditya Singh,Electronics,Laptop,1,52000,0.15,44200.0
+KK-00001,2025-08-26,West,Indore,Myra Iyer,Fashion,Backpack,1,1500,0,1500
+KK-00345,2025-08-26,North,Jaipur,Rahul Singh,Furniture,Study Table,1,6400,0.05,6080.0
+KK-00826,2025-08-26,South,Chennai,Varun Pillai,Electronics,Smartwatch,1,6500,0,6500
+KK-00933,2025-08-26,East,Patna,Tanvi Yadav,Electronics,Headphones,1,2500,0.05,2375.0
+KK-01014,2025-08-26,East,Guwahati,Priya Chopra,Home,Air Fryer,1,7800,0,7800
+KK-00160,2025-08-27,North,Chandigarh,Arjun Das,Electronics,Laptop,4,52000,0,208000
+KK-00353,2025-08-27,East,Bhubaneswar,Saanvi Yadav,Electronics,Laptop,1,52000,0.05,49400.0
+KK-00358,2025-08-27,South,Kochi,Varun Pillai,Fashion,Backpack,1,1500,0,1500
+KK-00413,2025-08-27,South,Chennai,Varun Pillai,Electronics,Smartwatch,5,6500,0,32500
+KK-00889,2025-08-27,West,Ahmedabad,Aarav Pillai,Fashion,Backpack,2,1500,0.15,2550.0
+KK-01149,2025-08-27,North,Jaipur,Arjun Das,Electronics,Headphones,1,2500,0,2500
+KK-00107,2025-08-29,North,Lucknow,Kavya Malhotra,Furniture,Bookshelf,2,4800,0,9600
+KK-00130,2025-08-29,East,Guwahati,Saanvi Yadav,Fashion,Backpack,1,1500,0,1500
+KK-00473,2025-08-29,South,Bengaluru,Varun Iyer,Electronics,Smartphone,1,18000,0.05,17100.0
+KK-00523,2025-08-29,South,Hyderabad,Varun Pillai,Furniture,Office Chair,1,8900,0.1,8010.0
+KK-01113,2025-08-29,North,Lucknow,Rahul Singh,Electronics,Headphones,1,2500,0.15,2125.0
+KK-00598,2025-08-30,North,Delhi,Kavya Malhotra,Electronics,Smartwatch,4,6500,0.15,22100.0
+KK-00645,2025-08-30,North,Chandigarh,Arjun Das,Electronics,Smartwatch,1,6500,0,6500
+KK-00789,2025-08-30,East,Bhubaneswar,Tanvi Yadav,Furniture,Study Table,3,6400,0,19200
+KK-00809,2025-08-30,South,Hyderabad,Varun Pillai,Home,Mixer Grinder,3,4200,0.15,10710.0
+KK-01079,2025-08-30,South,Kochi,Varun Iyer,Home,Water Purifier,2,11500,0,23000
+KK-01080,2025-08-30,East,Patna,Priya Chopra,Furniture,Bookshelf,1,4800,0,4800
+KK-00039,2025-08-31,West,Ahmedabad,Aditya Singh,Fashion,Backpack,5,1500,0,7500
+KK-00080,2025-08-31,West,Mumbai,Aditya Singh,Fashion,Backpack,1,1500,0,1500
+KK-00985,2025-08-31,East,Guwahati,Priya Chopra,Home,Water Purifier,5,11500,0,57500
+KK-00088,2025-09-01,North,Lucknow,Rahul Singh,Electronics,Smartwatch,1,6500,0,6500
+KK-00448,2025-09-01,North,Jaipur,Arjun Das,Furniture,Study Table,2,6400,0,12800
+KK-00632,2025-09-01,East,Patna,Saanvi Yadav,Fashion,Sneakers,5,3200,0,16000
+KK-00133,2025-09-02,North,Jaipur,Kavya Malhotra,Electronics,Smartwatch,2,6500,0,13000
+KK-00811,2025-09-02,North,Lucknow,Rahul Singh,Home,Air Fryer,1,7800,0,7800
+KK-00123,2025-09-03,East,Bhubaneswar,Priya Chopra,Furniture,Office Chair,5,8900,0,44500
+KK-00528,2025-09-03,North,Chandigarh,Kavya Malhotra,Fashion,Kurta Set,1,1800,0,1800
+KK-00836,2025-09-03,South,Chennai,Pooja Tomar,Furniture,Study Table,1,6400,0,6400
+KK-00019,2025-09-04,South,Kochi,Varun Iyer,Home,Mixer Grinder,1,4200,0,4200
+KK-00027,2025-09-04,North,Jaipur,Kavya Malhotra,Home,Air Fryer,1,7800,0,7800
+KK-00864,2025-09-04,North,Chandigarh,Rahul Singh,Furniture,Bookshelf,2,4800,0,9600
+KK-01109,2025-09-04,West,Ahmedabad,Aditya Singh,Furniture,Study Table,2,6400,0,12800
+KK-00394,2025-09-05,West,Mumbai,Aditya Singh,Fashion,Backpack,1,1500,0,1500
+KK-00750,2025-09-05,North,Jaipur,Kavya Malhotra,Electronics,Laptop,1,52000,0.1,46800.0
+KK-00801,2025-09-05,North,Chandigarh,Rahul Singh,Home,Water Purifier,1,11500,0,11500
+KK-01002,2025-09-05,North,Lucknow,Arjun Das,Electronics,Smartphone,4,18000,0.1,64800.0
+KK-00004,2025-09-06,North,Lucknow,Kavya Malhotra,Home,Mixer Grinder,1,4200,0.1,3780.0
+KK-00054,2025-09-06,North,Jaipur,Arjun Das,Fashion,Sneakers,2,3200,0,6400
+KK-00215,2025-09-06,North,Jaipur,Arjun Das,Furniture,Office Chair,1,8900,0.1,8010.0
+KK-00515,2025-09-06,South,Bengaluru,Pooja Tomar,Furniture,Bookshelf,2,4800,0.05,9120.0
+KK-00129,2025-09-08,West,Mumbai,Aditya Singh,Home,Mixer Grinder,1,4200,0.15,3570.0
+KK-00599,2025-09-08,West,Pune,Myra Iyer,Furniture,Office Chair,1,8900,0.1,8010.0
+KK-00437,2025-09-09,West,Indore,Myra Iyer,Electronics,Smartphone,2,18000,0,36000
+KK-00772,2025-09-09,West,Pune,Aditya Singh,Fashion,Sneakers,1,3200,0.05,3040.0
+KK-01108,2025-09-09,West,Mumbai,Aarav Pillai,Home,Mixer Grinder,2,4200,0.15,7140.0
+KK-01156,2025-09-09,East,Guwahati,Saanvi Yadav,Home,Mixer Grinder,2,4200,0,8400
+KK-00153,2025-09-10,East,Kolkata,Tanvi Yadav,Electronics,Smartwatch,2,6500,0.1,11700.0
+KK-00192,2025-09-10,West,Ahmedabad,Aditya Singh,Furniture,Office Chair,2,8900,0,17800
+KK-01025,2025-09-10,East,Kolkata,Priya Chopra,Electronics,Smartwatch,1,6500,0,6500
+KK-01052,2025-09-10,South,Kochi,Varun Pillai,Fashion,Kurta Set,1,1800,0,1800
+KK-00321,2025-09-11,West,Ahmedabad,Aditya Singh,Home,Water Purifier,2,11500,0,23000
+KK-00522,2025-09-11,West,Ahmedabad,Aditya Singh,Home,Mixer Grinder,2,4200,0,8400
+KK-00141,2025-09-12,South,Bengaluru,Varun Iyer,Fashion,Sneakers,2,3200,0.05,6080.0
+KK-00331,2025-09-12,North,Delhi,Kavya Malhotra,Fashion,Sneakers,1,3200,0.05,3040.0
+KK-00993,2025-09-12,North,Jaipur,Kavya Malhotra,Electronics,Smartphone,2,18000,0,36000
+KK-00402,2025-09-13,West,Mumbai,Aarav Pillai,Fashion,Backpack,3,1500,0.15,3825.0
+KK-00472,2025-09-13,South,Kochi,Pooja Tomar,Furniture,Study Table,2,6400,0.1,11520.0
+KK-00478,2025-09-13,North,Chandigarh,Arjun Das,Furniture,Office Chair,2,8900,0.15,15130.0
+KK-00028,2025-09-14,South,Kochi,Varun Iyer,Home,Water Purifier,3,11500,0,34500
+KK-00466,2025-09-14,North,Delhi,Rahul Singh,Furniture,Study Table,4,6400,0.05,24320.0
+KK-00480,2025-09-14,West,Ahmedabad,Aarav Pillai,Electronics,Headphones,1,2500,0,2500
+KK-00695,2025-09-14,East,Kolkata,Tanvi Yadav,Electronics,Smartphone,3,18000,0,54000
+KK-01104,2025-09-14,North,Chandigarh,Rahul Singh,Furniture,Study Table,1,6400,0,6400
+KK-00021,2025-09-15,East,Guwahati,Priya Chopra,Fashion,Sneakers,4,3200,0.1,11520.0
+KK-00072,2025-09-15,North,Jaipur,Kavya Malhotra,Home,Water Purifier,2,11500,0,23000
+KK-00297,2025-09-15,South,Bengaluru,Varun Pillai,Home,Air Fryer,3,7800,0.05,22230.0
+KK-00488,2025-09-15,East,Guwahati,Tanvi Yadav,Electronics,Headphones,1,2500,0,2500
+KK-00589,2025-09-16,North,Delhi,Rahul Singh,Home,Air Fryer,1,7800,0,7800
+KK-00971,2025-09-16,South,Bengaluru,Varun Pillai,Fashion,Backpack,1,1500,0,1500
+KK-00063,2025-09-17,South,Kochi,Varun Pillai,Electronics,Smartphone,3,18000,0,54000
+KK-00560,2025-09-18,South,Chennai,Varun Pillai,Electronics,Laptop,1,52000,0.05,49400.0
+KK-00705,2025-09-18,North,Delhi,Kavya Malhotra,Home,Air Fryer,1,7800,0,7800
+KK-00787,2025-09-18,North,Delhi,Kavya Malhotra,Fashion,Kurta Set,1,1800,0.1,1620.0
+KK-00975,2025-09-18,East,Bhubaneswar,Priya Chopra,Home,Water Purifier,1,11500,0,11500
+KK-00500,2025-09-19,East,Bhubaneswar,Priya Chopra,Electronics,Laptop,1,52000,0.05,49400.0
+KK-00775,2025-09-19,South,Hyderabad,Pooja Tomar,Electronics,Laptop,4,52000,0,208000
+KK-00969,2025-09-19,South,Bengaluru,Pooja Tomar,Home,Mixer Grinder,5,4200,0,21000
+KK-01181,2025-09-19,North,Jaipur,Arjun Das,Furniture,Bookshelf,5,4800,0,24000
+KK-00419,2025-09-20,East,Guwahati,Saanvi Yadav,Electronics,Laptop,1,52000,0.05,49400.0
+KK-00832,2025-09-20,East,Kolkata,Tanvi Yadav,Electronics,Laptop,2,52000,0,104000
+KK-00913,2025-09-21,South,Hyderabad,Varun Iyer,Fashion,Backpack,4,1500,0.1,5400.0
+KK-00003,2025-09-22,North,Lucknow,Kavya Malhotra,Home,Water Purifier,2,11500,0.1,20700.0
+KK-00326,2025-09-22,North,Jaipur,Kavya Malhotra,Home,Water Purifier,1,11500,0,11500
+KK-00483,2025-09-22,North,Jaipur,Rahul Singh,Home,Mixer Grinder,1,4200,0.15,3570.0
+KK-00656,2025-09-22,East,Patna,Saanvi Yadav,Electronics,Laptop,2,52000,0.1,93600.0
+KK-00987,2025-09-22,North,Chandigarh,Rahul Singh,Electronics,Headphones,1,2500,0.05,2375.0
+KK-01043,2025-09-22,North,Jaipur,Kavya Malhotra,Furniture,Study Table,2,6400,0.05,12160.0
+KK-00317,2025-09-23,North,Delhi,Rahul Singh,Home,Mixer Grinder,1,4200,0.1,3780.0
+KK-00363,2025-09-23,West,Ahmedabad,Myra Iyer,Furniture,Office Chair,4,8900,0.1,32040.0
+KK-00569,2025-09-23,South,Hyderabad,Pooja Tomar,Electronics,Smartwatch,2,6500,0,13000
+KK-00119,2025-09-24,North,Jaipur,Rahul Singh,Fashion,Kurta Set,3,1800,0.05,5130.0
+KK-00172,2025-09-24,West,Pune,Aditya Singh,Electronics,Laptop,4,52000,0,208000
+KK-00179,2025-09-24,West,Mumbai,Aditya Singh,Home,Mixer Grinder,1,4200,0.15,3570.0
+KK-00397,2025-09-24,East,Bhubaneswar,Priya Chopra,Fashion,Kurta Set,1,1800,0,1800
+KK-00669,2025-09-24,South,Kochi,Varun Iyer,Home,Mixer Grinder,2,4200,0,8400
+KK-00671,2025-09-24,North,Delhi,Arjun Das,Electronics,Smartphone,1,18000,0,18000
+KK-00769,2025-09-24,North,Delhi,Arjun Das,Electronics,Smartphone,3,18000,0.1,48600.0
+KK-00786,2025-09-24,East,Patna,Tanvi Yadav,Furniture,Study Table,1,6400,0.15,5440.0
+KK-00854,2025-09-24,West,Indore,Aarav Pillai,Electronics,Laptop,5,52000,0.05,247000.0
+KK-00314,2025-09-25,North,Jaipur,Arjun Das,Electronics,Laptop,1,52000,0,52000
+KK-00333,2025-09-25,South,Chennai,Pooja Tomar,Electronics,Smartphone,2,18000,0.15,30600.0
+KK-00529,2025-09-25,South,Kochi,Varun Iyer,Electronics,Smartwatch,4,6500,0,26000
+KK-00888,2025-09-25,West,Pune,Myra Iyer,Home,Mixer Grinder,1,4200,0.1,3780.0
+KK-00970,2025-09-25,West,Mumbai,Aditya Singh,Electronics,Smartwatch,3,6500,0,19500
+KK-01158,2025-09-25,West,Indore,Aarav Pillai,Electronics,Headphones,1,2500,0,2500
+KK-00574,2025-09-26,North,Chandigarh,Kavya Malhotra,Home,Water Purifier,2,11500,0.15,19550.0
+KK-00978,2025-09-26,South,Chennai,Pooja Tomar,Furniture,Study Table,1,6400,0.15,5440.0
+KK-01152,2025-09-26,West,Mumbai,Aarav Pillai,Electronics,Smartwatch,1,6500,0,6500
+KK-00147,2025-09-27,West,Mumbai,Myra Iyer,Home,Air Fryer,1,7800,0.05,7410.0
+KK-00346,2025-09-27,North,Jaipur,Kavya Malhotra,Furniture,Study Table,1,6400,0,6400
+KK-00738,2025-09-27,South,Bengaluru,Varun Pillai,Furniture,Office Chair,4,8900,0.1,32040.0
+KK-00843,2025-09-27,North,Jaipur,Rahul Singh,Electronics,Headphones,2,2500,0,5000
+KK-00440,2025-09-28,South,Hyderabad,Pooja Tomar,Electronics,Smartwatch,3,6500,0.1,17550.0
+KK-01121,2025-09-28,South,Bengaluru,Pooja Tomar,Electronics,Laptop,4,52000,0,208000
+KK-00041,2025-09-29,East,Patna,Saanvi Yadav,Home,Mixer Grinder,1,4200,0.05,3990.0
+KK-00653,2025-09-29,South,Hyderabad,Pooja Tomar,Electronics,Smartwatch,1,6500,0,6500
+KK-00850,2025-09-29,North,Lucknow,Kavya Malhotra,Furniture,Bookshelf,1,4800,0,4800
+KK-00056,2025-09-30,West,Pune,Aditya Singh,Home,Mixer Grinder,1,4200,0,4200
+KK-00469,2025-09-30,South,Hyderabad,Pooja Tomar,Home,Mixer Grinder,2,4200,0.15,7140.0
+KK-00597,2025-09-30,North,Delhi,Rahul Singh,Electronics,Laptop,2,52000,0.05,98800.0
+KK-00853,2025-09-30,North,Lucknow,Kavya Malhotra,Home,Mixer Grinder,3,4200,0.05,11970.0
+KK-00332,2025-10-01,East,Bhubaneswar,Priya Chopra,Electronics,Laptop,2,52000,0.1,93600.0
+KK-00636,2025-10-01,North,Chandigarh,Arjun Das,Fashion,Sneakers,1,3200,0.05,3040.0
+KK-00648,2025-10-01,East,Bhubaneswar,Tanvi Yadav,Home,Mixer Grinder,2,4200,0,8400
+KK-00828,2025-10-01,West,Pune,Aarav Pillai,Electronics,Smartwatch,1,6500,0.15,5525.0
+KK-00963,2025-10-01,South,Kochi,Varun Iyer,Electronics,Laptop,3,52000,0,156000
+KK-01034,2025-10-01,North,Jaipur,Arjun Das,Electronics,Smartwatch,1,6500,0,6500
+KK-00156,2025-10-02,South,Bengaluru,Pooja Tomar,Electronics,Headphones,2,2500,0.1,4500.0
+KK-00167,2025-10-02,South,Bengaluru,Varun Iyer,Electronics,Laptop,1,52000,0,52000
+KK-00447,2025-10-02,North,Delhi,Kavya Malhotra,Electronics,Laptop,1,52000,0,52000
+KK-01016,2025-10-02,West,Ahmedabad,Aditya Singh,Home,Air Fryer,2,7800,0,15600
+KK-01061,2025-10-02,East,Bhubaneswar,Saanvi Yadav,Electronics,Laptop,1,52000,0,52000
+KK-00225,2025-10-03,North,Delhi,Kavya Malhotra,Electronics,Smartwatch,5,6500,0.15,27625.0
+KK-00981,2025-10-03,West,Ahmedabad,Aarav Pillai,Home,Mixer Grinder,4,4200,0.15,14280.0
+KK-01101,2025-10-03,East,Bhubaneswar,Priya Chopra,Fashion,Backpack,4,1500,0.15,5100.0
+KK-00096,2025-10-04,South,Kochi,Pooja Tomar,Home,Air Fryer,3,7800,0.05,22230.0
+KK-00379,2025-10-04,South,Bengaluru,Varun Iyer,Fashion,Sneakers,1,3200,0,3200
+KK-00400,2025-10-04,North,Chandigarh,Kavya Malhotra,Electronics,Smartphone,1,18000,0,18000
+KK-00078,2025-10-05,North,Chandigarh,Arjun Das,Electronics,Smartwatch,1,6500,0.1,5850.0
+KK-00227,2025-10-05,North,Lucknow,Rahul Singh,Electronics,Smartwatch,5,6500,0,32500
+KK-00655,2025-10-05,North,Lucknow,Kavya Malhotra,Electronics,Laptop,1,52000,0.05,49400.0
+KK-00995,2025-10-05,North,Delhi,Kavya Malhotra,Electronics,Smartphone,1,18000,0.05,17100.0
+KK-01064,2025-10-05,South,Kochi,Varun Pillai,Electronics,Smartphone,2,18000,0.05,34200.0
+KK-00208,2025-10-06,South,Bengaluru,Varun Iyer,Fashion,Backpack,2,1500,0,3000
+KK-00230,2025-10-06,West,Mumbai,Myra Iyer,Electronics,Smartphone,2,18000,0,36000
+KK-00687,2025-10-06,South,Hyderabad,Varun Iyer,Electronics,Laptop,1,52000,0,52000
+KK-00754,2025-10-06,North,Delhi,Rahul Singh,Home,Water Purifier,5,11500,0.15,48875.0
+KK-00865,2025-10-06,North,Lucknow,Kavya Malhotra,Furniture,Office Chair,3,8900,0.15,22695.0
+KK-00304,2025-10-07,North,Chandigarh,Kavya Malhotra,Electronics,Smartphone,2,18000,0,36000
+KK-01046,2025-10-07,North,Jaipur,Arjun Das,Furniture,Study Table,1,6400,0,6400
+KK-01077,2025-10-07,East,Patna,Priya Chopra,Fashion,Backpack,1,1500,0.15,1275.0
+KK-00292,2025-10-08,South,Hyderabad,Pooja Tomar,Home,Water Purifier,4,11500,0.15,39100.0
+KK-00635,2025-10-08,South,Kochi,Pooja Tomar,Electronics,Laptop,1,52000,0,52000
+KK-00048,2025-10-09,South,Kochi,Pooja Tomar,Fashion,Backpack,2,1500,0,3000
+KK-00058,2025-10-09,North,Lucknow,Arjun Das,Home,Water Purifier,2,11500,0,23000
+KK-00454,2025-10-09,East,Kolkata,Saanvi Yadav,Electronics,Smartwatch,1,6500,0.1,5850.0
+KK-00859,2025-10-09,West,Indore,Aarav Pillai,Electronics,Smartwatch,2,6500,0.1,11700.0
+KK-01125,2025-10-09,North,Delhi,Arjun Das,Fashion,Backpack,1,1500,0.15,1275.0
+KK-00154,2025-10-10,East,Patna,Priya Chopra,Furniture,Study Table,2,6400,0.1,11520.0
+KK-00042,2025-10-11,North,Chandigarh,Rahul Singh,Electronics,Smartphone,1,18000,0,18000
+KK-00155,2025-10-11,South,Hyderabad,Varun Pillai,Furniture,Study Table,3,6400,0,19200
+KK-00269,2025-10-11,North,Delhi,Kavya Malhotra,Fashion,Sneakers,2,3200,0,6400
+KK-00290,2025-10-11,South,Kochi,Pooja Tomar,Electronics,Smartwatch,3,6500,0,19500
+KK-00401,2025-10-11,North,Delhi,Arjun Das,Electronics,Laptop,1,52000,0.05,49400.0
+KK-00418,2025-10-11,West,Ahmedabad,Aarav Pillai,Electronics,Smartphone,2,18000,0.1,32400.0
+KK-00611,2025-10-11,West,Mumbai,Aarav Pillai,Home,Air Fryer,3,7800,0,23400
+KK-00838,2025-10-11,South,Bengaluru,Varun Iyer,Furniture,Study Table,1,6400,0,6400
+KK-00940,2025-10-11,East,Bhubaneswar,Tanvi Yadav,Electronics,Smartwatch,1,6500,0.05,6175.0
+KK-01180,2025-10-11,South,Bengaluru,Pooja Tomar,Fashion,Backpack,1,1500,0,1500
+KK-00508,2025-10-12,West,Ahmedabad,Aarav Pillai,Home,Mixer Grinder,1,4200,0.15,3570.0
+KK-00217,2025-10-13,North,Delhi,Rahul Singh,Fashion,Backpack,2,1500,0.05,2850.0
+KK-00525,2025-10-13,East,Patna,Saanvi Yadav,Electronics,Laptop,1,52000,0.1,46800.0
+KK-00968,2025-10-13,East,Bhubaneswar,Tanvi Yadav,Home,Air Fryer,1,7800,0.15,6630.0
+KK-00886,2025-10-14,West,Ahmedabad,Myra Iyer,Electronics,Smartwatch,2,6500,0,13000
+KK-01083,2025-10-14,South,Hyderabad,Pooja Tomar,Furniture,Bookshelf,2,4800,0,9600
+KK-00315,2025-10-15,South,Hyderabad,Varun Pillai,Home,Mixer Grinder,2,4200,0,8400
+KK-00336,2025-10-15,South,Hyderabad,Varun Pillai,Home,Water Purifier,1,11500,0.05,10925.0
+KK-00561,2025-10-15,North,Chandigarh,Kavya Malhotra,Fashion,Kurta Set,3,1800,0.05,5130.0
+KK-00688,2025-10-15,West,Pune,Myra Iyer,Home,Air Fryer,5,7800,0.05,37050.0
+KK-00717,2025-10-15,South,Bengaluru,Varun Iyer,Fashion,Sneakers,1,3200,0.15,2720.0
+KK-00785,2025-10-15,East,Bhubaneswar,Tanvi Yadav,Home,Mixer Grinder,1,4200,0.15,3570.0
+KK-01006,2025-10-15,North,Chandigarh,Kavya Malhotra,Home,Water Purifier,1,11500,0,11500
+KK-00137,2025-10-16,East,Patna,Saanvi Yadav,Home,Air Fryer,1,7800,0.15,6630.0
+KK-00190,2025-10-16,West,Indore,Aditya Singh,Electronics,Laptop,1,52000,0.15,44200.0
+KK-00595,2025-10-16,South,Chennai,Varun Iyer,Home,Mixer Grinder,2,4200,0,8400
+KK-00020,2025-10-17,West,Mumbai,Aarav Pillai,Home,Mixer Grinder,1,4200,0.05,3990.0
+KK-00588,2025-10-17,West,Ahmedabad,Myra Iyer,Furniture,Bookshelf,1,4800,0,4800
+KK-00857,2025-10-17,North,Delhi,Arjun Das,Home,Water Purifier,1,11500,0.1,10350.0
+KK-01063,2025-10-17,South,Chennai,Varun Pillai,Fashion,Kurta Set,1,1800,0.15,1530.0
+KK-00457,2025-10-18,North,Lucknow,Kavya Malhotra,Electronics,Headphones,2,2500,0,5000
+KK-00622,2025-10-18,North,Lucknow,Kavya Malhotra,Electronics,Smartwatch,1,6500,0,6500
+KK-01131,2025-10-18,North,Delhi,Kavya Malhotra,Fashion,Sneakers,2,3200,0.1,5760.0
+KK-00690,2025-10-19,North,Delhi,Kavya Malhotra,Electronics,Headphones,2,2500,0.1,4500.0
+KK-01011,2025-10-20,South,Kochi,Pooja Tomar,Furniture,Office Chair,4,8900,0,35600
+KK-01072,2025-10-20,West,Pune,Aarav Pillai,Electronics,Smartphone,1,18000,0.1,16200.0
+KK-01082,2025-10-20,North,Lucknow,Arjun Das,Fashion,Kurta Set,1,1800,0.1,1620.0
+KK-00387,2025-10-21,North,Lucknow,Arjun Das,Electronics,Headphones,1,2500,0,2500
+KK-00499,2025-10-21,East,Patna,Saanvi Yadav,Electronics,Headphones,1,2500,0.05,2375.0
+KK-00721,2025-10-21,North,Jaipur,Rahul Singh,Home,Mixer Grinder,4,4200,0,16800
+KK-01111,2025-10-21,South,Kochi,Pooja Tomar,Electronics,Smartwatch,2,6500,0,13000
+KK-00047,2025-10-22,East,Patna,Saanvi Yadav,Home,Air Fryer,1,7800,0,7800
+KK-00243,2025-10-22,West,Ahmedabad,Myra Iyer,Fashion,Sneakers,1,3200,0,3200
+KK-01007,2025-10-22,East,Kolkata,Saanvi Yadav,Home,Air Fryer,1,7800,0.1,7020.0
+KK-00110,2025-10-23,West,Pune,Myra Iyer,Electronics,Smartphone,2,18000,0,36000
+KK-00979,2025-10-23,North,Lucknow,Kavya Malhotra,Electronics,Laptop,5,52000,0.05,247000.0
+KK-00998,2025-10-23,West,Indore,Aditya Singh,Electronics,Smartwatch,2,6500,0,13000
+KK-01155,2025-10-23,North,Jaipur,Kavya Malhotra,Electronics,Smartwatch,2,6500,0.15,11050.0
+KK-00628,2025-10-24,East,Kolkata,Tanvi Yadav,Electronics,Headphones,2,2500,0.05,4750.0
+KK-00730,2025-10-24,North,Chandigarh,Kavya Malhotra,Furniture,Bookshelf,1,4800,0,4800
+KK-01000,2025-10-24,North,Delhi,Kavya Malhotra,Fashion,Sneakers,1,3200,0.05,3040.0
+KK-01038,2025-10-24,West,Ahmedabad,Aarav Pillai,Electronics,Smartphone,4,18000,0,72000
+KK-01150,2025-10-24,West,Pune,Aarav Pillai,Electronics,Laptop,1,52000,0.15,44200.0
+KK-00504,2025-10-25,South,Kochi,Pooja Tomar,Electronics,Headphones,3,2500,0,7500
+KK-00922,2025-10-25,North,Chandigarh,Rahul Singh,Electronics,Laptop,1,52000,0,52000
+KK-00188,2025-10-26,South,Kochi,Varun Iyer,Fashion,Backpack,4,1500,0,6000
+KK-00162,2025-10-27,West,Indore,Myra Iyer,Fashion,Sneakers,1,3200,0,3200
+KK-00541,2025-10-27,North,Chandigarh,Arjun Das,Electronics,Headphones,1,2500,0.15,2125.0
+KK-00015,2025-10-28,North,Delhi,Arjun Das,Electronics,Laptop,2,52000,0,104000
+KK-00279,2025-10-28,East,Patna,Saanvi Yadav,Home,Air Fryer,2,7800,0.1,14040.0
+KK-00737,2025-10-28,South,Bengaluru,Pooja Tomar,Furniture,Bookshelf,2,4800,0.05,9120.0
+KK-00819,2025-10-28,South,Kochi,Varun Iyer,Furniture,Bookshelf,1,4800,0.15,4080.0
+KK-00986,2025-10-28,North,Jaipur,Rahul Singh,Furniture,Bookshelf,5,4800,0.05,22800.0
+KK-00117,2025-10-29,South,Bengaluru,Varun Pillai,Furniture,Office Chair,1,8900,0,8900
+KK-00164,2025-10-29,West,Indore,Aditya Singh,Home,Mixer Grinder,1,4200,0,4200
+KK-00324,2025-10-29,South,Hyderabad,Varun Pillai,Home,Air Fryer,1,7800,0.15,6630.0
+KK-00977,2025-10-29,West,Pune,Aditya Singh,Furniture,Office Chair,3,8900,0,26700
+KK-00577,2025-10-30,South,Kochi,Varun Iyer,Electronics,Smartwatch,1,6500,0.15,5525.0
+KK-00704,2025-10-30,South,Bengaluru,Pooja Tomar,Electronics,Laptop,5,52000,0.1,234000.0
+KK-00954,2025-10-30,East,Patna,Priya Chopra,Furniture,Bookshelf,1,4800,0,4800
+KK-01076,2025-10-30,South,Hyderabad,Varun Iyer,Electronics,Smartwatch,2,6500,0.1,11700.0
+KK-00244,2025-10-31,South,Chennai,Varun Pillai,Electronics,Laptop,1,52000,0.05,49400.0
+KK-00274,2025-10-31,South,Hyderabad,Varun Iyer,Electronics,Headphones,1,2500,0.15,2125.0
+KK-00470,2025-10-31,South,Bengaluru,Varun Pillai,Home,Water Purifier,2,11500,0,23000
+KK-00494,2025-10-31,South,Kochi,Varun Iyer,Electronics,Laptop,3,52000,0,156000
+KK-00691,2025-10-31,North,Chandigarh,Arjun Das,Electronics,Laptop,3,52000,0,156000
+KK-01062,2025-10-31,West,Indore,Myra Iyer,Electronics,Headphones,5,2500,0.1,11250.0
+KK-01179,2025-10-31,North,Delhi,Rahul Singh,Electronics,Smartphone,5,18000,0.15,76500.0
+KK-00150,2025-11-01,North,Lucknow,Rahul Singh,Home,Air Fryer,2,7800,0,15600
+KK-00434,2025-11-01,North,Delhi,Kavya Malhotra,Electronics,Headphones,2,2500,0,5000
+KK-00821,2025-11-01,West,Mumbai,Aarav Pillai,Home,Mixer Grinder,2,4200,0,8400
+KK-00091,2025-11-03,East,Bhubaneswar,Saanvi Yadav,Electronics,Smartwatch,1,6500,0,6500
+KK-00390,2025-11-03,West,Mumbai,Myra Iyer,Fashion,Backpack,1,1500,0.15,1275.0
+KK-00808,2025-11-03,East,Patna,Priya Chopra,Furniture,Bookshelf,2,4800,0.15,8160.0
+KK-00014,2025-11-04,West,Indore,Myra Iyer,Home,Air Fryer,1,7800,0,7800
+KK-00701,2025-11-04,North,Delhi,Arjun Das,Home,Air Fryer,1,7800,0,7800
+KK-00817,2025-11-04,South,Hyderabad,Varun Iyer,Electronics,Laptop,1,52000,0.1,46800.0
+KK-01049,2025-11-04,West,Ahmedabad,Myra Iyer,Fashion,Kurta Set,1,1800,0.05,1710.0
+KK-00422,2025-11-05,South,Kochi,Varun Pillai,Electronics,Smartwatch,1,6500,0,6500
+KK-00925,2025-11-05,West,Mumbai,Aarav Pillai,Electronics,Smartwatch,4,6500,0,26000
+KK-01078,2025-11-05,East,Bhubaneswar,Tanvi Yadav,Furniture,Study Table,1,6400,0,6400
+KK-00083,2025-11-06,South,Chennai,Pooja Tomar,Electronics,Headphones,3,2500,0.15,6375.0
+KK-00266,2025-11-06,North,Delhi,Rahul Singh,Furniture,Office Chair,4,8900,0.1,32040.0
+KK-00972,2025-11-06,West,Pune,Aarav Pillai,Electronics,Headphones,3,2500,0.1,6750.0
+KK-00735,2025-11-07,West,Mumbai,Aarav Pillai,Home,Water Purifier,2,11500,0,23000
+KK-00949,2025-11-07,West,Indore,Aditya Singh,Electronics,Smartwatch,1,6500,0,6500
+KK-01112,2025-11-07,South,Chennai,Varun Iyer,Fashion,Kurta Set,3,1800,0,5400
+KK-00713,2025-11-08,West,Mumbai,Myra Iyer,Fashion,Kurta Set,2,1800,0.15,3060.0
+KK-00139,2025-11-09,South,Hyderabad,Varun Iyer,Home,Mixer Grinder,1,4200,0.05,3990.0
+KK-00175,2025-11-09,North,Jaipur,Rahul Singh,Electronics,Laptop,1,52000,0,52000
+KK-00220,2025-11-10,East,Bhubaneswar,Tanvi Yadav,Home,Mixer Grinder,4,4200,0.05,15960.0
+KK-00773,2025-11-10,East,Guwahati,Saanvi Yadav,Fashion,Kurta Set,1,1800,0.05,1710.0
+KK-01057,2025-11-10,South,Kochi,Pooja Tomar,Electronics,Laptop,2,52000,0,104000
+KK-00364,2025-11-11,South,Bengaluru,Varun Pillai,Electronics,Smartphone,2,18000,0.05,34200.0
+KK-00601,2025-11-11,South,Kochi,Pooja Tomar,Electronics,Headphones,2,2500,0.05,4750.0
+KK-00495,2025-11-12,West,Mumbai,Myra Iyer,Fashion,Sneakers,1,3200,0.05,3040.0
+KK-01003,2025-11-12,West,Indore,Aarav Pillai,Electronics,Laptop,1,52000,0,52000
+KK-00065,2025-11-13,East,Bhubaneswar,Priya Chopra,Electronics,Laptop,1,52000,0.05,49400.0
+KK-00145,2025-11-13,South,Kochi,Varun Pillai,Electronics,Laptop,5,52000,0.05,247000.0
+KK-00349,2025-11-13,East,Bhubaneswar,Priya Chopra,Home,Air Fryer,1,7800,0.05,7410.0
+KK-00530,2025-11-13,North,Jaipur,Kavya Malhotra,Electronics,Smartphone,3,18000,0,54000
+KK-00734,2025-11-13,North,Jaipur,Arjun Das,Home,Water Purifier,1,11500,0.1,10350.0
+KK-01047,2025-11-13,East,Patna,Tanvi Yadav,Fashion,Kurta Set,1,1800,0.15,1530.0
+KK-00128,2025-11-14,East,Patna,Priya Chopra,Home,Water Purifier,1,11500,0,11500
+KK-00134,2025-11-14,West,Indore,Aditya Singh,Electronics,Headphones,2,2500,0.1,4500.0
+KK-00491,2025-11-14,South,Chennai,Varun Pillai,Electronics,Laptop,1,52000,0.1,46800.0
+KK-00756,2025-11-14,West,Ahmedabad,Myra Iyer,Fashion,Backpack,3,1500,0.15,3825.0
+KK-01073,2025-11-14,West,Pune,Myra Iyer,Electronics,Smartwatch,5,6500,0.15,27625.0
+KK-00286,2025-11-15,West,Ahmedabad,Aarav Pillai,Home,Mixer Grinder,4,4200,0,16800
+KK-00764,2025-11-15,South,Bengaluru,Varun Pillai,Electronics,Smartwatch,1,6500,0.15,5525.0
+KK-00778,2025-11-15,North,Delhi,Rahul Singh,Electronics,Smartphone,1,18000,0,18000
+KK-00833,2025-11-15,West,Pune,Aarav Pillai,Electronics,Smartwatch,5,6500,0,32500
+KK-00335,2025-11-16,South,Bengaluru,Varun Pillai,Electronics,Smartwatch,2,6500,0.05,12350.0
+KK-00728,2025-11-16,West,Mumbai,Aarav Pillai,Home,Air Fryer,5,7800,0,39000
+KK-00944,2025-11-17,North,Jaipur,Kavya Malhotra,Electronics,Laptop,1,52000,0.1,46800.0
+KK-00295,2025-11-18,North,Jaipur,Kavya Malhotra,Home,Mixer Grinder,3,4200,0,12600
+KK-00302,2025-11-18,North,Chandigarh,Kavya Malhotra,Furniture,Bookshelf,5,4800,0.05,22800.0
+KK-00562,2025-11-18,West,Ahmedabad,Myra Iyer,Electronics,Smartwatch,2,6500,0.05,12350.0
+KK-00934,2025-11-18,West,Mumbai,Aditya Singh,Furniture,Office Chair,1,8900,0.1,8010.0
+KK-00369,2025-11-19,West,Ahmedabad,Aarav Pillai,Electronics,Smartwatch,2,6500,0,13000
+KK-00555,2025-11-19,South,Bengaluru,Varun Iyer,Electronics,Headphones,1,2500,0,2500
+KK-00642,2025-11-19,East,Kolkata,Priya Chopra,Electronics,Smartphone,2,18000,0.05,34200.0
+KK-00893,2025-11-19,East,Guwahati,Priya Chopra,Electronics,Smartwatch,2,6500,0.05,12350.0
+KK-00013,2025-11-21,West,Mumbai,Aarav Pillai,Furniture,Bookshelf,1,4800,0,4800
+KK-00486,2025-11-21,West,Pune,Myra Iyer,Electronics,Smartwatch,3,6500,0,19500
+KK-00566,2025-11-21,North,Jaipur,Rahul Singh,Fashion,Sneakers,4,3200,0,12800
+KK-01096,2025-11-22,South,Chennai,Varun Iyer,Electronics,Smartphone,2,18000,0.05,34200.0
+KK-01159,2025-11-22,West,Ahmedabad,Aarav Pillai,Home,Mixer Grinder,2,4200,0.15,7140.0
+KK-00557,2025-11-23,North,Jaipur,Rahul Singh,Furniture,Study Table,1,6400,0.15,5440.0
+KK-00902,2025-11-23,South,Bengaluru,Pooja Tomar,Electronics,Smartphone,2,18000,0,36000
+KK-00549,2025-11-24,South,Chennai,Varun Pillai,Fashion,Kurta Set,1,1800,0,1800
+KK-00723,2025-11-24,North,Chandigarh,Arjun Das,Fashion,Sneakers,2,3200,0,6400
+KK-00615,2025-11-25,West,Indore,Aarav Pillai,Home,Air Fryer,1,7800,0,7800
+KK-00664,2025-11-25,East,Bhubaneswar,Saanvi Yadav,Electronics,Smartphone,1,18000,0,18000
+KK-01186,2025-11-25,North,Jaipur,Kavya Malhotra,Electronics,Laptop,2,52000,0.05,98800.0
+KK-00104,2025-11-26,East,Guwahati,Saanvi Yadav,Home,Air Fryer,1,7800,0.05,7410.0
+KK-00239,2025-11-26,North,Jaipur,Kavya Malhotra,Furniture,Bookshelf,1,4800,0,4800
+KK-00328,2025-11-26,North,Chandigarh,Kavya Malhotra,Fashion,Sneakers,1,3200,0,3200
+KK-01012,2025-11-27,South,Hyderabad,Pooja Tomar,Home,Mixer Grinder,1,4200,0.05,3990.0
+KK-00327,2025-11-28,North,Delhi,Rahul Singh,Electronics,Smartwatch,5,6500,0.05,30875.0
+KK-00505,2025-11-28,West,Mumbai,Myra Iyer,Fashion,Kurta Set,1,1800,0.05,1710.0
+KK-00587,2025-11-28,West,Mumbai,Aditya Singh,Home,Air Fryer,1,7800,0,7800
+KK-00606,2025-11-28,South,Kochi,Varun Iyer,Home,Air Fryer,1,7800,0.05,7410.0
+KK-00226,2025-11-29,North,Delhi,Arjun Das,Furniture,Study Table,1,6400,0.15,5440.0
+KK-00453,2025-11-29,North,Chandigarh,Rahul Singh,Electronics,Laptop,2,52000,0.1,93600.0
+KK-00592,2025-11-29,North,Lucknow,Arjun Das,Electronics,Smartphone,1,18000,0,18000
+KK-00912,2025-11-29,West,Pune,Aditya Singh,Home,Water Purifier,1,11500,0,11500
+KK-00945,2025-11-29,West,Mumbai,Aditya Singh,Fashion,Backpack,1,1500,0.15,1275.0
+KK-00183,2025-11-30,South,Kochi,Pooja Tomar,Electronics,Smartphone,2,18000,0,36000
+KK-00715,2025-11-30,South,Chennai,Pooja Tomar,Fashion,Sneakers,1,3200,0.05,3040.0
+KK-00830,2025-12-01,North,Chandigarh,Rahul Singh,Electronics,Laptop,1,52000,0,52000
+KK-01005,2025-12-01,East,Guwahati,Tanvi Yadav,Furniture,Study Table,2,6400,0.05,12160.0
+KK-01163,2025-12-01,South,Bengaluru,Pooja Tomar,Home,Mixer Grinder,1,4200,0.05,3990.0
+KK-01166,2025-12-01,North,Lucknow,Arjun Das,Fashion,Backpack,3,1500,0,4500
+KK-01169,2025-12-01,North,Chandigarh,Arjun Das,Furniture,Study Table,1,6400,0,6400
+KK-01199,2025-12-01,East,Kolkata,Priya Chopra,Electronics,Laptop,2,52000,0,104000
+KK-00077,2025-12-02,North,Lucknow,Kavya Malhotra,Electronics,Smartwatch,1,6500,0.05,6175.0
+KK-00101,2025-12-02,South,Chennai,Varun Pillai,Electronics,Laptop,1,52000,0,52000
+KK-00534,2025-12-02,North,Jaipur,Rahul Singh,Electronics,Smartwatch,1,6500,0.15,5525.0
+KK-01129,2025-12-02,South,Hyderabad,Varun Iyer,Electronics,Smartwatch,2,6500,0.1,11700.0
+KK-01144,2025-12-02,East,Patna,Priya Chopra,Electronics,Smartwatch,1,6500,0,6500
+KK-00071,2025-12-04,South,Bengaluru,Varun Iyer,Home,Water Purifier,3,11500,0,34500
+KK-00106,2025-12-04,South,Kochi,Varun Iyer,Electronics,Laptop,2,52000,0,104000
+KK-00799,2025-12-04,West,Ahmedabad,Myra Iyer,Furniture,Bookshelf,1,4800,0,4800
+KK-00896,2025-12-04,North,Jaipur,Arjun Das,Electronics,Smartwatch,5,6500,0.1,29250.0
+KK-00936,2025-12-04,West,Pune,Myra Iyer,Electronics,Laptop,2,52000,0.05,98800.0
+KK-00513,2025-12-06,West,Pune,Myra Iyer,Fashion,Kurta Set,1,1800,0.15,1530.0
+KK-00603,2025-12-06,West,Pune,Aditya Singh,Furniture,Office Chair,3,8900,0,26700
+KK-01114,2025-12-06,West,Indore,Aditya Singh,Furniture,Bookshelf,2,4800,0.15,8160.0
+KK-00084,2025-12-07,North,Lucknow,Kavya Malhotra,Fashion,Sneakers,2,3200,0.15,5440.0
+KK-00186,2025-12-07,North,Lucknow,Rahul Singh,Electronics,Headphones,2,2500,0,5000
+KK-00209,2025-12-07,West,Indore,Aarav Pillai,Fashion,Sneakers,1,3200,0,3200
+KK-00238,2025-12-07,South,Kochi,Varun Pillai,Home,Air Fryer,3,7800,0.15,19890.0
+KK-00291,2025-12-07,East,Patna,Priya Chopra,Home,Air Fryer,1,7800,0.15,6630.0
+KK-00445,2025-12-07,West,Ahmedabad,Aarav Pillai,Fashion,Backpack,1,1500,0.05,1425.0
+KK-00583,2025-12-07,South,Kochi,Pooja Tomar,Home,Air Fryer,1,7800,0.05,7410.0
+KK-00741,2025-12-07,East,Patna,Priya Chopra,Electronics,Smartphone,1,18000,0,18000
+KK-00224,2025-12-08,North,Chandigarh,Kavya Malhotra,Fashion,Kurta Set,1,1800,0.15,1530.0
+KK-00414,2025-12-08,South,Chennai,Pooja Tomar,Electronics,Laptop,1,52000,0,52000
+KK-00527,2025-12-08,West,Indore,Myra Iyer,Electronics,Smartphone,2,18000,0.15,30600.0
+KK-00544,2025-12-08,North,Delhi,Arjun Das,Home,Mixer Grinder,1,4200,0,4200
+KK-00997,2025-12-08,West,Indore,Aditya Singh,Home,Mixer Grinder,1,4200,0.15,3570.0
+KK-00062,2025-12-10,West,Ahmedabad,Aditya Singh,Electronics,Headphones,1,2500,0.1,2250.0
+KK-00424,2025-12-11,South,Hyderabad,Varun Pillai,Electronics,Smartphone,3,18000,0,54000
+KK-00553,2025-12-11,North,Delhi,Arjun Das,Home,Air Fryer,1,7800,0,7800
+KK-00411,2025-12-12,West,Pune,Aditya Singh,Fashion,Sneakers,1,3200,0,3200
+KK-00010,2025-12-13,East,Guwahati,Priya Chopra,Electronics,Headphones,1,2500,0,2500
+KK-00462,2025-12-13,North,Delhi,Rahul Singh,Electronics,Smartphone,1,18000,0,18000
+KK-00812,2025-12-13,South,Kochi,Varun Iyer,Electronics,Laptop,4,52000,0.05,197600.0
+KK-00942,2025-12-13,South,Kochi,Pooja Tomar,Electronics,Smartwatch,2,6500,0.15,11050.0
+KK-01041,2025-12-13,West,Indore,Aarav Pillai,Furniture,Office Chair,2,8900,0.15,15130.0
+KK-01097,2025-12-13,South,Hyderabad,Varun Iyer,Fashion,Sneakers,2,3200,0,6400
+KK-00245,2025-12-14,East,Guwahati,Priya Chopra,Electronics,Headphones,2,2500,0.05,4750.0
+KK-00435,2025-12-14,South,Chennai,Varun Iyer,Electronics,Smartwatch,1,6500,0.15,5525.0
+KK-00952,2025-12-14,North,Jaipur,Kavya Malhotra,Electronics,Smartwatch,3,6500,0,19500
+KK-00337,2025-12-15,East,Kolkata,Priya Chopra,Furniture,Bookshelf,1,4800,0,4800
+KK-00136,2025-12-16,South,Hyderabad,Varun Pillai,Home,Mixer Grinder,1,4200,0.05,3990.0
+KK-00298,2025-12-16,West,Ahmedabad,Aditya Singh,Electronics,Smartwatch,2,6500,0,13000
+KK-00507,2025-12-16,South,Hyderabad,Varun Pillai,Electronics,Smartwatch,2,6500,0.05,12350.0
+KK-00947,2025-12-16,West,Pune,Myra Iyer,Fashion,Backpack,2,1500,0,3000
+KK-00275,2025-12-17,North,Lucknow,Rahul Singh,Home,Water Purifier,1,11500,0,11500
+KK-00757,2025-12-17,South,Hyderabad,Varun Iyer,Home,Air Fryer,5,7800,0,39000
+KK-00710,2025-12-18,West,Indore,Myra Iyer,Home,Air Fryer,4,7800,0,31200
+KK-00716,2025-12-18,West,Indore,Aarav Pillai,Furniture,Bookshelf,1,4800,0.1,4320.0
+KK-00992,2025-12-18,East,Kolkata,Priya Chopra,Electronics,Smartwatch,1,6500,0,6500
+KK-00076,2025-12-19,West,Indore,Aditya Singh,Furniture,Study Table,1,6400,0.1,5760.0
+KK-00460,2025-12-19,South,Bengaluru,Pooja Tomar,Electronics,Laptop,1,52000,0.05,49400.0
+KK-00634,2025-12-19,West,Pune,Aarav Pillai,Furniture,Study Table,2,6400,0.05,12160.0
+KK-01091,2025-12-19,South,Chennai,Varun Iyer,Furniture,Study Table,1,6400,0.1,5760.0
+KK-00135,2025-12-20,South,Hyderabad,Varun Pillai,Electronics,Headphones,3,2500,0.1,6750.0
+KK-00581,2025-12-20,North,Lucknow,Kavya Malhotra,Electronics,Smartwatch,1,6500,0,6500
+KK-00783,2025-12-20,South,Bengaluru,Varun Iyer,Home,Air Fryer,5,7800,0.1,35100.0
+KK-00251,2025-12-21,North,Chandigarh,Rahul Singh,Fashion,Kurta Set,1,1800,0,1800
+KK-00540,2025-12-21,East,Patna,Tanvi Yadav,Fashion,Kurta Set,1,1800,0.15,1530.0
+KK-00464,2025-12-22,East,Guwahati,Tanvi Yadav,Home,Air Fryer,1,7800,0,7800
+KK-00625,2025-12-22,North,Lucknow,Kavya Malhotra,Furniture,Bookshelf,1,4800,0.15,4080.0
+KK-00082,2025-12-23,West,Mumbai,Aditya Singh,Fashion,Kurta Set,1,1800,0,1800
+KK-00236,2025-12-23,East,Patna,Tanvi Yadav,Electronics,Smartphone,3,18000,0.05,51300.0
+KK-00892,2025-12-23,South,Kochi,Varun Pillai,Electronics,Headphones,2,2500,0.1,4500.0
+KK-01147,2025-12-23,North,Delhi,Kavya Malhotra,Home,Air Fryer,1,7800,0.05,7410.0
+KK-00276,2025-12-24,West,Indore,Aditya Singh,Fashion,Kurta Set,3,1800,0,5400
+KK-00526,2025-12-24,East,Kolkata,Tanvi Yadav,Fashion,Backpack,1,1500,0.15,1275.0
+KK-00731,2025-12-24,West,Pune,Aditya Singh,Electronics,Smartphone,3,18000,0,54000
+KK-00961,2025-12-24,West,Ahmedabad,Aditya Singh,Fashion,Kurta Set,1,1800,0.1,1620.0
+KK-01194,2025-12-24,West,Pune,Aditya Singh,Fashion,Kurta Set,1,1800,0,1800
+KK-00006,2025-12-25,North,Chandigarh,Rahul Singh,Fashion,Sneakers,2,3200,0,6400
+KK-00199,2025-12-25,West,Indore,Aarav Pillai,Furniture,Bookshelf,3,4800,0.05,13680.0
+KK-00659,2025-12-25,West,Mumbai,Myra Iyer,Home,Water Purifier,2,11500,0,23000
+KK-00729,2025-12-25,South,Chennai,Varun Iyer,Electronics,Smartwatch,1,6500,0,6500
+KK-00765,2025-12-25,West,Pune,Myra Iyer,Fashion,Backpack,4,1500,0,6000
+KK-00899,2025-12-25,North,Lucknow,Kavya Malhotra,Furniture,Office Chair,2,8900,0,17800
+KK-01018,2025-12-25,North,Delhi,Arjun Das,Electronics,Headphones,1,2500,0.1,2250.0
+KK-01069,2025-12-25,North,Delhi,Kavya Malhotra,Home,Air Fryer,1,7800,0.15,6630.0
+KK-00399,2025-12-26,North,Delhi,Arjun Das,Electronics,Smartwatch,1,6500,0,6500
+KK-00707,2025-12-26,South,Bengaluru,Varun Iyer,Fashion,Kurta Set,1,1800,0,1800
+KK-00100,2025-12-27,West,Mumbai,Aarav Pillai,Furniture,Bookshelf,5,4800,0.1,21600.0
+KK-00428,2025-12-27,South,Chennai,Pooja Tomar,Furniture,Office Chair,3,8900,0,26700
+KK-00610,2025-12-27,North,Jaipur,Arjun Das,Furniture,Office Chair,1,8900,0.1,8010.0
+KK-00300,2025-12-28,North,Chandigarh,Arjun Das,Fashion,Sneakers,1,3200,0,3200
+KK-00629,2025-12-28,West,Mumbai,Aarav Pillai,Home,Water Purifier,1,11500,0,11500
+KK-00884,2025-12-28,East,Bhubaneswar,Tanvi Yadav,Furniture,Office Chair,4,8900,0,35600
+KK-00994,2025-12-28,North,Lucknow,Rahul Singh,Home,Mixer Grinder,2,4200,0,8400
+KK-01040,2025-12-28,North,Lucknow,Rahul Singh,Electronics,Headphones,3,2500,0,7500
+KK-01157,2025-12-28,South,Bengaluru,Varun Iyer,Home,Water Purifier,1,11500,0,11500
+KK-00256,2025-12-29,West,Mumbai,Myra Iyer,Electronics,Laptop,1,52000,0.05,49400.0
+KK-00264,2025-12-29,North,Delhi,Arjun Das,Home,Air Fryer,2,7800,0,15600
+KK-00685,2025-12-29,East,Bhubaneswar,Saanvi Yadav,Electronics,Headphones,1,2500,0.15,2125.0
+KK-00102,2025-12-30,West,Mumbai,Myra Iyer,Furniture,Office Chair,3,8900,0.1,24030.0
+KK-00277,2025-12-30,North,Chandigarh,Arjun Das,Fashion,Sneakers,2,3200,0,6400
+KK-00092,2025-12-31,West,Indore,Aditya Singh,Home,Air Fryer,2,7800,0,15600
+KK-00309,2025-12-31,South,Chennai,Pooja Tomar,Home,Mixer Grinder,1,4200,0,4200
+KK-00343,2025-12-31,North,Delhi,Kavya Malhotra,Electronics,Headphones,2,2500,0,5000
+KK-01045,2025-12-31,East,Guwahati,Saanvi Yadav,Home,Water Purifier,1,11500,0.1,10350.0
+KK-01106,2025-12-31,North,Jaipur,Rahul Singh,Electronics,Headphones,1,2500,0,2500
+KK-01123,2025-12-31,North,Delhi,Kavya Malhotra,Furniture,Office Chair,1,8900,0.15,7565.0
+KK-00498,2026-01-01,North,Lucknow,Kavya Malhotra,Fashion,Kurta Set,1,1800,0.1,1620.0
+KK-00698,2026-01-01,North,Chandigarh,Arjun Das,Fashion,Kurta Set,2,1800,0.05,3420.0
+KK-00946,2026-01-01,South,Bengaluru,Varun Iyer,Fashion,Backpack,3,1500,0.05,4275.0
+KK-01029,2026-01-01,South,Chennai,Varun Iyer,Electronics,Smartphone,2,18000,0,36000
+KK-00085,2026-01-02,North,Jaipur,Rahul Singh,Electronics,Laptop,3,52000,0,156000
+KK-00382,2026-01-02,North,Jaipur,Kavya Malhotra,Electronics,Smartphone,1,18000,0.1,16200.0
+KK-00521,2026-01-02,South,Hyderabad,Varun Iyer,Electronics,Smartphone,2,18000,0,36000
+KK-00542,2026-01-02,South,Bengaluru,Varun Iyer,Home,Water Purifier,2,11500,0,23000
+KK-00612,2026-01-02,South,Hyderabad,Pooja Tomar,Home,Mixer Grinder,3,4200,0.1,11340.0
+KK-00842,2026-01-02,North,Chandigarh,Kavya Malhotra,Home,Air Fryer,1,7800,0,7800
+KK-01033,2026-01-02,North,Chandigarh,Kavya Malhotra,Home,Water Purifier,1,11500,0,11500
+KK-01074,2026-01-02,North,Delhi,Arjun Das,Fashion,Backpack,3,1500,0.05,4275.0
+KK-01095,2026-01-02,West,Pune,Aditya Singh,Electronics,Laptop,1,52000,0,52000
+KK-01198,2026-01-02,East,Guwahati,Priya Chopra,Electronics,Smartwatch,1,6500,0,6500
+KK-00044,2026-01-03,South,Hyderabad,Varun Pillai,Electronics,Laptop,3,52000,0.1,140400.0
+KK-00132,2026-01-03,South,Kochi,Pooja Tomar,Electronics,Smartwatch,1,6500,0.1,5850.0
+KK-00782,2026-01-03,East,Patna,Tanvi Yadav,Furniture,Study Table,1,6400,0,6400
+KK-00900,2026-01-03,South,Hyderabad,Varun Pillai,Electronics,Smartwatch,1,6500,0.15,5525.0
+KK-00242,2026-01-04,West,Indore,Myra Iyer,Electronics,Smartwatch,1,6500,0,6500
+KK-00558,2026-01-04,West,Pune,Aditya Singh,Electronics,Smartwatch,5,6500,0.15,27625.0
+KK-00914,2026-01-04,North,Jaipur,Arjun Das,Fashion,Kurta Set,1,1800,0,1800
+KK-01175,2026-01-04,South,Chennai,Varun Iyer,Electronics,Smartphone,2,18000,0,36000
+KK-00099,2026-01-05,West,Mumbai,Aarav Pillai,Electronics,Laptop,2,52000,0,104000
+KK-00351,2026-01-05,South,Bengaluru,Pooja Tomar,Home,Air Fryer,5,7800,0,39000
+KK-00958,2026-01-05,South,Bengaluru,Varun Pillai,Electronics,Laptop,4,52000,0,208000
+KK-00362,2026-01-06,East,Patna,Tanvi Yadav,Electronics,Smartphone,1,18000,0.15,15300.0
+KK-00950,2026-01-06,East,Kolkata,Tanvi Yadav,Electronics,Smartphone,1,18000,0,18000
+KK-00144,2026-01-07,West,Indore,Myra Iyer,Electronics,Smartwatch,1,6500,0,6500
+KK-00960,2026-01-07,West,Mumbai,Aarav Pillai,Electronics,Smartwatch,4,6500,0,26000
+KK-01143,2026-01-07,South,Bengaluru,Varun Iyer,Home,Mixer Grinder,1,4200,0,4200
+KK-00533,2026-01-08,South,Hyderabad,Varun Iyer,Home,Water Purifier,4,11500,0.15,39100.0
+KK-01116,2026-01-08,West,Pune,Aditya Singh,Furniture,Office Chair,5,8900,0,44500
+KK-00005,2026-01-09,South,Bengaluru,Varun Pillai,Home,Water Purifier,4,11500,0.05,43700.0
+KK-00531,2026-01-09,North,Lucknow,Arjun Das,Fashion,Sneakers,1,3200,0.1,2880.0
+KK-00929,2026-01-09,West,Ahmedabad,Aarav Pillai,Home,Water Purifier,1,11500,0,11500
+KK-00073,2026-01-10,East,Kolkata,Saanvi Yadav,Electronics,Smartphone,4,18000,0,72000
+KK-00805,2026-01-11,West,Mumbai,Aarav Pillai,Furniture,Study Table,3,6400,0.05,18240.0
+KK-01118,2026-01-11,North,Chandigarh,Arjun Das,Home,Air Fryer,1,7800,0.05,7410.0
+KK-00075,2026-01-12,North,Delhi,Kavya Malhotra,Fashion,Kurta Set,1,1800,0.15,1530.0
+KK-00118,2026-01-12,North,Lucknow,Kavya Malhotra,Electronics,Smartphone,1,18000,0,18000
+KK-00040,2026-01-13,North,Delhi,Arjun Das,Home,Mixer Grinder,1,4200,0.1,3780.0
+KK-00246,2026-01-13,South,Bengaluru,Pooja Tomar,Fashion,Kurta Set,2,1800,0,3600
+KK-00840,2026-01-13,West,Mumbai,Myra Iyer,Furniture,Bookshelf,1,4800,0,4800
+KK-00438,2026-01-14,West,Indore,Aditya Singh,Home,Air Fryer,2,7800,0.05,14820.0
+KK-00193,2026-01-15,West,Indore,Aarav Pillai,Home,Water Purifier,3,11500,0.15,29325.0
+KK-01187,2026-01-15,West,Ahmedabad,Aarav Pillai,Electronics,Laptop,1,52000,0,52000
+KK-00492,2026-01-16,East,Kolkata,Priya Chopra,Fashion,Sneakers,1,3200,0,3200
+KK-00702,2026-01-16,North,Delhi,Kavya Malhotra,Home,Water Purifier,2,11500,0.15,19550.0
+KK-00875,2026-01-16,South,Chennai,Varun Pillai,Electronics,Smartwatch,1,6500,0.15,5525.0
+KK-00982,2026-01-16,West,Mumbai,Aarav Pillai,Fashion,Kurta Set,1,1800,0,1800
+KK-00443,2026-01-17,North,Chandigarh,Kavya Malhotra,Furniture,Study Table,2,6400,0,12800
+KK-00806,2026-01-17,West,Ahmedabad,Aarav Pillai,Furniture,Office Chair,1,8900,0,8900
+KK-00890,2026-01-18,South,Kochi,Varun Pillai,Furniture,Study Table,1,6400,0,6400
+KK-01128,2026-01-19,East,Guwahati,Priya Chopra,Electronics,Smartwatch,4,6500,0.05,24700.0
+KK-00007,2026-01-20,North,Jaipur,Arjun Das,Fashion,Backpack,4,1500,0,6000
+KK-00268,2026-01-20,East,Patna,Tanvi Yadav,Fashion,Sneakers,4,3200,0,12800
+KK-00405,2026-01-20,North,Delhi,Kavya Malhotra,Electronics,Smartphone,2,18000,0,36000
+KK-00643,2026-01-20,North,Lucknow,Kavya Malhotra,Electronics,Smartwatch,2,6500,0.15,11050.0
+KK-01009,2026-01-22,North,Chandigarh,Arjun Das,Electronics,Smartwatch,1,6500,0,6500
+KK-01090,2026-01-24,West,Mumbai,Aditya Singh,Electronics,Smartwatch,2,6500,0,13000
+KK-00398,2026-01-25,West,Ahmedabad,Myra Iyer,Electronics,Smartphone,2,18000,0.05,34200.0
+KK-00463,2026-01-25,North,Jaipur,Kavya Malhotra,Furniture,Bookshelf,1,4800,0.1,4320.0
+KK-00572,2026-01-25,East,Bhubaneswar,Priya Chopra,Electronics,Smartwatch,1,6500,0.05,6175.0
+KK-00644,2026-01-25,North,Jaipur,Rahul Singh,Furniture,Office Chair,1,8900,0.15,7565.0
+KK-00674,2026-01-25,West,Pune,Aarav Pillai,Fashion,Backpack,4,1500,0,6000
+KK-00425,2026-01-26,South,Bengaluru,Varun Iyer,Electronics,Smartphone,2,18000,0.15,30600.0
+KK-00474,2026-01-26,North,Jaipur,Kavya Malhotra,Electronics,Laptop,1,52000,0.15,44200.0
+KK-00918,2026-01-26,South,Kochi,Varun Pillai,Furniture,Bookshelf,1,4800,0,4800
+KK-00990,2026-01-26,North,Delhi,Kavya Malhotra,Home,Air Fryer,4,7800,0.15,26520.0
+KK-01133,2026-01-26,North,Lucknow,Rahul Singh,Electronics,Smartphone,1,18000,0.15,15300.0
+KK-00018,2026-01-27,North,Lucknow,Arjun Das,Home,Mixer Grinder,4,4200,0.1,15120.0
+KK-00161,2026-01-27,West,Indore,Myra Iyer,Electronics,Laptop,3,52000,0,156000
+KK-00776,2026-01-28,West,Indore,Aditya Singh,Electronics,Headphones,1,2500,0,2500
+KK-00878,2026-01-28,North,Jaipur,Kavya Malhotra,Fashion,Sneakers,1,3200,0.15,2720.0
+KK-00917,2026-01-28,North,Chandigarh,Kavya Malhotra,Home,Mixer Grinder,2,4200,0.05,7980.0
+KK-00916,2026-01-29,West,Mumbai,Aditya Singh,Electronics,Smartwatch,1,6500,0,6500
+KK-00959,2026-01-29,North,Chandigarh,Kavya Malhotra,Electronics,Smartphone,4,18000,0,72000
+KK-00143,2026-01-30,North,Delhi,Kavya Malhotra,Electronics,Smartwatch,1,6500,0,6500
+KK-00746,2026-01-30,West,Pune,Myra Iyer,Home,Water Purifier,1,11500,0.05,10925.0
+KK-00761,2026-01-30,South,Hyderabad,Varun Iyer,Furniture,Office Chair,1,8900,0,8900
+KK-00322,2026-01-31,West,Mumbai,Aarav Pillai,Electronics,Smartphone,2,18000,0,36000
+KK-00870,2026-01-31,West,Indore,Aditya Singh,Home,Water Purifier,1,11500,0.15,9775.0
+KK-00879,2026-01-31,East,Kolkata,Priya Chopra,Electronics,Smartwatch,1,6500,0,6500
+KK-00023,2026-02-01,North,Delhi,Rahul Singh,Electronics,Smartphone,2,18000,0,36000
+KK-00657,2026-02-01,South,Kochi,Varun Iyer,Electronics,Laptop,4,52000,0.15,176800.0
+KK-00692,2026-02-01,East,Kolkata,Tanvi Yadav,Electronics,Smartphone,1,18000,0,18000
+KK-01020,2026-02-01,West,Pune,Myra Iyer,Fashion,Kurta Set,2,1800,0.1,3240.0
+KK-00444,2026-02-02,North,Jaipur,Kavya Malhotra,Electronics,Laptop,1,52000,0,52000
+KK-00623,2026-02-02,North,Delhi,Kavya Malhotra,Electronics,Laptop,1,52000,0.15,44200.0
+KK-00804,2026-02-02,South,Hyderabad,Varun Pillai,Home,Air Fryer,1,7800,0,7800
+KK-00108,2026-02-03,West,Pune,Aditya Singh,Electronics,Headphones,3,2500,0.1,6750.0
+KK-00516,2026-02-03,South,Hyderabad,Varun Pillai,Furniture,Office Chair,2,8900,0.05,16910.0
+KK-01148,2026-02-03,South,Chennai,Varun Pillai,Home,Mixer Grinder,1,4200,0.1,3780.0
+KK-00255,2026-02-04,West,Indore,Aarav Pillai,Electronics,Headphones,3,2500,0,7500
+KK-00036,2026-02-05,East,Kolkata,Priya Chopra,Electronics,Smartphone,2,18000,0.05,34200.0
+KK-00074,2026-02-05,East,Patna,Saanvi Yadav,Home,Water Purifier,2,11500,0.1,20700.0
+KK-00426,2026-02-06,South,Bengaluru,Varun Iyer,Electronics,Headphones,2,2500,0,5000
+KK-00536,2026-02-06,East,Kolkata,Priya Chopra,Electronics,Headphones,1,2500,0,2500
+KK-00638,2026-02-06,North,Jaipur,Kavya Malhotra,Fashion,Sneakers,1,3200,0,3200
+KK-01146,2026-02-06,North,Delhi,Rahul Singh,Fashion,Backpack,1,1500,0.1,1350.0
+KK-00350,2026-02-07,South,Kochi,Pooja Tomar,Furniture,Office Chair,1,8900,0,8900
+KK-00384,2026-02-07,North,Lucknow,Kavya Malhotra,Electronics,Laptop,4,52000,0,208000
+KK-00471,2026-02-07,West,Pune,Aarav Pillai,Furniture,Office Chair,1,8900,0,8900
+KK-00621,2026-02-07,North,Delhi,Kavya Malhotra,Electronics,Laptop,5,52000,0.05,247000.0
+KK-01099,2026-02-07,North,Lucknow,Kavya Malhotra,Electronics,Smartwatch,1,6500,0,6500
+KK-00263,2026-02-08,West,Ahmedabad,Aarav Pillai,Electronics,Smartwatch,5,6500,0.15,27625.0
+KK-00312,2026-02-08,West,Pune,Aarav Pillai,Fashion,Kurta Set,5,1800,0,9000
+KK-00559,2026-02-08,East,Patna,Priya Chopra,Furniture,Office Chair,4,8900,0.05,33820.0
+KK-00803,2026-02-08,North,Chandigarh,Rahul Singh,Home,Air Fryer,1,7800,0.1,7020.0
+KK-01058,2026-02-08,West,Mumbai,Aditya Singh,Electronics,Headphones,1,2500,0.05,2375.0
+KK-01191,2026-02-08,East,Patna,Tanvi Yadav,Furniture,Bookshelf,1,4800,0,4800
+KK-00627,2026-02-09,North,Lucknow,Arjun Das,Furniture,Office Chair,1,8900,0,8900
+KK-00060,2026-02-10,South,Bengaluru,Varun Pillai,Home,Air Fryer,1,7800,0.1,7020.0
+KK-00177,2026-02-10,North,Lucknow,Rahul Singh,Home,Air Fryer,4,7800,0.05,29640.0
+KK-00248,2026-02-10,South,Bengaluru,Varun Iyer,Electronics,Smartwatch,1,6500,0,6500
+KK-00319,2026-02-10,North,Chandigarh,Kavya Malhotra,Electronics,Headphones,1,2500,0,2500
+KK-00442,2026-02-10,South,Bengaluru,Varun Iyer,Electronics,Smartphone,4,18000,0,72000
+KK-00455,2026-02-10,North,Chandigarh,Rahul Singh,Electronics,Laptop,1,52000,0,52000
+KK-00758,2026-02-10,East,Bhubaneswar,Tanvi Yadav,Fashion,Kurta Set,4,1800,0.1,6480.0
+KK-01035,2026-02-10,East,Bhubaneswar,Tanvi Yadav,Home,Air Fryer,3,7800,0.05,22230.0
+KK-00022,2026-02-11,West,Pune,Aditya Singh,Home,Air Fryer,2,7800,0.05,14820.0
+KK-00159,2026-02-11,South,Bengaluru,Pooja Tomar,Home,Water Purifier,2,11500,0,23000
+KK-00270,2026-02-11,East,Bhubaneswar,Saanvi Yadav,Electronics,Smartphone,1,18000,0.1,16200.0
+KK-00352,2026-02-11,West,Pune,Aditya Singh,Fashion,Sneakers,2,3200,0.05,6080.0
+KK-00744,2026-02-11,West,Mumbai,Myra Iyer,Fashion,Kurta Set,1,1800,0.15,1530.0
+KK-00767,2026-02-11,West,Indore,Aditya Singh,Electronics,Smartwatch,1,6500,0.1,5850.0
+KK-01132,2026-02-11,North,Chandigarh,Arjun Das,Furniture,Study Table,1,6400,0,6400
+KK-00617,2026-02-12,North,Lucknow,Rahul Singh,Electronics,Headphones,1,2500,0.05,2375.0
+KK-00680,2026-02-12,South,Chennai,Varun Iyer,Electronics,Headphones,1,2500,0,2500
+KK-00907,2026-02-12,West,Indore,Aditya Singh,Home,Air Fryer,1,7800,0.15,6630.0
+KK-00008,2026-02-13,South,Chennai,Varun Pillai,Fashion,Kurta Set,2,1800,0.05,3420.0
+KK-00452,2026-02-13,South,Hyderabad,Pooja Tomar,Electronics,Headphones,1,2500,0.05,2375.0
+KK-00626,2026-02-13,North,Lucknow,Rahul Singh,Electronics,Smartwatch,1,6500,0,6500
+KK-00720,2026-02-13,North,Chandigarh,Rahul Singh,Electronics,Laptop,2,52000,0.15,88400.0
+KK-01167,2026-02-13,North,Chandigarh,Rahul Singh,Electronics,Smartwatch,4,6500,0,26000
+KK-00273,2026-02-15,North,Chandigarh,Rahul Singh,Home,Air Fryer,2,7800,0,15600
+KK-00410,2026-02-15,North,Lucknow,Kavya Malhotra,Electronics,Smartphone,1,18000,0,18000
+KK-00676,2026-02-15,East,Guwahati,Tanvi Yadav,Furniture,Bookshelf,2,4800,0.1,8640.0
+KK-00683,2026-02-15,West,Indore,Aarav Pillai,Fashion,Backpack,3,1500,0,4500
+KK-01127,2026-02-15,North,Jaipur,Arjun Das,Electronics,Laptop,1,52000,0,52000
+KK-00142,2026-02-16,South,Bengaluru,Varun Iyer,Fashion,Backpack,3,1500,0,4500
+KK-00250,2026-02-16,West,Indore,Aditya Singh,Electronics,Headphones,1,2500,0.05,2375.0
+KK-00253,2026-02-16,North,Chandigarh,Rahul Singh,Home,Air Fryer,1,7800,0,7800
+KK-00752,2026-02-16,West,Indore,Aditya Singh,Fashion,Backpack,3,1500,0.15,3825.0
+KK-00093,2026-02-17,East,Guwahati,Saanvi Yadav,Fashion,Kurta Set,2,1800,0,3600
+KK-00113,2026-02-17,West,Pune,Aditya Singh,Furniture,Study Table,1,6400,0,6400
+KK-00409,2026-02-17,South,Kochi,Pooja Tomar,Furniture,Study Table,2,6400,0,12800
+KK-00323,2026-02-18,North,Chandigarh,Arjun Das,Electronics,Smartphone,1,18000,0,18000
+KK-00755,2026-02-18,North,Jaipur,Kavya Malhotra,Electronics,Smartwatch,2,6500,0,13000
+KK-01107,2026-02-18,North,Jaipur,Kavya Malhotra,Electronics,Headphones,3,2500,0.15,6375.0
+KK-00098,2026-02-19,East,Patna,Priya Chopra,Fashion,Kurta Set,1,1800,0,1800
+KK-00389,2026-02-19,South,Bengaluru,Varun Iyer,Furniture,Study Table,1,6400,0,6400
+KK-00919,2026-02-19,South,Chennai,Varun Iyer,Electronics,Smartphone,3,18000,0.15,45900.0
+KK-00637,2026-02-20,North,Lucknow,Rahul Singh,Electronics,Headphones,2,2500,0.05,4750.0
+KK-00658,2026-02-20,North,Chandigarh,Arjun Das,Electronics,Smartwatch,2,6500,0.1,11700.0
+KK-00863,2026-02-20,East,Patna,Saanvi Yadav,Electronics,Laptop,1,52000,0,52000
+KK-01172,2026-02-20,East,Bhubaneswar,Priya Chopra,Furniture,Study Table,1,6400,0,6400
+KK-00308,2026-02-21,North,Lucknow,Kavya Malhotra,Electronics,Headphones,1,2500,0,2500
+KK-00681,2026-02-21,North,Lucknow,Kavya Malhotra,Fashion,Sneakers,3,3200,0.05,9120.0
+KK-00996,2026-02-21,West,Pune,Aditya Singh,Home,Water Purifier,1,11500,0.1,10350.0
+KK-01053,2026-02-21,South,Hyderabad,Varun Iyer,Home,Water Purifier,1,11500,0,11500
+KK-01067,2026-02-21,South,Bengaluru,Varun Iyer,Furniture,Office Chair,3,8900,0.1,24030.0
+KK-01087,2026-02-21,North,Lucknow,Kavya Malhotra,Electronics,Smartwatch,1,6500,0,6500
+KK-00163,2026-02-22,West,Pune,Aditya Singh,Electronics,Laptop,1,52000,0.1,46800.0
+KK-00519,2026-02-22,South,Hyderabad,Varun Pillai,Fashion,Kurta Set,1,1800,0,1800
+KK-00554,2026-02-22,South,Bengaluru,Varun Iyer,Home,Mixer Grinder,1,4200,0.15,3570.0
+KK-00858,2026-02-22,East,Guwahati,Saanvi Yadav,Furniture,Study Table,2,6400,0.05,12160.0
+KK-00862,2026-02-22,North,Chandigarh,Kavya Malhotra,Electronics,Laptop,1,52000,0,52000
+KK-00665,2026-02-23,West,Ahmedabad,Aarav Pillai,Electronics,Headphones,1,2500,0.15,2125.0
+KK-00796,2026-02-23,West,Pune,Myra Iyer,Home,Water Purifier,1,11500,0.05,10925.0
+KK-00964,2026-02-23,North,Chandigarh,Rahul Singh,Electronics,Smartwatch,1,6500,0.05,6175.0
+KK-01019,2026-02-23,North,Delhi,Kavya Malhotra,Fashion,Kurta Set,5,1800,0.15,7650.0
+KK-00510,2026-02-24,West,Pune,Aarav Pillai,Fashion,Sneakers,1,3200,0,3200
+KK-00788,2026-02-24,North,Delhi,Arjun Das,Electronics,Smartphone,3,18000,0.1,48600.0
+KK-01070,2026-02-24,South,Chennai,Pooja Tomar,Electronics,Smartwatch,1,6500,0,6500
+KK-00181,2026-02-25,West,Mumbai,Aarav Pillai,Electronics,Smartwatch,1,6500,0,6500
+KK-00403,2026-02-25,North,Jaipur,Kavya Malhotra,Home,Mixer Grinder,1,4200,0.05,3990.0
+KK-00571,2026-02-25,West,Mumbai,Myra Iyer,Fashion,Sneakers,3,3200,0,9600
+KK-00652,2026-02-25,East,Patna,Tanvi Yadav,Furniture,Bookshelf,1,4800,0,4800
+KK-00377,2026-02-26,South,Hyderabad,Pooja Tomar,Home,Mixer Grinder,2,4200,0.1,7560.0
+KK-00417,2026-02-26,North,Lucknow,Kavya Malhotra,Home,Water Purifier,3,11500,0,34500
+KK-00420,2026-02-26,West,Indore,Aarav Pillai,Electronics,Headphones,1,2500,0.15,2125.0
+KK-00647,2026-02-26,East,Bhubaneswar,Saanvi Yadav,Fashion,Backpack,1,1500,0,1500
+KK-00696,2026-02-26,North,Lucknow,Rahul Singh,Home,Water Purifier,5,11500,0.15,48875.0
+KK-01162,2026-02-26,East,Bhubaneswar,Priya Chopra,Home,Water Purifier,1,11500,0.1,10350.0
+KK-00882,2026-02-27,North,Delhi,Arjun Das,Fashion,Sneakers,5,3200,0,16000
+KK-01178,2026-02-27,West,Pune,Myra Iyer,Electronics,Smartwatch,1,6500,0.05,6175.0
+KK-01197,2026-02-27,East,Kolkata,Saanvi Yadav,Electronics,Smartphone,3,18000,0,54000
+KK-00532,2026-02-28,North,Chandigarh,Kavya Malhotra,Furniture,Study Table,3,6400,0,19200
+KK-00941,2026-03-01,South,Bengaluru,Varun Iyer,Furniture,Study Table,3,6400,0,19200
+KK-00011,2026-03-02,West,Indore,Aditya Singh,Fashion,Sneakers,4,3200,0,12800
+KK-00388,2026-03-02,North,Delhi,Arjun Das,Home,Air Fryer,2,7800,0.1,14040.0
+KK-00465,2026-03-02,West,Ahmedabad,Myra Iyer,Furniture,Office Chair,1,8900,0,8900
+KK-00503,2026-03-02,North,Chandigarh,Rahul Singh,Furniture,Office Chair,5,8900,0.15,37825.0
+KK-00898,2026-03-02,East,Patna,Tanvi Yadav,Home,Mixer Grinder,3,4200,0.05,11970.0
+KK-01138,2026-03-02,South,Bengaluru,Pooja Tomar,Home,Water Purifier,5,11500,0.15,48875.0
+KK-01200,2026-03-02,West,Indore,Aarav Pillai,Furniture,Study Table,3,6400,0.05,18240.0
+KK-00280,2026-03-03,North,Lucknow,Rahul Singh,Electronics,Laptop,1,52000,0,52000
+KK-00506,2026-03-03,West,Ahmedabad,Myra Iyer,Furniture,Study Table,1,6400,0,6400
+KK-00620,2026-03-03,West,Indore,Myra Iyer,Fashion,Kurta Set,1,1800,0.15,1530.0
+KK-00877,2026-03-03,South,Chennai,Pooja Tomar,Fashion,Kurta Set,1,1800,0.05,1710.0
+KK-01139,2026-03-03,East,Patna,Priya Chopra,Furniture,Study Table,1,6400,0.15,5440.0
+KK-00043,2026-03-05,East,Guwahati,Priya Chopra,Furniture,Office Chair,1,8900,0,8900
+KK-00081,2026-03-05,South,Chennai,Varun Iyer,Fashion,Kurta Set,3,1800,0.1,4860.0
+KK-00539,2026-03-05,North,Chandigarh,Arjun Das,Furniture,Bookshelf,1,4800,0.05,4560.0
+KK-00613,2026-03-05,West,Mumbai,Myra Iyer,Home,Air Fryer,4,7800,0.1,28080.0
+KK-00125,2026-03-06,South,Bengaluru,Varun Iyer,Electronics,Headphones,1,2500,0,2500
+KK-00518,2026-03-06,West,Ahmedabad,Aarav Pillai,Fashion,Backpack,1,1500,0,1500
+KK-00672,2026-03-06,North,Jaipur,Kavya Malhotra,Furniture,Study Table,1,6400,0.15,5440.0
+KK-00867,2026-03-06,South,Chennai,Varun Pillai,Electronics,Headphones,4,2500,0,10000
+KK-00921,2026-03-06,East,Patna,Priya Chopra,Electronics,Smartwatch,1,6500,0,6500
+KK-00234,2026-03-07,East,Bhubaneswar,Priya Chopra,Furniture,Bookshelf,1,4800,0.05,4560.0
+KK-00604,2026-03-07,North,Chandigarh,Arjun Das,Fashion,Backpack,1,1500,0,1500
+KK-00980,2026-03-07,North,Lucknow,Arjun Das,Fashion,Backpack,1,1500,0.05,1425.0
+KK-00069,2026-03-08,West,Pune,Aarav Pillai,Electronics,Headphones,1,2500,0.05,2375.0
+KK-00802,2026-03-09,West,Mumbai,Aarav Pillai,Electronics,Laptop,5,52000,0.15,221000.0
+KK-01028,2026-03-09,North,Lucknow,Kavya Malhotra,Home,Water Purifier,3,11500,0.15,29325.0
+KK-00475,2026-03-10,West,Ahmedabad,Aarav Pillai,Home,Air Fryer,1,7800,0.15,6630.0
+KK-00282,2026-03-11,West,Indore,Aditya Singh,Home,Water Purifier,1,11500,0.15,9775.0
+KK-00823,2026-03-11,South,Hyderabad,Pooja Tomar,Fashion,Kurta Set,2,1800,0.1,3240.0
+KK-00009,2026-03-12,South,Hyderabad,Pooja Tomar,Home,Air Fryer,2,7800,0.15,13260.0
+KK-00068,2026-03-12,South,Bengaluru,Pooja Tomar,Furniture,Study Table,4,6400,0.15,21760.0
+KK-00883,2026-03-12,South,Chennai,Pooja Tomar,Electronics,Smartwatch,1,6500,0,6500
+KK-01130,2026-03-12,East,Kolkata,Saanvi Yadav,Fashion,Sneakers,3,3200,0.05,9120.0
+KK-00037,2026-03-13,West,Ahmedabad,Aditya Singh,Furniture,Study Table,1,6400,0,6400
+KK-00845,2026-03-13,West,Indore,Aditya Singh,Furniture,Study Table,4,6400,0.05,24320.0
+KK-00897,2026-03-13,West,Ahmedabad,Aditya Singh,Home,Mixer Grinder,1,4200,0,4200
+KK-00956,2026-03-13,North,Chandigarh,Kavya Malhotra,Electronics,Smartphone,2,18000,0,36000
+KK-00025,2026-03-14,West,Pune,Aditya Singh,Home,Water Purifier,4,11500,0,46000
+KK-00293,2026-03-14,West,Indore,Aarav Pillai,Electronics,Smartwatch,2,6500,0,13000
+KK-00311,2026-03-14,East,Guwahati,Saanvi Yadav,Electronics,Headphones,2,2500,0,5000
+KK-00347,2026-03-14,South,Bengaluru,Varun Pillai,Electronics,Smartwatch,1,6500,0.05,6175.0
+KK-00780,2026-03-14,West,Pune,Aarav Pillai,Home,Water Purifier,2,11500,0.05,21850.0
+KK-01004,2026-03-14,South,Chennai,Pooja Tomar,Electronics,Headphones,3,2500,0,7500
+KK-01110,2026-03-14,East,Guwahati,Saanvi Yadav,Electronics,Smartwatch,1,6500,0.1,5850.0
+KK-00570,2026-03-15,West,Indore,Aditya Singh,Home,Mixer Grinder,2,4200,0.1,7560.0
+KK-00847,2026-03-15,North,Chandigarh,Arjun Das,Electronics,Smartwatch,1,6500,0,6500
+KK-00412,2026-03-16,North,Delhi,Arjun Das,Fashion,Backpack,1,1500,0,1500
+KK-00433,2026-03-17,West,Ahmedabad,Aditya Singh,Home,Air Fryer,5,7800,0.15,33150.0
+KK-00667,2026-03-17,North,Delhi,Kavya Malhotra,Fashion,Sneakers,1,3200,0.15,2720.0
+KK-01088,2026-03-17,East,Guwahati,Priya Chopra,Electronics,Laptop,3,52000,0.15,132600.0
+KK-01042,2026-03-18,East,Patna,Priya Chopra,Electronics,Smartwatch,1,6500,0,6500
+KK-00064,2026-03-19,West,Ahmedabad,Aarav Pillai,Fashion,Backpack,1,1500,0,1500
+KK-00169,2026-03-20,North,Lucknow,Arjun Das,Electronics,Smartphone,2,18000,0.15,30600.0
+KK-00178,2026-03-20,South,Hyderabad,Varun Pillai,Electronics,Headphones,2,2500,0.1,4500.0
+KK-00287,2026-03-20,North,Chandigarh,Kavya Malhotra,Electronics,Smartphone,3,18000,0,54000
+KK-00012,2026-03-21,South,Kochi,Varun Pillai,Home,Mixer Grinder,3,4200,0,12600
+KK-00370,2026-03-21,North,Delhi,Arjun Das,Electronics,Smartphone,1,18000,0.1,16200.0
+KK-00120,2026-03-22,North,Lucknow,Arjun Das,Home,Mixer Grinder,1,4200,0.05,3990.0
+KK-00189,2026-03-22,North,Delhi,Kavya Malhotra,Fashion,Sneakers,1,3200,0,3200
+KK-00221,2026-03-22,North,Jaipur,Arjun Das,Furniture,Bookshelf,1,4800,0,4800
+KK-00596,2026-03-22,West,Pune,Aarav Pillai,Fashion,Kurta Set,3,1800,0.05,5130.0
+KK-00736,2026-03-22,West,Indore,Aditya Singh,Furniture,Office Chair,1,8900,0.15,7565.0
+KK-01075,2026-03-22,East,Patna,Priya Chopra,Home,Water Purifier,1,11500,0,11500
+KK-01081,2026-03-22,North,Jaipur,Arjun Das,Electronics,Headphones,4,2500,0.05,9500.0
+KK-00283,2026-03-23,North,Chandigarh,Arjun Das,Fashion,Kurta Set,2,1800,0.15,3060.0
+KK-00392,2026-03-23,West,Mumbai,Aditya Singh,Electronics,Laptop,2,52000,0,104000
+KK-00651,2026-03-23,East,Kolkata,Tanvi Yadav,Electronics,Laptop,1,52000,0.05,49400.0
+KK-00724,2026-03-23,East,Kolkata,Priya Chopra,Electronics,Smartwatch,1,6500,0,6500
+KK-00739,2026-03-23,West,Ahmedabad,Myra Iyer,Electronics,Headphones,3,2500,0.1,6750.0
+KK-01122,2026-03-23,South,Kochi,Varun Iyer,Electronics,Smartphone,1,18000,0.05,17100.0
+KK-01134,2026-03-23,North,Jaipur,Arjun Das,Home,Mixer Grinder,1,4200,0,4200
+KK-00090,2026-03-24,West,Ahmedabad,Aarav Pillai,Furniture,Office Chair,2,8900,0,17800
+KK-00825,2026-03-24,North,Jaipur,Arjun Das,Electronics,Smartphone,1,18000,0.15,15300.0
+KK-00866,2026-03-24,West,Indore,Aarav Pillai,Fashion,Kurta Set,1,1800,0.1,1620.0
+KK-00906,2026-03-24,West,Pune,Myra Iyer,Electronics,Laptop,2,52000,0.05,98800.0
+KK-00909,2026-03-24,East,Bhubaneswar,Saanvi Yadav,Electronics,Smartphone,1,18000,0,18000
+KK-01141,2026-03-25,South,Chennai,Varun Pillai,Electronics,Laptop,1,52000,0.1,46800.0
+KK-00050,2026-03-26,South,Bengaluru,Pooja Tomar,Electronics,Headphones,1,2500,0.15,2125.0
+KK-00762,2026-03-26,South,Kochi,Varun Iyer,Electronics,Smartphone,1,18000,0,18000
+KK-00777,2026-03-26,South,Hyderabad,Varun Iyer,Home,Water Purifier,3,11500,0,34500
+KK-01050,2026-03-26,North,Delhi,Kavya Malhotra,Electronics,Smartphone,1,18000,0.05,17100.0
+KK-00381,2026-03-27,South,Chennai,Varun Iyer,Electronics,Headphones,3,2500,0.1,6750.0
+KK-00834,2026-03-27,North,Delhi,Arjun Das,Home,Air Fryer,2,7800,0,15600
+KK-00257,2026-03-28,South,Kochi,Pooja Tomar,Electronics,Smartphone,1,18000,0,18000
+KK-00366,2026-03-28,West,Pune,Myra Iyer,Fashion,Sneakers,2,3200,0,6400
+KK-00619,2026-03-28,West,Ahmedabad,Myra Iyer,Fashion,Sneakers,1,3200,0.1,2880.0
+KK-01124,2026-03-28,North,Jaipur,Arjun Das,Electronics,Smartphone,1,18000,0,18000
+KK-00439,2026-03-29,West,Mumbai,Myra Iyer,Home,Mixer Grinder,1,4200,0.15,3570.0
+KK-01039,2026-03-29,West,Pune,Myra Iyer,Home,Air Fryer,3,7800,0.05,22230.0
+KK-00200,2026-03-30,South,Bengaluru,Varun Iyer,Electronics,Smartphone,1,18000,0,18000
+KK-00373,2026-03-30,South,Chennai,Varun Iyer,Furniture,Study Table,3,6400,0,19200
+KK-00670,2026-03-30,North,Delhi,Kavya Malhotra,Electronics,Smartwatch,2,6500,0,13000

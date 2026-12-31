@@ -400,7 +400,7 @@ ICON_MENU = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="cur
 BRAND_MARK = ('<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2" y="11" width="4" height="7" rx="1" fill="#e8e3d7"/>'
               '<rect x="8" y="7" width="4" height="11" rx="1" fill="#e8e3d7"/><rect x="14" y="2" width="4" height="16" rx="1" fill="#f2c811"/></svg></span>')
 
-GLOBAL_NAV = [("Learning path", "", "home"), ("SQL", "sql/", "sql"), ("Power BI", "powerbi/", "powerbi"),
+GLOBAL_NAV = [("Learning path", "", "home"), ("Excel", "excel/", "excel"), ("SQL", "sql/", "sql"), ("Power BI", "powerbi/", "powerbi"),
               ("Glossary", "glossary.html", "glossary"), ("Certificate", "certificate/", "certificate")]
 NAV = [("Course", "course/", "course"), ("Projects", "projects/", "projects"), ("Mock exam", "exam/", "exam"),
        ("Career", "course/11-job-readiness/", "career"), ("Reference", "reference/", "reference")]

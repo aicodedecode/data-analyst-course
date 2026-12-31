@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-root="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel for Data Analysts</title>
+<meta name="description" content="Free Excel course for data analysts: formulas, XLOOKUP, dynamic arrays, Power Query, PivotTables, dashboards, what-if analysis, projects and interview questions.">
+<meta name="author" content="Harsh Vardhan Singh (Paytm) and Abhit Tomar">
+<link rel="canonical" href="https://aicodedecode.github.io/data-analyst-course/excel/">
+<meta name="theme-color" content="#11161c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Excel for Data Analysts">
+<meta property="og:title" content="Excel for Data Analysts">
+<meta property="og:description" content="Free Excel course for data analysts: formulas, XLOOKUP, dynamic arrays, Power Query, PivotTables, dashboards, what-if analysis, projects and interview questions.">
+<meta property="og:url" content="https://aicodedecode.github.io/data-analyst-course/excel/">
+<meta property="og:image" content="https://aicodedecode.github.io/data-analyst-course/excel/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
+<link rel="preload" href="./assets/fonts/source-sans-3-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/css/site.css">
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("dac-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}d.setAttribute("data-theme",t);}catch(e){d.setAttribute("data-theme","dark");}var r=false;try{var p=JSON.parse(localStorage.getItem("xl-course-v1")||"{}"),l=JSON.parse(localStorage.getItem("xl-learn-v1")||"{}");r=!!((p.done&&Object.keys(p.done).length)||(p.quiz&&Object.keys(p.quiz).length)||l.plan||(l.review&&Object.keys(l.review).length));}catch(e){}d.setAttribute("data-learner",r?"returning":"new");})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="./../"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="2" fill="none" stroke="#e8e3d7" stroke-width="1.6"/><path d="M2 8h16M2 13h16M8 2v16" stroke="#e8e3d7" stroke-width="1.4"/><rect x="8.7" y="8.7" width="8.6" height="3.6" fill="#5ec8bc"/></svg></span><span class="brand-name">Data Analyst Course</span></a>
+<nav class="main-nav" aria-label="Main"><ul><li><a href="./../">Learning path</a></li><li><a href="./../excel/" aria-current="true">Excel</a></li><li><a href="./../sql/">SQL</a></li><li><a href="./../powerbi/">Power BI</a></li><li><a href="./../glossary.html">Glossary</a></li><li><a href="./../certificate/">Certificate</a></li></ul></nav>
+<div class="header-tools">
+<form class="search-form" role="search" aria-label="Site search" action="./../search.html" method="get">
+<label class="sr-only" for="site-search">Search the course</label>
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="site-search" type="search" name="q" placeholder="Search…" autocomplete="off" spellcheck="false">
+</form>
+<a class="icon-btn search-link" href="./../search.html" aria-label="Search the course"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+<button type="button" class="icon-btn theme-toggle" aria-label="Dark theme" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+<button type="button" class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+</header>
+<nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+<form class="mobile-search" role="search" aria-label="Mobile site search" action="./../search.html" method="get">
+<label class="sr-only" for="mobile-search-input">Search the course</label>
+<input id="mobile-search-input" type="search" name="q" placeholder="Search lessons…" autocomplete="off" spellcheck="false">
+<button class="btn btn-primary" type="submit">Search</button>
+</form>
+<ul><li><a href="./../">Learning path</a></li><li><a href="./../excel/">Excel</a></li><li><a href="./../sql/">SQL</a></li><li><a href="./../powerbi/">Power BI</a></li><li><a href="./../glossary.html">Glossary</a></li><li><a href="./../certificate/">Certificate</a></li></ul>
+</nav>
+<nav class="track-bar" aria-label="Excel track"><div class="tb-in"><a class="tb-name" href="./">Excel track</a><ul><li><a href="./course/">Course</a></li><li><a href="./projects/">Projects</a></li><li><a href="./exam/">Final exam</a></li><li><a href="./interview.html">Interview prep</a></li><li><a href="./reference/">Reference</a></li></ul></div></nav>
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-in">
+<div class="hero-copy">
+<p class="kicker">Step 1 of the path · Beginner to job-ready</p>
+<h1 id="hero-title">Excel the way analysts use it at work.</h1>
+<p class="lede">From your first formula to XLOOKUP, dynamic arrays, Power Query, PivotTables, dashboards, what-if analysis and the data model. Every worked example shows the exact result, computed from the data on the page.</p>
+<div class="btn-row hero-cta"><a class="btn btn-primary btn-lg" data-resume href="./course/00-start-here/excel-for-analysts.html"><span data-resume-label>Start with module 0</span></a><a class="btn btn-secondary btn-lg" href="./course/">See the curriculum</a></div>
+</div>
+<div class="hero-panel">
+<div class="report hero-progress" role="region" aria-label="Your progress">
+<div class="report-bar"><span class="file">My progress</span><span>Saved in this browser</span></div>
+<div class="report-body">
+<div class="tile"><p class="tile-title">Lessons done</p><div class="kpi-value" data-kpi="lessons">0 / 34</div></div>
+<div class="tile"><p class="tile-title">Quizzes passed</p><div class="kpi-value" data-kpi="quizzes">0 / 12</div></div>
+<div class="tile"><p class="tile-title">Final exam best</p><div class="kpi-value" data-kpi="exam">Not taken</div></div>
+<div class="tile"><p class="tile-title">Track complete</p><div class="kpi-value" data-kpi="overall">0%</div></div>
+<div class="tile tile-wide"><p class="tile-title">Lessons completed by module</p><div class="chart" id="home-progress-chart"></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="stats" aria-label="What the track includes"><ul>
+<li><strong>12</strong> modules</li><li><strong>34</strong> lessons</li><li><strong>14</strong> worked examples</li><li><strong>69</strong> self-check questions</li><li><strong>3</strong> portfolio projects</li><li><strong>32</strong> interview questions</li>
+</ul></section>
+<section class="section home-review" aria-label="Spaced review"><section class="review" id="review" aria-labelledby="review-title" data-review>
+<div class="review-head"><h2 id="review-title">Review today</h2><p class="review-status" role="status" aria-live="polite">Loading your review questions…</p></div>
+<div class="review-layout"><div class="review-body"></div><dl class="review-counts" aria-label="Review schedule"></dl></div>
+</section></section>
+<section class="section" aria-labelledby="path-title">
+<div class="section-head"><h2 id="path-title">The path, in order</h2>
+<p>About 10 hours of lessons, and about the same again for practice. Keep Excel open as you read: Microsoft 365 or Excel for the web (free with a Microsoft account) has every function used here. Each lesson ends with quick checks; each module ends with a quiz that mixes in earlier modules.</p></div>
+<ol class="home-mods"><li><a href="./course/00-start-here/"><span class="hm-n" aria-hidden="true">00</span><span class="hm-t"><span class="sr-only">Module 0: </span>Start here: Excel in the analyst job</span><span class="hm-m">3 lessons, <span data-module-pct="00-start-here">0%</span> done</span></a></li><li><a href="./course/01-interface-data-entry/"><span class="hm-n" aria-hidden="true">01</span><span class="hm-t"><span class="sr-only">Module 1: </span>The workbook, data entry and sorting</span><span class="hm-m">3 lessons, <span data-module-pct="01-interface-data-entry">0%</span> done</span></a></li><li><a href="./course/02-tables-formatting/"><span class="hm-n" aria-hidden="true">02</span><span class="hm-t"><span class="sr-only">Module 2: </span>Tables, formatting and data validation</span><span class="hm-m">3 lessons, <span data-module-pct="02-tables-formatting">0%</span> done</span></a></li><li><a href="./course/03-formulas/"><span class="hm-n" aria-hidden="true">03</span><span class="hm-t"><span class="sr-only">Module 3: </span>Formulas, references and conditional totals</span><span class="hm-m">4 lessons, <span data-module-pct="03-formulas">0%</span> done</span></a></li><li><a href="./course/04-logical/"><span class="hm-n" aria-hidden="true">04</span><span class="hm-t"><span class="sr-only">Module 4: </span>Logical functions: IF, IFS, AND, OR and SWITCH</span><span class="hm-m">2 lessons, <span data-module-pct="04-logical">0%</span> done</span></a></li><li><a href="./course/05-lookups/"><span class="hm-n" aria-hidden="true">05</span><span class="hm-t"><span class="sr-only">Module 5: </span>Lookups: XLOOKUP, INDEX/MATCH and VLOOKUP</span><span class="hm-m">3 lessons, <span data-module-pct="05-lookups">0%</span> done</span></a></li><li><a href="./course/06-text-dates/"><span class="hm-n" aria-hidden="true">06</span><span class="hm-t"><span class="sr-only">Module 6: </span>Text and date functions</span><span class="hm-m">2 lessons, <span data-module-pct="06-text-dates">0%</span> done</span></a></li><li><a href="./course/07-dynamic-arrays/"><span class="hm-n" aria-hidden="true">07</span><span class="hm-t"><span class="sr-only">Module 7: </span>Dynamic arrays: FILTER, SORT, UNIQUE, LET and LAMBDA</span><span class="hm-m">2 lessons, <span data-module-pct="07-dynamic-arrays">0%</span> done</span></a></li><li><a href="./course/08-cleaning-power-query/"><span class="hm-n" aria-hidden="true">08</span><span class="hm-t"><span class="sr-only">Module 8: </span>Data cleaning and Power Query in Excel</span><span class="hm-m">3 lessons, <span data-module-pct="08-cleaning-power-query">0%</span> done</span></a></li><li><a href="./course/09-pivots-charts/"><span class="hm-n" aria-hidden="true">09</span><span class="hm-t"><span class="sr-only">Module 9: </span>PivotTables, charts and dashboards</span><span class="hm-m">4 lessons, <span data-module-pct="09-pivots-charts">0%</span> done</span></a></li><li><a href="./course/10-what-if-data-model/"><span class="hm-n" aria-hidden="true">10</span><span class="hm-t"><span class="sr-only">Module 10: </span>What-if analysis, Solver and the Data Model</span><span class="hm-m">3 lessons, <span data-module-pct="10-what-if-data-model">0%</span> done</span></a></li><li><a href="./course/11-job-ready/"><span class="hm-n" aria-hidden="true">11</span><span class="hm-t"><span class="sr-only">Module 11: </span>Job-ready Excel: speed, standards and interview tests</span><span class="hm-m">2 lessons, <span data-module-pct="11-job-ready">0%</span> done</span></a></li></ol>
+</section>
+<section class="section" aria-labelledby="proj-title">
+<div class="section-head"><h2 id="proj-title">Portfolio projects</h2><p>Realistic Indian business data as CSV and XLSX, with the numbers your finished workbook should show.</p></div>
+<ol class="proj-list"><li class="pl-beginner"><a href="./projects/expense-claims-cleaning.html"><span class="pl-n">1</span><span class="pl-main"><span class="pl-title">Clean a messy expense-claims export</span><span class="pl-skills">TRIM, PROPER, VALUE, SUBSTITUTE, date conversion, Remove Duplicates, Power Query, SUMIFS</span></span><span class="pl-meta"><span class="level level-beginner">Beginner</span><span class="pl-hours">4–6 h</span></span></a></li><li class="pl-intermediate"><a href="./projects/sales-performance-dashboard.html"><span class="pl-n">2</span><span class="pl-main"><span class="pl-title">Sales performance dashboard for Kirana Kart</span><span class="pl-skills">Excel Tables, SUMIFS, XLOOKUP, PivotTables, date grouping, Show Values As, combo charts, slicers, dashboard design</span></span><span class="pl-meta"><span class="level level-intermediate">Intermediate</span><span class="pl-hours">8–10 h</span></span></a></li><li class="pl-advanced"><a href="./projects/hr-headcount-attrition.html"><span class="pl-n">3</span><span class="pl-main"><span class="pl-title">HR headcount and attrition report for Nimbus Tech</span><span class="pl-skills">Date logic, COUNTIFS with dates, AVERAGEIFS, dynamic arrays, PivotTables, LET, Goal Seek</span></span><span class="pl-meta"><span class="level level-advanced">Advanced</span><span class="pl-hours">6–8 h</span></span></a></li></ol>
+<p class="proj-more"><a href="./projects/">Datasets and full guides</a> · <a href="./exam/">Final exam</a> · <a href="./interview.html">32 interview questions</a> · <a href="./reference/functions.html">72-function cheat sheet</a></p>
+</section>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div class="foot-about"><p><strong>Data Analyst Course</strong>: Excel, SQL, Power BI and career prep, free from beginner to job-ready. This is the Excel for Data Analysts track. Code under the MIT License, lessons under CC BY 4.0.</p>
+<p class="credit">Created by <strong>Harsh Vardhan Singh</strong> (Paytm) and <strong>Abhit Tomar</strong>. <a href="./../about.html">About the creators</a></p><p>Not affiliated with or endorsed by Microsoft; Excel is a Microsoft trademark. Your progress is stored only in this browser.</p></div>
+<nav aria-label="Footer"><ul>
+<li><a href="./course/">Curriculum</a></li><li><a href="./projects/">Portfolio projects</a></li><li><a href="./exam/">Final exam</a></li>
+<li><a href="./certificate/">Certificate</a></li><li><a href="./interview.html">Interview prep</a></li><li><a href="./reference/glossary.html">Glossary</a></li>
+<li><a href="./reference/functions.html">Function cheat sheet</a></li><li><a href="./reference/shortcuts.html">Shortcuts</a></li>
+<li><a href="https://github.com/aicodedecode/data-analyst-course">Source on GitHub</a></li>
+</ul></nav>
+</div>
+</footer>
+<div id="live-region" class="sr-only" aria-live="polite"></div>
+<script src="./assets/js/course-data.js"></script>
+<script src="./assets/js/charts.js"></script>
+<script src="./assets/js/app.js"></script>
+<script src="./assets/js/learn.js"></script>
+</body>
+</html>

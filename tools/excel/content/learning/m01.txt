@@ -1,0 +1,49 @@
+@@ workbook-basics
+why: Fast, confident navigation is the first thing people notice when you share your screen in an interview or a meeting.
+goals: Name cells, ranges, columns and rows correctly | Navigate and select data with Ctrl+Arrow and Ctrl+Shift+Arrow | Read quick statistics from the status bar
+hint: Ctrl+Down from the top of a column shows the last row instantly; a stop in the middle means a blank cell.
+Q: What does the range B:B refer to?
+* All of column B
+- Cell B1 only
+- Row 2
+- Columns A and B
+E: A column letter on both sides of the colon means the whole column.
+Q: Where can you see the sum of selected cells without a formula?
+- The Name Box
+* The status bar
+- The formula bar
+- The File menu
+E: The status bar shows Sum, Average and Count for the selection.
+@@ data-entry
+why: Wrong data types are behind most "my total is wrong" problems. Entering and fixing types correctly makes every later formula reliable.
+goals: Tell numbers, text and dates apart by how Excel stores them | Fix numbers stored as text | Fill columns quickly with the Fill Handle, Ctrl+Enter and Flash Fill
+hint: Left-aligned numbers are a warning sign. Check with =ISNUMBER(A2).
+mistake: Typing dates as text :: A date that aligns left is text and will not sort or calculate. Retype it in a format your regional settings accept, such as 2025-04-01.
+Q: Which value can Excel subtract from another date to get the number of days between them?
+* A real date, because it is stored as a number
+- Any text that looks like a date
+- Only dates typed with slashes
+- Dates in a merged cell
+E: Real dates are serial numbers, so subtraction gives days.
+Q: You type a value once and want it in 200 selected cells. Which keys?
+- Ctrl+E
+* Ctrl+Enter
+- Ctrl+D
+- Alt+Enter
+E: Ctrl+Enter enters the same value in every selected cell.
+@@ sort-filter
+why: Sorting and filtering are the fastest way to answer ad-hoc questions, and the easiest way to corrupt data if done wrong.
+goals: Sort by several columns at once | Filter by values, numbers, dates and colour | Total visible rows with SUBTOTAL
+hint: Click one cell inside the data before sorting, never a single column selection.
+Q: You need revenue sorted within each region. How do you set it up?
+* Data > Sort with two levels: Region, then Revenue
+- Sort Revenue, then sort Region with the current selection only
+- Filter Region, then copy and paste
+- Sort Region with Ctrl+Shift+L
+E: Multi-level sort keeps rows intact and orders within groups.
+Q: Which function totals only rows visible after filtering?
+- SUM
+- SUMIF
+* SUBTOTAL with 109
+- COUNTA
+E: SUBTOTAL(109, ...) ignores rows hidden by a filter.

@@ -1,0 +1,95 @@
+@@ formula-basics
+why: Every analysis rests on formulas. Getting precedence and the basic functions right avoids silent errors in reports.
+goals: Write formulas with operators and brackets | Predict results using operator precedence | Use SUM, AVERAGE, COUNT, COUNTA, MIN, MAX, MEDIAN and ROUND
+hint: When in doubt, add brackets. They cost nothing and make intent clear.
+faded: Growth from last year (B2) to this year (C2) as a fraction.
+```excel
+=(C2-B2)/___
+```
+answer: Divide the change by the starting value.
+```excel
+=(C2-B2)/B2
+```
+Q: Which function counts non-empty cells, including text?
+- COUNT
+* COUNTA
+- COUNTBLANK
+- SUM
+E: COUNT counts numbers only; COUNTA counts any non-empty cell.
+Q: Why is MEDIAN often better than AVERAGE for salaries?
+* A few very high values pull the average up; the median is the middle value
+- MEDIAN ignores zeros
+- AVERAGE cannot handle decimals
+- MEDIAN is faster
+E: Skewed data is better summarised by the median.
+@@ references
+why: Copying formulas is how you build a sheet in seconds. One missing dollar sign breaks every row after the first.
+goals: Explain relative, absolute and mixed references | Toggle reference types with F4 | Build a two-way grid with one formula
+hint: Ask what must stay fixed when the formula is copied: lock only that part.
+faded: Commission in C2 is revenue in B2 times the rate in H1, filled down.
+```excel
+=B2*___
+```
+answer: Lock both the column and row of the rate.
+```excel
+=B2*$H$1
+```
+Q: Which reference keeps the row fixed but lets the column change when copied?
+- $A1
+* A$1
+- $A$1
+- A1
+E: The dollar sign before the row number fixes the row.
+Q: What key cycles reference types while editing on Windows?
+* F4
+- F2
+- F9
+- Ctrl+$
+E: F4 toggles A1, $A$1, A$1 and $A1.
+@@ conditional-aggregation
+why: SUMIFS and COUNTIFS answer most "how much / how many by ..." questions in MIS reports and Excel tests.
+goals: Write SUMIFS, COUNTIFS, AVERAGEIFS, MAXIFS and MINIFS | Write criteria with operators, cells, wildcards and dates | Build a summary table that fills down
+hint: The sum range comes first in SUMIFS; every criteria range must be the same size.
+mistake: Operator inside the quotes with a cell :: ">H2" compares with the text H2. Write ">"&H2 to compare with the value in H2.
+faded: Total revenue (E) for the West region (A).
+```excel
+=SUMIFS(E2:E9, ___, "West")
+```
+answer: The criteria range is the Region column.
+```excel
+=SUMIFS(E2:E9, A2:A9, "West")
+```
+Q: How are several criteria pairs in one SUMIFS combined?
+* With AND: a row must meet all of them
+- With OR
+- Only the first is used
+- With XOR
+E: SUMIFS requires every condition; add SUMIFS together for OR.
+Q: Which criteria matches every product starting with "Lap"?
+- "Lap"
+* "Lap*"
+- "*Lap"
+- "=Lap?"
+E: * stands for any characters after "Lap".
+Q: Using the worked example data, what does =COUNTIFS(A2:A9,"South",E2:E9,">50000") return?
+- 1
+* 2
+- 3
+- 0
+E: The two South orders are 90,000 and 1,56,000, both above 50,000.
+@@ errors-auditing
+why: Spotting and fixing errors quickly, without hiding them, is what makes your numbers trustworthy.
+goals: Read Excel's error values and their usual causes | Trace precedents, dependents and evaluate a formula | Choose IFNA or IF over blanket IFERROR
+hint: Ctrl+` shows all formulas at once: patterns that break stand out.
+Q: A formula shows #REF!. What most likely happened?
+- A lookup found no match
+* A cell or column it referenced was deleted
+- Text was used in arithmetic
+- The column is too narrow
+E: #REF! means the reference no longer exists.
+Q: Which tool steps through a formula's calculation one part at a time?
+- Trace Dependents
+* Evaluate Formula
+- Name Manager
+- Flash Fill
+E: Evaluate Formula shows each intermediate result.

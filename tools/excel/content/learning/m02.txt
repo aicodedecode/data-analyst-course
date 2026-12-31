@@ -1,0 +1,64 @@
+@@ excel-tables
+why: Tables make reports grow with the data and formulas readable. Interviewers notice Ctrl+T and structured references.
+goals: Create and name an Excel Table | Write structured references such as Sales[Revenue] and [@Units] | Use calculated columns and the Total Row
+hint: Name every table straight away in Table Design; formulas then read like sentences.
+faded: Complete the formula that totals the Revenue column of a table called Sales.
+```excel
+=SUM(___[Revenue])
+```
+answer: A structured reference names the table, then the column in brackets.
+```excel
+=SUM(Sales[Revenue])
+```
+Q: What does a table calculated column do when you type a formula in one cell?
+* Fills the formula down the whole column, including future rows
+- Applies only to that cell
+- Converts the table to a range
+- Creates a PivotTable
+E: Calculated columns keep formulas consistent across rows.
+Q: Which Total Row function respects filters?
+- SUM
+* SUBTOTAL
+- SUMIF
+- AGGREGATE only
+E: The Total Row uses SUBTOTAL, so totals follow the filter.
+@@ number-formats-conditional
+why: A report that shows 0.1234 instead of 12.3%, or hides overdue items in plain text, gets misread. Formats and highlights make the meaning obvious.
+goals: Apply number, percentage, date and custom formats | Explain the difference between formatting and rounding | Write conditional formatting rules with formulas
+hint: In a formula rule, lock the column with $ and leave the row relative so each row tests itself.
+faded: Shade every row of A2:K1201 where Revenue in column K is above 1,00,000.
+```excel
+=___K2>100000
+```
+answer: The dollar sign locks column K for every cell in the row.
+```excel
+=$K2>100000
+```
+Q: A cell shows 1,234,568 with format #,##0 but holds 1234567.891. What does SUM use?
+* 1234567.891
+- 1234568
+- 1,234,568 as text
+- 1234567
+E: Formats change the display, not the stored value.
+Q: Which conditional formatting option highlights repeated values in a column in two clicks?
+* Highlight Cells Rules > Duplicate Values
+- Data Bars
+- Icon Sets
+- Top 10 Items
+E: Duplicate Values flags every repeated entry.
+@@ data-validation
+why: Bad inputs cost more to clean later than to prevent now. Validated templates are a mark of a careful analyst.
+goals: Create drop-down lists from a range or table column | Restrict numbers, dates and text length | Find existing invalid entries
+hint: Point list sources at a table column through a named range so new items appear automatically.
+Q: Validation was added after data was typed. How do you find existing invalid values?
+* Data Validation > Circle Invalid Data
+- Validation rejects them automatically
+- Conditional formatting only
+- Remove Duplicates
+E: Circle Invalid Data marks cells that break the rule.
+Q: Which Allow option makes an in-cell drop-down?
+- Whole number
+* List
+- Custom
+- Text length
+E: List shows the allowed choices as a drop-down.

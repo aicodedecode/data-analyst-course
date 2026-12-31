@@ -1,0 +1,32 @@
+@@ shortcuts-speed
+why: Speed in Excel shows in screen-shared interviews and saves hours every week.
+goals: Use navigation, selection and editing shortcuts | Paste values and formats with Paste Special | Drive the ribbon from the keyboard with Alt
+hint: Learn three new shortcuts a week and use them until they are automatic.
+Q: Which shortcut refreshes all queries and PivotTables?
+* Ctrl+Alt+F5
+- F9
+- Ctrl+R
+- Alt+F1
+E: Ctrl+Alt+F5 is Refresh All.
+Q: Which shortcut inserts today's date as a value?
+- Ctrl+Shift+;
+* Ctrl+;
+- Ctrl+D
+- =TODAY()
+E: Ctrl+; enters today's date; Ctrl+Shift+; enters the time.
+@@ excel-at-work
+why: Clear structure and self-checks make your work trusted; a calm method gets you through timed Excel tests.
+goals: Separate inputs, calculations and outputs, and add a README | Reconcile totals and counts before sending | Plan and complete a timed Excel test
+hint: Before sending anything, reconcile the report total with the raw data total.
+Q: Your report total differs from the raw data total. What is the first thing to check?
+* Filters, removed rows or missing categories between the raw data and the report
+- The font size
+- Whether the file is .xlsx
+- The chart colours
+E: Reconciling explains every row added or removed.
+Q: What should a README sheet contain?
+- Only the author's name
+* Purpose, data source and date, owner, and what each sheet does
+- All the raw data
+- Passwords
+E: A README lets anyone pick up the workbook.

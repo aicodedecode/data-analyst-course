@@ -26,6 +26,8 @@ def hub_data():
 H = hub_data()
 full_sql = {"done": {l: 1 for l in H["sql"]["lessons"]}, "quiz": {q: {"best": 90, "last": 90, "t": "2026-12-31"} for q in H["sql"]["quizzes"]},
             "exam": {"best": 88, "last": 88, "t": "2026-12-31"}, "ex": {}, "chk": {}, "review": {}, "days": {}}
+full_xl = {"done": {l: 1 for m in H["excel"]["modules"] for l in m["lessons"]}, "quiz": {m["id"]: 90 for m in H["excel"]["modules"]},
+           "exam": {"best": 86, "attempts": []}, "last": None, "name": ""}
 full_pbi = {"done": {l: 1 for m in H["powerbi"]["modules"] for l in m["lessons"]}, "quiz": {m["id"]: 85 for m in H["powerbi"]["modules"]},
             "exam": {"best": 80, "attempts": []}, "last": None, "name": ""}
 
@@ -41,11 +43,12 @@ with sync_playwright() as p:
         steps = page.locator(".path-step")
         check(f"[{w}] four steps on the path", steps.count() == 4, steps.count())
         soon = page.locator(".path-step.is-soon")
-        check(f"[{w}] Excel and Career marked coming soon, without links", soon.count() == 2 and soon.locator("a").count() == 0
-              and "Excel" in soon.nth(0).inner_text() and "Career" in soon.nth(1).inner_text())
+        check(f"[{w}] only Career marked coming soon, without links", soon.count() == 1 and soon.locator("a").count() == 0
+              and "Career" in soon.nth(0).inner_text())
+        check(f"[{w}] Excel step links to the Excel track", steps.nth(0).locator("a").get_attribute("href") == "excel/index.html")
         check(f"[{w}] path order Excel, SQL, Power BI, Career",
               [re.sub(r"\s+", " ", steps.nth(i).locator(".ps-t").inner_text()).split(":")[0] for i in range(4)] ==
-              ["Excel for analysts", "SQL for Data Analysts", "Power BI Data Analyst", "Career"])
+              ["Excel for Data Analysts", "SQL for Data Analysts", "Power BI Data Analyst", "Career"])
         check(f"[{w}] fresh progress reads 0", page.locator('[data-kpi="sql-lessons"]').inner_text().startswith("0 /"))
         check(f"[{w}] credit in footer", "Harsh Vardhan Singh (Paytm) and Abhit Tomar" in page.locator("footer").inner_text().replace("\n", " "))
         check(f"[{w}] no horizontal overflow on home", page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
@@ -68,8 +71,10 @@ with sync_playwright() as p:
     n_pbi = sum(len(m["lessons"]) for m in H["powerbi"]["modules"])
     check("Power BI lessons count", page.locator('[data-kpi="pbi-lessons"]').inner_text() == f"3 / {n_pbi}")
     check("exam scores shown", page.locator('[data-kpi="sql-exam"]').inner_text() == "Best 64%" and page.locator('[data-kpi="pbi-exam"]').inner_text() == "Best 72%")
-    total = len(H["sql"]["lessons"]) + n_pbi
+    n_xl = sum(len(m["lessons"]) for m in H["excel"]["modules"])
+    total = len(H["sql"]["lessons"]) + n_pbi + n_xl
     check("overall percent", page.locator('[data-kpi="overall"]').inner_text() == f"{round(800 / total)}%", page.locator('[data-kpi="overall"]').inner_text())
+    check("Excel lessons count", page.locator('[data-kpi="xl-lessons"]').inner_text() == f"0 / {n_xl}")
     # SQL track page reads the same progress (shared storage key)
     page.goto(BASE + "sql/course/index.html", wait_until="networkidle")
     check("SQL track sees the same progress", page.locator("#overall").inner_text().strip() != "")
@@ -79,7 +84,10 @@ with sync_playwright() as p:
     check("certificate locked with partial progress", page.locator("#hub-cert-form").is_hidden() and page.locator("#hub-cert-list li.ok").count() == 0)
     page.evaluate("([a, b]) => { localStorage.setItem('sqlc-progress-v1', JSON.stringify(a)); localStorage.setItem('pbi-course-v1', JSON.stringify(b)); }", [full_sql, full_pbi])
     page.reload(wait_until="networkidle")
-    check("certificate unlocked with both tracks done", page.locator("#hub-cert-form").is_visible() and page.locator("#hub-cert-list li.ok").count() == 2)
+    check("certificate still locked without Excel", page.locator("#hub-cert-form").is_hidden() and page.locator("#hub-cert-list li.ok").count() == 2)
+    page.evaluate("(x) => localStorage.setItem('xl-course-v1', JSON.stringify(x))", full_xl)
+    page.reload(wait_until="networkidle")
+    check("certificate unlocked with all three tracks done", page.locator("#hub-cert-form").is_visible() and page.locator("#hub-cert-list li.ok").count() == 3)
     page.fill("#hub-cert-name", "Priya Sharma")
     page.click("#hub-cert-make")
     page.wait_for_selector("#hub-cert-out:not([hidden])")
@@ -91,6 +99,10 @@ with sync_playwright() as p:
     links = page.locator("#results a")
     hrefs = [links.nth(i).get_attribute("href") for i in range(links.count())]
     check("search finds Power BI results", any(h.startswith("powerbi/") for h in hrefs), hrefs[:5])
+    page.fill("#q", "XLOOKUP")
+    page.wait_for_timeout(400)
+    xh = [page.locator("#results a").nth(i).get_attribute("href") for i in range(page.locator("#results a").count())]
+    check("search finds Excel results", any(h.startswith("excel/") for h in xh), xh[:5])
     page.fill("#q", "window function")
     page.wait_for_timeout(400)
     hrefs = [page.locator("#results a").nth(i).get_attribute("href") for i in range(page.locator("#results a").count())]
@@ -110,7 +122,8 @@ with sync_playwright() as p:
     page.wait_for_timeout(200)
     shown = page.locator(".gl-term:not([hidden])").count()
     check("glossary filter narrows terms", 0 < shown < total_terms, (shown, total_terms))
-    check("glossary has terms from both tracks", page.locator(".gl-term .tag", has_text="SQL").count() > 50 and page.locator(".gl-term .tag", has_text="Power BI").count() > 50)
+    check("glossary has terms from both tracks", page.locator(".gl-term .tag", has_text="SQL").count() > 50 and page.locator(".gl-term .tag", has_text="Power BI").count() > 50
+          and page.locator(".gl-term .tag", has_text="Excel").count() > 50)
 
     # theme is shared across hub and tracks
     page.goto(BASE, wait_until="networkidle")
@@ -120,12 +133,14 @@ with sync_playwright() as p:
     check("theme carries from hub to Power BI track", page.evaluate("document.documentElement.getAttribute('data-theme')") == theme, theme)
     page.goto(BASE + "sql/index.html", wait_until="networkidle")
     check("theme carries to SQL track", page.evaluate("document.documentElement.dataset.theme") == theme)
+    page.goto(BASE + "excel/index.html", wait_until="networkidle")
+    check("theme carries to Excel track", page.evaluate("document.documentElement.getAttribute('data-theme')") == theme)
 
     # header and footer are the same on every track
-    for u in ("", "sql/course/index.html", "powerbi/course/index.html"):
+    for u in ("", "excel/course/index.html", "sql/course/index.html", "powerbi/course/index.html"):
         page.goto(BASE + u, wait_until="networkidle")
         nav = page.locator("header nav[aria-label=Main] a").all_inner_texts()
-        check(f"global nav on /{u}", nav == ["Learning path", "SQL", "Power BI", "Glossary", "Certificate"], nav)
+        check(f"global nav on /{u}", nav == ["Learning path", "Excel", "SQL", "Power BI", "Glossary", "Certificate"], nav)
         check(f"meta author on /{u}", page.get_attribute('meta[name="author"]', "content") == "Harsh Vardhan Singh (Paytm) and Abhit Tomar")
     check("no console errors in hub flows", not errors, errors[:5])
     b.close()

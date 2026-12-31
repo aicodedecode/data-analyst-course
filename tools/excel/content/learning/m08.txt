@@ -1,0 +1,56 @@
+@@ cleaning-checklist
+why: Analysis on dirty data gives confident wrong answers. A repeatable checklist protects you and your stakeholders.
+goals: Profile a dataset for duplicates, spaces, types, blanks and inconsistent categories | Fix each problem with the right Excel tool | Document rows removed and changes made
+hint: Count rows before and after every removal, and write the numbers down.
+faded: Flag the second and later copies of an ID in A2 (first data row 2).
+```excel
+=IF(COUNTIF($A$2:___, A2)>1, "Duplicate", "")
+```
+answer: An expanding range that ends on the current row counts copies seen so far.
+```excel
+=IF(COUNTIF($A$2:A2, A2)>1, "Duplicate", "")
+```
+Q: Which test shows a cell has extra spaces?
+* =LEN(A2)<>LEN(TRIM(A2))
+- =ISBLANK(A2)
+- =ISNUMBER(A2)
+- =A2=""
+E: If trimming changes the length, there were extra spaces.
+Q: Why keep the raw export untouched?
+- It loads faster
+* So every cleaning step can be checked and repeated from the original
+- Excel requires it
+- To save formatting
+E: The raw data is your audit trail.
+@@ power-query-basics
+why: Power Query turns hours of monthly copy-paste cleaning into one click of Refresh, and it is the same engine as Power BI.
+goals: Import a CSV or workbook with Get Data | Apply and edit cleaning steps in Applied Steps | Load results and refresh them
+hint: Set data types early, and use Using Locale for day-first dates.
+Q: What does Data > Refresh All do for a Power Query table?
+* Reruns every applied step on the latest source data
+- Undoes the last step
+- Deletes the query
+- Converts it to formulas
+E: Refresh replays the recorded steps.
+Q: Dates like 15/01/2026 import as errors. What should you set?
+- Text type
+* The Date type Using Locale with English (India)
+- Whole number type
+- A conditional column
+E: Using Locale tells Power Query the dates are day first.
+@@ power-query-combine
+why: Joining and stacking tables is how analysts combine sales with customers, or twelve monthly files into one year.
+goals: Append tables with the same columns | Merge tables with the right join kind | Unpivot wide month columns into rows
+hint: Choose the join kind by asking which rows you must keep.
+Q: Which join keeps all orders and adds customer details where they exist?
+* Left outer
+- Inner
+- Left anti
+- Right anti
+E: Left outer keeps every row of the first table.
+Q: Which operation stacks North, South, East and West files with identical columns?
+- Merge
+* Append
+- Unpivot
+- Group By
+E: Append adds rows from tables with the same columns.
